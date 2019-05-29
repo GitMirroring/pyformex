@@ -84,7 +84,7 @@ def scaleSelection():
                        caption = 'Scale Factor')
         if res:
             scale = float(res['scale'])
-            selection.changeValues([ F.scale(scale) for F in FL ])
+            selection.changeValues([F.scale(scale) for F in FL])
             selection.drawChanges()
 
 
@@ -96,7 +96,7 @@ def scale3Selection():
                        caption = 'Scaling Factors')
         if res:
             scale = [float(res['%c-scale'%c]) for c in 'xyz']
-            selection.changeValues([ F.scale(scale) for F in FL ])
+            selection.changeValues([F.scale(scale) for F in FL])
             selection.drawChanges()
 
 
@@ -109,7 +109,7 @@ def translateSelection():
         if res:
             dir = int(res['direction'])
             dist = float(res['distance'])
-            selection.changeValues([ F.translate(dir, dist) for F in FL ])
+            selection.changeValues([F.translate(dir, dist) for F in FL])
             selection.drawChanges()
 
 
@@ -117,7 +117,7 @@ def centerSelection():
     """Center the selection."""
     FL = selection.check()
     if FL:
-        selection.changeValues([ F.translate(-F.center()) for F in FL ])
+        selection.changeValues([F.translate(-F.center()) for F in FL])
         selection.drawChanges()
 
 
@@ -129,7 +129,7 @@ def rotateSelection():
         if res:
             axis = int(res['axis'])
             angle = float(res['angle'])
-            selection.changeValues([ F.rotate(angle, axis) for F in FL ])
+            selection.changeValues([F.rotate(angle, axis) for F in FL])
             selection.drawChanges()
 
 
@@ -143,7 +143,7 @@ def rotateAround():
             angle = float(res['angle'])
             around = eval(res['around'])
             pf.debug('around = %s'%around)
-            selection.changeValues([ F.rotate(angle, axis, around) for F in FL ])
+            selection.changeValues([F.rotate(angle, axis, around) for F in FL])
             selection.drawChanges()
 
 
@@ -151,7 +151,7 @@ def rollAxes():
     """Rotate the selection."""
     FL = selection.check()
     if FL:
-        selection.changeValues([ F.rollAxes() for F in FL ])
+        selection.changeValues([F.rollAxes() for F in FL])
         selection.drawChanges()
 
 
@@ -168,14 +168,14 @@ def clipSelection():
             dx = xma-xmi
             xc1 = xmi + float(res['begin']) * dx
             xc2 = xmi + float(res['end']) * dx
-            selection.changeValues([ F.clip(F.test(nodes=res['nodes'], dir=axis, min=xc1, max=xc2)) for F in FL ])
+            selection.changeValues([F.clip(F.test(nodes=res['nodes'], dir=axis, min=xc1, max=xc2)) for F in FL])
             selection.drawChanges()
 
 
 def cutSelection():
     """Cut the selection with a plane."""
     FL = selection.check()
-    FLnot = [ F for F in FL if F.nplex() not in [2, 3] ]
+    FLnot = [F for F in FL if F.nplex() not in [2, 3]]
     if FLnot:
         warning("Currently I can only cut Formices with plexitude 2 or 3.\nPlease change your selection.")
         return
@@ -201,14 +201,14 @@ def cutSelection():
         if side == 'both':
             G = [F.cutWithPlane(P, N, side=side, atol=atol, newprops=p) for F in FL]
             draw(G[0])
-            G_pos = [ g[0] for g in G ]
-            G_neg = [ g[1] for g in G ]
+            G_pos = [g[0] for g in G]
+            G_neg = [g[1] for g in G]
             export(dict([('%s/pos' % n, g) for n, g in zip(selection, G_pos)]))
             export(dict([('%s/neg' % n, g) for n, g in zip(selection, G_neg)]))
             selection.set(['%s/pos' % n for n in selection] + ['%s/neg' % n for n in selection])
             selection.draw()
         else:
-            selection.changeValues([ F.cutWithPlane(P, N, side=side, atol=atol, newprops=p) for F in FL ])
+            selection.changeValues([F.cutWithPlane(P, N, side=side, atol=atol, newprops=p) for F in FL])
             selection.drawChanges()
 
 
@@ -216,12 +216,12 @@ def concatenateSelection():
     """Concatenate the selection."""
     FL = selection.check()
     if FL:
-        plexitude = array([ F.nplex() for F in FL ])
+        plexitude = array([F.nplex() for F in FL])
         if plexitude.min() == plexitude.max():
             res = askItems([['name', 'combined']], 'Name for the concatenation')
             if res:
                 name = res['name']
-                export({name:Formex.concatenate(FL)})
+                export({name: Formex.concatenate(FL)})
                 selection.set(name)
                 selection.draw()
         else:
@@ -239,7 +239,7 @@ def partitionSelection():
     cuts = partition.partition(F)
     print("Subsequent cutting planes: %s" % cuts)
     if ack('Save cutting plane data?'):
-        types = [ 'Text Files (*.txt)', 'All Files (*)' ]
+        types = ['Text Files (*.txt)', 'All Files (*)']
         fn = askNewFilename(pf.cfg['workdir'], types)
         if fn:
             chdir(fn)
@@ -274,7 +274,7 @@ def sectionizeSelection():
     #print("Centers: %s" % ctr)
     #print("Diameters: %s" % diam)
     if ack('Save section data?'):
-        types = [ 'Text Files (*.txt)', 'All Files (*)' ]
+        types = ['Text Files (*.txt)', 'All Files (*)']
         fn = askNewFilename(pf.cfg['workdir'], types)
         if fn:
             chdir(fn)
@@ -291,7 +291,7 @@ def sectionizeSelection():
         circles.setProp(3)
         ctrline.setProp(1)
         draw(ctrline, color='red')
-        export({'circles':circles,'ctrline':ctrline,'flypath':ctrline})
+        export({'circles': circles, 'ctrline': ctrline, 'flypath': ctrline})
         if ack('Fly through the Formex ?'):
             flyAlong(ctrline)
 ##        if ack('Fly through in smooth mode ?'):
@@ -355,7 +355,7 @@ def show_menu():
 def close_menu():
     """Close the Tools menu."""
     m = pf.GUI.menu.item(_menu)
-    if m :
+    if m:
         m.remove()
 
 

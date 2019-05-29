@@ -41,7 +41,7 @@ from pyformex.gui.draw import *
 from pyformex import simple
 
 def run():
-    global Cone,B1,B2,B3
+    global Cone, B1, B2, B3
     reset()
     smooth()
     r=3.

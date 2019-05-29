@@ -40,7 +40,7 @@ from pyformex import utils
 from pyformex import coords
 from pyformex import Path
 from pyformex.attributes import Attributes
-from pyformex.formex import Formex,connect
+from pyformex.formex import Formex, connect
 from pyformex.gui import widgets, QtCore
 from pyformex.gui import toolbar
 from pyformex.gui import image
@@ -102,7 +102,7 @@ def closeDialog(name):
     pf.GUI.closeDialog(name)
 
 
-def showMessage(text,actions=['OK'],level='info',modal=True,align='00',**kargs):
+def showMessage(text, actions=['OK'], level='info', modal=True, align='00', **kargs):
     """Show a short message widget and wait for user acknowledgement.
 
     There are three levels of messages: 'info', 'warning' and 'error'.
@@ -111,7 +111,7 @@ def showMessage(text,actions=['OK'],level='info',modal=True,align='00',**kargs):
     The dialog is closed if the user clicks a button.
     The return value is the button text.
     """
-    w = widgets.MessageBox(text,level=level,actions=actions,**kargs)
+    w = widgets.MessageBox(text, level=level, actions=actions, **kargs)
     if align == '--':
         w.move(100, 100)
     if modal:
@@ -121,34 +121,34 @@ def showMessage(text,actions=['OK'],level='info',modal=True,align='00',**kargs):
         return None
 
 
-def showInfo(text,actions=['OK'],modal=True):
+def showInfo(text, actions=['OK'], modal=True):
     """Show an informational message and wait for user acknowledgement."""
     return showMessage(text, actions, 'info', modal)
 
-def warning(text,actions=['OK']):
+def warning(text, actions=['OK']):
     """Show a warning message and wait for user acknowledgement."""
     return showMessage(text, actions, 'warning')
 
-def error(text,actions=['OK']):
+def error(text, actions=['OK']):
     """Show an error message and wait for user acknowledgement."""
     return showMessage(text, actions, 'error')
 
 
-def ask(question,choices=None,**kargs):
+def ask(question, choices=None, **kargs):
     """Ask a question and present possible answers.
 
     Return answer if accepted or default if rejected.
     The remaining arguments are passed to the InputDialog getResult method.
     """
-    return showMessage(question,choices,'question',**kargs)
+    return showMessage(question, choices, 'question', **kargs)
 
 
-def ack(question,**kargs):
+def ack(question, **kargs):
     """Show a Yes/No question and return True/False depending on answer."""
-    return ask(question,['Yes', 'No'],**kargs) == 'Yes'
+    return ask(question, ['Yes', 'No'], **kargs) == 'Yes'
 
 
-def showText(text,itemtype='text',actions=[('OK', None)],modal=True,mono=False):
+def showText(text, itemtype='text', actions=[('OK', None)], modal=True, mono=False):
     """Display a text in a dialog window.
 
     Creates a dialog window displaying some text. The dialog can be modal
@@ -194,7 +194,7 @@ def showText(text,itemtype='text',actions=[('OK', None)],modal=True,mono=False):
         return w
 
 
-def showFile(filename,mono=True,**kargs):
+def showFile(filename, mono=True, **kargs):
     """Display a text file.
 
     This will use the :func:`showText()` function to display a text read
@@ -206,11 +206,11 @@ def showFile(filename,mono=True,**kargs):
         f = open(filename, 'r')
     except IOError:
         return
-    showText(f.read(),mono=mono,**kargs)
+    showText(f.read(), mono=mono, **kargs)
     f.close()
 
 
-def showDoc(obj=None,rst=True,modal=False):
+def showDoc(obj=None, rst=True, modal=False):
     """Show the docstring of an object.
 
     Parameters:
@@ -256,7 +256,7 @@ def showDoc(obj=None,rst=True,modal=False):
         # probably when runall?
         #
         try:
-            pf.GUI.doc_dialog.updateData({'text':text})
+            pf.GUI.doc_dialog.updateData({'text': text})
             # pf.GUI.doc_dialog.show()
             pf.GUI.doc_dialog.raise_()
             pf.GUI.doc_dialog.update()
@@ -265,7 +265,7 @@ def showDoc(obj=None,rst=True,modal=False):
             pass
 
 
-def editFile(fn,exist=False):
+def editFile(fn, exist=False):
     """Load a file into the editor.
 
     Parameters:
@@ -286,7 +286,7 @@ def editFile(fn,exist=False):
         fn = Path(fn)
         if exist and not fn.exists():
             return
-        utils.system('%s %s' % (pf.cfg['editor'], fn),wait=False)
+        utils.system('%s %s' % (pf.cfg['editor'], fn), wait=False)
     else:
         warning('No known editor was found or configured')
 
@@ -295,7 +295,7 @@ def editFile(fn,exist=False):
 _dialog_widget = None
 _dialog_result = None
 
-def askItems(items,timeout=None,**kargs):
+def askItems(items, timeout=None, **kargs):
     """Ask the value of some items to the user.
 
     Create an interactive widget to let the user set the value of some items.
@@ -324,7 +324,7 @@ def askItems(items,timeout=None,**kargs):
     """
     global _dialog_widget, _dialog_result
 
-    w = widgets.InputDialog(items,**kargs)
+    w = widgets.InputDialog(items, **kargs)
 
     _dialog_widget = w
     _dialog_result = None
@@ -356,7 +356,7 @@ def dialogTimedOut():
     return _dialog_result == widgets.TIMEOUT
 
 
-def askFile(cur=None,filter='all',exist=True,multi=False,compr=False,change=True,timeout=None,caption=None,sidebar=None,**kargs):
+def askFile(cur=None, filter='all', exist=True, multi=False, compr=False, change=True, timeout=None, caption=None, sidebar=None, **kargs):
     """Ask for one or more files using a customized file dialog.
 
     This is like :func:`askFileName` but returns a Dict with the full
@@ -382,13 +382,13 @@ def askFile(cur=None,filter='all',exist=True,multi=False,compr=False,change=True
         fn = cur.name
         cur = cur.parent
     if filter == 'pgf':
-        w = widgets.GeometryFileDialog(cur, filter, exist, compr=compr, caption=caption,sidebar=sidebar,**kargs)
+        w = widgets.GeometryFileDialog(cur, filter, exist, compr=compr, caption=caption, sidebar=sidebar, **kargs)
     else:
-        w = widgets.FileDialog(cur, filter, exist, multi=multi, compr=compr, caption=caption, sidebar=sidebar,**kargs)
+        w = widgets.FileDialog(cur, filter, exist, multi=multi, compr=compr, caption=caption, sidebar=sidebar, **kargs)
     if fn:
         w.selectFile(fn)
-    res = w.getResults(timeout) # results dict
-    _dialog_result = w.result() # Accepted, rejected or timeout
+    res = w.getResults(timeout)  # results dict
+    _dialog_result = w.result()  # Accepted, rejected or timeout
     if res:
         fn = res.fn
         if not exist and not multi:
@@ -411,7 +411,7 @@ def askFile(cur=None,filter='all',exist=True,multi=False,compr=False,change=True
     return res
 
 
-def askFilename(*args,**kargs):
+def askFilename(*args, **kargs):
     """Ask for a file name or multiple file names using a file dialog.
 
     Parameters
@@ -461,15 +461,15 @@ def askFilename(*args,**kargs):
         The selected file Path(s) if the user accepted the dialog, or None
         if the user canceled the dialog.
     """
-    res = askFile(*args,**kargs)
+    res = askFile(*args, **kargs)
     if res:
         return res.fn
     else:
         return None
 
 
-def askNewFilename(cur=None,filter="All files (*.*)",compr=False,
-                   timeout=None,caption=None,sidebar=None,**kargs):
+def askNewFilename(cur=None, filter="All files (*.*)", compr=False,
+                   timeout=None, caption=None, sidebar=None, **kargs):
     """Ask a single new filename.
 
     This is a convenience function for calling askFilename with the
@@ -477,10 +477,10 @@ def askNewFilename(cur=None,filter="All files (*.*)",compr=False,
     """
     return askFilename(cur=cur, filter=filter, exist=False, multi=False,
                        compr=compr, timeout=timeout, caption=caption,
-                       sidebar=sidebar,**kargs)
+                       sidebar=sidebar, **kargs)
 
 
-def askDirname(path=None,change=True,byfile=False,caption=None):
+def askDirname(path=None, change=True, byfile=False, caption=None):
     """Interactively select a directory and change the current workdir.
 
     The user is asked to select a directory through the standard file
@@ -499,7 +499,7 @@ def askDirname(path=None,change=True,byfile=False,caption=None):
         dirmode = 'auto'
     else:
         dirmode = True
-    fn = widgets.FileDialog(path, '*', dir=dirmode,caption=caption).getFilename()
+    fn = widgets.FileDialog(path, '*', dir=dirmode, caption=caption).getFilename()
     if fn:
         if not fn.is_dir():
             fn = fn.parent
@@ -510,7 +510,7 @@ def askDirname(path=None,change=True,byfile=False,caption=None):
     return fn
 
 
-def askImageFile(fn=None,compr=False):
+def askImageFile(fn=None, compr=False):
     if not fn:
         fn = pf.cfg['pyformexdir']
     return askFilename(fn, filter=['img', 'all'], multi=False, exist=True)
@@ -536,7 +536,7 @@ def checkWorkdir():
 logfile = None     # the log file
 
 
-def printMessage(s,**kargs):
+def printMessage(s, **kargs):
     """Print a message on the message board.
 
     Parameters:
@@ -550,7 +550,7 @@ def printMessage(s,**kargs):
     """
     if logfile is not None:
         logfile.write(str(s)+'\n')
-    pf.GUI.board.write(str(s),**kargs)
+    pf.GUI.board.write(str(s), **kargs)
     pf.GUI.update()
     pf.app.processEvents()
 
@@ -634,7 +634,7 @@ def fforward():
 # is left in the pause,
 # maybe also with buttons to repeat, pause indefinitely, ...
 #
-def pause(timeout=None,msg=None):
+def pause(timeout=None, msg=None):
     """Pause the execution until an external event occurs or timeout.
 
     When the pause statement is executed, execution of the pyformex script
@@ -669,7 +669,7 @@ def pause(timeout=None,msg=None):
     pf.GUI.drawlock.release()
 
 
-def sleep(duration,granularity=0.01):
+def sleep(duration, granularity=0.01):
     """Hold execution for some duration
 
     This holds the execution of the thread where the function is
@@ -680,7 +680,7 @@ def sleep(duration,granularity=0.01):
     R.start()
 
 
-def do_after(sec,func):
+def do_after(sec, func):
     """Call a function in another thread after a specified elapsed time.
 
     Parameters
@@ -695,7 +695,7 @@ def do_after(sec,func):
     import threading
     t = threading.Timer(sec, func)
     t.start()
-    logging.info("Started timer for %s: %s" % (sec,func))
+    logging.info("Started timer for %s: %s" % (sec, func))
 
 
 ########################## print information ################################
@@ -802,14 +802,14 @@ def unlockCamera():
 
 def saveCamera(fn=None):
     if fn is None:
-        fn = askNewFilename(pf.cfg['workdir'],'all')
+        fn = askNewFilename(pf.cfg['workdir'], 'all')
     if fn:
         pf.canvas.camera.save(fn)
         print("Saved Camera Settings to '%s'" % fn)
 
 def loadCamera(fn=None):
     if fn is None:
-        fn = askFilename(pf.cfg['workdir'],'all')
+        fn = askFilename(pf.cfg['workdir'], 'all')
     if fn:
         print("Loading Camera Settings from '%s'" % fn)
         pf.canvas.camera.load(fn)
@@ -870,11 +870,11 @@ def focus(point):
     the center of camera rotations.
     """
     pf.canvas.camera.focus = point
-    pf.canvas.camera.setArea(0.,0.,1.,1.,True,center=True)
+    pf.canvas.camera.setArea(0., 0., 1., 1., True, center=True)
     pf.canvas.update()
 
 
-def flyAlong(path,upvector=[0., 1., 0.],sleeptime=None):
+def flyAlong(path, upvector=[0., 1., 0.], sleeptime=None):
     """Fly through the current scene along the specified path.
 
     - `path`: a plex-2 or plex-3 Formex (or convertibel to such Formex)
@@ -949,7 +949,7 @@ def nViewports():
     """Return the number of viewports."""
     return len(pf.GUI.viewports.all)
 
-def layout(nvps=None,ncols=None,nrows=None,pos=None,rstretch=None,cstretch=None):
+def layout(nvps=None, ncols=None, nrows=None, pos=None, rstretch=None, cstretch=None):
     """Set the viewports layout."""
     pf.GUI.viewports.changeLayout(nvps, ncols, nrows, pos, rstretch, cstretch)
     viewport()
@@ -1001,7 +1001,7 @@ def removeHighlight():
     pf.canvas.update()
 
 
-def pick(mode='actor',filter=None,oneshot=False,func=None,pickable=None,prompt=None,_rect=None):
+def pick(mode='actor', filter=None, oneshot=False, func=None, pickable=None, prompt=None, _rect=None):
     """Enter interactive picking mode and return selection.
 
     See :func:`canvas.Canvas.pick` for more details.
@@ -1054,9 +1054,9 @@ def pick(mode='actor',filter=None,oneshot=False,func=None,pickable=None,prompt=N
         the returned Collection is always empty.
     """
     if mode == 'prop':
-        return pickProps(filter,oneshot,func,pickable,prompt)
+        return pickProps(filter, oneshot, func, pickable, prompt)
 
-    subsel_values = { 'any': 'any vertex', 'all': 'all vertices' }
+    subsel_values = {'any': 'any vertex', 'all': 'all vertices'}
 
     def _set_selection_filter(s):
         """Set the selection filter mode
@@ -1093,7 +1093,7 @@ def pick(mode='actor',filter=None,oneshot=False,func=None,pickable=None,prompt=N
     if filter is not None and filter in pf.canvas.selection_filters:
         filter_combo.setValue(filter)
 
-    if mode in [ 'actor', 'element', 'face', 'edge' ]:
+    if mode in ['actor', 'element', 'face', 'edge']:
         txt = subsel_values[pf.canvas.pick_mode_subsel]
         #subsel_button = widgets.ButtonBox('Pick by ', [(txt, _toggle_subsel_mode), ])
         subsel_button = widgets.InputCombo('Pick by ', txt, choices=list(subsel_values.values()), onselect=_set_subsel_mode)
@@ -1104,7 +1104,7 @@ def pick(mode='actor',filter=None,oneshot=False,func=None,pickable=None,prompt=N
         func = pf.canvas.highlight_funcs.get(mode, None)
 
     if prompt is None:
-        prompt = "Pick: Mode %s; Filter %s" % (mode,filter)
+        prompt = "Pick: Mode %s; Filter %s" % (mode, filter)
     if prompt:
         print(prompt)
 
@@ -1126,21 +1126,21 @@ def pick(mode='actor',filter=None,oneshot=False,func=None,pickable=None,prompt=N
 
 
 # These are undocumented, and deprecated: use pick() instead
-def pickActors(filter=None,oneshot=False,func=None):
+def pickActors(filter=None, oneshot=False, func=None):
     return pick('actor', filter, oneshot, func)
 
-def pickElements(filter=None,oneshot=False,func=None):
+def pickElements(filter=None, oneshot=False, func=None):
     return pick('element', filter, oneshot, func)
 
-def pickPoints(filter=None,oneshot=False,func=None):
+def pickPoints(filter=None, oneshot=False, func=None):
     return pick('point', filter, oneshot, func)
 
-def pickEdges(filter=None,oneshot=False,func=None):
+def pickEdges(filter=None, oneshot=False, func=None):
     return pick('edge', filter, oneshot, func)
 
 
 # This could probably be moved into the canvas picking functions
-def pickProps(filter=None,oneshot=False,func=None,pickable=None,prompt=None):
+def pickProps(filter=None, oneshot=False, func=None, pickable=None, prompt=None):
     """Pick property numbers
 
     This is like pick('element'), but returns the (unique) property numbers
@@ -1151,7 +1151,7 @@ def pickProps(filter=None,oneshot=False,func=None,pickable=None,prompt=None):
         actor = pf.canvas.actors[a]
         object = actor.object
         elems = C[a]
-        if hasattr(object,'prop') and object.prop is not None:
+        if hasattr(object, 'prop') and object.prop is not None:
             # Replace elem ids with unique props
             C[a] = np.unique(object.prop[elems])
         else:
@@ -1174,7 +1174,7 @@ def pickFocus():
     This enters interactive point picking mode and
     sets the focus to the center of the picked points.
     """
-    K = pick('point',oneshot=True)
+    K = pick('point', oneshot=True)
     removeHighlight()
     if K:
         X = []
@@ -1198,7 +1198,7 @@ def set_edit_mode(s):
         pf.canvas.edit_drawing(s)
 
 
-def drawLinesInter(mode ='line',single=False,func=None):
+def drawLinesInter(mode ='line', single=False, func=None):
     """Enter interactive drawing mode and return the line drawing.
 
     See viewport.py for more details.
@@ -1238,7 +1238,7 @@ def showLineDrawing(L):
         decorate(LineDrawing)
 
 
-def exportWebGL(fn,createdby=50,**kargs):
+def exportWebGL(fn, createdby=50, **kargs):
     """Export the current scene to WebGL.
 
     Parameters:
@@ -1260,9 +1260,9 @@ def exportWebGL(fn,createdby=50,**kargs):
     print("Exporting current scene to %s" % fn)
     curdir = Path.cwd()
     with busyCursor():
-        chdir(fn,create=True)
+        chdir(fn, create=True)
         name = utils.projectName(fn.name)
-        W = WebGL(name=name,**kargs)
+        W = WebGL(name=name, **kargs)
         W.addScene(name)
         fn = W.export(createdby=createdby)
     chdir(curdir)
@@ -1271,7 +1271,7 @@ def exportWebGL(fn,createdby=50,**kargs):
 
 the_multiWebGL = None
 
-def multiWebGL(name=None,fn=None,title=None,description=None,keywords=None,author=None,createdby=50):
+def multiWebGL(name=None, fn=None, title=None, description=None, keywords=None, author=None, createdby=50):
     """Export the current scene to WebGL.
 
     fn is the (relative or absolute) pathname of the .html and .js files to be
@@ -1291,7 +1291,7 @@ def multiWebGL(name=None,fn=None,title=None,description=None,keywords=None,autho
                 the_multiWebGL.export()
                 the_multiWebGL = None
 
-            print("OK",the_multiWebGL)
+            print("OK", the_multiWebGL)
 
             if fn.is_absolute():
                 chdir(fn.parent)
@@ -1304,7 +1304,7 @@ def multiWebGL(name=None,fn=None,title=None,description=None,keywords=None,autho
                 print("Exporting current scene to %s" % the_multiWebGL.name)
                 the_multiWebGL.addScene(name)
 
-            elif fn is None: # No name, and not just starting
+            elif fn is None:  # No name, and not just starting
                 print("Finishing export of %s" % the_multiWebGL.name)
                 ret = the_multiWebGL.export(createdby=createdby)
                 the_multiWebGL = None
@@ -1358,7 +1358,7 @@ def resetGUI():
 
 ############################## drawing functions ########################
 
-def flatten(objects,recurse=True):
+def flatten(objects, recurse=True):
     """Flatten a list of objects.
 
     Each item in the list should be either:
@@ -1435,8 +1435,8 @@ def drawable(objects):
     list of objects
         The list of objects that can be drawn.
     """
-    r = [ drawn_as(o) for o in objects ]
-    return [ i for i in r if i is not None ]
+    r = [drawn_as(o) for o in objects]
+    return [i for i in r if i is not None]
 
 
 # Accepted keyword parameters for draw
@@ -1640,8 +1640,8 @@ def draw(F, clear=None, **kargs):
     if clear is not None:
         kargs['clear_'] = clear
 
-    draw_options = [ 'view', 'bbox', 'clear_','shrink', 'shrink_factor',
-                     'wait','silent', 'single', ]
+    draw_options = ['view', 'bbox', 'clear_', 'shrink', 'shrink_factor',
+                     'wait', 'silent', 'single', ]
 
     # handle the shrink special case: bool or float
     if 'shrink' in kargs:
@@ -1651,13 +1651,13 @@ def draw(F, clear=None, **kargs):
 
     # Get default drawing options and overwrite with specified values
     opts = Attributes(pf.canvas.drawoptions)
-    opts.update(utils.selectDict(kargs,draw_options,remove=True))
+    opts.update(utils.selectDict(kargs, draw_options, remove=True))
 
     # First try as a single drawable object
     FL = drawn_as(F)
     if FL is not None:
         # For simplicity of the code, put the object always in a list
-        FL = [ FL ]
+        FL = [FL]
         single = True
     else:
         # First flatten the input (force list
@@ -1675,7 +1675,7 @@ def draw(F, clear=None, **kargs):
 
     # Shrink the objects if requested
     if opts.shrink:
-        FL = [ _shrink(Fi, opts.shrink_factor) for Fi in FL ]
+        FL = [_shrink(Fi, opts.shrink_factor) for Fi in FL]
 
     ## # Execute the drawlock wait before doing first canvas change
     pf.GUI.drawlock.wait()
@@ -1683,7 +1683,7 @@ def draw(F, clear=None, **kargs):
     if opts.clear_:
         clear_canvas()
 
-    if opts.view not in [ None, 'last', 'cur']:
+    if opts.view not in [None, 'last', 'cur']:
         pf.debug("SETTING VIEW to %s" % opts.view, pf.DEBUG.DRAW)
         setView(opts.view)
 
@@ -1727,7 +1727,7 @@ def draw(F, clear=None, **kargs):
             if view == 'last':
                 view = pf.canvas.drawoptions['view']
             # bbox can be an ndarray, for which '==' would fail
-            if isinstance(bbox,str):
+            if isinstance(bbox, str):
                 if bbox == 'auto':
                     bbox = pf.canvas.scene.bbox
                 elif bbox == 'last':
@@ -1763,7 +1763,7 @@ def _setFocus(object, bbox, view):
     pf.canvas.update()
 
 
-def setDrawOptions(kargs0={},**kargs):
+def setDrawOptions(kargs0={}, **kargs):
     """Set default values for the draw options.
 
     Draw options are a set of options that hold default values for the
@@ -1802,31 +1802,38 @@ def resetAll():
     wireframe()
 
 
-def setShrink(onoff=None,factor=None):
-    """Set shrink mode on or off, and optionally set shrink factor.
+def setShrink(shrink=None, factor=None):
+    """Set shrink mode on or off, and optionally the shrink factor.
 
-    In shrink mode, all elements are drawn skrinked around their
+    In shrink mode, all elements are drawn shrinked around their
     centroid. This results in an exploded view showing individual
     elements and permitting look through the inter-element gaps to
     what is behind.
 
     Parameters
     ----------
-    onoff: bool, optional
-        If provided, shrink mode is set on (True) or off (False). The
-        default is to toggle the shrink mode.
-    factor: float, optional
+    shrink: float | bool | None
+        If a float, switches shrink mode on and sets the shrink factor to the
+        provided value. If True, switches on shrink mode with the current
+        shrink factor (pf.canvas.drawoptions['shrink_factor']).
+        If False, switches off shrink mode.
+    factor: float, optional, *deprecated*
         If provided, sets the default shrink factor to this value.
-        Useful values are in the range 0.0 to 1.0. The initial value
-        is 0.8.
 
     Notes
     -----
+    Useful values for the shrink factor are in the range 0.0 to 1.0.
+    The initial value is 0.8.
     The current shrink status and factor are stored in pf.canvas.drawoptions.
     """
-    if onoff is None:
-        onoff = not pf.canvas.drawoptions['shrink']
-    d = { 'shrink': bool(onoff) }
+    if factor is not None:
+        warnings.warn("The use of the 'factor' argument in setShrink is deprecated.")
+    if at.isFloat(shrink):
+        factor = shrink
+        shrink = True
+    elif shrink is None:
+        shrink = not pf.canvas.drawoptions['shrink']
+    d = {'shrink': bool(shrink)}
     if factor:
         d['shrink_factor'] = float(factor)
     setDrawOptions(d)
@@ -1843,7 +1850,7 @@ def _shrink(F, factor):
     return F.shrink(factor)
 
 
-def drawVectors(P,v,size=None,nolight=True,**drawOptions):
+def drawVectors(P, v, size=None, nolight=True, **drawOptions):
     """Draw a set of vectors.
 
     If size is None, draws the vectors v at the points P.
@@ -1857,16 +1864,16 @@ def drawVectors(P,v,size=None,nolight=True,**drawOptions):
         Q = P + v
     else:
         Q = P + size*at.normalize(v)
-    return draw(connect([P, Q]),nolight=nolight,**drawOptions)
+    return draw(connect([P, Q]), nolight=nolight, **drawOptions)
 
 
-def drawPlane(P,N,size,**drawOptions):
+def drawPlane(P, N, size, **drawOptions):
     from pyformex.plugins.tools import Plane
     p = Plane(P, N, size)
-    return draw(p,bbox='last',**drawOptions)
+    return draw(p, bbox='last', **drawOptions)
 
 
-def drawMarks(X,M,color='black',prefix='',ontop=True,**kargs):
+def drawMarks(X, M, color='black', prefix='', ontop=True, **kargs):
     """Draw a list of marks at points X.
 
     Parameters:
@@ -1891,13 +1898,13 @@ def drawMarks(X,M,color='black',prefix='',ontop=True,**kargs):
     return A
 
 
-def drawFreeEdges(M,color='black'):
+def drawFreeEdges(M, color='black'):
     """Draw the feature edges of a Mesh"""
     B = M.getFreeEdgesMesh()
     return draw(B, color=color, nolight=True)
 
 
-def drawNumbers(G,numbers=None,color='black',trl=None,offset=0,prefix='',ontop=None,**kargs):
+def drawNumbers(G, numbers=None, color='black', trl=None, offset=0, prefix='', ontop=None, **kargs):
     """Draw numbers on all elements of a Geometry G.
 
     Parameters:
@@ -1928,10 +1935,10 @@ def drawNumbers(G,numbers=None,color='black',trl=None,offset=0,prefix='',ontop=N
     X = X.reshape(-1, 3)
     if numbers is None:
         numbers = np.arange(X.shape[0])
-    return drawMarks(X, numbers+offset, color=color, prefix=prefix, ontop=ontop,**kargs)
+    return drawMarks(X, numbers+offset, color=color, prefix=prefix, ontop=ontop, **kargs)
 
 
-def drawPropNumbers(F,**kargs):
+def drawPropNumbers(F, **kargs):
     """Draw property numbers on all elements of F.
 
     This calls drawNumbers to draw the property numbers on the elements.
@@ -1942,10 +1949,10 @@ def drawPropNumbers(F,**kargs):
         nrs = -np.ones(F.nelems(), dtype=np.Int)
     else:
         nrs = F.prop
-    drawNumbers(F,nrs,**kargs)
+    drawNumbers(F, nrs, **kargs)
 
 
-def drawVertexNumbers(F,color='black',trl=None,ontop=False):
+def drawVertexNumbers(F, color='black', trl=None, ontop=False):
     """Draw (local) numbers on all vertices of F.
 
     Normally, the numbers are drawn at the location of the vertices.
@@ -1959,7 +1966,7 @@ def drawVertexNumbers(F,color='black',trl=None,ontop=False):
     return drawMarks(FC, np.resize(np.arange(F.coords.shape[-2]), (FC.shape[0])), color=color, ontop=ontop)
 
 
-def drawBbox(F,color='black',**kargs):
+def drawBbox(F, color='black', **kargs):
     """Draw the bounding box of the geometric object F.
 
     F is any object that has a `bbox` method.
@@ -1970,7 +1977,8 @@ def drawBbox(F,color='black',**kargs):
     return A
 
 
-def drawText(text,pos,**kargs):
+@utils.warning("warn_drawText")
+def drawText(text, pos, **kargs):
     """Show a text at position pos.
 
     Draws a text at a given position. The position can be either a 2D
@@ -1988,7 +1996,6 @@ def drawText(text,pos,**kargs):
     - any other parameters are passed to :class:`opengl.textext.Text`.
 
     """
-    utils.warn("warn_drawText")
     A = actors.Text(text, pos, **kargs)
     drawActor(A)
     return A
@@ -1997,14 +2004,14 @@ drawText3D = drawText
 
 
 # This function should be completed
-def drawViewportAxes3D(pos,color=None):
+def drawViewportAxes3D(pos, color=None):
     """Draw two viewport axes at a 3D position."""
-    A = actors.Mark((0,200,0),image,size=40,color=colors.red)
+    A = actors.Mark((0, 200, 0), image, size=40, color=colors.red)
     drawActor(A)
     return A
 
 
-def drawAxes(cs=None,**kargs):
+def drawAxes(cs=None, **kargs):
     """Draw the axes of a coordinate system.
 
     Parameters:
@@ -2022,11 +2029,11 @@ def drawAxes(cs=None,**kargs):
     if cs is None:
         cs = CoordSys()
 
-    A = draw(Axes(cs,**kargs))
+    A = draw(Axes(cs, **kargs))
     return A
 
 
-def drawPrincipal(F,weight=None,**kargs):
+def drawPrincipal(F, weight=None, **kargs):
     """Draw the principal axes of the geometric object F.
 
     F is Coords or Geometry.
@@ -2034,10 +2041,10 @@ def drawPrincipal(F,weight=None,**kargs):
     of F. It should have the same length as `F.coords`.
     Other parameter are drawing attributes passed to :func:`drawAxes`.
     """
-    return drawAxes(F.principalCS(weight),**kargs)
+    return drawAxes(F.principalCS(weight), **kargs)
 
 
-def drawImage3D(image,nx=0,ny=0,pixel='dot'):
+def drawImage3D(image, nx=0, ny=0, pixel='dot'):
     """Draw an image as a colored Formex
 
     Draws a raster image as a colored Formex. While there are other and
@@ -2068,10 +2075,10 @@ def drawImage3D(image,nx=0,ny=0,pixel='dot'):
     with busyCursor():
         # Create the colors
         #print("TYPE %s" % type(image))
-        if isinstance(image,np.ndarray):
+        if isinstance(image, np.ndarray):
             # undocumented feature: allow direct draw of 2d array
             color = GLcolorA(image)
-            nx,ny = color.shape[:2]
+            nx, ny = color.shape[:2]
             colortable = None
             print(color)
         else:
@@ -2088,14 +2095,14 @@ def drawImage3D(image,nx=0,ny=0,pixel='dot'):
         else:
             F = Formex('1:0')
         F = F.replicm((nx, ny)).centered()
-        F._imageshape_ = (nx,ny)
+        F._imageshape_ = (nx, ny)
 
         # Draw the grid using the image colors
         FA = draw(F, color=color, colormap=colortable, nolight=True)
     return FA
 
 
-def drawImage(image,w=0,h=0,x=-1,y=-1,color=colors.white,ontop=False):
+def drawImage(image, w=0, h=0, x=-1, y=-1, color=colors.white, ontop=False):
     """Draws an image as a viewport decoration.
 
     Parameters:
@@ -2136,7 +2143,7 @@ def drawImage(image,w=0,h=0,x=-1,y=-1,color=colors.white,ontop=False):
     return R
 
 
-def drawField(fld,comp=0,scale='RAINBOW',symmetric_scale=False,cvalues=None,**kargs):
+def drawField(fld, comp=0, scale='RAINBOW', symmetric_scale=False, cvalues=None, **kargs):
     """Draw intensity of a scalar field over a Mesh.
 
     Parameters:
@@ -2184,7 +2191,7 @@ def drawField(fld,comp=0,scale='RAINBOW',symmetric_scale=False,cvalues=None,**ka
 
     scalev = [vmin, vmid, vmax]
     if max(scalev) > 0.0:
-        logv = [ abs(a) for a in scalev if a != 0.0 ]
+        logv = [abs(a) for a in scalev if a != 0.0]
         logs = np.log10(logv)
         logma = int(logs.max())
     else:
@@ -2192,7 +2199,7 @@ def drawField(fld,comp=0,scale='RAINBOW',symmetric_scale=False,cvalues=None,**ka
         logma = 0
 
     if logma < 0:
-        multiplier = 3 * ((2 - logma) // 3 )
+        multiplier = 3 * ((2 - logma) // 3)
     else:
         multiplier = 0
 
@@ -2201,7 +2208,7 @@ def drawField(fld,comp=0,scale='RAINBOW',symmetric_scale=False,cvalues=None,**ka
     cval = cval.reshape(data.shape+(3,))
     CLA = ColorLegend(CS, 256, 20, 20, 30, 200, scale=multiplier)
     drawActor(CLA)
-    decorate(drawText("{} (1.e{})".format(fld.fldname,-multiplier),(20, 250),size=18,color='black'))
+    decorate(drawText("{} (1.e{})".format(fld.fldname, -multiplier), (20, 250), size=18, color='black'))
     if fld.fldtype == 'node':
         draw(fld.geometry, color=cval[fld.geometry.elems], **kargs)
     else:
@@ -2237,16 +2244,16 @@ def undraw(items):
 
 
 # TODO: merge with view??
-def viewAngles(long=0.,lat=0.,twist=0.):
+def viewAngles(long=0., lat=0., twist=0.):
     pf.GUI.drawlock.wait()
     orient = views.getOrientation()
-    pf.canvas.setCamera(None,angles=(long,lat,twist),orient=orient)
+    pf.canvas.setCamera(None, angles=(long, lat, twist), orient=orient)
     pf.canvas.update()
     if wait:
         pf.GUI.drawlock.lock()
 
 
-def view(v,wait=True):
+def view(v, wait=True):
     """Show a named view, either a builtin or a user defined.
 
     This shows the current scene from another viewing angle.
@@ -2270,19 +2277,19 @@ def view(v,wait=True):
         pf.GUI.drawlock.lock()
 
 
-def createView(name,angles,addtogui=False):
+def createView(name, angles, addtogui=False):
     """Create a new named view (or redefine an old).
 
     The angles are (longitude, latitude, twist).
     The named view is global to all viewports.
     If addtogui is True, a view button to set this view is added to the GUI.
     """
-    views.setAngles(name,angles)
+    views.setAngles(name, angles)
     if addtogui:
         pf.GUI.createView(name, angles)
 
 
-def setView(name,angles=None):
+def setView(name, angles=None):
     """Set the default view for future drawing operations.
 
     If no angles are specified, the name should be an existing view, or
@@ -2292,10 +2299,10 @@ def setView(name,angles=None):
     """
     if name != 'last' and angles:
         createView(name, angles)
-    setDrawOptions({'view':name})
+    setDrawOptions({'view': name})
 
 
-def saveView(name,addtogui=False):
+def saveView(name, addtogui=False):
     pf.GUI.saveView(name)
 
 
@@ -2318,7 +2325,7 @@ def isoView():
 #########################################################################
 ## decorations ##
 
-def setTriade(on=None,pos='lb',siz=50,triade=None):
+def setTriade(on=None, pos='lb', siz=50, triade=None):
     """Toggle the display of the global axes on or off.
 
     This is a convenient feature to display the global axes
@@ -2362,14 +2369,14 @@ def setTriade(on=None,pos='lb',siz=50,triade=None):
             triade = candy.Axes(reverse=False)
         elif triade == 'man':
             triade = Formex.read(pf.cfg['datadir'] / 'man.pgf')
-        pf.canvas.setTriade(pos,siz,triade)
+        pf.canvas.setTriade(pos, siz, triade)
     else:
         pf.canvas.removeTriade()
     pf.canvas.update()
     pf.app.processEvents()
 
 
-def setGrid(on=None,d=None,s=None,**kargs):
+def setGrid(on=None, d=None, s=None, **kargs):
     """Toggle the display of the canvas grid on or off.
 
     Parameters
@@ -2406,15 +2413,15 @@ def setGrid(on=None,d=None,s=None,**kargs):
         on = not pf.canvas.hasGrid()
     if on:
         # show grid
-        w,h = pf.canvas.width(),pf.canvas.height()
+        w, h = pf.canvas.width(), pf.canvas.height()
         # anchor point is at the center
-        x,y = w//2,h//2
+        x, y = w//2, h//2
         if s is None:
             # Use full desktop size, and anchor at the lower left
             g = pf.app.desktop().screenGeometry()
-            w,h = g.width(), g.height()
-            x,y = w//2,h//2
-            s = (w,h)
+            w, h = g.width(), g.height()
+            x, y = w//2, h//2
+            s = (w, h)
         if d is None:
             # reuse or default
             if pf.canvas.grid is None:
@@ -2426,18 +2433,18 @@ def setGrid(on=None,d=None,s=None,**kargs):
         if d is not None:
             # create grid
             if at.isInt(d):
-                dx,dy = d,d
+                dx, dy = d, d
             else:
-                dx,dy = d
+                dx, dy = d
             if at.isInt(s):
-                sx,sy = s,s
+                sx, sy = s, s
             else:
-                sx,sy = s
-            nx,ny = int(np.ceil(float(sx)/dx/2)), int(np.ceil(float(sy)/dy/2))
-            x0,y0 = x-nx*dx, y-ny*dy
-            x1,y1 = x+nx*dx, y+ny*dy
-            print(x0,y0,x1,y1)
-            grid = decors.Grid2D(x0,y0,x1,y1,2*nx,2*ny,rendertype=2,**kargs)
+                sx, sy = s
+            nx, ny = int(np.ceil(float(sx)/dx/2)), int(np.ceil(float(sy)/dy/2))
+            x0, y0 = x-nx*dx, y-ny*dy
+            x1, y1 = x+nx*dx, y+ny*dy
+            print(x0, y0, x1, y1)
+            grid = decors.Grid2D(x0, y0, x1, y1, 2*nx, 2*ny, rendertype=2, **kargs)
         pf.canvas.setGrid(grid)
     else:
         # hide grid
@@ -2464,7 +2471,7 @@ def undecorate(decor):
     pf.canvas.removeDecoration(decor)
     pf.canvas.update()
 
-def bgcolor(color=None,image=None):
+def bgcolor(color=None, image=None):
     """Change the background color and image.
 
     Parameters:
@@ -2517,7 +2524,7 @@ def renderModes():
     return list(CanvasSettings.RenderProfiles.keys())
 
 
-def renderMode(mode,light=None):
+def renderMode(mode, light=None):
     """Change the rendering profile to a predefined mode.
 
     Currently the following modes are defined:
@@ -2545,7 +2552,7 @@ def wireMode(mode):
     Currently the following modes are defined: 'none', 'border',
     'feature','all'
     """
-    modes = [ 'all', 'border', 'feature' ]
+    modes = ['all', 'border', 'feature']
     if mode in modes:
         state = True
         mode = 1 + modes.index(mode)
@@ -2615,9 +2622,9 @@ def set_material_value(typ, val):
     pf.canvas.update()
     pf.app.processEvents()
 
-def set_light(light,**args):
+def set_light(light, **args):
     light = int(light)
-    pf.canvas.lights.set(light,**args)
+    pf.canvas.lights.set(light, **args)
     pf.canvas.setLighting(True)
     pf.canvas.update()
     pf.app.processEvents()
@@ -2685,7 +2692,7 @@ def redraw():
 
 def saveCanvas(fn=None):
     if fn is None:
-        fn = askNewFilename(pf.cfg['workdir'],'all')
+        fn = askNewFilename(pf.cfg['workdir'], 'all')
     if fn:
         pf.GUI.viewports.save(fn)
         print("Saved Canvas Settings to '%s'" % fn)
@@ -2693,21 +2700,21 @@ def saveCanvas(fn=None):
 
 def loadCanvas(fn=None):
     if fn is None:
-        fn = askFilename(pf.cfg['workdir'],'all')
+        fn = askFilename(pf.cfg['workdir'], 'all')
     if fn:
         print("Loading Canvas Settings from '%s'" % fn)
         pf.GUI.viewports.load(fn)
 
 
-@utils.deprecated_by('draw.shrink','draw.setShrink')
-def shrink(onoff,factor=None):
-    return setShrink(onoff,factor)
+@utils.deprecated_by('draw.shrink', 'draw.setShrink')
+def shrink(onoff, factor=None):
+    return setShrink(onoff, factor)
 
 
 ###########################################################################
 # Make _I, _G, _H, _T be included when doing 'from gui.draw import *'
 #
 
-__all__ = [ n for n in list(globals().keys()) if not n.startswith('_')] + ['_I', '_G', '_H', '_T' ]
+__all__ = [n for n in list(globals().keys()) if not n.startswith('_')] + ['_I', '_G', '_H', '_T']
 
 ## End

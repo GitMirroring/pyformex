@@ -40,7 +40,7 @@ from pyformex.plugins.imagearray import *
 
 def changeColorDirect(i):
     """Change the displayed color by directly changing color attribute."""
-    global FA,model
+    global FA, model
     F = FA.object
     color = F.getField('color_%s' % i)
     if model == 'Quads':
@@ -58,7 +58,7 @@ def setFrame(item):
 
 
 def run():
-    global width,height,FA,dia,dotsize,model
+    global width, height, FA, dia, dotsize, model
     clear()
     smooth()
     lights(False)
@@ -72,19 +72,19 @@ def run():
         warning("Could not load image '%s'" % fn)
         return
     nx, ny = im.width(), im.height()
-    print("Image size: %s x %s" % (nx,ny))
+    print("Image size: %s x %s" % (nx, ny))
     ntot = nx*ny
     print("Total cells = %s" % ntot)
 
     # Create a 2D grid of nx*ny elements
-    res = askItems([_I('model',itemtype='hradio',choices=['Dots','Quads'])])
+    res = askItems([_I('model', itemtype='hradio', choices=['Dots', 'Quads'])])
     model = res['model']
     dotsize = 3
     if model == 'Dots':
         base = '1:0'
     else:
         base = '4:0123'
-    F = Formex(base).replicm((nx,ny)).toMesh()
+    F = Formex(base).replicm((nx, ny)).toMesh()
 
 
     # Draw the image
@@ -105,16 +105,16 @@ def run():
     # The color fields consist of the original image with one of
     # the standard colors mixed in.
     nframes = 10
-    mix = [ 0.7, 0.3 ]
+    mix = [0.7, 0.3]
     for i in range(nframes):
         fld = mix[0] * color + mix[1] * pf.canvas.settings.colormap[i]
         #fldtype = 'node' if model == 'Dots' else 'elemc'
         fldtype = 'elemc'
-        F.addField(fldtype,fld,'color_%s' % i)
+        F.addField(fldtype, fld, 'color_%s' % i)
 
     frame = 0
     dia = Dialog([
-        _I('frame',frame,itemtype='slider',min=0,max=nframes-1,ticks=1,func=setFrame,tooltip="Move the slider to see one of the color fields displayed on the original Actor"),
+        _I('frame', frame, itemtype='slider', min=0, max=nframes-1, ticks=1, func=setFrame, tooltip="Move the slider to see one of the color fields displayed on the original Actor"),
         ])
     dia.show()
     dia.setMinimumWidth(500)

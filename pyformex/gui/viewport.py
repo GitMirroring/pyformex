@@ -51,7 +51,7 @@ from pyformex.gui import (
 from pyformex.collection import Collection
 from pyformex.config import Config
 from pyformex.coords import Coords
-from pyformex.arraytools import isInt,unitVector,stuur,checkInt
+from pyformex.arraytools import isInt, unitVector, stuur, checkInt
 from pyformex.gui.signals import *
 
 
@@ -59,11 +59,11 @@ from pyformex.gui.signals import *
 # We could do this with the general functions of coords.py,
 # but that would be overkill for this simple 2D vectors
 
-def dotpr (v, w):
+def dotpr(v, w):
     """Return the dot product of vectors v and w"""
     return v[0]*w[0] + v[1]*w[1]
 
-def length (v):
+def length(v):
     """Return the length of the vector v"""
     return math.sqrt(dotpr(v, v))
 
@@ -113,7 +113,7 @@ def modifierName(mod):
         return 'UNKNOWN'
 
 # mouse modifiers used during picking actions
-_PICK_MOVE = [ modifierFlag(i) for i in pf.cfg['gui/mouse_mod_move'] ]
+_PICK_MOVE = [modifierFlag(i) for i in pf.cfg['gui/mouse_mod_move']]
 _PICK_SET = modifierFlag(pf.cfg['gui/mouse_mod_set'])
 _PICK_ADD = modifierFlag(pf.cfg['gui/mouse_mod_add'])
 _PICK_REMOVE = modifierFlag(pf.cfg['gui/mouse_mod_remove'])
@@ -172,7 +172,7 @@ def OpenGLFormat(fmt=None):
     if fmt is None:
         fmt = opengl_format
     flags = fmt.openGLVersionFlags()
-    s = [ "OpenGL Format",
+    s = ["OpenGL Format",
           "OpenGL: %s" % fmt.hasOpenGL(),
           "OpenGl Version: %s.%s (%x)" % (fmt.majorVersion(), fmt.minorVersion(), int(flags)),
           "OpenGLOverlays: %s" % fmt.hasOpenGLOverlays(),
@@ -200,8 +200,8 @@ def OpenGLSupportedVersions(flags):
     version and v is True or False.
     """
     flag = QtOpenGL.QGLFormat.OpenGLVersionFlag
-    keys = [ k for k in dir(flag) if k.startswith('OpenGL') and not k.endswith('None')]
-    return [ (k, bool(int(flags) & int(getattr(flag, k)))) for k in keys ]
+    keys = [k for k in dir(flag) if k.startswith('OpenGL') and not k.endswith('None')]
+    return [(k, bool(int(flags) & int(getattr(flag, k)))) for k in keys]
 
 
 def OpenGLVersions(fmt=None):
@@ -209,7 +209,7 @@ def OpenGLVersions(fmt=None):
     if fmt is None:
         fmt = opengl_format
     flags = fmt.openGLVersionFlags()
-    s = [ "Supported OpenGL versions:" ]
+    s = ["Supported OpenGL versions:"]
     for k, v in OpenGLSupportedVersions(flags):
         s.append("  %s: %s" % (k, v))
     return '\n'.join(s)
@@ -285,7 +285,7 @@ class CursorShapeHandler(object):
     """A class for handling the mouse cursor shape on the Canvas.
 
     """
-    cursor_shape = { 'default': QtCore.Qt.ArrowCursor,
+    cursor_shape = {'default': QtCore.Qt.ArrowCursor,
                      'pick': QtCore.Qt.CrossCursor,
                      'busy': QtCore.Qt.BusyCursor,
                      }
@@ -303,7 +303,7 @@ class CursorShapeHandler(object):
 
     def setCursorShapeFromFunc(self, func):
         """Set the cursor shape to shape"""
-        if func in [ self.mouse_rectangle, self.mouse_pick ]:
+        if func in [self.mouse_rectangle, self.mouse_pick]:
             shape = 'pick'
         else:
             shape = 'default'
@@ -314,7 +314,7 @@ class CanvasMouseHandler(object):
     """A class for handling the mouse events on the Canvas.
 
     """
-    def setMouse(self,button,func,mod=NONE):
+    def setMouse(self, button, func, mod=NONE):
         pf.debug(button, mod, pf.DEBUG.MOUSE)
         self.mousefncsaved[mod][button].append(self.mousefnc[mod][button])
         self.mousefnc[mod][button] = func
@@ -323,7 +323,7 @@ class CanvasMouseHandler(object):
         pf.debug("MOUSE SAVED %s" % self.mousefncsaved[mod][button], pf.DEBUG.MOUSE)
 
 
-    def resetMouse(self,button,mod=NONE):
+    def resetMouse(self, button, mod=NONE):
         pf.debug("MOUSE SAVED %s" % self.mousefncsaved[mod][button], pf.DEBUG.MOUSE)
         try:
             func = self.mousefncsaved[mod][button].pop()
@@ -360,13 +360,13 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
     positional arguments are passed to the QtOpenGL.QGLWidget constructor,
     while the keyword arguments are passed to the canvas.Canvas constructor.
     """
-    cursor_shape = { 'default': QtCore.Qt.ArrowCursor,
+    cursor_shape = {'default': QtCore.Qt.ArrowCursor,
                      'pick': QtCore.Qt.CrossCursor,
                      'draw': QtCore.Qt.CrossCursor,
                      'busy': QtCore.Qt.BusyCursor,
                      }
 
-    selection_filters = [ 'none', 'single', 'closest', 'connected', 'closest-connected' ]
+    selection_filters = ['none', 'single', 'closest', 'connected', 'closest-connected']
 
     # private signal class
     class Communicate(QtCore.QObject):
@@ -374,11 +374,11 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         DONE   = Signal()
 
 
-    def __init__(self,*args,**kargs):
+    def __init__(self, *args, **kargs):
         """Initialize an empty canvas."""
-        QtOpenGL.QGLWidget.__init__(self,*args)
+        QtOpenGL.QGLWidget.__init__(self, *args)
         if pf.options.debuglevel & pf.DEBUG.OPENGL:
-            pf.debug("QtCanvas.__init__:\n"+OpenGLFormat(self.format()),pf.DEBUG.OPENGL)
+            pf.debug("QtCanvas.__init__:\n"+OpenGLFormat(self.format()), pf.DEBUG.OPENGL)
             # TODO: In case of multisample, report the number of samples here
 
         # Define our private signals
@@ -389,7 +389,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         self.setMinimumSize(32, 32)
         self.setSizePolicy(QtWidgets.QSizePolicy.MinimumExpanding, QtWidgets.QSizePolicy.MinimumExpanding)
         self.setFocusPolicy(QtCore.Qt.StrongFocus)
-        canvas.Canvas.__init__(self,**kargs)
+        canvas.Canvas.__init__(self, **kargs)
         self.setCursorShape('default')
         self.button = None
         self.mod = NONE
@@ -465,13 +465,13 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
         """
         if width <= 0 or height <= 0:
-            wc,hc = self.getSize()
+            wc, hc = self.getSize()
             if height > 0:
                 width = round(float(height)/hc*wc)
             elif width > 0:
                 height = round(float(width)/wc*hc)
             else:
-                width,height = wc,hc
+                width, height = wc, hc
         return width, height
 
 
@@ -496,7 +496,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         self.resize(width, height)
 
 
-    def image(self,w=-1,h=-1,remove_alpha=True):
+    def image(self, w=-1, h=-1, remove_alpha=True):
         """Return the current OpenGL rendering in an image format.
 
         Parameters
@@ -528,25 +528,25 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         """
         if remove_alpha:
             from pyformex.plugins.imagearray import removeAlpha
-            return removeAlpha(self.image(w,h,False))
+            return removeAlpha(self.image(w, h, False))
 
         self.makeCurrent()
-        wc,hc = pf.canvas.getSize()
-        w,h = self.saneSize(w,h)
-        vcanvas = QtOpenGL.QGLFramebufferObject(w,h)
+        wc, hc = pf.canvas.getSize()
+        w, h = self.saneSize(w, h)
+        vcanvas = QtOpenGL.QGLFramebufferObject(w, h)
         vcanvas.bind()
-        self.resize(w,h)
+        self.resize(w, h)
         self.display()
         GL.glFlush()
         qim = vcanvas.toImage()
         vcanvas.release()
-        self.resize(wc,hc)
+        self.resize(wc, hc)
         GL.glFlush()
         del vcanvas
         return qim
 
 
-    def rgb(self,w=-1,h=-1,remove_alpha=True):
+    def rgb(self, w=-1, h=-1, remove_alpha=True):
         """Return the current OpenGL rendering in an array format.
 
         Parameters
@@ -574,14 +574,14 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         image: return the current rendering as an image
         """
         from pyformex.plugins.imagearray import qimage2numpy
-        qim = self.image(w,h,False)
+        qim = self.image(w, h, False)
         ar, cm = qimage2numpy(qim)
         if remove_alpha:
-            ar = ar [...,:3]
+            ar = ar[..., :3]
         return ar
 
 
-    def outline(self, size=(0,0), profile='luminance', level=0.5, bgcolor=None, nproc=None):
+    def outline(self, size=(0, 0), profile='luminance', level=0.5, bgcolor=None, nproc=None):
         """Return the outline of the current rendering
 
         Parameters:
@@ -608,8 +608,8 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         from pyformex.formex import Formex
         from pyformex.opengl.colors import luminance, RGBcolor
         self.camera.lock()
-        w,h = self.saneSize(*size)
-        data = self.rgb(w,h)
+        w, h = self.saneSize(*size)
+        data = self.rgb(w, h)
         shape = data.shape[:2]
 
         if bgcolor:
@@ -617,11 +617,11 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
             print("bgcolor = %s" % (bgcolor,))
             bg = (data==bgcolor).all(axis=-1)
             print(bg)
-            data = luminance(data.reshape(-1,3)).reshape(shape) + 0.5
+            data = luminance(data.reshape(-1, 3)).reshape(shape) + 0.5
             data[bg] = -0.5
 
         else:
-            data = luminance(data.reshape(-1,3)).reshape(shape)
+            data = luminance(data.reshape(-1, 3)).reshape(shape)
 
         #print(data[:2,:2])
         rng = data.max() - data.min()
@@ -632,17 +632,17 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         # NOTE: the + [0.5,0.5] should be checked and then be
         #       moved inside the isoline function!
         #
-        seg = isoline(data,data.min()+level*rng,nproc=nproc) + [0.5,0.5]
+        seg = isoline(data, data.min()+level*rng, nproc=nproc) + [0.5, 0.5]
         if size is not None:
-            wc,hc = pf.canvas.getSize()
+            wc, hc = pf.canvas.getSize()
             sx = float(wc)/w
             sy = float(hc)/h
             #print("Post scaling %s,%s" % (sx,sy))
-            seg[...,0] *= sx
-            seg[...,1] *= sy
-        X = Coords(seg).trl([0.,0.,ctr[0][2]])
+            seg[..., 0] *= sx
+            seg[..., 1] *= sy
+        X = Coords(seg).trl([0., 0., ctr[0][2]])
         shape = X.shape
-        X = self.camera.unproject(X.reshape(-1,3)).reshape(shape)
+        X = self.camera.unproject(X.reshape(-1, 3)).reshape(shape)
         self.camera.unlock()
         F = Formex(X)
         F.attrib(axis=axis)
@@ -663,7 +663,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
     def setCursorShapeFromFunc(self, func):
         """Set the cursor shape to shape"""
-        if func in [ self.mouse_rectangle, self.mouse_pick ]:
+        if func in [self.mouse_rectangle, self.mouse_pick]:
             shape = 'pick'
         elif func == self.mouse_draw:
             shape = 'draw'
@@ -672,7 +672,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         self.setCursorShape(shape)
 
 
-    def setMouse(self,button,func,mod=NONE):
+    def setMouse(self, button, func, mod=NONE):
         pf.debug("setMouse %s %s %s" % (button, mod, func), pf.DEBUG.MOUSE)
         self.mousefncsaved[mod][button].append(self.mousefnc[mod][button])
         self.mousefnc[mod][button] = func
@@ -681,7 +681,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         #print self.mousefnc
 
 
-    def resetMouse(self,button,mod=NONE):
+    def resetMouse(self, button, mod=NONE):
         pf.debug("resetMouse %s %s" % (button, mod), pf.DEBUG.MOUSE)
         try:
             func = self.mousefncsaved[mod][button].pop()
@@ -711,7 +711,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         return self.rectangle
 
 
-    def start_rectangle(self,func=None):
+    def start_rectangle(self, func=None):
         self.rectangle = None
         self.rectangle_func = func
         self.setMouse(LEFT, self.mouse_rectangle)
@@ -771,7 +771,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
             y0 = min(self.statey, y)
             x1 = max(self.statex, x)
             y1 = max(self.statey, y)
-            self.rectangle = x0,y0,x1,y1
+            self.rectangle = x0, y0, x1, y1
             self.finish_rectangle()
 
 ####################### INTERACTIVE PICKING ############################
@@ -838,7 +838,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         pf.debug("FINISH SELECTION DONE", pf.DEBUG.GUI)
 
 
-    def accept_selection(self,clear=False):
+    def accept_selection(self, clear=False):
         """Accept or cancel an interactive picking mode.
 
         If clear == True, the current selection is cleared.
@@ -856,13 +856,13 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         self.accept_selection(clear=True)
 
 
-    def emit_events(self,events):
+    def emit_events(self, events):
         logging.info("sending events %s" % events)
         for event in events:
-            pf.app.sendEvent(self,event)
+            pf.app.sendEvent(self, event)
 
 
-    def pick(self,mode='actor',oneshot=False,func=None,filter=None,pickable=None,_rect=None):
+    def pick(self, mode='actor', oneshot=False, func=None, filter=None, pickable=None, _rect=None):
         """Interactively pick objects from the viewport.
 
         - `mode`: defines what to pick : one of
@@ -960,12 +960,12 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         return self.selection
 
 
-    def pickNumbers(self,*args,**kargs):
+    def pickNumbers(self, *args, **kargs):
         """Go into number picking mode and return the selection."""
-        return self.pick('numbers',*args,**kargs)
+        return self.pick('numbers', *args, **kargs)
 
 
-    def mouse_rect_pick_events(self,rect=None):
+    def mouse_rect_pick_events(self, rect=None):
         """Create the events for a mouse rectangle pick.
 
         Parameters
@@ -993,21 +993,21 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
         """
         if rect is None:
-            x0,y0 = 0,0
-            x1,y1 = self.getSize()
+            x0, y0 = 0, 0
+            x1, y1 = self.getSize()
         else:
-            x0,y0,x1,y1 = rect
-        event1 = QtGui.QMouseEvent(QtCore.QEvent.MouseButtonPress,QtCore.QPoint(x0,y0),QtCore.Qt.LeftButton,QtCore.Qt.LeftButton,QtCore.Qt.NoModifier)
-        event2 = QtGui.QMouseEvent(QtCore.QEvent.MouseMove,QtCore.QPoint(x1,y1),QtCore.Qt.NoButton,QtCore.Qt.LeftButton,QtCore.Qt.NoModifier)
-        event3 = QtGui.QMouseEvent(QtCore.QEvent.MouseButtonRelease,QtCore.QPoint(x1,y1),QtCore.Qt.LeftButton,QtCore.Qt.NoButton,QtCore.Qt.NoModifier)
-        event4 = QtGui.QMouseEvent(QtCore.QEvent.MouseButtonPress,QtCore.QPoint(x1,y1),QtCore.Qt.RightButton,QtCore.Qt.RightButton,QtCore.Qt.NoModifier)
-        event5 = QtGui.QMouseEvent(QtCore.QEvent.MouseButtonRelease,QtCore.QPoint(x1,y1),QtCore.Qt.RightButton,QtCore.Qt.NoButton,QtCore.Qt.NoModifier)
-        return [ [event1, event2, event3], [event4, event5] ]
+            x0, y0, x1, y1 = rect
+        event1 = QtGui.QMouseEvent(QtCore.QEvent.MouseButtonPress, QtCore.QPoint(x0, y0), QtCore.Qt.LeftButton, QtCore.Qt.LeftButton, QtCore.Qt.NoModifier)
+        event2 = QtGui.QMouseEvent(QtCore.QEvent.MouseMove, QtCore.QPoint(x1, y1), QtCore.Qt.NoButton, QtCore.Qt.LeftButton, QtCore.Qt.NoModifier)
+        event3 = QtGui.QMouseEvent(QtCore.QEvent.MouseButtonRelease, QtCore.QPoint(x1, y1), QtCore.Qt.LeftButton, QtCore.Qt.NoButton, QtCore.Qt.NoModifier)
+        event4 = QtGui.QMouseEvent(QtCore.QEvent.MouseButtonPress, QtCore.QPoint(x1, y1), QtCore.Qt.RightButton, QtCore.Qt.RightButton, QtCore.Qt.NoModifier)
+        event5 = QtGui.QMouseEvent(QtCore.QEvent.MouseButtonRelease, QtCore.QPoint(x1, y1), QtCore.Qt.RightButton, QtCore.Qt.NoButton, QtCore.Qt.NoModifier)
+        return [[event1, event2, event3], [event4, event5]]
 
 
 #################### Interactive drawing ####################################
 
-    def idraw(self,mode='point',npoints=-1,zplane=0.,func=None,coords=None,preview=False):
+    def idraw(self, mode='point', npoints=-1, zplane=0., func=None, coords=None, preview=False):
         """Interactively draw on the canvas.
 
         This function allows the user to interactively create points in 3D
@@ -1085,7 +1085,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         self.CANCEL.disconnect(self.cancel_draw)
         self.drawmode = None
 
-    def accept_draw(self,clear=False):
+    def accept_draw(self, clear=False):
         """Cancel an interactive drawing mode.
 
         If clear == True, the current drawing is cleared.
@@ -1138,7 +1138,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 ##########################################################################
  # line drawing mode #
 
-    def drawLinesInter(self,mode='line',oneshot=False,func=None):
+    def drawLinesInter(self, mode='line', oneshot=False, func=None):
         """Interactively draw lines on the canvas.
 
         - oneshot: if True, the function returns as soon as the user ends
@@ -1158,7 +1158,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         while not self.drawing_canceled:
             self.wait_drawing()
             if not self.drawing_canceled:
-                if self.edit_mode: # an edit mode from the edit combo was clicked
+                if self.edit_mode:  # an edit mode from the edit combo was clicked
                     if self.edit_mode == 'undo' and self.drawing.size != 0:
                         self.drawing = delete(self.drawing, -1, 0)
                     elif self.edit_mode == 'clear':
@@ -1167,7 +1167,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
                         line = asarray([self.drawing[-1, -1], self.drawing[0, 0]])
                         self.drawing = append(self.drawing, line.reshape(-1, 2, 2), 0)
                     self.edit_mode = None
-                else: # a line was drawn interactively
+                else:  # a line was drawn interactively
                     self.drawing = append(self.drawing, self.drawn.reshape(-1, 2, 2), 0)
                 if func:
                     func(self.drawing)
@@ -1210,7 +1210,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         self.CANCEL.disconnect(self.cancel_drawing)
         self.drawing_mode = None
 
-    def accept_drawing(self,clear=False):
+    def accept_drawing(self, clear=False):
         """Cancel an interactive drawing mode.
 
         If clear == True, the current drawing is cleared.
@@ -1277,7 +1277,8 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         """
         if action == PRESS:
             w, h = self.getSize()
-            self.state = [self.statex-w/2, self.statey-h/2 ]
+            self.state = [self.statex-w/2, self.statey-h/2]
+            self.stated = length(self.state) < 0.35 * length([w, h])
 
         elif action == MOVE:
             w, h = self.getSize()
@@ -1286,25 +1287,26 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
             # but only if initial vector is big enough
             x0 = self.state        # initial vector
             d = length(x0)
+            x1 = [x-w/2, y-h/2]     # new vector
             if d > h/8:
-                x1 = [x-w/2, y-h/2]     # new vector
                 a0 = math.atan2(x0[0], x0[1])
                 a1 = math.atan2(x1[0], x1[1])
                 an = (a1-a0) / math.pi * 180
                 ds = stuur(d, [-h/4, h/8, h/4], [-1, 0, 1], 2)
                 twist = - an*ds
                 self.camera.rotate(twist, 0., 0., 1.)
-                self.state = x1
+            self.state = x1
             # radial movement rotates around vector in lens plane
             x0 = [self.statex-w/2, self.statey-h/2]    # initial vector
             if x0 == [0., 0.]:
                 x0 = [1., 0.]
             dx = [x-self.statex, y-self.statey]        # movement
             b = projection(dx, x0)
-            if abs(b) > 5:
-                val = stuur(b, [-2*h, 0, 2*h], [-180, 0, +180], 1)
-                rot =  [ abs(val), -dx[1], dx[0], 0 ]
-                self.camera.rotate(*rot)
+            if abs(b) > 5:  # only process when the movement is large enough
+                if self.stated:  # mouse action did not start in the corners
+                    val = stuur(b, [-2*h, 0, 2*h], [-180, 0, +180], 1)
+                    rot =  [abs(val), -dx[1], dx[0], 0]
+                    self.camera.rotate(*rot)
                 self.statex, self.statey = (x, y)
             self.update()
 
@@ -1481,7 +1483,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
     @classmethod
     def has_modifier(clas, e, mod):
-        return ( e.modifiers() & mod ) == mod
+        return (e.modifiers() & mod) == mod
 
     def mousePressEvent(self, e):
         """Process a mouse press event."""
@@ -1528,7 +1530,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
     # This is used to break out of a wait status.
     # Events not handled here could also be handled by the toplevel
     # event handler.
-    def keyPressEvent (self, e):
+    def keyPressEvent(self, e):
         # Make the clicked viewport the current one
         pf.GUI.signals.WAKEUP.emit()
         if e.key() == ESC:
@@ -1550,7 +1552,7 @@ class MultiCanvas(QtWidgets.QGridLayout):
     The MultiCanvas implements a central QT widget containing one or more
     QtCanvas widgets.
     """
-    def __init__(self,parent=None):
+    def __init__(self, parent=None):
         """Initialize the multicanvas."""
         QtWidgets.QGridLayout.__init__(self)
         self.setContentsMargins(0, 0, 0, 0)
@@ -1565,7 +1567,7 @@ class MultiCanvas(QtWidgets.QGridLayout):
         self.parent = parent
 
 
-    def changeLayout(self,nvps=None,ncols=None,nrows=None,pos=None,rstretch=None,cstretch=None):
+    def changeLayout(self, nvps=None, ncols=None, nrows=None, pos=None, rstretch=None, cstretch=None):
         """Change the lay-out of the viewports on the OpenGL widget.
 
         nvps: number of viewports
@@ -1621,7 +1623,7 @@ class MultiCanvas(QtWidgets.QGridLayout):
             self.showWidget(w)
 
 
-    def newView(self,shared=True,settings=None):
+    def newView(self, shared=True, settings=None):
         """Create a new viewport.
 
         If shared is True, and the MultiCanvas already has one or more
@@ -1640,7 +1642,7 @@ class MultiCanvas(QtWidgets.QGridLayout):
 
         Returns the created viewport, which is an instance of QtCanvas.
         """
-        if not isinstance(shared,QtCanvas):
+        if not isinstance(shared, QtCanvas):
             if shared and len(self.all) > 0:
                 shared = self.all[0]
             else:
@@ -1656,7 +1658,7 @@ class MultiCanvas(QtWidgets.QGridLayout):
         pf.debug("Create new viewport with settings:\n%s"%settings, pf.DEBUG.CANVAS)
         ##
         ## BEWARE: shared should be positional, settings should be keyword !
-        canv = QtCanvas  (self.parent, shared, settings=settings)
+        canv = QtCanvas(self.parent, shared, settings=settings)
         #print(canv.settings)
         return(canv)
 
@@ -1784,8 +1786,8 @@ Viewport %s;  Current:%s;  Settings:
     def link(self, vp, to):
         """Link viewport vp to to"""
         nvps = len(self.all)
-        vp = checkInt(vp,0,nvps-1)
-        to = checkInt(to,0,nvps-1)
+        vp = checkInt(vp, 0, nvps-1)
+        to = checkInt(to, 0, nvps-1)
         # resolve links
         while to != vp and to in self.links:
             to = self.links[to]
@@ -1825,12 +1827,12 @@ Viewport %s;  Current:%s;  Settings:
             C['ncols'] = self.ncols
         else:
             C['nrows'] = self.ncols
-        for i,vp in enumerate(self.all):
+        for i, vp in enumerate(self.all):
             Ci = dict2Config(vp.settings)
             Ci['rendermode'] = vp.rendermode
-            C.update(Ci,name='canvas%s'%i)
+            C.update(Ci, name='canvas%s'%i)
             Ci = dict2Config(vp.camera.settings)
-            C.update(Ci,name='camera%s'%i)
+            C.update(Ci, name='camera%s'%i)
 
         # GUI settings:
         #C['canvas_size'] = pf.canvas.getSize()
@@ -1839,22 +1841,22 @@ Viewport %s;  Current:%s;  Settings:
         return C
 
 
-    def save(self,filename):
+    def save(self, filename):
         """Save the canvas settings to file
 
         Currently only works on single viewport.
         """
         C = self.config()
-        C.write(filename,header="#Canvas settings saved from pyFormex\n",trailer="#End\n")
+        C.write(filename, header="#Canvas settings saved from pyFormex\n", trailer="#End\n")
 
 
-    def loadConfig(self,config):
+    def loadConfig(self, config):
         """Reset the viewports size, layout and cameras from a Config dict"""
-        d = utils.selectDict(config,['nvps','ncols','nrows'],remove=True)
-        size = config.pop('gui_size',None)
+        d = utils.selectDict(config, ['nvps', 'ncols', 'nrows'], remove=True)
+        size = config.pop('gui_size', None)
         if size:
             pf.GUI.resize(*size)
-        size = config.pop('central_size',None)
+        size = config.pop('central_size', None)
         if size:
             pf.GUI.central.resize(*size)
         self.changeLayout(**d)
@@ -1863,7 +1865,7 @@ Viewport %s;  Current:%s;  Settings:
         #     pf.canvas.changeSize(*size)
         for i in range(len(self.all)):
             Ci = config['canvas%s'%i]
-            mode = Ci.pop('rendermode',None)
+            mode = Ci.pop('rendermode', None)
             canvas = self.all[i]
             canvas.settings.update(Ci)
             if mode:
@@ -1871,14 +1873,14 @@ Viewport %s;  Current:%s;  Settings:
             Ci = config['camera%s'%i]
             canvas.camera.loadConfig(Ci)
 
-        current = config.pop('current',None)
+        current = config.pop('current', None)
         if current:
             self.setCurrent(current)
 
         self.update()
 
 
-    def load(self,filename):
+    def load(self, filename):
         """Load the canvas settings from file"""
         try:
             C = Config(filename)

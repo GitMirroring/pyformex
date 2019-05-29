@@ -51,7 +51,7 @@ def run():
     angle = 360./m
     # circulize sector
     D = T.scale(u).circulize(m)
-    D = D.mapd(2, lambda d:sqrt(r**2-d**2), [0, 0, 0], [0, 1])
+    D = D.mapd(2, lambda d: sqrt(r**2-d**2), [0, 0, 0], [0, 1])
     dome1=D.rosette(m, angle)
     clear()
     draw(dome1)
@@ -63,7 +63,7 @@ def run():
     D = T.shear(0, 1, 0.5).scale([1, a, 1])
     #D = T.replic2(n,n,1,a,0,1,0.5,-1)
     D = D.scale(u).circulize(m)
-    D = D.mapd(2, lambda d:sqrt(r**2-d**2), [0, 0, 0], [0, 1])
+    D = D.mapd(2, lambda d: sqrt(r**2-d**2), [0, 0, 0], [0, 1])
     dome2=D.rosette(m, angle)
 
     clear()
@@ -77,7 +77,7 @@ def run():
     D = T.replic2(n, n, 1, a, 0, 1, a, -1)
     # circulize sector
     D = D.scale(u).circulize(m)
-    D = D.mapd(2, lambda d:sqrt(r**2-d**2), [0, 0, 0], [0, 1])
+    D = D.mapd(2, lambda d: sqrt(r**2-d**2), [0, 0, 0], [0, 1])
     dome3=D.rosette(m, angle)
 
     clear()
@@ -89,7 +89,7 @@ def run():
     T = Formex('l:127', 3)
     D = T.replic2(n, n, 1, 1, 0, 1, 1, -1)
     D = D.scale(u).circulize1()
-    D = D.mapd(2, lambda d:sqrt(r**2-d**2), [0, 0, 0], [0, 1])
+    D = D.mapd(2, lambda d: sqrt(r**2-d**2), [0, 0, 0], [0, 1])
     dome4=D.rosette(m, angle)
 
     clear()

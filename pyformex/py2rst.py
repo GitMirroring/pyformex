@@ -43,8 +43,6 @@ from pyformex.utils import underlineHeader
 
 import inspect
 
-
-
 ############# Output formatting ##########################
 
 
@@ -52,9 +50,9 @@ def debug(s):
     sys.__stderr__.write(s)
 
 
-def indent(s,n):
+def indent(s, n):
     """Indent all lines of a multinline string with n blanks."""
-    return '\n'.join([ ' '*n + si for si in s.split('\n') ])
+    return '\n'.join([' ' * n + si for si in s.split('\n')])
 
 
 def split_doc(docstring):
@@ -65,28 +63,29 @@ def split_doc(docstring):
             longdoc = '\n'.join(s[2:])
         else:
             longdoc = ''
-        return shortdoc.strip('"'),longdoc.strip('"')
+        return shortdoc.strip('"'), longdoc.strip('"')
     except:
-        return '',''
+        return '', ''
 
 
 def sanitize(s):
     """Sanitize a string for LaTeX."""
     for c in '#&%':
-        s = s.replace('\\'+c,c)
-        s = s.replace(c,'\\'+c)
+        s = s.replace('\\' + c, c)
+        s = s.replace(c, '\\' + c)
     ## for c in '{}':
     ##     s = s.replace('\\'+c,c)
     ##     s = s.replace(c,'\\'+c)
     return s
 
 
-
 out = ''
+
 
 def ship_start():
     global out
     out = ''
+
 
 def ship(s):
     global out
@@ -96,11 +95,13 @@ def ship(s):
 
 def debug(s):
     if _debug:
-        ship('.. DEBUG:'+str(s))
+        ship('.. DEBUG:' + str(s))
 
-def ship_module(name,docstring):
-    shortdoc,longdoc = split_doc(docstring)
-    ship("""..  -*- rst -*-
+
+def ship_module(name, docstring):
+    shortdoc, longdoc = split_doc(docstring)
+    ship(
+        """..  -*- rst -*-
 .. pyformex reference manual --- %s
 .. CREATED WITH pyformex --docmodule: DO NOT EDIT
 
@@ -114,41 +115,59 @@ def ship_module(name,docstring):
 %s
 
 .. automodule:: %s
-   :synopsis: %s""" % (name,name,name,shortdoc,'='*(12+len(name)+len(shortdoc)),name,shortdoc))
+   :synopsis: %s""" % (
+            name, name, name, shortdoc, '=' * (12 + len(name) + len(shortdoc)),
+            name, shortdoc
+        )
+    )
+
 
 def ship_end():
-    ship("""
+    ship(
+        """
 
 .. moduleauthor:: pyFormex project (http://pyformex.org)
 
 .. End
-""")
+"""
+    )
 
 
 def ship_functions(members=[]):
     if members:
         ship("""   :members: %s""" % (','.join(members)))
 
-def ship_class(name,members=[],special=[],exclude=[]):
-    ship("""
+
+def ship_class(name, members=[], special=[], exclude=[]):
+    ship(
+        """
    .. autoclass:: %s
-      :members: %s""" % (name,','.join(members)))
+      :members: %s""" % (name, ','.join(members))
+    )
     if special:
         ship("      :special-members: %s" % ','.join(special))
     if exclude:
         ship("      :exclude-members: %s" % ','.join(exclude))
 
+
 def ship_attribute(name):
     ship("   .. autodata:: %s" % name)
 
-def ship_section_init(secname,modname):
-    ship(indent('\n'+underlineHeader("%s defined in module %s" % (secname,modname),'~')+'\n',3))
+
+def ship_section_init(secname, modname):
+    ship(
+        indent(
+            '\n' + underlineHeader(
+                "%s defined in module %s" % (secname, modname), '~'
+            ) + '\n', 3
+        )
+    )
 
 
 ############# Info selection ##########################
 
 
-def filter_local(name,fullname):
+def filter_local(name, fullname):
     """Filter definitions to include in doc
 
     We only include names defined in the module itself.
@@ -157,26 +176,34 @@ def filter_local(name,fullname):
 
 
 def filter_names(info):
-    return [ i for i in info if not i[0].startswith('_') ]
+    return [i for i in info if not i[0].startswith('_')]
+
 
 def filter_docstrings(info):
-    return [ i for i in info if not (i[1].__doc__ is None or i[1].__doc__.startswith('_')) ]
+    return [
+        i for i in info
+        if not (i[1].__doc__ is None or i[1].__doc__.startswith('_'))
+    ]
 
-def filter_module(info,modname):
-    return [ i for i in info if i[1].__module__ == modname]
+
+def filter_module(info, modname):
+    return [i for i in info if i[1].__module__ == modname]
+
 
 def function_key(i):
     obj = i[1]
     return obj.__code__.co_firstlineno
 
+
 def property_key(i):
     obj = i[1]
-    if hasattr(obj,'fget'):
+    if hasattr(obj, 'fget'):
         val = obj.fget.__code__.co_firstlineno
     else:
         val = 0
     #print("Property %s is at %s\n" % (i[0],val))
     return val
+
 
 def class_key(i):
     obj = i[1]
@@ -198,23 +225,23 @@ def check_declared_members(obj):
     _exclude_members_
     """
     try:
-        members = getattr(obj,'_members_')
+        members = getattr(obj, '_members_')
     except:
         members = []
     try:
-        special = getattr(obj,'_special_members_')
+        special = getattr(obj, '_special_members_')
     except:
         special = []
     try:
-        exclude = getattr(obj,'_exclude_members_')
+        exclude = getattr(obj, '_exclude_members_')
     except:
         exclude = []
     return members, special, exclude
 
 
-def do_class(name,obj):
+def do_class(name, obj):
     members, special, exclude = check_declared_members(obj)
-    ship_class(name,members=members,special=special,exclude=exclude)
+    ship_class(name, members=members, special=special, exclude=exclude)
     return
 
     # # get class attributes
@@ -241,14 +268,17 @@ def do_class(name,obj):
 
 def do_list(module):
     members = inspect.getmembers(module)
-    visible = [ m for m in members if not m[0].startswith('_') ]
+    visible = [m for m in members if not m[0].startswith('_')]
 
-    attributes = [ m for m in visible if not inspect.isclass(m[1]) and not inspect.isfunction(m[1]) ]
+    attributes = [
+        m for m in visible
+        if not inspect.isclass(m[1]) and not inspect.isfunction(m[1])
+    ]
     for m in attributes:
         print(m)
 
-    for name,obj in visible:
-        print("%s docstring: %s" % (name,inspect.getdoc(obj)))
+    for name, obj in visible:
+        print("%s docstring: %s" % (name, inspect.getdoc(obj)))
 
 
 def do_module(modname,):
@@ -261,56 +291,61 @@ def do_module(modname,):
     if modname.startswith('pyformex.'):
         fullname = modname
     else:
-        fullname = 'pyformex.'+modname
+        fullname = 'pyformex.' + modname
     module = __import__(fullname, fromlist=[None])
 
     members = inspect.getmembers(module)
-    visible = [ m for m in members if not m[0].startswith('_') ]
+    visible = [m for m in members if not m[0].startswith('_')]
 
     # Attributes #
     try:
-        attrnames = getattr(module,'_attributes_')
+        attrnames = getattr(module, '_attributes_')
     except:
         #attributes = [ m for m in visible if not inspect.isclass(m[1]) and not inspect.isfunction(m[1]) ]
         #attrnames = [ m[0] for m in attributes ]
         attrnames = []
 
     # Classes #
-    classes = [ c for c in inspect.getmembers(module,inspect.isclass) if filter_local(c[1],fullname) ]
+    classes = [
+        c for c in inspect.getmembers(module, inspect.isclass)
+        if filter_local(c[1], fullname)
+    ]
     classes = filter_names(classes)
     classes = filter_docstrings(classes)
-    classes = sorted(classes,key=class_key)
+    classes = sorted(classes, key=class_key)
 
     # Functions #
-    functions = [ c for c in inspect.getmembers(module,inspect.isfunction) if filter_local(c[1],fullname) ]
+    functions = [
+        c for c in inspect.getmembers(module, inspect.isfunction)
+        if filter_local(c[1], fullname)
+    ]
     functions = filter_names(functions)
     functions = filter_docstrings(functions)
-    functions = sorted(functions,key=function_key)
-    funcnames = [ f[0] for f in functions ]
+    functions = sorted(functions, key=function_key)
+    funcnames = [f[0] for f in functions]
 
     # Shipout
 
     ship_start()
-    ship_module(modname,module.__doc__)
+    ship_module(modname, module.__doc__)
     if funcnames:
         ship_functions(funcnames)
     if attrnames:
-        ship_section_init('Variables',modname)
+        ship_section_init('Variables', modname)
         for n in attrnames:
             ship_attribute(n)
     if classes:
         # If the module only contains 1 single class and nothing else,
         # omit the classes header
         if len(classes) > 1 or attrnames or funcnames:
-            ship_section_init('Classes',modname)
+            ship_section_init('Classes', modname)
         for c in classes:
             do_class(*c)
     if funcnames:
-        ship_section_init('Functions',modname)
+        ship_section_init('Functions', modname)
     ship_end()
 
     sys.__stdout__.write(out)
-
 
 
 # End

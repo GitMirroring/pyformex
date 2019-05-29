@@ -67,7 +67,7 @@ def toggle_preview(onoff=None):
     _preview = onoff
 
 
-def draw2D(mode='point',npoints=-1,zvalue=0.,zplane=None,func=None,coords=None,preview=None):
+def draw2D(mode='point', npoints=-1, zvalue=0., zplane=None, func=None, coords=None, preview=None):
     """Enter interactive drawing mode and return the 2D drawing.
 
     Drawing is done on a plane perpendicular to the camera axis, at a specified
@@ -96,7 +96,7 @@ def draw2D(mode='point',npoints=-1,zvalue=0.,zplane=None,func=None,coords=None,p
 
 obj_params = {}
 
-def drawnObject(points,mode='point'):
+def drawnObject(points, mode='point'):
     """Return the geometric object resulting from draw2D points"""
     minor = None
     if '_' in mode:
@@ -138,12 +138,12 @@ def highlightDrawing(points, mode):
     """
     from pyformex.opengl import actors
     pf.canvas.removeHighlight()
-    PA = draw(points,bbox='last')
+    PA = draw(points, bbox='last')
     if PA:
         PA.setHighlight()
     obj = drawnObject(points, mode=mode)
     if obj is not None:
-        OA = draw(obj,bbox='last')
+        OA = draw(obj, bbox='last')
         if OA:
             OA.setHighlight()
 
@@ -166,12 +166,12 @@ def highlightDrawing(points, mode):
     pf.canvas.update()
 
 
-def drawPoints2D(npoints=-1,zvalue=0.,coords=None):
+def drawPoints2D(npoints=-1, zvalue=0., coords=None):
     """Draw points in 2D on the xy-plane with given z-value"""
     return draw2D(mode='point', npoints=npoints, zvalue=zvalue, coords=coords)
 
 
-def drawObject2D(mode,npoints=-1,zvalue=0.,coords=None):
+def drawObject2D(mode, npoints=-1, zvalue=0., coords=None):
     """Draw a 2D opbject in the xy-plane with given z-value"""
     points = draw2D(mode, npoints=npoints, zvalue=zvalue, coords=coords)
     return drawnObject(points, mode=mode)
@@ -189,7 +189,7 @@ def selectObject(mode=None):
 
 the_zvalue = 0.
 
-def draw_object(mode,npoints=-1,zvalue=the_zvalue):
+def draw_object(mode, npoints=-1, zvalue=the_zvalue):
     print("z value = %s" % zvalue)
     points = draw2D(mode, npoints=-1, zvalue=zvalue)
     if points is None:
@@ -199,7 +199,7 @@ def draw_object(mode,npoints=-1,zvalue=the_zvalue):
     if obj is None:
         pf.canvas.removeHighlight()
         return
-    print("OBJECT IS %s:\n%s" % (mode,obj))
+    print("OBJECT IS %s:\n%s" % (mode, obj))
     res = askItems([
         _I('name', autoname[mode].peek(), text='Name for storing the object'),
         _I('color', 'blue', 'color', text='Color for the object'),
@@ -211,7 +211,7 @@ def draw_object(mode,npoints=-1,zvalue=the_zvalue):
     color = res['color']
     if name == autoname[mode].peek():
         next(autoname[mode])
-    export({name:obj})
+    export({name: obj})
     pf.canvas.removeHighlight()
     draw(points, color='black', nolight=True)
     if mode != 'point':
@@ -277,11 +277,11 @@ def split_curve():
     nr = k[-1][0]
     print("Selecting actor %s" % nr)
     actor = pf.canvas.actors[nr]
-    print("Actor",actor)
+    print("Actor", actor)
     name = objectName(actor)
     print("Enter a point to split %s" % name)
     c = actor.object
-    print("Object",c)
+    print("Object", c)
     cs = splitPolyLine(c)
     if len(cs) == 2:
         draw(cs[0], color='red')

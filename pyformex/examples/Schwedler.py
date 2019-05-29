@@ -49,10 +49,10 @@ def schwedler():
     nx=16   # number of modules in circumferential direction
     ny=8    # number of modules in meridional direction
     rd=100  # radius of the sphere cap
-    base=50 # slope of the dome at its base (= half angle of the sphere cap)
+    base=50  # slope of the dome at its base (= half angle of the sphere cap)
     top=5   # slope of the dome at its top opening (0 = no opening)
     a = ny*float(top)/(base-top)
-    e1 = Formex('l:54', [1, 3]) # diagonals and meridionals
+    e1 = Formex('l:54', [1, 3])  # diagonals and meridionals
     e2 = Formex('l:1', 0)      # horizontals
     f1 = e1.replicm((nx, ny))
     f2 = e2.replicm((nx, ny+1))
@@ -64,7 +64,7 @@ def run():
     clear()
     wireframe()
     g = schwedler()
-    h = g.selectProp([0, 3]) # only horizontals and meridionals
+    h = g.selectProp([0, 3])  # only horizontals and meridionals
     draw(align([g, h], '|0-'))
 
 if __name__ == '__draw__':

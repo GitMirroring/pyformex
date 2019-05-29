@@ -83,7 +83,7 @@ def configure():
         return [_I(k, pf.cfg[k]) for k in keylist]
 
     jobs_settings = [
-        _I('jobs/host', pf.cfg['jobs/host'], text="Host", tooltip="The host machine where your job input/output files are located.", choices=pf.cfg['jobs/hosts']), #,buttons=[('Add Host',addHost)]),
+        _I('jobs/host', pf.cfg['jobs/host'], text="Host", tooltip="The host machine where your job input/output files are located.", choices=pf.cfg['jobs/hosts']),  # ,buttons=[('Add Host',addHost)]),
         _I('jobs/inputdir', pf.cfg['jobs/inputdir'], text="Input directory"),
         _I('jobs/outputdir', pf.cfg['jobs/outputdir'], text="Output directory"),
         _I('_addhost_', '', text="New host", tooltip="To set a host name that is not yet in the list of hosts, you can simply fill it in here."),
@@ -112,7 +112,7 @@ def getRemoteDirs(host, userdir):
     if P.sta:
         dirs = []
     else:
-        dirs = [ j.strip('/') for j in P.out.split('\n') ]
+        dirs = [j.strip('/') for j in P.out.split('\n')]
     return dirs
 
 
@@ -136,7 +136,7 @@ def transferFiles(host, userdir, files, targetdir):
 
     files is a list of file names.
     """
-    files = [ '%s:%s/%s' % (host, userdir.rstrip('/'), f) for f in files ]
+    files = ['%s:%s/%s' % (host, userdir.rstrip('/'), f) for f in files]
     cmd = "scp %s %s" % (' '.join(files), targetdir)
     P = utils.command(cmd)
     return P.sta
@@ -185,13 +185,13 @@ def rsyncFiles(srcdir, tgtdir, include=['*'], exclude=[], exclude_first=False, r
     include = ' '.join(["--include '%s'" % i for i in include])
     exclude = ' '.join(["--exclude '%s'" % i for i in exclude])
     if exclude_first:
-        include,exclude = exclude,include
+        include, exclude = exclude, include
     cmd = "rsync -e '%s' --chmod=%s %s %s %s/ %s %s" % (rsh, chmod, include, exclude, srcdir, tgtdir, opts)
-    P = utils.command(cmd,shell=True)
+    P = utils.command(cmd, shell=True)
     return P
 
 
-def submitJob(srcdir,tgtdir,include=[],delete_old=True):
+def submitJob(srcdir, tgtdir, include=[], delete_old=True):
     """Submit a cluster job in srcdir to the tgtdir.
 
     This will copy the specified include files from srcdir to the tgtdir,
@@ -210,23 +210,23 @@ def submitJob(srcdir,tgtdir,include=[],delete_old=True):
 
     """
     if delete_old:
-        P = rsyncFiles(srcdir,tgtdir,include=[],exclude=['*'],exclude_first=True,opts=' -rv --delete --delete-excluded')
+        P = rsyncFiles(srcdir, tgtdir, include=[], exclude=['*'], exclude_first=True, opts=' -rv --delete --delete-excluded')
         if P.sta:
             pf.warning("Could not delete old files from request folder!")
 
     if include:
-        P = rsyncFiles(srcdir,tgtdir,include=include,exclude=['*'])
+        P = rsyncFiles(srcdir, tgtdir, include=include, exclude=['*'])
     else:
-        P = rsyncFiles(srcdir,tgtdir,exclude=['*.request'],include=include,exclude_first=True)
+        P = rsyncFiles(srcdir, tgtdir, exclude=['*.request'], include=include, exclude_first=True)
     if P.sta:
         print(P.out)
     else:
-        P = rsyncFiles(srcdir,tgtdir,include=['*.request'],exclude=['*'])
+        P = rsyncFiles(srcdir, tgtdir, include=['*.request'], exclude=['*'])
     if P.sta:
         pf.warning("Some error occurred during file transfer!")
 
 
-def remoteCommand(host=None,command=None):
+def remoteCommand(host=None, command=None):
     """Execute a remote command.
 
     host: the hostname where the command is executed
@@ -234,7 +234,7 @@ def remoteCommand(host=None,command=None):
     """
     if host is None or command is None:
         res = askItems(
-            [ _I('host', choices=['bumpfs', 'bumpfs2', '--other--']),
+            [_I('host', choices=['bumpfs', 'bumpfs2', '--other--']),
               _I('other', '', text='Other host name'),
               _I('command', 'hostname'),
               ],
@@ -253,7 +253,7 @@ def remoteCommand(host=None,command=None):
         return P.sta
 
 
-def runLocalProcessor(filename='',processor='abaqus'):
+def runLocalProcessor(filename='', processor='abaqus'):
     """Run a black box job locally.
 
     The black box job is a command run on an input file.
@@ -295,7 +295,7 @@ def submitToCluster(filename=None):
         add_all = jobname == dirname
         res = askItems([
             _I('jobname', jobname, text='Cluster job name/directory'),
-            _I('add_all', add_all, text='Include all the files in the input directory',tooltip='If unchecked, only the jobname.inp and jobname.request files comprise the job'),
+            _I('add_all', add_all, text='Include all the files in the input directory', tooltip='If unchecked, only the jobname.inp and jobname.request files comprise the job'),
             _I('ncpus', 4, text='Number of cpus', min=1, max=1024),
             _I('abqver', 'default', text='Abaqus Version', choices=pf.cfg['jobs/abqver']),
             _I('postabq', False, text='Run postabq on the results?'),
@@ -313,12 +313,12 @@ def submitToCluster(filename=None):
                 fil.write(reqtxt)
 
             srcdir = dirname
-            tgtdir = "%s:%s/%s" % (host, reqdir,jobname)
+            tgtdir = "%s:%s/%s" % (host, reqdir, jobname)
             if res['add_all']:
                 include = []
             else:
                 include = ['*.inp']
-            submitJob(srcdir,tgtdir,include=include)
+            submitJob(srcdir, tgtdir, include=include)
 
 
 def killClusterJob(jobname=None):
@@ -341,7 +341,7 @@ the_jobnames = None
 the_jobname = None
 
 
-def checkResultsOnServer(host=None,userdir=None):
+def checkResultsOnServer(host=None, userdir=None):
     """Get a list of job results from the cluster.
 
     Specify userdir='bumper/running' to get a list of running jobs.
@@ -349,7 +349,7 @@ def checkResultsOnServer(host=None,userdir=None):
     global the_host, the_userdir, the_jobnames
     if host is None or userdir is None:
         res = askItems(
-            [ _I('host', None, 'select', choices=['bumpfs', 'bumpfs2', 'other']),
+            [_I('host', None, 'select', choices=['bumpfs', 'bumpfs2', 'other']),
               _I('other', '', text='Other host name'),
               _I('status', None, 'select', choices=['results', 'running', 'custom']),
               _I('userdir', 'bumper/results/', text='Custom user directory'),
@@ -385,7 +385,7 @@ def changeTargetDir(field):
     return draw.askDirname(field.value())
 
 
-def getResultsFromServer(jobname=None,targetdir=None,ext=['.fil']):
+def getResultsFromServer(jobname=None, targetdir=None, ext=['.fil']):
     """Get results back from cluster."""
     global the_jobname
     print("getRESULTS")
@@ -420,10 +420,10 @@ def getResultsFromServer(jobname=None,targetdir=None,ext=['.fil']):
             if res['create subdir']:
                 targetdir = targetdir / jobname
                 mkdir(targetdir)
-            ext = [ e for e in ['.fil', '_post.py', '.odb'] if res[e] ]
-            res += [ e for e in res['other'] if e.startswith('.') ]
+            ext = [e for e in ['.fil', '_post.py', '.odb'] if res[e]]
+            res += [e for e in res['other'] if e.startswith('.')]
     if jobname and ext:
-        files = [ '%s%s' % (jobname, e) for e in ext ]
+        files = ['%s%s' % (jobname, e) for e in ext]
         userdir = "%s/%s" % (userdir, jobname)
         with busyCursor():
             if transferFiles(host, userdir, files, targetdir) == 0:

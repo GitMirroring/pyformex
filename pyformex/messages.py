@@ -38,12 +38,13 @@ import pyformex as pf
 
 _message_data = None
 
+
 def getMessage(msg):
     """Return the real message corresponding with the specified mnemonic.
 
     If no matching message was defined, the original is returned.
     """
-    msg = str(msg) # allows for msg being a Warning
+    msg = str(msg)  # allows for msg being a Warning
     msg = globals().get(msg, msg)
     if _message_data is not None:
         msg = msg % _message_data
@@ -68,7 +69,6 @@ You can convert your scripts automatically with the command::
   2to3 -f print -wn SCRIPTFILE
 
 """
-
 
 warn_addAxis_changed = "arraytools.addAxis has changed for negative values of the axis parameter. It now specifies the position of the new axis in the expanded array. This means that for negative values you should now specify a value that is one less than it was in the old behavior. Thus: -1 now means a new axis at the end."
 warn_clip_changed = "The clip and cclip methods have changed. If the selector contains negative numbers, these will be selected as in the (c)select methods."
@@ -99,7 +99,7 @@ warn_flat_removed = "The 'flat=True' parameter of the draw function has been rep
 warn_formex_eltype = "Formex eltype currently needs to be a string!"
 warn_formex_rosette = "The 'point' option of Formex.rosette has been renamed to 'around'"
 warn_inertia_changed = "The Coords.inertia method has changed: it now returns an inertia.Inertia class instance, with attributes mass, ctr, tensor, and method principal() returning (Iprin,Iaxes)."
-warn_Interaction_changed="Class fe_abq.Interaction has been changed, only allowed parameters are name, friction, surfacebehavior, surfaceinteraction, extra (see doc)."
+warn_Interaction_changed = "Class fe_abq.Interaction has been changed, only allowed parameters are name, friction, surfacebehavior, surfaceinteraction, extra (see doc)."
 warn_mesh_extrude = "Mesh.extrude parameters have changed. The signature is now  extrude(div,dir,length) where length is the total extrusion length."
 warn_mesh_connect = "Mesh.connect does no longer automatically compact the Meshes. You may have to use the Mesh.compact method to do so."
 mesh_connectedTo = "Mesh.connectedTo has changed! It now returns a list of element numbers instead of a Mesh. Use the select method on the result to extract the corresponding Mesh: Mesh.select(Mesh.connectedTo(...)."
@@ -107,7 +107,6 @@ mesh_notConnectedTo = "Mesh.notConnectedTo has been removed! It can be replaced 
 warn_mesh_partitionbyangle = "The partitioning may be incorrect due to nonplanar 'quad4' elements"
 mesh_reduce_degenerate = "Mesh.reduceDegenerate has changed. It is now an alias for Mesh.splitDegenerate. See the docs."
 warn_mesh_reflect = "The Mesh.reflect will now by default reverse the elements after the reflection, since that is what the user will want in most cases. The extra reversal can be skipped by specifying 'reverse=False' in the argument list of the `reflect` operation."
-warn_mesh_removed_eltype = "The 'eltype' attribute of the Mesh class has been removed. The eltype is now stored solely in the elems attibute. To get the element type from the Mesh, use Mesh.elType() or Mesh.elName(). To set the element type of a Mesh, use Mesh.setType(eltype)."
 warn_mesh_reverse = "The meaning of Mesh.reverse has changed. Before, it would just reorder the nodes of the elements in backwards order (just like the Formex.reverse still does. The new definition of Mesh.reverse however is to reverse the line direction for 1D eltypes, to reverse the normals for 2D eltypes and to turn 3D volumes inside out. This definition may have more practical use. It can e.g. be used to fix meshes after a mirroring operation."
 warn_multiplex_changed = "arraytools.multiplex has changed for negative values of the axis parameter. It now specifies the position of the new axis in the expanded array. This means that for negative values you should now specify a value that is one less than it was in the old behavior. Thus: -1 now means a new axis at the end. To avoid mistakes with the default value (which was -1), multiplex no longer has a default value for axis."
 
@@ -147,16 +146,13 @@ vtkClip(mesh,implicitdata=box.toSurface(),method='surface')\n\n\
 vtkCut(mesh,implicitdata=box.toSurface(),method='surface')\n\n\
 "
 
-
 error_widgets_enableitem = "Error in a dialog item enabler. This should not happen! Please file a bug report."
 error_no_gts_bin = "I am missing the gts binary programs on your system.\nTherefore, some surface operations will not be available or fail.\n\nOn Debian, you can install the missing programs with `apt-get install libgts-bin`.\n"
 error_no_gts_extra = "I am missing the gts binary programs on your system.\nTherefore, some surface operations will not be available or fail.\n\nOn Debian, you can install the missing programs with `apt-get install pyformex-extra`.\n"
 
-
 depr_adjacencyArrays = "adjacencyArrays is deprecated. Use Adjacency.frontWalk() instead."
 depr_mesh_getlowerentities_unique = "The use of the unique argument in getLowerEntities is deprecated. Use \n sel = self.elType().getEntities(level) \n lower = self.elems.insertLevel(sel)[1] "
 depr_pathextension = "patchextension is deprecated. Use border().extrude() instead."
-
 
 PolyLine_distanceOfPoints = "PolyLine.distanceOfPoints is deprecated"
 PolyLine_distanceOfPolyline = "PolyLine.distanceOfPolyline is deprecated"
@@ -171,6 +167,5 @@ warn_vectorRotation_deprecated = "vectorRotation is deprecated. Use rotMatrix2 i
 warn_rotationAnglesFromMatrix_deprecated = "rotationAnglesFromMatrix is deprecated. Use cardanAngles instead."
 
 VTK_strips = "There are strips in the VTK object (not yet supported in pyFormex). I will convert it to triangles."
-
 
 # End

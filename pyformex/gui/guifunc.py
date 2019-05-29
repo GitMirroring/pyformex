@@ -44,13 +44,13 @@ def viewport_function(func):
     current GUI viewport instead of on the current script viewport.
     """
     draw_func = getattr(draw, func.__name__)
-    def newf(*args,**kargs):
+    def newf(*args, **kargs):
         """Performs the draw.func on the current GUI viewport"""
         #print "SAVED script canvas %s" % pf.canvas
         save = pf.canvas
         pf.canvas = pf.GUI.viewports.current
         #print "SET script canvas %s" % pf.canvas
-        draw_func(*args,**kargs)
+        draw_func(*args, **kargs)
         pf.canvas = save
         #print "RESTORED script canvas %s" % pf.canvas
 
@@ -59,25 +59,25 @@ def viewport_function(func):
     return newf
 
 @viewport_function
-def renderMode(*args,**kargs):
+def renderMode(*args, **kargs):
         pass
 
 @viewport_function
-def wireMode(*args,**kargs):
+def wireMode(*args, **kargs):
         pass
 
 @viewport_function
-def zoomAll(*args,**kargs):
+def zoomAll(*args, **kargs):
         pass
 
-def inGUIVP(func,*args,**kargs):
+def inGUIVP(func, *args, **kargs):
     """Execute a draw function in the current GUI viewport."""
     draw_func = getattr(draw, func.__name__)
     #print "inGUI SAVED script canvas %s" % pf.canvas
     save = pf.canvas
     pf.canvas = pf.GUI.viewports.current
     #print "inGUI SET script canvas %s" % pf.canvas
-    draw_func(*args,**kargs)
+    draw_func(*args, **kargs)
     pf.canvas = save
     #print "inGUI RESTORED script canvas %s" % pf.canvas
 

@@ -39,7 +39,7 @@ _techniques = ['transform', 'spiral']
 from pyformex.gui.draw import *
 from pyformex.plugins import curve
 
-def spiral(X,dir=[0, 1, 2],rfunc=lambda x:1,zfunc=lambda x:0):
+def spiral(X, dir=[0, 1, 2], rfunc=lambda x: 1, zfunc=lambda x: 0):
     """Perform a spiral transformation on a coordinate array"""
     theta = X[..., dir[0]]
     #print(theta)
@@ -50,7 +50,7 @@ def spiral(X,dir=[0, 1, 2],rfunc=lambda x:1,zfunc=lambda x:0):
     X = hstack([x, y, z]).reshape(X.shape)
     return Coords(X)
 
-def createLine(nseg,turns):
+def createLine(nseg, turns):
     """Create a line along x-as with nseg segments and length nturns*2*pi"""
     F = Formex(origin())     # a point at the origin
     F = F.replicate(nseg+1)  # replicate nseg+1 times
@@ -58,14 +58,14 @@ def createLine(nseg,turns):
     F = F.scale(s)
     return F
 
-def createSpiral(nseg=100,turns=1.,phi=30.,alpha=70.,c=0.):
-    F = createLine(nseg,turns)
+def createSpiral(nseg=100, turns=1., phi=30., alpha=70., c=0.):
+    F = createLine(nseg, turns)
     a = tand(phi)
     b = tand(phi) / tand(alpha)
-    zf = lambda x : c * exp(b*x)
-    rf = lambda x : a * exp(b*x)
+    zf = lambda x: c * exp(b*x)
+    rf = lambda x: a * exp(b*x)
     S = spiral(F.coords, [0, 1, 2], rf, zf)
-    PL = curve.PolyLine(S[:, 0,:])
+    PL = curve.PolyLine(S[:, 0, :])
     return PL
 
 def run():
@@ -73,8 +73,8 @@ def run():
     clear()
     flat()
     view('front')
-    F = createLine(100,1.)
-    PL = createSpiral(100,1.)
+    F = createLine(100, 1.)
+    PL = createSpiral(100, 1.)
     draw(origin())
     draw(F, color=blue)
     drawNumbers(F, color=blue)

@@ -40,19 +40,19 @@ def run():
     nx=32   # number of modules in circumferential direction
     ny=32   # number of modules in meridional direction
     rd=100  # radius of the sphere cap
-    top=70 # latitude angle at the top (90 = closed)
-    bot=-70 # latitude angle of the bottom (-90 = closed)
+    top=70  # latitude angle at the top (90 = closed)
+    bot=-70  # latitude angle of the bottom (-90 = closed)
 
     a = ny*float(top)/(bot-top)
 
     # First, a line based model
 
-    base = Formex('l:543', [1, 2, 3]) # single cell
+    base = Formex('l:543', [1, 2, 3])  # single cell
     draw(base)
 
     d = base.select([0]).replicm((nx, ny))   # all diagonals
     m = base.select([1]).replicm((nx, ny))   # all meridionals
-    h = base.select([2]).replicm((nx, ny)) # all horizontals
+    h = base.select([2]).replicm((nx, ny))  # all horizontals
     f = m+d+h
     draw(f)
 
@@ -64,9 +64,9 @@ def run():
 
     clear()
     flat()
-    base = Formex( [[[0, 0, 0], [1, 0, 0], [1, 1, 0]],
+    base = Formex([[[0, 0, 0], [1, 0, 0], [1, 1, 0]],
                     [[1, 1, 0], [0, 1, 0], [0, 0, 0]]],
-                   [1, 3] )
+                   [1, 3])
     draw(base)
 
     f = base.replicm((nx, ny))

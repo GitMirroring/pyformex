@@ -59,7 +59,7 @@ def detect(trypaths=None):
             pf.debug("I found calpy in %s" % path)
     if not path:
         if trypaths is None:
-            trypaths = [ '/usr/local/lib', '/usr/local' ]
+            trypaths = ['/usr/local/lib', '/usr/local']
         for p in trypaths:
             path = path(p) / 'calpy-%s' % calpy
             if path.exists():
@@ -130,7 +130,7 @@ else:
                 plane.Quad.__init__(self, 'myQuad', gprule, self.Model)
                 self.nnod = nplex
                 self.nelems = nelems
-                self.natCoords = array([1, 1, -1, 1, -1, -1, 1, -1, 0, 1, -1, 0, 0, -1, 1, 0, 0, 0], dtype=float).reshape((9, 2))[:self.nnod,:]
+                self.natCoords = array([1, 1, -1, 1, -1, -1, 1, -1, 0, 1, -1, 0, 0, -1, 1, 0, 0, 0], dtype=float).reshape((9, 2))[:self.nnod, :]
 
 
     else:

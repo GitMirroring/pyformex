@@ -73,7 +73,7 @@ def setSectionDB(sec):
 class Database(Dict):
     """A class for storing properties in a database."""
 
-    def __init__(self,data={}):
+    def __init__(self, data={}):
         """Initialize a database.
 
         The database can be initialized with a dict.
@@ -81,23 +81,23 @@ class Database(Dict):
         Dict.__init__(self, data)
 
 
-    def readDatabase(self,filename,*args,**kargs):
+    def readDatabase(self, filename, *args, **kargs):
         """Import all records from a database file.
 
         For now, it can only read databases using flatkeydb.
         args and kargs can be used to specify arguments for the
         FlatDB constructor.
         """
-        mat = FlatDB(*args,**kargs)
+        mat = FlatDB(*args, **kargs)
         mat.readFile(str(filename))
         for k, v in mat.items():
-            self[k] = Dict(Dict.returnNone,v)
+            self[k] = Dict(Dict.returnNone, v)
 
 
 class MaterialDB(Database):
     """A class for storing material properties."""
 
-    def __init__(self,data={}):
+    def __init__(self, data={}):
         """Initialize a materials database.
 
         If data is a dict, it contains the database.
@@ -108,7 +108,7 @@ class MaterialDB(Database):
         Database.__init__(self, {})
         if data == '':
             data = pf.cfg['prop/matdb']
-        if isinstance(data, (str,Path)):
+        if isinstance(data, (str, Path)):
             self.readDatabase(data, ['name'], beginrec='material', endrec='endmaterial')
         elif isinstance(data, dict):
             self.update(data)
@@ -119,7 +119,7 @@ class MaterialDB(Database):
 class SectionDB(Database):
     """A class for storing section properties."""
 
-    def __init__(self,data={}):
+    def __init__(self, data={}):
         """Initialize a section database.
 
         If data is a dict, it contains the database.
@@ -130,7 +130,7 @@ class SectionDB(Database):
         Database.__init__(self, {})
         if data == '':
             data = pf.cfg['prop/secdb']
-        if isinstance(data, (str,Path)):
+        if isinstance(data, (str, Path)):
             self.readDatabase(data, ['name'], beginrec='section', endrec='endsection')
         elif isinstance(data, dict):
             self.update(data)
@@ -183,7 +183,7 @@ class ElemSection(CDict):
       - a list of 3 direction cosines of the first beam section axis.
 
     """
-    def __init__(self,section=None,material=None,orientation=None,**kargs):
+    def __init__(self, section=None, material=None, orientation=None, **kargs):
         """Create a new element section property. Empty by default."""
         if _matDB is None:
             setMaterialDB({})
@@ -246,7 +246,7 @@ class ElemSection(CDict):
         If the argument is a string, this string will be used as a key to
         search in the global MaterialDB.
         """
-        if isinstance(material, str) :
+        if isinstance(material, str):
             if material in _matDB:
                 self.material = _matDB[material]
             else:
@@ -263,7 +263,7 @@ class ElemSection(CDict):
 class ElemLoad(CDict):
     """Distributed loading on an element."""
 
-    def __init__(self,label=None,value=None,dir=None):
+    def __init__(self, label=None, value=None, dir=None):
         """Create a new element load. Empty by default.
 
         An element load can hold the following sub-properties:
@@ -277,13 +277,13 @@ class ElemLoad(CDict):
                 dir = [0, 0, -1]
             if value is None:
                 value = 9.81
-        Dict.__init__(self, {'label':label,'value':value,'dir':dir})
+        Dict.__init__(self, {'label': label, 'value': value, 'dir': dir})
 
 
 class EdgeLoad(CDict):
     """Distributed loading on an element edge."""
 
-    def __init__(self,edge=-1,label=None,value=None):
+    def __init__(self, edge=-1, label=None, value=None):
         """Create a new element edge load. Empty by default.
 
         An element edgeload can hold the following sub-properties:
@@ -291,7 +291,7 @@ class EdgeLoad(CDict):
         - label: the distributed load type label ('x','y','z').
         - value: the magnitude of the distibuted load.
         """
-        Dict.__init__(self, {'edge':edge,'label':label,'value':value})
+        Dict.__init__(self, {'edge': edge, 'label': label, 'value': value})
 
 
 ############## Basic property data classes ########################
@@ -338,15 +338,15 @@ class Amplitude(object):
     value?)
     """
 
-    def __init__(self,data,definition='TABULAR',atime='STEP TIME', smoothing=None):
+    def __init__(self, data, definition='TABULAR', atime='STEP TIME', smoothing=None):
         """Create a new amplitude."""
-        if definition in [ 'TABULAR', 'SMOOTH STEP' ]:
-            if atime in [ 'STEP TIME', 'TOTAL TIME' ]:
+        if definition in ['TABULAR', 'SMOOTH STEP']:
+            if atime in ['STEP TIME', 'TOTAL TIME']:
                 self.data = checkArray(data, (-1, 2), 'f', 'i')
                 self.type = definition
                 self.atime = atime
                 if definition == 'TABULAR':
-                    if smoothing is not None :
+                    if smoothing is not None:
                         self.type += ', SMOOTHING=%s'%smoothing
         else:
             raise ValueError("Expected definition = 'TABULAR' or 'SMOOTH STEP'")
@@ -363,9 +363,9 @@ def checkIdValue(values):
     If ok, return the values as a list of (int,float) tuples.
     """
     try:
-        l = [ len(v) for v in values ]
+        l = [len(v) for v in values]
         if min(l) == 2 and max(l) == 2:
-            return [ (int(i), float(v)) for i, v in values ]
+            return [(int(i), float(v)) for i, v in values]
     except:
         raise ValueError("Expected a list of (int,float) tuples")
 
@@ -393,7 +393,7 @@ def checkArrayOrIdValue(values):
     try:
         v = checkArray(values, (6,), 'f', 'i', ndim=1)
         w = where(v != 0.0)[0]
-        values = [ (i, v[i]) for i in w ]
+        values = [(i, v[i]) for i in w]
     except:
         values = checkIdValue(values)
     return values
@@ -445,7 +445,7 @@ def checkString(a, valid):
 
 # Create automatic names for node and element sets
 
-def autoName(base,*args):
+def autoName(base, *args):
     return (base + '_%s' * len(args)) % args
 
 # The following are not used by the PropertyDB class,
@@ -455,10 +455,10 @@ Nset_prefix = 'Nset'
 Eset_prefix = 'Eset'
 
 def Nset(*args):
-    return autoName(Nset_prefix,*args)
+    return autoName(Nset_prefix, *args)
 
 def Eset(*args):
-    return autoName(Eset_prefix,*args)
+    return autoName(Eset_prefix, *args)
 
 #############################################################
 ##################### Properties Database ###################
@@ -514,9 +514,9 @@ class PropertyDB(Dict):
     ones are created from the files distributed with pyFormex.
     """
 
-    bound_strings = [ 'XSYMM', 'YSYMM', 'ZSYMM', 'ENCASTRE', 'PINNED' ]
+    bound_strings = ['XSYMM', 'YSYMM', 'ZSYMM', 'ENCASTRE', 'PINNED']
 
-    def __init__(self,mat='',sec=''):
+    def __init__(self, mat='', sec=''):
         """Create a new properties database."""
         setMaterialDB(mat)
         setSectionDB(sec)
@@ -535,8 +535,8 @@ class PropertyDB(Dict):
         return _secDB
 
     @classmethod
-    def autoName(clas,kind,*args):
-        return autoName((kind+'set').capitalize(),*args)
+    def autoName(clas, kind, *args):
+        return autoName((kind+'set').capitalize(), *args)
 
     def setMaterialDB(self, aDict):
         """Set the materials database to an external source"""
@@ -559,7 +559,7 @@ class PropertyDB(Dict):
             print(p)
 
 
-    def Prop(self,kind='',tag=None,set=None,name=None,**kargs):
+    def Prop(self, kind='', tag=None, set=None, name=None, **kargs):
         """Create a new property, empty by default.
 
         A property can hold almost anything, just like any Dict type.
@@ -604,7 +604,7 @@ class PropertyDB(Dict):
         d.name = name
         if set is not None:
             if isinstance(set, int) or isinstance(set, str):
-                set = [ set ]
+                set = [set]
             d.set = unique(set)
 
         prop.append(d)
@@ -614,7 +614,7 @@ class PropertyDB(Dict):
     # This should maybe change to operate on the property keys
     # and finally return the selected keys or properties?
 
-    def getProp(self,kind='',rec=None,tag=None,attr=[],noattr=[],delete=False):
+    def getProp(self, kind='', rec=None, tag=None, attr=[], noattr=[], delete=False):
         """Return all properties of type kind matching tag and having attr.
 
         kind is either '', 'n', 'e' or 'm'
@@ -632,24 +632,24 @@ class PropertyDB(Dict):
         prop = getattr(self, kind+'prop')
         if rec is not None:
             if not isinstance(rec, list):
-                rec = [ rec ]
-            rec = [ i for i in rec if i < len(prop) ]
-            prop = [ prop[i] for i in rec ]
+                rec = [rec]
+            rec = [i for i in rec if i < len(prop)]
+            prop = [prop[i] for i in rec]
         if tag is not None:
             if not isinstance(tag, list):
-                tag = [ tag ]
+                tag = [tag]
             tag = [str(t) for t in tag]  # tags are always converted to strings
-            prop = [ p for p in prop if 'tag' in p and p['tag'] in tag ]
+            prop = [p for p in prop if 'tag' in p and p['tag'] in tag]
         for a in attr:
-            prop = [ p for p in prop if a in p and p[a] is not None ]
+            prop = [p for p in prop if a in p and p[a] is not None]
         for a in noattr:
-            prop = [ p for p in prop if a not in p or p[a] is None ]
+            prop = [p for p in prop if a not in p or p[a] is None]
         if delete:
             self._delete(prop, kind=kind)
         return prop
 
 
-    def _delete(self,plist,kind=''):
+    def _delete(self, plist, kind=''):
         """Delete the specified properties from the database.
 
         plist is a list of property records (not copies of them!),
@@ -658,7 +658,7 @@ class PropertyDB(Dict):
         """
         prop = getattr(self, kind+'prop')
         if not isinstance(plist, list):
-            pdel = [ plist ]
+            pdel = [plist]
         for p in plist:
             RemoveListItem(prop, p)
         self._sanitize(kind)
@@ -671,7 +671,7 @@ class PropertyDB(Dict):
             p.nr = i
 
 
-    def delProp(self,kind='',rec=None,tag=None,attr=[]):
+    def delProp(self, kind='', rec=None, tag=None, attr=[]):
         """Delete properties.
 
         This is equivalent to getProp() but the returned properties
@@ -680,7 +680,7 @@ class PropertyDB(Dict):
         return self.getProp(kind=kind, rec=rec, tag=tag, attr=attr, delete=True)
 
 
-    def nodeProp(self,prop=None,set=None,name=None,tag=None,cload=None,bound=None,displ=None,veloc=None,accel=None,csys=None,ampl=None,**kargs):
+    def nodeProp(self, prop=None, set=None, name=None, tag=None, cload=None, bound=None, displ=None, veloc=None, accel=None, csys=None, ampl=None, **kargs):
         """Create a new node property, empty by default.
 
         A node property can contain any combination of the following fields:
@@ -717,7 +717,7 @@ class PropertyDB(Dict):
                     if not isinstance(bound[0], tuple):
                         d['bound'] = checkArray1D(bound, kind='i', size=6)
                     else:
-                        d['bound'] = bound # unchecked
+                        d['bound'] = bound  # unchecked
             if csys is not None:
                 if isinstance(csys, CoordSystem):
                     d['csys'] = csys
@@ -727,13 +727,13 @@ class PropertyDB(Dict):
             # Currently unchecked!
             if ampl is not None:
                 d['ampl'] = ampl
-            return self.Prop(kind='n',prop=prop,tag=tag,set=set,name=name,**d)
+            return self.Prop(kind='n', prop=prop, tag=tag, set=set, name=name, **d)
         except:
             print("tag=%s,set=%s,name=%s,cload=%s,bound=%s,displ=%s,csys=%s" % (tag, set, name, cload, bound, displ, csys))
             raise ValueError("Invalid Node Property")
 
 
-    def elemProp(self,prop=None,grp=None,set=None,name=None,tag=None,section=None,eltype=None,dload=None,eload=None,ampl=None,**kargs):
+    def elemProp(self, prop=None, grp=None, set=None, name=None, tag=None, section=None, eltype=None, dload=None, eload=None, ampl=None, **kargs):
         """Create a new element property, empty by default.
 
         An elem property can contain any combination of the following fields:
@@ -769,7 +769,7 @@ class PropertyDB(Dict):
             d.update(kargs)
 
 
-            return self.Prop(kind='e',prop=prop,tag=tag,set=set,name=name,**d)
+            return self.Prop(kind='e', prop=prop, tag=tag, set=set, name=name, **d)
         except:
             raise ValueError("Invalid Elem Property\n  tag=%s,set=%s,name=%s,eltype=%s,section=%s,dload=%s,eload=%s" % (tag, set, name, eltype, section, dload, eload))
 
@@ -796,7 +796,7 @@ if __name__ == '__script__' or  __name__ == '__draw__':
     Stick = P.Prop(color='green', name='Stick', weight=25, comment='This could be anything: a gum, a frog, a usb-stick,...')
     print(Stick)
 
-    author = P.Prop(tag='author', alias='Alfred E Neuman', address=CDict({'street':'Krijgslaan', 'city':'Gent','country':'Belgium'}))
+    author = P.Prop(tag='author', alias='Alfred E Neuman', address=CDict({'street': 'Krijgslaan', 'city': 'Gent', 'country': 'Belgium'}))
 
     print(P.getProp(tag='author')[0])
 
@@ -858,9 +858,9 @@ if __name__ == '__script__' or  __name__ == '__draw__':
     amp = Amplitude(column_stack([times, values]))
     P.Prop(amplitude=amp, name='amp1')
 
-    P1 = [ 1.0, 1.0, 1.0, 0.0, 0.0, 0.0 ]
-    P2 = [ 0.0 ] * 3 + [ 1.0 ] * 3
-    B1 = [ 1 ] + [ 0 ] * 5
+    P1 = [1.0, 1.0, 1.0, 0.0, 0.0, 0.0]
+    P2 = [0.0] * 3 + [1.0] * 3
+    B1 = [1] + [0] * 5
     CYL = CoordSystem('cylindrical', [0, 0, 0, 0, 0, 1])
     # node property on single node
     P.nodeProp(1, cload=[5, 0, -75, 0, 0, 0])
@@ -892,8 +892,8 @@ if __name__ == '__script__' or  __name__ == '__draw__':
         print(p)
 
     vert = ElemSection('IPEA100', 'steel')
-    hor = ElemSection({'name':'IPEM800','A':951247,'I':CDict({'Ix':1542,'Iy':6251,'Ixy':352})}, {'name':'S400','E':210,'fy':400})
-    circ = ElemSection({'name':'circle','radius':10,'sectiontype':'circ'}, 'steel')
+    hor = ElemSection({'name': 'IPEM800', 'A': 951247, 'I': CDict({'Ix': 1542, 'Iy': 6251, 'Ixy': 352})}, {'name': 'S400', 'E': 210, 'fy': 400})
+    circ = ElemSection({'name': 'circle', 'radius': 10, 'sectiontype': 'circ'}, 'steel')
 
     print("Materials")
     Mat = P.matDB()

@@ -43,7 +43,7 @@ from pyformex.plugins.nurbs import *
 AN = utils.autoName('Nurbscurve')
 
 
-def drawThePoints(N,n,color=None):
+def drawThePoints(N, n, color=None):
     umin = N.knots[N.degree]
     umax = N.knots[-N.degree-1]
     #print "Umin = %s, Umax = %s" % (umin,umax)
@@ -70,7 +70,7 @@ def drawThePoints(N,n,color=None):
     x1 = x+s*e1
     x2 = x+s*e2
     x3 = x+s*e3
-    x2k = x+k.reshape(-1, 1)*e2 # draw curvature along normal
+    x2k = x+k.reshape(-1, 1)*e2  # draw curvature along normal
     x3t = x+t.reshape(-1, 1)*e3
     draw(x, marksize=10, color=yellow)
     draw(connect([Formex(x), Formex(x1)]), color=yellow, linewidth=3)
@@ -80,19 +80,19 @@ def drawThePoints(N,n,color=None):
     draw(connect([Formex(x), Formex(x3t)]), color=red, linewidth=5)
 
 
-def drawCurvature(N,ncur):
+def drawCurvature(N, ncur):
     """Compute and draw the curvature of Nurbs N at ncur points"""
-    umin,umax = N.urange()    # Nurbs parameter range
-    u = uniformParamValues(ncur,umin,umax)   # parameter space for curvature
+    umin, umax = N.urange()    # Nurbs parameter range
+    u = uniformParamValues(ncur, umin, umax)   # parameter space for curvature
     k = N.curvature(u)        # curvature
     #print(k)
     # Draw as field
     mline = PolyLine(N.pointsAt(u)).toMesh()
-    mline.addField('node',k,'curv')
-    drawField(mline.getField('curv'),linewidth=10)
+    mline.addField('node', k, 'curv')
+    drawField(mline.getField('curv'), linewidth=10)
 
 
-def drawNurbs(points,pointtype,degree,strategy,closed,blended,weighted=False,Clear=False,showpoints=False,npoints=10,showcurv=False,ncurv=100):
+def drawNurbs(points, pointtype, degree, strategy, closed, blended, weighted=False, Clear=False, showpoints=False, npoints=10, showcurv=False, ncurv=100):
     if Clear:
         clear()
 
@@ -143,13 +143,13 @@ def close():
 def show():
     dialog.acceptData()
     res = dialog.results
-    export({'_Nurbs_data_':res})
+    export({'_Nurbs_data_': res})
     drawNurbs(**res)
 
 def showAll():
     dialog.acceptData()
     res = dialog.results
-    export({'_Nurbs_data_':res})
+    export({'_Nurbs_data_': res})
     for points in predefined:
         print(res)
         res['points'] = points
@@ -212,7 +212,7 @@ input_enablers = [
 def run():
     global dialog
     clear()
-    setDrawOptions({'bbox':None})
+    setDrawOptions({'bbox': None})
     linewidth(2)
     flat()
 

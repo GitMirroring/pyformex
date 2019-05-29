@@ -38,13 +38,13 @@ def run():
     global a1, a2, a3, a4
     clear()
     smoothwire()
-    m = 12 # number of cells in direction 0
-    n = 36 # number of cells in direction 1
+    m = 12  # number of cells in direction 0
+    n = 36  # number of cells in direction 1
     k = 7  # number of vaults in direction 0
-    e1 = 30 # elevation of the major arcs
+    e1 = 30  # elevation of the major arcs
     e2 = 5  # elevation of the minor arcs
 
-    beam = False # Set True for using beam elements
+    beam = False  # Set True for using beam elements
 
     if beam:
         # Create a grid of beam elements
@@ -57,11 +57,11 @@ def run():
     draw(a1, view='front')
     p = array(a1.center())
     p[2] = e1
-    f = lambda x:1-(x/18)**2/2
+    f = lambda x: 1-(x/18)**2/2
     a2 = a1.bump(2, p, f, 1)
     draw(a2, view='bottom', color='red')
     p[2] = e2
-    a3 = a2.bump(2, p, lambda x:1-(x/6)**2/2, 0)
+    a3 = a2.bump(2, p, lambda x: 1-(x/6)**2/2, 0)
     draw(a3, view='bottom', color='green')
     # Replicate the structure in x-direction
     a4 = a3.replicate(k, dir=0, step=m)

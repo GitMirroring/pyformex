@@ -37,7 +37,7 @@ import numpy as np
 from pyformex.multi import multitask, cpu_count, splitar
 
 
-def isosurface(data,level,nproc=-1,tet=0):
+def isosurface(data, level, nproc=-1, tet=0):
     """Create an isosurface through data at given level.
 
     - `data`: (nx,ny,nz) shaped array of data values at points with
@@ -74,13 +74,13 @@ def isosurface(data,level,nproc=-1,tet=0):
         tri = multitask(tasks, nproc)
         # 3. Shift and merge blocks
         for t, s in zip(tri[1:], shift[:-1]):
-            t[:,:, 2] += s
+            t[:, :, 2] += s
         tri = np.concatenate(tri, axis=0)
 
     return tri
 
 
-def isoline(data,level,nproc=-1):
+def isoline(data, level, nproc=-1):
     """Create an isocontour through data at given level.
 
     - `data`: (nx,ny,nz) shaped array of data values at points with
@@ -118,7 +118,7 @@ def isoline(data,level,nproc=-1):
         seg = multitask(tasks, nproc)
         # 3. Shift and merge blocks
         for t, s in zip(seg[1:], shift[:-1]):
-            t[:,:,1] += s
+            t[:, :, 1] += s
         seg = np.concatenate(seg, axis=0)
 
     return seg

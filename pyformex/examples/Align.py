@@ -32,7 +32,7 @@ from __future__ import absolute_import, division, print_function
 _status = 'checked'
 _level = 'beginner'
 _topics = ['drawing']
-_techniques = ['align','attrib','Formex']
+_techniques = ['align', 'attrib', 'Formex']
 
 from pyformex.gui.draw import *
 
@@ -42,31 +42,31 @@ def run():
     X.attrib(color=red)
     Y = X.rotate(30)
     Y.attrib(color=green)
-    Z = X.replic2(2,2)
+    Z = X.replic2(2, 2)
     Z.attrib(color=blue)
 
     clear()
-    L = [X,Y,Z]
+    L = [X, Y, Z]
     draw(L)
 
     pause()
     clear()
-    L1 = align(L,'|0-')
+    L1 = align(L, '|0-')
     draw(L1)
 
     pause()
     clear()
-    L1 = align(L,'|--')
+    L1 = align(L, '|--')
     draw(L1)
 
     pause()
     clear()
-    L1 = align(L,'|--',offset=(0.2,0.,0.))
+    L1 = align(L, '|--', offset=(0.2, 0., 0.))
     draw(L1)
 
     pause()
     clear()
-    L1 = align(L,'|--',offset=(0.2,1.,-2.))
+    L1 = align(L, '|--', offset=(0.2, 1., -2.))
     draw(L1)
 
 if __name__ == '__draw__':

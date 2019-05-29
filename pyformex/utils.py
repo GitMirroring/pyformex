@@ -34,7 +34,6 @@ from __future__ import absolute_import, division, print_function
 
 import os
 import re
-import sys
 import tempfile
 import time
 import random
@@ -43,6 +42,7 @@ from collections import OrderedDict
 import pyformex as pf
 from pyformex import Path
 from pyformex.process import Process
+
 # These are here to re-export them as utils functions
 from pyformex import (round, isFile, isString)
 from pyformex.software import (hasModule, checkModule, requireModule,
@@ -50,7 +50,7 @@ from pyformex.software import (hasModule, checkModule, requireModule,
                                checkVersion)
 from pyformex.config import formatDict
 
-_exclude_members_ = [ 'runCommand' ]
+_exclude_members_ = ['runCommand']
 
 
 shuffle = random.shuffle
@@ -61,30 +61,30 @@ RE_digits = re.compile(r'(\d+)')
 
 ######### WARNINGS ##############
 
-_warn_category = { 'W': Warning, 'U': UserWarning, 'F': FutureWarning, 'D':DeprecationWarning }
+_warn_category = {'W': Warning, 'U': UserWarning, 'F': FutureWarning, 'D': DeprecationWarning}
 
-def saveWarningFilter(message,module='',category=UserWarning):
-    pf.debug("Save {} '{}' '{}'".format(category.__name__,message,module), pf.DEBUG.WARNING)
+def saveWarningFilter(message, module='', category=UserWarning):
+    pf.debug("Save {} '{}' '{}'".format(category.__name__, message, module), pf.DEBUG.WARNING)
     cat = inverseDict(_warn_category).get(category, 'U')
     oldfilters = pf.prefcfg['warnings/filters']
     newfilters = oldfilters + [(str(message), '', cat)]
-    pf.prefcfg.update({'filters':newfilters}, name='warnings')
+    pf.prefcfg.update({'filters': newfilters}, name='warnings')
     pf.debug("Warning filters: %s" % pf.prefcfg['warnings/filters'], pf.DEBUG.WARNING)
 
 
-def filterWarning(message,module='',category='U',action='ignore'):
+def filterWarning(message, module='', category='U', action='ignore'):
     """Add a warning message to the warnings filter.
 
     category can be a Warning subclass or a key in the _warn_category dict
     """
     import warnings
-    if not isinstance(category,Warning):
+    if not isinstance(category, Warning):
         category = _warn_category.get(category, Warning)
-    pf.debug("Warning filter: {} {} '{}' from module '{}'".format(action,category.__name__,message, module), pf.DEBUG.WARNING)
+    pf.debug("Warning filter: {} {} '{}' from module '{}'".format(action, category.__name__, message, module), pf.DEBUG.WARNING)
     warnings.filterwarnings(action, message, category, module)
 
 
-def warn(message,level=UserWarning,stacklevel=3,data=None):
+def warn(message, level=UserWarning, stacklevel=3, data=None):
     import warnings
     from pyformex import messages
     # pass the data into the message
@@ -92,11 +92,11 @@ def warn(message,level=UserWarning,stacklevel=3,data=None):
     warnings.warn(message, level, stacklevel)
 
 
-def deprec(message,stacklevel=4,data=None):
+def deprec(message, stacklevel=4, data=None):
     warn(message, level=FutureWarning, stacklevel=stacklevel, data=data)
 
 
-def warning(message,level=UserWarning,stacklevel=3):
+def warning(message, level=UserWarning, stacklevel=3):
     """Decorator to add a warning to a function.
 
     Adding this decorator to a function will warn the user with the
@@ -113,24 +113,28 @@ def warning(message,level=UserWarning,stacklevel=3):
     """
     import functools
     def decorator(func):
-        def wrapper(*_args,**_kargs):
-            warn(message,level=level,stacklevel=stacklevel)
-            return func(*_args,**_kargs)
+        def wrapper(*_args, **_kargs):
+            warn(message, level=level, stacklevel=stacklevel)
+            # For some reason these messages are not auto-appended to
+            # the filters for the currently running program
+            # Therefore we do it here explicitely
+            filterWarning(message, category=level)
+            return func(*_args, **_kargs)
         #if level==UserWarning:
-        functools.update_wrapper(wrapper,func)
+        functools.update_wrapper(wrapper, func)
         return wrapper
     return decorator
 
 
-def deprecated(message,stacklevel=4):
+def deprecated(message, stacklevel=4):
     """Decorator to deprecate a function
 
     This is like :func:`warning`, but the level is set to FutureWarning.
     """
-    return warning(message,level=FutureWarning,stacklevel=stacklevel)
+    return warning(message, level=FutureWarning, stacklevel=stacklevel)
 
 
-def deprecated_by(old,new,stacklevel=4):
+def deprecated_by(old, new, stacklevel=4):
     """Decorator to deprecate a function by another one.
 
     Adding this decorator to a function will warn the user with a
@@ -139,7 +143,7 @@ def deprecated_by(old,new,stacklevel=4):
 
     See also: :func:`deprecated`.
     """
-    return deprecated("%s is deprecated: use %s instead" % (old,new),stacklevel=stacklevel)
+    return deprecated("%s is deprecated: use %s instead" % (old, new), stacklevel=stacklevel)
 
 
 def deprecated_future():
@@ -159,7 +163,7 @@ def deprecated_future():
 # The process of the last run command
 last_command = None
 
-def system(cmd,timeout=None,wait=True,verbose=False,raise_error=False,**kargs):
+def system(cmd, timeout=None, wait=True, verbose=False, raise_error=False, **kargs):
     """Execute an external command.
 
     This and the more user oriented :func:`command` are the
@@ -224,7 +228,7 @@ def system(cmd,timeout=None,wait=True,verbose=False,raise_error=False,**kargs):
     global last_command
     if verbose:
         print("Running command: %s" % cmd)
-    last_command = P = Process(cmd,timeout,wait,**kargs)
+    last_command = P = Process(cmd, timeout, wait, **kargs)
     #P.run(timeout)
     if verbose:
         if P.timedout:
@@ -244,14 +248,14 @@ def system(cmd,timeout=None,wait=True,verbose=False,raise_error=False,**kargs):
     return P
 
 
-def command(cmd,verbose=True,raise_error=True,**kargs):
+def command(cmd, verbose=True, raise_error=True, **kargs):
     """Run an external command in a user friendly way.
 
     This is equivalent with the :func:`system` function but has
     verbose=True and raise_error=True options on by default.
     """
     pf.debug("Command: %s" % cmd, pf.DEBUG.INFO)
-    return system(cmd,verbose=verbose,raise_error=raise_error,**kargs)
+    return system(cmd, verbose=verbose, raise_error=raise_error, **kargs)
 
 
 def lastCommandReport():
@@ -278,7 +282,7 @@ def lastCommandReport():
     if shell:
         s += "%8s: %s\n" % ('shell', shell)
     s += "%8s: %s\n" % ('status', P.sta)
-    for p in [ 'stdin', 'stdout', 'stderr' ]:
+    for p in ['stdin', 'stdout', 'stderr']:
         a = P.kargs.get(p, None)
         name = a.name if isFile(a) else ''
         txt = None
@@ -299,7 +303,7 @@ def lastCommandReport():
     return s
 
 
-def killProcesses(pids,signal=15):
+def killProcesses(pids, signal=15):
     """Send the specified signal to the processes in list
 
     Parameters
@@ -318,7 +322,7 @@ def killProcesses(pids,signal=15):
             pf.debug("Error in killing of process '%s'" % pid, pf.DEBUG.INFO)
 
 
-def execSource(script,glob={}):
+def execSource(script, glob={}):
     """Execute Python code in another thread.
 
     Parameters
@@ -404,7 +408,7 @@ file_description = OrderedDict([
 ])
 
 
-def fileDescription(ftype,compr=False):
+def fileDescription(ftype, compr=False):
     """Return a description of the specified file type(s).
 
     Parameters
@@ -484,7 +488,7 @@ def fileDescription(ftype,compr=False):
 
     """
     if isinstance(ftype, list):
-        return [fileDescription(f,compr) for f in ftype]
+        return [fileDescription(f, compr) for f in ftype]
     ftype = ftype.lower()
     if ftype in file_description:
         ret = file_description[ftype]
@@ -493,13 +497,13 @@ def fileDescription(ftype,compr=False):
     else:
         return ftype
     if compr:
-        desc,ext = splitFileDescription(ret,compr)
-        ext = [ '*'+e for e in ext ]
+        desc, ext = splitFileDescription(ret, compr)
+        ext = ['*'+e for e in ext]
         ret = "%s (%s)" % (desc, ' '.join(ext))
     return ret
 
 
-def splitFileDescription(fdesc,compr=False):
+def splitFileDescription(fdesc, compr=False):
     """Split a file descriptor.
 
     A file descriptor is a string consisting of an initial part followed
@@ -538,16 +542,16 @@ def splitFileDescription(fdesc,compr=False):
     >>> splitFileDescription(file_description['pgf'],compr=True)
     ('pyFormex geometry files ', ['.pgf', '.pgf.gz', '.pgf.bz2'])
     """
-    if pf.PY2 and isinstance(fdesc,unicode):
+    if pf.PY2 and isinstance(fdesc, unicode):
         fdesc = fdesc.encode('utf-8')
-    desc,ext,dummy = re.compile('[()]').split(fdesc)
-    ext = [ e.lstrip('*') for e in ext.split(' ') ]
+    desc, ext, dummy = re.compile('[()]').split(fdesc)
+    ext = [e.lstrip('*') for e in ext.split(' ')]
     if compr:
         ext = addCompressedTypes(ext)
-    return desc,ext
+    return desc, ext
 
 
-def fileExtensionsFromFilter(fdesc,compr=False):
+def fileExtensionsFromFilter(fdesc, compr=False):
     """Return the list of file extensions for a given file type.
 
     Parameters
@@ -570,10 +574,10 @@ def fileExtensionsFromFilter(fdesc,compr=False):
     >>> fileExtensionsFromFilter(file_description['ccx'],compr=True)
     ['.dat', '.dat.gz', '.dat.bz2', '.inp', '.inp.gz', '.inp.bz2']
     """
-    return splitFileDescription(fdesc,compr)[1]
+    return splitFileDescription(fdesc, compr)[1]
 
 
-def fileExtensions(ftype,compr=False):
+def fileExtensions(ftype, compr=False):
     """Return the list of file extensions from a given type.
 
     Parameters
@@ -596,10 +600,10 @@ def fileExtensions(ftype,compr=False):
     >>> fileExtensions('pgf',compr=True)
     ['.pgf', '.pgf.gz', '.pgf.bz2']
     """
-    return fileExtensionsFromFilter(file_description[ftype],compr)
+    return fileExtensionsFromFilter(file_description[ftype], compr)
 
 
-def fileTypes(ftype,compr=False):
+def fileTypes(ftype, compr=False):
     """Return the list of file extension types for a given type.
 
     Parameters
@@ -623,7 +627,7 @@ def fileTypes(ftype,compr=False):
     >>> fileTypes('pgf',compr=True)
     ['pgf', 'pgf.gz', 'pgf.bz2']
     """
-    return [ e.lower().lstrip('.') for e in fileExtensions(ftype,compr) ]
+    return [e.lower().lstrip('.') for e in fileExtensions(ftype, compr)]
 
 
 def addCompressedTypes(ext):
@@ -646,7 +650,7 @@ def addCompressedTypes(ext):
     ['.ccx', '.ccx.gz', '.ccx.bz2', '.inp', '.inp.gz', '.inp.bz2']
     """
     from . import olist
-    ext =  [ [e] + [ e+ec for ec in ['.gz','.bz2'] ] for e in ext ]
+    ext =  [[e] + [e+ec for ec in ['.gz', '.bz2']] for e in ext]
     return olist.flatten(ext)
 
 
@@ -709,7 +713,7 @@ def findIcon(name):
     return pf.cfg['icondir'] / 'question.xpm'
 
 
-def listIconNames(dirs=None,types=None):
+def listIconNames(dirs=None, types=None):
     """Return the list of available icons by their name.
 
     Parameters
@@ -738,10 +742,10 @@ def listIconNames(dirs=None,types=None):
         dirs = pf.cfg['gui/icondirs']
     if types is None:
         types = pf.cfg['gui/icontypes']
-    types = [ '.+\\'+t for t in types]
+    types = ['.+\\'+t for t in types]
     icons = []
     for icondir in dirs:
-        files = [ Path(f).stem for f in icondir.files() if matchAny(types, f) ]
+        files = [Path(f).stem for f in icondir.files() if matchAny(types, f)]
         icons.extend(files)
     return sorted(icons)
 
@@ -752,7 +756,7 @@ def listIconNames(dirs=None,types=None):
 ################
 
 
-def sourceFiles(relative=False,symlinks=True,extended=False):
+def sourceFiles(relative=False, symlinks=True, extended=False):
     """Return the list of pyFormex .py source files.
 
     Parameters
@@ -778,9 +782,9 @@ def sourceFiles(relative=False,symlinks=True,extended=False):
         path = path.relative_to(Path.cwd())
     files = path.listTree(listdirs=False, sorted=True,
                      includedirs=pf.cfg['sourcedirs'],
-                     includefiles=['.*\.py$','pyformexrc'], symlinks=symlinks)
+                     includefiles=['.*\.py$', 'pyformexrc'], symlinks=symlinks)
     if extended:
-        searchdirs = [ Path(i[1]) for i in pf.cfg['appdirs'] + pf.cfg['scriptdirs'] ]
+        searchdirs = [Path(i[1]) for i in pf.cfg['appdirs'] + pf.cfg['scriptdirs']]
         for path in set(searchdirs):
             if path.exists():
                 files += path.listTree(listdirs=False, sorted=True,
@@ -788,7 +792,7 @@ def sourceFiles(relative=False,symlinks=True,extended=False):
     return files
 
 
-def grepSource(pattern,options='',relative=True):
+def grepSource(pattern, options='', relative=True):
     """Finds pattern in the pyFormex source files.
 
     Uses the `grep` program to find all occurrences of some specified
@@ -821,7 +825,7 @@ def moduleList(package='all'):
     files = sourceFiles(relative=True)
     dirname = files[0].parent
     dirlen = len(dirname) + 1
-    modules = [ fn[dirlen:].replace('.py','').replace('/','.') for fn in files ]
+    modules = [fn[dirlen:].replace('.py', '').replace('/', '.') for fn in files]
     if pf.PY3:
         if 'compat_2k' in modules:
             modules.remove('compat_2k')
@@ -830,20 +834,20 @@ def moduleList(package='all'):
             modules.remove('compat_3k')
     if package == 'core':
         # only core
-        modules = [ m for m in modules if not '.' in m ]
+        modules = [m for m in modules if not '.' in m]
     elif package == 'all':
         # everything except examples
-        modules = [ m for m in modules if not m.startswith('examples') ]
+        modules = [m for m in modules if not m.startswith('examples.') and not m.startswith('scripts.')]
     elif package == 'all+ex':
         # everything including examples
         pass
     else:
-        modules = [ m for m in modules if m.startswith(package+'.') ]
+        modules = [m for m in modules if m.startswith(package+'.')]
 
     return modules
 
 
-def diskSpace(path,units=None,ndigits=2):
+def diskSpace(path, units=None, ndigits=2):
     """Returns the amount of diskspace of a file system.
 
     Parameters
@@ -877,13 +881,13 @@ def diskSpace(path,units=None,ndigits=2):
     avail = stat.f_bavail * stat.f_frsize
     used = (stat.f_blocks - stat.f_bfree) * stat.f_frsize
     if units:
-        total = humanSize(total,units,ndigits)
-        avail = humanSize(avail,units,ndigits)
-        used = humanSize(used,units,ndigits)
+        total = humanSize(total, units, ndigits)
+        avail = humanSize(avail, units, ndigits)
+        used = humanSize(used, units, ndigits)
     return total, used, avail
 
 
-def humanSize(size,units,ndigits=-1):
+def humanSize(size, units, ndigits=-1):
     """Convert a number to a human size.
 
     Large numbers are often represented in a more human readable
@@ -928,7 +932,7 @@ def humanSize(size,units,ndigits=-1):
         scale = 1000.
     size = size / scale**order
     if ndigits >= 0:
-        size = round(size,ndigits)
+        size = round(size, ndigits)
     return size
 
 
@@ -1006,20 +1010,20 @@ def zipList(filename):
     Returns a list of file names
     """
     from zipfile import ZipFile
-    zfil = ZipFile(filename,'r')
+    zfil = ZipFile(filename, 'r')
     return zfil.namelist()
 
 
-def zipExtract(filename,members=None):
+def zipExtract(filename, members=None):
     """Extract the specified member(s) from the zip file.
 
     The default extracts all.
     """
     from zipfile import ZipFile
-    zfil = ZipFile(filename,'r')
+    zfil = ZipFile(filename, 'r')
     if members is None:
         zfil.extractAll()
-    elif isinstance(members,(str,unicode)):
+    elif isinstance(members, (str, unicode)):
         zfil.extract(members)
     else:
         zfil.extractAll(members=members)
@@ -1097,11 +1101,11 @@ def slugify(text, delim='-'):
 # be quiet, because the import is done early
 if checkModule('docutils', quiet=True):
     from docutils.core import publish_string
-    def rst2html(text,writer='html'):
+    def rst2html(text, writer='html'):
         return publish_string(text, writer_name=writer)
 #except ImportError:
 else:
-    def rst2html(text,writer='html'):
+    def rst2html(text, writer='html'):
         return """.. note:
    This is a reStructuredText message, but it is currently displayed
    as plain text, because it could not be converted to html.
@@ -1111,7 +1115,7 @@ else:
 """ + text
 
 
-def forceReST(text,underline=False):
+def forceReST(text, underline=False):
     """Convert a text string to have it recognized as reStructuredText.
 
     Returns the text with two lines prepended: a line with '..'
@@ -1127,7 +1131,7 @@ def forceReST(text,underline=False):
     return "..\n\n" + text
 
 
-def underlineHeader(s,char='-'):
+def underlineHeader(s, char='-'):
     """Underline the first line of a text.
 
     Adds a new line of text below the first line of s. The new line
@@ -1145,8 +1149,8 @@ def underlineHeader(s,char='-'):
     return s[:i] + '\n' + char*i + s[i:]
 
 
-def framedText(text,padding=[0,2,0,2],border=[1,2,1,2],margin=[0,0,0,0],
-               borderchar='####', cornerchar=None,width=None,adjust='l'):
+def framedText(text, padding=[0, 2, 0, 2], border=[1, 2, 1, 2], margin=[0, 0, 0, 0],
+               borderchar='####', cornerchar=None, width=None, adjust='l'):
     """Create a text with a frame around it.
 
     - `adjust`: 'l', 'c' or 'r': makes the text lines be adjusted to the
@@ -1183,12 +1187,12 @@ def framedText(text,padding=[0,2,0,2],border=[1,2,1,2],margin=[0,0,0,0],
         s.append(prefix+' '*maxlen+suffix)
     for i in range(border[2]):
         s.append(borderchar[2]*width)
-    for i in range( margin[2]):
+    for i in range(margin[2]):
         s.append('')
     return '\n'.join(s)
 
 
-def prefixText(text,prefix):
+def prefixText(text, prefix):
     """Add a prefix to all lines of a text.
 
     - `text`: multiline string
@@ -1199,7 +1203,7 @@ def prefixText(text,prefix):
     ** line2
 
     """
-    return '\n'.join([ prefix+line for line in text.split('\n') ])
+    return '\n'.join([prefix+line for line in text.split('\n')])
 
 
 def versaText(obj):
@@ -1223,7 +1227,7 @@ def versaText(obj):
     """
     if callable(obj):
         obj = obj()
-    if not isinstance(obj,str):
+    if not isinstance(obj, str):
         try:
             obj = str(obj)
         except:
@@ -1238,12 +1242,12 @@ def dos2unix(infile):
     """Convert a text file to unix line endings."""
     return system("sed -i 's|$|\\r|' %s" % infile)
 
-def unix2dos(infile,outfile=None):
+def unix2dos(infile, outfile=None):
     """Convert a text file to dos line endings."""
     return system("sed -i 's|\\r||' %s" % infile)
 
 
-def gzip(filename,gzipped=None,remove=True,level=5,compr='gz'):
+def gzip(filename, gzipped=None, remove=True, level=5, compr='gz'):
     """Compress a file in gzip/bzip2 format.
 
     Parameters:
@@ -1274,7 +1278,7 @@ def gzip(filename,gzipped=None,remove=True,level=5,compr='gz'):
         gz = bz2.BZ2File(gzipped, 'wb', compresslevel=level)
     else:
         raise ValueError("`compr` should be 'gz' or 'bz2'")
-    with open(filename,'rb') as fil:
+    with open(filename, 'rb') as fil:
         gz.write(fil.read())
     gz.close()
     if remove:
@@ -1282,7 +1286,7 @@ def gzip(filename,gzipped=None,remove=True,level=5,compr='gz'):
     return gzipped
 
 
-def gunzip(filename,unzipped=None,remove=True,compr='gz'):
+def gunzip(filename, unzipped=None, remove=True, compr='gz'):
     """Uncompress a file in gzip/bzip2 format.
 
     Parameters:
@@ -1397,7 +1401,7 @@ class File(object):
 
     """
 
-    def __init__(self,filename,mode,compr=None,level=5,delete_temp=True):
+    def __init__(self, filename, mode, compr=None, level=5, delete_temp=True):
         """Initialize the File instance"""
         filename = Path(filename)
         if compr is None:
@@ -1433,14 +1437,14 @@ class File(object):
         if not self.compr:
             # Open an uncompressed file:
             # - just open the file with specified mode
-            self.file = open(self.name,self.mode)
+            self.file = open(self.name, self.mode)
 
         elif self.mode[0:1] in 'ra':
             # Open a compressed file in read or append mode:
             # - first decompress file
             self.tmpname = gunzip(self.name, unzipped='', remove=False)
             # - then open the decompressed file in read/append mode
-            self.file = open(self.tmpname,self.mode)
+            self.file = open(self.tmpname, self.mode)
 
         else:
             # Open a compressed file in write mode
@@ -1475,12 +1479,12 @@ class File(object):
         self.file.close()
         if self.compr and self.mode[0:1] in 'wa':
             # - compress the resulting file
-            gzip(self.tmpname,gzipped=self.name,remove=True,compr=self.compr,level=self.level)
+            gzip(self.tmpname, gzipped=self.name, remove=True, compr=self.compr, level=self.level)
         if self.tmpname and self.delete:
-            removeFile(self.tmpname)
+            Path(self.tmpname).remove()
 
 
-    def __exit__(self,exc_type, exc_value, traceback):
+    def __exit__(self, exc_type, exc_value, traceback):
         """Close the File
 
         """
@@ -1497,12 +1501,12 @@ class File(object):
                 self.tmpfile.close()
 
             if self.tmpname and self.delete:
-                removeFile(self.tmpname)
+                Path(self.tmpname).remove()
 
             return False
 
 
-    def reopen(self,mode='r'):
+    def reopen(self, mode='r'):
         """Reopen the file, possibly in another mode.
 
         This allows e.g. to read back data from a just saved file
@@ -1522,7 +1526,7 @@ def mergeme(s1, s2):
     return ''.join([a+b for a, b in zip(s1, s2)])
 
 
-def timeEval(s,glob=None):
+def timeEval(s, glob=None):
     """Return the time needed for evaluating a string.
 
     s is a string with a valid Python instructions.
@@ -1633,7 +1637,7 @@ def numsplit(s):
     return RE_digits.split(s)
 
 
-def splitDigits(s,pos=-1):
+def splitDigits(s, pos=-1):
     """Split a string at a sequence of digits.
 
     The input string is split in three parts, where the second part is
@@ -1746,7 +1750,7 @@ class NameSequence(object):
 
     """
 
-    def __init__(self,name,ext=''):
+    def __init__(self, name, ext=''):
         """Create a new NameSequence from name,ext."""
         prefix, number, suffix = splitDigits(name)
         if len(number) > 0:
@@ -1781,14 +1785,14 @@ class NameSequence(object):
         The glob() method returns a pattern that can be used in a
         UNIX-like shell command to select all the generated file names.
         """
-        m = re.match(r'(.*)%\d*d(.*)',self.template)
+        m = re.match(r'(.*)%\d*d(.*)', self.template)
         if m:
-            return "{}*{}".format(m.group(1),m.group(2))
+            return "{}*{}".format(m.group(1), m.group(2))
         else:
             raise ValueError("Invalid template")
 
 
-def globFiles(pattern,sort=hsorted):
+def globFiles(pattern, sort=hsorted):
     """Return a (sorted) list of files matching a filename pattern.
 
     A function may be specified to sort/filter the list of file names.
@@ -1860,7 +1864,7 @@ def autoName(clas):
     return _autoname[name]
 
 
-def prefixDict(d,prefix=''):
+def prefixDict(d, prefix=''):
     """Prefix all the keys of a dict with the given prefix.
 
     Parameters
@@ -1881,10 +1885,10 @@ def prefixDict(d,prefix=''):
     >>> prefixDict({'a':0,'b':1},'p_')
     {'p_a': 0, 'p_b': 1}
     """
-    return dict([ (prefix+k, d[k]) for k in d ])
+    return dict([(prefix+k, d[k]) for k in d])
 
 
-def subDict(d,prefix='',strip=True):
+def subDict(d, prefix='', strip=True):
     """Return a dict with the items whose key starts with prefix.
 
     Parameters
@@ -1911,9 +1915,9 @@ def subDict(d,prefix='',strip=True):
     {'p_a': 0, 'p_b': 2}
     """
     if strip:
-        return dict([ (k.replace(prefix, '', 1), d[k]) for k in d if k.startswith(prefix) ])
+        return dict([(k.replace(prefix, '', 1), d[k]) for k in d if k.startswith(prefix)])
     else:
-        return dict([ (k, d[k]) for k in d if k.startswith(prefix) ])
+        return dict([(k, d[k]) for k in d if k.startswith(prefix)])
 
 
 def selectDict(d, keys, remove=False):
@@ -1952,7 +1956,7 @@ def selectDict(d, keys, remove=False):
     {1: 1, 3: 9}
     """
     keys = set(d) & set(keys)
-    sel = dict([ (k, d[k]) for k in keys ])
+    sel = dict([(k, d[k]) for k in keys])
     if remove:
         for k in keys:
             del d[k]
@@ -1986,7 +1990,7 @@ def removeDict(d, keys):
     >>> removeDict(d,[4,0])
     {1: 1, 2: 4, 3: 9, 5: 25}
     """
-    return dict([ (k, d[k]) for k in set(d)-set(keys) ])
+    return dict([(k, d[k]) for k in set(d)-set(keys)])
 
 
 def refreshDict(d, src):
@@ -2027,10 +2031,10 @@ def selectDictValues(d, values):
     >>> selectDictValues(d,range(10))
     [0, 1, 2, 3]
     """
-    return [ k for k in d if d[k] in values ]
+    return [k for k in d if d[k] in values]
 
 
-def dictStr(d,skipkeys=[]):
+def dictStr(d, skipkeys=[]):
     """Convert a dict to a string.
 
     This is much like dict.__str__, but formats all keys as
@@ -2047,7 +2051,7 @@ def dictStr(d,skipkeys=[]):
     >>> dictStr({'a':0, 'b':1, 'c':2}, ['b'])
     "{'a': 0, 'c': 2}"
     """
-    s = [ "'%s': %r" % (k,d[k]) for k in d if k not in skipkeys ]
+    s = ["'%s': %r" % (k, d[k]) for k in d if k not in skipkeys]
     return '{' + ', '.join(sorted(s)) + '}'
 
 
@@ -2120,7 +2124,7 @@ def listAllFonts():
         warning("fc-list could not find your font files.\nMaybe you do not have fontconfig installed?")
         fonts = []
     else:
-        fonts = sorted([ Path(f.strip()) for f in P.out.split('\n') ])
+        fonts = sorted([Path(f.strip()) for f in P.out.split('\n')])
         if len(fonts[0]) <= 1:
             fonts = fonts[1:]
     return fonts
@@ -2149,7 +2153,7 @@ def is_valid_mono_font(fontfile):
 
 def listMonoFonts():
     """List all monospace font files found on the system."""
-    fonts = [ f for f in listAllFonts() if is_valid_mono_font(f) ]
+    fonts = [f for f in listAllFonts() if is_valid_mono_font(f)]
     return sorted(fonts)
 
 
@@ -2191,7 +2195,7 @@ def interrogate(item):
         firstline = doc.split('\n')[0]
         info["DOC:     "] = firstline
     for k in info:
-        print("{} {}".format(k,info[k]))
+        print("{} {}".format(k, info[k]))
 
 
 def memory_report(keys=None):
@@ -2214,7 +2218,7 @@ def memory_report(keys=None):
     return res
 
 
-def memory_diff(mem0,mem1,tag=None):
+def memory_diff(mem0, mem1, tag=None):
     m0 = mem0['MemUsed']/1024.
     m1 = mem1['MemUsed']/1024.
     m2 = m1 - m0
@@ -2223,7 +2227,7 @@ def memory_diff(mem0,mem1,tag=None):
 
 
 _mem_state = None
-def memory_track(tag=None,since=None):
+def memory_track(tag=None, since=None):
     global _mem_state
     if since is None:
         since = _mem_state
@@ -2257,14 +2261,17 @@ def totalMemSize(o, handlers={}, verbose=False):
     except ImportError:
         pass
 
-    dict_handler = lambda d: chain.from_iterable(d.items())
-    all_handlers = {tuple: iter,
-                    list: iter,
-                    deque: iter,
-                    dict: dict_handler,
-                    set: iter,
-                    frozenset: iter,
-                   }
+    def dict_handler(d):
+        return chain.from_iterable(d.items())
+
+    all_handlers = {
+        tuple: iter,
+        list: iter,
+        deque: iter,
+        dict: dict_handler,
+        set: iter,
+        frozenset: iter,
+    }
     all_handlers.update(handlers)     # user handlers take precedence
     seen = set()                      # track which object id's have already been seen
     default_size = getsizeof(0)       # estimate sizeof object without __sizeof__
@@ -2291,81 +2298,84 @@ def totalMemSize(o, handlers={}, verbose=False):
 # THis is not a good way of computing memory usage
 def vmSize():
     import os
-    return int(os.popen('ps h o vsize %s'%os.getpid()).read().strip())
+    return int(os.popen('ps h o vsize %s' % os.getpid()).read().strip())
+
 
 def memUsed():
     return memory_report()['MemUsed']
 
+
 def memory_used():
     import re
     rsskb = int(re.search(r'^VmRSS:\s+(\d+) kb$',
-                          open('/proc/self/status','r').read(),
+                          open('/proc/self/status', 'r').read(),
                           flags=re.IGNORECASE|re.MULTILINE).group(1))
     return rsskb
 
 ###########################################################################
 ####  Deprecated  #####
 
-@deprecated_by('utils.runCommand','utils.command')
-def runCommand(cmd,timeout=None,shell=True,**kargs):
-    P = command(cmd,timeout=timeout,shell=shell,**kargs)
+@deprecated_by('utils.runCommand', 'utils.command')
+def runCommand(cmd, timeout=None, shell=True, **kargs):
+    P = command(cmd, timeout=timeout, shell=shell, **kargs)
     return P.sta, P.out.rstrip('\n')
 
-@deprecated_by('utils.removeTree','Path.removeTree')
-def removeTree(path,top=True):
+@deprecated_by('utils.removeTree', 'Path.removeTree')
+def removeTree(path, top=True):
     Path(path).removeTree(top)
 
-@deprecated_by('utils.removeFile','Path.remove')
+@deprecated_by('utils.removeFile', 'Path.remove')
 def removeFile(filename):
     Path(filename).remove()
 
-@deprecated_by('utils.mtime','Path.mtime')
+@deprecated_by('utils.mtime', 'Path.mtime')
 def mtime(fn):
     return os.stat(fn).st_mtime
 
-@deprecated_by('utils.listDirs','Path.dirs')
+@deprecated_by('utils.listDirs', 'Path.dirs')
 def listDirs(path):
     return Path(path).dirs()
 
-@deprecated_by('utils.listFiles','Path.files')
+@deprecated_by('utils.listFiles', 'Path.files')
 def listFiles(path):
     return Path(path).files()
 
-@deprecated_by('utils.splitFilename','Path')
-def splitFilename(path,*args,**kargs):
+@deprecated_by('utils.splitFilename', 'Path')
+def splitFilename(path, *args, **kargs):
     p = Path(path)
     return p.parent, p.stem, p.suffix
 
-@deprecated_by('utils.listTree','Path.listTree')
-def listTree(path,*args,**kargs):
-    return Path(path).listTree(*args,**kargs)
+@deprecated_by('utils.listTree', 'Path.listTree')
+def listTree(path, *args, **kargs):
+    return Path(path).listTree(*args, **kargs)
 
-@deprecated_by('utils.tempName','Path.TempFile')
-def tempName(*args,**kargs):
-    return tempfile.mkstemp(*args,**kargs)[1]
+@deprecated_by('utils.tempName', 'Path.TempFile')
+def tempName(*args, **kargs):
+    return tempfile.mkstemp(*args, **kargs)[1]
 
-@deprecated_by('utils.changeExt','Path.with_suffix')
-def changeExt(path,ext,accept_ext=None,reject_ext=None):
+@deprecated_by('utils.changeExt', 'Path.with_suffix')
+def changeExt(path, ext, accept_ext=None, reject_ext=None):
     p = Path(path)
     oldext = p.suffix
-    if accept_ext and oldext not in accept_ext or reject_ext and oldext in reject_ext:
+    if (accept_ext and oldext not in accept_ext or
+        reject_ext and oldext in reject_ext):
         return str(p) + ext
     else:
         return str(p.with_suffix(ext))
 
-@deprecated_by('utils.normalizeFileType','Path.ftype')
+@deprecated_by('utils.normalizeFileType', 'Path.ftype')
 def normalizeFileType(ftype):
     return ftype.lower().lstrip('.')
 
-@deprecated_by('utils.fileTypeFromExt','Path.ftype or Path.filetype')
+@deprecated_by('utils.fileTypeFromExt', 'Path.ftype or Path.filetype')
 def fileTypeFromExt(fname):
     return Path(fname).filetype()
 
-@deprecated_by('utils.fileTypeComprFromExt','Path.ftype_compr')
+@deprecated_by('utils.fileTypeComprFromExt', 'Path.ftype_compr')
 def fileTypeComprFromExt(fname):
     return Path(fname).ftype_compr()
 
-@deprecated_by('utils.fileSize','Path.size')
+@deprecated_by('utils.fileSize', 'Path.size')
 def fileSize(fn):
     return Path(fn).size
 

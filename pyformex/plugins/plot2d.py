@@ -56,13 +56,13 @@ def init_plot2d_system(plot2d=None):
                 import matplotlib.pyplot as plt
         else:
             plot2d = None
-            pf.error("I can not draw the plot because I could not load the requested 2d plot library '%s' for your Python version (%s). You need to install one of the supported plot libraries and/or set the appropriate preference in your pyFormex configuration file or via the Settings->Settings Dialog menu item." % (plot2d_system,2 if pf.PY2 else 3))
+            pf.error("I can not draw the plot because I could not load the requested 2d plot library '%s' for your Python version (%s). You need to install one of the supported plot libraries and/or set the appropriate preference in your pyFormex configuration file or via the Settings->Settings Dialog menu item." % (plot2d_system, 2 if pf.PY2 else 3))
 
     plot2d_system = plot2d
     return plot2d_system
 
 
-def showStepPlot(x,y,xlabel='',ylabel='',label='',title=None):
+def showStepPlot(x, y, xlabel='', ylabel='', label='', title=None):
     """
     Show a step plot of x,y data.
 
@@ -88,7 +88,7 @@ def showStepPlot(x,y,xlabel='',ylabel='',label='',title=None):
         g.plot(data)
 
     elif plot2d_system == 'matplotlib':
-        g = plt.figure() # create new fig
+        g = plt.figure()  # create new fig
         plots.append(g)
         #plt.close() # close the current figure (if any)
         plt.step(x, y, where='post', label=label)
@@ -101,7 +101,7 @@ def showStepPlot(x,y,xlabel='',ylabel='',label='',title=None):
         plt.show()
 
 
-def showHistogram(x,y,cumulative=False,xlabel='',ylabel='',label='',title=''):
+def showHistogram(x, y, cumulative=False, xlabel='', ylabel='', label='', title=''):
     """
     Show a histogram of x,y data.
 
@@ -119,12 +119,12 @@ def showHistogram(x,y,cumulative=False,xlabel='',ylabel='',label='',title=''):
     showStepPlot(x, y, xlabel=xlabel, ylabel=ylabel, label=label, title=title)
 
 
-def createHistogram(data,cumulative=False,**kargs):
+def createHistogram(data, cumulative=False, **kargs):
     """
     Create a histogram from data
 
     """
-    y, x = at.histogram(data,**kargs)
+    y, x = at.histogram(data, **kargs)
     if cumulative:
         y = y.cumsum()
     return y, x
@@ -145,9 +145,9 @@ if __name__ == '__draw__':
     mi = 0
     ma = 10
     n = 100
-    x = np.arange(mi,ma)
-    y = np.random.randint(mi,ma,n)
-    title = "%s random numbers in range(%s,%s)" % (n,mi,ma)
-    showHistogram(x,y,xlabel='values',title=title)
+    x = np.arange(mi, ma)
+    y = np.random.randint(mi, ma, n)
+    title = "%s random numbers in range(%s,%s)" % (n, mi, ma)
+    showHistogram(x, y, xlabel='values', title=title)
 
 # End

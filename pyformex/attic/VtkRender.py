@@ -21,6 +21,19 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
+
+###
+#
+#  Problems:
+#  - it blocks the pyFormex event loop, therefore invalid for execution
+#    as script or app
+#  - it does not timeout, therefore invalid for use as example
+#
+#  Considerations:
+#  - does it provide anything extra over pyFormex rendering?
+#
+###
+
 """renderVTK
 
 Create an interactive vtk window. Shows the correct sequence
@@ -30,20 +43,15 @@ from __future__ import absolute_import, division, print_function
 
 _status = 'flaky'
 _level = 'advanced'
-_topics = ['vtk','rendering']
-_techniques =  ['vtk','rendering']
+_topics = ['vtk', 'rendering']
+_techniques =  ['vtk', 'rendering']
 
 from pyformex.gui.draw import *
 from pyformex.arraytools import checkArray
 
-
 vtk = None
-###
-#
-#  This gives a flaky user experience
-#
 
-def renderVTK(object,color=[0.,0.,0.],bkg=[1.,1.,1.]):
+def renderVTK(object, color=[0., 0., 0.], bkg=[1., 1., 1.]):
     """Display an objet in an interactive vtk render window.
 
     Parameters:
@@ -56,10 +64,10 @@ def renderVTK(object,color=[0.,0.,0.],bkg=[1.,1.,1.]):
     vtk = vtk_itf.vtk
 
     vpd = vtk_itf.convert2VPD(object)
-    color=checkArray(color,shape=(3,),kind='f')
+    color=checkArray(color, shape=(3,), kind='f')
     # creating the actors mapper
     mapper = vtk.vtkPolyDataMapper()
-    mapper = vtk_itf.SetInput(mapper,vpd)
+    mapper = vtk_itf.SetInput(mapper, vpd)
     mapper = vtk_itf.Update(mapper)
 
     # creating the actor
@@ -101,7 +109,7 @@ def run():
     # Defer import because it causes hanging if not properly succeeds
     S = TriSurface.read(getcfg('datadir') / 'horse.off')
     pause(msg="Use the Play button to proceed, close the VTK window to finish.")
-    renderVTK(S,color=[0.1,0.4,0.2],bkg=[0,0,0])
+    renderVTK(S, color=[0.1, 0.4, 0.2], bkg=[0, 0, 0])
 
 if __name__ == '__draw__':
     run()

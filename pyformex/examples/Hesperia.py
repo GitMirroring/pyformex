@@ -163,8 +163,8 @@ def createGeometry():
     P = [0., 0., 0.]
     N = [0., 0., 1.]
 
-    newprops = [ 5, 6, 6, None, 4, None, None ]
-    F = F.cutWithPlane(P, N, side='+', newprops=newprops)#,atol=0.0001)
+    newprops = [5, 6, 6, None, 4, None, None]
+    F = F.cutWithPlane(P, N, side='+', newprops=newprops)  # ,atol=0.0001)
     #clear()
     draw(F)
 
@@ -192,7 +192,7 @@ def createGeometry():
 
     clear()
     draw(F, alpha=0.4)
-    export({'F':F})
+    export({'F': F})
 
 
 def assignProperties():
@@ -223,7 +223,7 @@ def exportProperties():
         p = res['Property Name']
         if not p.startswith('prop:'):
             p = "prop:%s" % p
-        export({p:F.prop})
+        export({p: F.prop})
 
 
 def selectProperties():
@@ -263,7 +263,7 @@ def connections(elems):
     the numbers of the rows of elems that contain (at least) one value
     equal to the index of the list.
     """
-    return [ (i, list(where(elems==i)[0])) for i in unique(elems.flat) ]
+    return [(i, list(where(elems==i)[0])) for i in unique(elems.flat)]
 
 
 #####################################################################
@@ -311,7 +311,7 @@ def createFrameModel():
     print(conn)
 
     # Filter out the single connection edges
-    internal = [ c[0] for c in conn if len(c[1]) > 1 ]
+    internal = [c[0] for c in conn if len(c[1]) > 1]
     print("Internal edges in quadrilaterals: %s" % internal)
 
     E = Formex(nodes[edges], 1)
@@ -343,7 +343,7 @@ def createFrameModel():
     J = 4 * A**2 / (2*(b+h)/t)
 
     tube = {
-        'name':'tube',
+        'name': 'tube',
         'cross_section': A,
         'moment_inertia_11': I1,
         'moment_inertia_22': I2,
@@ -368,14 +368,14 @@ def createFrameModel():
     print("Area:\n%s" % area)
     # compute bar lengths
     bars = nodes[tubes]
-    barV = bars[:, 1,:] - bars[:, 0,:]
+    barV = bars[:, 1, :] - bars[:, 0, :]
     barL = sqrt((barV*barV).sum(axis=-1))
     print("Member length:\n%s" % barL)
 
 
     ### DEFINE LOAD CASE (ask user) ###
     res = askItems(
-        [ _I('Steel', True),
+        [_I('Steel', True),
           _I('Glass', True),
           _I('Snow', False),
           _I('Solver', choices=['Calpy', 'Abaqus']),
@@ -384,7 +384,7 @@ def createFrameModel():
         return
 
     nlc = 0
-    for lc in [ 'Steel', 'Glass', 'Snow' ]:
+    for lc in ['Steel', 'Glass', 'Snow']:
         if res[lc]:
             nlc += 1
     NODLoad = zeros((nlc, S.ncoords(), 3))
@@ -396,27 +396,27 @@ def createFrameModel():
         print("Weight per length %s" % lwgt)
         # assemble steel weight load
         for e, L in zip(tubes, barL):
-            NODLoad[nlc, e] += [ 0., 0., - L * lwgt / 2 ]
+            NODLoad[nlc, e] += [0., 0., - L * lwgt / 2]
         nlc += 1
 
     if res['Glass']:
         # the GLASS weight
-        wgt = 450e-6 # N/mm**2
+        wgt = 450e-6  # N/mm**2
         # assemble uniform glass load
         for e, a in zip(S.elems, area):
-            NODLoad[nlc, e] += [ 0., 0., - a * wgt / 3 ]
+            NODLoad[nlc, e] += [0., 0., - a * wgt / 3]
         nlc += 1
 
     if res['Snow']:
         # NON UNIFORM SNOW
         fn = '../data/hesperia-nieve.prop'
         snowp = fromfile(fn, sep=',')
-        snow_uniform = 320e-6 # N/mm**2
-        snow_non_uniform = { 1:333e-6, 2:133e-6, 3:133e-6, 4:266e-6, 5:266e-6, 6:667e-6 }
+        snow_uniform = 320e-6  # N/mm**2
+        snow_non_uniform = {1: 333e-6, 2: 133e-6, 3: 133e-6, 4: 266e-6, 5: 266e-6, 6: 667e-6}
 
         # assemble non-uniform snow load
         for e, a, p in zip(S.elems, area, snowp):
-            NODLoad[nlc, e] += [ 0., 0., - a * snow_non_uniform[p] / 3]
+            NODLoad[nlc, e] += [0., 0., - a * snow_non_uniform[p] / 3]
         nlc += 1
 
     # For Abaqus: put the nodal loads in the properties database
@@ -438,7 +438,7 @@ def createFrameModel():
     PDB.elemProp(set=arange(ntubes), section=tubesection, eltype='FRAME3D')
 
     # Create support systems (vertical beams)
-    bot2 = bot + [ 0., 0., -200.]         # new nodes 200mm below bot
+    bot2 = bot + [0., 0., -200.]         # new nodes 200mm below bot
     botnodes2 = arange(botnodes.shape[0]) + nnodes  # node numbers
     nodes = concatenate([nodes, bot2])
     supports = column_stack([botnodes, botnodes2])
@@ -446,7 +446,7 @@ def createFrameModel():
     ## !!!
     ## THIS SHOULD BE FIXED !!!
     supportsection = ElemSection(material=steel, section={
-        'name':'support',
+        'name': 'support',
         'cross_section': A,
         'moment_inertia_11': I1,
         'moment_inertia_22': I2,
@@ -476,7 +476,7 @@ def createFrameModel():
         fe_model = Dict(dict(solver='Calpy', nodes=nodes, elems=elems, prop=PDB, loads=NODLoad, botnodes=botnodes, nsteps=nlc))
     else:
         fe_model = Dict(dict(solver='Abaqus', nodes=nodes, elems=elems, prop=PDB, botnodes=botnodes, nsteps=nlc))
-    export({'fe_model':fe_model})
+    export({'fe_model': fe_model})
     print("FE model created and exported as 'fe_model'")
 
 
@@ -537,12 +537,12 @@ def createShellModel():
         step += 1
         NODLoad = zeros((S.ncoords(), 3))
         # add the GLASS weight
-        wgt = 450e-6 # N/mm**2
+        wgt = 450e-6  # N/mm**2
         # Or, calculate weight from density:
         # wgt = glass_plate['thickness'] * glass['density'] * 9810
         # assemble uniform glass load
         for e, a in zip(S.elems, area):
-            NODLoad[e] += [ 0., 0., - a * wgt / 3 ]
+            NODLoad[e] += [0., 0., - a * wgt / 3]
         # Put the nodal loads in the properties database
         for i, P in enumerate(NODLoad):
             PDB.nodeProp(tag=step, set=i, cload=[P[0], P[1], P[2], 0., 0., 0.])
@@ -553,11 +553,11 @@ def createShellModel():
         # add NON UNIFORM SNOW
         fn = '../data/hesperia-nieve.prop'
         snowp = fromfile(fn, sep=',')
-        snow_uniform = 320e-6 # N/mm**2
-        snow_non_uniform = { 1:333e-6, 2:133e-6, 3:133e-6, 4:266e-6, 5:266e-6, 6:667e-6 }
+        snow_uniform = 320e-6  # N/mm**2
+        snow_non_uniform = {1: 333e-6, 2: 133e-6, 3: 133e-6, 4: 266e-6, 5: 266e-6, 6: 667e-6}
         # assemble non-uniform snow load
         for e, a, p in zip(S.elems, area, snowp):
-            NODLoad[e] += [ 0., 0., - a * snow_non_uniform[p] / 3]
+            NODLoad[e] += [0., 0., - a * snow_non_uniform[p] / 3]
         # Put the nodal loads in the properties database
         for i, P in enumerate(NODLoad):
             PDB.nodeProp(tag=step, set=[i], cload=[P[0], P[1], P[2], 0., 0., 0.])
@@ -567,7 +567,7 @@ def createShellModel():
     bot = nodes[botnodes].reshape((-1, 1, 3))
     print("There are %s support nodes." % bot.shape[0])
 
-    botofs = bot + [ 0., 0., -0.2]
+    botofs = bot + [0., 0., -0.2]
     bbot2 = concatenate([bot, botofs], axis=1)
     print(bbot2.shape)
     S = Formex(bbot2)
@@ -586,7 +586,7 @@ def createShellModel():
     botnodeset = Nset(bc.nr)
 
     fe_model = Dict(dict(nodes=nodes, elems=elems, prop=PDB, botnodeset=botnodeset, nsteps=step))
-    export({'fe_model':fe_model})
+    export({'fe_model': fe_model})
     smooth()
     lights(False)
 
@@ -621,11 +621,11 @@ def createAbaqusInput():
         print("No Job Name: writing to sys.stdout")
         jobname = None
 
-    out = [ Output(type='history'),
+    out = [Output(type='history'),
             Output(type='field'),
             ]
 
-    res = [ Result(kind='NODE', keys=['U', 'COORD']),
+    res = [Result(kind='NODE', keys=['U', 'COORD']),
             Result(kind='ELEMENT', keys=['S'], pos='AVERAGED AT NODES'),
             Result(kind='ELEMENT', keys=['SINV'], pos='AVERAGED AT NODES'),
             Result(kind='ELEMENT', keys=['SF'], pos='AVERAGED AT NODES'),
@@ -737,7 +737,7 @@ def runCalpyAnalysis():
     for i, mat in enumerate(matprops):  # proces in same order as above!
         matnr[mat.set] = i+1
     elements = concatenate([FE.elems + 1,         # the normal node numbers
-                            nnod * ones(shape=(nel, 1), dtype=int), # extra node
+                            nnod * ones(shape=(nel, 1), dtype=int),  # extra node
                             matnr.reshape((-1, 1))],  # mat number
                            axis=1)
 
@@ -770,7 +770,7 @@ def runCalpyAnalysis():
     fe_util.NumberEquations(bcon)
     if verbose:
         print("Calpy.DOF numbering")
-        print(bcon) # all DOFs are numbered from 1 to ndof
+        print(bcon)  # all DOFs are numbered from 1 to ndof
 
     # The number of free DOFs remaining
     ndof = bcon.max()
@@ -803,7 +803,7 @@ def runCalpyAnalysis():
             cload[i] += v
         print(cload)
         print(cload.shape)
-        loads[:, 0] = fe_util.AssembleVector(loads[:, 0], cload, bcon[p.set,:])
+        loads[:, 0] = fe_util.AssembleVector(loads[:, 0], cload, bcon[p.set, :])
     if verbose:
         print("Calpy.Loads")
         print(loads)
@@ -818,7 +818,7 @@ def runCalpyAnalysis():
     displ, frc = beam3d.static(coords, bcon, mats, elements, loads, Echo=True)
     print("Calpy analysis has finished --- Runtime was %s seconds." % (time.clock()-starttime))
     # Export the results, but throw way these for the extra (last) node
-    export({'calpy_results':(displ[:-1], frc)})
+    export({'calpy_results': (displ[:-1], frc)})
 
 
 def postCalpy():
@@ -847,8 +847,8 @@ def postCalpy():
                     ('None', 'No results'),
                     ]
     # split in two lists
-    frc_keys = [ c[0] for c in frc_contents ]
-    frc_desc = [ c[1] for c in frc_contents ]
+    frc_keys = [c[0] for c in frc_contents]
+    frc_desc = [c[1] for c in frc_contents]
 
     # Ask the user which results he wants
     res = askItems([('Type of result', None, 'select', frc_desc),
@@ -935,7 +935,7 @@ def show_menu():
 def close_menu():
     """Close the menu."""
     m = pf.GUI.menu.item('Hesperia')
-    if m :
+    if m:
         m.remove()
 
 def reload_menu():

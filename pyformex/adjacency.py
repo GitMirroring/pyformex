@@ -74,7 +74,7 @@ def _sortAdjacency(adj):
     """
     if adj.shape[1] > 0:
         adj.sort(axis=-1)      # sort rows
-        maxc = adj.max(axis=0) # find maximum per column
+        maxc = adj.max(axis=0)  # find maximum per column
         adj = adj[:, maxc>=0]   # retain columns with non-negative maximum
     return adj
 
@@ -123,11 +123,11 @@ def _reduceAdjacency(adj):
     adj = at.checkArray(adj, ndim=2)
     n = adj.shape[0]
     if n > 0:
-        adj[adj == np.arange(n).reshape(n, -1)] = -1 # remove the item i
+        adj[adj == np.arange(n).reshape(n, -1)] = -1  # remove the item i
         adj.sort(axis=1)
-        adj[np.where(adj[:, :-1] == adj[:, 1:])] = -1 #remove duplicate items
+        adj[np.where(adj[:, :-1] == adj[:, 1:])] = -1  # remove duplicate items
         adj.sort(axis=1)
-        maxc = adj.max(axis=0) # find maximum per column
+        maxc = adj.max(axis=0)  # find maximum per column
         adj = adj[:, maxc>=0]   # retain columns with non-negative maximum
     return adj
 
@@ -231,7 +231,7 @@ class Adjacency(np.ndarray):
     >>> Adjacency([[]])
     Adjacency([], shape=(1, 0))
     """
-    def __new__(clas,data=[],dtyp=None,copy=False,normalize=True,allow_self=False,bidirectional=False,check_max=True):
+    def __new__(clas, data=[], dtyp=None, copy=False, normalize=True, allow_self=False, bidirectional=False, check_max=True):
         """Create a new Adjacency table."""
 
         # Turn the data into an array, and copy if requested
@@ -384,7 +384,7 @@ class Adjacency(np.ndarray):
                [1, 2]])
 
         """
-        p = [ [[i, j] for j in k if j >= 0] for i, k in enumerate(self[:-1]) if max(k) >= 0]
+        p = [[[i, j] for j in k if j >= 0] for i, k in enumerate(self[:-1]) if max(k) >= 0]
         p = np.row_stack(p)
         return p[p[:, 1] > p[:, 0]]
 
@@ -428,18 +428,18 @@ class Adjacency(np.ndarray):
         adj = np.concatenate([self, adj], axis=-1)
         for i in range(len(adj)):
             row = adj[i]
-            mult,uniq = at.multiplicity(row[row>=0])
+            mult, uniq = at.multiplicity(row[row>=0])
             r = uniq[mult==1]
             nr = len(r)
             adj[i] = -1
             if nr > 0:
-                adj[i,-nr:] = r
+                adj[i, -nr:] = r
         return Adjacency(adj)
 
 
     ### frontal methods ###
 
-    def frontGenerator(self,startat=0,frontinc=1,partinc=1):
+    def frontGenerator(self, startat=0, frontinc=1, partinc=1):
         """Generator function returning the frontal elements.
 
         This is a generator function and is normally not used directly,
@@ -489,7 +489,7 @@ class Adjacency(np.ndarray):
             # Determine adjacent elements
             elems = np.unique(np.asarray(self[elems]))
             elems = elems[elems >= 0]
-            elems = elems[p[elems] < 0 ]
+            elems = elems[p[elems] < 0]
             if elems.size > 0:
                 continue
 
@@ -501,7 +501,7 @@ class Adjacency(np.ndarray):
                 prop += partinc
 
 
-    def frontWalk(self,startat=0,frontinc=1,partinc=1,maxval=-1):
+    def frontWalk(self, startat=0, frontinc=1, partinc=1, maxval=-1):
         """Walks through the elements by their node front.
 
         A frontal walk is executed starting from the given element(s).
@@ -549,7 +549,7 @@ class Adjacency(np.ndarray):
         return p
 
 
-    def front(self,startat=0,add=False):
+    def front(self, startat=0, add=False):
         """Returns the elements of the first node front.
 
         Parameters

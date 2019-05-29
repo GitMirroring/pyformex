@@ -42,7 +42,7 @@ def lrange(*args):
     return list(range(*args))
 
 
-def roll(a,n=1):
+def roll(a, n=1):
     """Roll the elements of a list n positions forward (backward if n < 0)
 
     >>> roll(lrange(5),2)
@@ -57,7 +57,7 @@ def union(a, b):
     >>> union(lrange(3),lrange(1,4))
     [0, 1, 2, 3]
     """
-    return a + [ i for i in b if i not in a ]
+    return a + [i for i in b if i not in a]
 
 
 def difference(a, b):
@@ -66,7 +66,7 @@ def difference(a, b):
     >>> difference(lrange(3),lrange(1,4))
     [0]
     """
-    return [ i for i in a if i not in b ]
+    return [i for i in a if i not in b]
 
 
 def symdifference(a, b):
@@ -78,13 +78,13 @@ def symdifference(a, b):
     return difference(a, b) + difference(b, a)
 
 
-def intersection (a, b):
+def intersection(a, b):
     """Return a list with all items in a and  in b, in the order of a.
 
     >>> intersection(lrange(3),lrange(1,4))
     [1, 2]
     """
-    return [ i for i in a if i in b ]
+    return [i for i in a if i in b]
 
 
 def concatenate(a):
@@ -97,7 +97,7 @@ def concatenate(a):
     return functools.reduce(list.__add__, a)
 
 
-def flatten(a,recurse=False):
+def flatten(a, recurse=False):
     """Flatten a nested list.
 
     By default, lists are flattened one level deep.
@@ -121,7 +121,7 @@ def flatten(a,recurse=False):
     return r
 
 
-def group(a,n):
+def group(a, n):
     """Group a list by sequences of maximum n items.
 
     Parameters:
@@ -138,7 +138,7 @@ def group(a,n):
       [[3.0, 2], [6.5, 5], ['hi']]
 
     """
-    return [ a[i:i+n] for i in range(0,len(a),n) ]
+    return [a[i:i + n] for i in range(0, len(a), n)]
 
 
 def select(a, b):
@@ -149,7 +149,7 @@ def select(a, b):
     >>> select(range(2,6),[1,3])
     [3, 5]
     """
-    return [ a[i] for i in b ]
+    return [a[i] for i in b]
 
 
 def remove(a, b):
@@ -158,7 +158,7 @@ def remove(a, b):
     >>> remove(range(2,6),[1,3])
     [2, 4]
     """
-    return [ ai for i, ai in enumerate(a) if i not in b ]
+    return [ai for i, ai in enumerate(a) if i not in b]
 
 
 def toFront(l, i):
@@ -177,10 +177,11 @@ def toFront(l, i):
     """
     if i in l:
         l.remove(i)
-    l[0:0] = [ i ]
+    l[0:0] = [i]
 
 
 class List(list):
+
     """A versatile list class.
 
     This class extends the builtin list type with automatic calling
@@ -197,16 +198,21 @@ class List(list):
     [True, False]
 
     """
-    def __init__(self,*args):
-        list.__init__(self,*args)
+
+    def __init__(self, *args):
+        list.__init__(self, *args)
+
     def __getattr__(self, attr):
 
         def on_all(*args, **kwargs):
-            return List([ getattr(obj, attr)(*args, **kwargs) for obj in self ])
+            return List([getattr(obj, attr)(*args, **kwargs) for obj in self])
+
         return on_all
+
     def __getstate__(self):
         """Allow a List to be pickled."""
         return list(self)
+
     def __setstate__(self, state):
         """Allow a List to be set from pickle"""
         self.__init__(state)

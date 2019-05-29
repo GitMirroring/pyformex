@@ -18,7 +18,7 @@ from __future__ import absolute_import, division, print_function
 dirname = pf.pyformexdir / 'pyformex' / 'data'
 dirname = askDirname(dirname)
 
-files = dirname.listTree(listdirs=False,includefiles='.*pyf$')
+files = dirname.listTree(listdirs=False, includefiles='.*pyf$')
 
 
 def test_open_project(f):

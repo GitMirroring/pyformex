@@ -110,7 +110,7 @@ def createGeometry():
     # some attribute afterwards.
     T.attrib.alpha = 0.6
 
-    return List([S,T,C,D])
+    return List([S, T, C, D])
 
 
 def run():
@@ -125,7 +125,7 @@ def run():
     objects = createGeometry()
 
     # make them available in the GUI
-    export([(obj.attrib.name,obj) for obj in objects])
+    export([(obj.attrib.name, obj) for obj in objects])
 
     # draw the objects
     draw(objects)

@@ -282,6 +282,7 @@ elsewhere.
    ref/path
    ref/flatkeydb
    ref/timer
+   ref/track
 
 ..   ref/sendmail  currently fails to be imported
 

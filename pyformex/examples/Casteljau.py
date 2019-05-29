@@ -106,7 +106,7 @@ def run():
     draw(C.coords)
     drawNumbers(C.coords)
 
-    setDrawOptions({'bbox':None})
+    setDrawOptions({'bbox': None})
 
     # Compute and show the deCasteljau construction
     Q = nurbs.deCasteljau(C.coords, value)

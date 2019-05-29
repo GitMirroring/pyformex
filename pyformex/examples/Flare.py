@@ -34,7 +34,7 @@ _techniques = ['color', 'dialog', 'transform', 'function']
 
 from pyformex.gui.draw import *
 
-def addFlares(F,dir=[0, 2]):
+def addFlares(F, dir=[0, 2]):
     """Adds flares at both ends of the structure.
 
     The flare parameters are hardcoded, a real-life example would

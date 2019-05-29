@@ -127,9 +127,9 @@ def ros(self, i, j, x, y, n, angle):
         return self.rosette(n, -angle, 1, [x, 0, y])
 
 @formex_method
-def tranic(self,*args,**kargs):
+def tranic(self, *args, **kargs):
     n = len(args)//2
-    d = [ i-1 for i in args[:n] ]
+    d = [i-1 for i in args[:n]]
     return self.translatem(*list(zip(d, args[n:])))
 @formex_method
 def tranid(self, t1, t2):
@@ -145,20 +145,20 @@ def tranix(self, t1, t2, t3):
     return self.translate([t1, t2, t3])
 
 @formex_method
-def tranad(self,a1,a2,b1,b2,t=None):
+def tranad(self, a1, a2, b1, b2, t=None):
     return self.translate([b1-a1, b2-a2, 0.], t)
 @formex_method
-def tranas(self,a1,a2,b1,b2,t=None):
+def tranas(self, a1, a2, b1, b2, t=None):
     return self.translate([b1-a1, 0., b2-a2], t)
 @formex_method
-def tranat(self,a1,a2,b1,b2,t=None):
+def tranat(self, a1, a2, b1, b2, t=None):
     return self.translate([0., b1-a1, b2-a2], t)
 @formex_method
-def tranax(self,a1,a2,a3,b1,b2,b3,t=None):
+def tranax(self, a1, a2, a3, b1, b2, b3, t=None):
     return self.translate([b1-a1, b2-a2, b3-a3], t)
 
 @formex_method
-def rinic(self,*args,**kargs):
+def rinic(self, *args, **kargs):
     n = len(args)//3
     F = self
     for d, m, t in zip(args[:n], args[n:2*n], args[2*n:]):
@@ -175,7 +175,7 @@ def rinit(self, n1, n2, t1, t2):
     return self.rin(2, n1, t1).rin(3, n2, t2)
 
 @formex_method
-def lamic(self,*args,**kargs):
+def lamic(self, *args, **kargs):
     n = len(args)//2
     F = self
     for d, p in zip(args[:n], args[n:]):
@@ -192,23 +192,23 @@ def lamit(self, t1, t2):
     return self.lam(2, t1).lam(2, t2)
 
 @formex_method
-def rosad(self,a,b,n=4,angle=90):
+def rosad(self, a, b, n=4, angle=90):
     return self.rosette(n, angle, 2, [a, b, 0])
 @formex_method
-def rosas(self,a,b,n=4,angle=90):
+def rosas(self, a, b, n=4, angle=90):
     return self.rosette(n, angle, 1, [a, 0, b])
 @formex_method
-def rosat(self,a,b,n=4,angle=90):
+def rosat(self, a, b, n=4, angle=90):
     return self.rosette(n, angle, 0, [0, a, b])
 
 @formex_method
-def genid(self,n1,n2,t1,t2,bias=0,taper=0):
+def genid(self, n1, n2, t1, t2, bias=0, taper=0):
     return self.replic2(n1, n2, t1, t2, 0, 1, bias, taper)
 @formex_method
-def genis(self,n1,n2,t1,t2,bias=0,taper=0):
+def genis(self, n1, n2, t1, t2, bias=0, taper=0):
     return self.replic2(n1, n2, t1, t2, 0, 2, bias, taper)
 @formex_method
-def genit(self,n1,n2,t1,t2,bias=0,taper=0):
+def genit(self, n1, n2, t1, t2, bias=0, taper=0):
     return self.replic2(n1, n2, t1, t2, 1, 2, bias, taper)
 
 @formex_method

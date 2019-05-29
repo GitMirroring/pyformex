@@ -21,6 +21,7 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
+
 """Attributes
 
 This module defines a general class for adding extra attributes to
@@ -28,12 +29,12 @@ other objects without cluttering the name space.
 """
 from __future__ import absolute_import, division, print_function
 
-
 from pyformex.mydict import Dict
 from pyformex import utils
 
 
 class Attributes(Dict):
+
     """A general class for holding attributes.
 
     This class is a versatile :term:`Mapping` class for objects that need
@@ -120,16 +121,14 @@ class Attributes(Dict):
             default_factory = Dict.returnNone
         Dict.__init__(self, default_factory, *args, **kargs)
 
-
     # with args: key lookup
     # with kargs: set values
-    def __call__(self,*args,**kargs):
+    def __call__(self, *args, **kargs):
         if len(args) > 0:
             return self[args[0]]
         else:
             for k in kargs:
-                setattr(self,k,kargs[k])
-
+                setattr(self, k, kargs[k])
 
     # Remove items when value is set to None
     def __setitem__(self, key, value):
@@ -140,7 +139,6 @@ class Attributes(Dict):
             Dict.__setitem__(self, key, value)
 
     __setattr__ = __setitem__
-
 
 
 # End

@@ -37,7 +37,7 @@ _techniques = ['dialog', 'elements']
 
 from pyformex.gui.draw import *
 
-from pyformex.elements import elementType,elementNames
+from pyformex.elements import ElementType
 from pyformex.mesh import Mesh
 from pyformex import utils
 from pyformex import olist
@@ -46,18 +46,17 @@ from pyformex import olist
 colors = [black, blue, yellow, red]
 
 def showElement(eltype, options):
-    print(eltype)
     clear()
-    drawText("Element type: %s" %eltype, (100, 200), size=18, color=black)
-    el = elementType(eltype)
-    print(el)
+    M = Mesh(eltype=eltype)
+    print(M.eltype)
 
     if options['Show report']:
-        print(el.report())
+        print(M.report())
 
-    M = el.toMesh()
+    #drawText("Element type: %s" %eltype, (100, 200), size=18, color=black)
 
-    ndim = el.ndim
+    ndim = M.level()
+    print(ndim)
 
     if ndim == 3:
         view('iso')
@@ -90,8 +89,8 @@ def showElement(eltype, options):
     elif options['Draw as'] == 'Border':
         M = M.getBorderMesh()
 
-    draw(M.coords)#,color=None,wait=False)
-    drawNumbers(M.coords, color=None)
+    #draw(M.coords)  # ,color=None,wait=False)
+    #drawNumbers(M.coords, color=None)
 
 
     if options['Color setting'] == 'prop':
@@ -104,7 +103,7 @@ def showElement(eltype, options):
 def run():
     ElemList = []
     for ndim in [0, 1, 2, 3]:
-        ElemList += elementNames(ndim)
+        ElemList += ElementType.list(ndim)
 
     res = {
         'Deformed': True,
@@ -120,7 +119,7 @@ def run():
     res = askItems(
         store=res,
         items=[
-            _I('Element Type', choices=['All',]+ElemList),
+            _I('Element Type', choices=['All', ]+ElemList),
             _I('Deformed', itemtype='bool'),
             _I('Mirrored', itemtype='radio', choices=['No', 'x', 'y', 'z']),
             _I('Draw as', itemtype='radio', choices=['Mesh', 'Formex', 'Border']),

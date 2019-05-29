@@ -82,7 +82,7 @@ imagefile = pf.cfg['pyformexdir'] / 'data' / 'butterfly.png'
 
 def drawNames(F):
     for Fi in F:
-        drawText(Fi.attrib.name,Fi.bbox()[0] + (-0.5,0.5,0.),color=black)
+        drawText(Fi.attrib.name, Fi.bbox()[0] + (-0.5, 0.5, 0.), color=black)
 
 
 def run():
@@ -95,7 +95,7 @@ def run():
     if not imagefile:
         return
 
-    image = image2array(imagefile,'RGBA')
+    image = image2array(imagefile, 'RGBA')
     if image is None:
         return
 
@@ -103,12 +103,12 @@ def run():
 
     palette = pf.canvas.settings.colormap
     ncolors = len(palette)
-    F = Formex('4:0123').replicm((ncolors,1)).setProp(arange(ncolors)).toMesh()
-    G = [ F.trl(1,(1+i)*F.sizes()[1]) for i in range(4) ]
+    F = Formex('4:0123').replicm((ncolors, 1)).setProp(arange(ncolors)).toMesh()
+    G = [F.trl(1, (1+i)*F.sizes()[1]) for i in range(4)]
     for i in range(4):
-        G[i].attrib(name='G%s'%i,texture=image,texmode=i,alpha=0.5)
+        G[i].attrib(name='G%s'%i, texture=image, texmode=i, alpha=0.5)
     drawNames(G)
-    draw([F,G])
+    draw([F, G])
 
 if __name__ == '__draw__':
     run()

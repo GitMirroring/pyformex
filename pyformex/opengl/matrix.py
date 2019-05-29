@@ -41,7 +41,7 @@ class Vector4(np.matrix):
     """One or more homogeneous coordinates
 
     """
-    def __new__(clas,data=None):
+    def __new__(clas, data=None):
         """Create a new Vector4 instance"""
         data = np.asarray(data)
         if data.ndim < 1 or data.ndim > 2:
@@ -89,7 +89,7 @@ class Matrix4(np.matrix):
 
     """
 
-    def __new__(clas,data=None):
+    def __new__(clas, data=None):
         """Create a new Matrix instance"""
         if data is None:
             data = np.eye(4, 4)
@@ -178,7 +178,7 @@ class Matrix4(np.matrix):
         return self
 
 
-    def rotate(self,angle,axis=None):
+    def rotate(self, angle, axis=None):
         """Rotate a Matrix4.
 
         The rotation can be specified by

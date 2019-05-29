@@ -45,7 +45,7 @@ def create_menu(before='help'):
         ("&Set grid", create_grid),
         ("&Remove grid", remove_grid),
         ("---", None),
-        ("&Toggle Preview", toggle_preview, {'checkable':True}),
+        ("&Toggle Preview", toggle_preview, {'checkable': True}),
         ("---", None),
         ("&Draw Points", draw_points),
         ("&Draw Polyline", draw_polyline),
@@ -79,7 +79,7 @@ def reload_menu():
     close_menu()
     plugins.refresh('draw2d_menu')
     show_menu(before=before)
-    setDrawOptions({'bbox':'last'})
+    setDrawOptions({'bbox': 'last'})
     print(pf.GUI.menu.actionList())
 
 def test_menu():

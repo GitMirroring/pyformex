@@ -40,7 +40,7 @@ _topics = ['Geometry', 'Curve']
 _techniques = ['nurbs']
 
 from pyformex.gui.draw import *
-from pyformex.plugins.nurbs_menu import _options#, drawNurbs
+from pyformex.plugins.nurbs_menu import _options  # , drawNurbs
 from pyformex.plugins.curve import BezierSpline
 from pyformex.examples.NurbsCurveExamples import drawNurbs, nurbs_book_examples, createNurbs
 from pyformex import simple
@@ -50,7 +50,7 @@ from pyformex.lib import nurbs
 
 def showCurve(reverse=False):
     """Select and show a Nurbs curve."""
-    global N,dialog
+    global N, dialog
 
     if dialog:
         dialog.acceptData()
@@ -63,7 +63,7 @@ def showCurve(reverse=False):
     if reverse:
         N = N.reverse()
     print(N)
-    drawNurbs(N,color=blue,knotsize=5)
+    drawNurbs(N, color=blue, knotsize=5)
 
 
 
@@ -73,48 +73,48 @@ def showReverse():
 
 def insertKnot():
     """Insert a knot in the knot vector of Nurbs curve N."""
-    global N,dialog
+    global N, dialog
 
     dialog.acceptData()
     res = dialog.results
     u = eval('[%s]' % res['u'])
     N = N.insertKnots(u)
     print(N)
-    drawNurbs(N,color=red,knotsize=5)
+    drawNurbs(N, color=red, knotsize=5)
     zoomAll()
 
 
 def removeKnot():
     """Remove a knot from the knot vector of Nurbs curve N."""
-    global N,dialog
+    global N, dialog
 
     dialog.acceptData()
     res = dialog.results
     ur = res['ur']
     m = res['m']
     tol = res['tol']
-    N = N.removeKnot(ur,m,tol)
+    N = N.removeKnot(ur, m, tol)
     print(N)
-    drawNurbs(N,color=blue,knotsize=5)
+    drawNurbs(N, color=blue, knotsize=5)
     zoomAll()
 
 
 def removeAllKnots():
     """Remove all removable knots."""
-    global N,dialog
+    global N, dialog
 
     dialog.acceptData()
     res = dialog.results
     tol = res['tol']
     N = N.removeAllKnots(tol=tol)
     print(N)
-    drawNurbs(N,color=blue)
+    drawNurbs(N, color=blue)
     zoomAll()
 
 
 def elevateDegree():
     """Elevate the degree of the Nurbs curve N."""
-    global N,dialog
+    global N, dialog
 
     dialog.acceptData()
     res = dialog.results
@@ -126,55 +126,55 @@ def elevateDegree():
     else:
         return
     print(N)
-    draw(N,color=cyan,linewidth=3)
+    draw(N, color=cyan, linewidth=3)
     zoomAll()
 
 
 def decompose():
     """Decompose Nurbs curve N"""
-    global N,C,dialog
+    global N, C, dialog
 
     N1 = N.decompose()
     print(N1)
-    drawNurbs(N1,color=black,knotsize=10,knot_values=False)
+    drawNurbs(N1, color=black, knotsize=10, knot_values=False)
     zoomAll()
     C = BezierSpline(control=N1.coords.toCoords(), degree=N1.degree)
     #draw(C, color=blue)
 
-    for i,Ci in enumerate(C.split()):
+    for i, Ci in enumerate(C.split()):
         print(Ci)
         Ci.setProp(i)
-        draw(Ci,color=i,linewidth=5)
+        draw(Ci, color=i, linewidth=5)
 
 
 def unclamp():
     """(Un)Clamp the curve N"""
-    global N,C,dialog
+    global N, C, dialog
 
     if N.isClamped():
         N = N.unclamp()
     else:
         N = N.clamp()
     print(N)
-    drawNurbs(N,color=red,linewidth=3,clear=False)
+    drawNurbs(N, color=red, linewidth=3, clear=False)
 
 
 
 def projectPoints():
     """Project points on the NurbsCurve N"""
-    global N,dialog
+    global N, dialog
 
     dialog.acceptData()
     res = dialog.results
     npts = res['npts']
     show_distance = res['show_distance']
 
-    X = simple.randomPoints(npts,N.bbox())
-    draw(X,marksize=5)
+    X = simple.randomPoints(npts, N.bbox())
+    draw(X, marksize=5)
 
     for Xi in X:
-        u,P = N.projectPoint(Xi)
-        draw(Formex([[P,Xi]]),color=red)
+        u, P = N.projectPoint(Xi)
+        draw(Formex([[P, Xi]]), color=red)
         if show_distance:
             d = at.length(P-Xi)
             drawText("%s" %d, 0.5*(P+Xi))
@@ -217,30 +217,30 @@ def run():
     if dialog:
         dialog.close()
     dialog = Dialog([
-            _G('Curve Selection',[
+            _G('Curve Selection', [
                 _I('curv', 'default', choices=utils.hsorted(nurbs_book_examples.keys()),
-                   buttons=[('Show Curve',showCurve),('Show Reverse',showReverse)]),
+                   buttons=[('Show Curve', showCurve), ('Show Reverse', showReverse)]),
             ]),
-            _G('Knot Insertion',[
-                _I('u', 0.5, text='Knot value(s) to insert',                   buttons=[('Insert Knot',insertKnot)]),
+            _G('Knot Insertion', [
+                _I('u', 0.5, text='Knot value(s) to insert',                   buttons=[('Insert Knot', insertKnot)]),
             ]),
-            _G('Knot Removal',[
+            _G('Knot Removal', [
                 _I('ur', 0.5, text='Knot value to remove'),
-                _I('m', 1, text='How many times to remove',buttons=[('Remove Knot',removeKnot)]),
-                _I('tol', 0.001, text='Tolerance',buttons=[('Remove All Knots',removeAllKnots)]),
+                _I('m', 1, text='How many times to remove', buttons=[('Remove Knot', removeKnot)]),
+                _I('tol', 0.001, text='Tolerance', buttons=[('Remove All Knots', removeAllKnots)]),
             ]),
-            _G('Degree Elevation/Reduction',[
-                _I('nd', 1, text='How much to elevate/reduce the degree',buttons=[('Change Degree',elevateDegree)]),
+            _G('Degree Elevation/Reduction', [
+                _I('nd', 1, text='How much to elevate/reduce the degree', buttons=[('Change Degree', elevateDegree)]),
             ]),
-            _G('Point Projection',[
-                _I('npts', 10, text='How many points to project',buttons=[('Project Points',projectPoints)]),
+            _G('Point Projection', [
+                _I('npts', 10, text='How many points to project', buttons=[('Project Points', projectPoints)]),
                 _I('show_distance', True, text='Show distance'),
             ]),
         ], actions=[
-            ('Close',close),
-            ('Decompose',decompose),
-            ('(Un)Clamp',unclamp),
-            ('Decompose',decompose),
+            ('Close', close),
+            ('Decompose', decompose),
+            ('(Un)Clamp', unclamp),
+            ('Decompose', decompose),
         ])
     dialog.timeout = timeOut
     dialog.show()

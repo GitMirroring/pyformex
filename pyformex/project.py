@@ -89,16 +89,16 @@ if pf.PY3:
     class Unpickler(pickle.Unpickler):
         """Customized Unpickler class"""
 
-        def __init__(self,f,try_resolve=True):
+        def __init__(self, f, try_resolve=True):
             """Initialize the Unpickler"""
-            pickle.Unpickler.__init__(self,f,encoding='latin1')
+            pickle.Unpickler.__init__(self, f, encoding='latin1')
             self.try_resolve = try_resolve
             if not try_resolve:
                 pf.debug("NOT TRYING TO RESOLVE RELOCATIONS: YOU MAY GET INTO TROUBLE", pf.DEBUG.PROJECT)
 
-        def find_class(self,module,name):
-            pf.debug("FIND MODULE %s NAME %s" % (module,name), pf.DEBUG.PROJECT)
-            clas = pickle.Unpickler.find_class(self,module,name)
+        def find_class(self, module, name):
+            pf.debug("FIND MODULE %s NAME %s" % (module, name), pf.DEBUG.PROJECT)
+            clas = pickle.Unpickler.find_class(self, module, name)
             if not clas:
                 clas = find_class(module, name)
             return clas
@@ -106,7 +106,7 @@ if pf.PY3:
 
 if pf.PY2 and not pf.sphinx:
     default_protocol = pickle.HIGHEST_PROTOCOL
-    def Unpickler(f,try_resolve=True):
+    def Unpickler(f, try_resolve=True):
         """Create an Unpickler object"""
         unpickler = pickle.Unpickler(f)
         if try_resolve:
@@ -226,12 +226,12 @@ class Project(TrackedDict):
       <BLANKLINE>
       >>> print(utils.dictStr(P)) # doctest: +ELLIPSIS
       {'a': 1, 'b': 2, 'c': 3, 'd': [1, 2, 3], 'e': ...}
-      >>> P.save(quiet=True)
-      >>> print(P.filename)
-      >>> P.clear()
-      >>> print(utils.dictStr(P))
+      >>> with utils.TempFile() as tmp:
+      ...     P.save(filename=tmp.path, quiet=True)
+      ...     P.clear()
+      ...     print(utils.dictStr(P))
+      ...     P.load(quiet=True)
       {}
-      >>> P.load(quiet=True)
       >>> print(utils.dictStr(P)) # doctest: +ELLIPSIS
       {'a': 1, 'b': 2, 'c': 3, 'd': [1, 2, 3], 'e': ...}
 
@@ -243,14 +243,14 @@ class Project(TrackedDict):
     latest_format = 3
 
 
-    def __init__(self,filename=None,access='wr',convert=True,signature=_signature_,compression=5,binary=True,data={},protocol=default_protocol,**kargs):
+    def __init__(self, filename=None, access='wr', convert=True, signature=_signature_, compression=5, binary=True, data={}, protocol=default_protocol, **kargs):
         """Create a new project."""
         if 'create' in kargs:
             utils.warn("warn_project_create")
         if 'legacy' in kargs:
             utils.warn("warn_project_legacy")
 
-        self.filename = filename
+        self.filename = Path(filename) if filename else None
         self.access = access
         self.signature = str(signature)
         self.gzip = compression if compression in range(1, 10) else 0
@@ -258,19 +258,19 @@ class Project(TrackedDict):
         #print("DEBUG PROJECT: access %s gzip %s mode %s" % (self.access,self.gzip, self.mode))
         if protocol is None:
             protocol = default_protocol
-        self.protocol = min(protocol,pickle.HIGHEST_PROTOCOL) \
+        self.protocol = min(protocol, pickle.HIGHEST_PROTOCOL) \
             if self.mode == 'b' else 0
 
         TrackedDict.__init__(self)
-        if filename and Path(filename).exists() and 'r' in self.access:
+        if self.filename and self.filename.exists() and 'r' in self.access:
             # read existing contents
-            self.load(convert)
+            self.load(try_resolve=convert)
             self.hits = 0
         if data:
             self.update(data)
-        if filename and access=='w':
+        if self.filename and self.access=='w':
             # destroy existing contents
-            open(filename,'w').close()
+            self.filename.truncate()
         pf.debug("INITIAL hits = %s" % self.hits, pf.DEBUG.PROJECT)
 
 
@@ -295,11 +295,13 @@ class Project(TrackedDict):
         return dict([(k, v) for k, v in zip(store_attr, store_vals) if v is not None])
 
 
-    def save(self,quiet=False):
+    def save(self, filename=None, quiet=False):
         """Save the project to file."""
+        if filename is not None:
+            self.filename = Path(filename)
         if self.filename is None:
-            pf.debug("Not saving because no Project file opened", pf.DEBUG.PROJECT)
-            return
+            raise ValueError(
+                "No filename specified for the Project: can not save it")
         if 'w' not in self.access:
             pf.debug("Not saving because Project file opened readonly", pf.DEBUG.PROJECT)
             return
@@ -308,38 +310,35 @@ class Project(TrackedDict):
             print("Project variables changed: %s" % self.hits)
             print("Saving project %s with protocol %s, mode %s and compression %s" % (self.filename, self.protocol, self.mode, self.gzip))
 
-        f = open(self.filename, 'w'+self.mode)
-        # write header
-        header = "%s\n" % self.header_data()
-        if pf.PY3:
-            header = header.encode('utf-8')
-        f.write(header)
-        f.flush()
-        if self.gzip:
-            pyf = gzip.GzipFile(mode='w'+self.mode, compresslevel=self.gzip, fileobj=f)
-            pickle.dump(self, pyf, self.protocol)
-            pyf.close()
-        else:
-            pickle.dump(self, f, self.protocol)
-        f.close()
+        with self.filename.open('w'+self.mode) as f:
+            # write header
+            header = "%s\n" % self.header_data()
+            if pf.PY3:
+                header = header.encode('utf-8')
+            f.write(header)
+            f.flush()
+            if self.gzip:
+                pyf = gzip.GzipFile(mode='w'+self.mode, compresslevel=self.gzip, fileobj=f)
+                pickle.dump(self, pyf, self.protocol)
+                pyf.close()
+            else:
+                pickle.dump(self, f, self.protocol)
         self.hits = 0
 
 
-    def readHeader(self,quiet=False):
+    def readHeader(self, f, quiet=False):
         """Read the header from a project file.
 
+        f is the file opened for reading.
         Tries to read the header from different legacy formats,
         and if succesfull, adjusts the project attributes according
         to the values in the header.
         Returns the open file if succesfull.
         """
         self.format = -1
-        if not quiet:
-            print("Reading project file: %s" % self.filename)
-        f = open(self.filename, 'rb')
         fpos = f.tell()
         s = f.readline()
-        pf.debug("Project Header: %s" % s,pf.DEBUG.PROJECT)
+        pf.debug("Project Header: %s" % s, pf.DEBUG.PROJECT)
         # Try subsequent formats
         try:
             # newest format has header in text format
@@ -372,21 +371,25 @@ class Project(TrackedDict):
         return f
 
 
-    def load(self,try_resolve=True,quiet=False):
+    def load(self, filename=None, try_resolve=True, quiet=False):
         """Load a project from file.
 
         The loaded definitions will update the current project.
         """
-        f = self.readHeader(quiet)
-        #print("DEBUG PROJECT: access %s gzip %s mode %s" % (self.access,self.gzip, self.mode))
-        #print("DEBUG PROJECT: format %s" % self.format)
-        if self.format < Project.latest_format:
-            if not quiet:
-                print("Format looks like %s" % self.format)
-            utils.warn('warn_old_project')
-        pos = f.tell()
-        with f:
-            #try:  This masks errors
+        if filename is not None:
+            self.filename = Path(filename)
+        if self.filename is None:
+            raise ValueError(
+                "No filename specified for the Project: can not load")
+        if not quiet:
+            print("Reading project file: %s" % self.filename)
+        with self.filename.open('rb') as f:
+            f = self.readHeader(f, quiet)
+            if self.format < Project.latest_format:
+                if not quiet:
+                    print("Format looks like %s" % self.format)
+                utils.warn('warn_old_project')
+            pos = f.tell()
             if self.gzip > 0:
                 if not quiet:
                     print("Unpickling gzip")
@@ -401,7 +404,7 @@ class Project(TrackedDict):
             self.update(p)
 
 
-    def convert(self,filename=None):
+    def convert(self, filename=None):
         """Convert an old format project file.
 
         The project file is read, and if successfull, is immediately
@@ -411,25 +414,30 @@ class Project(TrackedDict):
         In both cases, access is set to 'wr', so the tha saved data can
         be read back immediately.
         """
-        self.load(True)
+        self.load(try_resolve=True)
         print("GOT KEYS %s" % list(self.keys()))
         if filename is not None:
-            self.filename = filename
+            self.filename = Path(filename)
         self.access = 'w'
         print("Will now save to %s" % self.filename)
         self.save()
 
 
-    def uncompress(self):
+    def uncompress(self, verbose=True):
         """Uncompress a compressed project file.
 
         The project file is read, and if successfull, is written
         back in uncompressed format. This allows to make conversions
         of the data inside.
         """
-        f = self.readHeader()
-        print(self.format, self.gzip)
-        if f:
+        if self.filename is None:
+            return
+        if verbose:
+            print("Uncompressing project file: %s" % self.filename)
+        with self.filename.open('rb') as f:
+            f = self.readHeader(f)
+            if verbose:
+                print(self.format, self.gzip)
             if self.gzip:
                 try:
                     pyf = gzip.GzipFile(self.filename, 'r', self.gzip, f)
@@ -449,11 +457,11 @@ class Project(TrackedDict):
                     else:
                         break
                 fu.close()
-                print("Uncompressed %s to %s" % (self.filename, fn))
+                if verbose:
+                    print("Uncompressed %s to %s" % (self.filename, fn))
 
             else:
                 utils.warn("warn_project_compression")
-            f.close()
 
 
     def delete(self):

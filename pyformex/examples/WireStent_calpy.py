@@ -168,7 +168,7 @@ def analysis(stent):
     nu = 0.3
     G = E/2/(1+nu)
     rho = 0.
-    mats[0] = mats[2] = [ E, G, rho, A, Izz, Iyy, J ]
+    mats[0] = mats[2] = [E, G, rho, A, Izz, Iyy, J]
     mats[1] = [E, G, 0.0, A*10**3, Izz*10**6, Iyy*10**6, 0.0]
     mats[3] = [E, G, 0.0, 0.0, Izz*10**6, Iyy*10**6, 1.0]
     print(mats)
@@ -177,9 +177,9 @@ def analysis(stent):
     nlc = 1
     ndof = bcon.max()
     loads = zeros((ndof, nlc), float)
-    zforce = [ 0.0, 0.0, 1.0, 0.0, 0.0, 0.0 ]
-    for n in end1: # NO +1 HERE!
-        loads[:, 0] = AssembleVector(loads[:, 0], zforce, bcon[n,:])
+    zforce = [0.0, 0.0, 1.0, 0.0, 0.0, 0.0]
+    for n in end1:  # NO +1 HERE!
+        loads[:, 0] = AssembleVector(loads[:, 0], zforce, bcon[n, :])
 
     # Perform analysis
     import calpy

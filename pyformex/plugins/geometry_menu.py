@@ -38,7 +38,6 @@ from pyformex import filewrite
 from pyformex import simple
 
 from pyformex.geomfile import GeometryFile
-from pyformex.elements import elementType
 
 from pyformex.gui import menu
 from pyformex.gui.draw import *
@@ -105,13 +104,13 @@ def draw_convex_hull2D(n):
     """Draw the 2D convex hulls of a Geometry.
 
     """
-    pf.PF['_convex_hull_2D'] = H = [ named(n).convexHull(i) for i in range(3) ]
+    pf.PF['_convex_hull_2D'] = H = [named(n).convexHull(i) for i in range(3)]
     draw(H, color='green')
 
 # add a toggle for drawing the convex hulls
-def toggleConvexHull(self,onoff=None):
+def toggleConvexHull(self, onoff=None):
     self.toggleAnnotation(draw_convex_hull, onoff)
-def toggleConvexHull2D(self,onoff=None):
+def toggleConvexHull2D(self, onoff=None):
     self.toggleAnnotation(draw_convex_hull2D, onoff)
 
 objects.DrawableObjects.toggleConvexHull = toggleConvexHull
@@ -120,7 +119,7 @@ objects.DrawableObjects.toggleConvexHull2D = toggleConvexHull2D
 ##################### read and write ##########################
 
 
-def readGeometry(filename,filetype=None):
+def readGeometry(filename, filetype=None):
     """Read geometry from a stored file.
 
     This is a wrapper function over several other functions specialized
@@ -145,9 +144,9 @@ def readGeometry(filename,filetype=None):
     filename = Path(filename)
     res = {}
     if filetype is None:
-        filetype,compr = filename.ftype_compr()
+        filetype, compr = filename.ftype_compr()
 
-    print("Reading file %s of type '%s' (%s)" % (filename,filetype,compr))
+    print("Reading file %s of type '%s' (%s)" % (filename, filetype, compr))
 
     if filetype == 'pgf':
         res = readGeomFile(filename)
@@ -158,7 +157,7 @@ def readGeometry(filename,filetype=None):
     elif filetype in utils.fileTypes('surface'):
         surf = TriSurface.read(filename)
         name = next(utils.autoName(TriSurface))
-        res = {name:surf}
+        res = {name: surf}
 
     elif filetype == 'inp':
         parts = fileread.readInpFile(filename)
@@ -182,7 +181,7 @@ def readGeometry(filename,filetype=None):
     return res
 
 
-def importGeometry(select=True,draw=True,ftype=None,compr=False):
+def importGeometry(select=True, draw=True, ftype=None, compr=False):
     """Read geometry from file.
 
     If select is True (default), the imported geometry becomes the current
@@ -202,9 +201,9 @@ def importGeometry(select=True,draw=True,ftype=None,compr=False):
         with busyCursor():
             res = readGeometry(fn)
             export(res)
-        print("Items read: %s" % ', '.join([ "'%s'(%s)" % (k, res[k].__class__.__name__) for k in res]))
+        print("Items read: %s" % ', '.join(["'%s'(%s)" % (k, res[k].__class__.__name__) for k in res]))
         if select:
-            selection.set([ k for k in res.keys() if not k.startswith('_')])
+            selection.set([k for k in res.keys() if not k.startswith('_')])
             pf.GUI.selection['surface'].set([n for n in selection.names if isinstance(named(n), TriSurface)])
 
             if draw:
@@ -215,10 +214,10 @@ def importGeometry(select=True,draw=True,ftype=None,compr=False):
 
 
 def importPgf():
-    importGeometry(ftype='pgf',compr=True)
+    importGeometry(ftype='pgf', compr=True)
 
-def importPzf(_canvas=True,_camera=True):
-    res = importGeometry(ftype='pzf',compr=False,draw=False)
+def importPzf(_canvas=True, _camera=True):
+    res = importGeometry(ftype='pzf', compr=False, draw=False)
     selection.draw()
     # TODO:  make camera settings an optional argument of zoomAll ?
     if '_canvas' in res:
@@ -237,7 +236,7 @@ def importPzf(_canvas=True,_camera=True):
         zoomAll()
 
 def importSurface():
-    importGeometry(ftype=['surface', 'pgf', 'vtk', 'all'],compr=True)
+    importGeometry(ftype=['surface', 'pgf', 'vtk', 'all'], compr=True)
 
 def importInp():
     importGeometry(ftype='inp')
@@ -266,9 +265,9 @@ def importModel(*filenames):
             fn = Path(f)
             d = fileread.readMeshFile(fn)
             modelname = fn.stem
-            export({modelname:d})
+            export({modelname: d})
             M = fileread.extractMeshes(d)
-            names = [ "%s-%d"%(modelname, i) for i in range(len(M)) ]
+            names = ["%s-%d"%(modelname, i) for i in range(len(M))]
             export2(names, M)
 
 
@@ -287,7 +286,7 @@ def readInp(fn=None):
         return
 
 
-def writeGeometry(obj,filename,filetype=None,compr=False,**kargs):
+def writeGeometry(obj, filename, filetype=None, compr=False, **kargs):
     """Write the geometry items in objdict to the specified file.
 
     Returns the number of objects written.
@@ -298,7 +297,7 @@ def writeGeometry(obj,filename,filetype=None,compr=False,**kargs):
         filetype = filename.filetype()
 
     if filetype in ['pzf']:
-        res = ask("Include the current camera/canvas settings?",["No","Camera only","Full Canvas Layout"])
+        res = ask("Include the current camera/canvas settings?", ["No", "Camera only", "Full Canvas Layout"])
         if res.startswith("Camera"):
             obj['_camera'] = True
         elif res.startswith("Full"):
@@ -307,33 +306,33 @@ def writeGeometry(obj,filename,filetype=None,compr=False,**kargs):
     print("Writing file of type %s" % filetype)
     ext = '.'+filetype
 
-    if ext in utils.fileExtensions('pgf',compr=compr):
+    if ext in utils.fileExtensions('pgf', compr=compr):
         sep = '' if kargs['mode']=='binary' else ' '
         shortlines = kargs['mode'].startswith('short')
         nobj = writeGeomFile(filename, obj, sep=sep, shortlines=shortlines)
 
-    elif ext in utils.fileExtensions('pzf',compr=compr):
+    elif ext in utils.fileExtensions('pzf', compr=compr):
         saveload.savePZF(filename, **obj)
         nobj = len(obj)
 
-    elif ext in utils.fileExtensions('obj',compr=compr) or \
-             ext in utils.fileExtensions('off',compr=compr) or \
-             ext in utils.fileExtensions('ply',compr=compr) :
+    elif ext in utils.fileExtensions('obj', compr=compr) or \
+             ext in utils.fileExtensions('off', compr=compr) or \
+             ext in utils.fileExtensions('ply', compr=compr):
         for name in obj:
             # There is only one because of the single selection mode
             mesh = obj[name]
-            if not isinstance(mesh,Mesh):
+            if not isinstance(mesh, Mesh):
                 try:
                     mesh = mesh.toMesh()
                 except:
                     error("Object is not a Mesh and can not be converted to a Mesh.")
                     continue
-            if ext in utils.fileExtensions('obj',compr=compr):
-                filewrite.writeOBJ(filename,mesh)
-            elif ext in utils.fileExtensions('off',compr=compr):
-                filewrite.writeOFF(filename,mesh)
-            elif ext in utils.fileExtensions('ply',compr=compr):
-                filewrite.writePLY(filename,mesh)
+            if ext in utils.fileExtensions('obj', compr=compr):
+                filewrite.writeOBJ(filename, mesh)
+            elif ext in utils.fileExtensions('off', compr=compr):
+                filewrite.writeOFF(filename, mesh)
+            elif ext in utils.fileExtensions('ply', compr=compr):
+                filewrite.writePLY(filename, mesh)
             nobj += 1
 
     else:
@@ -342,7 +341,7 @@ def writeGeometry(obj,filename,filetype=None,compr=False,**kargs):
     return nobj
 
 
-def exportGeometry(types,selmode,compr=False,**kargs):
+def exportGeometry(types, selmode, compr=False, **kargs):
     """Write geometry to file.
 
     mode: 'multi' allows writing more than one object
@@ -368,9 +367,9 @@ def exportGeometry(types,selmode,compr=False,**kargs):
 
 def exportPgf():
     kargs = {
-        'compr' : True,
-        'compression' : 4,
-        'mode' : 'binary',
+        'compr': True,
+        'compression': 4,
+        'mode': 'binary',
     }
     exportGeometry('pgf', 'multi', **kargs)
 
@@ -455,9 +454,9 @@ def toFormex(suffix=''):
 
     names = selection.names
     if suffix:
-        names = [ n + suffix for n in names ]
+        names = [n + suffix for n in names]
 
-    values = [ named(n).toFormex() for n in names ]
+    values = [named(n).toFormex() for n in names]
     export2(names, values)
 
     clear()
@@ -478,12 +477,12 @@ def toMesh(suffix=''):
         return
 
     names = selection.names
-    objects = [ named(n) for n in names ]
+    objects = [named(n) for n in names]
     if suffix:
-        names = [ n + suffix for n in names ]
+        names = [n + suffix for n in names]
 
     print("CONVERTING %s" % names)
-    meshes =  dict([ (n, o.toMesh()) for n, o in zip(names, objects) if hasattr(o, 'toMesh')])
+    meshes =  dict([(n, o.toMesh()) for n, o in zip(names, objects) if hasattr(o, 'toMesh')])
     print("Converted %s" % list(meshes.keys()))
     export(meshes)
 
@@ -504,19 +503,19 @@ def toSurface(suffix=''):
         return
 
     names = selection.names
-    objects = [ named(n) for n in names ]
+    objects = [named(n) for n in names]
 
-    ok = [ o.nplex()==3 for o in objects ]
+    ok = [o.nplex()==3 for o in objects]
     print(ok)
     if not all(ok):
-        warning("Only objects with plexitude 3 can be converted to TriSurface. I can not convert the following objects: %s" % [ n for i, n in zip(ok, names) if not i ])
+        warning("Only objects with plexitude 3 can be converted to TriSurface. I can not convert the following objects: %s" % [n for i, n in zip(ok, names) if not i])
         return
 
     if suffix:
-        names = [ n + suffix for n in names ]
+        names = [n + suffix for n in names]
 
     print("CONVERTING %s" % names)
-    surfaces =  dict([ (n, TriSurface(o)) for n, o in zip(names, objects)])
+    surfaces =  dict([(n, TriSurface(o)) for n, o in zip(names, objects)])
     print("Converted %s" % list(surfaces.keys()))
     export(surfaces)
 
@@ -536,7 +535,7 @@ def getSelectedObjects():
     if not selection.check():
         print("NOTHING SELECTED")
         selection.ask()
-    return List([ named(n) for n in selection.names ])
+    return List([named(n) for n in selection.names])
 
 
 def scaleSelection():
@@ -622,7 +621,7 @@ def createGrid():
             t1=res['stepx'], t2=res['stepy'],
             bias=res['bias'], taper=res['taper'])
         F = convertFormex(F, res['object type'])
-        export({name:F})
+        export({name: F})
         selection.set([name])
         if res['object type'] == 'TriSurface':
             surface_menu.selection.set([name])
@@ -656,7 +655,7 @@ def createRectangle():
             b=res['width'], h=res['height'],
             bias=res['bias'], diag=res['diag'][0])
         F = convertFormex(F, res['object type'])
-        export({name:F})
+        export({name: F})
         selection.set([name])
         if res['object type'] == 'TriSurface':
             surface_menu.selection.set([name])
@@ -699,7 +698,7 @@ def createCylinder():
             )
 
         F = convertFormex(F, res['object type'])
-        export({name:F})
+        export({name: F})
         selection.set([name])
         if res['object type'] == 'TriSurface':
             surface_menu.selection.set([name])
@@ -742,7 +741,7 @@ def createCone():
                           nt=res['div_along_circ'], h=res['height'], diag=res['diagonals'])
 
         F = convertFormex(F, res['object type'])
-        export({name:F})
+        export({name: F})
         selection.set([name])
         if res['object type'] == 'TriSurface':
             surface_menu.selection.set([name])
@@ -774,15 +773,15 @@ def createSphere():
         name = res['name']
         if name == '__auto__':
             name = next(utils.autoName(res['object type']))
-        if res['method'] in [ 'icosa', 'octa' ]:
-            F = simple.sphere(res['ndiv'],base=res['method'])
+        if res['method'] in ['icosa', 'octa']:
+            F = simple.sphere(res['ndiv'], base=res['method'])
             print("Surface has %s vertices and %s faces" % (F.ncoords(), F.nelems()))
             F = convert_Mesh_TriSurface(F, res['object type'])
         else:
             F = simple.sphere3(res['nx'], res['ny'])
             F = convertFormex(F, res['object type'])
             print("Surface has  %s faces" % F.nelems())
-        export({name:F})
+        export({name: F})
         selection.set([name])
         if res['object type'] == 'TriSurface':
             surface_menu.selection.set([name])
@@ -801,23 +800,23 @@ def showPrincipal():
     if not F:
         return
     # compute the axes
-    if isinstance(F,TriSurface):
-        res = ask("Does the model represent a surface or a volume?", ["Surface","Volume"])
+    if isinstance(F, TriSurface):
+        res = ask("Does the model represent a surface or a volume?", ["Surface", "Volume"])
         I = F.inertia(res == "Volume")
     else:
         I = F.inertia()
     C = I.ctr
     Iprin, Iaxes = I.principal()
-    printar("Center of gravity: ",C)
-    printar("Principal Directions: ",Iaxes)
-    printar("Principal Values: ",Iprin)
-    printar("Inertia tensor: ",I)
+    printar("Center of gravity: ", C)
+    printar("Principal Directions: ", Iaxes)
+    printar("Principal Values: ", Iprin)
+    printar("Inertia tensor: ", I)
     # display the axes
-    CS = coordsys.CoordSys(rot=Iaxes,trl=C)
+    CS = coordsys.CoordSys(rot=Iaxes, trl=C)
     size = F.dsize()
     drawAxes(CS, size=size, psize=0.1*size)
-    data = (I,Iprin,Iaxes)
-    export({'_principal_data_':data})
+    data = (I, Iprin, Iaxes)
+    export({'_principal_data_': data})
     return data
 
 
@@ -829,8 +828,8 @@ def rotatePrincipal():
         data = showPrincipal()
     FL = selection.check()
     if FL:
-        ctr, rot = data[0].ctr,data[2]
-        selection.changeValues([ F.trl(-ctr).rot(rot.transpose()).trl(ctr) for F in FL ])
+        ctr, rot = data[0].ctr, data[2]
+        selection.changeValues([F.trl(-ctr).rot(rot.transpose()).trl(ctr) for F in FL])
         selection.drawChanges()
 
 
@@ -845,8 +844,8 @@ def transformPrincipal():
         data = showPrincipal()
     FL = selection.check()
     if FL:
-        ctr, rot = data[0].ctr,data[2]
-        selection.changeValues([ F.trl(-ctr).rot(rot.transpose()) for F in FL ])
+        ctr, rot = data[0].ctr, data[2]
+        selection.changeValues([F.trl(-ctr).rot(rot.transpose()) for F in FL])
         selection.drawChanges()
 
 
@@ -871,8 +870,8 @@ def reverseMesh():
     if not selection.names:
         return
 
-    meshes = [ named(n) for n in selection.names ]
-    meshes = [ m.reverse() for m in meshes ]
+    meshes = [named(n) for n in selection.names]
+    meshes = [m.reverse() for m in meshes]
     export2(selection.names, meshes)
     clear()
     selection.draw()
@@ -888,8 +887,8 @@ def doOnSelectedMeshes(method):
     if not selection.names:
         return
 
-    meshes = [ named(n) for n in selection.names ]
-    meshes = [ method(m) for m in meshes ]
+    meshes = [named(n) for n in selection.names]
+    meshes = [method(m) for m in meshes]
     export2(selection.names, meshes)
     clear()
     selection.draw()
@@ -909,8 +908,8 @@ def compactMesh():
     if not selection.names:
         return
 
-    meshes = [ named(n) for n in selection.names ]
-    meshes = [ m.compact() for m in meshes ]
+    meshes = [named(n) for n in selection.names]
+    meshes = [m.compact() for m in meshes]
     export2(selection.names, meshes)
     clear()
     selection.draw()
@@ -926,8 +925,8 @@ def peelOffMesh():
     if not selection.names:
         return
 
-    meshes = [ named(n) for n in selection.names ]
-    meshes = [ m.peel() for m in meshes ]
+    meshes = [named(n) for n in selection.names]
+    meshes = [m.peel() for m in meshes]
     export2(selection.names, meshes)
     clear()
     selection.draw()
@@ -943,7 +942,7 @@ def fuseMesh():
     if not selection.names:
         return
 
-    meshes = [ named(n) for n in selection.names ]
+    meshes = [named(n) for n in selection.names]
     res = askItems([
         _I('Relative Tolerance', 1.e-5),
         _I('Absolute Tolerance', 1.e-5),
@@ -953,18 +952,18 @@ def fuseMesh():
     if not res:
         return
 
-    before = [ m.ncoords() for m in meshes ]
-    meshes = [ m.fuse(
+    before = [m.ncoords() for m in meshes]
+    meshes = [m.fuse(
         rtol = res['Relative Tolerance'],
         atol = res['Absolute Tolerance'],
         shift = res['Shift'],
         ppb = res['Points per box'],
-        ) for m in meshes ]
-    after = [ m.ncoords() for m in meshes ]
+        ) for m in meshes]
+    after = [m.ncoords() for m in meshes]
     print("Number of points before fusing: %s" % before)
     print("Number of points after fusing: %s" % after)
 
-    names = [ "%s_fused" % n for n in selection.names ]
+    names = ["%s_fused" % n for n in selection.names]
     export2(names, meshes)
     selection.set(names)
     clear()
@@ -984,8 +983,8 @@ def subdivideMesh():
     if not selection.names:
         return
 
-    meshes = [ named(n) for n in selection.names ]
-    eltypes = { m.elName() for m in meshes}
+    meshes = [named(n) for n in selection.names]
+    eltypes = {m.elName() for m in meshes}
     print("eltypes in selected meshes: %s" % eltypes)
     if len(eltypes) > 1:
         warning("I can only subdivide meshes with the same element type\nPlease narrow your selection before trying conversion.")
@@ -1006,10 +1005,10 @@ def subdivideMesh():
     if not res:
         return
     if eltype == 'tri3':
-        ndiv = [ res['ndiv'] ]
+        ndiv = [res['ndiv']]
     elif eltype == 'quad4':
-        ndiv = [ res['nx'], res['ny'] ]
-    meshes = [ m.subdivide(*ndiv) for m in meshes ]
+        ndiv = [res['nx'], res['ny']]
+    meshes = [m.subdivide(*ndiv) for m in meshes]
     export2(selection.names, meshes)
     clear()
     selection.draw()
@@ -1027,14 +1026,14 @@ def convertMesh():
     if not selection.names:
         return
 
-    meshes = [ named(n) for n in selection.names ]
-    eltypes = { m.elName() for m in meshes}
-    print("eltypes in selected meshes: %s" % eltypes)
+    meshes = [named(n) for n in selection.names]
+    eltypes = {m.elType() for m in meshes}
+    print("eltypes in selected meshes: %s" % [str(e) for e in eltypes])
     if len(eltypes) > 1:
         warning("I can only convert meshes with the same element type\nPlease narrow your selection before trying conversion.")
         return
     if len(eltypes) == 1:
-        fromtype = elementType(eltypes.pop())
+        fromtype = eltypes.pop()
         choices = ["%s -> %s" % (fromtype, to) for to in fromtype.conversions]
         if len(choices) == 0:
             warning("Sorry, can not convert a %s mesh"%fromtype)
@@ -1048,10 +1047,10 @@ def convertMesh():
             globals().update(res)
             print("Selected conversion %s" % _conversion)
             totype = _conversion.split()[-1]
-            names = [ "%s_converted" % n for n in selection.names ]
-            meshes = [ m.convert(totype) for m in meshes ]
+            names = ["%s_converted" % n for n in selection.names]
+            meshes = [m.convert(totype) for m in meshes]
             if _merge == 'Each':
-                meshes = [ m.fuse() for m in meshes ]
+                meshes = [m.fuse() for m in meshes]
             elif  _merge == 'All':
                 from pyformex.mesh import mergeMeshes
                 #print(_merge)
@@ -1060,10 +1059,10 @@ def convertMesh():
                 ## names = [ "_merged_mesh_%s" % e.nplex() for e in elems ]
                 ## meshes = [ Mesh(coords,e,eltype=meshes[0].elType()) for e in elems ]
                 ## print meshes[0].elems
-                meshes = [ Mesh(coords, e, m.prop, m.eltype) for e, m in zip(elems, meshes) ]
+                meshes = [Mesh(coords, e, m.prop, m.eltype) for e, m in zip(elems, meshes)]
             if _compact:
                 print("compacting meshes")
-                meshes = [ m.compact() for m in meshes ]
+                meshes = [m.compact() for m in meshes]
 
             export2(names, meshes)
             selection.set(names)
@@ -1083,9 +1082,9 @@ def renumberMesh(order='elems'):
     if not selection.names:
         return
 
-    meshes = [ named(n) for n in selection.names ]
+    meshes = [named(n) for n in selection.names]
     names = selection.names
-    meshes = [ M.renumber(order) for M in meshes ]
+    meshes = [M.renumber(order) for M in meshes]
     export2(names, meshes)
     selection.set(names)
     clear()
@@ -1118,11 +1117,11 @@ def getBorderMesh():
     if not selection.names:
         return
 
-    meshes = [ named(n) for n in selection.names ]
+    meshes = [named(n) for n in selection.names]
     names = selection.names
-    meshes = [ M.getBorderMesh() for M in meshes ]
+    meshes = [M.getBorderMesh() for M in meshes]
 
-    names = [ "%s_border" % n for n in selection.names ]
+    names = ["%s_border" % n for n in selection.names]
     export2(names, meshes)
     selection.set(names)
     clear()
@@ -1131,23 +1130,23 @@ def getBorderMesh():
 
 def addOutline():
     """Draw the outline of the current rendering"""
-    w,h = pf.canvas.getSize()
+    w, h = pf.canvas.getSize()
     res = askItems([
-        _I('w',w,text='Resolution width'),
-        _I('h',h,text='Resolution height'),
-        _I('level',0.5,text='Isoline level'),
+        _I('w', w, text='Resolution width'),
+        _I('h', h, text='Resolution height'),
+        _I('level', 0.5, text='Isoline level'),
 #        _I('Background color', 1),
-        _I('nproc',0,text='Number of processors'),
+        _I('nproc', 0, text='Number of processors'),
         ])
 
     if not res:
         return
 
-    G = pf.canvas.outline(size=(res['w'],res['h']),level=res['level'],nproc=res['nproc'])
-    OA = draw(G,color=outline_color,view='cur',bbox='last',linewidth=outline_linewidth,flat=-True,ontop=True)
+    G = pf.canvas.outline(size=(res['w'], res['h']), level=res['level'], nproc=res['nproc'])
+    OA = draw(G, color=outline_color, view='cur', bbox='last', linewidth=outline_linewidth, flat=-True, ontop=True)
     if OA:
         OA = OA.object
-        export({'_outline_':OA})
+        export({'_outline_': OA})
 
 
 ################### menu #################
@@ -1157,8 +1156,8 @@ _menu = 'Geometry'
 
 def mySettings():
     res = askItems([
-        _I('outline_linewidth',outline_linewidth),
-        _I('outline_color',outline_color),
+        _I('outline_linewidth', outline_linewidth),
+        _I('outline_color', outline_color),
         ])
     if res:
         globals().update(res)
@@ -1178,11 +1177,11 @@ def create_menu():
     _init_()
     MenuData = [
         ("&Import ", [
-            (utils.fileDescription('pgf'), importPgf),
-            (utils.fileDescription('pzf')+'(Experimental)', importPzf),
-            (utils.fileDescription('surface'), importSurface),
-            (utils.fileDescription('tetgen'), importTetgen),
-            ("Abaqus/Calculix FE model (*.inp)", importInp),
+            (utils.fileDescription('pzf').replace('z', '&z'), importPzf),
+            (utils.fileDescription('pgf').replace('g', '&g'), importPgf),
+            ('&'+utils.fileDescription('surface'), importSurface),
+            ('&'+utils.fileDescription('tetgen'), importTetgen),
+            ("&Abaqus/Calculix FE model (*.inp)", importInp),
             ("All known geometry formats", importAny),
             ("Abaqus .inp", [
                 ("&Convert Abaqus .inp file", readInp),
@@ -1195,21 +1194,21 @@ def create_menu():
             ('&Upgrade pyFormex Geometry File', convertGeometryFile, dict(tooltip="Convert a pyFormex Geometry File (.pgf) to the latest format, overwriting the file.")),
             ]),
         ("&Export ", [
-            (utils.fileDescription('pgf'), exportPgf),
-            (utils.fileDescription('pzf')+'(Experimental)', exportPzf),
-            (utils.fileDescription('off'), exportOff),
+            (utils.fileDescription('pzf').replace('z', '&z'), exportPzf),
+            (utils.fileDescription('pgf').replace('g', '&g'), exportPgf),
+            (utils.fileDescription('off').replace('ob', '&ob'), exportOff),
             (utils.fileDescription('obj'), exportObj),
         # commented out because currently broken
         #   (utils.fileDescription('ply'), exportPly),
             ]),
         ("&Select ", [
             ('Any', set_selection),
-            ('Formex', set_selection, {'data':'formex'}),
-            ('Mesh', set_selection, {'data':'mesh'}),
-            ('TriSurface', set_selection, {'data':'surface'}),
-            ('PolyLine', set_selection, {'data':'polyline'}),
-            ('Curve', set_selection, {'data':'curve'}),
-            ('NurbsCurve', set_selection, {'data':'nurbs'}),
+            ('Formex', set_selection, {'data': 'formex'}),
+            ('Mesh', set_selection, {'data': 'mesh'}),
+            ('TriSurface', set_selection, {'data': 'surface'}),
+            ('PolyLine', set_selection, {'data': 'polyline'}),
+            ('Curve', set_selection, {'data': 'curve'}),
+            ('NurbsCurve', set_selection, {'data': 'nurbs'}),
             ]),
         ("&List Selection", selection.printNames),
         ("&Draw Selection", selection.draw),
@@ -1242,7 +1241,7 @@ def create_menu():
             ('&Sphere', createSphere),
             ]),
         ("&Transform Objects", [
-            ("&Scale Selection",scaleSelection),
+            ("&Scale Selection", scaleSelection),
             ## ("&Scale non-uniformly",scale3Selection),
             ## ("&Translate",translateSelection),
             ## ("&Center",centerSelection),
@@ -1332,7 +1331,7 @@ def show_menu():
 def close_menu():
     """Close the menu."""
     m = pf.GUI.menu.item(_menu)
-    if m :
+    if m:
         m.remove()
 
 

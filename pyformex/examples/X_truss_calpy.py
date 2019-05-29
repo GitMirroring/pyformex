@@ -76,16 +76,16 @@ def run():
     truss.vert.setProp(2)
     truss.dia1.setProp(1)
     truss.dia2.setProp(1)
-    for p in [ truss.bot.prop, truss.top.prop ]:
+    for p in [truss.bot.prop, truss.top.prop]:
         p[0] = p[n-1] = 3
 
     # define member properties
-    materials={ 'steel' : { 'E' : 207000, 'nu' : 0.3 } }
-    sections={ 'hor' : 50, 'end' : 40, 'dia' : 40, 'vert': 30 }
-    properties = { '0' : [ 'steel', 'hor' ],
-                   '3' : [ 'steel', 'end' ],
-                   '2' : [ 'steel', 'vert' ],
-                   '1' : [ 'steel', 'dia' ] }
+    materials={'steel': {'E': 207000, 'nu': 0.3}}
+    sections={'hor': 50, 'end': 40, 'dia': 40, 'vert': 30}
+    properties = {'0': ['steel', 'hor'],
+                   '3': ['steel', 'end'],
+                   '2': ['steel', 'vert'],
+                   '1': ['steel', 'dia']}
 
     def getmat(key):
         """Return the 'truss material' with key (str or int)."""
@@ -94,7 +94,7 @@ def run():
         E = m.get('E', 0.)
         rho = m.get('rho', 0.)
         A = sections.get(p[1], 0.)
-        return [ E, rho, A ]
+        return [E, rho, A]
 
 
     # create model for structural analysis
@@ -118,19 +118,19 @@ def run():
     # remember to add 1 to number starting from 1, as needed by calpy
     nr_fixed_support = elems[0][0]
     nr_moving_support = elems[n-1][1]
-    nr_loaded = elems[2][1] # right node of the 3-d element
+    nr_loaded = elems[2][1]  # right node of the 3-d element
     bcon = ReadBoundary(nnod, 3, """
       all  0  0  1
       %d   1  1  1
       %d   0  1  1
     """ % (nr_fixed_support + 1, nr_moving_support + 1))
     NumberEquations(bcon)
-    mats=array([ getmat(i) for i in range(max(propset)+1) ])
+    mats=array([getmat(i) for i in range(max(propset)+1)])
     matnod = concatenate([reshape(props+1, (nelems, 1)), elems+1], 1)
     ndof=bcon.max()
     nlc=1
     loads=zeros((ndof, nlc), Float)
-    loads[:, 0]=AssembleVector(loads[:, 0], [ 0.0, -50.0, 0.0 ], bcon[nr_loaded,:])
+    loads[:, 0]=AssembleVector(loads[:, 0], [0.0, -50.0, 0.0], bcon[nr_loaded, :])
 
     # Running calpy analysis
     print("Performing analysis: this may take some time")
@@ -182,7 +182,7 @@ def run():
 
     # and a deformed plot
     dscale = 10000.
-    dcoords = coords + dscale * displ[:,:, 0]
+    dcoords = coords + dscale * displ[:, :, 0]
     # first load case
     deformed = Formex(dcoords[elems], arange(nelems))
     clear()

@@ -37,7 +37,7 @@ from pyformex.arraytools import stuur
 dialog = None
 
 def getCameraSettings(cam):
-    return dict([ (k, getattr(cam, k)) for k in ['focus', 'dist', 'rot', 'fovy', 'aspect', 'area', 'near', 'far']])
+    return dict([(k, getattr(cam, k)) for k in ['focus', 'dist', 'rot', 'fovy', 'aspect', 'area', 'near', 'far']])
 
 
 def apply():

@@ -32,7 +32,7 @@ from __future__ import absolute_import, division, print_function
 _status = 'checked'
 _level = 'normal'
 _topics = ['save']
-_techniques = ['pzf','field','savePZF','loadPZF']
+_techniques = ['pzf', 'field', 'savePZF', 'loadPZF']
 
 from pyformex.gui.draw import *
 from pyformex.plugins.saveload import *
@@ -47,29 +47,29 @@ def run():
     view('xz')
 
     F = cylinder(3, 4, 12, 2)
-    M = rectangleWithHole(10,10,3,6,3)
+    M = rectangleWithHole(10, 10, 3, 6, 3)
     M += M.reflect(0)
     M += M.reflect(1)
     T = TriSurface.read(getcfg('datadir') / 'man.off')
-    T = T.scale(4).align('00-',[0.,0.,0.])
-    PL = createSpiral(nseg=100,turns=1.8,phi=30.,alpha=70.,c=0.8)
+    T = T.scale(4).align('00-', [0., 0., 0.])
+    PL = createSpiral(nseg=100, turns=1.8, phi=30., alpha=70., c=0.8)
     PL.attrib(linewidth=3)
     F.setProp('range')
-    M.attrib(color='fld:dist3n',lighting=False)
-    T.attrib(color='gold',mode='smooth')
-    data = length(M.coords - [5.,3.,0.])
-    M.addField('node',data,'dist')
-    data = abs(M.coords - [5.,3.,0.])
+    M.attrib(color='fld:dist3n', lighting=False)
+    T.attrib(color='gold', mode='smooth')
+    data = length(M.coords - [5., 3., 0.])
+    M.addField('node', data, 'dist')
+    data = abs(M.coords - [5., 3., 0.])
     data /= data.max()
-    M.addField('node',data,'dist3n')
-    data = abs(M.centroids() - [5.,3.,0.])
+    M.addField('node', data, 'dist3n')
+    data = abs(M.centroids() - [5., 3., 0.])
     data /= data.max()
-    M.addField('elemc',data,'dist3c')
-    X = Coords('263374').scale(5).rotate(-90.,0).trl([10.,10.,10.])
+    M.addField('elemc', data, 'dist3c')
+    X = Coords('263374').scale(5).rotate(-90., 0).trl([10., 10., 10.])
     X[-1].y -= 5
-    C = BezierSpline(X,degree=3,closed=True)
-    C.attrib(linewidth=2,color=pyformex_pink)
-    draw([F,M,T,PL,C,X])
+    C = BezierSpline(X, degree=3, closed=True)
+    C.attrib(linewidth=2, color=pyformex_pink)
+    draw([F, M, T, PL, C, X])
 
     CS = CoordSys()
     drawAxes(CS, size=0.5, psize=0.0)

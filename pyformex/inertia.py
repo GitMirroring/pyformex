@@ -107,26 +107,26 @@ class Tensor(np.ndarray):
 
     _contracted_order = [(0, 1, 2, 1, 2, 0), (0, 1, 2, 2, 0, 1)]
     _contracted_index = np.array([
-        [ 0, 5, 4],
-        [ 5, 1, 3],
-        [ 4, 3, 2],
+        [0, 5, 4],
+        [5, 1, 3],
+        [4, 3, 2],
         ])
 
 
-    def __new__(clas,data=None,symmetric=True,cs=None):
+    def __new__(clas, data=None, symmetric=True, cs=None):
         """Create a new Tensor instance"""
         try:
-            data = at.checkArray(data,shape=(3,3),kind='f',allow='if')
+            data = at.checkArray(data, shape=(3, 3), kind='f', allow='if')
         except:
             try:
-                data = at.checkArray(data,shape=(6,),kind='f',allow='if')
+                data = at.checkArray(data, shape=(6,), kind='f', allow='if')
             except:
                 raise ValueError("Data should have shape (3,3) or (6,)")
             data = data[Tensor._contracted_index]
         ar = data.view(clas)
         if cs is None:
             cs = CoordSys()
-        if not(isinstance(cs,CoordSys)):
+        if not(isinstance(cs, CoordSys)):
             raise ValueError('Wrong Coordinate System')
         ar.cs = cs
         return ar
@@ -146,22 +146,22 @@ class Tensor(np.ndarray):
 
     @property
     def xx(self):
-        return self[0,0]
+        return self[0, 0]
     @property
     def yy(self):
-        return self[1,1]
+        return self[1, 1]
     @property
     def zz(self):
-        return self[2,2]
+        return self[2, 2]
     @property
     def yz(self):
-        return self[1,2]
+        return self[1, 2]
     @property
     def zx(self):
-        return self[0,2]
+        return self[0, 2]
     @property
     def xy(self):
-        return self[0,1]
+        return self[0, 1]
 
     zy = yz
     xz = zx
@@ -191,7 +191,7 @@ class Tensor(np.ndarray):
         return (self-self.T) / 2
 
 
-    def principal(self,sort=True,right_handed=True):
+    def principal(self, sort=True, right_handed=True):
         """Returns the principal values and axes of the inertia tensor.
 
         Parameters:
@@ -235,7 +235,7 @@ class Tensor(np.ndarray):
         return prin, axes
 
 
-    def rotate(self,rot):
+    def rotate(self, rot):
         """Transform the tensor on coordinate system rotation.
 
         Note: for an inertia tensor, the inertia should have been
@@ -252,8 +252,8 @@ class Tensor(np.ndarray):
          [  0.    -0.   -25.32]]
 
         """
-        rot = at.checkArray(rot,shape=(3,3),kind='f')
-        return Tensor(at.atba(rot,self),self.cs.rotate(rot))
+        rot = at.checkArray(rot, shape=(3, 3), kind='f')
+        return Tensor(at.atba(rot, self), self.cs.rotate(rot))
 
 
 class Inertia(Tensor):
@@ -297,16 +297,16 @@ class Inertia(Tensor):
 
     """
 
-    def __new__(clas,data,mass,ctr):
+    def __new__(clas, data, mass, ctr):
         """Create a new Tensor instance"""
-        ar = Tensor.__new__(clas,data)
+        ar = Tensor.__new__(clas, data)
         # We need mass and ctr!
         ar.mass = float(mass)
-        ar.ctr = Coords(at.checkArray(ctr,shape=(3,),kind='f'))
+        ar.ctr = Coords(at.checkArray(ctr, shape=(3,), kind='f'))
         return ar
 
 
-    def translate(self,trl,toG=False):
+    def translate(self, trl, toG=False):
         """Return the inertia tensor around axes translated over vector trl.
 
         Parameters:
@@ -318,16 +318,16 @@ class Inertia(Tensor):
           of mass
 
         """
-        trl = at.checkArray(trl,shape=(3,),kind='f')
-        trf = -np.dot(trl.reshape(3,-1),trl.reshape(-1,3))
+        trl = at.checkArray(trl, shape=(3,), kind='f')
+        trf = -np.dot(trl.reshape(3, -1), trl.reshape(-1, 3))
         ind = np.diag_indices(3)
-        trf[ind] += np.dot(trl,trl.T)
+        trf[ind] += np.dot(trl, trl.T)
         if toG:
             trf = -trf
         return self.tensor + self.mass * trf
 
 
-    def translateTo(self,ref,toG=False):
+    def translateTo(self, ref, toG=False):
         """Return the inertia tensor around axes translated to the reference
         point ref.
 
@@ -340,20 +340,20 @@ class Inertia(Tensor):
 
         """
 
-        trl = at.checkArray(ref,shape=(3,),kind='f') - self.ctr
-        return self.translate(self,trl,toG=toG)
+        trl = at.checkArray(ref, shape=(3,), kind='f') - self.ctr
+        return self.translate(self, trl, toG=toG)
 
 
-    def toCS(self,cs):
+    def toCS(self, cs):
         """Transform the coordinates to another CoordSys.
 
         """
         raise ImplementationError("Inertia.toCS is currently not implemented")
         # We need to check the following (after transposing CoordSys.rot)
-        return self.tensor.translateTo(cs.trl) + self.tensor.rotate(np.dot(self.CS.rot.T,cs.rot))
+        return self.tensor.translateTo(cs.trl) + self.tensor.rotate(np.dot(self.CS.rot.T, cs.rot))
 
 
-def point_inertia(X,mass=None,center_only=False):
+def point_inertia(X, mass=None, center_only=False):
     """Compute the total mass, center of mass and inertia tensor mass points.
 
     Parameters:
@@ -376,27 +376,27 @@ def point_inertia(X,mass=None,center_only=False):
     X = Coords(X).reshape(-1, 3)
     npoints = X.shape[0]
     if mass is not None:
-        mass = at.checkArray(mass,shape=(npoints,),kind='f')
-        mass = mass.reshape(-1,1)
+        mass = at.checkArray(mass, shape=(npoints,), kind='f')
+        mass = mass.reshape(-1, 1)
         M = mass.sum()
         C = (X*mass).sum(axis=0) / M
     else:
         M = float(npoints)
         C = X.mean(axis=0)
     if center_only:
-        return M,C
+        return M, C
 
     Xc = X - C
     x, y, z = Xc[:, 0], Xc[:, 1], Xc[:, 2]
     xx, yy, zz, yz, zx, xy = x*x, y*y, z*z, y*z, z*x, x*y
-    I = np.column_stack([ yy+zz, zz+xx, xx+yy, -yz, -zx, -xy ])
+    I = np.column_stack([yy+zz, zz+xx, xx+yy, -yz, -zx, -xy])
     if mass is not None:
         I *= mass
     I = I.sum(axis=0)
-    return M,C,I
+    return M, C, I
 
 
-def surface_volume(x,pt=None):
+def surface_volume(x, pt=None):
     """Return the volume inside a 3-plex Formex.
 
     - `x`: an (ntri,3,3) shaped float array, representing ntri triangles.
@@ -410,16 +410,16 @@ def surface_volume(x,pt=None):
     negative volumes. In any case, if `x` represents a closed surface,
     the algebraic sum of all the volumes is the total volume inside the surface.
     """
-    x = at.checkArray(x,shape=(-1,3,3),kind='f')
+    x = at.checkArray(x, shape=(-1, 3, 3), kind='f')
     if pt is not None:
         x -= pt
-    a, b, c = [ x[:,i,:] for i in range(3) ]
+    a, b, c = [x[:, i, :] for i in range(3)]
     d = np.cross(b, c)
     e = (a*d).sum(axis=-1)
     return e / 6
 
 
-def surface_volume_inertia(x,center_only=False):
+def surface_volume_inertia(x, center_only=False):
     """Return the inertia of the volume inside a 3-plex Formex.
 
     - `x`: an (ntri,3,3) shaped float array, representing ntri triangles.
@@ -440,33 +440,33 @@ def surface_volume_inertia(x,center_only=False):
     4.04701 [-0. -0. -0.] [ 1.58  1.58  1.58 -0.    0.    0.  ]
 
     """
-    def K(x,y):
-        x1,x2,x3 = x[:,0], x[:,1], x[:,2]
-        y1,y2,y3 = y[:,0], y[:,1], y[:,2]
+    def K(x, y):
+        x1, x2, x3 = x[:, 0], x[:, 1], x[:, 2]
+        y1, y2, y3 = y[:, 0], y[:, 1], y[:, 2]
         return x1 * (y1+y2+y3) + \
-               x2 * (   y2+y3) + \
-               x3 * (      y3)
+               x2 * (y2+y3) + \
+               x3 * (y3)
 
-    x = at.checkArray(x,shape=(-1,3,3),kind='f')
+    x = at.checkArray(x, shape=(-1, 3, 3), kind='f')
     v = surface_volume(x)
     V = v.sum()
     c = x.sum(axis=1) / 4.  # 4-th point is 0.,0.,0.
-    C = (c*v[:,np.newaxis]).sum(axis=0) / V
+    C = (c*v[:, np.newaxis]).sum(axis=0) / V
     if center_only:
-        return V,C
+        return V, C
 
     x -= C
-    aa = 2 * K(x,x) * v.reshape(-1,1)
+    aa = 2 * K(x, x) * v.reshape(-1, 1)
     aa = aa.sum(axis=0)
     a0 = aa[1] + aa[2]
     a1 = aa[0] + aa[2]
     a2 = aa[0] + aa[1]
-    x0,x1,x2 = x[...,0],x[...,1],x[...,2]
-    a3 = (( K(x1,x2) + K(x2,x1) ) * v).sum(axis=0)
-    a4 = (( K(x2,x0) + K(x0,x2) ) * v).sum(axis=0)
-    a5 = (( K(x0,x1) + K(x1,x0) ) * v).sum(axis=0)
-    I = np.array([a0,a1,a2,a3,a4,a5]) / 20.
-    return V,C,I
+    x0, x1, x2 = x[..., 0], x[..., 1], x[..., 2]
+    a3 = ((K(x1, x2) + K(x2, x1)) * v).sum(axis=0)
+    a4 = ((K(x2, x0) + K(x0, x2)) * v).sum(axis=0)
+    a5 = ((K(x0, x1) + K(x1, x0)) * v).sum(axis=0)
+    I = np.array([a0, a1, a2, a3, a4, a5]) / 20.
+    return V, C, I
 
 
 def tetrahedral_volume(x):
@@ -479,14 +479,14 @@ def tetrahedral_volume(x):
     or negative. It will be positive if point 4 is on the side of the positive
     normal formed by the first 3 points.
     """
-    x = at.checkArray(x,shape=(-1,4,3),kind='f')
-    a, b, c = [ x[:,i,:] - x[:,3,:] for i in range(3) ]
+    x = at.checkArray(x, shape=(-1, 4, 3), kind='f')
+    a, b, c = [x[:, i, :] - x[:, 3, :] for i in range(3)]
     d = np.cross(b, c)
     e = (a*d).sum(axis=-1)
     return -e / 6
 
 
-def tetrahedral_inertia(x,density=None,center_only=False):
+def tetrahedral_inertia(x, density=None, center_only=False):
     """Return the inertia of the volume of a 4-plex Formex.
 
     Parameters:
@@ -520,40 +520,40 @@ def tetrahedral_inertia(x,density=None,center_only=False):
     1873.23 1873.23 [ 15.92  0.78  3.73] [ 43520.32 194711.28 191168.77   4417.66 -46343.16  11996.2 ]
 
     """
-    def K(x,y):
-        x1,x2,x3,x4 = x[:,0], x[:,1], x[:,2], x[:,3]
-        y1,y2,y3,y4 = y[:,0], y[:,1], y[:,2], y[:,3]
+    def K(x, y):
+        x1, x2, x3, x4 = x[:, 0], x[:, 1], x[:, 2], x[:, 3]
+        y1, y2, y3, y4 = y[:, 0], y[:, 1], y[:, 2], y[:, 3]
         return x1 * (y1+y2+y3+y4) + \
-               x2 * (   y2+y3+y4) + \
-               x3 * (      y3+y4) + \
-               x4 * (         y4)
+               x2 * (y2+y3+y4) + \
+               x3 * (y3+y4) + \
+               x4 * (y4)
 
-    x = at.checkArray(x,shape=(-1,4,3),kind='f')
+    x = at.checkArray(x, shape=(-1, 4, 3), kind='f')
     v = tetrahedral_volume(x)
     V = v.sum()
     if density:
         v *= density
     c = Formex(x).centroids()
     M = v.sum()
-    C = (c*v[:,np.newaxis]).sum(axis=0) / M
+    C = (c*v[:, np.newaxis]).sum(axis=0) / M
     if center_only:
-        return V,M,C
+        return V, M, C
 
     x -= C
-    aa = 2 * K(x,x) * v.reshape(-1,1)
+    aa = 2 * K(x, x) * v.reshape(-1, 1)
     aa = aa.sum(axis=0)
     a0 = aa[1] + aa[2]
     a1 = aa[0] + aa[2]
     a2 = aa[0] + aa[1]
-    x0,x1,x2 = x[...,0],x[...,1],x[...,2]
-    a3 = (( K(x1,x2) + K(x2,x1) ) * v).sum(axis=0)
-    a4 = (( K(x2,x0) + K(x0,x2) ) * v).sum(axis=0)
-    a5 = (( K(x0,x1) + K(x1,x0) ) * v).sum(axis=0)
-    I = np.array([a0,a1,a2,a3,a4,a5]) / 20.
-    return V,M,C,I
+    x0, x1, x2 = x[..., 0], x[..., 1], x[..., 2]
+    a3 = ((K(x1, x2) + K(x2, x1)) * v).sum(axis=0)
+    a4 = ((K(x2, x0) + K(x0, x2)) * v).sum(axis=0)
+    a5 = ((K(x0, x1) + K(x1, x0)) * v).sum(axis=0)
+    I = np.array([a0, a1, a2, a3, a4, a5]) / 20.
+    return V, M, C, I
 
 
-def tetrahedral_center(x,density=None):
+def tetrahedral_center(x, density=None):
     """Compute the center of mass of a collection of tetrahedrons.
 
     - `x`: an (ntet,4,3) shaped float array, representing ntet tetrahedrons.
@@ -561,7 +561,7 @@ def tetrahedral_center(x,density=None):
 
     Returns a (3,) shaped array with the center of mass.
     """
-    return tetrahedral_inertia(x,density=None,center_only=True)[2]
+    return tetrahedral_inertia(x, density=None, center_only=True)[2]
 
 
 # Kept for compatibility

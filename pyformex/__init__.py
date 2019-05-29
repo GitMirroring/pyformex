@@ -21,6 +21,7 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
+
 """pyFormex core module initialization.
 
 This module initializes the pyFormex global variables and
@@ -41,6 +42,7 @@ Copyright = 'Copyright (C) 2004-2019 Benedict Verhegghe'
 Url = 'http://pyformex.org'
 Description = "pyFormex is a tool for generating, manipulating and transforming large geometrical models of 3D structures by sequences of mathematical transformations."
 
+
 def Version():
     """Return a string with the pyFormex name and version"""
     return 'pyFormex %s' % __version__
@@ -52,6 +54,7 @@ def fullVersion():
         return Version()
     else:
         return "%s (%s) DEVELOPMENT VERSION" % (Version(), __revision__)
+
 
 # set start date/time
 StartTime = datetime.datetime.now()
@@ -84,13 +87,15 @@ def major(v):
     """Return the major component of version"""
     return v >> 24
 
+
 def minor(v):
     """Return the minor component of version"""
     return (v & 0x00FF0000) >> 16
 
+
 def human_version(v):
     """Return the human readable string for version"""
-    return "%s.%s" % (major(v),minor(v))
+    return "%s.%s" % (major(v), minor(v))
 
 
 if sys.hexversion < minimal_version:
@@ -117,7 +122,7 @@ if sys.hexversion & 0xFFFF0000 > target_version:
     #print(startup_warnings)
 
 if PY2:
-    if datetime.date.today() >= datetime.date(2020,1,1):
+    if datetime.date.today() >= datetime.date(2020, 1, 1):
         startup_warnings += """
 #######################################################################
 ##  Your are running pyFormex with Python version %s, but pyFormex  ##
@@ -125,8 +130,7 @@ if PY2:
 ##  Consider running pyFormex on Python 3.6 or higher, so you can    ##
 ##  enjoy continued support and updates.                             ##
 #######################################################################
-""" % (human_version(sys.hexversion), )
-
+""" % (human_version(sys.hexversion),)
 
 # Compatibility between Python2 and Python3
 # We keep these in separate modules, because the ones for 2k might
@@ -138,7 +142,6 @@ if PY2:
 if PY3:
     from pyformex.compat_3k import *
     startup_messages += py3_warning
-
 
 #### Detect install type ########
 
@@ -163,20 +166,24 @@ installtype = 'R'
 # until the options have been parsed
 pyformexdir = os.path.dirname(__file__)
 parentdir = os.path.dirname(pyformexdir)
-if os.path.exists(os.path.join(parentdir,'.git')):
+if os.path.exists(os.path.join(parentdir, '.git')):
     installtype = 'G'
 
 ########## start the logger ####################
 
-
-logging.basicConfig(filename='pyformex.log', filemode='a', format='%(asctime)s - %(name)s - %(levelname)s - %(message)s', level=logging.INFO)
+logging.basicConfig(
+    filename='pyformex.log',
+    filemode='a',
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    level=logging.INFO
+)
 #logger = logging.getLogger('pyformex')
 logger = logging
 logger.info("%s start on Python%s" % (fullVersion(), 2 if PY2 else 3))
 
 ########## acceleration libraries ##############
 
-libraries = [ 'misc_', 'nurbs_' ]
+libraries = ['misc_', 'nurbs_']
 
 ########## Special adjustements for source versions ############
 
@@ -186,20 +193,25 @@ if installtype in 'SG':
     def run_cmd(cmd):
         """Run command"""
         import subprocess
-        P = subprocess.Popen(cmd,stdout=subprocess.PIPE,shell=True,universal_newlines=True)
-        out,err = P.communicate()
-        return P.returncode,out,err
+        P = subprocess.Popen(
+            cmd, stdout=subprocess.PIPE, shell=True, universal_newlines=True
+        )
+        out, err = P.communicate()
+        return P.returncode, out, err
 
     # Clean the source tree
-    source_clean = os.path.join(pyformexdir,'source_clean')
+    source_clean = os.path.join(pyformexdir, 'source_clean')
     if os.path.exists(source_clean):
         try:
             run_cmd(str(source_clean))
         except:
-            print("Error while executing %s, ignore error and continue" % source_clean)
+            print(
+                "Error while executing %s, ignore error and continue" %
+                source_clean
+            )
 
     # Running from source tree: make sure the compiled libraries are up-to-date
-    libdir = os.path.join(pyformexdir,'lib')
+    libdir = os.path.join(pyformexdir, 'lib')
 
     def checkLibraries():
         # find extension used by compiled library (.so)
@@ -209,12 +221,13 @@ if installtype in 'SG':
             ext = '.so'
         msg = ''
         for lib in libraries:
-            src = os.path.join(libdir,lib)+'.c'
-            obj = os.path.join(libdir,lib)+ext
-            if not os.path.exists(obj) or os.stat(obj).st_mtime < os.stat(src).st_mtime:
+            src = os.path.join(libdir, lib) + '.c'
+            obj = os.path.join(libdir, lib) + ext
+            if not os.path.exists(
+                obj
+            ) or os.stat(obj).st_mtime < os.stat(src).st_mtime:
                 msg += "\nThe compiled library '%s' is not up to date!" % lib
         return msg
-
 
     msg = checkLibraries()
     if msg:
@@ -224,7 +237,7 @@ if installtype in 'SG':
             target = 'lib'
         else:
             target = 'lib3'
-        cmd = "cd %s/..; make %s" % (pyformexdir,target)
+        cmd = "cd %s/..; make %s" % (pyformexdir, target)
         os.system(cmd)
         msg = checkLibraries()
 
@@ -239,10 +252,11 @@ You should probably exit pyFormex, fix the problem first and then restart pyForm
 
     # Set the proper revision number when running from git sources
 
+
     def set_revision():
         global __revision__
         cmd = 'cd %s && git describe --always' % pyformexdir
-        sta,out,err = run_cmd(cmd)
+        sta, out, err = run_cmd(cmd)
         if sta == 0:
             __revision__ = out.split('\n')[0].strip()
         else:
@@ -250,7 +264,7 @@ You should probably exit pyFormex, fix the problem first and then restart pyForm
 
     def set_branch():
         cmd = 'cd %s && git symbolic-ref -q HEAD' % pyformexdir
-        sta,out,err = run_cmd(cmd)
+        sta, out, err = run_cmd(cmd)
         if sta == 0:
             branch = out.split('\n')[0].split('/')[-1]
         else:
@@ -259,20 +273,19 @@ You should probably exit pyFormex, fix the problem first and then restart pyForm
     set_revision()
     set_branch()
 
-
 logger.info("This is %s" % fullVersion())
-logger.info("Installation type %s at %s" % (installtype,pyformexdir))
+logger.info("Installation type %s at %s" % (installtype, pyformexdir))
 
 ################ pyFormex global variables and functions ###############
 
 # The GUI parts
 app_started = False
 interactive = False
-app = None         # the Qapplication
-GUI = None         # the GUI QMainWindow
-canvas = None      # the OpenGL Drawing widget controlled by the running script
+app = None  # the Qapplication
+GUI = None  # the GUI QMainWindow
+canvas = None  # the OpenGL Drawing widget controlled by the running script
 #board = None      # the message board
-console = None     # alternate Python console
+console = None  # alternate Python console
 
 # initialize some global variables used for communication between modules
 
@@ -281,29 +294,32 @@ console = None     # alternate Python console
 # but we define it here with an attribute debuglevel, so that we can
 # use debug (unintentionally) before the debuglevel is set
 
+
 class options:
     debuglevel = 0  # Make sure we can use
     uselib = False  # initial default to keep sphinx happy
-    pathlib = False # initial default to keep sphinx happy
+    pathlib = False  # initial default to keep sphinx happy
+
 
 # Are we importing from Sphinx doc generator?
 sphinx = installtype == 'G' and 'sphinx' in sys.modules
 
-PF = {}            # explicitely exported globals
+PF = {}  # explicitely exported globals
 
 scriptName = None
 scriptlock = set()
 scriptMode = None
 
-
 # define default of warning and error
 warning = print
 error = print
+
 
 def _busy(state=True):
     """Flag a busy state to the user"""
     if state:
         print("This may take some time...")
+
 
 def busy(state=True):
     """Flag a busy state to the user"""
@@ -317,7 +333,9 @@ def busy(state=True):
 ###  DEBUG levels
 ################################
 
+
 class DebugLevels(object):
+
     """A class with debug levels.
 
     This class holds the defined debug levels as attributes.
@@ -333,7 +351,8 @@ class DebugLevels(object):
           CANVAS, OPENGL, LIB, MOUSE, APPS, IMAGE, MISC, ABQ, WIDGET, \
           PROJECT, WEBGL, MULTI, LEGACY, PLUGIN, UNICODE, FONT, \
           PGF, VTK, DOCTEST = \
-          [ 2 ** i for i in range(29) ]
+          [2 ** i for i in range(29)]
+
 
 try:
     # Python2 stores the local variable 'i'
@@ -347,7 +366,7 @@ DEBUG = DebugLevels
 
 def debugItems():
     """Return all existing debug items"""
-    return [ k.lower() for k in dir(DebugLevels) if not k.startswith('_') ]
+    return [k.lower() for k in dir(DebugLevels) if not k.startswith('_')]
 
 
 def debugLevel(sl):
@@ -359,18 +378,21 @@ def debugLevel(sl):
             pass
     return lev
 
+
 def debugOn(level):
     """Test if some debug level is on"""
     return options.debuglevel & level
 
-def debug(s,level=DEBUG.ALL):
+
+def debug(s, level=DEBUG.ALL):
     """Print a debug message"""
-    try: # to make sure that debug() can be used before options are set
+    try:  # to make sure that debug() can be used before options are set
         if options.debuglevel & level:
             raise
         pass
     except:
         print("DEBUG(%s): %s" % (level, s))
+
 
 def debugt(s, level):
     """Print a debug message with timer"""
@@ -380,7 +402,6 @@ def debugt(s, level):
 def run(args=[]):
     from pyformex import main
     main.run(args)
-
 
 
 ###################################################################
@@ -394,7 +415,6 @@ if len(sys.argv) > 1 and sys.argv[1].endswith('pyformex'):
     if not parseOptions(sys.argv[2:]):
         sys.exit(1)
 
-
 if options.pathlib:
 
     if PY2:
@@ -402,14 +422,16 @@ if options.pathlib:
             #print("Importing Path from python-pathlib2")
             from pathlib2 import Path
         except:
-            raise RuntimeError("""
+            raise RuntimeError(
+                """
         ##############################
         ## Missing pathlib!
         ## Please install python-pathlib2, if you want to use pathlib.
         ## Or use the Python3 version: pathlib is part of its standard library.
         ## pyFormex can however also run without the pathlib option.
         ##############################
-        """)
+        """
+            )
 
     if PY3:
         #print("Importing Path from Python3.pathlib")
@@ -418,7 +440,6 @@ if options.pathlib:
 else:
     #print("Importing Path from pyformex.path")
     from pyformex.path import Path
-
 
 # Placeholder for excutable, if pyformex: filled in by startup.py
 executable = Path(sys.executable)
@@ -443,9 +464,8 @@ cfg.load(defaults)
 cfg['userprefs'] = cfg['userconfdir'] / 'pyformex.conf'
 
 # Set the current session configurations in pyformex module
-prefcfg = None     # the preferenced configuration
-refcfg = None      # the reference configuration
-preffile = None    # the file where the preferenced configuration will be saved
-
+prefcfg = None  # the preferenced configuration
+refcfg = None  # the reference configuration
+preffile = None  # the file where the preferenced configuration will be saved
 
 # End

@@ -29,7 +29,7 @@ to load with the (slower) Python versions.
 from __future__ import absolute_import, division, print_function
 
 import pyformex as pf
-__all__ = [ 'misc', 'nurbs', 'accelerated' ]
+__all__ = ['misc', 'nurbs', 'accelerated']
 
 misc = nurbs = None
 accelerated = []
@@ -44,7 +44,7 @@ def checkVersion(lib):
         if pf.PY2:
             target = 'lib'
 
-        raise RuntimeError("Incorrect acceleration library version (have %s, required %s)\nIf you are running pyFormex directly from sources, this might mean you have to run 'make %s' in the top directory of your pyFormex source tree.\nElse, this probably means pyFormex was not correctly installed." % (lib.__version__,pf.__version__,target))
+        raise RuntimeError("Incorrect acceleration library version (have %s, required %s)\nIf you are running pyFormex directly from sources, this might mean you have to run 'make %s' in the top directory of your pyFormex source tree.\nElse, this probably means pyFormex was not correctly installed." % (lib.__version__, pf.__version__, target))
     accelerated.append(lib)
 
 
@@ -53,7 +53,7 @@ if pf.options:
     # testing for not False makes other values than T/F (like None) pass
     # test for existence of these is for sphinx
     accelerate = pf.options.uselib is not False
-    gui = hasattr(pf.options,'gui') and pf.options.gui
+    gui = hasattr(pf.options, 'gui') and pf.options.gui
 
 
 if accelerate:

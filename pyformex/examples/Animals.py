@@ -85,14 +85,14 @@ Animals
 This example requires a network connection to the internet.
 
 If you are not connected, you'd better cancel now.
-""",choices = ['Cancel','OK'])
+""", choices = ['Cancel', 'OK'])
 
     if res == 'OK':
         ranimals = utils.inverseDict(animals)
         choices = list(ranimals.keys())
         utils.shuffle(choices)
 
-        res = askItems([_I('animal',choices=choices)])
+        res = askItems([_I('animal', choices=choices)])
         if res:
             show3d(ranimals[res['animal']])
             view('bottom')

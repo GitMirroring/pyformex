@@ -94,7 +94,7 @@ Easy way to install prerequisites on Debian GNU/Linux or Ubuntu
 On Debian systems (and Debian-derivatives like Ubuntu) you can install
 all basic prerequisites and their dependencies with the command::
 
-  apt-get install python-numpy python-opengl python-pyside libfreetype6
+  apt-get install python-numpy python-opengl python-pyside python-pil
 
 If you want to compile the acceleration library (which is highly recommended) you also need the header files::
 

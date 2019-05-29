@@ -21,6 +21,7 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
+
 """Extensions to Python's built-in dict class.
 
 Dict is a dictionary with default values and alternate attribute syntax.
@@ -39,7 +40,6 @@ Distributed under the GNU GPL version 3 or later
 """
 from __future__ import absolute_import, division, print_function
 
-
 from collections import defaultdict
 try:
     from collections.abc import Mapping
@@ -47,7 +47,7 @@ except:
     from collections import Mapping
 
 
-def formatDict(d,indent=4):
+def formatDict(d, indent=4):
     """Format a dict in nicely formatted Python source representation.
 
     Each (key,value) pair is formatted on a line of the form::
@@ -61,17 +61,18 @@ def formatDict(d,indent=4):
     """
     s = "{\n"
     for k, v in d.items():
-        s += "%s'%s' : " % (' '*indent,k)
+        s += "%s'%s' : " % (' ' * indent, k)
         if isinstance(v, Dict):
-            s += formatDict(v,indent+4)
+            s += formatDict(v, indent + 4)
         else:
             s += "%r" % v
         s += ",\n"
-    s += "%s}" % (' '*indent)
+    s += "%s}" % (' ' * indent)
     return s
 
 
 class Dict(defaultdict):
+
     """A dictionary with default lookup and attribute and call syntax.
 
     :class:`Dict` is a dictionary class providing extended functionality
@@ -195,12 +196,11 @@ class Dict(defaultdict):
     """
 
     @staticmethod
-    def returnNone(*args,**kargs):
+    def returnNone(*args, **kargs):
         """Always returns None."""
         return None
 
-
-    def __init__(self,default_factory=None,*args,**kargs):
+    def __init__(self, default_factory=None, *args, **kargs):
         """Create a new Dict instance.
         """
         if default_factory is None or callable(default_factory):
@@ -208,8 +208,7 @@ class Dict(defaultdict):
         elif len(args) == 0:
             args = [default_factory]
             default_factory = None
-        defaultdict.__init__(self,default_factory,*args,**kargs)
-
+        defaultdict.__init__(self, default_factory, *args, **kargs)
 
     def __missing__(self, key):
         """What to do on a missing key
@@ -223,7 +222,6 @@ class Dict(defaultdict):
         else:
             return self.default_factory(key)
 
-
     def __repr__(self):
         """Format the Dict as a string.
 
@@ -232,7 +230,6 @@ class Dict(defaultdict):
         """
         return "Dict(%s)" % dict.__repr__(self)
 
-
     def __str__(self):
         """Nicely format the Dict as a string.
 
@@ -240,14 +237,12 @@ class Dict(defaultdict):
         """
         return formatDict(self)
 
-
     def __call__(self, key):
         """Make the dict callable
 
         This makes a Dict usable as default_factory in another Dict.
         """
         return self[key]
-
 
     def __getattr__(self, key):
         """Allows items to be addressed as self.key.
@@ -264,8 +259,7 @@ class Dict(defaultdict):
             except:
                 raise e
 
-
-    def __setattr__(self,key,value=None):
+    def __setattr__(self, key, value=None):
         """Allows items to be set as self.key=value.
 
         >>> D = Dict()
@@ -274,7 +268,6 @@ class Dict(defaultdict):
         Dict({'a': 5})
         """
         self[key] = value
-
 
     def __delattr__(self, key):
         """Allow items to be deleted using del self.key.
@@ -287,8 +280,7 @@ class Dict(defaultdict):
         if key in self:
             del self[key]
 
-
-    def update(self,data={},**kargs):
+    def update(self, data={}, **kargs):
         """Add a dictionary to the Dict object.
 
         The data can be a dict or Dict type object.
@@ -297,8 +289,8 @@ class Dict(defaultdict):
         dict.update(self, kargs)
 
 
-
 class CDict(Dict):
+
     """A cascading Dict: missing keys are looked up in all dict values.
 
     This is a :class:`Dict` subclass with an extra lookup mechanism for
@@ -362,7 +354,6 @@ class CDict(Dict):
             default_factory = Dict.returnNone
         Dict.__init__(self, default_factory, *args, **kargs)
 
-
     def __missing__(self, key):
         # First try to cascade
         for k in self:
@@ -377,14 +368,13 @@ class CDict(Dict):
             elif isinstance(self[k], Mapping):
                 # Any other mapping: accept if it has the key itself
                 if key in self[k]:
-                    return  self[k][key]
+                    return self[k][key]
         # Then try the default_factory
         if self.default_factory is not None:
             res = self.default_factory(key)
             return res
         # Out of options
         raise KeyError(key)
-
 
     def __repr__(self):
         """Format the CDict as a string.
@@ -399,9 +389,9 @@ class CDict(Dict):
 
 returnNone = Dict.returnNone
 
+
 def __newobj__(cls, *args):
     return cls.__new__(cls, *args)
-
 
 
 if __name__ == "__main__":

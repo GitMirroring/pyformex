@@ -54,28 +54,28 @@ import numpy as np
 Palette = {
     'RAINBOW': ((-2., 0., 2.), (0., 2., 0.), (2., 0., -2.)),
     'IRAINBOW': ((2., 0., -2.), (0., 2., 0.), (-2., 0., 2.)),
-    'HOT': ((0.,0.,-2), (1., 0.,-1), (1.,2.,1.)),
-    'RGB': ( red, green, blue ),
-    'BGR': ( blue, green, red ),
-    'RWB': ( red, white, blue ),
-    'BWR': ( blue, white, red ),
-    'RWG': ( red, white, green ),
-    'GWR': ( green, white, red ),
-    'GWB': ( green, white, blue ),
-    'BWG': ( blue, white, green ),
-    'BW': ( black, None, white ),
-    'WB': ( white, grey(0.5), black ),    # could be None or grey(0.5)
+    'HOT': ((0., 0., -2), (1., 0., -1), (1., 2., 1.)),
+    'RGB': (red, green, blue),
+    'BGR': (blue, green, red),
+    'RWB': (red, white, blue),
+    'BWR': (blue, white, red),
+    'RWG': (red, white, green),
+    'GWR': (green, white, red),
+    'GWB': (green, white, blue),
+    'BWG': (blue, white, green),
+    'BW': (black, None, white),
+    'WB': (white, grey(0.5), black),    # could be None or grey(0.5)
     # From matplotlib:
-    'PLASMA': (( 0.050383, 0.029803, 0.527975),
-               ( 0.794549, 0.275770, 0.473117),
-               ( 0.940015, 0.975158, 0.131326)),
+    'PLASMA': ((0.050383, 0.029803, 0.527975),
+               (0.794549, 0.275770, 0.473117),
+               (0.940015, 0.975158, 0.131326)),
     'VIRIDIS': ((0.267004, 0.004874, 0.329415),
                 (0.128729, 0.563265, 0.551229),
                 (0.993248, 0.906157, 0.143936)),
-    'INFERNO' : ((0.001462, 0.000466, 0.013866),
+    'INFERNO': ((0.001462, 0.000466, 0.013866),
                 (0.735683, 0.215906, 0.330245),
                 (0.988362, 0.998364, 0.644924)),
-    'MAGMA' : ((0.001462, 0.000466, 0.013866),
+    'MAGMA': ((0.001462, 0.000466, 0.013866),
                 (0.716387, 0.214982, 0.47529),
                 (0.987053, 0.991438, 0.749504)),
 }
@@ -135,7 +135,7 @@ class ColorScale(object):
 
     """
 
-    def __init__(self,palet='RAINBOW',minval=0.,maxval=1.,midval=None,exp=1.0,exp2=None):
+    def __init__(self, palet='RAINBOW', minval=0., maxval=1., midval=None, exp=1.0, exp2=None):
         """Initialize the ColorScale.
 
         """
@@ -144,7 +144,7 @@ class ColorScale(object):
         else:
             self.palet = palet
         if self.palet[1] is None:
-            first,last = self.palet[0],self.palet[2]
+            first, last = self.palet[0], self.palet[2]
             self.palet = (first, tuple(0.5*(p+q) for p, q in zip(first, last)), last)
             print(self.palet)
         self.xmin = minval
@@ -204,7 +204,7 @@ class ColorScale(object):
             x = -x
         else:
             c1 = self.palet[2]
-        return tuple( [ (1.-x)*p + x*q for p, q in zip(c0, c1) ] )
+        return tuple([(1.-x)*p + x*q for p, q in zip(c0, c1)])
 
 
 class ColorLegend(object):
@@ -230,20 +230,20 @@ class ColorLegend(object):
         n = int(n)
         r = float(n)/2
         m = (n+1)//2
-        vals = [ (self.cs.xmin*(r-i)+self.cs.x0*i)/r for i in range(m) ]
-        val2 = [ (self.cs.xmax*(r-i)+self.cs.x0*i)/r for i in range(m) ]
+        vals = [(self.cs.xmin*(r-i)+self.cs.x0*i)/r for i in range(m)]
+        val2 = [(self.cs.xmax*(r-i)+self.cs.x0*i)/r for i in range(m)]
         val2.reverse()
         if n % 2 == 0:
-            vals += [ self.cs.x0 ]
+            vals += [self.cs.x0]
         vals += val2
-        midvals = [ (vals[i] + vals[i+1])/2 for i in range(n) ]
+        midvals = [(vals[i] + vals[i+1])/2 for i in range(n)]
         self.limits = vals
         self.colors = [self.cs.color(v) for v in midvals]
         self.underflowcolor = None
         self.overflowcolor = None
 
 
-    def overflow(self,oflow=None):
+    def overflow(self, oflow=None):
         """Raise a runtime error if oflow is None, else return oflow."""
         if oflow is None:
             raise RuntimeError("Value outside colorscale range")
@@ -276,15 +276,15 @@ class ColorLegend(object):
 
 if __name__ == '__main__':
 
-    for palet in [ 'RGB', 'BW' ]:
+    for palet in ['RGB', 'BW']:
         CS = ColorScale(palet, -50., 250.)
-        for x in [ -50+10.*i for i in range(31) ]:
+        for x in [-50+10.*i for i in range(31)]:
             print(x, ": ", CS.color(x))
 
     CS = ColorScale('RGB', -50., 250., 0.)
     CL = ColorLegend(CS, 5)
     print(CL.limits)
-    for x in [ -45+10.*i for i in range(30) ]:
+    for x in [-45+10.*i for i in range(30)]:
         print(x, ": ", CL.color(x))
     CL.underflowcolor = black
     CL.overflowcolor = white

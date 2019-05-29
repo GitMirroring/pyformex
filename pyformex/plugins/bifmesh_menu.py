@@ -42,7 +42,6 @@ from pyformex.plugins import (
     )
 from pyformex.gui import menu
 
-from pyformex.connectivity import connectedLineElems
 from pyformex.gui.draw import *
 from pyformex.plugins.fe import mergedModel
 from pyformex.trisurface import fillBorder
@@ -63,7 +62,7 @@ _surface = None
 def importGeometry():
     gm.importSurface()
     if len(gm.selection.names) > 0:
-        export({'surface':named(gm.selection.names[0])})
+        export({'surface': named(gm.selection.names[0])})
 
 
 def positionGeometry():
@@ -80,14 +79,14 @@ def inputCentralPoint():
     obj = d2.drawObject2D('point', npoints=1, zvalue=0.)
     obj.specular = 0.
     if obj is not None:
-        export({'central_point':obj})
+        export({'central_point': obj})
         drawCentralPoint()
 
 
 def getData(*args):
     """Return global data"""
     try:
-        res = [ named(a) for a in args ]
+        res = [named(a) for a in args]
         if len(res) == 1:
             res = res[0]
         return res
@@ -121,7 +120,7 @@ def longestItem(geomlist):
 def largestSubMesh(M):
     """Return the largest part with single prop value."""
     p = M.propSet()
-    n = array([ (M.prop==i).sum() for i in p ])
+    n = array([(M.prop==i).sum() for i in p])
     i = n.argmax()
     return M.selectProp(p[i])
 
@@ -149,7 +148,7 @@ def cutPart(M, x0, x1):
 
     meshlist = M.splitProp()
 
-    meshlist = [ meshToPolyLine2(m) for m in meshlist ]
+    meshlist = [meshToPolyLine2(m) for m in meshlist]
     #meshlist = [ p.cutWithPlane(x0,x1-x0,side='+') for p in meshlist ]
     draw(meshlist, flat=True, alpha=1, linewidth=3)
 
@@ -162,13 +161,13 @@ def cutPart(M, x0, x1):
         p1, p0 = meshlist
         pl = PolyLine(Coords.concatenate([p0.coords, p1.coords]))
     else:
-        print([ p.nelems() for p in meshlist])
-        [ draw(p, color=c) for p, c in zip(meshlist, pf.canvas.settings.colormap) ]
+        print([p.nelems() for p in meshlist])
+        [draw(p, color=c) for p, c in zip(meshlist, pf.canvas.settings.colormap)]
         pl = longestItem(meshlist)
     return pl
 
 
-def getPart(section,x0,x1,cutat=-1):
+def getPart(section, x0, x1, cutat=-1):
     """Return a cut or a selected part, depending on cutat parameter."""
     if cutat == 0:
         #cut at plane x0
@@ -193,26 +192,26 @@ def connectPolyLines(plist):
 
 def meshList(coords, elems):
     """Create a list of Meshes from intersection lines"""
-    return [ Mesh(coords, e) for e in elems ]
+    return [Mesh(coords, e) for e in elems]
 
 
 def meshToPolyLine1(m):
-    "Convert a 2-plex mesh with ordered segments to a PolyLine."""
+    """Convert a 2-plex mesh with ordered segments to a PolyLine."""
     pts = m.elems[:, 0]
     if m.elems[-1, -1] != m.elems[0, 0]:
         pts = concatenate([pts, m.elems[-1:, -1]])
     return PolyLine(m.coords[pts])
 
 def meshToPolyLine2(m2):
-    "Convert a 2-plex mesh with ordered segments to a PolyLine."""
-    'order line elements from boundary points'
+    """Convert a 2-plex mesh with ordered segments to a PolyLine."""
+    #'order line elements from boundary points'
     # Remove degenerate and doubles
     m2=m2.fuse().compact()
     ##m2 = Mesh(m2.coords,m2.elems.removeDegenerate().removeDoubles())
     m2 = Mesh(m2.coords, m2.elems.removeDegenerate().removeDuplicate())
     # Split in connected loops
-    parts = connectedLineElems(m2.elems)
-    prop = concatenate([ [i]*p.nelems() for i, p in enumerate(parts)])
+    parts = m2.elems.chained()
+    prop = concatenate([[i]*p.nelems() for i, p in enumerate(parts)])
     elems = concatenate(parts, axis=0)
     m2= Mesh(m2.coords, elems, prop=prop)
     pts = m2.elems[:, 0]
@@ -222,7 +221,7 @@ def meshToPolyLine2(m2):
     else: return PolyLine(m2.coords[pts], closed=True)
 
 
-def slicer(S,s0,s1,cutat=-1,visual=False):
+def slicer(S, s0, s1, cutat=-1, visual=False):
     """Cut a surface with a series of planes.
 
     - S: surface
@@ -238,18 +237,18 @@ def slicer(S,s0,s1,cutat=-1,visual=False):
     if not isinstance(s1, Coords):
         s1 = s1.coords
 
-    v1 = s1-s0 # direction of the knife
-    zdir = unitVector(2) # direction of the z axis
-    ncut = cross(zdir, v1) # normals on the cut planes
+    v1 = s1-s0  # direction of the knife
+    zdir = unitVector(2)  # direction of the z axis
+    ncut = cross(zdir, v1)  # normals on the cut planes
 
-    sections = [ S.intersectionWithPlane(p0, n0) for p0, n0 in zip(s0, ncut)]
+    sections = [S.intersectionWithPlane(p0, n0) for p0, n0 in zip(s0, ncut)]
 
     if visual:
         clear()
         draw(sections, color='magenta')
 
 
-    sections = [ getPart(s, x0, x1, cutat=cutat) for s, x0, x1 in zip(sections, s0, s1)]
+    sections = [getPart(s, x0, x1, cutat=cutat) for s, x0, x1 in zip(sections, s0, s1)]
 
     if visual:
         clear()
@@ -309,26 +308,26 @@ def sliceIt():
     nslice = sliceData('nslice')
 
     with busyCursor():
-        h = [sliceBranch(S, cp, hl[2*i], hl[2*i+1], cl[i], nslice[i]) for i in range(3) ]
+        h = [sliceBranch(S, cp, hl[2*i], hl[2*i+1], cl[i], nslice[i]) for i in range(3)]
 
         ##corrections of some points of the cross-PolyLines because sometimes, due to the cutting, different pts appear at the connections between semi-branches (0,1) and branches (at center-splines top and bottom)
         ##merge the points between half branches
         for ibr in [0, 1, 2]:
-            pfl0=array([hi.coords[[0, -1]] for hi in h[ibr][0]])#point first and last of each half cross section
+            pfl0=array([hi.coords[[0, -1]] for hi in h[ibr][0]])  # point first and last of each half cross section
             pfl1=array([hi.coords[[0, -1]] for hi in h[ibr][1]])
             temp=(pfl0+ pfl1)*0.5
-            for i in range(len(temp)):h[ibr][0][i].coords[[0, -1]]=h[ibr][1][i].coords[[0, -1]]=temp[i]
+            for i in range(len(temp)): h[ibr][0][i].coords[[0, -1]]=h[ibr][1][i].coords[[0, -1]]=temp[i]
 
         ##mergethe 3 points on the top  and the 3 points on the bottom (at the bif center)
-        t0= array([ h[ibr][sbr][0].coords[0] for ibr in [0, 1, 2] for sbr in [0, 1]]).mean(axis=0)
-        t1= array([ h[ibr][sbr][0].coords[-1] for ibr in [0, 1, 2] for sbr in [0, 1]]).mean(axis=0)
+        t0= array([h[ibr][sbr][0].coords[0] for ibr in [0, 1, 2] for sbr in [0, 1]]).mean(axis=0)
+        t1= array([h[ibr][sbr][0].coords[-1] for ibr in [0, 1, 2] for sbr in [0, 1]]).mean(axis=0)
         for ibr in [0, 1, 2]:
             for sbr in [0, 1]:
                 h[ibr][sbr][0].coords[0]=t0
                 h[ibr][sbr][0].coords[-1]=t1
 
-        export({'cross_sections':olist.flatten(h)})
-        export({'cross_sections_backup':olist.flatten(h)})#to recover from overwriting when creating the outer cross sections
+        export({'cross_sections': olist.flatten(h)})
+        export({'cross_sections_backup': olist.flatten(h)})  # to recover from overwriting when creating the outer cross sections
         clear()
         drawCenterLines()
         drawCrossSections()
@@ -352,43 +351,43 @@ def splineIt():
     cs = getData('cross_sections')
 
     # cross splines
-    spc = [[ ci.approx(nseg=niso) for ci in c ] for c in cs]
-    export({'cross_splines':spc})
+    spc = [[ci.approx(nseg=niso) for ci in c] for c in cs]
+    export({'cross_splines': spc})
     clear()
     drawCrossSplines()
 
     # axis spline
     [hi0,  hi1, hi2, hi3, hi4, hi5]=[array([h.coords for h in hi]) for hi in spc]
-    clv=[ PolyLine( (hi[:, 0]+hi[:, -1])*0.5  ) for hi in [hi0, hi2, hi4] ]
+    clv=[PolyLine((hi[:, 0]+hi[:, -1])*0.5) for hi in [hi0, hi2, hi4]]
     axis = [BezierSpline(c.coords, curl=1./3.).approx(nseg=nsl) for c, nsl in zip(clv, nslice)]
-    export({'axis_splines':axis})
+    export({'axis_splines': axis})
     drawAxisSplines()
 
     # longitudinal splines
     # 2 options: with or without continuity of the tangent at the connections between contiguous splines, except for the center-Top and center-Bottom
 
-    if (smoothconnections)==True:##with continuity
-        TBspl = [BezierSpline([ci.coords[j] for ci in spc[i]], curl=1./3.) for j, i in zip([0, niso, 0, niso, 0, niso], range(6))]#6 splines at the center-Top and center-Bottom
-        prolspc=[[spc[i][1]]+spc[j] for i, j in [[5, 0], [2, 1], [1, 2], [4, 3], [3, 4], [0, 5] ] ]#prolonged sections, to give correct tangence
-        mspl = [ [BezierSpline([ci.coords[j] for ci in prolspc[i]], curl=1./3.) for j in range(1, niso)] for i in range(6)]#all splines between Top and Bottom splines
+    if (smoothconnections)==True:  # with continuity
+        TBspl = [BezierSpline([ci.coords[j] for ci in spc[i]], curl=1./3.) for j, i in zip([0, niso, 0, niso, 0, niso], range(6))]  # 6 splines at the center-Top and center-Bottom
+        prolspc=[[spc[i][1]]+spc[j] for i, j in [[5, 0], [2, 1], [1, 2], [4, 3], [3, 4], [0, 5]]]  # prolonged sections, to give correct tangence
+        mspl = [[BezierSpline([ci.coords[j] for ci in prolspc[i]], curl=1./3.) for j in range(1, niso)] for i in range(6)]  # all splines between Top and Bottom splines
         spl=[]
-        for i in range(6):#6 semi-branches
-            smspl=[TBspl[i]]#splines of 1 semi-branch
+        for i in range(6):  # 6 semi-branches
+            smspl=[TBspl[i]]  # splines of 1 semi-branch
             for ispl in mspl[i]:
 
 
                 ### problem with revision revision 1513 solved
                 #coordb= ispl.coords[1:] #remove the last piece (only needed for the tangence)#valid up to revision -r 1512
-                coordb=append(ispl.coords, [[0., 0., 0.]]*2, axis=0).reshape(-1, 3, 3)[1:]#from revision -r 1513
+                coordb=append(ispl.coords, [[0., 0., 0.]]*2, axis=0).reshape(-1, 3, 3)[1:]  # from revision -r 1513
 
 
-                sct=1.# factor to move the last control point=amount of tangence between contiguous splines
+                sct=1.  # factor to move the last control point=amount of tangence between contiguous splines
                 coordb[0, 1]=(coordb[0, 1]-coordb[0, 0])*sct+coordb[0, 0]
                 smspl=smspl+[BezierSpline(coords=coordb[:, 0], control=coordb[:-1, [1, 2]])]
             spl.append(smspl)
-    else: ##without continuity
+    else:  # without continuity
         spl = [[BezierSpline([ci.coords[j] for ci in c], curl=1./3.) for j in range(niso+1)] for c in spc]
-    export({'long_splines':spl})
+    export({'long_splines': spl})
     drawLongSplines()
 
 
@@ -398,43 +397,43 @@ or div=4. If closed =='closed' the last point has to be coincident to the 1st on
     Pts = PolyLine(pts)
     if isinstance(div, int):
         at = Pts.atLength(div)
-        if closed=='closed':return Pts.pointsAt(at)[:-1]
+        if closed=='closed': return Pts.pointsAt(at)[:-1]
         return Pts.pointsAt(at)
     if isinstance(div, ndarray):
         At= Pts.atLength(div)
-        if closed=='closed':return Pts.pointsAt(At) [:-1]
+        if closed=='closed': return Pts.pointsAt(At)[:-1]
         return Pts.pointsAt(At)
     else:  raise ValueError("wrong type for div")
 
 
-def seeding3zones(nseeds=[10, 10],zonesizes=[0.3, 0.3]):
+def seeding3zones(nseeds=[10, 10], zonesizes=[0.3, 0.3]):
     """it creates a 1D array of floats between 0.0 and 1.0 splitting this range in 3 zones: the first and the last have sizes determined in zonesizes and are populated with the numbers in nseeds. A trnasitional zone is calculated approximating a geometrical series (the next segment is as long as the previous*power)."""
     #nseeds = number of seeds in zone0 and zone1
     #sizesizes are the zone sizes in percentages
     #transition zone is seeded using an approximated geometrical series
 
-    if sum(zonesizes)>1.:raise 'the sum of zone lengths has to be < 1.'
-    seed0, seed1= [arange(nseeds[i]+1.)/float(nseeds[i])*zonesizes[i] for i in range(2) ]
+    if sum(zonesizes)>1.: raise 'the sum of zone lengths has to be < 1.'
+    seed0, seed1= [arange(nseeds[i]+1.)/float(nseeds[i])*zonesizes[i] for i in range(2)]
     seed1=1.+seed1-seed1[-1]
 
-    transzone=seed1[0]-seed0[-1]#transition zone
+    transzone=seed1[0]-seed0[-1]  # transition zone
     near0=seed0[-1]-seed0[-2]
     near1=seed1[-1]-seed1[-2]
     #geometrical series: nextsegment = previoussegment**power
-    ntransseeds= (  (log(near1/near0)) / log ( (transzone+near1)/(transzone+near0) )  ) -1.
+    ntransseeds= ((log(near1/near0)) / log((transzone+near1)/(transzone+near0))) -1.
     powertrans=(near1/near0)**(1./(ntransseeds+1.))
     napproxseeds=round(ntransseeds)
     xtrans= near0*array([(powertrans**i) for i in range(1, napproxseeds+1)])
     xtrans= cumsum(xtrans)
     xtrans=xtrans[:-1]*transzone/xtrans[-1]
     #if  len(xtrans)==0: warning('There is not enough space to fit a transition zone!')
-    seedingarray=[seed0, xtrans+seed0[-1], seed1 ]
-    return seedingarray#concatenate(seedingarray)
+    seedingarray=[seed0, xtrans+seed0[-1], seed1]
+    return seedingarray  # concatenate(seedingarray)
 
 
 def drawLongitudinalSeeding(H, at):
-    for i, j in zip([0, 2, 4], range(3)):#semibranch,at
-        l0=H[i][0].subPoints(10)#0,2,4,napproxlong
+    for i, j in zip([0, 2, 4], range(3)):  # semibranch,at
+        l0=H[i][0].subPoints(10)  # 0,2,4,napproxlong
         draw(divPolyLine(l0, at[j][0]), color='green', marksize=7, flat=True, alpha=1)
         draw(divPolyLine(l0, at[j][1]), color='yellow', marksize=7, flat=True, alpha=1)
         draw(divPolyLine(l0, at[j][2]), color='red', marksize=7, flat=True, alpha=1)
@@ -456,7 +455,7 @@ def inputLongitudinalSeeds():
         res = dialog.results
         if not res:
             return
-        sat = [ seeding3zones(nseeds=eval(res['nseeds%s'%i]), zonesizes=eval(res['ratios%s'%i])) for i in range(3)]
+        sat = [seeding3zones(nseeds=eval(res['nseeds%s'%i]), zonesizes=eval(res['ratios%s'%i])) for i in range(3)]
         print('# of seeds in branches: %s'% [sum([len(i) for i in j])-1 for j in sat])
         SA = drawLongitudinalSeeding(long_splines, sat)
         return sat
@@ -465,7 +464,7 @@ def inputLongitudinalSeeds():
         """Accept the current seeds"""
         sat = show()
         if sat:
-            export({'sat':[concatenate(ati) for ati in sat]})
+            export({'sat': [concatenate(ati) for ati in sat]})
         dialog.accept()
 
     def help():
@@ -474,7 +473,7 @@ def inputLongitudinalSeeds():
     clear()
     long_splines=named('long_splines')
     draw(long_splines, linewidth=1, color='gray', flat=True, alpha=1)
-    drawNumbers(Formex( [long_splines[i][0].subPoints(1)[-1]  for i in  [0, 2, 4] ]))
+    drawNumbers(Formex([long_splines[i][0].subPoints(1)[-1]  for i in  [0, 2, 4]]))
 
     nseeds = '[5,3 ]'
     ratios = '[0.3, 0.4]'
@@ -494,13 +493,13 @@ def inputLongitudinalSeeds():
     dialog.getResults()
 
 
-def seedLongSplines (H, at,  curvedSection=True, nPushedSections=6, napproxlong=40, napproxcut=40 ):
+def seedLongSplines(H, at,  curvedSection=True, nPushedSections=6, napproxlong=40, napproxcut=40):
     """it takes the Longitudinal Splines (6 semi-braches, 12 longitudinal_splines) and return the control points on them (n_long, n_cross=24) and on the centerlines (n_long)."""
     #at=[concatenate(ati) for ati in at]
-    nplong=[ at[0].shape[0]-1, at[1].shape[0]-1, at[2].shape[0] -1]
-    H=[ H[i]+[H[i+(-1)**i][0]] for i in range(6) ]#add 1 splines at each semibranch
-    H=[[h.subPoints(napproxlong) for h in hi] for hi in H ]
-    B=[array( [ divPolyLine(longi, at[bra]) for longi in h]) for h, bra in zip(H, [0, 0, 1, 1, 2, 2])]#seeds control points longitudinally
+    nplong=[at[0].shape[0]-1, at[1].shape[0]-1, at[2].shape[0] -1]
+    H=[H[i]+[H[i+(-1)**i][0]] for i in range(6)]  # add 1 splines at each semibranch
+    H=[[h.subPoints(napproxlong) for h in hi] for hi in H]
+    B=[array([divPolyLine(longi, at[bra]) for longi in h]) for h, bra in zip(H, [0, 0, 1, 1, 2, 2])]  # seeds control points longitudinally
 
     def BezierCurve(X):
         """Create a Bezier curve between 4 points"""
@@ -514,16 +513,16 @@ def seedLongSplines (H, at,  curvedSection=True, nPushedSections=6, napproxlong=
 
     def nearestPoints2D(pt0, pt1):
         """P0 and P1 and 2D arryas. It takes the closest point of 2 arrays of points and finds the 2 closest points. It returns the 2 indices."""
-        if pt0.shape[1]!=2:raise ValueError("only for 2D arras (no z)")
-        np = (pt0.reshape(-1, 1, 2)-pt1.reshape(1, -1, 2))#create a matrix!!!
-        npl = (np[:,:,  0]**2+np[:,:,  1]**2)**0.5
+        if pt0.shape[1]!=2: raise ValueError("only for 2D arras (no z)")
+        np = (pt0.reshape(-1, 1, 2)-pt1.reshape(1, -1, 2))  # create a matrix!!!
+        npl = (np[:, :,  0]**2+np[:, :,  1]**2)**0.5
         nearest = where(npl==npl.min())
         return nearest[0][0], nearest[1][0]
 
     def cutLongSplinesWithCurvedProfile(sideA, sideB, curvA, curvB, npb):
         #create 2D cutting curved profiles given 3 points
         ssh = sideA.shape[0]
-        hsh = ssh // 2 #half point
+        hsh = ssh // 2  # half point
         s12 = (sideA[0]+ sideB[0])*0.5
         cutProfilePts = array([sideA[hsh], s12, s12, sideB[hsh]])
 
@@ -546,19 +545,19 @@ def seedLongSplines (H, at,  curvedSection=True, nPushedSections=6, napproxlong=
 
 
     if curvedSection==True:
-        TB=[  cutLongSplinesWithCurvedProfile(B[i], B[i+1], H[i], H[i+1], napproxcut) for i in [0, 2, 4]  ]
+        TB=[cutLongSplinesWithCurvedProfile(B[i], B[i+1], H[i], H[i+1], napproxcut) for i in [0, 2, 4]]
         TB=TB[0]+TB[1]+TB[2]
-        if nPushedSections>0:#this part pushes 'nPushedSections' sections closer to the bifurcation center!
+        if nPushedSections>0:  # this part pushes 'nPushedSections' sections closer to the bifurcation center!
             cv = arange(nPushedSections+2)
             mcv= array(cv, dtype=float)/cv[-1]
-            for tbi, bi in zip(TB, B ):
-                for i in cv:  tbi[:, i]=(tbi[:, i]*mcv[i] +bi[:, i]*(1.-mcv[i]) )
+            for tbi, bi in zip(TB, B):
+                for i in cv:  tbi[:, i]=(tbi[:, i]*mcv[i] +bi[:, i]*(1.-mcv[i]))
         B=TB
 
     B=[swapaxes(b, 0, 1) for b in B]
-    cent012=[(b[:, 0]+b[:, -1])*0.5 for b in [B[0], B[2], B[4]] ]
-    lum012=[ concatenate([ B[i][:, ::-1], B[i+1][:, 1:-1] ], axis=1) for i in [0, 2, 4] ]
-    return list(zip( lum012, cent012 ))
+    cent012=[(b[:, 0]+b[:, -1])*0.5 for b in [B[0], B[2], B[4]]]
+    lum012=[concatenate([B[i][:, ::-1], B[i+1][:, 1:-1]], axis=1) for i in [0, 2, 4]]
+    return list(zip(lum012, cent012))
 
 
 def seedLongitudinalSplines():
@@ -581,27 +580,27 @@ def seedLongitudinalSplines():
         warning("You need to set the longitudinal seeds first")
         return
 
-    seededBif = seedLongSplines (named('long_splines'), seeds,  curvedSection=curvedsecs, nPushedSections=numpushed, napproxlong=splineapprox, napproxcut=splineapprox)
-    export({'seededBif':seededBif})
-    [ drawSeededBranch(seededBif[i][0], seededBif[i][1], propbranch=i+1) for i in range(3) ]
+    seededBif = seedLongSplines(named('long_splines'), seeds,  curvedSection=curvedsecs, nPushedSections=numpushed, napproxlong=splineapprox, napproxcut=splineapprox)
+    export({'seededBif': seededBif})
+    [drawSeededBranch(seededBif[i][0], seededBif[i][1], propbranch=i+1) for i in range(3)]
 
 
 def meshBranch(HC, OC, nlong, ncirc, ntr, nbl):
     """Convenient function: from sections and centerlines to parametric volume mesh and outer surface mesh."""
     cpAin, cpAtr, cpAbl = vsm.cpAllSections(HC, OC, [True, True])
-    hex_cp = [vsm.cpStackQ16toH64(i) for i in [cpAin, cpAtr, cpAbl] ]
+    hex_cp = [vsm.cpStackQ16toH64(i) for i in [cpAin, cpAtr, cpAbl]]
 
     in_block = vsm.structuredHexMeshGrid(nlong, ncirc, ncirc, isophex='hex64')
     tr_block = vsm.structuredHexMeshGrid(nlong, ncirc, ntr, isophex='hex64')
     bl_block = vsm.structuredHexMeshGrid(nlong, ncirc, nbl, isophex='hex64')
     in_mesh, tr_mesh, bl_mesh = [vsm.mapHexLong(v_block, v_cp) for v_block, v_cp in zip([in_block, tr_block, bl_block], hex_cp)]
-    M = [m[0][:, m[1]].reshape(-1, 8, 3) for m in [in_mesh, tr_mesh, bl_mesh] ]
+    M = [m[0][:, m[1]].reshape(-1, 8, 3) for m in [in_mesh, tr_mesh, bl_mesh]]
     M = [Formex(m).toMesh() for m in M]
     #M=[correctHexMeshOrientation(m) for m in M ]
     #crate quad mesh on the external surface
     nq, eq = vsm.structuredQuadMeshGrid(nlong, ncirc)
-    nq = Coords(column_stack([nq, ones([len(nq)])]) )
-    gnq, eq = vsm.mapHexLong([nq, eq, bl_block[2] ], hex_cp[2])#group of nodes
+    nq = Coords(column_stack([nq, ones([len(nq)])]))
+    gnq, eq = vsm.mapHexLong([nq, eq, bl_block[2]], hex_cp[2])  # group of nodes
     xsurf = gnq[:, eq].reshape(-1, 4, 3)
     return M, xsurf
 
@@ -634,7 +633,7 @@ def inputMeshingParameters():
         )
     res = dialog.getResults()
     if res:
-        export({'mesh_block_params':res})
+        export({'mesh_block_params': res})
 
 
 def sweepingMesher():
@@ -675,33 +674,33 @@ def sweepingMesher():
         ## [ m.extend(i) for i in Vmesh ]
         ## n, e=mergeMeshes(m)
         M = mergedModel(Vmesh)
-        export({'CFD_lumen_model':M})
-        export({'inner_surface_mesh':Smesh})
+        export({'CFD_lumen_model': M})
+        export({'inner_surface_mesh': Smesh})
         clear()
         drawLumenMesh()
 
     if domain == 'Wall':
-        export({'outer_surface_mesh':Smesh})
+        export({'outer_surface_mesh': Smesh})
         clear()
-        [draw(Formex(smesh), linewidth=3, color='red') for smesh in named('outer_surface_mesh') ]
+        [draw(Formex(smesh), linewidth=3, color='red') for smesh in named('outer_surface_mesh')]
 
 
 def writeMeshFile():
     cfd = named('CFD_lumen_model')
     n, E = cfd.coords, cfd.elems
-    cfdmesh = Mesh(n, concatenate(E)).reverse()#all elements had negative volume!
+    cfdmesh = Mesh(n, concatenate(E)).reverse()  # all elements had negative volume!
     from pyformex.plugins.neu_exp import write_neu
-    types = ['pgf','neu', 'inp']
+    types = ['pgf', 'neu', 'inp']
     fn = askNewFilename(pf.cfg['workdir'], types)
     if fn:
         ftype = fn.ftype
         print("Exporting surface model to %s (%s)" % (fn, ftype))
         with busyCursor():
             if ftype == 'pgf':
-                writeGeomFile(fn,[cfdmesh],sep=' ',mode='w',shortlines=False)
+                writeGeomFile(fn, [cfdmesh], sep=' ', mode='w', shortlines=False)
             if ftype == 'inp':
                 from pyformex.plugins.fe_abq import exportMesh
-                exportMesh(fn,cfdmesh,'C3D8R')
+                exportMesh(fn, cfdmesh, 'C3D8R')
             if ftype == 'neu':
                 from pyformex.plugins.neu_exp import write_neu
                 write_neu(fil=fn, mesh=cfdmesh, bcsets=None, heading='generated with pyFormex')
@@ -710,9 +709,9 @@ def writeMeshFile():
 def surfMesh():
     spc = getData('cross_splines')
     Fspc = [[ci.toFormex() for ci in c] for c in spc]
-    surf = [ [ connect([Fi, Fi, Fj, Fj], nodid=[0, 1, 1, 0]) for Fi, Fj in zip(f[:-1], f[1:]) ] for f in Fspc ]
+    surf = [[connect([Fi, Fi, Fj, Fj], nodid=[0, 1, 1, 0]) for Fi, Fj in zip(f[:-1], f[1:])] for f in Fspc]
     draw(surf)
-    export({'surface_mesh':surf})
+    export({'surface_mesh': surf})
 
 
 ################## Create center line ##########################
@@ -727,16 +726,16 @@ def divideControlLines():
         slice_data = _slice_data
         print("2", slice_data)
     npcent = slice_data['nslice']
-    cl = [ br[i].approx(nseg=npcent[i//2]) for i in range(len(br))]
+    cl = [br[i].approx(nseg=npcent[i//2]) for i in range(len(br))]
 
-    export({'control_lines':cl})
+    export({'control_lines': cl})
     if drawOption('visual'):
         drawControlLines()
 
 
 def center2D(x, x0, x1):
     """Find the center of the section x between the points x0 and x1"""
-    x[:, 2] = 0. # clear the z-coordinates
+    x[:, 2] = 0.  # clear the z-coordinates
     i = x.distanceFromPoint(x0).argmin()
     j = x.distanceFromPoint(x1).argmin()
     xm = 0.5*(x[i]+x[j])
@@ -782,10 +781,10 @@ def centerlines():
         hl = named('control_lines')
 
     with busyCursor():
-        cl = [ centerline2D(S, hl[2*i], hl[2*i+1]) for i in range(3) ]
-        cl = [ extendedCenterline(cl[i], hl[2*i], hl[2*i+1], cp) for i in range(3) ]
+        cl = [centerline2D(S, hl[2*i], hl[2*i+1]) for i in range(3)]
+        cl = [extendedCenterline(cl[i], hl[2*i], hl[2*i+1], cp) for i in range(3)]
 
-    export({'center_lines':cl})
+    export({'center_lines': cl})
     #if drawOption('visual'):
     drawCenterLines()
 
@@ -805,7 +804,7 @@ def inputDrawOptions():
     res = askItems(list(_draw_options.items()))
     if res:
         _draw_options.update(res)
-        export({_draw_options_name:res})
+        export({_draw_options_name: res})
 
 
 _slice_data = {
@@ -821,7 +820,7 @@ def inputSlicingParameters():
     res = askItems(list(_slice_data.items()))
     if res:
         _slice_data.update(res)
-        export({_slice_data_name:res})
+        export({_slice_data_name: res})
 
 
 def createBranches(branch):
@@ -837,7 +836,7 @@ def createBranches(branch):
     for i in range(6):
         print(" %s, %s" % divmod(i, 2))
         print(branch[i].coords)
-    export({'branch':branch})
+    export({'branch': branch})
     drawHelperLines()
 
 
@@ -907,8 +906,8 @@ def drawCrossSections():
     cs = named('cross_sections')
     #draw(cs[0:6:2],color='red')
     #draw(cs[1:6:2],color='blue')
-    draw(Mesh.concatenate([i.toMesh() for i in olist.flatten(cs[0:6:2]) ]), color='red', flat=True, alpha=1, linewidth=3)
-    draw(Mesh.concatenate([i.toMesh() for i in olist.flatten(cs[1:6:2]) ]), color='blue', flat=True, alpha=1, linewidth=3)
+    draw(Mesh.concatenate([i.toMesh() for i in olist.flatten(cs[0:6:2])]), color='red', flat=True, alpha=1, linewidth=3)
+    draw(Mesh.concatenate([i.toMesh() for i in olist.flatten(cs[1:6:2])]), color='blue', flat=True, alpha=1, linewidth=3)
 
 def drawSeededBranch(branchsections, branchcl, propbranch=0):
     [draw(PolyLine(sec, closed=True), flat=True, alpha=1, linewidth=3) for sec in branchsections]
@@ -922,7 +921,7 @@ def drawOuterCrossSections():
     draw(cs[1:6:2], color='blue', linewidth=4, flat=True, alpha=1)
 
 def drawSurfaceMesh():
-    [draw(Formex(smesh), linewidth=3, color='green') for smesh in named('inner_surface_mesh') ]
+    [draw(Formex(smesh), linewidth=3, color='green') for smesh in named('inner_surface_mesh')]
 
 def drawLumenMesh():
     lumen_model=named('CFD_lumen_model')
@@ -961,8 +960,8 @@ def drawCSys(ax=Formex([[[1., 0., 0.]], [[0., 1., 0.]], [[0., 0., 1.]], [[0., 0.
     assex=array([ax[3], ax[0]])
     assey=array([ax[3], ax[1]])
     assez=array([ax[3], ax[2]])
-    for asse in [assex, assey, assez]:draw(Formex(asse.reshape(1, 2, 3)), color=color)
-    drawNumbers(Formex([assex[1], assey[1], assez[1] ]))#
+    for asse in [assex, assey, assez]: draw(Formex(asse.reshape(1, 2, 3)), color=color)
+    drawNumbers(Formex([assex[1], assey[1], assez[1]]))
 
 def flyThru():
     cl = named('axis_splines')
@@ -1002,7 +1001,7 @@ def example():
 
     examplefile = getcfg('datadir') / 'bifurcation.off.gz'
     print(examplefile)
-    export({'surface':TriSurface.read(examplefile)})
+    export({'surface': TriSurface.read(examplefile)})
     drawSurface()
 
     if not nextStep('2. Create the central point of the bifurcation'):
@@ -1015,17 +1014,17 @@ def example():
 
     if not nextStep('3. Create the helper lines for the mesher. This step is best done with perspective off.'):
         return
-    setDrawOptions({'bbox':'last'})
+    setDrawOptions({'bbox': 'last'})
     perspective(False)
-    C = [[-33.93232346,   7.50834751,   0.        ],
-         [ -1.96555257,   6.90520096,   0.        ],
-         [ 19.08426476,  10.4637661,   0.        ],
-         [ 19.14457893,   1.2959373,   0.        ],
-         [  2.61836171,   0.87373471,   0.        ],
-         [ 19.08426476,  -1.59916639,   0.        ],
-         [ 19.02395058, -12.6970644,   0.        ],
-         [ -1.84492326,  -6.30370998,   0.        ],
-         [-34.29421234,  -4.61489964,   0.        ]]
+    C = [[-33.93232346,   7.50834751,   0.],
+         [-1.96555257,   6.90520096,   0.],
+         [19.08426476,  10.4637661,   0.],
+         [19.14457893,   1.2959373,   0.],
+         [2.61836171,   0.87373471,   0.],
+         [19.08426476,  -1.59916639,   0.],
+         [19.02395058, -12.6970644,   0.],
+         [-1.84492326,  -6.30370998,   0.],
+         [-34.29421234,  -4.61489964,   0.]]
     C = Coords(C)
     drawNumbers(C)
     C = C.reshape(3, 3, 3)
@@ -1057,7 +1056,7 @@ def example():
     if not nextStep('8. Run the sweeping hex mesher'):
         return
     sweepingMesher()
-    setDrawOptions({'bbox':'auto'})
+    setDrawOptions({'bbox': 'auto'})
 
     if not nextStep('9. Write mesh to file'):
         return
@@ -1083,7 +1082,7 @@ def resetDraw():
     smooth()
     transparent(False)
     lights(True)
-    setDrawOptions({'bbox':'last'})
+    setDrawOptions({'bbox': 'last'})
     linewidth(2)
 
 
@@ -1140,7 +1139,7 @@ def show_menu():
 def close_menu():
     """Close the menu."""
     m = pf.GUI.menu.item(_menu_)
-    if m :
+    if m:
         m.remove()
 
 def reload_menu():

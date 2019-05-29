@@ -105,17 +105,17 @@ QtCore.QByteArray.toStr = QByteArrayToStr
 # Some Qt wrappers
 
 class QPixmap(QtGui.QPixmap):
-    def __init__(self,*args):
-        if isinstance(args[0],Path):
+    def __init__(self, *args):
+        if isinstance(args[0], Path):
             args = (str(args[0]),) + args[1:]
-        QtGui.QPixmap.__init__(self,*args)
+        QtGui.QPixmap.__init__(self, *args)
 
 
 class QImage(QtGui.QImage):
-    def __init__(self,*args):
-        if isinstance(args[0],Path):
+    def __init__(self, *args):
+        if isinstance(args[0], Path):
             args = (str(args[0]),) + args[1:]
-        QtGui.QImage.__init__(self,*args)
+        QtGui.QImage.__init__(self, *args)
 
 
 
@@ -130,7 +130,7 @@ def loadX11Colors(filename):
             s = line.strip().split()
             name = ''.join(s[3:]).lower()
             try:
-                x11colors[name] = tuple( int(i) for i in s[:3] )
+                x11colors[name] = tuple(int(i) for i in s[:3])
             except:
                 pass
 

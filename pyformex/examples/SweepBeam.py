@@ -43,19 +43,19 @@ from pyformex import simple
 def run():
     smoothwire()
     # GEOMETRICAL PARAMETERS FOR HE200B wide flange beam
-    h = 200. #beam height
-    b = 200. #flange width
-    tf = 15. #flange thickness
+    h = 200.  # beam height
+    b = 200.  # flange width
+    tf = 15.  # flange thickness
     tw = 9.  #body thickness
-    l = 400. #beam length
+    l = 400.  # beam length
     r = 18.  #filling radius
 
     # MESH PARAMETERS
-    el = 20 #number of elements along the length
-    etb = 2 #number of elements over half of the thickness of the body
-    ehb = 5 #number of elements over half of the height of the body
-    etf = 5 #number of elements over the thickness of the flange
-    ewf = 8 #number of elements over half of the width of the flange
+    el = 20  # number of elements along the length
+    etb = 2  # number of elements over half of the thickness of the body
+    ehb = 5  # number of elements over half of the height of the body
+    etf = 5  # number of elements over the thickness of the flange
+    ewf = 8  # number of elements over half of the width of the flange
     er = 6  #number of elements in the circular segment
 
     Body = simple.rectangle(etb, ehb, tw/2., h/2.-tf-r)
@@ -73,7 +73,7 @@ def run():
     Section = Full.toMesh()
 
     clear()
-    draw(Section,name='Section', color=red)
+    draw(Section, name='Section', color=red)
 
     #pause()
 
@@ -112,9 +112,9 @@ def run():
     t.reset()
     #clear()
     #draw(Beam,name='Beam',color='red',linewidth=2)
-    draw(Beam.getBorderMesh(),name='Beam', color='red', linewidth=2)
+    draw(Beam.getBorderMesh(), name='Beam', color='red', linewidth=2)
     print("Drawing: %s seconds" % t.seconds())
-    export({'Beam':Beam})
+    export({'Beam': Beam})
 
 
 if __name__ == '__draw__':

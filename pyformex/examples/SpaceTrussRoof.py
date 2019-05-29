@@ -40,13 +40,13 @@ roof = None
 def createRoof():
     global roof
 
-    dx = 180 # Modular size (cm)
-    ht = 150 # Deck height
+    dx = 180  # Modular size (cm)
+    ht = 150  # Deck height
     nx = 14  # number of bottom deck modules in x direction (should be even)
     ny = 14  # number of bottom deck modules in y direction (should be even)
     colht = 560  # Column height
     m = 2        # Column multiplicity: should be an integer divisor of nx and ny
-    coldx = m * dx # column distance (should be a multiple of dx)
+    coldx = m * dx  # column distance (should be a multiple of dx)
     ncx = nx//m + 1  # number of columns in x-direction
     ncy = ny//m + 1  # and in y-direction
 
@@ -55,8 +55,8 @@ def createRoof():
     bot.setProp(3)
     top = (Formex('l:1').replicm((nx+1, ny+2)) + Formex('l:2').replicm((nx+2, ny+1))).scale(dx).translate([-dx/2, -dx/2, ht])
     top.setProp(0)
-    T0 = Formex(4*[[[0, 0, 0]]]) # 4 times the corner of the bottom deck
-    T4 = top.select([0, 1, nx+1, nx+2]) # 4 nodes of corner module of top deck
+    T0 = Formex(4*[[[0, 0, 0]]])  # 4 times the corner of the bottom deck
+    T4 = top.select([0, 1, nx+1, nx+2])  # 4 nodes of corner module of top deck
     dia = connect([T0, T4]).replicm((nx+1, ny+1), (dx, dx))
     dia.setProp(1)
     col = (Formex([[[0, 0, -colht], [0, 0, 0]]]).replicm((ncx, 2), (m, ny)) + Formex([[[0, m, -colht], [0, m, 0]]]).replicm((2, ncy-2), (nx, m))).scale([dx, dx, 1])
@@ -74,16 +74,16 @@ def run():
     if roof is None:
         createRoof()
 
-    F = roof.rotate(-90, 0) # put the structure upright
+    F = roof.rotate(-90, 0)  # put the structure upright
     draw(F)
 
-    createView('myview1', (30., 0., 0.),True)
+    createView('myview1', (30., 0., 0.), True)
     view('myview1', True)
 
 
-    setDrawOptions({'bbox':'last'})
+    setDrawOptions({'bbox': 'last'})
     for i in range(19):
-        createView('myview2', (i*10., 20., 0.),True)
+        createView('myview2', (i*10., 20., 0.), True)
         view('myview2', True)
         delay(0.1)
 

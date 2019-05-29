@@ -141,7 +141,7 @@ def rename(oldnames, newnames):
             del g[oldname]
 
 
-def listAll(clas=None,like=None,filtr=None,dic=None,sort=False):
+def listAll(clas=None, like=None, filtr=None, dic=None, sort=False):
     """Return a list of all objects in dictionary that match criteria.
 
     - `clas`: a class or list of classes: if specified, only instances of
@@ -160,11 +160,11 @@ def listAll(clas=None,like=None,filtr=None,dic=None,sort=False):
 
     names = list(dic.keys())
     if clas is not None:
-        names = [ n for n in names if isinstance(dic[n], clas) ]
+        names = [n for n in names if isinstance(dic[n], clas)]
     if like is not None:
-        names = [ n for n in names if n.startswith(like) ]
+        names = [n for n in names if n.startswith(like)]
     if filtr is not None:
-        names = [ n for n in names if filtr(n) ]
+        names = [n for n in names if filtr(n)]
     if sort:
         names = sorted(names)
     # TODO: can/should we return an iterator instead?
@@ -181,7 +181,7 @@ def named(name):
 
 
 # TODO: can we do this with a returnNone default_factory in pf.refcfg?
-def getcfg(name,default=None):
+def getcfg(name, default=None):
     """Return a value from the configuration or None if nonexistent."""
     try:
         return pf.cfg[name]
@@ -191,7 +191,7 @@ def getcfg(name,default=None):
 
 #################### Interacting with the user ###############################
 
-def ask(question,choices=None,default=''):
+def ask(question, choices=None, default=''):
     """Ask a question and present possible answers.
 
     If no choices are presented, anything will be accepted.
@@ -206,7 +206,7 @@ def ask(question,choices=None,default=''):
     """
     if choices:
         question += " (%s) " % ', '.join(choices)
-        choices = [ c.lower() for c in choices ]
+        choices = [c.lower() for c in choices]
     while True:
         res = pf.userInput(question)
         if res == '' and default:
@@ -246,7 +246,7 @@ command = utils.command
 
 exitrequested = False
 starttime = 0.0
-scriptInit = None # can be set to execute something before each script
+scriptInit = None  # can be set to execute something before each script
 
 
 def autoExport(g):
@@ -271,16 +271,16 @@ def autoExport(g):
     in order to be autoexported, and that autoglobals feature needs to
     be enabled in your configuration.
     """
-    ag = g.get('autoglobals',True)
+    ag = g.get('autoglobals', True)
     if ag:
         if ag is True:
             # default autoglobals: all Geometry instances
-            ag = [ Geometry ]
+            ag = [Geometry]
         an = []
         for a in ag:
-            if isinstance(a,str) and a in g:
+            if isinstance(a, str) and a in g:
                 an.append(a)
-            elif isinstance(a,type):
+            elif isinstance(a, type):
                 try:
                     an.extend(listAll(clas=a, dic=g))
                 except:
@@ -307,7 +307,7 @@ def scriptRelease(id):
     pf.scriptMode = None
 
 
-def playScript(scr,name=None,filename=None,argv=[],encoding=None):
+def playScript(scr, name=None, filename=None, argv=[], encoding=None):
     """Play a pyformex script scr. scr should be a valid Python text.
 
     There is a lock to prevent multiple scripts from being executed at the
@@ -334,7 +334,7 @@ def playScript(scr,name=None,filename=None,argv=[],encoding=None):
         pf.GUI.startRun()
 
     # Read the script, if a file was specified
-    if not isinstance(scr, (str,unicode)):
+    if not isinstance(scr, (str, unicode)):
         # scr should be an open file/stream
         if filename is None:
             filename = scr.name
@@ -343,8 +343,8 @@ def playScript(scr,name=None,filename=None,argv=[],encoding=None):
     # Get the globals
     g = Globals()
     if filename:
-        g.update({'__file__':filename})
-    g.update({'argv':argv})
+        g.update({'__file__': filename})
+    g.update({'argv': argv})
 
     # BV: Should we continue support for this?
     if encoding=='pye':
@@ -354,7 +354,7 @@ def playScript(scr,name=None,filename=None,argv=[],encoding=None):
         import base64
         scr = base64.b64decode(scr)
 
-    if pf.PY3 and isinstance(scr,bytes):
+    if pf.PY3 and isinstance(scr, bytes):
         scr = scr.decode('utf-8')
 
     # Now we can execute the script using these collected globals
@@ -391,7 +391,7 @@ def playScript(scr,name=None,filename=None,argv=[],encoding=None):
             if pf.console:
                 g = pf.console.interpreter.locals
             autoExport(g)
-        scriptRelease('__auto/script__') # release the lock
+        scriptRelease('__auto/script__')  # release the lock
         if pf.GUI:
             pf.GUI.stopRun()
 
@@ -407,7 +407,7 @@ def playScript(scr,name=None,filename=None,argv=[],encoding=None):
 
 
 def force_finish():
-    pf.scriptlock = set() # release all script locks (in case of an error)
+    pf.scriptlock = set()  # release all script locks (in case of an error)
     #print(pf.scriptlock)
 
 
@@ -422,7 +422,7 @@ def breakpt(msg=None):
     if exitrequested:
         if msg is not None:
             print(msg)
-        exitrequested = False # reset for next time
+        exitrequested = False  # reset for next time
         raise SystemExit
 
 
@@ -503,7 +503,7 @@ there may be other errors.
                 raise
 
 
-def runScript(fn,argv=[]):
+def runScript(fn, argv=[]):
     """Play a formex script from file fn.
 
     fn is the name of a file holding a pyFormex script.
@@ -541,7 +541,7 @@ def runScript(fn,argv=[]):
     return res
 
 
-def runApp(appname,argv=[],refresh=False,lock=True,check=True):
+def runApp(appname, argv=[], refresh=False, lock=True, check=True):
     """Run a pyFormex application.
 
     A pyFormex application is a Python module that can be loaded in
@@ -559,7 +559,7 @@ def runApp(appname,argv=[],refresh=False,lock=True,check=True):
     Returns the exit value of the run function. A zero value is supposed
     to mean a normal exit.
     """
-    pf.debug("runApp '%s'" % appname,pf.DEBUG.APPS)
+    pf.debug("runApp '%s'" % appname, pf.DEBUG.APPS)
     global exitrequested
     if check and len(pf.scriptlock) > 0:
         print("!!Not executing because a script lock has been set: %s" % pf.scriptlock)
@@ -629,7 +629,7 @@ def runApp(appname,argv=[],refresh=False,lock=True,check=True):
             g = app.__dict__
             autoExport(g)
         if lock:
-            scriptRelease('__auto/app__') # release the lock
+            scriptRelease('__auto/app__')  # release the lock
         if pf.GUI:
             pf.GUI.stopRun()
 
@@ -643,7 +643,7 @@ def runApp(appname,argv=[],refresh=False,lock=True,check=True):
     return res
 
 
-def runAny(appname=None,argv=[],step=False,refresh=False,remember=True):
+def runAny(appname=None, argv=[], step=False, refresh=False, remember=True):
     """Run the current pyFormex application or script file.
 
     Parameters:
@@ -694,11 +694,11 @@ def quit():
     This is a hard exit from pyFormex. It is normally not called
     directly, but results from an exit(True) call.
     """
-    if pf.app and pf.app_started: # quit the QT app
+    if pf.app and pf.app_started:  # quit the QT app
         pf.debug("draw.exit called while no script running", pf.DEBUG.SCRIPT)
-        pf.app.quit() # closes the GUI and exits pyformex
-    else: # the QT app didn't even start
-        sys.exit(0) # use Python to exit pyformex
+        pf.app.quit()  # closes the GUI and exits pyformex
+    else:  # the QT app didn't even start
+        sys.exit(0)  # use Python to exit pyformex
 
 
 def processArgs(args):
@@ -714,16 +714,16 @@ def processArgs(args):
         if fn == '-c':
             # next arg is a script
             txt = args.pop(0)
-            res = playScript(txt,name='__inline__')
+            res = playScript(txt, name='__inline__')
         else:
-            res = runAny(fn, args,remember=False)
+            res = runAny(fn, args, remember=False)
         if res:
             print("Error during execution of script/app %s" % fn)
 
     return res
 
 
-def setPrefs(res,save=False):
+def setPrefs(res, save=False):
     """Update the current settings (store) with the values in res.
 
     res is a dictionary with configuration values.
@@ -755,14 +755,14 @@ def printConfig():
 def printLoadedApps():
     from pyformex import apps, sys
     loaded = apps.listLoaded()
-    refcnt = [ sys.getrefcount(sys.modules[k]) for k in loaded ]
-    print(', '.join([ "%s (%s)" % (k, r) for k, r in zip(loaded, refcnt)]))
+    refcnt = [sys.getrefcount(sys.modules[k]) for k in loaded]
+    print(', '.join(["%s (%s)" % (k, r) for k, r in zip(loaded, refcnt)]))
 
 
 ### Utilities
 
 
-def chdir(path,create=False):
+def chdir(path, create=False):
     """Change the current working directory.
 
     If path exists and it is a directory name, make it the current directory.
@@ -797,7 +797,7 @@ def chdir(path,create=False):
             raise ValueError("The path %s does not exist" % path)
     try:
         os.chdir(str(path))
-        setPrefs({'workdir':path}, save=True)
+        setPrefs({'workdir': path}, save=True)
     except:
         pass
     pwdir()
@@ -858,7 +858,7 @@ def mkdir(path, clear=False, new=False):
         os.makedirs(path, exist_ok=not new)
     else:
         try:
-            path.mkdir(parents=True,exist_ok=False)
+            path.mkdir(parents=True, exist_ok=False)
         except OSError:
             if not path.is_dir():
                 raise
@@ -888,7 +888,7 @@ def startGui(args=[]):
 
 ################### read and write files #################################
 
-def writeGeomFile(filename,objects,sep=' ',mode='w',shortlines=False,**kargs):
+def writeGeomFile(filename, objects, sep=' ', mode='w', shortlines=False, **kargs):
     """Save geometric objects to a pyFormex Geometry File.
 
     A pyFormex Geometry File can store multiple geometrical objects in a
@@ -911,18 +911,18 @@ def writeGeomFile(filename,objects,sep=' ',mode='w',shortlines=False,**kargs):
     Returns the number of objects written to the file.
     """
     filename = Path(filename)
-    pf.debug("WriteGeomFile %s; sep='%s'; shortlines=%s; kargs=%s" % (filename,sep,shortlines,kargs),pf.DEBUG.PGF)
+    pf.debug("WriteGeomFile %s; sep='%s'; shortlines=%s; kargs=%s" % (filename, sep, shortlines, kargs), pf.DEBUG.PGF)
     print("Writing PGF file '%s'" % filename.resolve())
-    f = geomfile.GeometryFile(filename, mode, sep=sep,**kargs)
+    f = geomfile.GeometryFile(filename, mode, sep=sep, **kargs)
     # TODO: shis option could goto into GeometryFile
     if shortlines:
-        f.fmt = {'i':'%i ','f':'%f '}
+        f.fmt = {'i': '%i ', 'f': '%f '}
     nobj = f.write(objects)
     f.close()
     return nobj
 
 
-def readGeomFile(filename,count=-1):
+def readGeomFile(filename, count=-1):
     """Read a pyFormex Geometry File.
 
     A pyFormex Geometry File can store multiple geometrical objects in a
@@ -953,7 +953,7 @@ pf.interpreter = code.InteractiveInterpreter(Globals())
 
 ############# deprecated functions ##################
 
-@utils.deprecated_by('script.message','print')
+@utils.deprecated_by('script.message', 'print')
 def message(*args):
     print(*args)
 

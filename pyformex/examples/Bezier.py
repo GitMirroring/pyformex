@@ -84,7 +84,7 @@ class Bezier(object):
     def at(self, t):
         """Returns the points of the curve for parameter values t"""
         deg = self.pts.shape[0] - 1
-        aa = build_matrix(Bezier.atoms[deg], {'t':t})
+        aa = build_matrix(Bezier.atoms[deg], {'t': t})
         return dot(aa, self.pts)
 
 
@@ -99,7 +99,7 @@ def run():
     t = arange(n+1)/float(n)
 
     for d in arange(4) * 0.2:
-        x = Coords([ [0., 0.], [1./3., d], [2./3., 4*d**2], [1., 0.] ])
+        x = Coords([[0., 0.], [1./3., d], [2./3., 4*d**2], [1., 0.]])
         drawNumberedPoints(x, red)
         H = Formex(x.reshape(2, 2, 3))
         draw(H, color=red)

@@ -34,7 +34,7 @@ from pyformex import simple
 from pyformex.gui.draw import *
 from pyformex.arraytools import isInt
 
-def connectPoints(F,close=False):
+def connectPoints(F, close=False):
     """Return a Formex with straight segments connecting subsequent points.
 
     F can be a Formex or data that can be turned into a Formex (e.g. an (n,3)
@@ -49,7 +49,7 @@ def connectPoints(F,close=False):
     return formex.connect([F, F], bias=[0, 1], loop=close)
 
 
-def centerline(F,dir,nx=2,mode=2,th=0.2):
+def centerline(F, dir, nx=2, mode=2, th=0.2):
     """Compute the centerline in the direction dir.
 
     """
@@ -69,18 +69,18 @@ def centerline(F,dir,nx=2,mode=2,th=0.2):
 
     def localCenter(X, P, n):
         """Return the local center of points X in the plane P,n"""
-        test = abs(X.distanceFromPlane(P, n)) < th # points close to plane
+        test = abs(X.distanceFromPlane(P, n)) < th  # points close to plane
         if mode == 1:
             C = X[test].center()
         elif mode == 2:
             C = X[test].centroid()
         return C
 
-    center = [ localCenter(F, P, n) for P in grid ]
+    center = [localCenter(F, P, n) for P in grid]
     return PolyLine(center)
 
 
-def createSegments(F,ns=None,th=None):
+def createSegments(F, ns=None, th=None):
     """Create segments along 0 axis for sectionizing the Formex F."""
     bb = F.bbox()
     print("Bounding box = %s" % bb)
@@ -95,15 +95,15 @@ def createSegments(F,ns=None,th=None):
         xmin, ymin, zmin = bb[0]
         xmax, ymax, zmax = bb[1]
         xgem, ygem, zgem = F.center()
-        A = [ xmin, ygem, zgem ]
-        B = [ xmax, ygem, zgem ]
+        A = [xmin, ygem, zgem]
+        B = [xmax, ygem, zgem]
         segments = Formex([[A, B]]).subdivide(ns)
         print("Segments: %s" % segments)
         return ns, th, segments
     return 0, 0, []
 
 
-def sectionize(F,segments,th=0.1,visual=True):
+def sectionize(F, segments, th=0.1, visual=True):
     """Sectionize a Formex in planes perpendicular to the segments.
 
     F is any Formex.

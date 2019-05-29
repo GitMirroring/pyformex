@@ -83,10 +83,10 @@ def pluginMenus():
     The description is the text string displayed to the user. It is
     a beautified version of the plugin name.
     """
-    return [ (name, name.capitalize().replace('_', ' ')) for name in plugin_menus ]
+    return [(name, name.capitalize().replace('_', ' ')) for name in plugin_menus]
 
 
-def create_plugin_menu(parent=None,before=None):
+def create_plugin_menu(parent=None, before=None):
     from pyformex.gui import menu
     loadmenu = menu.Menu('&Load plugins', parent=parent, before=before)
     loadactions = menu.ActionList(function=load, menu=loadmenu)
@@ -99,14 +99,14 @@ def create_plugin_menu(parent=None,before=None):
 def loadConfiguredPlugins(ok_plugins=None):
     if ok_plugins is None:
         ok_plugins = pf.cfg['gui/plugins']
-        pf.debug("Configured plugins: %s" % ok_plugins,pf.DEBUG.PLUGIN)
+        pf.debug("Configured plugins: %s" % ok_plugins, pf.DEBUG.PLUGIN)
     for p in plugin_menus:
-        pf.debug("Plugin menu: %s" % p,pf.DEBUG.PLUGIN)
+        pf.debug("Plugin menu: %s" % p, pf.DEBUG.PLUGIN)
         if p in ok_plugins:
-            pf.debug("  Loading plugin menu: %s" % p,pf.DEBUG.PLUGIN)
+            pf.debug("  Loading plugin menu: %s" % p, pf.DEBUG.PLUGIN)
             load(p)
         else:
-            pf.debug("  Closing plugin menu: %s" % p,pf.DEBUG.PLUGIN)
+            pf.debug("  Closing plugin menu: %s" % p, pf.DEBUG.PLUGIN)
             module = globals().get(p, None)
             if hasattr(module, 'close_menu'):
                 module.close_menu()
@@ -118,7 +118,7 @@ from collections import OrderedDict
 
 _registered_plugins = OrderedDict()
 
-def show_menu(name,before='help'):
+def show_menu(name, before='help'):
     """Show the menu."""
     if not pf.GUI.menu.action(_menu):
         create_menu(before=before)
@@ -130,11 +130,11 @@ def close_menu(name):
     pf.GUI.menu.removeItem(name)
 
 
-def register_plugin_menu(name,menudata,before=['help']):
+def register_plugin_menu(name, menudata, before=['help']):
     menudata.extend([
         ("---", None),
 #        ("&Reload Menu",reload_menu,{'data':name}),
-        ("&Close Menu", close_menu, {'data':name}),
+        ("&Close Menu", close_menu, {'data': name}),
         ])
     w = menu.Menu(name, items=menudata, parent=pf.GUI.menu, before=before[0])
     _registered_plugins[name] = w
@@ -149,7 +149,7 @@ def reload_menu(name):
     from pyformex import plugins
     plugins.refresh('draw2d')
     show_menu(before=before)
-    setDrawOptions({'bbox':'last'})
+    setDrawOptions({'bbox': 'last'})
     print(pf.GUI.menu.actionList())
 
 # End

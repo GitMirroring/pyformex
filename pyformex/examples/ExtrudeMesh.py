@@ -72,11 +72,11 @@ def run():
 
     c = b.extrude(ny, 1, degree=degree)  # line extruded to quadratic surface
     if serendipity:
-        c = c.convert('quad8')#.compact()
+        c = c.convert('quad8')  # .compact()
     print(c.elName())
     draw(c.coords, wait=False)
     draw(c, color='blue')
-    return
+    #return
 
     #c1 = c.trl(2,1.)
     #d = c.connect(c1,degree=2)
@@ -99,7 +99,7 @@ def run():
     print("central = %s" % central)
     d.setProp(7)
     d.prop[central] = 0
-    adj = [ d.adjacency(i) for i in range(3) ]
+    adj = [d.adjacency(i) for i in range(3)]
     # color the face adjacent elements blue
     a = adj[2][central]
     a = a[a>=0]
@@ -113,8 +113,8 @@ def run():
     a = a[a>=0]
     d.prop[a] = 1
     clear()
-    draw(d)
-    export({'ExtrudeMesh':d})
+    draw(d.getBorderMesh())
+    export({'ExtrudeMesh': d})
 
 if __name__ == '__draw__':
     run()

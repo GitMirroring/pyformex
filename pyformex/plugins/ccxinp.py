@@ -126,7 +126,7 @@ def abq_eltype(eltype):
                 nplex = 0
         d['nplex'] = nplex
         if 'ndim' not in d or d['ndim'] is None:
-            if d['type'][:2] in ['CP', 'CA'] :
+            if d['type'][:2] in ['CP', 'CA']:
                 d['ndim'] = '2'
         if d['type'] in ['R'] and d['nplex']==4:
             d['ndim'] = '2'
@@ -145,29 +145,29 @@ def abq_eltype(eltype):
 
 
 known_eltypes = {
-    1: { 'point': [ 'SPRINGA', ] },
-    2: { 'line2': [ 'CONN', 'FRAME', 'T', 'B', 'RB', 'RAX',] },
-    3: { 'line3': [ 'B', ],
-         'tri3':  [ 'M', 'CPS', 'CPE', 'CPEG', 'S', 'SFM', 'R', ] },
-    4: { 'quad4': [ 'M', 'CPS', 'CPE', 'CPEG', 'S', 'SFM', 'R', ],
-         'tet4':  [ 'C', ] },
-    6: { '':  [ 'M', 'CPS', 'CPE', 'CPEG', 'SFM', ],
-         'wedge6':[ 'C', ] },
-    8: { 'quad8': [ 'M', 'CPS', 'CPE', 'CPEG', 'CAX', 'S', 'SFM', ],
-         'hex8':  [ 'C', ] },
-    9: { 'quad9': [ 'M', 'S' ] },
-    10: { 'tet10': [ 'C', ] },
-    15: { '': [ 'C', ] },
-    20: { 'hex20': [ 'C', ] },
+    1: {'point': ['SPRINGA', ]},
+    2: {'line2': ['CONN', 'FRAME', 'T', 'B', 'RB', 'RAX', ]},
+    3: {'line3': ['B', ],
+         'tri3':  ['M', 'CPS', 'CPE', 'CPEG', 'S', 'SFM', 'R', ]},
+    4: {'quad4': ['M', 'CPS', 'CPE', 'CPEG', 'S', 'SFM', 'R', ],
+         'tet4':  ['C', ]},
+    6: {'':  ['M', 'CPS', 'CPE', 'CPEG', 'SFM', ],
+         'wedge6': ['C', ]},
+    8: {'quad8': ['M', 'CPS', 'CPE', 'CPEG', 'CAX', 'S', 'SFM', ],
+         'hex8':  ['C', ]},
+    9: {'quad9': ['M', 'S']},
+    10: {'tet10': ['C', ]},
+    15: {'': ['C', ]},
+    20: {'hex20': ['C', ]},
     }
 
 pyf_eltypes = {
     1:  'point',
     2:  'line2',
-    3:  { 2: 'line3', 3: 'tri3'   },
-    4:  { 2: 'quad4', 3: 'tet4'   },
-    6:  { 2: ''     , 3: 'wedge6' },
-    8:  { 2: 'quad8', 3: 'hex8'   },
+    3:  {2: 'line3', 3: 'tri3'},
+    4:  {2: 'quad4', 3: 'tet4'},
+    6:  {2: '', 3: 'wedge6'},
+    8:  {2: 'quad8', 3: 'hex8'},
     9:  'quad9',
     10: 'tet10',
     15: '',
@@ -214,7 +214,7 @@ def startPart(name):
     """Start a new part."""
     global part
     print("Start part %s" % name)
-    model.parts.append({'name':name})
+    model.parts.append({'name': name})
     part = model.parts[-1]
 
 
@@ -264,7 +264,7 @@ def do_SYSTEM(opts, data):
         C = [float(v) for v in data[1].split('')]
     else:
         B[2] = 0.
-        C = [ -B[1], B[0], 0. ]
+        C = [-B[1], B[0], 0.]
     t = array(A)
     if B is None:
         r = None

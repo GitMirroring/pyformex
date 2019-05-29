@@ -39,23 +39,23 @@ from pyformex import simple
 
 def run():
     resetAll()
-    setDrawOptions({'clear':True, 'shrink':True})
+    setDrawOptions({'clear': True, 'shrink': True})
     delay(1)
 
 
     # A square domain of triangles
     n = 16
-    F = simple.rectangle(n,n,diag='d')
+    F = simple.rectangle(n, n, diag='d')
 
     # Novation (Spots)
     m = 4
     h = 0.15*n
     r = n//m
     s = n//r
-    a = [ [r*i, r*j, h]  for j in range(1, s) for i in range(1, s) ]
+    a = [[r*i, r*j, h]  for j in range(1, s) for i in range(1, s)]
 
     for p in a:
-        F = F.bump(2, p, lambda x:exp(-0.75*x), [0, 1])
+        F = F.bump(2, p, lambda x: exp(-0.75*x), [0, 1])
 
 
     # Define a plane
@@ -73,17 +73,17 @@ def run():
     # compute number of nodes closer that 2.2 to line
     close = (d < 2.2).sum(-1)
 
-    sel = [ F.test(nodes=0, dir=0, min=1.5, max=3.5),
+    sel = [F.test(nodes=0, dir=0, min=1.5, max=3.5),
             F.test(nodes=[0, 1], dir=0, min=1.5, max=3.5),
             F.test(nodes=[0, 1, 2], dir=0, min=1.5, max=3.5),
             F.test(nodes='all', dir=1, min=1.5, max=3.5),
             F.test(nodes='any', dir=1, min=1.5, max=3.5),
             F.test(nodes='none', dir=1, min=1.5),
-            (above > 0) * (below > 0 ),
+            (above > 0) * (below > 0),
             close == 3,
             ]
 
-    txt = [ 'First node has x between 1.5 and 3.5',
+    txt = ['First node has x between 1.5 and 3.5',
             'First two nodes have x between 1.5 and 3.5',
             'First 3 nodes have x between 1.5 and 3.5',
             'All nodes have y between 1.5 and 3.5',
@@ -95,11 +95,11 @@ def run():
 
     draw(F)
 
-    color = getcfg('canvas/colormap')[1:] # omit the black
+    color = getcfg('canvas/colormap')[1:]  # omit the black
     while len(color) < len(sel):
         color.extend(color)
-    color[0:0] = ['black'] # restore the black
-    prop = zeros(F.nelems(),dtype=Int)
+    color[0:0] = ['black']  # restore the black
+    prop = zeros(F.nelems(), dtype=Int)
     i = 1
     for s, t in zip(sel, txt):
         prop[s] = i

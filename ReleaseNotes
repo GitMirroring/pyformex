@@ -26,16 +26,19 @@
 pyFormex 1.0.x Releasenotes
 ===========================
 
+- Revive the deprecation warnings
+- Use antialiasing in OpenGL canvas
+- Add font texture image files
 - Using PIL for loading/saving images.
 - Text drawing can now save/load FontTextures in PNG image files.
-- New Path class prepares for use of pathlib and Python3.
-- Command line option --pathlib selects use of pathlib.
+- New Path class provides object oriented path handling.
 - PZF export in the Python3 version has been fixed.
 - New implementation of Dict, CDict, Attributes and Config classes.
   As a result old PYF project files stored with older versions may
   not be readable. To import old PYF files in pyFormex 1.0.6 and later,
   first import them in pyFormex 1.0.6 (the Python2 version!) and export
   the contents in PZF format. The PZF can be imported in newer versions.
+- Many other improvements
 - Fixed some bugs
 
 

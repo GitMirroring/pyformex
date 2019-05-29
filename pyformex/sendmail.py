@@ -55,9 +55,7 @@ Distributed under the GNU General Public License, version 3 or later
 """
 from __future__ import absolute_import, division, print_function
 
-
 import os, socket, getpass
-
 
 ################### global data ##################################
 
@@ -77,15 +75,16 @@ else:
     # Python 3.x
     from email.message import EmailMessage
 
-def userInput(*args,**kargs):
+
+def userInput(*args, **kargs):
     """Input wrapper to deal with different Python versions"""
     if sys.hexversion < 0x03000000:
-        return raw_input(*args,**kargs)
+        return raw_input(*args, **kargs)
     else:
-        return input(*args,**kargs)
+        return input(*args, **kargs)
 
 
-def message(sender='',to='',cc='',subject='',text=''):
+def message(sender='', to='', cc='', subject='', text=''):
     """Create an email message
 
     'to' and 'cc' can be lists of email addresses.
@@ -104,7 +103,7 @@ def message(sender='',to='',cc='',subject='',text=''):
     return message
 
 
-def sendmail(message,sender,to,serverURL='localhost'):
+def sendmail(message, sender, to, serverURL='localhost'):
     """Send an email message
 
     'message' is an email message (e.g. returned by message())
@@ -118,8 +117,10 @@ def sendmail(message,sender,to,serverURL='localhost'):
 
 ##################################################################
 
+
 def input_message(prompt=True):
-    print("""
+    print(
+        """
     This is Bene's simple mail program, version 0.00001.
     Enter lines of text, end with CTRL-D (on a blank line).
     Include at least one line starting with 'To:'
@@ -127,7 +128,8 @@ def input_message(prompt=True):
     Optionally include a line starting with 'From:'
     Optionally include one or more lines starting with 'CC:'
     All other lines will be the text of your message.
-    """)
+    """
+    )
     to = []
     cc = []
     subj = ''
@@ -146,7 +148,7 @@ def input_message(prompt=True):
             elif slower.startswith('from:'):
                 sender = s[5:]
             else:
-                msg += s+'\n'
+                msg += s + '\n'
 
         except EOFError:
             break

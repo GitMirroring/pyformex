@@ -185,7 +185,7 @@ stop
             a = fromfile(fil, sep=' ',).reshape(-1, nnod, 6)
             # print a.shape
             # remove the extra node
-            a = a[:, :-1,:]
+            a = a[:, :-1, :]
 
         chdir(savedir)
 

@@ -89,7 +89,7 @@ class Curve(Geometry):
     def nelems(self):
         return 1
 
-    def _select(self,sel,compact=False):
+    def _select(self, sel, compact=False):
         return self
 
     # Other methods
@@ -173,7 +173,7 @@ class Curve(Geometry):
         return i, t
 
 
-    def pointsAt(self,t,return_position=False):
+    def pointsAt(self, t, return_position=False):
         """Return the points at parameter values t.
 
         Parameter values are floating point values. Their integer part
@@ -190,7 +190,7 @@ class Curve(Geometry):
         try:
             allX = self.sub_points_2(t, i)
         except:
-            allX = concatenate([ self.sub_points(tj, ij) for tj, ij in zip(t, i)])
+            allX = concatenate([self.sub_points(tj, ij) for tj, ij in zip(t, i)])
         X = Coords(allX)
         if return_position:
             return X, i, t
@@ -209,11 +209,11 @@ class Curve(Geometry):
         try:
             allX = self.sub_directions_2(t, i)
         except:
-            allX = concatenate([ self.sub_directions(tj, ij) for tj, ij in zip(t, i)])
+            allX = concatenate([self.sub_directions(tj, ij) for tj, ij in zip(t, i)])
         return Coords(allX)
 
 
-    def subPoints(self,div=10,extend=[0., 0.]):
+    def subPoints(self, div=10, extend=[0., 0.]):
         """Return a sequence of points on the Curve.
 
         - `div`: int or a list of floats (usually in the range [0.,1.])
@@ -241,7 +241,7 @@ class Curve(Geometry):
             u = array(div).ravel()
             div = len(u)
 
-        parts = [ self.sub_points(u, j) for j in range(self.nparts) ]
+        parts = [self.sub_points(u, j) for j in range(self.nparts)]
 
         if not self.closed:
             nstart, nend = round_(asarray(extend)*div, 0).astype(Int)
@@ -263,7 +263,7 @@ class Curve(Geometry):
         return Coords(X)
 
 
-    def split(self,split=None):
+    def split(self, split=None):
         """Split a curve into a list of partial curves
 
         split is a list of integer values specifying the node numbers
@@ -280,16 +280,16 @@ class Curve(Geometry):
                 split = [split]
             split = unique(split)
         if len(split) == 0:
-            return [ self.copy() ]
+            return [self.copy()]
         if self.closed:
             if split[-1] != split[0]+self.nparts:
-                split = concatenate([split,[split[0]]])
+                split = concatenate([split, [split[0]]])
         else:
             if split[0] != 0:
-                split = concatenate([[0],split])
+                split = concatenate([[0], split])
             if split[-1] != self.nparts:
-                split = concatenate([split,[self.nparts]])
-        return [ self.parts(j, k) for j, k in zip(split[:-1],split[1:]) ]
+                split = concatenate([split, [self.nparts]])
+        return [self.parts(j, k) for j, k in zip(split[:-1], split[1:])]
 
 
     def length(self):
@@ -301,7 +301,7 @@ class Curve(Geometry):
         return self.lengths().sum()
 
 
-    def atApproximate(self,nseg=None,ndiv=None,equidistant=False,npre=None):
+    def atApproximate(self, nseg=None, ndiv=None, equidistant=False, npre=None):
         """Return parameter values for approximating a Curve with a PolyLine.
 
         Parameters:
@@ -349,7 +349,7 @@ class Curve(Geometry):
             at = S.atLength(nseg) / npre
 
         elif ndiv is not None:
-            at = concatenate([[ 0. ]] + [ i + unitDivisor(n)[1:] for i,n in enumerate(ndiv) ])
+            at = concatenate([[0.]] + [i + unitDivisor(n)[1:] for i, n in enumerate(ndiv)])
 
         else:
             if nseg is None:
@@ -359,7 +359,7 @@ class Curve(Geometry):
         return at
 
 
-    def atChordal(self,chordal,at=None):
+    def atChordal(self, chordal, at=None):
         """Return parameter values to approximate within given chordal error.
 
         Parameters:
@@ -381,7 +381,7 @@ class Curve(Geometry):
         """
         # Create first approximation
         if at is None:
-            if hasattr(self,'degree'):
+            if hasattr(self, 'degree'):
                 ndiv = self.degree
             else:
                 ndiv = 1
@@ -389,7 +389,7 @@ class Curve(Geometry):
         charlen = self.approxAt(at).charLength()
 
         # Split in handled and to-be-handled
-        at,bt = list(at[:1]),list(at[1:])
+        at, bt = list(at[:1]), list(at[1:])
 
         # Handle segment by segment
         #
@@ -400,10 +400,10 @@ class Curve(Geometry):
         #    etc...
         #
         while len(bt) > 0:
-            c0,c2 = at[-1],bt[0]
+            c0, c2 = at[-1], bt[0]
             if c2 > c0:
                 c1 = 0.5*(c0+c2)
-                X = self.pointsAt([c0,c1,c2])
+                X = self.pointsAt([c0, c1, c2])
                 XM = 0.5*(X[0]+X[2])
                 d = length(X[1]-XM) / charlen
 
@@ -418,7 +418,7 @@ class Curve(Geometry):
         return at
 
 
-    def approxAt(self,at):
+    def approxAt(self, at):
         """Create a PolyLine approximation with specified parameter values.
 
         Parameters:
@@ -433,7 +433,7 @@ class Curve(Geometry):
         return PL.setProp(self.prop)
 
 
-    def approx(self,nseg=None,ndiv=None,chordal=0.02,equidistant=False,npre=None):
+    def approx(self, nseg=None, ndiv=None, chordal=0.02, equidistant=False, npre=None):
         """Approximate a Curve with a PolyLine of n segments
 
         If neither `nseg` nor `ndiv` are specified (default), a chordal method
@@ -468,7 +468,7 @@ class Curve(Geometry):
 
         """
         if nseg or ndiv or equidistant:
-            at = self.atApproximate(nseg,ndiv,equidistant,npre)
+            at = self.atApproximate(nseg, ndiv, equidistant, npre)
         else:
             at = self.atChordal(chordal)
         if self.closed and at[-1] == float(self.nparts):
@@ -480,7 +480,7 @@ class Curve(Geometry):
     approximate = approx
 
 
-    def frenet(self,ndiv=None,nseg=None,chordal=0.01,upvector=None,avgdir=True,compensate=False):
+    def frenet(self, ndiv=None, nseg=None, chordal=0.01, upvector=None, avgdir=True, compensate=False):
         """Return points and Frenet frame along the curve.
 
         A PolyLine approximation for the curve is constructed, using the
@@ -528,7 +528,7 @@ class Curve(Geometry):
         return X, T, N, B
 
 
-    def position(self,geom,csys=None):
+    def position(self, geom, csys=None):
         """ Position a Geometry object along a path.
 
         Parameters:
@@ -543,13 +543,13 @@ class Curve(Geometry):
 
         Returns a list of Geometry/Coords objects.
         """
-        X,T,N,B = self.frenet()
+        X, T, N, B = self.frenet()
         if csys:
             geom = geom.fromCS(csys)
-        return [ geom.fromCS(CoordSys(rot=row_stack([t,n,b]),trl=x)) for x,t,n,b in zip(X,T,N,B) ]
+        return [geom.fromCS(CoordSys(rot=row_stack([t, n, b]), trl=x)) for x, t, n, b in zip(X, T, N, B)]
 
 
-    def sweep(self,mesh,eltype=None,csys=None):
+    def sweep(self, mesh, eltype=None, csys=None):
         """Sweep a mesh along the curve, creating an extrusion.
 
         Parameters:
@@ -572,11 +572,11 @@ class Curve(Geometry):
         """
         loop = self.closed
         mesh = mesh.toMesh()
-        seq = self.position(mesh.coords,csys)
-        return mesh.connect(seq, eltype=eltype,loop=loop)
+        seq = self.position(mesh.coords, csys)
+        return mesh.connect(seq, eltype=eltype, loop=loop)
 
 
-    def sweep2(self,coords,origin=(0.,0.,0.),scale=None,**kargs):
+    def sweep2(self, coords, origin=(0., 0., 0.), scale=None, **kargs):
         """ Sweep a Coords object along a curve, returning a series of copies.
 
         At each point of the curve a copy of the coords is created,
@@ -611,22 +611,22 @@ class Curve(Geometry):
 
         """
         if scale is not None:
-            scale = checkArray(scale,shape=(self.ncoords(),3),kind='f',allow='i')
+            scale = checkArray(scale, shape=(self.ncoords(), 3), kind='f', allow='i')
 
         # translate input coords to origin
         base = coords.translate(-Coords(origin))
         # create the scaled copies
         if scale is not None:
-            sequence = ( base.scale(*sc) for sc in scale )
+            sequence = (base.scale(*sc) for sc in scale)
         else:
-            sequence = ( base, ) * self.ncoords()
+            sequence = (base, ) * self.ncoords()
         # position the copies at the curve's points
-        sequence = positionCoordsObj(sequence,self,**kargs)
+        sequence = positionCoordsObj(sequence, self, **kargs)
 
         return sequence
 
 
-    def toFormex(self,*args,**kargs):
+    def toFormex(self, *args, **kargs):
         """Convert a curve to a Formex.
 
         This creates a polyline approximation as a plex-2 Formex.
@@ -635,7 +635,7 @@ class Curve(Geometry):
 
         The method can be passed the same arguments as the `approx` method.
         """
-        return self.approx(*args,**kargs).toFormex()
+        return self.approx(*args, **kargs).toFormex()
 
 
     def toNurbs(self):
@@ -645,13 +645,13 @@ class Curve(Geometry):
         PolyLine
         """
         from pyformex.plugins.nurbs import NurbsCurve
-        if isinstance(self,(BezierSpline, PolyLine)):
+        if isinstance(self, (BezierSpline, PolyLine)):
             return NurbsCurve(self.coords, degree=self.degree, closed=self.closed, blended=False)
         else:
             raise ValueError("Can not convert a curve of type %s to NurbsCurve" % self.__class__.__name__)
 
 
-    def setProp(self,p=None):
+    def setProp(self, p=None):
         """Create or destroy the property number for the Curve.
 
         A curve can have a single integer as property number.
@@ -691,7 +691,7 @@ class PolyLine(Curve):
 
     degree = 1
 
-    def __init__(self,coords=[],control=None,closed=False):
+    def __init__(self, coords=[], control=None, closed=False):
         """Initialize a PolyLine from a coordinate array."""
         Curve.__init__(self)
 
@@ -701,7 +701,7 @@ class PolyLine(Curve):
             if coords.nplex() == 1:
                 coords = coords.points()
             elif coords.nplex() == 2:
-                coords = Coords.concatenate([coords.coords[:, 0,:], coords.coords[-1, 1,:]])
+                coords = Coords.concatenate([coords.coords[:, 0, :], coords.coords[-1, 1, :]])
             else:
                 raise ValueError("Only Formices with plexitude 1 or 2 can be converted to PolyLine")
 
@@ -718,7 +718,7 @@ class PolyLine(Curve):
         self.closed = closed
 
 
-    def close(self,atol=0.):
+    def close(self, atol=0.):
         """Close a PolyLine.
 
         If the PolyLine is already closed, this does nothing.
@@ -754,7 +754,7 @@ class PolyLine(Curve):
             return ret
 
 
-    def open(self,keep_last=False):
+    def open(self, keep_last=False):
         """Open a closed PolyLine.
 
         If the PolyLine is not closed, this does nothing.
@@ -779,7 +779,7 @@ class PolyLine(Curve):
         """
         if self.closed:
             if keep_last:
-                self.coords = Coords.concatenate([self.coords,self.coords[0]])
+                self.coords = Coords.concatenate([self.coords, self.coords[0]])
             else:
                 self.nparts -= 1
             self.closed = False
@@ -847,14 +847,14 @@ class PolyLine(Curve):
         x = self.coords
         if self.closed:
             x1 = x
-            x2 = roll(x, -1, axis=0) # NEXT POINT
+            x2 = roll(x, -1, axis=0)  # NEXT POINT
         else:
             x1 = x[:-1]
             x2 = x[1:]
         return x2-x1
 
 
-    def directions(self,return_doubles=False):
+    def directions(self, return_doubles=False):
         """Returns unit vectors in the direction of the next point.
 
         This directions are returned as a Coords object with the same
@@ -881,7 +881,7 @@ class PolyLine(Curve):
             return d
 
 
-    def avgDirections(self,return_doubles=False):
+    def avgDirections(self, return_doubles=False):
         """Returns the average directions at points.
 
         For each point the returned direction is the average of the direction
@@ -897,7 +897,7 @@ class PolyLine(Curve):
         """
         d, w = self.directions(True)
         d1 = d
-        d2 = roll(d, 1, axis=0) # PREVIOUS DIRECTION
+        d2 = roll(d, 1, axis=0)  # PREVIOUS DIRECTION
         w = concatenate([w, w+1])
         if not self.closed:
             w = concatenate([[0, self.npoints()-1], w])
@@ -941,7 +941,7 @@ class PolyLine(Curve):
         return vectorPairCosAngle(roll(d, 1, axis=0), d)
 
 
-    def splitByAngle(self,cosangle=0.0,angle=None,angle_spec=DEG):
+    def splitByAngle(self, cosangle=0.0, angle=None, angle_spec=DEG):
         """Split a curve at points with high change of direction.
 
         Parameters:
@@ -963,13 +963,13 @@ class PolyLine(Curve):
 
         """
         if isFloat(angle):
-            cosangle = cosd(angle,angle_spec)
+            cosangle = cosd(angle, angle_spec)
         w = where(self.cosAngles() <= cosangle)[0]
         #print("Split at %s" % w)
         return self.split(w)
 
 
-    def _compensate(self,end=0,cosangle=0.5):
+    def _compensate(self, end=0, cosangle=0.5):
         """_Compensate an end discontinuity over a piece of curve.
 
         An end discontinuity in the curve is smeared out over a part of
@@ -995,7 +995,7 @@ class PolyLine(Curve):
         return comp
 
 
-    def _movingFrenet(self,upvector=None,avgdir=True,compensate=False):
+    def _movingFrenet(self, upvector=None, avgdir=True, compensate=False):
         """Return a Frenet frame along the curve.
 
         ..note : The recommended way to use this method is through the
@@ -1129,7 +1129,7 @@ class PolyLine(Curve):
 
     def cumLengths(self):
         """Return the cumulative length of the curve for all vertices."""
-        return concatenate([[0.],self.lengths().cumsum()])
+        return concatenate([[0.], self.lengths().cumsum()])
 
 
     def relLengths(self):
@@ -1186,13 +1186,13 @@ class PolyLine(Curve):
             coords = self.coords[start:end]
         else:
             if self.closed:
-                coords = concatenate([self.coords[start:],self.coords[:end]])
+                coords = concatenate([self.coords[start:], self.coords[:end]])
             else:
                 raise ValueError("For open curves k>j is required")
         return PolyLine(control=coords, closed=False)
 
 
-    def cutWithPlane(self,p,n,side=''):
+    def cutWithPlane(self, p, n, side=''):
         """Return the parts of the PolyLine at one or both sides of a plane.
 
         If side is '+' or '-', return a list of PolyLines with the parts at
@@ -1220,10 +1220,10 @@ class PolyLine(Curve):
             sid = 0  # start at '+' side
         else:
             sid = 1  # start at '-' side
-        Q = Coords() # new point from previous cutting (None at start)
+        Q = Coords()  # new point from previous cutting (None at start)
 
         for j in w:
-            pts = self.coords.take(range(j,j+2),axis=0,mode='wrap')
+            pts = self.coords.take(range(j, j+2), axis=0, mode='wrap')
             #print("Points: %s" % pts)
             P = gt.intersectionPointsSWP(pts, p, n, mode='pair')[0]
             #print("%s -- %s cuts at %s" % (j,j+1,P))
@@ -1260,7 +1260,7 @@ class PolyLine(Curve):
             return res
 
 
-    def append(self,PL,fuse=True,smart=False,**kargs):
+    def append(self, PL, fuse=True, smart=False, **kargs):
         """Concatenate two open PolyLines.
 
         This combines two open PolyLines into a single one. Closed PolyLines
@@ -1283,14 +1283,14 @@ class PolyLine(Curve):
         if self.closed or PL.closed:
             raise RuntimeError("Closed PolyLines cannot be concatenated.")
         if smart:
-            d = PL.coords[[0,-1]].distanceFromPoint(self.coords[-1])
+            d = PL.coords[[0, -1]].distanceFromPoint(self.coords[-1])
             print("Dist: %s" % d)
             if d[1] < d[0]:
                 PL = PL.reverse()
         X = PL.coords
         if fuse:
             x = Coords.concatenate([self.coords[-1], X[0]])
-            x, e = x.fuse(ppb=3) # !!! YES ! > 2 !!!
+            x, e = x.fuse(ppb=3)  # !!! YES ! > 2 !!!
             if e[0] == e[1]:
                 X = X[1:]
         return PolyLine(Coords.concatenate([self.coords, X]))
@@ -1301,7 +1301,7 @@ class PolyLine(Curve):
 
 
     @staticmethod
-    def concatenate(PLlist,**kargs):
+    def concatenate(PLlist, **kargs):
         """Concatenate a list of :class:`PolyLine` objects.
 
         Parameters:
@@ -1315,11 +1315,11 @@ class PolyLine(Curve):
         """
         PL = PLlist[0]
         for pl in PLlist[1:]:
-            PL = PL.append(pl,**kargs)
+            PL = PL.append(pl, **kargs)
         return PL
 
 
-    def insertPointsAt(self,t,return_indices=False):
+    def insertPointsAt(self, t, return_indices=False):
         """Insert new points at parameter values t.
 
         Parameter values are floating point values. Their integer part
@@ -1345,13 +1345,13 @@ class PolyLine(Curve):
         PL = PolyLine(Xc, closed=self.closed)
         if return_indices:
             ind = ind.tolist()
-            ind = [ ind.index(i) for i in arange(len(i)) ]
+            ind = [ind.index(i) for i in arange(len(i))]
             return PL, ind
         else:
             return PL
 
 
-    def splitAt(self,t):
+    def splitAt(self, t):
         """Split a PolyLine at parametric values t
 
         Parameter values are floating point values. Their integer part
@@ -1374,7 +1374,7 @@ class PolyLine(Curve):
         return self.splitAt(self.atLength(L))
 
 
-    def refine(self,maxlen):
+    def refine(self, maxlen):
         """Insert extra points in the PolyLine to reduce the segment length.
 
         Parameters:
@@ -1390,7 +1390,7 @@ class PolyLine(Curve):
         return self.approx(ndiv=ndiv)
 
 
-    def vertexReductionDP(self,tol,maxlen=None,keep=[0,-1]):
+    def vertexReductionDP(self, tol, maxlen=None, keep=[0, -1]):
         """Douglas-Peucker vertex reduction.
 
         For any subpart of the PolyLine, if the distance of all its vertices to
@@ -1402,10 +1402,10 @@ class PolyLine(Curve):
         """
         x = self.coords
         n = len(x)
-        _keep = zeros(n,dtype=bool)
+        _keep = zeros(n, dtype=bool)
         _keep[keep] = 1
 
-        def decimate(i,j):
+        def decimate(i, j):
             """Recursive vertex decimation.
 
             This will remove all the vertices in the segment i-j that
@@ -1421,11 +1421,11 @@ class PolyLine(Curve):
                 # and recursively decimate the two parts
                 _keep[k] = 1
                 if k > i+1:
-                  decimate(i,k);
+                  decimate(i, k);
                 if k < j-1:
-                  decimate(k,j);
+                  decimate(k, j);
 
-        def reanimate(i,j):
+        def reanimate(i, j):
             """Recursive vertex reanimation.
 
             This will revive vertices in the segment i-j if the
@@ -1438,22 +1438,22 @@ class PolyLine(Curve):
                 if len(w) > 0:
                     k = w[0] + i+1
                     _keep[k] = 1
-                    reanimate(k+1,j)
+                    reanimate(k+1, j)
 
 
         # Compute vertices to keep
-        decimate(0,n-1)
+        decimate(0, n-1)
 
         # Reanimate some vertices if maxlen specified
         if maxlen is not None:
             w = where(_keep)[0]
-            for i,j in zip(w[:-1],w[1:]):
-                reanimate(i,j)
+            for i, j in zip(w[:-1], w[1:]):
+                reanimate(i, j)
 
         return _keep
 
 
-    def coarsen(self,tol=0.01,maxlen=None,keep=[0,-1]):
+    def coarsen(self, tol=0.01, maxlen=None, keep=[0, -1]):
         """ Reduce the number of points of the PolyLine.
 
         Parameters:
@@ -1469,8 +1469,8 @@ class PolyLine(Curve):
         atol = tol*self.length()
         if maxlen:
             maxlen *= self.length()
-        keep = self.vertexReductionDP(tol=atol,maxlen=maxlen,keep=keep)
-        return PolyLine(self.coords[keep],closed=self.closed)
+        keep = self.vertexReductionDP(tol=atol, maxlen=maxlen, keep=keep)
+        return PolyLine(self.coords[keep], closed=self.closed)
 
 
 ##############################################################################
@@ -1593,7 +1593,7 @@ class BezierSpline(Curve):
 #            ]),
 #        }
 
-    def __init__(self,coords=None,deriv=None,curl=1./3.,control=None,closed=False,degree=3,endzerocurv=False):
+    def __init__(self, coords=None, deriv=None, curl=1./3., control=None, closed=False, degree=3, endzerocurv=False):
         """Create a BezierSpline curve."""
         Curve.__init__(self)
 
@@ -1616,7 +1616,7 @@ class BezierSpline(Curve):
             nextra = (ncontrol-1) % degree
             if nextra != 0:
                 nextra = degree - nextra
-                control = Coords.concatenate([control,]+[control[:1]]*nextra)
+                control = Coords.concatenate([control, ]+[control[:1]]*nextra)
                 ncontrol = control.shape[0]
 
             nparts = (ncontrol-1) // degree
@@ -1672,7 +1672,7 @@ class BezierSpline(Curve):
                         deriv = Coords(deriv)
                         nderiv = deriv.shape[0]
                         if nderiv < ncoords:
-                            if nderiv !=2 :
+                            if nderiv !=2:
                                 raise ValueError("Either all or at least the initial and/or the final directions expected (got %s)" % nderiv)
                             deriv = concatenate([
                                 deriv[:1],
@@ -1722,7 +1722,7 @@ class BezierSpline(Curve):
                     raise ValueError("Invalid control points for BezierSpline of degree %s" % degree)
 
                 # Join the coords and controls in a single array
-                control = Coords.concatenate([coords[:nparts, newaxis,:], control], axis=1).reshape(-1, 3)
+                control = Coords.concatenate([coords[:nparts, newaxis, :], control], axis=1).reshape(-1, 3)
 
             if control is not None:
                 # We now have a multiple of degree coordinates, add the last:
@@ -1788,7 +1788,7 @@ class BezierSpline(Curve):
         """Return the points at values t in part j."""
         P = self.part(j)
         C = self.coeffs * P
-        U = [ t**d for d in range(0, self.degree+1) ]
+        U = [t**d for d in range(0, self.degree+1)]
         U = column_stack(U)
         X = dot(U, C)
         return X
@@ -1798,7 +1798,7 @@ class BezierSpline(Curve):
         """Return the unit direction vectors at values t in part j."""
         P = self.part(j)
         C = self.coeffs * P
-        U = [ d*(t**(d-1)) if d >= 1 else zeros_like(t) for d in range(0, self.degree+1) ]
+        U = [d*(t**(d-1)) if d >= 1 else zeros_like(t) for d in range(0, self.degree+1)]
         U = column_stack(U)
         T = dot(U, C)
         T = normalize(T)
@@ -1809,10 +1809,10 @@ class BezierSpline(Curve):
         """Return the curvature at values t in part j."""
         P = self.part(j)
         C = self.coeffs * P
-        U1 = [ d*(t**(d-1)) if d >= 1 else zeros_like(t) for d in range(0, self.degree+1) ]
+        U1 = [d*(t**(d-1)) if d >= 1 else zeros_like(t) for d in range(0, self.degree+1)]
         U1 = column_stack(U1)
         T1 = dot(U1, C)
-        U2 = [ d*(d-1)*(t**(d-2)) if d >=2 else zeros_like(t) for d in range(0, self.degree+1) ]
+        U2 = [d*(d-1)*(t**(d-2)) if d >=2 else zeros_like(t) for d in range(0, self.degree+1)]
         U2 = column_stack(U2)
         T2 = dot(U2, C)
         K = length(cross(T1, T2))/(length(T1)**3)
@@ -1823,7 +1823,7 @@ class BezierSpline(Curve):
         """Return the arc length integrand at value t in part j."""
         P = self.part(j)
         C = self.coeffs * P
-        U = [ d*(t**(d-1)) if d >= 1 else 0. for d in range(0, self.degree+1) ]
+        U = [d*(t**(d-1)) if d >= 1 else 0. for d in range(0, self.degree+1)]
         U = array(U)
         T = dot(U, C)
         T = array(T).reshape(3)
@@ -1840,7 +1840,7 @@ class BezierSpline(Curve):
 **The **lengths** function is not available.
 Most likely because 'python-scipy' is not installed on your system.""")
             return
-        L = [ quad(self.length_intgrnd, 0., 1., args=(j,))[0] for j in range(self.nparts) ]
+        L = [quad(self.length_intgrnd, 0., 1., args=(j,))[0] for j in range(self.nparts)]
         return array(L)
 
 
@@ -1849,7 +1849,7 @@ Most likely because 'python-scipy' is not installed on your system.""")
 
         The resulting curve is always open.
         """
-        return BezierSpline(control=self.part(j,k), degree=self.degree, closed=False)
+        return BezierSpline(control=self.part(j, k), degree=self.degree, closed=False)
 
 
     def atLength(self, l, approx=20):
@@ -1879,7 +1879,7 @@ Most likely because 'python-scipy' is not installed on your system.""")
 
 
 
-    def insertPointsAt(self,t,split=False):
+    def insertPointsAt(self, t, split=False):
         """Insert new points on the curve at parameter values t.
 
         Parameters:
@@ -1903,8 +1903,8 @@ Most likely because 'python-scipy' is not installed on your system.""")
         from pyformex.plugins.nurbs import splitBezierCurve
         # Loop in descending order to avoid recomputing parameters
         X = []
-        k = self.nparts # last full part
-        points = [] # points of left over parts
+        k = self.nparts  # last full part
+        points = []  # points of left over parts
         for i in argsort(t)[::-1]:
             j, uu = self.localParam(t[i])
             j = j[0]
@@ -1913,28 +1913,28 @@ Most likely because 'python-scipy' is not installed on your system.""")
                 raise ValueError("Currently you can only have one split point per curve part!")
             # Push the tail beyond current part
             if k > j+1:
-                points[0:1] = self.part(j+1,k).tolist()
-            L,R = splitBezierCurve(self.part(j),uu)
+                points[0:1] = self.part(j+1, k).tolist()
+            L, R = splitBezierCurve(self.part(j), uu)
             # Push the right part
             points[0:1] = R.tolist()
             # Save the new segment
-            X.insert(0,Coords.concatenate(points))
+            X.insert(0, Coords.concatenate(points))
             # Save left part
             points = L.tolist()
             k = j
 
         if j >0:
-            points = self.part(0,j).tolist()[:-1]+points
-        X.insert(0,Coords.concatenate(points))
+            points = self.part(0, j).tolist()[:-1]+points
+        X.insert(0, Coords.concatenate(points))
 
         if split:
-            return [ BezierSpline(control=x, degree=self.degree, closed=False) for x in X ]
+            return [BezierSpline(control=x, degree=self.degree, closed=False) for x in X]
         else:
             X = Coords.concatenate([X[0]] + [xi[1:] for xi in X[1:]])
             return BezierSpline(control=X, degree=self.degree, closed=self.closed)
 
 
-    def splitAt(self,t):
+    def splitAt(self, t):
         """Split a BezierSpline at parametric values.
 
         Parameters:
@@ -1949,7 +1949,7 @@ Most likely because 'python-scipy' is not installed on your system.""")
         Returns a list of len(t)+1 open BezierSplines of the same degree
         as the input.
         """
-        return self.insertPointsAt(t,split=True)
+        return self.insertPointsAt(t, split=True)
 
 
     def toMesh(self):
@@ -1983,7 +1983,7 @@ Most likely because 'python-scipy' is not installed on your system.""")
     ##     return self.toMesh().toFormex()
 
 
-    def extend(self,extend=[1., 1.]):
+    def extend(self, extend=[1., 1.]):
         """Extend the curve beyond its endpoints.
 
         This function will add a Bezier curve before the first part and/or
@@ -1996,11 +1996,11 @@ Most likely because 'python-scipy' is not installed on your system.""")
             P = self.part(0)
             # apply de Casteljau's algorithm
             t = -extend[0]
-            M = [ P ]
+            M = [P]
             for i in range(self.degree):
-                M.append( (1.-t)*M[-1][:-1] + t*M[-1][1:] )
+                M.append((1.-t)*M[-1][:-1] + t*M[-1][1:])
             # compute control points
-            Q = stack([ Mi[0] for Mi in M[::-1] ], axis=0)
+            Q = stack([Mi[0] for Mi in M[::-1]], axis=0)
             self.coords = Coords.concatenate([Q[:-1], self.coords])
             self.nparts += 1
         if extend[1] > 0.:
@@ -2008,11 +2008,11 @@ Most likely because 'python-scipy' is not installed on your system.""")
             P = self.part(self.nparts-1)
             # apply de Casteljau's algorithm
             t = 1.+extend[1]
-            M = [ P ]
+            M = [P]
             for i in range(self.degree):
-                M.append( (1.-t)*M[-1][:-1] + t*M[-1][1:] )
+                M.append((1.-t)*M[-1][:-1] + t*M[-1][1:])
             # compute control points
-            Q = stack([ Mi[-1] for Mi in M ], axis=0)
+            Q = stack([Mi[-1] for Mi in M], axis=0)
             self.coords = Coords.concatenate([self.coords, Q[1:]])
             self.nparts += 1
 
@@ -2037,10 +2037,10 @@ class Contour(Curve):
     connectivity. This format is well suited to store contours of scalable
     fonts. The contours are in that case usually 2D.
     """
-    def __init__(self,coords,elems):
+    def __init__(self, coords, elems):
         Geometry.__init__(self)
         self.prop = None
-        self.coords = Coords(checkArray(coords,(-1,3),'f'))
+        self.coords = Coords(checkArray(coords, (-1, 3), 'f'))
         self.elems = Varray(elems)
         first = self.elems.col(0)
         last = self.elems.col(-1)
@@ -2052,7 +2052,7 @@ class Contour(Curve):
     def pointsOn(self):
         ind = self.elems.col(0)
         if not self.closed:
-            ind = concatenate([ind,[self.elems[-1][-1]]])
+            ind = concatenate([ind, [self.elems[-1][-1]]])
         return self.coords[ind]
 
     def pointsOff(self):
@@ -2081,14 +2081,14 @@ class Contour(Curve):
         return self.coords[self.elems[i]]
 
 
-    def stroke(self,i):
+    def stroke(self, i):
         """Return curve for part i"""
         X = self.part(i)
         degree = len(X) - 1
         if len(X) == 1:
             return PolyLine(X)
         else:
-            return BezierSpline(control=X,degree=degree)
+            return BezierSpline(control=X, degree=degree)
 
 
     def sub_points(self, t, j):
@@ -2098,7 +2098,7 @@ class Contour(Curve):
         """
         j = int(j)
         t = asarray(t).reshape(-1, 1)
-        return self.stroke(j).sub_points(t,0)
+        return self.stroke(j).sub_points(t, 0)
 
 
     def sub_directions(self, t, j):
@@ -2108,24 +2108,24 @@ class Contour(Curve):
         """
         j = int(j)
         t = asarray(t).reshape(-1, 1)
-        return self.stroke(j).sub_points(t,0)
+        return self.stroke(j).sub_points(t, 0)
 
 
     def lengths(self):
-        return [ self.stroke(i).length() for i in range(self.nparts) ]
+        return [self.stroke(i).length() for i in range(self.nparts)]
 
 
-    def atChordal(self,chordal=0.01,at=None):
+    def atChordal(self, chordal=0.01, at=None):
         # Define specialized preapproximation
         if at is None:
             at = self.atApproximate(ndiv=self.elems.lengths)
-        return Curve.atChordal(self,chordal,at)
+        return Curve.atChordal(self, chordal, at)
 
 
     def toMesh(self):
         """Convert the Contour to a Mesh."""
         #print("Convert to mesh")
-        return [ self.stroke(i).toMesh() for i in range(self.nparts) ]
+        return [self.stroke(i).toMesh() for i in range(self.nparts)]
 
 ##############################################################################
 #
@@ -2141,7 +2141,7 @@ class CardinalSpline(BezierSpline):
     intervals of the point set).
     """
 
-    def __init__(self,coords,tension=0.0,closed=False,endzerocurv=False):
+    def __init__(self, coords, tension=0.0, closed=False, endzerocurv=False):
         """Create a natural spline through the given points."""
         curl = (1.-tension)/3.
         BezierSpline.__init__(self, coords, curl=(1.-tension)/3., closed=closed, endzerocurv=endzerocurv)
@@ -2152,7 +2152,7 @@ class CardinalSpline(BezierSpline):
 class CardinalSpline2(Curve):
     """A class representing a cardinal spline."""
 
-    def __init__(self,coords,tension=0.0,closed=False):
+    def __init__(self, coords, tension=0.0, closed=False):
         """Create a natural spline through the given points.
 
         This is a direct implementation of the Cardinal Spline.
@@ -2168,7 +2168,7 @@ class CardinalSpline2(Curve):
         self.closed = closed
         self.tension = float(tension)
         s = (1.-self.tension)/2.
-        self.coeffs = matrix([[-s, 2-s, s-2., s], [2*s, s-3., 3.-2*s, -s], [-s, 0., s, 0.], [0., 1., 0., 0.]])#pag.429 of open GL
+        self.coeffs = matrix([[-s, 2-s, s-2., s], [2*s, s-3., 3.-2*s, -s], [-s, 0., s, 0.], [0., 1., 0., 0.]])  # pag.429 of open GL
 
 
     def sub_points(self, t, j):
@@ -2186,7 +2186,7 @@ class CardinalSpline2(Curve):
 class NaturalSpline(Curve):
     """A class representing a natural spline."""
 
-    def __init__(self,coords,closed=False,endzerocurv=False):
+    def __init__(self, coords, closed=False, endzerocurv=False):
         """Create a natural spline through the given points.
 
         coords specifies the coordinates of a set of points. A natural spline
@@ -2341,7 +2341,7 @@ class Arc(Curve):
     plane will be parallel to the z-axis.
     """
 
-    def __init__(self,coords=None,center=None,radius=None,angles=None,angle_spec=DEG):
+    def __init__(self, coords=None, center=None, radius=None, angles=None, angle_spec=DEG):
         """Create a circular arc."""
 
         def fix_angles(angles):
@@ -2381,7 +2381,7 @@ class Arc(Curve):
                 self._center = center
                 self.radius = radius
                 self.normal = [0., 0., 1.]
-                angles = [ a * angle_spec for a in angles ]
+                angles = [a * angle_spec for a in angles]
                 self._angles = fix_angles(angles)
                 begin, end = self.sub_points(array([0.0, 1.0]), 0)
                 self.coords = Coords([begin, self._center, end])
@@ -2392,10 +2392,10 @@ class Arc(Curve):
     def getCenter(self):
         return self._center
 
-    def getAngles(self,angle_spec=DEG):
+    def getAngles(self, angle_spec=DEG):
         return (self._angles[0]/angle_spec, self._angles[1]/angle_spec)
 
-    def getAngleRange(self,angle_spec=DEG):
+    def getAngleRange(self, angle_spec=DEG):
         return ((self._angles[1]-self._angles[0])/angle_spec)
 
 
@@ -2412,7 +2412,7 @@ class Arc(Curve):
   Center %s, Radius %s, Normal %s
   Angles=%s
   Pt0=%s; Pt1=%s; Pt2=%s
-"""  % ( self._center, self.radius, self.normal,
+"""  % (self._center, self.radius, self.normal,
          self.getAngles(),
          self.coords[0], self.coords[1], self.coords[2]
        )
@@ -2436,7 +2436,7 @@ class Arc(Curve):
         return X
 
 
-    def approx(self,ndiv=None,chordal=0.001):
+    def approx(self, ndiv=None, chordal=0.001):
         """Return a PolyLine approximation of the Arc.
 
         Approximates the Arc by a sequence of inscribed straight line
@@ -2457,7 +2457,7 @@ class Arc(Curve):
         return Curve.approx(self, ndiv=ndiv)
 
 
-def arc2points(x0,x1,R,pos='-'):
+def arc2points(x0, x1, R, pos='-'):
     """Create an arc between two points
 
     Given two points x0 and x1, this constructs an arc with radius R
@@ -2498,10 +2498,10 @@ def arc2points(x0,x1,R,pos='-'):
 class Spiral(Curve):
     """A class representing a spiral curve."""
 
-    def __init__(self,turns=2.0,nparts=100,rfunc=None):
+    def __init__(self, turns=2.0, nparts=100, rfunc=None):
         Curve.__init__(self)
         if rfunc is None:
-            rfunc = lambda x:x
+            rfunc = lambda x: x
         self.coords = Coords([0., 0., 0.]).replic(npoints+1).hypercylindrical()
         self.nparts = nparts
         self.closed = False
@@ -2543,7 +2543,7 @@ def binomialCoeffs(p):
 
     """
     if p not in _binomial_coeffs:
-        _binomial_coeffs[p] = array([ binomial(p,i) for i in range(p+1) ])
+        _binomial_coeffs[p] = array([binomial(p, i) for i in range(p+1)])
     return _binomial_coeffs[p]
 
 
@@ -2575,23 +2575,23 @@ def bezierPowerMatrix(p):
     if p in _bezier_power_matrix:
         return _bezier_power_matrix[p]
 
-    M = zeros((p+1,p+1))
+    M = zeros((p+1, p+1))
     # Set corner elements
-    M[0,0] = M[p,p] = 1.0
-    M[p,0] = -1.0 if p % 2 else 1.0
+    M[0, 0] = M[p, p] = 1.0
+    M[p, 0] = -1.0 if p % 2 else 1.0
     # Compute first column, last row and diagonal
     sign = -1.0
-    for i in range(1,p):
-        M[i,i] = binomialCoeffs(p)[i]
-        M[i,0] = M[p,p-i] = sign*M[i,i]
+    for i in range(1, p):
+        M[i, i] = binomialCoeffs(p)[i]
+        M[i, 0] = M[p, p-i] = sign*M[i, i]
         sign = -sign
     # Compute remaining elements
     k1 = (p+1)//2
     pk = p-1
-    for k in range(1,k1):
+    for k in range(1, k1):
         sign = -1.0
-        for j in range(k+1,pk+1):
-            M[j,k] = M[pk,p-j] = sign * binomialCoeffs(p)[k] * binomialCoeffs(p-k)[j-k]
+        for j in range(k+1, pk+1):
+            M[j, k] = M[pk, p-j] = sign * binomialCoeffs(p)[k] * binomialCoeffs(p-k)[j-k]
             sign = -sign
         pk -= 1
 
@@ -2599,7 +2599,7 @@ def bezierPowerMatrix(p):
     return M
 
 
-def convertFormexToCurve(self,closed=False):
+def convertFormexToCurve(self, closed=False):
     """Convert a Formex to a Curve.
 
     The following Formices can be converted to a Curve:
@@ -2608,16 +2608,16 @@ def convertFormexToCurve(self,closed=False):
     - plex 4 : to BezierSpline
     """
     if closed:
-        points = self.coords[:, 0,:]
+        points = self.coords[:, 0, :]
     else:
-        points = Coords.concatenate([self.coords[:, 0,:], self.coords[-1:, -1,:]], axis=0)
+        points = Coords.concatenate([self.coords[:, 0, :], self.coords[-1:, -1, :]], axis=0)
     if self.nplex() == 2:
         curve = PolyLine(points, closed=closed)
     elif self.nplex() == 3:
-        control = self.coords[:, 1,:]
+        control = self.coords[:, 1, :]
         curve = BezierSpline(points, control=control, closed=closed, degree=2)
     elif self.nplex() == 4:
-        control = self.coords[:, 1:3,:]
+        control = self.coords[:, 1:3, :]
         curve = BezierSpline(points, control=control, closed=closed)
     else:
         raise ValueError("Can not convert %s-plex Formex to a Curve" % self.nplex())
@@ -2626,7 +2626,7 @@ def convertFormexToCurve(self,closed=False):
 Formex.toCurve = convertFormexToCurve
 
 
-def positionCoordsObj(objects,path,normal=0,upvector=2,avgdir=False,enddir=None):
+def positionCoordsObj(objects, path, normal=0, upvector=2, avgdir=False, enddir=None):
     """ Position a sequence of Coords objects along a path.
 
     At each point of the curve, a copy of the Coords object is created, with
@@ -2676,7 +2676,7 @@ def positionCoordsObj(objects,path,normal=0,upvector=2,avgdir=False,enddir=None)
     if isinstance(upvector, int):
         upvector = Coords(unitVector(upvector))
 
-    sequence = [ object.rotate(rotMatrix2(normal, d, upvector)).translate(p)
+    sequence = [object.rotate(rotMatrix2(normal, d, upvector)).translate(p)
                  for object, d, p in zip(objects, directions, points)
                  ]
 

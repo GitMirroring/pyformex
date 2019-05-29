@@ -31,12 +31,12 @@ from __future__ import absolute_import, division, print_function
 _status = 'checked'
 _level = 'normal'
 _topics = ['surface', 'cylinder']
-_techniques = ['surface', 'subdivide','frontwalk','layers','partitioning']
+_techniques = ['surface', 'subdivide', 'frontwalk', 'layers', 'partitioning']
 
 from pyformex.gui.draw import *
 from pyformex.simple import cylinder
 
-def splitAlongPath(path,mesh,atol=0.0,sort='area'):
+def splitAlongPath(path, mesh, atol=0.0, sort='area'):
     '''
     Given split mesh into different regions along closed path(s) matching coords of mesh
     '''
@@ -52,23 +52,23 @@ def run():
 
     clear()
     cyl = cylinder(L=8., D=2., nt=36, nl=20, diag='').centered().toMesh()
-    cyl = cyl.connect(cyl.scale([1.2,1.2,1]))
-    cyl = cyl.subdivide(1,1,[0,0.1,0.3,0.6,1])
-    draw(cyl,color=red)
+    cyl = cyl.connect(cyl.scale([1.2, 1.2, 1]))
+    cyl = cyl.subdivide(1, 1, [0, 0.1, 0.3, 0.6, 1])
+    draw(cyl, color=red)
     pause()
     clear()
 
     cylbrd = cyl.getBorderMesh()
     cyledgs = cyl.getFreeEntitiesMesh(level=1)
-    pcyl = splitAlongPath(cyledgs,cylbrd)
+    pcyl = splitAlongPath(cyledgs, cylbrd)
     cylbrd = cylbrd.setProp(pcyl)
 
-    innds = cyl.matchCoords(cylbrd.selectProp(1,compact=True))
+    innds = cyl.matchCoords(cylbrd.selectProp(1, compact=True))
     inelems = cyl.connectedTo(innds)
 
     play = cyl.frontWalk(startat=inelems)
     cyl = cyl.setProp(play)
-    draw(cyl,color='prop')
+    draw(cyl, color='prop')
 
 
 if __name__ == '__draw__':

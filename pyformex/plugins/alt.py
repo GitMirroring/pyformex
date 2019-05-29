@@ -43,15 +43,15 @@ class BoundVectors(Coords):
 
     The default constructs a unit vector along the global x-axis.
     """
-    def __new__(clas,coords=None,origins=None,vectors=None):
+    def __new__(clas, coords=None, origins=None, vectors=None):
         """Initialize the BoundVectors."""
         if coords is None:
             coords = eye(2, 3, -1)
             if vectors is not None:
                 coords = np.resize(coords, vectors.shape[:-1]+(2, 3))
-                coords[..., 1,:] = vectors
+                coords[..., 1, :] = vectors
             if origins is not None:
-                coords += origins[..., np.newaxis,:]
+                coords += origins[..., np.newaxis, :]
         elif coords.shape[-2:] != (2, 3):
             raise ValueError("Expected shape (2,3) for last two array axes.")
         return Coords.__new__(clas, coords)
@@ -59,12 +59,12 @@ class BoundVectors(Coords):
 
     def origins(self):
         """Return the initial points of the BoundVectors."""
-        return Coords(self[..., 0,:])
+        return Coords(self[..., 0, :])
 
 
     def heads(self):
         """Return the endpoints of the BoundVectors."""
-        return Coords(self[..., 1,:])
+        return Coords(self[..., 1, :])
 
 
     def vectors(self):
@@ -72,7 +72,7 @@ class BoundVectors(Coords):
         return Coords(self.heads()-self.origins())
 
 
-    def actor(self,**kargs):
+    def actor(self, **kargs):
         """_This allows a BoundVectors object to be drawn directly."""
         from pyformex.formex import connect
         return connect([self.origins(), self.heads()]).actor(**kargs)

@@ -83,15 +83,15 @@ def nodalSum(val, elems, nnod):
 
     # create return arrays
     nval = val.shape[2]
-    sum = np.zeros((nnod,nval),dtype=np.float32)
-    cnt = np.zeros((nnod,),dtype=np.int32)
+    sum = np.zeros((nnod, nval), dtype=np.float32)
+    cnt = np.zeros((nnod,), dtype=np.int32)
 
-    for i,elem in enumerate(elems):
-        for j,node in enumerate(elem):
-            sum[node] += val[i,j]
+    for i, elem in enumerate(elems):
+        for j, node in enumerate(elem):
+            sum[node] += val[i, j]
             cnt[node] += 1
 
-    return sum,cnt
+    return sum, cnt
 
 
 def tofile_int32(val, fil, fmt):
@@ -111,8 +111,8 @@ tofile_float32 = tofile_int32
 from pyformex import olist
 
 linetable = (
-    (), (0,3), (0,1), (1,3), (1,2), (0,1,2,3), (0,2), (2,3),
-    (2,3), (0,2), (0,3,1,2), (1,2), (1,3), (0,1), (0,3), (),
+    (), (0, 3), (0, 1), (1, 3), (1, 2), (0, 1, 2, 3), (0, 2), (2, 3),
+    (2, 3), (0, 2), (0, 3, 1, 2), (1, 2), (1, 3), (0, 1), (0, 3), (),
     )
 
 vertextable = [
@@ -139,13 +139,13 @@ def splitSquare(pos, val, level):
     # Find the vertices where the surface intersects the cube
     vertlist = []
 
-    for edges in olist.group(linetable[cubeindex],2):
+    for edges in olist.group(linetable[cubeindex], 2):
         print("edges: %s" % str(edges))
         for e in edges:
             verts = vertextable[e]
             p1, p2 = pos[verts]
             v1, v2 = val[verts]
-            print("INTERPOL %s, %s, %s, %s" % (p1,p2,v1,v2))
+            print("INTERPOL %s, %s, %s, %s" % (p1, p2, v1, v2))
             vert = vertexinterp(level, p1, p2, v1, v2)
             vertlist.append(vert)
 
@@ -173,14 +173,14 @@ def isoline(data, level):
     def addSegments(x, y):
         pos = grid + [x, y]
         val = data[pos[:, 1], pos[:, 0]]
-        print("pos, val\n%s\n%s" % (pos,val))
+        print("pos, val\n%s\n%s" % (pos, val))
         verts = splitSquare(pos, val, level)
         segments.extend(verts)
         return len(segments)
 
-    [ [ addSegments(x, y)
-        for x in range(data.shape[1]-1) ]
-      for y in range(data.shape[0]-1) ]
+    [[addSegments(x, y)
+        for x in range(data.shape[1]-1)]
+      for y in range(data.shape[0]-1)]
 
     segments = np.asarray(segments).reshape(-1, 2, 2)
     return segments
@@ -578,7 +578,7 @@ def polygoniseCube(pos, val, level):
     # Create the triangles
     tritab = tritable[cubeindex]
     triangles = [
-        [ vertlist[j] for j in tritab[i:i+3] ]
+        [vertlist[j] for j in tritab[i:i+3]]
         for i in range(0, len(tritab), 3)
         ]
     return triangles
@@ -637,10 +637,10 @@ def isosurface(data, level, tet=False):
         triangles.extend(t)
         return len(triangles)
 
-    [ [ [ addTriangles(x, y, z)
-          for x in range(data.shape[2]-1) ]
-        for y in range(data.shape[1]-1) ]
-      for z in range(data.shape[0]-1) ]
+    [[[addTriangles(x, y, z)
+          for x in range(data.shape[2]-1)]
+        for y in range(data.shape[1]-1)]
+      for z in range(data.shape[0]-1)]
 
     triangles = np.asarray(triangles).reshape(-1, 3, 3)
     return triangles

@@ -41,7 +41,7 @@ if pf.PY2:
 ##########################################################################
 
 class PyConsole(QtWidgets.QPlainTextEdit):
-    def __init__(self,interpreter=None,prompt='>>> ',
+    def __init__(self, interpreter=None, prompt='>>> ',
                  startup_message='pyFormex interactive Python console (EXPERIMENTAL!)',
 parent=None):
         super(PyConsole, self).__init__(parent)
@@ -63,7 +63,7 @@ parent=None):
         self.showMessage(startup_message)
 
 
-    def write(self,s,color=None):
+    def write(self, s, color=None):
         self.appendPlainText(s+'\n')
         #self.showMessage(s)
 
@@ -249,15 +249,15 @@ parent=None):
 
 class OtherPyConsole(Board):
 
-    def __init__(self,parent=None):
+    def __init__(self, parent=None):
 
         super(PyConsole, self).__init__(parent)
         self.setReadOnly(False)
 
-        self.refreshMarker = False # to change back to >>> from ...
-        self.multiLine = False # code spans more than one line
-        self.command = '' # command to be ran
-        self.history = [] # list of commands entered
+        self.refreshMarker = False  # to change back to >>> from ...
+        self.multiLine = False  # code spans more than one line
+        self.command = ''  # command to be ran
+        self.history = []  # list of commands entered
         self.historyIndex = -1
         self.interpreterLocals = {}
 
@@ -275,7 +275,7 @@ class OtherPyConsole(Board):
         self.interpreter = InteractiveInterpreter(self.interpreterLocals)
 
 
-    def write(self,s,color=None):
+    def write(self, s, color=None):
         """Write a string to the message board.
 
         If a color is specified, the text is shown in the specified
@@ -334,8 +334,8 @@ class OtherPyConsole(Board):
 
     def customCommands(self, command):
 
-        if command == '!hist': # display history
-            self.append('') # move down one line
+        if command == '!hist':  # display history
+            self.append('')  # move down one line
             # vars that are in the command are prefixed with ____CC and deleted
             # once the command is done so they don't show up in dir()
             backup = self.interpreter.locals.copy()
@@ -349,7 +349,7 @@ class OtherPyConsole(Board):
             self.interpreter.locals = backup
             return True
         import re
-        if re.match(r'!hist\(\d+\)', command): # recall command from history
+        if re.match(r'!hist\(\d+\)', command):  # recall command from history
             backup = self.interpreter.locals.copy()
             history = self.history[:]
             history.reverse()
@@ -417,7 +417,7 @@ class OtherPyConsole(Board):
             textCursor.setPosition(position)
             self.setTextCursor(textCursor)
 
-            line = str(self.document().lastBlock().text())[4:] # remove marker
+            line = str(self.document().lastBlock().text())[4:]  # remove marker
             line.rstrip()
             self.historyIndex = -1
 
@@ -433,29 +433,29 @@ class OtherPyConsole(Board):
                 except:
                     self.haveLine = False
 
-                if self.haveLine and self.multiLine: # multi line command
-                    self.command += line + '\n' # + command and line
-                    self.append('') # move down one line
-                    self.marker() # handle marker style
+                if self.haveLine and self.multiLine:  # multi line command
+                    self.command += line + '\n'  # + command and line
+                    self.append('')  # move down one line
+                    self.marker()  # handle marker style
                     return None
 
-                if self.haveLine and not self.multiLine: # one line command
-                    self.command = line # line is the command
-                    self.append('') # move down one line
+                if self.haveLine and not self.multiLine:  # one line command
+                    self.command = line  # line is the command
+                    self.append('')  # move down one line
                     self.interpreter.runsource(self.command)
-                    self.command = '' # clear command
-                    self.marker() # handle marker style
+                    self.command = ''  # clear command
+                    self.marker()  # handle marker style
                     return None
 
-                if self.multiLine and not self.haveLine: # multi line done
-                    self.append('') # move down one line
+                if self.multiLine and not self.haveLine:  # multi line done
+                    self.append('')  # move down one line
                     self.interpreter.runsource(self.command)
-                    self.command = '' # clear command
-                    self.multiLine = False # back to single line
-                    self.marker() # handle marker style
+                    self.command = ''  # clear command
+                    self.multiLine = False  # back to single line
+                    self.marker()  # handle marker style
                     return None
 
-                if not self.haveLine and not self.multiLine: # just enter
+                if not self.haveLine and not self.multiLine:  # just enter
                     self.append('')
                     self.marker()
                     return None

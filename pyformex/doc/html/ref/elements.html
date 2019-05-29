@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>12. elements — Definition of elements. &#8212; pyFormex 1.0.6-r1 documentation</title>
+    <title>12. elements — Definition of elements for the Mesh model &#8212; pyFormex 1.0.6-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -83,9 +83,8 @@
 
   <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">12. <code class="docutils literal notranslate"><span class="pre">elements</span></code> — Definition of elements.</a><ul>
+<li><a class="reference internal" href="#">12. <code class="docutils literal notranslate"><span class="pre">elements</span></code> — Definition of elements for the <code class="docutils literal notranslate"><span class="pre">Mesh</span></code> model</a><ul>
 <li><a class="reference internal" href="#classes-defined-in-module-elements">12.1. Classes defined in module elements</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-elements">12.2. Functions defined in module elements</a></li>
 </ul>
 </li>
 </ul>
@@ -118,219 +117,834 @@
           <div class="body" role="main">
             
   <div class="section" id="module-elements">
-<span id="elements-definition-of-elements"></span><span id="sec-ref-elements"></span><h1>12. <a class="reference internal" href="#module-elements" title="elements: Definition of elements."><code class="xref py py-mod docutils literal notranslate"><span class="pre">elements</span></code></a> — Definition of elements.<a class="headerlink" href="#module-elements" title="Permalink to this headline">¶</a></h1>
-<p>This modules allows for a consistent local numbering scheme of element
-connectivities throughout pyFormex.
+<span id="elements-definition-of-elements-for-the-mesh-model"></span><span id="sec-ref-elements"></span><h1>12. <a class="reference internal" href="#module-elements" title="elements: Definition of elements for the :class:`~mesh.Mesh` model"><code class="xref py py-mod docutils literal notranslate"><span class="pre">elements</span></code></a> — Definition of elements for the <a class="reference internal" href="mesh.html#mesh.Mesh" title="mesh.Mesh"><code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code></a> model<a class="headerlink" href="#module-elements" title="Permalink to this headline">¶</a></h1>
+<p>This modules provides local numbering schemes of element
+connectivities for <a class="reference internal" href="mesh.html#mesh.Mesh" title="mesh.Mesh"><code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code></a> models. It allows a consistent
+numbering throughout pyFormex.
 When interfacing with other programs, one should be aware
 that conversions may be necessary. Conversions to/from external programs
-should be done by the interface modules.</p>
+are done by the interface modules.</p>
+<p>The module defines the <a class="reference internal" href="#elements.ElementType" title="elements.ElementType"><code class="xref py py-class docutils literal notranslate"><span class="pre">ElementType</span></code></a> class and a whole slew of its
+instances, which are the element types used in pyFormex.
+Here is also the definition of the <a class="reference internal" href="#elements.Elems" title="elements.Elems"><code class="xref py py-class docutils literal notranslate"><span class="pre">Elems</span></code></a> class, which is a
+specialisation of the <a class="reference internal" href="connectivity.html#connectivity.Connectivity" title="connectivity.Connectivity"><code class="xref py py-class docutils literal notranslate"><span class="pre">Connectivity</span></code></a> using an
+ElementType instance as the eltype. The Elems class is one of the basic
+data holders in the <code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code> model.</p>
 <div class="section" id="classes-defined-in-module-elements">
 <h2>12.1. Classes defined in module elements<a class="headerlink" href="#classes-defined-in-module-elements" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="elements.ElementType">
-<em class="property">class </em><code class="descclassname">elements.</code><code class="descname">ElementType</code><a class="reference internal" href="../_modules/elements.html#ElementType"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#elements.ElementType" title="Permalink to this definition">¶</a></dt>
-<dd><p>Base class for element type classes.</p>
-<p>Element type data are stored in a class derived from ElementType.
-The derived element type classes contain only static data. No instances
-of these classes should be created. The base class defines the access
-methods, which are all class methods.</p>
-<p>Derived classes should be created by calling the function
-<code class="xref py py-func docutils literal notranslate"><span class="pre">createElementType()</span></code>.</p>
-<p>Each element is defined by the following attributes:</p>
-<ul class="simple">
-<li><cite>name</cite>: a string. It is capitalized before use, thus all ElementType
-subclasses have a name starting with an uppercase letter. Usually the
-name has a numeric last part, equal to the plexitude of the element.</li>
-<li><cite>doc</cite>: a string with a longer description of the lement type.</li>
-<li><cite>ndim</cite>: int (0..3): the dimensionality of the element:<ul>
+<em class="property">class </em><code class="descclassname">elements.</code><code class="descname">ElementType</code><span class="sig-paren">(</span><em>name</em>, <em>doc</em>, <em>ndim</em>, <em>vertices</em>, <em>edges=None</em>, <em>faces=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/elements.html#ElementType"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#elements.ElementType" title="Permalink to this definition">¶</a></dt>
+<dd><p>Element types for <code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code> models.</p>
+<p>ElementType instances store all data that define a particular geometrical
+entity type and that can not be derived from the plexitude.
+The class is mostly a storage of provided (and sanitized) data.
+All succesfully created elements are stored in the class-owned
+<a class="reference internal" href="#elements.ElementType.register" title="elements.ElementType.register"><code class="xref py py-attr docutils literal notranslate"><span class="pre">register</span></code></a>, from where they can be looked up by their name.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – The name of the element. Case is ignored. It is stored in the
+ElementType instance in capitalized form. The key in the register
+is the name in all lower case. Usually the name has a numeric last
+part equal to the plexitude of the element, but this is not a
+requirement.</li>
+<li><strong>doc</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – A short description of the element.</li>
+<li><strong>ndim</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – <p>The dimensionality (<a class="reference internal" href="../glossary.html#term-level"><span class="xref std std-term">level</span></a>) of the element (0..3):</p>
+<ul>
 <li>0: point</li>
 <li>1: line</li>
 <li>2: surface</li>
 <li>3: volume</li>
 </ul>
 </li>
-<li><cite>vertices</cite>: the natural coordinates of its vertices,</li>
-<li><cite>edges</cite>: a list of edges, each defined by 2 or 3 node numbers,</li>
-<li><cite>faces</cite>: a list of faces, each defined by a list of minimum 3 node
-numbers,</li>
-<li><cite>element</cite>: a list of all node numbers</li>
-<li><cite>drawfaces</cite>: a list of faces to be drawn, if different from faces. This
-is an optional attribute. If defined, it will be used instead of the
-<cite>faces</cite> attribute to draw the element. This can e.g. be used to draw
-approximate representations for higher order elements for which there
-is no correct drawing function.</li>
+<li><strong>vertices</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – The natural coordinates of the nodes (nplex,3). This also defines
+the plexitude (the number of nodes) of the element and the local
+node numbering: range(nplex).
+The vertices of the elements are usually defined in a unit space
+[0,1] in each axis direction.</li>
+<li><strong>edges</strong> (<a class="reference internal" href="#elements.Elems" title="elements.Elems"><code class="xref py py-class docutils literal notranslate"><span class="pre">Elems</span></code></a>) – A connectivity table listing the edges of the element with local
+node numbers. The eltype of the Elems should be an ElementType
+instance of level 1.
+<em>This parameter should be provided if and only if the element is
+of level 2 or 3.</em>
+The edges should be the conceptually correct edges of the element.
+If the element contains edges of different plexitudes, they
+should be specified with the highest plexitude and degenerate
+elements should be used for the lower plexitude edges.</li>
+<li><strong>faces</strong> (<a class="reference internal" href="#elements.Elems" title="elements.Elems"><code class="xref py py-class docutils literal notranslate"><span class="pre">Elems</span></code></a>) – A connectivity table listing the faces of the element with local
+node numbers. The eltype of the Elems should be an ElementType
+instance of level 2.
+<em>This parameter should be provided if and only iff the element is
+of level 3.</em>
+The faces should be the conceptually correct faces of the element.
+If the element contains faces of different plexitudes, they
+should be specified with the highest plexitude and degenerate
+elements should be used for the lower plexitude faces.</li>
+<li><strong>*kargs</strong> (<em>keyword arguments</em>) – Other keyword arguments are stored in the ElementType as is.
+These can also be set after initialization by direct assignment
+to the instance’s attribute. Below are some predefined values
+used by pyFormex.</li>
+<li><strong>reversed</strong> (int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – The order of the nodes for the reversed element. Reversing a line
+element reverses its parametric direction. Reversing a surface element
+reverses the direction of the positive normal. Reversing a volume
+element turns the element inside out (which could possibly be used
+to represent holes in space).</li>
+<li><strong>drawgl2faces</strong> (<a class="reference internal" href="#elements.Elems" title="elements.Elems"><code class="xref py py-class docutils literal notranslate"><span class="pre">Elems</span></code></a>) – A connectivity defining the entities to be used in rendering
+the element. This should only be provided if it the rendered geometry
+should be different from the element itself or from the element
+<code class="docutils literal notranslate"><span class="pre">faces</span></code>. This is used to draw approximate renderings of elements
+for which there is no correct functionality available: linear
+approximations for higher order elements, triangular subdivisions
+for quadrilaterals. Note that although the name suggests <cite>faces</cite>,
+this connectivity can be of any level.</li>
+<li><strong>drawgl2edges</strong> (<a class="reference internal" href="#elements.Elems" title="elements.Elems"><code class="xref py py-class docutils literal notranslate"><span class="pre">Elems</span></code></a>) – A connectivity defining the entities to be used in <cite>wire</cite> rendering
+of the element. This is like <code class="docutils literal notranslate"><span class="pre">drawgl2faces</span></code> but defines the edges
+to be rendered in the wireframe and smoothwire and flatwire
+rendering modes.</li>
+<li><strong>conversions</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.7)"><em>dict</em></a>) – A dict holding the possible strategies for conversion of the element
+to other element types. The key is the target element name, possibly
+extended with an extra string to discriminate between multiple
+strategies leading to the same element. The value is a list of actions
+to undertake to get from the initial element type to the target
+element type. See more details in the section <cite>Element type conversion</cite>
+below.</li>
+<li><strong>extruded</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.7)"><em>dict</em></a>) – A dict with data for how to extrude an element to a higher
+level element. Extrusion increases the level of the element with one,
+by creating 1 or 2 new planes of nodes in a new direction.
+The key in the dict is the degree of the extrusion: 1 or 2. The value
+is a tuple (eltype, nodes), where eltype is the target element type
+(an existing ElementType instance) and nodes is a list of nodes numbers
+as they will appear in the new node planes. If nodes is left out of the
+tuple,  they will be ordered exactly like in the original element.</li>
+<li><strong>degenerate</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.7)"><em>dict</em></a>) – A dict with data for how to replace a degenerate element with
+a reduced element. A degenerate element has one or more coinciding
+nodes. The reduced elements replaces coinciding nodes with a single
+node yielding an element with lower plexitude.
+The keys in the dict are reduced element types. The values are lists
+of coinciding node conditions and matching reduction schemes: see
+the section <strong>Degenerate element reduction</strong> below for more details.</li>
 </ul>
-<p>The vertices of the elements are defined in a unit space [0,1] in each
-axis direction.</p>
-<p>The elements guarantee a fixed local numbering scheme of the vertices.
-One should however not rely on a specific numbering scheme of edges, faces
-or elements.</p>
-<p>For solid elements, it is guaranteed that the vertices of all faces are
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Notes</p>
+<p>The ordering of the <code class="docutils literal notranslate"><span class="pre">vertices</span></code> defines a fixed local numbering
+scheme of the nodes in the element. The ordering of the items in
+<code class="docutils literal notranslate"><span class="pre">edges</span></code> and <code class="docutils literal notranslate"><span class="pre">faces</span></code> attributes specify the local numbering of
+the edges and faces.
+For solid elements, it is guaranteed that the vertices of all faces are
 numbered in a consecutive order spinning positively around the outward
 normal on the face.</p>
+<p>Some of the parameters of an ElementType are instances of <a class="reference internal" href="#elements.Elems" title="elements.Elems"><code class="xref py py-class docutils literal notranslate"><span class="pre">Elems</span></code></a>,
+but Elems instances contain themselves an <a class="reference internal" href="#elements.ElementType" title="elements.ElementType"><code class="xref py py-class docutils literal notranslate"><span class="pre">ElementType</span></code></a> instance.
+Therefore care should be taken not to define circular dependencies.
+If the ElementType instances are created in order of increasing level,
+there is no problem with the <code class="docutils literal notranslate"><span class="pre">edges</span></code> and <code class="docutils literal notranslate"><span class="pre">faces</span></code> parameters, as these
+are of a lower level than the element itself, and will have been defined
+before. For other attributes however this might not always be the case.
+These attributes can then be defined by direct assignment, after the
+needed ElementTypes have been initialized.</p>
+<p><strong>List of elements</strong></p>
 <p>The list of available element types can be found from:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">printElementTypes</span><span class="p">()</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ElementType</span><span class="o">.</span><span class="n">listall</span><span class="p">()</span>
 <span class="go">Available Element Types:</span>
 <span class="go">  0-dimensional elements: [&#39;point&#39;]</span>
 <span class="go">  1-dimensional elements: [&#39;line2&#39;, &#39;line3&#39;, &#39;line4&#39;]</span>
-<span class="go">  2-dimensional elements: [&#39;tri3&#39;, &#39;tri6&#39;, &#39;quad4&#39;, &#39;quad6&#39;, &#39;quad8&#39;, &#39;quad9&#39;, &#39;quad12&#39;]</span>
-<span class="go">  3-dimensional elements: [&#39;tet4&#39;, &#39;tet10&#39;, &#39;tet14&#39;, &#39;tet15&#39;, &#39;wedge6&#39;, &#39;hex8&#39;, &#39;hex16&#39;, &#39;hex20&#39;, &#39;hex27&#39;, &#39;octa&#39;, &#39;icosa&#39;]</span>
+<span class="go">  2-dimensional elements: [&#39;tri3&#39;, &#39;tri6&#39;, &#39;quad4&#39;, &#39;quad6&#39;, &#39;quad8&#39;,         &#39;quad9&#39;, &#39;quad12&#39;]</span>
+<span class="go">  3-dimensional elements: [&#39;tet4&#39;, &#39;tet10&#39;, &#39;tet14&#39;, &#39;tet15&#39;, &#39;wedge6&#39;,         &#39;hex8&#39;, &#39;hex16&#39;, &#39;hex20&#39;, &#39;hex27&#39;, &#39;octa&#39;, &#39;icosa&#39;]</span>
 </pre></div>
 </div>
-<p>Optional attributes:</p>
+<p><strong>Element type conversion</strong></p>
+<p>Element type conversion in pyFormex is a powerful feature to transform
+Mesh type objects. While mostly used to change the element type, there
+are also conversion types that refine the Mesh.</p>
+<p>Available conversion methods are defined in an attribute <cite>conversion</cite>
+of the input element type. This attribute should be a dictionary, where
+the keys are the name of the conversion method and the values describe
+what steps need be taken to achieve this conversion. The method name
+should be the name of the target element, optionally followed by a suffix
+to discriminate between different methods yielding the same target element
+type.
+The suffix should always start with a ‘-‘. The part starting at the ‘-‘ will
+be stripped of to set the final target element name.</p>
+<p>E.g., a ‘line3’ element type is a quadratic line element through three
+points.
+There are two available methods to convert it to ‘line2’ (straight line
+segments betwee two points), named named ‘line2’, resp. ‘line2-2’.
+The first will transform a ‘line3’ element in a single ‘line2’ between
+the two endpoints (i.e. the chord of the quadratic element);
+the second will replace each ‘line3’ with two straight segments: from
+first to central node, and from central node to end node.</p>
+<p>The values in the dictionary are a list of execution steps to be performed
+in the conversion. Each step is a tuple of a single character defining the
+type of the step, and the data needed by this type of step. The steps are
+executed one by one to go from the source element type to the target.</p>
+<p>Currently, the following step types are defined:</p>
+<table border="1" class="docutils">
+<colgroup>
+<col width="24%" />
+<col width="76%" />
+</colgroup>
+<thead valign="bottom">
+<tr class="row-odd"><th class="head">Type</th>
+<th class="head">Data</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr class="row-even"><td>‘s’ (select)</td>
+<td>connectivity list of selected nodes</td>
+</tr>
+<tr class="row-odd"><td>‘a’ (average)</td>
+<td>list of tuples of nodes to be averaged</td>
+</tr>
+<tr class="row-even"><td>‘v’ (via)</td>
+<td>string with name of intermediate element type</td>
+</tr>
+<tr class="row-odd"><td>‘x’ (execute)</td>
+<td>the name of a proper conversion function</td>
+</tr>
+<tr class="row-even"><td>‘r’ (random)</td>
+<td>list of conversion method names</td>
+</tr>
+</tbody>
+</table>
+<p>The operation of these methods is as follows:</p>
 <ul class="simple">
-<li><cite>conversions</cite>: Defines possible strategies for conversion of the element
-to other element types. It is a dictionary with the target element name
-as key, and a list of actions as value. Each action in the list consists
-of a tuple ( action, data ), where action is one of the action identifier
-characters defined below, and data are the data needed for this action.</li>
+<li>‘s’ (select): This is the most common conversion type. It selects a set of
+nodes of the input element, and creates one or more new elements with these
+nodes. The data field is a list of tuples defining for each created element
+which node numbers from the source element should be included. This method
+is typically used to reduce the plexitude of the element.</li>
+<li>‘a’ (average): Creates new nodes, the position of which is computed as
+an average of existing nodes. The data field is a list of tuples with
+the numbers of the nodes that should be averaged for each new node. The
+resulting new nodes are added in order at the end of the existing nodes.
+If this order is not the proper local node numbering, an ‘s’ step should
+follow to put the (old and new) nodes in the proper order.
+This method will usually increase the plexitude of the elements.</li>
+<li>‘v’ (via): The conversion is made via an intermediate element type.
+The initial element type is first converted to this intermediate type
+and the result is then transformed to the target type.</li>
+<li>‘x’ (execute): Calls a function to do the conversion. The function takes
+the input Mesh as argument and returns the converted Mesh. Currently this
+function should be a global function in the mesh module. Its name is
+specified as data in the conversion rule.</li>
+<li>‘r’ (random): Chooses a random method between a list of alternatives.
+The data field is a list of conversion method names defined for the
+same element (and thus inside the same dictionary).
+While this could be considered an amusement (e.g. used in the Carpetry
+example), there are serious applications for this, e.g. when
+transforming a Mesh of squares or rectangles into a Mesh of triangles,
+by adding one diagonal in each element.
+Results with such a Mesh may however be different dependent on the choice
+of diagonal. The converted Mesh has directional preferences, not present
+in the original. The Quad4 to Tri3 conversion therefore has the choice to
+use either ‘up’ or ‘down’ diagonals. But a better choice is often the
+‘random’ method, which will put the diagonals in a random direction, thus
+reducing the effect.</li>
 </ul>
-<p>Conversion actions:</p>
-<ul class="simple">
-<li>‘m’: add new nodes to the element by taking the mean values of existing
-nodes. data is a list of tuples containing the nodes numbers whose
-coorrdinates have to be averaged.</li>
-<li>‘s’: select nodes from the existing ones. data is a list of the node
-numbers to retain in the new element. This can be used to reduce the
-plexitude but also just to reorder the existing nodes.</li>
-<li>‘v’: perform a conversion via an intermediate type. data is the name of
-the intermediate element type. The current element will first be converted
-to the intermediate type, and then conversion from that type to the
-target will be attempted.</li>
-<li>‘r’: randomly choose one of the possible conversions. data is a list of
-element names. This can e.g. be used to select randomly between
-different but equivalent conversion paths.</li>
-</ul>
-<dl class="classmethod">
+<p><strong>Degenerate element reduction</strong></p>
+<p>Each element can have an attribute <code class="xref py py-attr docutils literal notranslate"><span class="pre">degenerate</span></code>, defining some
+rules of how the element can be reduced to a lower plexitude element
+in case it becomes degenerate. An element is said to be degenerate if
+the same node number is used more than once in the connectivity of a
+single element.
+Reduction of degenerate elements is usually only done if the element
+can be reduced to another element of the same level. For example,
+if two node of a quadrilateral element are coinciding, it could be
+replaced with a triangle. Both are level 2 elements.
+When the triangle has two coinciding nodes however, the element is
+normally not reduced to a line (level 1), but rather completely removed
+from the (level 2) model. However, nothing prohibits cross-level reductions.</p>
+<p>The <code class="xref py py-attr docutils literal notranslate"><span class="pre">degenerate</span></code> attribute of an element is a dict where the key
+is a target element and the corresponding value is a list of reduction
+rules. Each rule is a tuple of two items: a set of conditions and
+a node selector to reduce the element.
+The conditions items is itself a tuple of any number of conditions, where
+each condition is a tuple of two node indices. If these nodes are equal,
+the condition is met. If all conditions in a rule are met, the reduction
+rule is applied. The second item in a rule, the node selector, is an index
+specifying the indices of the nodes that should be retained in the new
+(reduced) elements.</p>
+<p>As an example, take the Line3 element, which has 3 nodes defining
+a curved line element. Node 1 is the middle node, and nodes 0 and 2 are
+the end nodes. The element has four ways of being degenerate: nodes 0 and
+1 are the same, nodes 1 and 2 are the same, nodes 0 and 2 are the same,
+and all three nodes are the same. For the first two of them, a reduction
+scheme is defined, reducing the element to a straight line segment (Line2)
+between the two end points:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Line3</span><span class="o">.</span><span class="n">degenerate</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="n">Line2</span><span class="p">:</span> <span class="p">[(((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">)),</span>
+            <span class="p">(((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">)),</span> <span class="p">],</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>In this case each of the reduction rules contains only a single
+condition, but there exist cases where multiple conditions have to
+be net at the same time, which is why the condition (0, 1) is itself
+enclosed in a tuple.
+But what about the other degenerate cases. If both end points coincide,
+it is not clear what to do: reduce to a line segment between the
+coincident end points, or between an end point and the middle.
+Here pyFormex made the choice to not reduce such case and leave the
+degenerate Line3 element. But the user could add a rule to e.g.
+reduce the case to a line segment between end point and middle point:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Line3</span><span class="o">.</span><span class="n">degenerate</span><span class="p">[</span><span class="n">Line2</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">((((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)))</span>
+</pre></div>
+</div>
+<p>Also the case of three coinciding points is left unhandled. But the user
+could reduce such cases to a Point:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Line3</span><span class="o">.</span><span class="n">degenerate</span><span class="p">[</span><span class="n">Point</span><span class="p">]</span> <span class="o">=</span> <span class="p">[(((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="p">))]</span>
+</pre></div>
+</div>
+<p>Here we need two conditions to check that nodes 0, 1 and 2 are equal.
+However, in this case the user probably also wants the third degenerate
+case (nodes 0 and 2 are equal) to be reduced to a Point. So he could
+just use:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Line3</span><span class="o">.</span><span class="n">degenerate</span><span class="p">[</span><span class="n">Point</span><span class="p">]</span> <span class="o">=</span> <span class="p">[(((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="p">))]</span>
+</pre></div>
+</div>
+<dl class="attribute">
+<dt id="elements.ElementType.register">
+<code class="descname">register</code><a class="headerlink" href="#elements.ElementType.register" title="Permalink to this definition">¶</a></dt>
+<dd><p>This is a class attribute collecting all the created ElementType
+instances with their name in lower case as key.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.7)">dict</a></td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="attribute">
+<dt id="elements.ElementType.default">
+<code class="descname">default</code><a class="headerlink" href="#elements.ElementType.default" title="Permalink to this definition">¶</a></dt>
+<dd><p>A class attribute providing the default ElementType for a given
+plexitude.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.7)">dict</a></td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">ElementType</span><span class="o">.</span><span class="n">register</span><span class="o">.</span><span class="n">keys</span><span class="p">()))</span>
+<span class="go">[&#39;point&#39;, &#39;line2&#39;, &#39;line3&#39;, &#39;line4&#39;, &#39;tri3&#39;, &#39;tri6&#39;, &#39;quad4&#39;, &#39;quad6&#39;,</span>
+<span class="go">&#39;quad8&#39;, &#39;quad9&#39;, &#39;quad12&#39;, &#39;tet4&#39;, &#39;tet10&#39;, &#39;tet14&#39;, &#39;tet15&#39;, &#39;wedge6&#39;,</span>
+<span class="go">&#39;hex8&#39;, &#39;hex16&#39;, &#39;hex20&#39;, &#39;hex27&#39;, &#39;octa&#39;, &#39;icosa&#39;]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">ElementType</span><span class="o">.</span><span class="n">default</span><span class="p">)</span>
+<span class="go">{1: Point, 2: Line2, 3: Tri3, 4: Quad4, 6: Wedge6, 8: Hex8}</span>
+</pre></div>
+</div>
+<dl class="method">
 <dt id="elements.ElementType.nplex">
-<em class="property">classmethod </em><code class="descname">nplex</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/elements.html#ElementType.nplex"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#elements.ElementType.nplex" title="Permalink to this definition">¶</a></dt>
+<code class="descname">nplex</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/elements.html#ElementType.nplex"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#elements.ElementType.nplex" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the plexitude of the element</p>
 </dd></dl>
 
-<dl class="classmethod">
+<dl class="method">
 <dt id="elements.ElementType.nvertices">
-<em class="property">classmethod </em><code class="descname">nvertices</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#elements.ElementType.nvertices" title="Permalink to this definition">¶</a></dt>
+<code class="descname">nvertices</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#elements.ElementType.nvertices" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the plexitude of the element</p>
 </dd></dl>
 
-<dl class="classmethod">
+<dl class="method">
 <dt id="elements.ElementType.nnodes">
-<em class="property">classmethod </em><code class="descname">nnodes</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#elements.ElementType.nnodes" title="Permalink to this definition">¶</a></dt>
+<code class="descname">nnodes</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#elements.ElementType.nnodes" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the plexitude of the element</p>
 </dd></dl>
 
-<dl class="classmethod">
+<dl class="method">
+<dt id="elements.ElementType.nedges">
+<code class="descname">nedges</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/elements.html#ElementType.nedges"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#elements.ElementType.nedges" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the number of edges of the element</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="elements.ElementType.nfaces">
+<code class="descname">nfaces</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/elements.html#ElementType.nfaces"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#elements.ElementType.nfaces" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the number of faces of the element</p>
+</dd></dl>
+
+<dl class="method">
 <dt id="elements.ElementType.getEntities">
-<em class="property">classmethod </em><code class="descname">getEntities</code><span class="sig-paren">(</span><em>level</em>, <em>reduce=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/elements.html#ElementType.getEntities"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#elements.ElementType.getEntities" title="Permalink to this definition">¶</a></dt>
+<code class="descname">getEntities</code><span class="sig-paren">(</span><em>level</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/elements.html#ElementType.getEntities"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#elements.ElementType.getEntities" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the type and connectivity table of some element entities.</p>
-<p>The full list of entities with increasing dimensionality  0,1,2,3 is:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="s1">&#39;points&#39;</span><span class="p">,</span> <span class="s1">&#39;edges&#39;</span><span class="p">,</span> <span class="s1">&#39;faces&#39;</span><span class="p">,</span> <span class="s1">&#39;cells&#39;</span> <span class="p">]</span>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>level</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – The <a class="reference internal" href="../glossary.html#term-level"><span class="xref std std-term">level</span></a> of the entities to return. If negative,
+it is a value relative to the level of the caller. If non-negative,
+it specifies the absolute level. Thus, for an ElementType of
+level 3, getEntities(-1) returns the faces, while for a
+level 2 ElementType, it returns the edges.
+In both cases however, getEntities(1) returns the edges.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><a class="reference internal" href="#elements.Elems" title="elements.Elems"><code class="xref py py-class docutils literal notranslate"><span class="pre">Elems</span></code></a> | <code class="xref py py-class docutils literal notranslate"><span class="pre">Connectivity</span></code> – The connectivity table and element type of the entities of
+the specified level. The type is normally Elems.
+If the requested entity level is outside the range 0..ndim,
+an empty Connectivity is returned.</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Tri3</span><span class="o">.</span><span class="n">getEntities</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="go">Elems([[0],</span>
+<span class="go">       [1],</span>
+<span class="go">       [2]], eltype=Point)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Tri3</span><span class="o">.</span><span class="n">getEntities</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="go">Elems([[0, 1],</span>
+<span class="go">       [1, 2],</span>
+<span class="go">       [2, 0]], eltype=Line2)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Tri3</span><span class="o">.</span><span class="n">getEntities</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">Elems([[0, 1, 2]], eltype=Tri3)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Tri3</span><span class="o">.</span><span class="n">getEntities</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="go">Connectivity([], shape=(0, 1))</span>
 </pre></div>
 </div>
-<p>If level is negative, the dimensionality returned is relative
-to the highest dimensionality (.i.e., that of the element).
-If it is positive, it is taken absolute.</p>
-<p>Thus, for a 3D element type, getEntities(-1) returns the faces,
-while for a 2D element type, it returns the edges.
-For both types however, getLowerEntities(+1) returns the edges.</p>
-<p>The return value is a dict where the keys are element types
-and the values are connectivity tables.
-If reduce == False: there will be only one connectivity table
-and it may include degenerate elements.
-If reduce == True, an attempt is made to reduce the degenerate
-elements. The returned dict may then have multiple entries.</p>
-<p>If the requested entity level is outside the range 0..ndim,
-the return value is None.</p>
 </dd></dl>
 
-<dl class="classmethod">
+<dl class="method">
+<dt id="elements.ElementType.getPoints">
+<code class="descname">getPoints</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/elements.html#ElementType.getPoints"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#elements.ElementType.getPoints" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the level 0 entities</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="elements.ElementType.getEdges">
+<code class="descname">getEdges</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/elements.html#ElementType.getEdges"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#elements.ElementType.getEdges" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the level 1 entities</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="elements.ElementType.getFaces">
+<code class="descname">getFaces</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/elements.html#ElementType.getFaces"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#elements.ElementType.getFaces" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the level 2 entities</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="elements.ElementType.getCells">
+<code class="descname">getCells</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/elements.html#ElementType.getCells"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#elements.ElementType.getCells" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the level 3 entities</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="elements.ElementType.getElement">
+<code class="descname">getElement</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/elements.html#ElementType.getElement"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#elements.ElementType.getElement" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the element connectivity: the entity od level self.ndim</p>
+</dd></dl>
+
+<dl class="method">
 <dt id="elements.ElementType.getDrawFaces">
-<em class="property">classmethod </em><code class="descname">getDrawFaces</code><span class="sig-paren">(</span><em>quadratic=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/elements.html#ElementType.getDrawFaces"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#elements.ElementType.getDrawFaces" title="Permalink to this definition">¶</a></dt>
-<dd><p>Returns the local connectivity for drawing the element’s faces</p>
+<code class="descname">getDrawFaces</code><span class="sig-paren">(</span><em>quadratic=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/elements.html#ElementType.getDrawFaces"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#elements.ElementType.getDrawFaces" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the local connectivity for drawing the element’s faces</p>
 </dd></dl>
 
-<dl class="classmethod">
+<dl class="method">
+<dt id="elements.ElementType.getDrawEdges">
+<code class="descname">getDrawEdges</code><span class="sig-paren">(</span><em>quadratic=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/elements.html#ElementType.getDrawEdges"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#elements.ElementType.getDrawEdges" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the local connectivity for drawing the element’s edges</p>
+</dd></dl>
+
+<dl class="method">
 <dt id="elements.ElementType.toMesh">
-<em class="property">classmethod </em><code class="descname">toMesh</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/elements.html#ElementType.toMesh"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#elements.ElementType.toMesh" title="Permalink to this definition">¶</a></dt>
+<code class="descname">toMesh</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/elements.html#ElementType.toMesh"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#elements.ElementType.toMesh" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert the element type to a Mesh.</p>
 <p>Returns a Mesh with a single element of natural size.</p>
 </dd></dl>
 
-<dl class="classmethod">
+<dl class="method">
 <dt id="elements.ElementType.toFormex">
-<em class="property">classmethod </em><code class="descname">toFormex</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/elements.html#ElementType.toFormex"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#elements.ElementType.toFormex" title="Permalink to this definition">¶</a></dt>
+<code class="descname">toFormex</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/elements.html#ElementType.toFormex"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#elements.ElementType.toFormex" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert the element type to a Formex.</p>
 <p>Returns a Formex with a single element of natural size.</p>
 </dd></dl>
 
-<dl class="classmethod">
+<dl class="method">
 <dt id="elements.ElementType.name">
-<em class="property">classmethod </em><code class="descname">name</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/elements.html#ElementType.name"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#elements.ElementType.name" title="Permalink to this definition">¶</a></dt>
+<code class="descname">name</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/elements.html#ElementType.name"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#elements.ElementType.name" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the lowercase name of the element.</p>
 <p>For compatibility, name() returns the lower case version of the
 ElementType’s name. To get the real name, use the attribute
-<cite>__name__</cite> or format the ElementType as a string.</p>
+<cite>_name</cite> or format the ElementType as a string.</p>
 </dd></dl>
 
-<dl class="classmethod">
+<dl class="method">
 <dt id="elements.ElementType.family">
-<em class="property">classmethod </em><code class="descname">family</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/elements.html#ElementType.family"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#elements.ElementType.family" title="Permalink to this definition">¶</a></dt>
+<code class="descname">family</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/elements.html#ElementType.family"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#elements.ElementType.family" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the element family name.</p>
 <p>The element family name is the first part of the name
 that consists only of lower case letter.</p>
 </dd></dl>
 
-</dd></dl>
-
-</div>
-<div class="section" id="functions-defined-in-module-elements">
-<h2>12.2. Functions defined in module elements<a class="headerlink" href="#functions-defined-in-module-elements" title="Permalink to this headline">¶</a></h2>
-<dl class="function">
-<dt id="elements.elementType">
-<code class="descclassname">elements.</code><code class="descname">elementType</code><span class="sig-paren">(</span><em>name=None</em>, <em>nplex=-1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/elements.html#elementType"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#elements.elementType" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the requested element type</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>name</cite>: a string (case ignored) with the name of an element.
-If not specified, or the named element does not exist, the default
-element for the specified plexitude is returned.</li>
-<li><cite>nplex</cite>: plexitude of the element. If specified and no element name
-was given, the default element type for this plexitude is returned.</li>
+<dl class="classmethod">
+<dt id="elements.ElementType.list">
+<em class="property">classmethod </em><code class="descname">list</code><span class="sig-paren">(</span><em>ndim=None</em>, <em>types=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/elements.html#ElementType.list"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#elements.ElementType.list" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return a list of available ElementTypes.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>ndim</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em>, </em><em>optional</em>) – If provided, only return the elements of the specified level.</li>
+<li><strong>types</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, return ElementType instances. The default is to return
+element names.</li>
 </ul>
-<p>Returns a subclass of <a class="reference internal" href="#elements.ElementType" title="elements.ElementType"><code class="xref py py-class docutils literal notranslate"><span class="pre">ElementType</span></code></a>.</p>
-<p>Errors:</p>
-<blockquote>
-<div>If neither <cite>name</cite> nor <cite>nplex</cite> can resolve into an element type,
-an error is raised.</div></blockquote>
-<p class="rubric">Example</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">elementType</span><span class="p">(</span><span class="s1">&#39;tri3&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">()</span>
-<span class="go">&#39;tri3&#39;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">elementType</span><span class="p">(</span><span class="n">nplex</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">()</span>
-<span class="go">&#39;line2&#39;</span>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>list</em> – A list of ElementType names (default) or instances.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ElementType</span><span class="o">.</span><span class="n">list</span><span class="p">()</span>
+<span class="go">[&#39;point&#39;, &#39;line2&#39;, &#39;line3&#39;, &#39;line4&#39;, &#39;tri3&#39;, &#39;tri6&#39;, &#39;quad4&#39;,         &#39;quad6&#39;, &#39;quad8&#39;, &#39;quad9&#39;, &#39;quad12&#39;, &#39;tet4&#39;, &#39;tet10&#39;, &#39;tet14&#39;,         &#39;tet15&#39;, &#39;wedge6&#39;, &#39;hex8&#39;, &#39;hex16&#39;, &#39;hex20&#39;, &#39;hex27&#39;, &#39;octa&#39;, &#39;icosa&#39;]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ElementType</span><span class="o">.</span><span class="n">list</span><span class="p">(</span><span class="n">ndim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="go">[&#39;line2&#39;, &#39;line3&#39;, &#39;line4&#39;]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ElementType</span><span class="o">.</span><span class="n">list</span><span class="p">(</span><span class="n">ndim</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">types</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="go">[Line2, Line3, Line4]</span>
 </pre></div>
 </div>
 </dd></dl>
 
-<dl class="function">
-<dt id="elements.elementTypes">
-<code class="descclassname">elements.</code><code class="descname">elementTypes</code><span class="sig-paren">(</span><em>ndim=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/elements.html#elementTypes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#elements.elementTypes" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the available ElementTypes matching the criteria.</p>
-<p>If a value is specified for ndim, only the elements with the matching
-dimensionality are returned.</p>
-</dd></dl>
-
-<dl class="function">
-<dt id="elements.elementNames">
-<code class="descclassname">elements.</code><code class="descname">elementNames</code><span class="sig-paren">(</span><em>ndim=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/elements.html#elementNames"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#elements.elementNames" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the list of element names matching the criteria</p>
-</dd></dl>
-
-<dl class="function">
-<dt id="elements.printElementTypes">
-<code class="descclassname">elements.</code><code class="descname">printElementTypes</code><span class="sig-paren">(</span><em>lower=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/elements.html#printElementTypes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#elements.printElementTypes" title="Permalink to this definition">¶</a></dt>
+<dl class="classmethod">
+<dt id="elements.ElementType.listall">
+<em class="property">classmethod </em><code class="descname">listall</code><span class="sig-paren">(</span><em>lower=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/elements.html#ElementType.listall"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#elements.ElementType.listall" title="Permalink to this definition">¶</a></dt>
 <dd><p>Print all available element types.</p>
 <p>Prints a list of the names of all available element types,
 grouped by their dimensionality.</p>
+</dd></dl>
+
+<dl class="staticmethod">
+<dt id="elements.ElementType.get">
+<em class="property">static </em><code class="descname">get</code><span class="sig-paren">(</span><em>eltype=None</em>, <em>nplex=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/elements.html#ElementType.get"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#elements.ElementType.get" title="Permalink to this definition">¶</a></dt>
+<dd><p>Find the ElementType matching an element name and/or plexitude.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>eltype</strong> (<a class="reference internal" href="#elements.ElementType" title="elements.ElementType"><code class="xref py py-class docutils literal notranslate"><span class="pre">ElementType</span></code></a> | str | None) – The element type or name. If not provided and <code class="docutils literal notranslate"><span class="pre">nplex</span></code> is provided,
+the default element type for that plexitude will be used, if it exists.
+If a name, it should be the name of one of the existing ElementType
+instances (case insensitive).</li>
+<li><strong>nplex</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – The <a class="reference internal" href="../glossary.html#term-plexitude"><span class="xref std std-term">plexitude</span></a> of the element. If provided and an eltype was
+provided, it should match the eltype plexitude. If no eltype was
+provided, the default element type for this plexitude is returned.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first"><a class="reference internal" href="#elements.ElementType" title="elements.ElementType"><code class="xref py py-class docutils literal notranslate"><span class="pre">ElementType</span></code></a> – The ElementType matching the provided eltype and/or nplex</p>
+</td>
+</tr>
+<tr class="field-odd field"><th class="field-name">Raises:</th><td class="field-body"><p class="first last"><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.7)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a> – If neither <code class="docutils literal notranslate"><span class="pre">name</span></code> nor <code class="docutils literal notranslate"><span class="pre">nplex</span></code> can resolve into an element type.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ElementType</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;tri3&#39;</span><span class="p">)</span>
+<span class="go">Tri3</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ElementType</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">nplex</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">()</span>
+<span class="go">&#39;line2&#39;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ElementType</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;QUAD4&#39;</span><span class="p">)</span>
+<span class="go">Quad4</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="class">
+<dt id="elements.Elems">
+<em class="property">class </em><code class="descclassname">elements.</code><code class="descname">Elems</code><a class="reference internal" href="../_modules/elements.html#Elems"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#elements.Elems" title="Permalink to this definition">¶</a></dt>
+<dd><p>A Connectivity where the eltype is an ElementType subclass.</p>
+<p>This is used to store the connectivity of a <code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code> instance.
+It is also used to store some subitems in the <a class="reference internal" href="#elements.ElementType" title="elements.ElementType"><code class="xref py py-class docutils literal notranslate"><span class="pre">ElementType</span></code></a>.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">C</span> <span class="o">=</span> <span class="n">Elems</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">3</span><span class="p">]],</span><span class="s1">&#39;tri3&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span>
+<span class="go">Elems([[0, 1, 2],</span>
+<span class="go">       [0, 1, 3],</span>
+<span class="go">       [0, 5, 3]], eltype=Tri3)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sel</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">levelSelector</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sel</span>
+<span class="go">Elems([[0, 1],</span>
+<span class="go">       [1, 2],</span>
+<span class="go">       [2, 0]], eltype=Line2)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span><span class="o">.</span><span class="n">selectNodes</span><span class="p">(</span><span class="n">sel</span><span class="p">)</span>
+<span class="go">Elems([[0, 1],</span>
+<span class="go">      [1, 2],</span>
+<span class="go">      [2, 0],</span>
+<span class="go">      [0, 1],</span>
+<span class="go">      [1, 3],</span>
+<span class="go">      [3, 0],</span>
+<span class="go">      [0, 5],</span>
+<span class="go">      [5, 3],</span>
+<span class="go">      [3, 0]], eltype=Line2)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span><span class="o">.</span><span class="n">selectNodes</span><span class="p">(</span><span class="n">Elems</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">]],</span><span class="n">eltype</span><span class="o">=</span><span class="n">Line2</span><span class="p">))</span>
+<span class="go">Elems([[0, 1],</span>
+<span class="go">       [0, 2],</span>
+<span class="go">       [0, 1],</span>
+<span class="go">       [0, 3],</span>
+<span class="go">       [0, 5],</span>
+<span class="go">       [0, 3]], eltype=Line2)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span><span class="o">.</span><span class="n">selectNodes</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">]])</span>
+<span class="go">Connectivity([[0, 1],</span>
+<span class="go">              [0, 2],</span>
+<span class="go">              [0, 1],</span>
+<span class="go">              [0, 3],</span>
+<span class="go">              [0, 5],</span>
+<span class="go">              [0, 3]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">hi</span><span class="p">,</span> <span class="n">lo</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">insertLevel</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">hi</span>
+<span class="go">Connectivity([[0, 1, 2],</span>
+<span class="go">              [0, 3, 4],</span>
+<span class="go">              [5, 6, 4]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">lo</span>
+<span class="go">Elems([[0, 1],</span>
+<span class="go">       [1, 2],</span>
+<span class="go">       [2, 0],</span>
+<span class="go">       [1, 3],</span>
+<span class="go">       [3, 0],</span>
+<span class="go">       [0, 5],</span>
+<span class="go">       [5, 3]], eltype=Line2)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">hi</span><span class="p">,</span> <span class="n">lo</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">insertLevel</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">hi</span>
+<span class="go">Connectivity([[0, 1, 2],</span>
+<span class="go">              [0, 3, 4],</span>
+<span class="go">              [5, 6, 4]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">lo</span>
+<span class="go">Connectivity([[0, 1],</span>
+<span class="go">              [1, 2],</span>
+<span class="go">              [2, 0],</span>
+<span class="go">              [1, 3],</span>
+<span class="go">              [3, 0],</span>
+<span class="go">              [0, 5],</span>
+<span class="go">              [5, 3]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span> <span class="o">=</span> <span class="n">Elems</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">]],</span><span class="s1">&#39;quad4&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">hi</span><span class="p">,</span> <span class="n">lo</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">insertLevel</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">hi</span>
+<span class="go">Connectivity([[0, 1, 2, 2, 2]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">lo</span>
+<span class="go">Connectivity([[0, 1, 2],</span>
+<span class="go">              [1, 2, 3],</span>
+<span class="go">              [0, 1, 1]])</span>
+</pre></div>
+</div>
+<dl class="method">
+<dt id="elements.Elems.levelSelector">
+<code class="descname">levelSelector</code><span class="sig-paren">(</span><em>level</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/elements.html#Elems.levelSelector"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#elements.Elems.levelSelector" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return a selector for lower level entities.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>level</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – An specifying one of the hierarchical levels of element
+entities. See <code class="xref py py-meth docutils literal notranslate"><span class="pre">Element.getEntities()</span></code>.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><a class="reference internal" href="#elements.Elems" title="elements.Elems"><code class="xref py py-class docutils literal notranslate"><span class="pre">Elems</span></code></a> – A new Elems object with shape
+<code class="docutils literal notranslate"><span class="pre">(self.nelems*selector.nelems,selector.nplex)</span></code>.</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="method">
+<dt id="elements.Elems.selectNodes">
+<code class="descname">selectNodes</code><span class="sig-paren">(</span><em>selector</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/elements.html#Elems.selectNodes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#elements.Elems.selectNodes" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return a Connectivity with subsets of the nodes.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>selector</strong> (int | int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – <p>A single int specifies a relative or absolute hierarchical level
+of element entities (See the Element class). A 2-dim int array
+selector is then constructed automatically from
+<code class="docutils literal notranslate"><span class="pre">self.eltype.getEntities(selector)</span></code>.</p>
+<p>Else, it is a 2-dim int array like (often a
+<a class="reference internal" href="connectivity.html#connectivity.Connectivity" title="connectivity.Connectivity"><code class="xref py py-class docutils literal notranslate"><span class="pre">Connectivity</span></code></a> or another <a class="reference internal" href="#elements.Elems" title="elements.Elems"><code class="xref py py-class docutils literal notranslate"><span class="pre">Elems</span></code></a>.
+Each row of <cite>selector</cite> holds a list of the local node numbers that
+should be retained in the new Connectivity table.</p>
+<p>As an example, if the Elems is plex-3 representing triangles,
+a selector [[0,1],[1,2],[2,0]] would extract the edges of the
+triangle. The same would be obtained with <code class="docutils literal notranslate"><span class="pre">selector=-1</span></code> or
+<code class="docutils literal notranslate"><span class="pre">selector=1</span></code>.</p>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><a class="reference internal" href="#elements.Elems" title="elements.Elems"><code class="xref py py-class docutils literal notranslate"><span class="pre">Elems</span></code></a> | <a class="reference internal" href="connectivity.html#connectivity.Connectivity" title="connectivity.Connectivity"><code class="xref py py-class docutils literal notranslate"><span class="pre">Connectivity</span></code></a> – An Elems or Connectivity object with eltype equal to that of the
+selector. This means that if the selector has an eltype that is
+one of the elements defined in <a class="reference internal" href="#module-elements" title="elements: Definition of elements for the :class:`~mesh.Mesh` model"><code class="xref py py-mod docutils literal notranslate"><span class="pre">elements</span></code></a>, the return type
+will be Elems, else Connectivity.
+The shape is <code class="docutils literal notranslate"><span class="pre">(self.nelems*selector.nelems,selector.nplex)</span></code>.
+Duplicate elements created by the selector are retained.</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="method">
+<dt id="elements.Elems.insertLevel">
+<code class="descname">insertLevel</code><span class="sig-paren">(</span><em>selector</em>, <em>permutations='all'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/elements.html#Elems.insertLevel"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#elements.Elems.insertLevel" title="Permalink to this definition">¶</a></dt>
+<dd><p>Insert an extra hierarchical level in a Connectivity table.</p>
+<p>A Connectivity table identifies higher hierarchical entities in
+function of lower ones. This method inserts an extra level in the
+hierarchy.
+For example, if you have volumes defined in function of points,
+you can insert an intermediate level of edges, or faces.
+Each element may generate multiple instances of the intermediate level.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>selector</strong> (int | int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – <p>A single int specifies a relative or absolute hierarchical level
+of element entities (See the Element class). A 2-dim int array
+selector is then constructed automatically from
+<code class="docutils literal notranslate"><span class="pre">self.eltype.getEntities(selector)</span></code>.</p>
+<p>Else, it is a 2-dim int array like (often a
+<a class="reference internal" href="connectivity.html#connectivity.Connectivity" title="connectivity.Connectivity"><code class="xref py py-class docutils literal notranslate"><span class="pre">Connectivity</span></code></a> or another <a class="reference internal" href="#elements.Elems" title="elements.Elems"><code class="xref py py-class docutils literal notranslate"><span class="pre">Elems</span></code></a>.
+Each row of <cite>selector</cite> holds a list of the local node numbers that
+should be retained in the new Connectivity table.</p>
+</li>
+<li><strong>permutations</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – <p>Defines which permutations of the row data are allowed while still
+considering the rows equal. Equal rows in the intermediate level
+are collapsed into single items. Possible values are:</p>
+<ul>
+<li>’none’: no permutations are allowed: rows must match the same date
+at the same positions.</li>
+<li>’roll’: rolling is allowed. Rows that can be transformed into
+each other by rolling are considered equal;</li>
+<li>’all’: any permutation of the same data will be considered an
+equal row. This is the default.</li>
+</ul>
+</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><ul class="simple">
+<li><strong>hi</strong> (<a class="reference internal" href="connectivity.html#connectivity.Connectivity" title="connectivity.Connectivity"><code class="xref py py-class docutils literal notranslate"><span class="pre">Connectivity</span></code></a>) – A Connecivity defining the original elements
+in function of the intermediate level ones.</li>
+<li><strong>lo</strong> (<a class="reference internal" href="#elements.Elems" title="elements.Elems"><code class="xref py py-class docutils literal notranslate"><span class="pre">Elems</span></code></a> | <a class="reference internal" href="connectivity.html#connectivity.Connectivity" title="connectivity.Connectivity"><code class="xref py py-class docutils literal notranslate"><span class="pre">Connectivity</span></code></a>) – An Elems or Connectivity object with eltype equal to that of the
+selector. This means that if the selector has an eltype that is
+one of the elements defined in <a class="reference internal" href="#module-elements" title="elements: Definition of elements for the :class:`~mesh.Mesh` model"><code class="xref py py-mod docutils literal notranslate"><span class="pre">elements</span></code></a>, the return type
+will be Elems, else Connectivity.</li>
+<li><em>The resulting node numbering of the created intermediate entities</em></li>
+<li>(the <cite>lo</cite> return value) respects the numbering order of the original</li>
+<li><em>elements and the applied the selector, but in case of collapsing</em></li>
+<li><em>duplicate rows, it is undefined which of the collapsed sequences is</em></li>
+<li><em>returned.</em></li>
+<li><em>Because the precise order of the data in the collapsed rows is lost,</em></li>
+<li><em>it is in general not possible to restore the exact original table</em></li>
+<li><em>from the two result tables.</em></li>
+<li>See however <a class="reference internal" href="mesh.html#mesh.Mesh.getBorder" title="mesh.Mesh.getBorder"><code class="xref py py-meth docutils literal notranslate"><span class="pre">mesh.Mesh.getBorder()</span></code></a> for an application where an</li>
+<li><em>inverse operation is possible, because the border only contains</em></li>
+<li><em>unique rows.</em></li>
+<li>See also <code class="xref py py-meth docutils literal notranslate"><span class="pre">mesh.Mesh.combine()</span></code>, which is an almost inverse operation</li>
+<li><em>for the general case, if the selector is complete.</em></li>
+<li><em>The resulting rows may however be permutations of the original.</em></li>
+</ul>
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="method">
+<dt id="elements.Elems.reduceDegenerate">
+<code class="descname">reduceDegenerate</code><span class="sig-paren">(</span><em>target=None</em>, <em>return_indices=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/elements.html#Elems.reduceDegenerate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#elements.Elems.reduceDegenerate" title="Permalink to this definition">¶</a></dt>
+<dd><p>Reduce degenerate elements to lower plexitude elements.</p>
+<p>This will try to reduce the degenerate elements of the Elems
+to lower plexitude elements. This is only possible if the ElementType
+has an attribute <code class="xref py py-attr docutils literal notranslate"><span class="pre">degenerate</span></code> containing the proper reduction
+rules.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>target</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a><em>, </em><em>optional</em>) – Target element name. If provided, only reductions to that element
+type are performed. Else, all the target element types for which
+a reduction scheme is available, will be tried.</li>
+<li><strong>return_indices</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, also returns the indices of the elements in the
+input Elems that are contained in each of the parts returned.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><ul class="simple">
+<li><strong>conn</strong> (<em>list of Elems instances</em>) – A list of Elems of which the first one contains the originally
+non-degenerate elements, the next one(s) contain the reduced
+elements (per reduced element type) and the last one contains
+elements that could not be reduced (this may be absent).
+In the following cases a list with only the original is returned:<ul>
+<li>there are no degenerate elements in the Elems;</li>
+<li>the ElementType does not have any reduction scheme defined;</li>
+<li>the ElementType does not have a reduction scheme fot the target.</li>
+</ul>
+</li>
+<li><strong>ind</strong> (<em>list of indices, optional</em>) – Only returned if <code class="docutils literal notranslate"><span class="pre">return_indices</span></code> is True: the indices of the
+elements of <code class="docutils literal notranslate"><span class="pre">self</span></code> contained in each item in <code class="docutils literal notranslate"><span class="pre">conn</span></code>.</li>
+</ul>
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p>If the Elems is part of a <a class="reference internal" href="mesh.html#mesh.Mesh" title="mesh.Mesh"><code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code></a>, you should
+use the <a class="reference internal" href="mesh.html#mesh.Mesh.splitDegenerate" title="mesh.Mesh.splitDegenerate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">mesh.Mesh.splitDegenerate()</span></code></a> method instead, as that
+will preserve the property numbers in the resulting Meshes.</p>
+<p class="last">The returned reduced Elems may still be degenerate for
+their own element type.</p>
+</div>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><a class="reference internal" href="mesh.html#mesh.Mesh.splitDegenerate" title="mesh.Mesh.splitDegenerate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">mesh.Mesh.splitDegenerate()</span></code></a></dt>
+<dd>split mesh in non-degenerate and reduced</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Elems</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">]],</span><span class="n">eltype</span><span class="o">=</span><span class="n">Line3</span><span class="p">)</span><span class="o">.</span><span class="n">reduceDegenerate</span><span class="p">()</span>
+<span class="go">[Elems([[0, 1, 2],</span>
+<span class="go">        [0, 1, 3]], eltype=Line3)]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span> <span class="o">=</span> <span class="n">Elems</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">]],</span><span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;line3&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span><span class="o">.</span><span class="n">reduceDegenerate</span><span class="p">()</span>
+<span class="go">[Elems([[0, 1, 2],</span>
+<span class="go">        [0, 3, 2]], eltype=Line3),         Elems([[0, 1]], eltype=Line2)]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span> <span class="o">=</span> <span class="n">Elems</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">]],</span><span class="n">eltype</span><span class="o">=</span><span class="n">Line3</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span><span class="o">.</span><span class="n">reduceDegenerate</span><span class="p">()</span>
+<span class="go">[Elems([[0, 1, 2],</span>
+<span class="go">        [0, 3, 2]], eltype=Line3),         Elems([[1, 1],</span>
+<span class="go">       [0, 2],</span>
+<span class="go">       [0, 1]], eltype=Line2)]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">conn</span><span class="p">,</span> <span class="n">ind</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">reduceDegenerate</span><span class="p">(</span><span class="n">return_indices</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">conn</span>
+<span class="go">[Elems([[0, 1, 2],</span>
+<span class="go">        [0, 3, 2]], eltype=Line3),</span>
+<span class="go">Elems([[1, 1],</span>
+<span class="go">       [0, 2],</span>
+<span class="go">       [0, 1]], eltype=Line2)]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ind</span>
+<span class="go">[array([0, 2]), array([3, 4, 1])]</span>
+</pre></div>
+</div>
+</dd></dl>
+
 </dd></dl>
 
 </div>
@@ -366,7 +980,7 @@ grouped by their dimensionality.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Apr 19, 2019.
+      Last updated on May 20, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

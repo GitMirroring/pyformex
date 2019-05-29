@@ -35,7 +35,7 @@ from pyformex.gui.draw import _T, _G, _I, Dialog
 from pyformex.opengl.colors import GLcolor
 
 
-def objectDialog(obj=None,unlike='object_'):
+def objectDialog(obj=None, unlike='object_'):
     """Create an interactive object dialog for drawn objects
 
     obj is a single drawn object or a list thereof.
@@ -49,7 +49,7 @@ def objectDialog(obj=None,unlike='object_'):
         actor = field.data
         key = field.text()
         val = field.value()
-        if key in ['objectColor','objectBkColor']:
+        if key in ['objectColor', 'objectBkColor']:
             #print("VALUE %s" % val)
             val = GLcolor(val)
         print("%s: %s = %s" % (actor.name, key, val))
@@ -57,7 +57,7 @@ def objectDialog(obj=None,unlike='object_'):
         pf.canvas.update()
 
     def objectItems(obj):
-        if not isinstance(obj,GeomActor):
+        if not isinstance(obj, GeomActor):
            return []
 
         items = [
@@ -81,21 +81,21 @@ def objectDialog(obj=None,unlike='object_'):
     if obj is None:
         obj = pf.canvas.actors
 
-    if isinstance(obj,GeomActor):
+    if isinstance(obj, GeomActor):
         items = objectItems(obj)
 
-    elif isinstance(obj,list):
+    elif isinstance(obj, list):
         print([type(o) for o in obj])
-        obj = [ o for o in obj if isinstance(o,GeomActor) ]
+        obj = [o for o in obj if isinstance(o, GeomActor)]
         print([o.name for o in obj])
         if unlike:
-            obj = [ o for o in obj if not o.name.startswith(unlike) ]
+            obj = [o for o in obj if not o.name.startswith(unlike)]
         items = [
-            _T(o.name,objectItems(o)) for o in obj
+            _T(o.name, objectItems(o)) for o in obj
             ]
 
     if items:
-        return Dialog(items,caption='Object Render Dialog',modal=False)
+        return Dialog(items, caption='Object Render Dialog', modal=False)
 
 
 # End

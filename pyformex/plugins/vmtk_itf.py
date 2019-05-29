@@ -30,7 +30,7 @@ and http://www.vmtk.org/VmtkScripts/vmtkscripts/
 from __future__ import absolute_import, division, print_function
 from pyformex import zip
 
-from pyformex import software,utils
+from pyformex import software, utils
 software.requireExternal('vmtk')
 
 import pyformex as pf
@@ -60,8 +60,8 @@ def readVmtkCenterlineDat(fn):
    return data, s
 
 
-def centerline(self,seedselector='pickpoint',sourcepoints=[],
-               targetpoints=[],endpoints=False,groupcl=False,capping=False):
+def centerline(self, seedselector='pickpoint', sourcepoints=[],
+               targetpoints=[], endpoints=False, groupcl=False, capping=False):
     """Compute the centerline of a surface.
 
     The centerline is computed using VMTK. This is very well suited for
@@ -97,13 +97,13 @@ def centerline(self,seedselector='pickpoint',sourcepoints=[],
     the branching). Every key contains a list of the attributes arrays grouped per centerline.
     """
     from pyformex.plugins.curve import PolyLine
-    from pyformex.plugins.vtk_itf import readVTKObject,writeVTP
+    from pyformex.plugins.vtk_itf import readVTKObject, writeVTP
 
     tmp1 = utils.TempFile(suffix='.vtp').name
     tmp2 = utils.TempFile(suffix='.vtp').name
 
     print("Writing temp files %s"%tmp1)
-    writeVTP(tmp1,self)
+    writeVTP(tmp1, self)
 
     print("Computing centerline using VMTK")
     cmds = []
@@ -113,7 +113,7 @@ def centerline(self,seedselector='pickpoint',sourcepoints=[],
 
     cmd = 'vmtk vmtkcenterlines -seedselector %s -ifile %s -ofile %s'%(seedselector, tmp1, tmp2)
 
-    if seedselector in ['pointlist', 'idlist','profileidlist']:
+    if seedselector in ['pointlist', 'idlist', 'profileidlist']:
         if not(len(sourcepoints)):
             raise ValueError('sourcepoints cannot be an empty list when using seedselector= \'%s\''%seedselector)
         if not(len(targetpoints)) and seedselector not in ['profileidlist']:
@@ -122,12 +122,12 @@ def centerline(self,seedselector='pickpoint',sourcepoints=[],
             fmt=' %f'
             sourcepoints=asarray(sourcepoints).ravel()
             targetpoints=asarray(targetpoints).ravel()
-        if seedselector in ['idlist','profileidlist']:
+        if seedselector in ['idlist', 'profileidlist']:
             fmt=' %i'
 
         if seedselector in ['pointlist']:
             seedtype = 'points'
-        if seedselector in ['idlist','profileidlist']:
+        if seedselector in ['idlist', 'profileidlist']:
             seedtype = 'ids'
 
         cmd += ' -source%s'%seedtype
@@ -154,21 +154,21 @@ def centerline(self,seedselector='pickpoint',sourcepoints=[],
             print("An error occurred during the centerline computing\n %s"%P.out)
             return None
 
-    datatmp = readVTKObject(tmp2,samePlex=0)
+    datatmp = readVTKObject(tmp2, samePlex=0)
 
     os.remove(tmp1)
     os.remove(tmp2)
 
     cls = []
     data = {}
-    for icl,clids in enumerate(datatmp[0][3]):
+    for icl, clids in enumerate(datatmp[0][3]):
         cls.append(PolyLine(datatmp[0][0][clids]))
         for k in datatmp[3]:
-            if not(icl): #initialize the array per every attribute
+            if not(icl):  # initialize the array per every attribute
                 data[k] = []
             data[k].append(datatmp[3][k][clids])
 
-    return cls,data
+    return cls, data
 
 
 def distance2centerlines(S):
@@ -182,7 +182,7 @@ def distance2centerlines(S):
     S.write(tmp, 'vtp')
 
     cmd = "vmtk vmtksurfacereader -ifile %s --pipe vmtkcenterlines -endpoints 1  -seedselector profileidlist -sourceids 0\
-    --pipe vmtkdistancetocenterlines -useradius 1 -ofile %s "%(tmp,tmp1)
+    --pipe vmtkdistancetocenterlines -useradius 1 -ofile %s "%(tmp, tmp1)
 
     P = utils.command(cmd)
 
@@ -203,8 +203,8 @@ def distance2centerlines(S):
     return cdist
 
 
-def remesh(self,elementsizemode='edgelength',edgelength=None,
-           area=None, areaarray=None, aspectratio=None, excludeprop=None, includeprop=None, preserveboundary=False, conformal='border',options=''):
+def remesh(self, elementsizemode='edgelength', edgelength=None,
+           area=None, areaarray=None, aspectratio=None, excludeprop=None, includeprop=None, preserveboundary=False, conformal='border', options=''):
     """Remesh a TriSurface.
 
     Returns the remeshed TriSurface. If the TriSurface has property numbers
@@ -230,17 +230,17 @@ def remesh(self,elementsizemode='edgelength',edgelength=None,
       If there is a border (ie. the surface is open) conformal=`border`
       preserves the border line (both points and connectivity); conformal=`regionsborder`
       preserves both border line and lines between regions with different property numbers.
-    
+
     Detected BUGS:
-    
+
     - preserveboundary = True
-    
+
         With VMTK 1.3 and VTK6 there is a bug: if surface has a boundary (is not closed) and you want preserveboundary=False you can an error:
         python: /build/vtk6-E5SYwm/vtk6-6.3.0+dfsg1/Common/Core/vtkDataArrayTemplate.h:191: T vtkDataArrayTemplate<T>::GetValue(vtkIdType) [with T = int; vtkIdType = long long int]: Assertion `id >= 0 && id < this->Size' failed.
         Aborted
-    
+
         As a workaround, you can
-        - either close the surface (so there is no boundary, and preserveboundary will be ignored) 
+        - either close the surface (so there is no boundary, and preserveboundary will be ignored)
         - or add some extensions (with different property number) to the borders and use preserveboundary=True
         After remeshing you can clip the added parts using their property number.
     """
@@ -256,7 +256,7 @@ def remesh(self,elementsizemode='edgelength',edgelength=None,
             excludeprop = ps[~mask]
     if conformal == 'border' or conformal == 'regionsborder':
         if elementsizemode=='areaarray':
-            raise ValueError('conformal (regions)border and areaarray cannot be used together (yet)!')#conformalBorder alters the node list. Afterwards, the nodes do not correspond with pointdata.
+            raise ValueError('conformal (regions)border and areaarray cannot be used together (yet)!')  # conformalBorder alters the node list. Afterwards, the nodes do not correspond with pointdata.
         if self.isClosedManifold()==False:
             if conformal == 'regionsborder':
                 if self.propSet() is not None:
@@ -264,9 +264,9 @@ def remesh(self,elementsizemode='edgelength',edgelength=None,
                         return TriSurface.concatenate([remesh(s2, elementsizemode=elementsizemode, edgelength=edgelength,
                         area=area, areaarray=None, aspectratio=aspectratio,
                         excludeprop=excludeprop, preserveboundary=preserveboundary, conformal='border') for s2 in self.splitProp()])
-            added =TriSurface(self.getBorderMesh().convert('line3').setType('tri3'))
-            s1 = self+added.setProp(-1)+added.setProp(-2)#add triangles on the border
-            s1 = s1.fuse().compact().renumber()#this would mix up the areaarray!!
+            added =TriSurface(self.getBorderMesh().convert('line3').setEltype('tri3'))
+            s1 = self+added.setProp(-1)+added.setProp(-2)  # add triangles on the border
+            s1 = s1.fuse().compact().renumber()  # this would mix up the areaarray!!
             excludeprop1 = array([-1, -2])
             if excludeprop is not None:
                 excludeprop1 = append(excludeprop1, asarray(excludeprop).reshape(-1))
@@ -323,7 +323,7 @@ def remesh(self,elementsizemode='edgelength',edgelength=None,
     os.remove(tmp1)
     return S
 
-@utils.deprecated_by('vmtk_itf.vmtkDistanceOfSurface','vtk_itf.distance')
+@utils.deprecated_by('vmtk_itf.vmtkDistanceOfSurface', 'vtk_itf.distance')
 def vmtkDistanceOfSurface(self, S, tryfixsign=True):
     """Find the distances of TriSurface S to the TriSurface self.
 
@@ -367,12 +367,12 @@ def vmtkDistanceOfSurface(self, S, tryfixsign=True):
         notFound = cellids==-1
         if sum(notFound)>0:
             print ("%d (of %d) points have not been found inside any cell. Check tolerance of findElemContainingPoint"%(sum(notFound), S.ncoords()))
-        nc = self.areaNormals()[1][cellids]#normals of cellids
+        nc = self.areaNormals()[1][cellids]  # normals of cellids
         sdist1 = sign(dotpr(nc, vdist))*abs(sdist)
         sdist[~notFound] = sdist1[~notFound]
     return vdist, sdist
 
-@utils.deprecated_by('vmtk_itf.vmtkDistanceOfPoints','vtk_itf.distance')
+@utils.deprecated_by('vmtk_itf.vmtkDistanceOfPoints', 'vtk_itf.distance')
 def vmtkDistanceOfPoints(self, X, tryfixsign=True, nproc=1):
     """Find the distances of points X to the TriSurface self.
 
@@ -399,7 +399,7 @@ def vmtkDistanceOfPoints(self, X, tryfixsign=True, nproc=1):
         vdist, sdist = list(zip(*ind))
         return concatenate(vdist), concatenate(sdist)
 
-@utils.deprecated_by('vmtk_itf.vmtkDistancePointsToSegments','vtk_itf.distance')
+@utils.deprecated_by('vmtk_itf.vmtkDistancePointsToSegments', 'vtk_itf.distance')
 def vmtkDistancePointsToSegments(X, L, atol=1.e-4):
     """Find the shortest distances from points X to segments L.
 
@@ -417,7 +417,7 @@ def vmtkDistancePointsToSegments(X, L, atol=1.e-4):
     L0, L1 = Lf[:, 0], Lf[:, 1]
     perp = anyPerpendicularVector(L1-L0)
     L2=0.5*(L0+L1) + normalize(perp)*atol
-    SL=TriSurface(concatenate([L0,L1,L2], axis=1).reshape(-1, 3, 3))#NB they should not be fully degenerate otherwise VMTK will not consider them!
+    SL=TriSurface(concatenate([L0, L1, L2], axis=1).reshape(-1, 3, 3))  # NB they should not be fully degenerate otherwise VMTK will not consider them!
     vdist, dist = vmtkDistanceOfSurface(SL, SX, tryfixsign=False)
     return vdist, abs(dist)
 

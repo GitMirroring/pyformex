@@ -40,26 +40,26 @@ def main():
     clear()
     linewidth(2)
     flatwire()
-    setDrawOptions({'bbox':'auto'})
+    setDrawOptions({'bbox': 'auto'})
 
     # A tapered grid of points
     F = Formex([0.]).replic2(10, 5, taper=-1)
     draw(F)
 
     # Split in parts by testing y-position; note use of implicit loop!
-    G = [ F.clip(F.test(dir=1, min=i-0.5, max=i+0.5)) for i in range(5) ]
-    print([ Gi.nelems() for Gi in G ])
+    G = [F.clip(F.test(dir=1, min=i-0.5, max=i+0.5)) for i in range(5)]
+    print([Gi.nelems() for Gi in G])
 
     def annot(char):
-        [ drawText("%s%s"%(char, i), G[i][0, 0]+[-0.5, 0., 0.]) for i, Gi in enumerate(G) ]
+        [drawText("%s%s"%(char, i), G[i][0, 0]+[-0.5, 0., 0.]) for i, Gi in enumerate(G)]
 
     # Apply a general mapping function : x,y,x -> [ newx, newy, newz ]
-    G = [ Gi.map(lambda x, y, z:[x, y+0.01*float(i+1)**1.5*x**2, z]) for i, Gi in enumerate(G) ]
+    G = [Gi.map(lambda x, y, z:[x, y+0.01*float(i+1)**1.5*x**2, z]) for i, Gi in enumerate(G)]
     clear()
     draw(G)
     annot('G')
 
-    setDrawOptions({'bbox':'last'})
+    setDrawOptions({'bbox': 'last'})
 
     # Connect G0 with G1
     H1 = connect([G[0], G[1]])
@@ -78,15 +78,15 @@ def main():
     draw(G)
     annot('G')
     # Connect Gi[j] with Gi[j+1] to create horizontals
-    K1 = [ connect([i, i], bias=[0, 1]) for i in G ]
+    K1 = [connect([i, i], bias=[0, 1]) for i in G]
     draw(K1, color=blue)
 
     # Connect Gi[j] with Gi+1[j] to create verticals
-    K2 = [ connect([i, j]) for i, j in zip(G[:-1], G[1:]) ]
+    K2 = [connect([i, j]) for i, j in zip(G[:-1], G[1:])]
     draw(K2, color=red)
 
     # Connect Gi[j+1] with Gi+1[j] to create diagonals
-    K3 = [ connect([i, j], bias=[1, 0]) for i, j in zip(G[:-1], G[1:]) ]
+    K3 = [connect([i, j], bias=[1, 0]) for i, j in zip(G[:-1], G[1:])]
     draw(K3, color=green)
 
     # Create triangles
@@ -94,31 +94,31 @@ def main():
     draw(G)
     annot('G')
 
-    L1 = [ connect([i, i, j], bias=[0, 1, 0]) for i, j in zip(G[:-1], G[1:]) ]
+    L1 = [connect([i, i, j], bias=[0, 1, 0]) for i, j in zip(G[:-1], G[1:])]
     draw(L1, color=red)
-    L2 = [ connect([i, j, j], bias=[1, 0, 1]) for i, j in zip(G[:-1], G[1:]) ]
+    L2 = [connect([i, j, j], bias=[1, 0, 1]) for i, j in zip(G[:-1], G[1:])]
     draw(L2, color=green)
 
     # Connecting multiplex Formices using bias
     clear()
     annot('K')
     draw(K1)
-    L1 = [ connect([i, i, j], bias=[0, 1, 0]) for i, j in zip(K1[:-1], K1[1:]) ]
+    L1 = [connect([i, i, j], bias=[0, 1, 0]) for i, j in zip(K1[:-1], K1[1:])]
     draw(L1, color=red)
-    L2 = [ connect([i, j, j], bias=[1, 0, 1]) for i, j in zip(K1[:-1], K1[1:]) ]
+    L2 = [connect([i, j, j], bias=[1, 0, 1]) for i, j in zip(K1[:-1], K1[1:])]
     draw(L2, color=green)
 
     # Connecting multiplex Formices using nodid
     clear()
     draw(K1)
     annot('K')
-    L1 = [ connect([i, i, j], nodid=[0, 1, 0]) for i, j in zip(K1[:-1], K1[1:]) ]
+    L1 = [connect([i, i, j], nodid=[0, 1, 0]) for i, j in zip(K1[:-1], K1[1:])]
     draw(L1, color=red)
-    L2 = [ connect([i, j, j], nodid=[1, 0, 1]) for i, j in zip(K1[:-1], K1[1:]) ]
+    L2 = [connect([i, j, j], nodid=[1, 0, 1]) for i, j in zip(K1[:-1], K1[1:])]
     draw(L2, color=green)
 
     # Add the missing end triangles
-    L3 = [ connect([i, i, j], nodid=[0, 1, 1], bias=[i.nelems()-1, i.nelems()-1, j.nelems()-1])  for i, j in zip(K1[:-1], K1[1:]) ]
+    L3 = [connect([i, i, j], nodid=[0, 1, 1], bias=[i.nelems()-1, i.nelems()-1, j.nelems()-1])  for i, j in zip(K1[:-1], K1[1:])]
     draw(L3, color=magenta)
 
     # Collect all triangles in a single Formex
@@ -141,8 +141,8 @@ def main():
     clear()
     draw(S)
     print("Total surface area: %s" % S.area())
-    export({'surface-1':S})
-    setDrawOptions({'bbox':'auto'})
+    export({'surface-1': S})
+    setDrawOptions({'bbox': 'auto'})
 
 
 def run():

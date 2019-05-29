@@ -41,7 +41,7 @@ from pyformex.plugins.nurbs import *
 from collections import OrderedDict
 
 
-def drawCurve(dset,closed,nseg,chordal,method,coarsen,tol,maxlen,refine,numbers):
+def drawCurve(dset, closed, nseg, chordal, method, coarsen, tol, maxlen, refine, numbers):
     global S
     P = dataset[dset]
     S = BezierSpline(P, closed=closed)
@@ -49,20 +49,20 @@ def drawCurve(dset,closed,nseg,chordal,method,coarsen,tol,maxlen,refine,numbers)
     if method == 'chordal':
         nseg = None
 
-    PL = S.approx(nseg=nseg,chordal=chordal,equidistant=method=='equidistant')
+    PL = S.approx(nseg=nseg, chordal=chordal, equidistant=method=='equidistant')
     draw(PL, color=red)
     draw(PL.pointsOn(), color=black)
     if numbers:
         drawNumbers(PL.pointsOn(), color=black)
 
     if coarsen:
-        PC = PL.coarsen(tol,maxlen)
-        print("Coarsened from %s to %s points" % (PL.npoints(),PC.npoints()))
+        PC = PL.coarsen(tol, maxlen)
+        print("Coarsened from %s to %s points" % (PL.npoints(), PC.npoints()))
         if refine:
             print(PC)
             PC = PC.refine(maxlen)
             print(PC)
-        draw(PC,color=blue)
+        draw(PC, color=blue)
         draw(PC.pointsOn(), color=blue, marksize=10)
 
 
@@ -85,7 +85,7 @@ dataset = [
 _items = [
     _I('DataSet', '0', choices=[str(i) for i in range(len(dataset))]),
     _I('Closed', False),
-    _I('Method', choices=['chordal','parametric','equidistant'],text='Approximation Method'),
+    _I('Method', choices=['chordal', 'parametric', 'equidistant'], text='Approximation Method'),
     _I('Chordal', 0.01),
     _I('Nseg', 4),
     _G('Coarsen', [
@@ -107,7 +107,7 @@ _enablers = [
 
 
 clear()
-setDrawOptions({'bbox':'auto','view':'front'})
+setDrawOptions({'bbox': 'auto', 'view': 'front'})
 linewidth(2)
 flat()
 
@@ -136,12 +136,12 @@ def show():
     globals().update(res)
     if not UseMaxlen:
         Maxlen = None
-    export({'_Curves_data_':res})
+    export({'_Curves_data_': res})
     if Clear:
         clear()
-    setDrawOptions({'bbox':'auto'})
-    drawCurve(int(DataSet), Closed, Nseg, Chordal, Method, Coarsen,Tol,Maxlen,Refine,ShowNumbers)
-    setDrawOptions({'bbox':None})
+    setDrawOptions({'bbox': 'auto'})
+    drawCurve(int(DataSet), Closed, Nseg, Chordal, Method, Coarsen, Tol, Maxlen, Refine, ShowNumbers)
+    setDrawOptions({'bbox': None})
 
 
 def timeOut():

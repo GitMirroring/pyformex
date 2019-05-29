@@ -213,16 +213,16 @@ class Path(str):
         """
         Create a new Path instance
         """
-        if len(args) == 1 and isinstance(args[0],Path):
+        if len(args) == 1 and isinstance(args[0], Path):
             return args[0]
-        return str.__new__(self,os.path.normpath(os.path.join(*args)))
+        return str.__new__(self, os.path.normpath(os.path.join(*args)))
 
 
     def __truediv__(self, component):
         """
         Defines / operator for joining path components
         """
-        return Path(os.path.join(self,component))
+        return Path(os.path.join(self, component))
 
     # We do not define __rtruediv__: use Path('...') / instead
 
@@ -242,7 +242,7 @@ class Path(str):
         """
         String representation of a path
         """
-        return ''.join(["Path('",self,"')"])
+        return ''.join(["Path('", self, "')"])
 
 
     @property
@@ -271,13 +271,13 @@ class Path(str):
         parts = []
         p = os.path.normpath(self)
         while True:
-            head,tail = os.path.split(p)
+            head, tail = os.path.split(p)
             if tail:
-                parts.insert(0,tail)
+                parts.insert(0, tail)
             if head == '':
                 break
             if head[-1] == '/':
-                parts.insert(0,head)
+                parts.insert(0, head)
                 break
             p = head
         return tuple(parts)
@@ -293,7 +293,7 @@ class Path(str):
         tuple of Path
             The subsequent parent directories of the Path
         """
-        parents = [ self.parent ]
+        parents = [self.parent]
         while parents[-1] != '/' and parents[-1] != '.':
             parents.append(parents[-1].parent)
         return tuple(parents)
@@ -339,7 +339,7 @@ class Path(str):
         >>> Path('aA.bB').stem
         'aA'
         """
-        stem,ext = os.path.splitext(self.name)
+        stem, ext = os.path.splitext(self.name)
         if ext == '.':
             stem += ext
         return stem
@@ -457,7 +457,7 @@ class Path(str):
         return os.path.isabs(self)
 
 
-    def with_name(self,name):
+    def with_name(self, name):
         """
         Return a new Path with the filename changed.
 
@@ -479,7 +479,7 @@ class Path(str):
         return self.parent / name
 
 
-    def with_suffix(self,suffix):
+    def with_suffix(self, suffix):
         """
         Return a new Path with the suffix changed.
 
@@ -584,7 +584,7 @@ class Path(str):
         return 'file://' + self.expanduser().resolve()
 
 
-    def samefile(self,other_file):
+    def samefile(self, other_file):
         """
         Test whether two pathnames reference the same actual file
 
@@ -603,10 +603,10 @@ class Path(str):
         >>> Path.home().samefile(Path('~').expanduser())
         True
         """
-        return os.path.samefile(self,other_file)
+        return os.path.samefile(self, other_file)
 
 
-    def commonprefix(self,*other):
+    def commonprefix(self, *other):
         """
         Return the longest common leading part in a list of paths.
 
@@ -635,8 +635,8 @@ class Path(str):
 
 
     if PY2:
-        def commonpath(self,other,*args):
-            common = self.commonprefix(self,other,*args)
+        def commonpath(self, other, *args):
+            common = self.commonprefix(self, other, *args)
             cparts = common.parts
             sparts = self.parts
             last = len(cparts) - 1
@@ -645,7 +645,7 @@ class Path(str):
             else:
                 return Path(*cparts[:-1])
     else:
-        def commonpath(self,*other):
+        def commonpath(self, *other):
             """
             Return the longest common sub-path in a list of paths.
 
@@ -668,7 +668,7 @@ class Path(str):
             return Path(os.path.commonpath([self]+list(other)))
 
 
-    def joinpath(self,*other):
+    def joinpath(self, *other):
         """
         Join two or more path components.
 
@@ -690,10 +690,10 @@ class Path(str):
         >>> p1 == p2
         True
         """
-        return Path(os.path.join(self,*other))
+        return Path(os.path.join(self, *other))
 
 
-    def relative_to(self,other):
+    def relative_to(self, other):
         """
         Return a relative path version of a path.
 
@@ -724,7 +724,7 @@ class Path(str):
         return Path(os.path.relpath(self, start=other))
 
 
-    def mkdir(self,mode=0o775, parents=False, exist_ok=False):
+    def mkdir(self, mode=0o775, parents=False, exist_ok=False):
         """
         Create a directory.
 
@@ -774,7 +774,7 @@ class Path(str):
             self.unlink()
 
 
-    def removeTree(self,top=True):
+    def removeTree(self, top=True):
         """
         Recursively delete a directory tree.
 
@@ -790,7 +790,7 @@ class Path(str):
             self.mkdir(exist_ok=True)
 
 
-    def move(self,dst):
+    def move(self, dst):
         """
         Rename or move a file or directory
 
@@ -810,11 +810,11 @@ class Path(str):
         accross file system boundaries may not work. If the destination
         is an existing file, it will be overwritten.
         """
-        os.replace(self,dst)
+        os.replace(self, dst)
         return Path(dst)
 
 
-    def copy(self,dst):
+    def copy(self, dst):
         """
         Copy the file under another name.
 
@@ -823,10 +823,10 @@ class Path(str):
         dst: :term:`path_like`
             Destination path.
         """
-        return Path(shutil.copy(self,dst))
+        return Path(shutil.copy(self, dst))
 
 
-    def symlink(self,dst):
+    def symlink(self, dst):
         """
         Create a symlink for this Path.
 
@@ -836,13 +836,13 @@ class Path(str):
             Path of the symlink, which will point to self if succesfully
             created.
         """
-        os.symlink(self,dst)
+        os.symlink(self, dst)
         return Path(dst)
 
 
     def touch(self):
         """
-        Create an empty file or update the file's timestamp.
+        Create an empty file or update an existing file's timestamp.
 
         If the file does not exist, it is create as an empty file.
         If the file exists, it remains unchanged but its time of last
@@ -851,7 +851,17 @@ class Path(str):
         self.open('a').close()
 
 
-    def chmod(self,mode):
+    def truncate(self):
+        """
+        Create an empty file or truncate an existing file.
+
+        If the file does not exist, it is create as an empty file.
+        If the file exists, its contents is erased.
+        """
+        self.open('w').close()
+
+
+    def chmod(self, mode):
         """
         Change the access permissions of a file.
 
@@ -864,7 +874,7 @@ class Path(str):
             for directories. If you want to deny all access for others,
             the values are 0o660 and 0o770 respectively.
         """
-        return os.chmod(self,mode)
+        return os.chmod(self, mode)
 
 
     def stat(self):
@@ -917,8 +927,8 @@ class Path(str):
 
     if PY2:
 
-        def open(self,mode='r', buffering=-1):
-            return open(self,mode,buffering)
+        def open(self, mode='r', buffering=-1):
+            return open(self, mode, buffering)
 
 
         def read_text(self):
@@ -941,7 +951,7 @@ class Path(str):
     else:
 
 
-        def open(self,mode='r', buffering=-1, encoding=None, errors=None):
+        def open(self, mode='r', buffering=-1, encoding=None, errors=None):
             """
             Open the file pointed to by the Path.
 
@@ -1106,11 +1116,12 @@ class Path(str):
         [Path('pyformex/gui/qtutils.py')]
         """
         import glob
-        return sorted([Path(i) for i in glob.glob(self,recursive=recursive)])
+        return sorted([Path(i) for i in glob.glob(self, recursive=recursive)])
 
 
-    def listTree(self,listdirs=False,topdown=True,sorted=False,excludedirs=[],
-                 excludefiles=[],includedirs=[],includefiles=[],symlinks=True):
+    def listTree(self, listdirs=False, topdown=True, sorted=False,
+                 excludedirs=[], excludefiles=[],
+                 includedirs=[], includefiles=[], symlinks=True):
         """
         List recursively all files matching some regular expressions.
 
@@ -1164,7 +1175,7 @@ class Path(str):
         handling.
 
         """
-        force_list = lambda s: (s,) if isinstance(s,(str,unicode,bytes)) else s
+        force_list = lambda s: (s,) if isinstance(s, (str, unicode, bytes)) else s
         excludedirs = force_list(excludedirs)
         includedirs = force_list(includedirs)
         excludefiles = force_list(excludefiles)
@@ -1177,24 +1188,24 @@ class Path(str):
                 dirs.sort()
                 files.sort()
             if excludedirs:
-                remove = [ d for d in dirs if matchAny(d, *excludedirs) ]
+                remove = [d for d in dirs if matchAny(d, *excludedirs)]
                 for d in remove:
                     dirs.remove(d)
             if includedirs:
-                remove = [ d for d in dirs if not matchAny(d, *includedirs) ]
+                remove = [d for d in dirs if not matchAny(d, *includedirs)]
                 for d in remove:
                     dirs.remove(d)
             if listdirs and topdown:
                 filelist.append(root)
             if excludefiles:
-                files = [ f for f in files if not matchAny(f, *excludefiles) ]
+                files = [f for f in files if not matchAny(f, *excludefiles)]
             if includefiles:
-                files = [ f for f in files if matchAny(f, *includefiles) ]
-            filelist.extend([ root/f for f in files])
+                files = [f for f in files if matchAny(f, *includefiles)]
+            filelist.extend([root/f for f in files])
             if listdirs and not topdown:
                 filelist.append(root)
         if not symlinks:
-            filelist = [ f for f in filelist if not os.path.islink(f) ]
+            filelist = [f for f in filelist if not os.path.islink(f)]
         return filelist
 
 
@@ -1333,7 +1344,7 @@ def matchAny(target, *regexps):
     False
     """
     for r in regexps:
-        if re.match(r,target):
+        if re.match(r, target):
             return True
     return False
 

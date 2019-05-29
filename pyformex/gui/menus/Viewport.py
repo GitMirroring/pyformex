@@ -56,33 +56,33 @@ def setTriade():
 
 def setGrid():
     canvasgrid_settings = dict([
-        (k,pf.cfg['canvasgrid/'+k]) for k in ['showgrid','spacing','size',
-                'linewidth','color','twocolor','color2','ontop']])
-    res = draw.askItems(store=canvasgrid_settings,items=[
-        _I('showgrid',True, text='Show grid'),
+        (k, pf.cfg['canvasgrid/'+k]) for k in ['showgrid', 'spacing', 'size',
+                'linewidth', 'color', 'twocolor', 'color2', 'ontop']])
+    res = draw.askItems(store=canvasgrid_settings, items=[
+        _I('showgrid', True, text='Show grid'),
         _I('spacing', text='Distance between grid lines'),
         _I('size', text='Total grid size (0=canvas size)'),
-        _I('linewidth',text='Line width'),
-        _I('color', itemtype='color',text='Line color'),
+        _I('linewidth', text='Line width'),
+        _I('color', itemtype='color', text='Line color'),
         _I('twocolor',),
-        _I('color2', itemtype='color',text='Second line color'),
+        _I('color2', itemtype='color', text='Second line color'),
         _I('ontop', ),
         _I('_save_', False, text='Save as my defaults'),
-        ],enablers=[
-            ('twocolor',True,'color2')
+        ], enablers=[
+            ('twocolor', True, 'color2')
         ])
     if res:
         if res['twocolor']:
-            color = (res['color'],res['color2'])
+            color = (res['color'], res['color2'])
         else:
             color = res['color']
         s = res['size'] if res['size'] >= 1 else None
         if res['showgrid']:
-            draw.setGrid(on=res['showgrid'],d=res['spacing'],s=s,linewidth=res['linewidth'],ontop=res['ontop'],color=color,lighting=False)
+            draw.setGrid(on=res['showgrid'], d=res['spacing'], s=s, linewidth=res['linewidth'], ontop=res['ontop'], color=color, lighting=False)
         save = res['_save_']
         del res['showgrid']
         del res['_save_']
-        res = utils.prefixDict(res,prefix='canvasgrid/')
+        res = utils.prefixDict(res, prefix='canvasgrid/')
         res['_save_'] = save
         print(res)
         updateSettings(res)
@@ -151,10 +151,10 @@ def setBackground(mode, color1, color2, color3, color4, showimage, image, _save_
     pf.canvas.update()
     if _save_:
         updateSettings({
-            'canvas/bgmode':mode,
-            'canvas/bgcolor':color,
-            'canvas/bgimage':image,
-            '_save_':_save_})
+            'canvas/bgmode': mode,
+            'canvas/bgcolor': color,
+            'canvas/bgimage': image,
+            '_save_': _save_})
 
 
 def setFgColor():
@@ -291,18 +291,18 @@ def viewportLayout():
     new layout is retained.
     """
     nvps = len(pf.GUI.viewports.all)
-    directions = [ 'rowwise', 'columnwise' ]
+    directions = ['rowwise', 'columnwise']
     curdir = 0 if pf.GUI.viewports.rowwise else 1
     ncols = pf.GUI.viewports.ncols
     nrows = (nvps+ncols-1) // ncols
     if curdir == 1:
-        nrows,ncols = ncols,nrows
+        nrows, ncols = ncols, nrows
     res = draw.askItems([
-        _I('nvps',nvps,text='Number of viewports'),
-        _I('dir',directions[curdir],text='Layout direction',choices=directions),
-        _I('ncols',ncols,text='Number of columns'),
-        _I('nrows',nrows,text='Number of rows'),
-    ], enablers=[('dir',directions[0],'ncols'),('dir',directions[1],'nrows')
+        _I('nvps', nvps, text='Number of viewports'),
+        _I('dir', directions[curdir], text='Layout direction', choices=directions),
+        _I('ncols', ncols, text='Number of columns'),
+        _I('nrows', nrows, text='Number of rows'),
+    ], enablers=[('dir', directions[0], 'ncols'), ('dir', directions[1], 'nrows')
     ], caption='Viewport Config Dialog')
 
     if res:

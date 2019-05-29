@@ -128,13 +128,13 @@ class GeometryFile(object):
     # Changes in 2.1:
     # Always read/write in binary mode
 
-    def __init__(self,filename,mode=None,compr=None,level=5,delete_temp=True,
-                 sep=' ',ifmt='',ffmt='',version=None):
+    def __init__(self, filename, mode=None, compr=None, level=5, delete_temp=True,
+                 sep=' ', ifmt='', ffmt='', version=None):
         """Create the GeometryFile object."""
         filename = Path(filename)
         if version is None:
             version = GeometryFile._version_
-        if not version in [ '1.9', '2.0', '2.1' ]:
+        if not version in ['1.9', '2.0', '2.1']:
             raise ValueError("Can not read/write GeometryFile of version %s" % version)
         self.version = version
 
@@ -148,16 +148,16 @@ class GeometryFile(object):
             mode += 'b'
 
         # Check final mode
-        if mode not in [ 'rb', 'wb', 'ab' ]:
+        if mode not in ['rb', 'wb', 'ab']:
             raise ValueError("Invalid file  open mode %s " % mode)
 
-        pf.debug("Opening PGF file %s in %s mode" % (filename,mode),pf.DEBUG.PGF)
-        self.file = utils.File(filename,mode,compr,level,delete_temp)
+        pf.debug("Opening PGF file %s in %s mode" % (filename, mode), pf.DEBUG.PGF)
+        self.file = utils.File(filename, mode, compr, level, delete_temp)
         self._autoname = None
 
         if self.writing:
             self.sep = sep
-            self.fmt = {'i':ifmt,'f':ffmt}
+            self.fmt = {'i': ifmt, 'f': ffmt}
 
         self.open()
 
@@ -170,7 +170,7 @@ class GeometryFile(object):
         return s
 
 
-    def writeline(self,s):
+    def writeline(self, s):
         """Write a text line to the file"""
         if not s.endswith('\n'):
             s += '\n'
@@ -199,7 +199,7 @@ class GeometryFile(object):
             self.readHeader()
 
 
-    def reopen(self,mode='rb'):
+    def reopen(self, mode='rb'):
         """Reopen the file, possibly changing the mode.
 
         The default mode for the reopen is 'rb'
@@ -239,7 +239,7 @@ class GeometryFile(object):
         self.header_done = True
 
 
-    def writeData(self,data,sep):
+    def writeData(self, data, sep):
         """Write an array of data to a pyFormex geometry file.
 
         If fmt is None, the data are written using numpy.tofile, with
@@ -250,10 +250,10 @@ class GeometryFile(object):
         if not self.writing:
             raise RuntimeError("File is not opened for writing")
         filewrite.writeData(self.fil, data, sep, fmt=self.fmt)
-        self.writeline('') # Add a '\n'
+        self.writeline('')  # Add a '\n'
 
 
-    def write(self,geom,name=None,sep=None):
+    def write(self, geom, name=None, sep=None):
         """Write a collection of Geometry objects to the Geometry File.
 
         Parameters:
@@ -277,14 +277,14 @@ class GeometryFile(object):
                 ##     # This must be a WebGL object dict
                 ##     nobj += self.writeDict(obj)
                 ## else:
-                nobj += self.writeGeometry(obj,sep=sep)
+                nobj += self.writeGeometry(obj, sep=sep)
         else:
-            nobj += self.writeGeometry(geom,name,sep)
+            nobj += self.writeGeometry(geom, name, sep)
 
         return nobj
 
 
-    def writeGeometry(self,geom,name=None,sep=None):
+    def writeGeometry(self, geom, name=None, sep=None):
         """Write a single Geometry object to the Geometry File.
 
         Writes a single Geometry object to the Geometry File, using the
@@ -342,7 +342,7 @@ class GeometryFile(object):
         return 1
 
 
-    def writeAttrib(self,attrib):
+    def writeAttrib(self, attrib):
         """Write the Attributes block of the Geometry
 
         attrib: the Attributes dict of a Geometry object
@@ -355,11 +355,11 @@ class GeometryFile(object):
 
             Currently, only bool, int, float and str types are stored.
             """
-            okkeys = [ k for k in attrib
+            okkeys = [k for k in attrib
                            if k is not 'color' and (
-                               isinstance(attrib[k],(bool,int,float,str))
-                               or isInt(attrib[k]) or isFloat(attrib[k]) ) ]
-            return utils.selectDict(attrib,okkeys)
+                               isinstance(attrib[k], (bool, int, float, str))
+                               or isInt(attrib[k]) or isFloat(attrib[k]))]
+            return utils.selectDict(attrib, okkeys)
 
         # We rely on Attributes __repr__ method, but multiple line
         # representations are coerced to a single line to allow readback
@@ -376,15 +376,15 @@ class GeometryFile(object):
             # Restore the numpy printoptions
             np.set_printoptions(**opt)
             # Remove the newlines, so everything can be read as a single line
-            s = re.sub('\n *','',s)
+            s = re.sub('\n *', '', s)
             # In case arrays are stored, remove the dtype (only int and float
             # dtypes are supported, and type is obvious from the stored values)
-            s = re.sub(', *dtype=[^)]*\)',')',s)
+            s = re.sub(', *dtype=[^)]*\)', ')', s)
             # Write the result to the file
             self.writeline("# attrib = %s" % s)
 
 
-    def writeMesh(self,F,name=None,sep=None,objtype='Mesh'):
+    def writeMesh(self, F, name=None, sep=None, objtype='Mesh'):
         """Write a Mesh to a pyFormex geometry file.
 
         This writes a header line with these attributes and arguments:
@@ -405,15 +405,15 @@ class GeometryFile(object):
         colormap = None
         Fc = F.attrib['color']
         if Fc is not None:
-            if isinstance(Fc,(str,unicode)):
+            if isinstance(Fc, (str, unicode)):
                 color = Fc
             else:
                 try:
-                    Fc = at.checkArray(Fc,kind='f')
+                    Fc = at.checkArray(Fc, kind='f')
                     colormap = None
                     colorshape = Fc.shape
                 except:
-                    Fc = at.checkArray(Fc,kind='i')
+                    Fc = at.checkArray(Fc, kind='i')
                     colormap = 'default'
                     colorshape = Fc.shape + (3,)
                 if colorshape == (3,):
@@ -447,11 +447,11 @@ class GeometryFile(object):
         # neglectable influence on the value. (Still the solution below
         # resets the original value).
         if pf.cfg['webgl/avoid_fewgl_read_pgf_bug']:
-            save_first = F.coords[0,0]
+            save_first = F.coords[0, 0]
             F.coords.view(np.int32)[0, 0] &= -2  # Force least significant bit of the first byte to zero
         self.writeData(F.coords, sep)
         if pf.cfg['webgl/avoid_fewgl_read_pgf_bug']:
-            F.coords[0,0] = save_first
+            F.coords[0, 0] = save_first
 
         if not objtype == 'Formex':
             self.writeData(F.elems, sep)
@@ -464,12 +464,12 @@ class GeometryFile(object):
             self.writeData(Fc, sep)
         for field in F.fields:
             fld = F.fields[field]
-            head = "# field='%s'; fldtype='%s'; shape=%r; sep='%s'" % (fld.fldname, fld.fldtype,fld.data.shape, sep)
+            head = "# field='%s'; fldtype='%s'; shape=%r; sep='%s'" % (fld.fldname, fld.fldtype, fld.data.shape, sep)
             self.writeline(head)
             self.writeData(fld.data, sep)
 
 
-    def writeFormex(self,F,name=None,sep=None):
+    def writeFormex(self, F, name=None, sep=None):
         """Write a Formex to the geometry file.
 
         This is equivalent to writeMesh(F,name,sep,objtype='Formex')
@@ -477,7 +477,7 @@ class GeometryFile(object):
         self.writeMesh(F, name=name, sep=sep, objtype='Formex')
 
 
-    def writeTriSurface(self,F,name=None,sep=None):
+    def writeTriSurface(self, F, name=None, sep=None):
         """Write a TriSurface to a pyFormex geometry file.
 
         This is equivalent to writeMesh(F,name,sep,objtype='TriSurface')
@@ -485,7 +485,7 @@ class GeometryFile(object):
         self.writeMesh(F, name=name, sep=sep, objtype='TriSurface')
 
 
-    def writeCurve(self,F,name=None,sep=None,objtype=None,extra=None):
+    def writeCurve(self, F, name=None, sep=None, objtype=None, extra=None):
         """Write a Curve to a pyFormex geometry file.
 
         This function writes any curve type to the geometry file.
@@ -506,7 +506,7 @@ class GeometryFile(object):
         self.writeData(F.coords, sep)
 
 
-    def writePolyLine(self,F,name=None,sep=None):
+    def writePolyLine(self, F, name=None, sep=None):
         """Write a PolyLine to a pyFormex geometry file.
 
         This is equivalent to writeCurve(F,name,sep,objtype='PolyLine')
@@ -514,7 +514,7 @@ class GeometryFile(object):
         self.writeCurve(F, name=name, sep=sep, objtype='PolyLine')
 
 
-    def writeBezierSpline(self,F,name=None,sep=None):
+    def writeBezierSpline(self, F, name=None, sep=None):
         """Write a BezierSpline to a pyFormex geometry file.
 
         This is equivalent to writeCurve(F,name,sep,objtype='BezierSpline')
@@ -522,7 +522,7 @@ class GeometryFile(object):
         self.writeCurve(F, name=name, sep=sep, objtype='BezierSpline', extra="; degree=%s" % F.degree)
 
 
-    def writeNurbsCurve(self,F,name=None,sep=None,extra=None):
+    def writeNurbsCurve(self, F, name=None, sep=None, extra=None):
         """Write a NurbsCurve to a pyFormex geometry file.
 
         This function writes a NurbsCurve instance to the geometry file.
@@ -543,7 +543,7 @@ class GeometryFile(object):
         self.writeData(F.knots, sep)
 
 
-    def writeNurbsSurface(self,F,name=None,sep=None,extra=None):
+    def writeNurbsSurface(self, F, name=None, sep=None, extra=None):
         """Write a NurbsSurface to a pyFormex geometry file.
 
         This function writes a NurbsSurface instance to the geometry file.
@@ -569,7 +569,7 @@ class GeometryFile(object):
         ### READING ###
 
 
-    def read(self,count=-1,warn_version=True):
+    def read(self, count=-1, warn_version=True):
         """Read objects from a pyFormex Geometry File.
 
         This function reads objects from a Geometry File until the file
@@ -592,11 +592,11 @@ class GeometryFile(object):
             return {}
 
         self.results = OrderedDict()
-        self.geometry = None # used to make sure fields follow geom block
+        self.geometry = None  # used to make sure fields follow geom block
 
         if Version(self.version) < Version('1.6'):
             if warn_version:
-                pf.warning("This is an old PGF format (%s). We recommend you to convert it to a newer format. The geometry import menu contains an item to upgrade a PGF file to the latest format (%s)." % (self.version,GeometryFile._version_))
+                pf.warning("This is an old PGF format (%s). We recommend you to convert it to a newer format. The geometry import menu contains an item to upgrade a PGF file to the latest format (%s)." % (self.version, GeometryFile._version_))
             return self.readLegacy(count)
 
 
@@ -635,7 +635,7 @@ class GeometryFile(object):
         return self.results
 
 
-    def decode(self,s):
+    def decode(self, s):
         """Decode the announcement line.
 
         Returns a dict with the interpreted values of the line.
@@ -643,15 +643,15 @@ class GeometryFile(object):
         # Empty dict for return value
         kargs = {}
         # Dict with defined symbols used in the string repr in PGF format
-        loc = { 'array':np.array }
+        loc = {'array': np.array}
         try:
-            exec(s,loc,kargs)
+            exec(s, loc, kargs)
         except:
             raise RuntimeError("This does not look like a regular pyFormex geometry file. I got stuck on the following line:\n==> %s" % s)
         return kargs
 
 
-    def readHeader(self,s=None):
+    def readHeader(self, s=None):
         """Read the header of a pyFormex geometry file.
 
         Without argument, reads a line from the file and interpretes it as
@@ -662,7 +662,7 @@ class GeometryFile(object):
         if s is None:
             s = self.readline()
 
-        pf.debug("PGF header line: %s" % s,pf.DEBUG.PGF)
+        pf.debug("PGF header line: %s" % s, pf.DEBUG.PGF)
         pos = s.rfind(')')
         s = s[pos+1:].strip()
         kargs = self.decode(s)
@@ -671,7 +671,7 @@ class GeometryFile(object):
         self.header_done = True
 
 
-    def doHeader(self,version='1.1',sep='',**kargs):
+    def doHeader(self, version='1.1', sep='', **kargs):
         """Read the header of a pyFormex geometry file.
 
         Sets detected default values
@@ -682,7 +682,7 @@ class GeometryFile(object):
         self.header_done = True
 
 
-    def readGeometry(self,objtype='Formex',name=None,nelems=None,ncoords=None,nplex=None,props=None,eltype=None,normals=None,color=None,colormap=None,closed=None,degree=None,nknots=None,sep=None,**kargs):
+    def readGeometry(self, objtype='Formex', name=None, nelems=None, ncoords=None, nplex=None, props=None, eltype=None, normals=None, color=None, colormap=None, closed=None, degree=None, nknots=None, sep=None, **kargs):
         """Read a geometry record of a pyFormex geometry file.
 
         If an object was succesfully read, it is set in self.geometry
@@ -701,18 +701,18 @@ class GeometryFile(object):
         elif objtype == 'NurbsCurve':
             obj = self.readNurbsCurve(ncoords, nknots, closed, sep)
         elif objtype in globals() and hasattr(globals()[objtype], 'read_geom'):
-            obj = globals()[objtype].read_geom(self,**kargs)
+            obj = globals()[objtype].read_geom(self, **kargs)
         else:
             print("Can not (yet) read objects of type %s from geometry file: skipping" % objtype)
 
         if obj is not None:
             if color is not None:
-                if isinstance(color,str):
+                if isinstance(color, str):
                     # Check for special values:
                     if color == 'element':
                         colorshape = (nelems,)
                     elif color == 'vertex':
-                        colorshape = (nelems,nplex,)
+                        colorshape = (nelems, nplex,)
                     elif color == '':
                         # Fix for pre 1.9 versions using color='' for no color
                         color = colorshape = None
@@ -725,7 +725,7 @@ class GeometryFile(object):
                             colortype = at.Int
                         else:
                             colortype = at.Float
-                            colorshape += ( 3,)
+                            colorshape += (3,)
 
                         try:
                             # Read the color array
@@ -755,15 +755,15 @@ class GeometryFile(object):
             self.results[name] = self.geometry = obj
 
 
-    def readField(self,field=None,fldtype=None,shape=None,sep=None,**kargs):
+    def readField(self, field=None, fldtype=None, shape=None, sep=None, **kargs):
         """Read a Field defined on the last read geometry.
 
         """
         data = at.readArray(self.fil, at.Float, shape, sep=sep)
-        self.geometry.addField(fldtype,data,field)
+        self.geometry.addField(fldtype, data, field)
 
 
-    def readAttrib(self,attrib=None,**kargs):
+    def readAttrib(self, attrib=None, **kargs):
         """Read an Attributes dict defined on the last read geometry.
 
         """
@@ -791,7 +791,7 @@ class GeometryFile(object):
         return Formex(f, p, eltype)
 
 
-    def readMesh(self,ncoords,nelems,nplex,props,eltype,normals,sep,objtype='Mesh'):
+    def readMesh(self, ncoords, nelems, nplex, props, eltype, normals, sep, objtype='Mesh'):
         """Read a Mesh from a pyFormex geometry file.
 
         The following arrays are read from the file:
@@ -880,7 +880,7 @@ class GeometryFile(object):
 ###########################################################################
         ### OLD READ FUNCTIONS ###
 
-    def readLegacy(self,count=-1):
+    def readLegacy(self, count=-1):
         """Read the objects from a pyFormex Geometry File format <= 1.7.
 
         This function reads all the objects of a Geometry File.
@@ -895,10 +895,10 @@ class GeometryFile(object):
         """
         if not self.header_done:
             self.readHeader()
-        eltype = None # for compatibility with pre 1.1 .formex files
+        eltype = None  # for compatibility with pre 1.1 .formex files
         #ndim = 3
         while True:
-            objtype = 'Formex' # the default obj type
+            objtype = 'Formex'  # the default obj type
             obj = None
             nelems = None
             nplex = None
@@ -960,7 +960,7 @@ class GeometryFile(object):
                 obj = globals()[objtype].read_geom(self)
             else:
                 print("Can not (yet) read objects of type %s from geometry file: skipping" % objtype)
-                continue # skip to next header
+                continue  # skip to next header
 
 
             if obj is not None:

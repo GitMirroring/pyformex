@@ -39,7 +39,7 @@ from pyformex.plugins.nurbs import NurbsCurve, NurbsSurface
 
 class Plane(object):
 
-    def __init__(self,points,normal=None,size=(1.0, 1.0)):
+    def __init__(self, points, normal=None, size=(1.0, 1.0)):
         pts = Coords(points)
         if pts.shape == (3,) and normal is not None:
             P = pts
@@ -73,9 +73,9 @@ class Plane(object):
         return 'P:%s n:%s s:%s' % (list(self.P), list(self.n), (list(self.s[0]), list(self.s[1])))
 
 
-    def actor(self,**kargs):
+    def actor(self, **kargs):
         from pyformex.opengl import actors
-        actor = actors.PlaneActor(n=self.n,P=self.P,**kargs)
+        actor = actors.PlaneActor(n=self.n, P=self.P, **kargs)
         return actor
 
 
@@ -118,7 +118,7 @@ def reportElements(K):
         s += "Actor %s (type %s); Elements %s\n" % (k, t, v)
         if t == Formex:
             e = A.coords
-        elif t == TriSurface or  t == Mesh :
+        elif t == TriSurface or  t == Mesh:
             e = A.elems
         for p in v:
             s += "  Element %s: %s\n" % (p, e[p])
@@ -182,7 +182,7 @@ def reportPartitions(K):
 def getObjectItems(obj, items, mode):
     """Get the specified items from object."""
     if mode == 'actor':
-        return [ obj[i].object for i in items if hasattr(obj[i], 'object') ]
+        return [obj[i].object for i in items if hasattr(obj[i], 'object')]
     elif mode in ['element', 'partition']:
         if hasattr(obj, 'object') and hasattr(obj.object, 'select'):
             return obj.object.select(items)
@@ -195,16 +195,16 @@ def getObjectItems(obj, items, mode):
 def getCollection(K):
     """Returns a collection."""
     if K.obj_type == 'actor':
-        return [ pf.canvas.actors[int(i)].object for i in K.get(-1, []) if hasattr(pf.canvas.actors[int(i)], 'object') ]
+        return [pf.canvas.actors[int(i)].object for i in K.get(-1, []) if hasattr(pf.canvas.actors[int(i)], 'object')]
     elif K.obj_type in ['element', 'point']:
-        return [ getObjectItems(pf.canvas.actors[k], K[k], K.obj_type) for k in K.keys() ]
+        return [getObjectItems(pf.canvas.actors[k], K[k], K.obj_type) for k in K.keys()]
     elif K.obj_type == 'partition':
         return [getObjectItems(pf.canvas.actors[k], K[k][0][prop], K.obj_type) for k in K.keys() for prop in K[k][0].keys()]
     else:
         return None
 
 
-def growCollection(K,**kargs):
+def growCollection(K, **kargs):
     """Grow the collection with n frontal rings.
 
     K should be a collection of elements.
@@ -214,7 +214,7 @@ def growCollection(K,**kargs):
         for k in K.keys():
             o = pf.canvas.actors[k]
             if hasattr(o, 'growSelection'):
-                K[k] = o.growSelection(K[k],**kargs)
+                K[k] = o.growSelection(K[k], **kargs)
 
 
 def partitionCollection(K):
@@ -254,7 +254,7 @@ def getPartition(K, prop):
                 K[k][0].remove(K[k][0][p], p)
 
 
-def exportObjects(obj,name,single=False):
+def exportObjects(obj, name, single=False):
     """Export a list of objects under the given name.
 
     If obj is a list, and single=True, each element of the list is exported
@@ -262,9 +262,9 @@ def exportObjects(obj,name,single=False):
     Else, the obj is exported as is under the name.
     """
     if single and isinstance(obj, list):
-        export(dict([ ("name-%s"%i, v) for i, v in enumerate(obj)]))
+        export(dict([("name-%s"%i, v) for i, v in enumerate(obj)]))
     else:
-        export({name:obj})
+        export({name: obj})
 
 
 def actorDialog(actorids):
@@ -273,14 +273,14 @@ def actorDialog(actorids):
     """
     from pyformex.gui.draw import _T, _G, _I, askItems
     print("actorDialog %s" % actorids)
-    actors = [ pf.canvas.actors[i] for i in actorids ]
-    items = [ _T("actor_%s" % i, [
+    actors = [pf.canvas.actors[i] for i in actorids]
+    items = [_T("actor_%s" % i, [
         _I('name', str(a.name)),
         _I('type', str(a.getType()), readonly=True),
         _I('visible', bool(a.visible)),
         _I('alpha', float(a.alpha)),
         _I('objcolor', str(a.objcolor), itemtype='color'),
-        ]) for i, a in zip(actorids, actors) ]
+        ]) for i, a in zip(actorids, actors)]
     res = askItems(items)
     print(res)
 

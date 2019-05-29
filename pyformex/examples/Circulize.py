@@ -41,16 +41,16 @@ _techniques = ['circulize', 'rosette']
 
 from pyformex.gui.draw import *
 
-def do_example(n,m,nc,nr,s=None):
+def do_example(n, m, nc, nr, s=None):
     """Show one example. """
     T = simple.polygonSector(n).toMesh().subdivide(m)
     G = T.circulize(nc)
-    R = G.toFormex().rosette(nr,360./nr)
+    R = G.toFormex().rosette(nr, 360./nr)
     clear()
-    draw(coords.align([T,G,R],'|+-',offset=(1.,0.,0.)),color=red)
+    draw(coords.align([T, G, R], '|+-', offset=(1., 0., 0.)), color=red)
     if s is None:
-        s = "npolygon = %s, ncirculize=%s" % (n,nc)
-    drawText(s,(100,100),size=24)
+        s = "npolygon = %s, ncirculize=%s" % (n, nc)
+    drawText(s, (100, 100), size=24)
     pause()
 
 
@@ -59,21 +59,21 @@ def run():
     smoothwire()
 
     m = 8
-    for n in range(3,9):
-        do_example(n,m,n,n)
+    for n in range(3, 9):
+        do_example(n, m, n, n)
 
     clear()
 
     # Examples with different n for polygonSector en circulize
-    do_example(4,8,8,4)
-    do_example(8,8,4,4)
+    do_example(4, 8, 8, 4)
+    do_example(8, 8, 4, 4)
 
     # And an extra with quads
-    T = Formex('4:0123').replic2(18,18).centered().rotate(45)
+    T = Formex('4:0123').replic2(18, 18).centered().rotate(45)
     G = T.circulize(4)
     clear()
-    draw(coords.align([T,G],'|--',offset=(1.,0.,0.)),color=red)
-    drawText("quads",(100,100),size=22)
+    draw(coords.align([T, G], '|--', offset=(1., 0., 0.)), color=red)
+    drawText("quads", (100, 100), size=22)
 
 
 if __name__ == '__draw__':

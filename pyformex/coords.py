@@ -214,7 +214,7 @@ class Coords(ndarray):
 
     """
 
-    _exclude_members_ = [ 'actor' ]
+    _exclude_members_ = ['actor']
 
     #
     # TODO
@@ -237,8 +237,8 @@ class Coords(ndarray):
         else:
             # turn the data into an array, and copy if requested
             # DO NOT ADD ndmin=1 HERE ! (see below)
-            if isinstance(data,str):
-                data = pattern(data,aslist=True)
+            if isinstance(data, str):
+                data = pattern(data, aslist=True)
             ar = array(data, dtype=dtyp, copy=copy)
 
         if ar.dtype.kind != 'f':
@@ -276,8 +276,8 @@ class Coords(ndarray):
 
 
     # for now, very simple detector of not-full coordinates
-    def __getitem__(self,i):
-        res = np.ndarray.__getitem__(self,i)
+    def __getitem__(self, i):
+        res = np.ndarray.__getitem__(self, i)
         if res.ndim < 1 or res.shape[-1] != 3:
             res = res.view(np.ndarray)
         return res
@@ -291,8 +291,8 @@ class Coords(ndarray):
 
     # overload some some ndarray methods that could easily return
     # invalid Coords
-    def swapaxes(self,*args,**kargs):
-        res = np.ndarray.swapaxes(self,*args,**kargs)
+    def swapaxes(self, *args, **kargs):
+        res = np.ndarray.swapaxes(self, *args, **kargs)
         if not Coords.__is_valid__(res):
             res = res.view(np.ndarray)
         return res
@@ -360,7 +360,7 @@ class Coords(ndarray):
         of all the points.
 
         """
-        return self.xyz[..., (0,2)]
+        return self.xyz[..., (0, 2)]
 
     @property
     def yz(self):
@@ -383,32 +383,32 @@ class Coords(ndarray):
     @x.setter
     def x(self, value):
         """Set the X coordinates of the points"""
-        self[...,0] = value
+        self[..., 0] = value
 
     @y.setter
     def y(self, value):
         """Set the Y coordinates of the points"""
-        self[...,1] = value
+        self[..., 1] = value
 
     @z.setter
     def z(self, value):
         """Set the Z coordinates of the points"""
-        self[...,2] = value
+        self[..., 2] = value
 
     @xy.setter
     def xy(self, value):
         """Set the XY coordinates of the points"""
-        self[...,:2] = value
+        self[..., :2] = value
 
     @xz.setter
     def xz(self, value):
         """Set the XZ coordinates of the points"""
-        self[...,(0,2)] = value
+        self[..., (0, 2)] = value
 
     @yz.setter
     def yz(self, value):
         """Set the YZ coordinates of the points"""
-        self[...,1:] = value
+        self[..., 1:] = value
 
     @property
     def coords(self):
@@ -440,7 +440,7 @@ class Coords(ndarray):
     ## (possibly in a more general arrayprint form)
     ## (could be common with calpy)
 
-    def fprint(self,fmt="%10.3e %10.3e %10.3e"):
+    def fprint(self, fmt="%10.3e %10.3e %10.3e"):
         """Formatted printing of the points of a :class:`Coords` object.
 
         Parameters
@@ -565,7 +565,7 @@ class Coords(ndarray):
         """
         if self.size > 0:
             x = self.points()
-            bb = row_stack([ x.min(axis=0), x.max(axis=0) ])
+            bb = row_stack([x.min(axis=0), x.max(axis=0)])
         else:
             o = origin()
             bb = [o, o]
@@ -632,7 +632,7 @@ class Coords(ndarray):
 
         """
         bb = self.bbox()
-        al = { '-': bb[0], '+': bb[1], '0': 0.5*(bb[0]+bb[1]) }
+        al = {'-': bb[0], '+': bb[1], '0': 0.5*(bb[0]+bb[1])}
         pt = zeros(3)
         for i, c in enumerate(position):
             if c in al:
@@ -667,10 +667,10 @@ class Coords(ndarray):
          [ 0.  3.  0.]]
         """
         from pyformex.simple import cuboid
-        return cuboid(*self.bbox()).coords.reshape(-1,3)
+        return cuboid(*self.bbox()).coords.reshape(-1, 3)
 
 
-    def average(self,wts=None,axis=None):
+    def average(self, wts=None, axis=None):
         """Returns a (weighted) average of the :class:`Coords`.
 
         The average of a Coords is a Coords that is obtained by averaging
@@ -726,16 +726,17 @@ class Coords(ndarray):
         >>> print(X.average(wts=multiplex([3,1],3,0)))
         [ 2.25  0.    0.  ]
         """
-        if axis == None:
+        if axis is None:
             axis = tuple(range(self.ndim-1))
             if wts is not None:
                 wts = np.asarray(wts)
                 if wts.shape == self.shape:
                     pass
                 elif wts.shape == self.shape[:-1]:
-                    wts = multiplex(wts,3,-1)
+                    wts = multiplex(wts, 3, -1)
                 else:
-                    raise ValueError("Shape of wts should match self.shape or self.pshape()")
+                    raise ValueError("Shape of wts should match "
+                                     "self.shape or self.pshape()")
 
         return np.average(self, weights=wts, axis=axis)
 
@@ -928,7 +929,7 @@ class Coords(ndarray):
     # Inertia
 
     @utils.warning("warn_inertia_changed")
-    def inertia(self,mass=None):
+    def inertia(self, mass=None):
         """Return inertia related quantities of the :class:`Coords`.
 
         Parameters
@@ -966,12 +967,12 @@ class Coords(ndarray):
 
         """
         from pyformex import inertia
-        M,C,I = inertia.point_inertia(self.points(), mass)
+        M, C, I = inertia.point_inertia(self.points(), mass)
         I = inertia.Tensor(I)
-        return inertia.Inertia(I,ctr=C,mass=M)
+        return inertia.Inertia(I, ctr=C, mass=M)
 
 
-    def principalCS(self,mass=None):
+    def principalCS(self, mass=None):
         """Return a CoordSys formed by the principal axes of inertia.
 
         Parameters
@@ -1005,7 +1006,7 @@ class Coords(ndarray):
         from pyformex.coordsys import CoordSys
         I = self.inertia(mass)
         prin, axes = I.principal()
-        return CoordSys(rot=axes,trl=I.ctr)
+        return CoordSys(rot=axes, trl=I.ctr)
 
 
     def principalSizes(self):
@@ -1031,7 +1032,7 @@ class Coords(ndarray):
         return self.toCS(self.principalCS()).sizes()
 
 
-    def centralCS(self,mass=None):
+    def centralCS(self, mass=None):
         """Returns the central coordinate system of the Coords.
 
         Parameters
@@ -1061,7 +1062,7 @@ class Coords(ndarray):
 
         """
         from pyformex.coordsys import CoordSys
-        C = self.reshape(-1,3).average(wts=mass,axis=0)
+        C = self.reshape(-1, 3).average(wts=mass, axis=0)
         return CoordSys(trl=C)
 
 
@@ -1093,7 +1094,7 @@ class Coords(ndarray):
         [ 0.    2.    3.16  1.  ]
 
         """
-        p = checkArray(p,size=3,kind='f',allow='i').reshape(3)
+        p = checkArray(p, size=3, kind='f', allow='i').reshape(3)
         return length(self-p)
 
 
@@ -1121,12 +1122,12 @@ class Coords(ndarray):
         [ 0.   1.41 1.41 0.71]
 
         """
-        p = checkArray(p,size=3,kind='f',allow='i').reshape(3)
-        n = checkArray(n,size=3,kind='f',allow='i').reshape(3)
+        p = checkArray(p, size=3, kind='f', allow='i').reshape(3)
+        n = checkArray(n, size=3, kind='f', allow='i').reshape(3)
         n = normalize(n)
         xp = self-p
-        xpt = dotpr(xp,n)
-        a = dotpr(xp,xp)-xpt*xpt
+        xpt = dotpr(xp, n)
+        a = dotpr(xp, xp)-xpt*xpt
         return sqrt(a.clip(0))
 
 
@@ -1159,8 +1160,8 @@ class Coords(ndarray):
         [ 0.  2.  1. -1.]
 
         """
-        p = checkArray(p,size=3,kind='f',allow='i').reshape(3)
-        n = checkArray(n,size=3,kind='f',allow='i').reshape(3)
+        p = checkArray(p, size=3, kind='f', allow='i').reshape(3)
+        n = checkArray(n, size=3, kind='f', allow='i').reshape(3)
         n = normalize(n)
         d = inner(self, n) - inner(p, n)
         return asarray(d)
@@ -1194,12 +1195,12 @@ class Coords(ndarray):
         d = self.distanceFromPoint(p)
         i = d.argmin()
         if return_dist:
-            return i,d.flat[i]
+            return i, d.flat[i]
         else:
             return i
 
 
-    def directionalSize(self,n,p=None,return_points=False):
+    def directionalSize(self, n, p=None, return_points=False):
         """Returns the extreme distances from the plane p,n.
 
         Parameters
@@ -1266,7 +1267,7 @@ class Coords(ndarray):
             return dmin, dmax
 
 
-    def directionalExtremes(self,n,p=None):
+    def directionalExtremes(self, n, p=None):
         """Returns extremal planes in the direction n.
 
         Parameters: see :meth:`directionalSize`.
@@ -1295,7 +1296,7 @@ class Coords(ndarray):
         Coords([[ 0. ,  1.5,  0. ],
                 [ 3. ,  1.5,  0. ]])
         """
-        return self.directionalSize(n,p,return_points=True)[2]
+        return self.directionalSize(n, p, return_points=True)[2]
 
 
     def directionalWidth(self, n):
@@ -1331,7 +1332,7 @@ class Coords(ndarray):
 
     # Test position
 
-    def test(self,dir=0,min=None,max=None,atol=0.):
+    def test(self, dir=0, min=None, max=None, atol=0.):
         """Flag points having coordinates between min and max.
 
         Test the position of the points of the :class:`Coords` with respect to
@@ -1456,8 +1457,8 @@ class Coords(ndarray):
          [ 0.  1.  0.]]
 
         """
-        f = checkArray(f,kind='f',allow='i')
-        if checkBroadcast(self.shape,f.shape) != self.shape:
+        f = checkArray(f, kind='f', allow='i')
+        if checkBroadcast(self.shape, f.shape) != self.shape:
             raise ValueError("Invalid array shape")
         self[...] = f      # do not be tempted to use self = f !
 
@@ -1480,7 +1481,7 @@ class Coords(ndarray):
     #  is set True, however, the coordinates are changed inplace.
 
 
-    def scale(self,scale,dir=None,center=None,inplace=False):
+    def scale(self, scale, dir=None, center=None, inplace=False):
         """Return a scaled copy of the :class:`Coords` object.
 
         Parameters
@@ -1538,7 +1539,7 @@ class Coords(ndarray):
         return out
 
 
-    def translate(self,dir,step=1.0,inplace=False):
+    def translate(self, dir, step=1.0, inplace=False):
         """Return a translated copy of the :class:`Coords` object.
 
         Translate the Coords in the direction `dir` over a distance
@@ -1603,7 +1604,7 @@ class Coords(ndarray):
         else:
             out = self.copy()
         if isInt(dir):
-            out[...,dir] += step
+            out[..., dir] += step
         else:
             dir = Coords(dir, copy=True)
             if step != 1.:
@@ -1642,7 +1643,7 @@ class Coords(ndarray):
         return self.translate(-self.center())
 
 
-    def align(self,alignment='---',point=[0., 0., 0.]):
+    def align(self, alignment='---', point=[0., 0., 0.]):
         """Align a :class:`Coords` object on a given point.
 
         Alignment involves a translation such that the bounding box
@@ -1688,7 +1689,7 @@ class Coords(ndarray):
         return self.translate(point-self.bboxPoint(alignment))
 
 
-    def rotate(self,angle,axis=2,around=None,angle_spec=DEG):
+    def rotate(self, angle, axis=2, around=None, angle_spec=DEG):
         """Return a copy rotated over angle around axis.
 
         Parameters
@@ -1759,7 +1760,7 @@ class Coords(ndarray):
         mat = asarray(angle)
         if mat.size == 1:
             mat = rotationMatrix(angle, axis=axis, angle_spec=angle_spec)
-        mat = checkArray(mat,shape=(3,3),kind='f')
+        mat = checkArray(mat, shape=(3, 3), kind='f')
         if around is not None:
             around = asarray(around)
             out = self.translate(-around)
@@ -1768,7 +1769,7 @@ class Coords(ndarray):
         return out.affine(mat, around)
 
 
-    def shear(self,dir,dir1,skew,inplace=False):
+    def shear(self, dir, dir1, skew, inplace=False):
         """Return a copy skewed in the direction of a global axis.
 
         This translates points in the direction of a global axis,
@@ -1814,7 +1815,7 @@ class Coords(ndarray):
 
     # TODO: Add mirroring against any plane/axis/point
     #
-    def reflect(self,dir=0,pos=0.,inplace=False):
+    def reflect(self, dir=0, pos=0., inplace=False):
         """Reflect the coordinates in the direction of a global axis.
 
         Parameters
@@ -1861,7 +1862,7 @@ class Coords(ndarray):
         return out
 
 
-    def affine(self,mat,vec=None):
+    def affine(self, mat, vec=None):
         """Perform a general affine transformation.
 
         Parameters
@@ -1901,7 +1902,7 @@ class Coords(ndarray):
         return out
 
 
-    def toCS(self,cs):
+    def toCS(self, cs):
         """Transform the coordinates to another CoordSys.
 
         Parameters
@@ -1951,7 +1952,7 @@ class Coords(ndarray):
         return self.trl(-cs.trl).rot(cs.rot.transpose())
 
 
-    def fromCS(self,cs):
+    def fromCS(self, cs):
         """Transform the coordinates from another CoordSys to global axes.
 
         Parameters
@@ -1976,7 +1977,7 @@ class Coords(ndarray):
         return self.rot(cs.rot).trl(cs.trl)
 
 
-    def transformCS(self,cs,cs0=None):
+    def transformCS(self, cs, cs0=None):
         """Perform a coordinate system transformation on the Coords.
 
         This method transforms the Coords object by the transformation that
@@ -2075,7 +2076,7 @@ class Coords(ndarray):
 #        Cylindrical, Spherical, Isoparametric
 #
 
-    def cylindrical(self,dir=(0, 1, 2),scale=(1., 1., 1.),angle_spec=DEG):
+    def cylindrical(self, dir=(0, 1, 2), scale=(1., 1., 1.), angle_spec=DEG):
         """Convert from cylindrical coordinates to cartesian.
 
         A cylindrical coordinate system is defined by a longitudinal axis
@@ -2183,7 +2184,7 @@ class Coords(ndarray):
         return f
 
 
-    def hyperCylindrical(self,dir=(0, 1, 2),scale=(1., 1., 1.),rfunc=None,zfunc=None,angle_spec=DEG):
+    def hyperCylindrical(self, dir=(0, 1, 2), scale=(1., 1., 1.), rfunc=None, zfunc=None, angle_spec=DEG):
         """Convert cylindrical coordinates to cartesian with advanced scaling.
 
         This is similar to :meth:`cylindrical` but allows the specification
@@ -2208,9 +2209,9 @@ class Coords(ndarray):
 
         """
         if rfunc is None:
-            rfunc = lambda x:1
+            rfunc = lambda x: 1
         if zfunc is None:
-            zfunc = lambda x:1
+            zfunc = lambda x: 1
         f = zeros_like(self)
         theta = (scale[1]*angle_spec) * self[..., dir[1]]
         r = scale[0] * rfunc(theta) * self[..., dir[0]]
@@ -2220,7 +2221,7 @@ class Coords(ndarray):
         return f
 
 
-    def toCylindrical(self,dir=(0, 1, 2),angle_spec=DEG):
+    def toCylindrical(self, dir=(0, 1, 2), angle_spec=DEG):
         """Converts from cartesian to cylindrical coordinates.
 
         Returns a Coords where the values are the coordinates of the
@@ -2254,14 +2255,14 @@ class Coords(ndarray):
 
         """
         f = zeros_like(self)
-        x, y, z = ( self[..., i] for i in dir )
+        x, y, z = (self[..., i] for i in dir)
         f[..., 0] = sqrt(x*x+y*y)
         f[..., 1] = arctand2(y, x, angle_spec)
         f[..., 2] = z
         return f
 
 
-    def spherical(self,dir=(0,1,2),scale=(1.,1.,1.),angle_spec=DEG,colat=False):
+    def spherical(self, dir=(0, 1, 2), scale=(1., 1., 1.), angle_spec=DEG, colat=False):
         """Convert spherical coordinates to cartesian coordinates.
 
         Consider a spherical coordinate system with the global xy-plane as
@@ -2352,7 +2353,7 @@ class Coords(ndarray):
         return Coords(f.reshape(self.shape))
 
 
-    def superSpherical(self,n=1.0,e=1.0,k=0.0, dir=(0,1,2),scale=(1.,1.,1.),angle_spec=DEG,colat=False):
+    def superSpherical(self, n=1.0, e=1.0, k=0.0, dir=(0, 1, 2), scale=(1., 1., 1.), angle_spec=DEG, colat=False):
         """Performs a superspherical transformation.
 
         superSpherical is much like :meth:`spherical`, but adds some extra
@@ -2446,6 +2447,7 @@ class Coords(ndarray):
         def c(o, m):
             c = cos(o)
             return sign(c)*abs(c)**m
+
         def s(o, m):
             c = sin(o)
             return sign(c)*abs(c)**m
@@ -2464,7 +2466,7 @@ class Coords(ndarray):
         return Coords(f.reshape(self.shape))
 
 
-    def toSpherical(self,dir=[0, 1, 2],angle_spec=DEG):
+    def toSpherical(self, dir=[0, 1, 2], angle_spec=DEG):
         """Converts from cartesian to spherical coordinates.
 
         Returns a Coords where the values are the coordinates of the
@@ -2500,14 +2502,14 @@ class Coords(ndarray):
 
         """
         v = self[..., dir].reshape((-1, 3))
-        dist = sqrt(sum(v*v,-1))
-        long = arctand2(v[:,0], v[:,2], angle_spec)
-        lat = where(dist <= 0.0, 0.0, arcsind(v[:,1]/dist, angle_spec))
+        dist = sqrt(sum(v*v, -1))
+        long = arctand2(v[:, 0], v[:, 2], angle_spec)
+        lat = where(dist <= 0.0, 0.0, arcsind(v[:, 1]/dist, angle_spec))
         f = column_stack([long, lat, dist])
         return Coords(f.reshape(self.shape))
 
 
-    def circulize(self,n):
+    def circulize(self, n):
         """Transform sectors of a regular polygon into circular sectors.
 
         Parameters
@@ -2555,7 +2557,7 @@ class Coords(ndarray):
         return X.cylindrical()
 
 
-    def bump(self,dir,a,func=None,dist=None,xb=1.):
+    def bump(self, dir, a, func=None, dist=None, xb=1.):
         """Create a 1-, 2-, or 3-dimensional bump in a Coords.
 
         A bump is a local modification of the coordinates of a collection
@@ -2660,7 +2662,7 @@ class Coords(ndarray):
 
         """
         if func is None:
-            func = lambda x: where(abs(x)<xb,1.-(x/3)**2,0)
+            func = lambda x: where(abs(x)<xb, 1.-(x/3)**2, 0)
         if func(0.) == 0.:
             raise ValueError("Invalid func: f(0)=0")
         f = self.copy()
@@ -2680,7 +2682,7 @@ class Coords(ndarray):
         return f
 
 
-    def flare (self,xf,f,dir=(0,2),end=0,exp=1.):
+    def flare(self, xf, f, dir=(0, 2), end=0, exp=1.):
         """Create a flare at the end of a :class:`Coords` block.
 
         A flare is a local change of geometry (widening, narrowing)
@@ -2784,7 +2786,7 @@ class Coords(ndarray):
         return f.reshape(self.shape)
 
 
-    def map1(self,dir,func,x=None):
+    def map1(self, dir, func, x=None):
         """Map one coordinate by a 1-D function of one coordinate.
 
         Parameters
@@ -2837,7 +2839,7 @@ class Coords(ndarray):
         return f
 
 
-    def mapd(self,dir,func,point=(0., 0., 0.),dist=None):
+    def mapd(self, dir, func, point=(0., 0., 0.), dist=None):
         """Map one coordinate by a function of the distance to a point.
 
         Parameters
@@ -2912,7 +2914,7 @@ class Coords(ndarray):
         return f
 
 
-    def copyAxes(self,i,j,other=None):
+    def copyAxes(self, i, j, other=None):
         """Copy the coordinates along the axes j to the axes i.
 
         Parameters
@@ -3003,12 +3005,12 @@ class Coords(ndarray):
                [ 1.,  4.],
                [ 2.,  5.]])
         """
-        order = [0,1,2]
-        order[i],order[j] = j,i
-        return self[...,order]
+        order = [0, 1, 2]
+        order[i], order[j] = j, i
+        return self[..., order]
 
 
-    def rollAxes(self,n=1):
+    def rollAxes(self, n=1):
         """Roll the coordinate axes over the given amount.
 
         Parameters
@@ -3053,7 +3055,7 @@ class Coords(ndarray):
         return roll(self, int(n) % 3, axis=-1)
 
 
-    def projectOnPlane(self,n=2,P=(0., 0., 0.)):
+    def projectOnPlane(self, n=2, P=(0., 0., 0.)):
         """Project a :class:`Coords` on a plane.
 
         Creates a parallel projection of the Coords on a plane.
@@ -3093,18 +3095,18 @@ class Coords(ndarray):
         Coords([[-0.5,  0.5,  2. ],
                 [-0.5,  0.5,  5. ]])
         """
-        x = self.reshape(-1,3).copy()
+        x = self.reshape(-1, 3).copy()
         P = Coords(P).reshape(-1, 3)
         if isInt(n):
             x[:, n] = P[:, n]
         else:
             n = normalize(Coords(n).reshape(-1, 3))
-            d = dotpr(n, x-P).reshape(-1,1)
+            d = dotpr(n, x-P).reshape(-1, 1)
             x -= d * n
         return x.reshape(self.shape)
 
 
-    def projectOnSphere(self,radius=1.,center=(0., 0., 0.)):
+    def projectOnSphere(self, radius=1., center=(0., 0., 0.)):
         """Project a :class:`Coords` on a sphere.
 
         Creates a central projection of a Coords on a sphere.
@@ -3150,7 +3152,7 @@ class Coords(ndarray):
         return f
 
 
-    def projectOnCylinder(self,radius=1.,dir=0,center=[0., 0., 0.]):
+    def projectOnCylinder(self, radius=1., dir=0, center=[0., 0., 0.]):
         """Project the Coords on a cylinder with axis parallel to a global axis.
 
         Given a cylinder with axis parallel to a global axis, the points
@@ -3204,7 +3206,7 @@ class Coords(ndarray):
         return f
 
 
-    def projectOnSurface(self,S,dir=0,missing='e',return_indices=False):
+    def projectOnSurface(self, S, dir=0, missing='e', return_indices=False):
         """Project a :class:`Coords` on a triangulated surface.
 
         The points of the Coords are projected in the specified direction `dir`
@@ -3268,7 +3270,7 @@ class Coords(ndarray):
         """
         from pyformex import olist
         from pyformex.geomtools import anyPerpendicularVector
-        if not missing in ('e', 'o', 'r'):
+        if missing not in ('e', 'o', 'r'):
             raise ValueError("Invalid value for 'missing'")
         # try:
         #     missing = float(missing)
@@ -3290,27 +3292,31 @@ class Coords(ndarray):
         v1 = anyPerpendicularVector(dir)
         v2 = cross(dir, v1)
         # Create set of cuts with set of planes
-        cuts = [ S.intersectionWithPlane(xi, v1) for xi in x ]
-        nseg = [ c.nelems() for c in cuts ]
+        cuts = [S.intersectionWithPlane(xi, v1) for xi in x]
+        nseg = [c.nelems() for c in cuts]
         # remove the empty intersections
-        cutid = [ i for i, n in enumerate(nseg) if n > 0 ]
+        cutid = [i for i, n in enumerate(nseg) if n > 0]
         cuts = olist.select(cuts, cutid)
 
         # cut the cuts with second set of planes
-        cuts = [ c.toFormex().intersectionWithPlane(xi, v2).coords for c, xi in zip(cuts, x[cutid]) ]
-        npts = [ p.shape[0] for p in cuts ]
-        okid = [ i for i, n in enumerate(npts) if n > 0 ]
+        cuts = [c.toFormex().intersectionWithPlane(xi, v2).coords
+                for c, xi in zip(cuts, x[cutid])]
+        npts = [p.shape[0] for p in cuts]
+        okid = [i for i, n in enumerate(npts) if n > 0]
         # remove the empty intersections
         cutid = olist.select(cutid, okid)
         cuts = olist.select(cuts, okid)
 
         # find the points closest to self
-        cuts = [ p.points()[p.closestToPoint(xi)] for p, xi in zip(cuts, x[cutid]) ]
+        cuts = [p.points()[p.closestToPoint(xi)]
+                for p, xi in zip(cuts, x[cutid])]
         cuts = Coords.concatenate(cuts)
 
         if cuts.shape[0] < x.shape[0]:
             if missing == 'e':
-                raise ValueError("The projection of some point(s) in the specified direction does not cut the surface")
+                raise ValueError(
+                    "The projection of some point(s) in the "
+                    "specified direction does not cut the surface")
             elif missing == 'o':
                 x = x.copy()
                 x[cutid] = cuts
@@ -3327,7 +3333,8 @@ class Coords(ndarray):
     def isopar(self, eltype, coords, oldcoords):
         """Perform an isoparametric transformation on a Coords.
 
-        This creates an isoparametric transformation :class:`plugins.isopar.Isopar` object
+        This creates an isoparametric transformation
+        :class:`~plugins.isopar.Isopar` object
         and uses it to transform the input Coords. It is equivalent to::
 
           Isopar(eltype,coords,oldcoords).transform(self)
@@ -3338,7 +3345,7 @@ class Coords(ndarray):
         return Isopar(eltype, coords, oldcoords).transform(self)
 
 
-    def addNoise(self,rsize=0.05,asize=0.0):
+    def addNoise(self, rsize=0.05, asize=0.0):
         """Add random noise to a Coords.
 
         A random amount is added to each individual coordinate of the Coords.
@@ -3370,7 +3377,7 @@ class Coords(ndarray):
     #
 
 
-    def replicate(self,n,dir=0,step=1.):
+    def replicate(self, n, dir=0, step=1.):
         """Replicate a Coords n times with a fixed translation step.
 
         Parameters
@@ -3420,7 +3427,7 @@ class Coords(ndarray):
         f = np.resize(self, (n,)+self.shape)
         if isInt(dir):
             for i in range(1, n):
-                f[i,...,dir] += i*step
+                f[i, ..., dir] += i*step
         else:
             dir = Coords(dir, copy=True)
             if step != 1.:
@@ -3452,10 +3459,10 @@ class Coords(ndarray):
         """
         if self.ndim < 2:
             raise ValueError("Can only split arrays with dim >= 2")
-        return [ self[i] for i in range(self.shape[0]) ]
+        return [self[i] for i in range(self.shape[0])]
 
 
-    def sort(self,order=(0, 1, 2)):
+    def sort(self, order=(0, 1, 2)):
         """Sort points in the specified order of their coordinates.
 
         Parameters
@@ -3483,10 +3490,10 @@ class Coords(ndarray):
         """
         if isInt(order):
             order = (order,)
-        return sortByColumns(self.points()[:,order])
+        return sortByColumns(self.points()[:, order])
 
 
-    def boxes(self,ppb=1,shift=0.5,minsize=1.e-5):
+    def boxes(self, ppb=1, shift=0.5, minsize=1.e-5):
         """Create a grid of equally sized boxes spanning the :class:`Coords`.
 
         A regular 3D grid of equally sized boxes is created enclosing all
@@ -3552,7 +3559,7 @@ class Coords(ndarray):
             nx = ones(3, dtype=Int)
 
         else:
-            nboxes = max(1, nnod // ppb) # ideal total number of boxes
+            nboxes = max(1, nnod // ppb)  # ideal total number of boxes
             vol = esz.prod()
             # avoid error message on the global sz/nx calculation
             errh = seterr(all='ignore')
@@ -3570,7 +3577,7 @@ class Coords(ndarray):
         return ox, dx, nx
 
 
-    def fuse(self,ppb=1,shift=0.5,rtol=1.e-5,atol=1.e-8,repeat=True):
+    def fuse(self, ppb=1, shift=0.5, rtol=1.e-5, atol=1.e-8, repeat=True):
         """Find (almost) coinciding points and return a compressed set.
 
         This method finds the points that are very close to each other
@@ -3688,7 +3695,7 @@ class Coords(ndarray):
         ind = floor((x-ox)/dx).astype(int32)
         # Create unique box numbers in smallest direction first
         o = argsort(nx)
-        val = ( ind[:, o[2]] * nx[o[2]] + ind[:, o[1]] ) * nx[o[1]] + ind[:, o[0]]
+        val = (ind[:, o[2]] * nx[o[2]] + ind[:, o[1]]) * nx[o[1]] + ind[:, o[0]]
         # sort according to box number
         srt = argsort(val)
         # rearrange the data according to the sort order
@@ -3710,7 +3717,7 @@ class Coords(ndarray):
         return (x, s.reshape(self.shape[:-1]))
 
 
-    def unique(self,**kargs):
+    def unique(self, **kargs):
         """Returns the unique points after fusing.
 
         This is just like :meth:`fuse` and takes the same arguments,
@@ -3719,7 +3726,7 @@ class Coords(ndarray):
         return self.fuse(**kargs)[0]
 
 
-    def adjust(self,**kargs):
+    def adjust(self, **kargs):
         """Find (almost) identical nodes and adjust them to be identical.
 
         This is like the :meth:`fuse` operation, but it does not fuse the
@@ -3743,11 +3750,11 @@ class Coords(ndarray):
          [ 1.1 1.  0. ]]
 
         """
-        coords,index = self.fuse(**kargs)
+        coords, index = self.fuse(**kargs)
         return coords[index]
 
 
-    def match(self,coords,**kargs):
+    def match(self, coords, **kargs):
         """Match points in another :class:`Coords` object.
 
         Find the points from another Coords object that coincide with
@@ -3797,7 +3804,7 @@ class Coords(ndarray):
 
     # TODO: This is incorrect: doubles in self are not reported
     # It is documented, but should we fix it or remove this method??
-    def hasMatch(self,coords,**kargs):
+    def hasMatch(self, coords, **kargs):
         """Find out which points are also in another Coords object.
 
         Find the points from self that coincide with (or are very close to)
@@ -3837,7 +3844,7 @@ class Coords(ndarray):
         [0 1]
 
         """
-        matches = self.match(coords,**kargs)
+        matches = self.match(coords, **kargs)
         return unique(matches[matches>-1])
 
 
@@ -3882,7 +3889,7 @@ class Coords(ndarray):
 
 
     @classmethod
-    def concatenate(clas,L,axis=0):
+    def concatenate(clas, L, axis=0):
         """Concatenate a list of :class:`Coords` objects.
 
         Class method to concatenate a list of Coords along the given axis.
@@ -3949,14 +3956,14 @@ class Coords(ndarray):
         L2 = atleast_2d(*L)
         if len(L2) == 0 or max([len(x) for x in L2]) == 0:
             return Coords()
-        if len(L)==1:
+        if len(L) == 1:
             return L2
         else:
             return Coords(data=concatenate(L2, axis=axis))
 
 
     @classmethod
-    def fromstring(clas,s,sep=' ',ndim=3,count=-1):
+    def fromstring(clas, s, sep=' ', ndim=3, count=-1):
         """Create a :class:`Coords` object with data from a string.
 
         This uses :func:`numpy.fromstring` to read coordinates from a
@@ -4008,15 +4015,17 @@ class Coords(ndarray):
 
         """
         x = fromstring(s, dtype=Float, sep=sep, count=count)
-        if count > 0 and x.size != count :
-            raise ValueError("Number of coordinates read: %s, expected %s!" % (x.size, count))
-        if x.size % ndim != 0 :
-            raise ValueError("Number of coordinates read: %s, expected a multiple of %s!" % (x.size, ndim))
+        if count > 0 and x.size != count:
+            raise ValueError("Number of coordinates read: %s, "
+                             "expected %s!" % (x.size, count))
+        if x.size % ndim != 0:
+            raise ValueError("Number of coordinates read: %s, "
+                             "expected a multiple of %s!" % (x.size, ndim))
         return Coords(x.reshape(-1, ndim))
 
 
     @classmethod
-    def fromfile(clas,fil,**kargs):
+    def fromfile(clas, fil, **kargs):
         """Read a :class:`Coords` from file.
 
         This uses :func:`numpy.fromfile` to read coordinates from a file
@@ -4047,9 +4056,10 @@ class Coords(ndarray):
         numpy.tofile: write an array to file
 
         """
-        x = fromfile(fil,dtype=Float,**kargs)
-        if x.size % 3 != 0 :
-            raise ValueError("Number of coordinates read: %s, should be multiple of 3!" % x.size)
+        x = fromfile(fil, dtype=Float, **kargs)
+        if x.size % 3 != 0:
+            raise ValueError("Number of coordinates read: %s, "
+                             "should be multiple of 3!" % x.size)
         return Coords(x.reshape(-1, 3))
 
 
@@ -4108,7 +4118,7 @@ class Coords(ndarray):
         return self + outer(div, X-self).reshape((-1,)+self.shape)
 
 
-    def convexHull(self,dir=None,return_mesh=False):
+    def convexHull(self, dir=None, return_mesh=False):
         """Return the 2D or 3D convex hull of a :class:`Coords`.
 
         Parameters
@@ -4153,18 +4163,18 @@ class Coords(ndarray):
         if dir is not None and isInt(dir):
             ind = list(range(3))
             ind.remove(dir)
-            points = points[:,ind]
+            points = points[:, ind]
         hull = scipy_itf.convexHull(points)
         if return_mesh:
             from pyformex.mesh import Mesh
-            hull = Mesh(self.points(),hull).compact()
+            hull = Mesh(self.points(), hull).compact()
             if dir is not None and isInt(dir):
-                hull.coords[:,dir] = 0.0
+                hull.coords[:, dir] = 0.0
 
         return hull
 
 
-    def actor(self,**kargs):
+    def actor(self, **kargs):
         """This allows a Coords object to be drawn as Geometry"""
 
         if self.npoints() == 0:
@@ -4182,8 +4192,8 @@ class Coords(ndarray):
 
     # deprecated but kept for compatibility
 
-    def bump1(self,dir,a,func=None,dist=0):
-        return self.bump(dir,a,func,dist=dist)
+    def bump1(self, dir, a, func=None, dist=0):
+        return self.bump(dir, a, func, dist=dist)
 
 
 ###########################################################################
@@ -4191,7 +4201,6 @@ class Coords(ndarray):
 ##   functions
 ##
 #########################
-#
 
 def otherAxes(i):
     """Return all global axes except the specified one
@@ -4208,11 +4217,11 @@ def otherAxes(i):
         that (i,j,k) is a right-handed coordinate system.
     """
     if i == 0:
-        return (1,2)
+        return (1, 2)
     elif i == 1:
-        return (2,0)
+        return (2, 0)
     elif i == 2:
-        return (0,1)
+        return (0, 1)
     else:
         raise ValueError("Invalid axis number")
 
@@ -4255,13 +4264,13 @@ def bbox(objects):
             [ 2.,  1.,  0.]])
 
     """
-    if not isinstance(objects,(list,tuple)):
-        objects = [ objects ]
+    if not isinstance(objects, (list, tuple)):
+        objects = [objects]
     bboxes = [f.bbox() for f in objects if hasattr(f, 'bbox') and not isnan(f.bbox()).any()]
     bboxes = [bb for bb in bboxes if bb is not None]
     if len(bboxes) == 0:
         o = origin()
-        bboxes = [ [o, o] ]
+        bboxes = [[o, o]]
     return Coords(concatenate(bboxes)).bbox()
 
 
@@ -4340,7 +4349,7 @@ def origin():
     return Coords(zeros((3)))
 
 
-def pattern(s,aslist=False):
+def pattern(s, aslist=False):
     """Generate a sequence of points on a regular grid.
 
     This function creates a sequence of points that are on a regular grid
@@ -4468,7 +4477,7 @@ def pattern(s,aslist=False):
     return l
 
 
-def xpattern(s,nplex=1):
+def xpattern(s, nplex=1):
     """Create a Coords object from a string pattern.
 
     Create a sequence of points using :func:`pattern`, and groups the
@@ -4512,7 +4521,7 @@ def xpattern(s,nplex=1):
         raise ValueError("Could not reshape points list to plexitude %s" % nplex)
 
 
-def align(L,align,offset=(0.,0.,0.)):
+def align(L, align, offset=(0., 0., 0.)):
     """Align a list of geometrical objects.
 
     Parameters
@@ -4568,4 +4577,4 @@ def align(L,align,offset=(0.,0.,0.)):
     return r
 
 
-### End
+# End

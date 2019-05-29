@@ -35,20 +35,20 @@ _techniques = ['color']
 from pyformex.gui.draw import *
 
 def run():
-    m = 36 # number of cells along torus big circle
-    n = 36 # number of cells along torus small circle
+    m = 36  # number of cells along torus big circle
+    n = 36  # number of cells along torus small circle
     print("Create a triangle with three colored members")
     F = Formex('l:164', [1, 2, 3])
-    clear();draw(F);pause()
+    clear(); draw(F); pause()
     print("Replicate it into a rectangular pattern")
     F = F.replicm((m, n))
-    clear();draw(F);pause()
+    clear(); draw(F); pause()
     print("Fold the rectangle into a tube")
     G = F.translate(2, 1).cylindrical([2, 1, 0], [1., 360./n, 1.])
-    clear();draw(G, view='right');pause()
+    clear(); draw(G, view='right'); pause()
     print("Bend the tube into a torus with mean radius 5")
     H = G.translate(0, 5).cylindrical([0, 2, 1], [1., 360./m, 1.])
-    clear();draw(H, view='iso');pause()
+    clear(); draw(H, view='iso'); pause()
     print("Cut a part from the torus")
 
     K = H.cutWithPlane([0., 2., 0.], [1., 1., 1.], side='-')

@@ -47,7 +47,7 @@ def drawAxis(len, dir, text):
 
 def drawFrame(P):
     """Draw a dashed frame at position P."""
-    d, e = (2, 3) # dash length and step
+    d, e = (2, 3)  # dash length and step
     h = Formex('l:1').scale(d)
     v = h.rotate(-90).replic(4, -e, 1)
     h = h.replic(6, e, 0)

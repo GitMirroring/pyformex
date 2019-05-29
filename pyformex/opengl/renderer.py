@@ -45,7 +45,7 @@ from OpenGL import GL
 
 class Renderer(object):
 
-    def __init__(self,canvas,shader=None):
+    def __init__(self, canvas, shader=None):
         self.canvas = canvas
         self.camera = canvas.camera
         self.canvas.makeCurrent()
@@ -59,17 +59,17 @@ class Renderer(object):
         lightprof = self.canvas.lightprof
         mat = self.canvas.material
         #print(lightprof)
-        lights = [ light for light in lightprof.lights if light.enabled ]
+        lights = [light for light in lightprof.lights if light.enabled]
         #for light in lights:
         #    print(light)
         nlights = len(lights)
-        ambient = lightprof.ambient * np.ones(3) # global ambient
+        ambient = lightprof.ambient * np.ones(3)  # global ambient
         for light in lights:
             ambient += light.ambient
-        ambient = np.clip(ambient, 0., 1.) # clip, OpenGL does anyways
-        diffuse = np.array([ light.diffuse for light in lights ]).ravel()
-        specular = np.array([ light.specular for light in lights ]).ravel()
-        position = np.array([ light.position[:3] for light in lights ]).ravel()
+        ambient = np.clip(ambient, 0., 1.)  # clip, OpenGL does anyways
+        diffuse = np.array([light.diffuse for light in lights]).ravel()
+        specular = np.array([light.specular for light in lights]).ravel()
+        position = np.array([light.position[:3] for light in lights]).ravel()
         #print("diffcolor = %s" % diffuse)
         #print("lightdir = %s" % position)
         settings = Attributes({
@@ -118,7 +118,7 @@ class Renderer(object):
             GL.glDepthFunc(GL.GL_LESS)
             self.setDefaults()
             if obj.trl or obj.rot or obj.trl0:
-                self.loadMatrices(rot=self.rot,trl=self.trl,trl0=self.trl0)
+                self.loadMatrices(rot=self.rot, trl=self.trl, trl0=self.trl0)
             obj.render(self)
             if obj.trl or obj.rot or obj.trl0:
                 self.loadMatrices()
@@ -132,7 +132,7 @@ class Renderer(object):
             GL.glPopName()
 
 
-    def loadMatrices(self,rot=None,trl=None,trl0=None):
+    def loadMatrices(self, rot=None, trl=None, trl0=None):
         """Load the rendering matrices.
 
         rot, trl, trl0 are additional rotation, translation and
@@ -155,7 +155,7 @@ class Renderer(object):
         self.shader.uniformMat3('normalstransform', transinv.flatten().astype(np.float32))
 
 
-    def render3D(self,actors,pick=None):
+    def render3D(self, actors, pick=None):
         """Render the 3D actors in the scene.
 
         """
@@ -178,10 +178,10 @@ class Renderer(object):
 
         # sort actors in back and front, and select visible
         actors = back(actors) + front(actors)
-        actors =  [ o for o in actors if o.visible is not False ]
+        actors =  [o for o in actors if o.visible is not False]
 
         GL.glEnable(GL.GL_DEPTH_TEST)
-        GL.glDepthMask (GL.GL_TRUE)
+        GL.glDepthMask(GL.GL_TRUE)
 
         if pick:
             # PICK MODE
@@ -198,8 +198,8 @@ class Renderer(object):
         else:
             # ALPHABLEND
             # 2D actors are by default transparent!
-            opaque = [ a for a in actors if a.opak ]
-            transp = [ a for a in actors if not a.opak ]
+            opaque = [a for a in actors if a.opak]
+            transp = [a for a in actors if not a.opak]
 
             # First render the opaque objects
             self.renderObjects(opaque)
@@ -208,7 +208,7 @@ class Renderer(object):
             # Disable writing to the depth buffer
             # as everything behind the transparent object
             # also needs to be drawn
-            GL.glDepthMask (GL.GL_FALSE)
+            GL.glDepthMask(GL.GL_FALSE)
 
             if pf.cfg['render/transp_nocull']:
                 GL.glDisable(GL.GL_CULL_FACE)
@@ -224,7 +224,7 @@ class Renderer(object):
             else:
                 GL.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA)
             self.renderObjects(transp)
-            GL.glDisable (GL.GL_BLEND)
+            GL.glDisable(GL.GL_BLEND)
 
         ## if actors1:
         ##     modelview = Matrix4()
@@ -236,10 +236,10 @@ class Renderer(object):
         ##     self.renderObjects(actors1)
 
 
-        GL.glDepthMask (GL.GL_TRUE)
+        GL.glDepthMask(GL.GL_TRUE)
 
 
-    def render2D(self,actors):
+    def render2D(self, actors):
         """Render 2D decorations.
 
         """
@@ -252,10 +252,10 @@ class Renderer(object):
         modelview = Matrix4()
         self.shader.uniformMat4('modelview', modelview.gl())
 
-        left = 0. # -0.5
-        right = float(self.canvas.width()) # -0.5
-        bottom = 0. # -0.5
-        top = float(self.canvas.height()) # -0.5
+        left = 0.  # -0.5
+        right = float(self.canvas.width())  # -0.5
+        bottom = 0.  # -0.5
+        top = float(self.canvas.height())  # -0.5
         near = -1.
         far = 1.
         projection = orthogonal_matrix(left, right, bottom, top, near, far)
@@ -263,15 +263,15 @@ class Renderer(object):
 
         GL.glDisable(GL.GL_DEPTH_TEST)
         GL.glDisable(GL.GL_CULL_FACE)
-        GL.glDepthMask (GL.GL_FALSE)
+        GL.glDepthMask(GL.GL_FALSE)
 
         # ALPHABLEND
         #
         # We need blending for text rendering!
         #
         # 2D actors are by default opak!
-        opaque = [ a for a in actors if a.opak is None or a.opak ]
-        transp = [ a for a in actors if a.opak is False]
+        opaque = [a for a in actors if a.opak is None or a.opak]
+        transp = [a for a in actors if a.opak is False]
 
         # First render the opaque objects
         self.renderObjects(opaque)
@@ -294,11 +294,11 @@ class Renderer(object):
         else:
              GL.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA)
         self.renderObjects(transp)
-        GL.glDisable (GL.GL_BLEND)
-        GL.glDepthMask (GL.GL_TRUE)
+        GL.glDisable(GL.GL_BLEND)
+        GL.glDepthMask(GL.GL_TRUE)
 
 
-    def renderBG(self,actors):
+    def renderBG(self, actors):
         """Render 2D background actors.
 
         """
@@ -320,7 +320,7 @@ class Renderer(object):
         self.renderObjects(actors)
 
 
-    def render(self,scene,pick=None):
+    def render(self, scene, pick=None):
         """Render the geometry for the scene."""
         self.shader.bind(picking=bool(pick))
         try:
@@ -332,7 +332,7 @@ class Renderer(object):
             self.render2D(back(scene.decorations)+back(scene.annotations))
 
             # The 3D actors
-            self.render3D(scene.actors,pick)
+            self.render3D(scene.actors, pick)
 
             # The 2D front decorations
             self.render2D(front(scene.annotations)+front(scene.decorations))
@@ -346,12 +346,12 @@ class Renderer(object):
 
 def front(actorlist):
     """Return the actors from the list that have ontop=True"""
-    return [ a for a in actorlist if a.ontop ]
+    return [a for a in actorlist if a.ontop]
 
 
 def back(actorlist):
     """Return the actors from the list that have ontop=False"""
-    return [ a for a in actorlist if not a.ontop ]
+    return [a for a in actorlist if not a.ontop]
 
 
 # End

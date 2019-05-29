@@ -75,7 +75,7 @@ def createGrid():
         B = B.clip(B.test('any', dir=0, min=x_clip[0]+tol*b, max=x_clip[1]-tol*b))
     if y_clip:
         B = B.clip(B.test('any', dir=1, min=y_clip[0]+tol*h, max=y_clip[1]-tol*h))
-    export({grid_name:B})
+    export({grid_name: B})
 
 
 def createSuperShape():
@@ -90,7 +90,7 @@ def createSuperShape():
     if post:
         print("Post transformation")
         F = eval(post)
-    export({name:F})
+    export({name: F})
 
 
 def drawGrid():
@@ -167,7 +167,7 @@ def save():
         print("Saving to file")
         savefile.write('%s\n' % str(dialog.results))
         savefile.flush()
-        globals().update({'grid_name': gname.next(), 'name': sname.next(),})
+        globals().update({'grid_name': gname.next(), 'name': sname.next(), })
         if dialog:
            dialog['grid_name'].setValue(grid_name)
            dialog['name'].setValue(name)

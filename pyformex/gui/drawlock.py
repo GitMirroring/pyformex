@@ -56,7 +56,7 @@ class DrawLock(object):
                 time.sleep(0.01)  # to avoid overusing the cpu
 
 
-    def lock(self,time=None):
+    def lock(self, time=None):
         """Lock the drawing function for the next time seconds.
 
         If a no time is specified, a global value is used.
@@ -140,7 +140,7 @@ class Repeater(object):
     - or else, with the value returned by the function.
 
     """
-    def __init__(self,func,duration=-1,maxcount=-1,sleep=0):
+    def __init__(self, func, duration=-1, maxcount=-1, sleep=0):
         """Create a new repeater"""
         pf.debug("REPEAT: %s, %s" % (duration, maxcount), pf.DEBUG.SCRIPT)
         self.exitcode = False
@@ -149,7 +149,7 @@ class Repeater(object):
         self.maxcount = maxcount
         self.sleep = sleep
 
-    def start(self,*args,**kargs):
+    def start(self, *args, **kargs):
         """Start repeated execution"""
         timer = None
         if self.duration >= 0:
@@ -161,7 +161,7 @@ class Repeater(object):
             pf.debug("Loop Exitcode %s, Count: %s" % (self.exitcode, count), pf.DEBUG.SCRIPT)
             pf.app.processEvents()
             if callable(self.func):
-                self.exitcode = self.func(*args,**kargs)
+                self.exitcode = self.func(*args, **kargs)
                 if self.exitcode:
                     break
             count += 1
@@ -177,7 +177,7 @@ class Repeater(object):
         """Stop the repeater because of a timeout"""
         self.exitcode = 2
 
-    def stop(self,exitcode=1):
+    def stop(self, exitcode=1):
         """Interrupt a repeater with given exitcode"""
         self.exitcode = exitcode
 

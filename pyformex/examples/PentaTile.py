@@ -49,24 +49,24 @@ def pentagonMann():
 
     """
     # lengths of the sides
-    lengths = array([1.,0.5,1./sqrt(2.)/(sqrt(3.)-1),0.5,0.5])
+    lengths = array([1., 0.5, 1./sqrt(2.)/(sqrt(3.)-1), 0.5, 0.5])
     # inner angles of the pentagons
-    angles = array([60.,135.,105.,90.,150.])
-    lengths = roll(lengths,nroll)
-    angles = roll(angles,nroll)
+    angles = array([60., 135., 105., 90., 150.])
+    lengths = roll(lengths, nroll)
+    angles = roll(angles, nroll)
     rotations = 180.-angles
-    grotations = roll(cumsum(rotations),1)
+    grotations = roll(cumsum(rotations), 1)
 
     print("lengths: %s" % lengths)
     print("angles: %s" % angles)
     print("rotations: %s" % rotations)
     print("cumulative rotations: %s" % grotations)
-    u = Coords([1.,0.,0.])
-    X = Coords([ u.scale(l).rotate(r) for l,r in zip(lengths,grotations) ])
+    u = Coords([1., 0., 0.])
+    X = Coords([u.scale(l).rotate(r) for l, r in zip(lengths, grotations)])
     #print(X)
-    Y = cumsum(X,axis=0)
+    Y = cumsum(X, axis=0)
     print(Y)
-    return fillBorder(Y,method='border')
+    return fillBorder(Y, method='border')
 
 
 def run():
@@ -78,8 +78,8 @@ def run():
     drawNumbers(F.coords)
     R = 0.5*(F.coords[nroll+1] + F.coords[nroll+2])
     draw(R)
-    G = F.rotate(180,around=R)
-    draw(G,color=magenta)
+    G = F.rotate(180, around=R)
+    draw(G, color=magenta)
 
 
 

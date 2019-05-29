@@ -99,7 +99,7 @@ def properties(o):
     properties are public attributes (not starting with an '_') that
     are not callable.
     """
-    keys = [ k for k in sorted(dir(o)) if not k.startswith('_') and not callable(getattr(o, k)) ]
+    keys = [k for k in sorted(dir(o)) if not k.startswith('_') and not callable(getattr(o, k))]
     return utils.selectDict(o.__dict__, keys)
 
 
@@ -187,14 +187,14 @@ class WebGL(object):
 
         if not scripts:
             if pf.cfg['webgl/devel']:
-                scripts = ['fewgl.js' ]
+                scripts = ['fewgl.js']
                 if gui:
                     scripts.append('xtk_xdat.gui.js')
                 scripts = [
                     (pf.cfg['webgl/devpath'] / f).as_uri() for f in scripts
                     ]
             else:
-                scripts = [ pf.cfg['webgl/script'] ]
+                scripts = [pf.cfg['webgl/script']]
                 if gui:
                     scripts.append(pf.cfg['webgl/guiscript'])
         self.scripts = scripts
@@ -219,14 +219,15 @@ class WebGL(object):
         self.urlprefix = urlprefix
         self.scenes = []
         if cleanup:
-            p = self.name.parent
-            existing = p.glob(self.name+'.html') + p.glob(self.name+'.js') + p.glob(self.name+'_*.pgf*') + p.glob(self.name+'_*.stl*')
+            existing = []
+            for g in ['*.html', '*.js', '_*.pgf*', '_*.stl*']:
+                existing += (self.name + g).glob()
             print("Removing existing files: %s" % existing)
             for f in existing:
                 f.unlink()
 
 
-    def addScene(self,name=None,camera=True):
+    def addScene(self, name=None, camera=True):
         """Add the current OpenGL scene to the WebGL model.
 
         This method adds all the geometry in the current viewport to
@@ -253,7 +254,7 @@ class WebGL(object):
 
         self.bgcolor = pf.canvas.settings.bgcolor
         print("Exporting %s actors from current scene" % len(pf.canvas.actors))
-        sorted_actors = [ a for a in pf.canvas.actors if a.opak ] + [ a for a in pf.canvas.actors if not a.opak ]
+        sorted_actors = [a for a in pf.canvas.actors if a.opak] + [a for a in pf.canvas.actors if not a.opak]
         for i, a in enumerate(sorted_actors):
             o = a.object
             atype = type(a).__name__
@@ -264,7 +265,7 @@ class WebGL(object):
         if camera is True:
             ca = pf.canvas.camera
             print(ca.report())
-            if not np.allclose(ca.area,((0.,0.),(1.,1.))):
+            if not np.allclose(ca.area, ((0., 0.), (1., 1.))):
                 pf.warning("You current display uses soft zooming. The exported WebGL model currently does not have that feature, so the displayed area may be different from the pyFormex view.\nTo create a pyFormex display without soft zooming, use Camera->ZoomAll and the zoom in or out using only the Camera->DollyIn and/or Camera->Dolly/Out.")
             self.setCamera(focus=ca.focus, position=ca.eye, up=ca.upvector)
         elif camera is False:
@@ -288,8 +289,8 @@ class WebGL(object):
 
         # add drawables
         for i, d in enumerate(actor.drawable):
-            attrib = Attributes(actor,d)
-            attrib.file = '%s_s%s_%s%s' % (self.name,len(self.scenes),actor.name,self.dataformat)
+            attrib = Attributes(actor, d)
+            attrib.file = '%s_s%s_%s%s' % (self.name, len(self.scenes), actor.name, self.dataformat)
             # write the object to a .pgf file
             # we do not store the back faces, reuse the front faces file instead
             if not attrib.name.endswith('_back'):
@@ -312,7 +313,7 @@ class WebGL(object):
                         # !!!! QUICK FIX for correctly reading colors
                         #      from the fewgl.js, which only has RGB no RGBA
                         color = np.asarray(attrib.cbo).reshape(-1, 4)
-                        obj.attrib(color=color[elems,:3])
+                        obj.attrib(color=color[elems, :3])
                 #print("WRITING %s" % attrib.name)
                 Geometry.write(obj, attrib.file, sep=self.sep)
 
@@ -343,7 +344,7 @@ class WebGL(object):
                     controllers.append((attrib.name, name[:-1] + ' color', 'color'))
 
         # add faces if there are drawables for the front and back faces
-        names = [ attrib.name for attrib in drawables ]
+        names = [attrib.name for attrib in drawables]
         #print("NAMES: %s" % names)
         if actor.name+'_front' in names and actor.name+'_back' in names:
             #print("ADDING FACES CONTROL")
@@ -370,7 +371,7 @@ class WebGL(object):
         contr = []
         if 'visible' in control:
             contr.append((attrib.name, 'visible', 'visible'))
-        if actor.visible is not None :
+        if actor.visible is not None:
             attrib.visible = actor.visible
         drawables.append(attrib)
         controllers = contr + controllers
@@ -380,7 +381,7 @@ class WebGL(object):
             self._gui.append((actor.name, actor.caption, controllers))
 
 
-    def setCamera(self,**kargs):
+    def setCamera(self, **kargs):
         """Set the camera position and direction.
 
         This takes two (optional) keyword parameters:
@@ -395,7 +396,7 @@ class WebGL(object):
         self._camera = Dict(kargs)
 
 
-    def format_actor (self, actor):
+    def format_actor(self, actor):
         """Export an actor in Javascript format for fewgl."""
         s = ""
         for attr in actor:
@@ -486,7 +487,7 @@ var gui_global_alphablend = gui_global.add(r,'toggleAlphablend');
         return s
 
 
-    def start_js(self,name):
+    def start_js(self, name):
         """Export the start of the js file.
 
         Parameters:
@@ -522,7 +523,7 @@ show%s();
         self.jsfile.write(s)
 
 
-    def exportScene(self,name=None):
+    def exportScene(self, name=None):
         """Export the current OpenGL scene to the WebGL model.
 
         Parameters:
@@ -558,7 +559,7 @@ r.init();
         js_alphablend = str(pf.canvas.settings.alphablend).lower()
         s += "r.setAlphablend(%s);\n" % js_alphablend
 
-        s += '\n'.join([self.format_actor(a) for a in self._actors ])
+        s += '\n'.join([self.format_actor(a) for a in self._actors])
         if self._gui:
             s += self.format_gui()
         if self._camera:
@@ -582,7 +583,7 @@ r.render();
         self.scenes.append(name)
 
 
-    def export(self,body='',createdby=-1):
+    def export(self, body='', createdby=-1):
         """Finish the export by creating the html file.
 
         Parameters:
@@ -611,8 +612,8 @@ r.render();
                 body += createSceneButtons(self.scenes)
 
             exported_webgl = createWebglHtml(
-                htmlname,self.scripts,self.bgcolor,body,
-                self.description,self.keywords,self.author,self.title)
+                htmlname, self.scripts, self.bgcolor, body,
+                self.description, self.keywords, self.author, self.title)
             print("Exported WebGL model to %s" % exported_webgl)
             return exported_webgl
         else:
@@ -622,7 +623,7 @@ r.render();
 def createSceneButtons(scenes):
     body = "<div style='position:absolute;top:150px;left:10px;'>"
     for name in scenes:
-        body += "<button onclick='show%s()'>Show %s</button><br />" % (name,name)
+        body += "<button onclick='show%s()'>Show %s</button><br />" % (name, name)
     body += "</div>"
     return body
 
@@ -635,12 +636,12 @@ def createdBy(width=0):
         width = ''
     return """<div id='pyformex' style='position:absolute;top:10px;left:10px;'>
 <a href='%s' target=_blank><img src='%s' border=0%s></a>
-</div>""" % (pf.cfg['webgl/logo_link'],pf.cfg['webgl/logo'],width)
+</div>""" % (pf.cfg['webgl/logo_link'], pf.cfg['webgl/logo'], width)
 
 
-def createWebglHtml(name,scripts=[],bgcolor='white',body='',
+def createWebglHtml(name, scripts=[], bgcolor='white', body='',
                     description='WebGL model', keywords="pyFormex, WebGL",
-                    author='', title='pyFormex WebGL model',header=''):
+                    author='', title='pyFormex WebGL model', header=''):
     """Create a html file for a WebGL model.
 
     Returns the absolute pathname to the created HTML file.
@@ -669,14 +670,14 @@ def createWebglHtml(name,scripts=[],bgcolor='white',body='',
 %s
 </body>
 </html>
-""" % (colors.WEBcolor(bgcolor),body)
+""" % (colors.WEBcolor(bgcolor), body)
 
     htmlfile = Path(name)
     htmlfile.write_text(s)
     return htmlfile.resolve()
 
 
-def surface2webgl(S,name,caption=None):
+def surface2webgl(S, name, caption=None):
     """Create a WebGL model of a surface
 
     - `S`: TriSurface
@@ -693,10 +694,10 @@ def surface2webgl(S,name,caption=None):
 def createMultiWebGL():
     """Creates a multimodel WebGL from single WebGL models"""
     from pyformex.gui.draw import askFilename, askNewFilename, ack, showHTML
-    models = askFilename(filter=['html','js'],multi=True)
+    models = askFilename(filter=['html', 'js'], multi=True)
     if not models:
         return
-    combined = askNewFilename(filter=['html','js'],caption="Enter name of the combined model")
+    combined = askNewFilename(filter=['html', 'js'], caption="Enter name of the combined model")
     if not combined:
         return
 
@@ -708,15 +709,15 @@ def createMultiWebGL():
     window.onload = function() {
     show%s()
     }
-    """ % (pf.fullVersion(),utils.projectName(models[0])),file=fout)
+    """ % (pf.fullVersion(), utils.projectName(models[0])), file=fout)
 
         body = createdBy()
         body += "<div style='position:absolute;top:150px;left:10px;'>"
         for model in models:
             name = model.stem
-            body += "<button onclick='show%s()'>Show %s</button><br />" % (name,name)
-            print('',file=fout)
-            print("show%s = function() {" % name,file=fout)
+            body += "<button onclick='show%s()'>Show %s</button><br />" % (name, name)
+            print('', file=fout)
+            print("show%s = function() {" % name, file=fout)
             with model.with_suffix('.js').open('r') as f:
                 s = f.readlines()
             while len(s) > 0:
@@ -729,15 +730,15 @@ def createMultiWebGL():
     if (the_renderer != null) the_renderer.destroy();
     the_renderer = new X.renderer3D();
     var r = the_renderer;
-    """,file=fout)
+    """, file=fout)
             else:
                 raise ValueError("Invalid WebGL script %s" % fn)
 
             while len(s) > 0:
                 line = s.pop(0)
-                print(line,file=fout)
+                print(line, file=fout)
                 if line.startswith("var gui = new dat.GUI"):
-                    print("the_menu = gui;",file=fout)
+                    print("the_menu = gui;", file=fout)
         fout.close()
 
     body += "</div>"

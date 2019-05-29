@@ -34,7 +34,7 @@ _techniques = ['color']
 
 from pyformex.gui.draw import *
 
-L = 12000 # Nominal length of the bridge
+L = 12000  # Nominal length of the bridge
 N = 12    # Number of modules (should be even)
 Lo = 300  # Overshoot at the end of the bridge
 B = 2000  # Nominal width of the bridge
@@ -45,7 +45,7 @@ Hb = 600  # Height of the bracing
 
 # First we half of one of the trusses. The origin is at the center of the
 # bridge
-Lm = L/N # modular length
+Lm = L/N  # modular length
 n = N//2  # number of modules for half bridge
 b = B/2
 

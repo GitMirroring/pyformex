@@ -71,12 +71,12 @@ def loadLibGL():
 def gl_pickbuffer():
     "Return a list of the 2nd numbers in the openGL pick buffer."
     buf = GL.glRenderMode(GL.GL_RENDER)
-    return np.asarray([ r[2] for r in buf ])
+    return np.asarray([r[2] for r in buf])
 
 # Used in CanvasSettings.glOverride !
 from OpenGL.GL import glLineWidth as glLinewidth, glPointSize as glPointsize
 
-fill_modes = [ GL.GL_FRONT_AND_BACK, GL.GL_FRONT, GL.GL_BACK ]
+fill_modes = [GL.GL_FRONT_AND_BACK, GL.GL_FRONT, GL.GL_BACK]
 fill_mode = GL.GL_FRONT_AND_BACK
 
 def glFillMode(mode):
@@ -211,7 +211,7 @@ def glViewport():
 ############### OpenGL Lighting #################################
 
 class Material(object):
-    def __init__(self,name,ambient=0.2,diffuse=0.2,specular=0.9,emission=0.1,shininess=2.0):
+    def __init__(self, name, ambient=0.2, diffuse=0.2, specular=0.9, emission=0.1, shininess=2.0):
         self.name = str(name)
         self.ambient = float(ambient)
         self.diffuse = float(diffuse)
@@ -220,7 +220,7 @@ class Material(object):
         self.shininess = float(shininess)
 
 
-    def setValues(self,**kargs):
+    def setValues(self, **kargs):
         #print "setValues",kargs
         for k in kargs:
             #print k,kargs[k]
@@ -256,7 +256,7 @@ def createMaterials():
     mats = getMaterials()
     matdb = {}
     for m in mats:
-        matdb[m] = Material(m,**mats[m])
+        matdb[m] = Material(m, **mats[m])
     return matdb
 
 
@@ -269,11 +269,11 @@ class Light(object):
 
     """
 
-    def __init__(self,ambient=0.0,diffuse=0.0,specular=0.0,position=[0., 0., 1.],enabled=True):
+    def __init__(self, ambient=0.0, diffuse=0.0, specular=0.0, position=[0., 0., 1.], enabled=True):
         self.setValues(ambient, diffuse, specular, position)
         self.enable(enabled)
 
-    def setValues(self,ambient=None,diffuse=None,specular=None,position=None):
+    def setValues(self, ambient=None, diffuse=None, specular=None, position=None):
         if ambient is not None:
             self.ambient = colors.GLcolor(ambient)
         if diffuse is not None:
@@ -283,14 +283,14 @@ class Light(object):
         if position is not None:
             self.position = at.checkArray(position, (3,), 'f')
 
-    def enable(self,onoff=True):
+    def enable(self, onoff=True):
         self.enabled = bool(onoff)
 
     def disable(self):
         self.enable(False)
 
 
-    def __str__(self,name=''):
+    def __str__(self, name=''):
         return """LIGHT%s (enabled: %s):
     ambient color:  %s
     diffuse color:  %s
@@ -428,15 +428,15 @@ class CanvasSettings(Dict):
             'avgnormals': False,
             }),
         }
-    bgcolor_modes = [ 'solid', 'vertical', 'horizontal', 'full' ]
-    edge_modes = [ 'none', 'feature', 'all' ]
+    bgcolor_modes = ['solid', 'vertical', 'horizontal', 'full']
+    edge_modes = ['none', 'feature', 'all']
 
-    def __init__(self,**kargs):
+    def __init__(self, **kargs):
         """Create a new set of CanvasSettings."""
         Dict.__init__(self)
         self.reset(kargs)
 
-    def reset(self,d={}):
+    def reset(self, d={}):
         """Reset the CanvasSettings to its defaults.
 
         The default values are taken from the configuration files.
@@ -449,7 +449,7 @@ class CanvasSettings(Dict):
         if d:
             self.update(d)
 
-    def update(self,d,strict=True):
+    def update(self, d, strict=True):
         """Update current values with the specified settings
 
         Returns the sanitized update values.
@@ -458,19 +458,19 @@ class CanvasSettings(Dict):
         Dict.update(self, ok)
 
     @classmethod
-    def checkDict(clas,dict,strict=True):
+    def checkDict(clas, dict, strict=True):
         """Transform a dict to acceptable settings."""
         ok = {}
         for k, v in dict.items():
             try:
-                if k in [ 'bgcolor', 'fgcolor', 'bkcolor', 'slcolor',
-                          'colormap', 'bkcolormap' ]:
+                if k in ['bgcolor', 'fgcolor', 'bkcolor', 'slcolor',
+                          'colormap', 'bkcolormap']:
                     if v is not None:
                         v = saneColor(v)
                 elif k in ['bgimage']:
                     v = str(v)
                 elif k in ['smooth', 'fill', 'lighting', 'culling',
-                           'alphablend', 'avgnormals',]:
+                           'alphablend', 'avgnormals', ]:
                     v = bool(v)
                 elif k in ['linewidth', 'pointsize', 'marksize']:
                     v = float(v)
@@ -585,7 +585,7 @@ class Canvas(object):
     OpenGL format, which is only established by the derived OpenGL widget.
     """
 
-    def __init__(self,settings={}):
+    def __init__(self, settings={}):
         """Initialize an empty canvas with default settings."""
         from pyformex.gui import views
         loadLibGL()
@@ -611,7 +611,7 @@ class Canvas(object):
         return self._focus is not None
 
     @focus.setter
-    def focus(self,onoff):
+    def focus(self, onoff):
         if onoff:
             self.add_focus_rectangle()
         else:
@@ -638,7 +638,7 @@ class Canvas(object):
     ##     glLighting(state)
 
 
-    def resetDefaults(self,dict={}):
+    def resetDefaults(self, dict={}):
         """Return all the settings to their default values."""
         self.settings.reset(dict)
         self.resetLighting()
@@ -658,7 +658,7 @@ class Canvas(object):
         self.lightmodel = pf.cfg['render/lightmodel']
         self.setMaterial(pf.cfg['render/material'])
         self.lightset = pf.cfg['render/lights']
-        lights = [ Light(**pf.cfg['light/%s' % light]) for light in self.lightset ]
+        lights = [Light(**pf.cfg['light/%s' % light]) for light in self.lightset]
         self.lightprof = LightProfile(pf.cfg['render/ambient'], lights)
 
 
@@ -683,13 +683,13 @@ class Canvas(object):
         ## # to store these (in __init__.draw) and Dict does not allow
         ## # a 'clear' key.
 
-        if 'clear' in d and isinstance(d['clear'],bool):
+        if 'clear' in d and isinstance(d['clear'], bool):
             d['clear_'] = d['clear']
             del d['clear']
         self.drawoptions.update(d)
 
 
-    def setRenderMode(self,mode,lighting=None):
+    def setRenderMode(self, mode, lighting=None):
         """Set the rendering mode.
 
         This sets or changes the rendermode and lighting attributes.
@@ -718,11 +718,11 @@ class Canvas(object):
             self.reset()
 
         else:
-            pf.debug("NO camera, but setting rendermode anyways",pf.DEBUG.OPENGL)
+            pf.debug("NO camera, but setting rendermode anyways", pf.DEBUG.OPENGL)
             self.rendermode = mode
 
 
-    def setWireMode(self,state,mode=None):
+    def setWireMode(self, state, mode=None):
         """Set the wire mode.
 
         This toggles the drawing of edges on top of 2D and 3D geometry.
@@ -809,7 +809,7 @@ class Canvas(object):
 
     def setLineStipple(self, repeat, pattern):
         """Set the linestipple for line rendering."""
-        self.settings.update({'linestipple':(repeat, pattern)})
+        self.settings.update({'linestipple': (repeat, pattern)})
 
 
     def setPointSize(self, sz):
@@ -817,7 +817,7 @@ class Canvas(object):
         self.settings.pointsize = float(sz)
 
 
-    def setBackground(self,color=None,image=None):
+    def setBackground(self, color=None, image=None):
         """Set the color(s) and image.
 
         Change the background settings according to the specified parameters
@@ -844,7 +844,7 @@ class Canvas(object):
 
     def createBackground(self):
         """Create the background object."""
-        F = cuboid2d(xmin=[-1.,-1.],xmax=[1.,1.])
+        F = cuboid2d(xmin=[-1., -1.], xmax=[1., 1.])
         # TODO: Currently need a Mesh for texture
         F = F.toMesh()
         image = None
@@ -854,9 +854,9 @@ class Canvas(object):
                 image = qimage2numpy(self.settings.bgimage, indexed=False)
             except:
                 pass
-        actor = Actor(F,name='background',rendermode='smooth',
-                      color=[self.settings.bgcolor],texture=image,
-                      rendertype=3,opak=True,lighting=False,view='front',
+        actor = Actor(F, name='background', rendermode='smooth',
+                      color=[self.settings.bgcolor], texture=image,
+                      rendertype=3, opak=True, lighting=False, view='front',
                       sticky=True)
         self.scene.addAny(actor)
         self.update()
@@ -873,7 +873,7 @@ class Canvas(object):
         self.settings.slcolor = colors.GLcolor(color)
 
 
-    def setTriade(self,pos='lb',siz=100,triade=None):
+    def setTriade(self, pos='lb', siz=100, triade=None):
         """Set the Triade for this canvas.
 
         Display the Triade on the current viewport.
@@ -917,7 +917,7 @@ class Canvas(object):
                 y0 = y + h - siz
             else:
                 y0 = y + h // 2
-            A = draw(triade.scale(siz),rendertype=-2,single=True,size=siz,x=x0,y=y0)
+            A = draw(triade.scale(siz), rendertype=-2, single=True, size=siz, x=x0, y=y0)
             self.triade = A
         elif self.triade:
             self.addAny(self.triade)
@@ -948,7 +948,7 @@ class Canvas(object):
         return self.triade is not None and self.triade in self.scene.decorations
 
 
-    def setGrid(self,grid=None):
+    def setGrid(self, grid=None):
         """Set the canvas Grid for this canvas.
 
         Display the Grid on the current viewport.
@@ -1010,8 +1010,8 @@ class Canvas(object):
         self.setDefaults()
 
 
-    def setSize (self, w, h):
-        if h == 0:	# prevent divide by zero
+    def setSize(self, w, h):
+        if h == 0:  # prevent divide by zero
             h = 1
         GL.glViewport(0, 0, w, h)
         self.aspect = float(w)/h
@@ -1083,22 +1083,22 @@ class Canvas(object):
         Else, the objects are drawn in the order submitted.
         """
         if alphablend:
-            opaque = [ a for a in objects if a.opak ]
-            transp = [ a for a in objects if not a.opak ]
+            opaque = [a for a in objects if a.opak]
+            transp = [a for a in objects if not a.opak]
             for obj in opaque:
                 self.setDefaults()
                 obj.draw(canvas=self)
-            GL.glEnable (GL.GL_BLEND)
-            GL.glDepthMask (GL.GL_FALSE)
+            GL.glEnable(GL.GL_BLEND)
+            GL.glDepthMask(GL.GL_FALSE)
             if pf.cfg['draw/disable_depth_test']:
                 GL.glDisable(GL.GL_DEPTH_TEST)
-            GL.glBlendFunc (GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA)
+            GL.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA)
             for obj in transp:
                 self.setDefaults()
                 obj.draw(canvas=self)
             GL.glEnable(GL.GL_DEPTH_TEST)
-            GL.glDepthMask (GL.GL_TRUE)
-            GL.glDisable (GL.GL_BLEND)
+            GL.glDepthMask(GL.GL_TRUE)
+            GL.glDisable(GL.GL_BLEND)
         else:
             for obj in objects:
                 self.setDefaults()
@@ -1139,7 +1139,7 @@ class Canvas(object):
         GL.glFlush()
 
 
-    def zoom_2D(self,zoom=None):
+    def zoom_2D(self, zoom=None):
         if zoom is None:
             zoom = (0, self.width(), 0, self.height())
         GLU.gluOrtho2D(*zoom)
@@ -1208,7 +1208,7 @@ class Canvas(object):
     removeActor = removeAnnotation = removeDecoration = removeAny
 
 
-    def removeAll(self,sticky=False):
+    def removeAll(self, sticky=False):
         self.scene.clear(sticky)
         self.highlights.clear()
 
@@ -1224,7 +1224,7 @@ class Canvas(object):
         self.scene.bbox = bbox
 
 
-    def setCamera(self,bbox=None,angles=None,orient='xy'):
+    def setCamera(self, bbox=None, angles=None, orient='xy'):
         """Sets the camera looking under angles at bbox.
 
         This function sets the camera parameters to view the specified
@@ -1281,11 +1281,11 @@ class Canvas(object):
                 #print("canvas3: %s" % str(axes))
                 if orient == 'xz':
                     angles = angles + (-90.,)
-                    axes = axes + ((1.,0.,0.),)
+                    axes = axes + ((1., 0., 0.),)
                     #print("canvas4: %s (%s)" % (angles, axes))
-                self.camera.setAngles(angles,axes)
+                self.camera.setAngles(angles, axes)
             except:
-                raise ValueError("Invalid view angles specified: %s %s" % (angles,orient))
+                raise ValueError("Invalid view angles specified: %s %s" % (angles, orient))
 
         # set camera distance and clipping planes
         if bbox is not None:
@@ -1300,7 +1300,7 @@ class Canvas(object):
             tf = coords.tand(fovy/2.)
 
             from pyformex import simple
-            bbix = simple.regularGrid(X0, X1, [1, 1, 1],swapaxes=True)
+            bbix = simple.regularGrid(X0, X1, [1, 1, 1], swapaxes=True)
             bbix = np.dot(bbix, self.camera.rot[:3, :3])
             bbox = coords.Coords(bbix).bbox()
             dx, dy, dz = bbox[1] - bbox[0]
@@ -1333,7 +1333,7 @@ class Canvas(object):
             self.camera.resetArea()
 
 
-    def project(self,x,y,z,locked=False):
+    def project(self, x, y, z, locked=False):
         "Map the object coordinates (x,y,z) to window coordinates."""
         ## locked=False
         ## if locked:
@@ -1351,7 +1351,7 @@ class Canvas(object):
         return X[0]
 
 
-    def unproject(self,x,y,z,locked=False):
+    def unproject(self, x, y, z, locked=False):
         "Map the window coordinates (x,y,z) to object coordinates."""
         ## locked=False
         ## if locked:
@@ -1364,12 +1364,12 @@ class Canvas(object):
         ##     view = GL.glGetIntegerv(GL.GL_VIEWPORT)
         ## objx, objy, objz = GLU.gluUnProject(x, y, z, model, proj, view)
         ## return (objx, objy, objz)
-        X = self.camera.unproject([[x,y,z]])
+        X = self.camera.unproject([[x, y, z]])
         #print(X)
         return X
 
 
-    def zoom(self,f,dolly=True):
+    def zoom(self, f, dolly=True):
         """Dolly zooming.
 
         Zooms in with a factor `f` by moving the camera closer
@@ -1396,7 +1396,7 @@ class Canvas(object):
         self.camera.setArea(x0/w, y0/h, x1/w, y1/h)
 
 
-    def zoomCentered(self,w,h,x=None,y=None):
+    def zoomCentered(self, w, h, x=None, y=None):
         """Rectangle zooming with specified center.
 
         This is like zoomRectangle, but the zoom rectangle is specified
@@ -1422,11 +1422,11 @@ class Canvas(object):
         pass
 
 
-    def add_focus_rectangle(self,color=colors.pyformex_pink):
+    def add_focus_rectangle(self, color=colors.pyformex_pink):
         """Draw the focus rectangle."""
         from . import decors
         if self._focus is None:
-            self._focus = decors.Grid2D(-1.,-1.,1.,1., color=color, linewidth=2, rendertype=3)
+            self._focus = decors.Grid2D(-1., -1., 1., 1., color=color, linewidth=2, rendertype=3)
             self._focus.sticky = True
         if self._focus not in self.scene.backgrounds:
             self.addAny(self._focus)
@@ -1482,7 +1482,7 @@ class Canvas(object):
                 self.closest_pick = (self.picked[w], buf[w, 1])
 
 
-    def pick_parts(self,obj_type,store_closest=False):
+    def pick_parts(self, obj_type, store_closest=False):
         """Set the list of actor parts inside the pick_window.
 
         obj_type can be 'element', 'face', 'edge' or 'point'.
@@ -1503,7 +1503,7 @@ class Canvas(object):
         # This is e.g. used in the draw2d plugin
         # It should however not be set by the user
         if self.pickable is None:
-            pickable = [ a for a in self.actors if a.pickable ]
+            pickable = [a for a in self.actors if a.pickable]
         else:
             pickable = self.pickable
 
@@ -1517,14 +1517,14 @@ class Canvas(object):
                 #print("PICK_PARTS %s" % self.pick_mode)
                 #print(picked)
                 if store_closest:
-                    picked,zdepth = picked
+                    picked, zdepth = picked
                 self.picked.add(picked, key=i)
 
                 if store_closest and len(picked) > 0:
                     w = zdepth.argmin()
                     #print("PICK_PARTS CLOSEST: %s" % w)
                     if self.closest_pick is None or zdepth[w] < self.closest_pick[1]:
-                        self.closest_pick = ([i,picked[w]],zdepth[w])
+                        self.closest_pick = ([i, picked[w]], zdepth[w])
                     #print("CLOSEST_PICK: " + str(self.closest_pick))
 
 
@@ -1620,7 +1620,7 @@ class Canvas(object):
         self.scene.removeHighlight()
 
 
-    highlight_funcs = { 'actor': highlightActors,
+    highlight_funcs = {'actor': highlightActors,
                         'element': highlightElements,
                         'point': highlightPoints,
                         'edge': highlightEdges,

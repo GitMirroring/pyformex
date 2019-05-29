@@ -36,6 +36,7 @@ from __future__ import absolute_import, division, print_function
 from itertools import combinations
 import numpy as np
 
+from pyformex import utils
 from pyformex import arraytools as at
 from pyformex.adjacency import Adjacency
 
@@ -45,7 +46,7 @@ from pyformex.adjacency import Adjacency
 ##   class Connectivity
 ##
 #########################
-#
+
 
 class Connectivity(np.ndarray):
     #
@@ -131,9 +132,9 @@ class Connectivity(np.ndarray):
 
     """
 
-    _exclude_members_ = [ 'reorderNodes' ]
+    _exclude_members_ = ['reorderNodes']
 
-    def __new__(self,data=[],dtyp=None,copy=False,nplex=0,eltype=None):
+    def __new__(self, data=[], dtyp=None, copy=False, nplex=0, eltype=None):
         """Create a new Connectivity object."""
         if isinstance(data, Connectivity):
             if nplex == 0:
@@ -218,12 +219,13 @@ class Connectivity(np.ndarray):
                 np.ndarray.__setstate__(self, state)
                 print("WARNING: Connectivity was restored without element type!")
             except:
-                print("I could not unpickle the Connectivity, neither in old not new format")
+                print("I could not unpickle the Connectivity,"
+                      " neither in old nor new format")
                 raise
 
 
     def __repr__(self):
-        """String representation of a Coords
+        """String representation of a Connectivity
 
         Examples
         --------
@@ -236,9 +238,9 @@ class Connectivity(np.ndarray):
         # This is not needed for doctests, but is needed for
         # normal output
         if self.dtype == at.Int:
-            res = res.replace(', dtype=int32','')
+            res = res.replace(', dtype=int32', '')
         if self.eltype is not None:
-            res = res.replace(')',", eltype='%s')" % self.eltype)
+            res = res.replace(')', ", eltype='%s')" % self.eltype)
         return res
 
 
@@ -312,8 +314,8 @@ class Connectivity(np.ndarray):
         s = "Connectivity %s, eltype=%s" % (self.shape, self.eltype)
         return s + '\n' + np.ndarray.__str__(self)
 
-############### Detecting degenerates and duplicates ##############
 
+    ############### Detecting degenerates and duplicates ##############
 
     def testDegenerate(self):
         """Flag the degenerate elements (rows).
@@ -392,151 +394,7 @@ class Connectivity(np.ndarray):
         return self[~self.testDegenerate()]
 
 
-    def reduceDegenerate(self,target=None,return_indices=False):
-        """Reduce degenerate elements to lower plexitude elements.
-
-        This will try to reduce the degenerate elements of the Connectivity
-        to a lower plexitude. This is only possible if an element type
-        was set in the Connectivity. This function uses the data of
-        the Element database in :mod:`elements` to reduce certain element
-        types to other types depending on the kind of degeneracy.
-
-        Parameters
-        ----------
-        target: str, optional
-            Target element name. If provided, only reductions to that element
-            type are performed. Else, all the target element types for which
-            a reduction scheme is available, will be tried.
-        return_indices: bool, optional
-            If True, also returns the indices of the elements in the
-            input Connectivity that are contained in each of the parts.
-
-        Returns
-        -------
-        conn: list of Connectivity objects
-            A list of Connectivities of which the first one contains
-            the originally non-degenerate elements, the next one(s) contain
-            the reduced elements (per reduced element type) and the last one
-            contains elements that could not be reduced (may be absent).
-            In the following cases a list with only the original is returned:
-
-            - there are no degenerate elements in the Connectivity;
-            - the Connectivity does not have an element type;
-            - the element type of the Connectivity does not have any reduction
-              scheme defined.
-        ind: list of indices, optional
-            Only returned if ``return_indices`` is True: the indices of the
-            elements of ``self`` contained in each item in ``conn``.
-
-        Note
-        ----
-        If the Connectivity is part of a :class:`~mesh.Mesh`, you should
-        use the :meth:`mesh.Mesh.splitDegenerate` method instead, as that
-        will preserve the property numbers in the resulting Meshes.
-
-        The resulting reduced Connectivities may still be degenerate for
-        their own element type.
-
-        See Also
-        --------
-        mesh.Mesh.splitDegenerate: split mesh in non-degenerate and reduced
-
-        Examples
-        --------
-        >>> Connectivity([[0,1,2],[0,1,3]],eltype='line3').reduceDegenerate()
-        [Connectivity([[0, 1, 2],
-                      [0, 1, 3]], eltype='line3')]
-        >>> C = Connectivity([[0,1,2],[0,1,1],[0,3,2]],eltype='line3')
-        >>> C.reduceDegenerate()
-        [Connectivity([[0, 1, 2],
-                      [0, 3, 2]], eltype='line3'), \
-        Connectivity([[0, 1]], eltype='line2')]
-        >>> C = Connectivity([[0,1,2],[0,1,1],[0,3,2],[1,1,1],[0,0,2]],eltype='line3')
-        >>> C.reduceDegenerate()
-        [Connectivity([[0, 1, 2],
-                      [0, 3, 2]], eltype='line3'), \
-        Connectivity([[1, 1],
-                      [0, 2],
-                      [0, 1]], eltype='line2')]
-
-        >>> C.reduceDegenerate(return_indices=True)
-        ([Connectivity([[0, 1, 2],
-                      [0, 3, 2]], eltype='line3'), Connectivity([[1, 1],
-                      [0, 2],
-                      [0, 1]], eltype='line2')], \
-        [array([0, 2]), array([3, 4, 1])])
-        """
-        from pyformex.elements import elementType
-        if self.eltype is None:
-           return [ self ]
-
-        eltype = elementType(self.eltype)
-        if not hasattr(eltype, 'degenerate'):
-            return [ self ]
-
-        degen = self.testDegenerate()
-        if not degen.any():
-            return [ self ]
-
-        # get all reductions for this eltype
-        strategies = eltype.degenerate
-
-        # if target, keep only those leading to target
-        if target is not None:
-            s = strategies.get(target, [])
-            if s:
-                strategies = {target:s}
-            else:
-                strategies = {}
-
-        if not strategies:
-            return [self]
-
-        # non-degenerate: keep
-        conn = [ self[~degen] ]
-        ind = [ np.where(~degen)[0] ]
-
-        # degenerate: reduce
-        e = self[degen]
-        i = np.where(degen)[0]
-
-        for totype in strategies:
-
-            ids = np.array([],dtype=at.Int)
-            elems = []
-
-            for conditions, selector in strategies[totype]:
-                cond = np.array(conditions)
-                w = (e[:, cond[:, 0]] == e[:, cond[:, 1]]).all(axis=1)
-                sel = np.where(w)[0]
-                if len(sel) > 0:
-                    elems.append(e[sel][:, selector])
-                    ids = np.concatenate([ids,i[sel]])
-                    # remove the reduced elems from e
-                    e = e[~w]
-                    i = i[~w]
-                    if e.nelems() == 0:
-                        break
-
-            if elems:
-                elems = np.concatenate(elems)
-                conn.append(Connectivity(elems, eltype=totype))
-                ind.append(ids)
-
-            if e.nelems() == 0:
-                break
-
-        if e.nelems() > 0:
-            conn.append(e)
-            ind.append(ids)
-
-        if return_indices:
-            return conn, ind
-        else:
-            return conn
-
-
-    def findDuplicate(self,permutations='all'):
+    def findDuplicate(self, permutations='all'):
         """Find duplicate rows in the Connectivity.
 
         Parameters
@@ -575,10 +433,10 @@ class Connectivity(np.ndarray):
         Varray([[0, 2], [1], [3], [4]])
 
         """
-        return at.equalRows(self,permutations=permutations)
+        return at.equalRows(self, permutations=permutations)
 
 
-    def listDuplicate(self,permutations='all'):
+    def listDuplicate(self, permutations='all'):
         """Return a list with the numbers of the duplicate elements.
 
         Returns
@@ -597,11 +455,11 @@ class Connectivity(np.ndarray):
         array([2])
 
         """
-        ind, ok = at.findEqualRows(self,permutations=permutations)
+        ind, ok = at.findEqualRows(self, permutations=permutations)
         return np.sort(ind[~ok])
 
 
-    def listUnique(self,permutations='all'):
+    def listUnique(self, permutations='all'):
         """Return a list with the numbers of the unique elements.
 
         Returns
@@ -626,10 +484,10 @@ class Connectivity(np.ndarray):
         array([0, 1, 3, 4])
 
         """
-        return at.uniqueRows(self,permutations=permutations)
+        return at.uniqueRows(self, permutations=permutations)
 
 
-    def removeDuplicate(self,permutations='all'):
+    def removeDuplicate(self, permutations='all'):
         """Remove duplicate elements from a Connectivity list.
 
         By default, duplicates are elements that consist of the same set of
@@ -662,7 +520,7 @@ class Connectivity(np.ndarray):
         return self[self.listUnique(permutations)]
 
 
-    def reorder(self,order='nodes'):
+    def reorder(self, order='nodes'):
         """Reorder the elements of a Connectivity in a specified order.
 
         This does not actually reorder the elements itself, but returns
@@ -689,7 +547,7 @@ class Connectivity(np.ndarray):
             - 'random': the elements are randomly renumbered.
             - 'reverse': the elements are renumbered in reverse order.
 
-       	Returns
+        Returns
         -------
         1-dim int array
             Int array with a permutation of ``arange(self.nelems()``, such that
@@ -728,13 +586,13 @@ class Connectivity(np.ndarray):
             order = random.permutation(self.nelems())
         else:
             order = np.asarray(order)
-            if not (order.dtype.kind == 'i' and \
+            if not (order.dtype.kind == 'i' and
                     (np.sort(order) == np.arange(order.size)).all()):
                 raise ValueError("order should be a permutation of range(%s)" % self.nelems())
         return order
 
 
-    def renumber(self,start=0):
+    def renumber(self, start=0):
         """Renumber the nodes to a consecutive integer range.
 
         The node numbers in the table are changed thus that they
@@ -792,7 +650,7 @@ class Connectivity(np.ndarray):
         return elems, nodes
 
 
-    def inverse(self,expand=True):
+    def inverse(self, expand=True):
         """Return the inverse index of a Connectivity table.
 
         Returns
@@ -812,9 +670,12 @@ class Connectivity(np.ndarray):
         >>> Connectivity([[0,1,2],[0,1,4],[0,4,2]]).inverse(expand=False)
         Varray([[0, 1, 2], [0, 1], [0, 2], [], [1, 2]])
         """
+        if not expand:
+            # we should not store the inverse
+            return at.inverseIndex(self, expand=expand)
         if self.inv is None or self.flags.writeable:
             if self.size > 0:
-                self.inv = at.inverseIndex(self,expand=expand)
+                self.inv = at.inverseIndex(self, expand=expand)
             else:
                 self.inv = Connectivity()
             self.flags.writeable = False
@@ -840,7 +701,7 @@ class Connectivity(np.ndarray):
         return (r>=0).sum(axis=1)
 
 
-    def connectedTo(self,nodes,return_ncon=False):
+    def connectedTo(self, nodes, return_ncon=False):
         """Check if the elements are connected to the specified nodes.
 
         Parameters
@@ -869,7 +730,7 @@ class Connectivity(np.ndarray):
 
         """
         nodes = at.checkArray1D(nodes, kind='i')
-        nodes = np.intersect1d(nodes, self) #remove unconnected nodes
+        nodes = np.intersect1d(nodes, self)  # remove unconnected nodes
         inv = self.inverse()
         ad = inv[nodes]
         ad = ad[ad>=0]
@@ -917,7 +778,7 @@ class Connectivity(np.ndarray):
         return res
 
 
-    def adjacency(self,kind='e',mask=None):
+    def adjacency(self, kind='e', mask=None):
         """Create a table of adjacent items.
 
         This creates an element adjacency table or node adjacency table
@@ -984,7 +845,7 @@ class Connectivity(np.ndarray):
         >>> Connectivity([[0,1,],[2,3]]).adjacency('e')
         Adjacency([], shape=(2, 0))
         """
-        adj = getattr(self,kind+'adj')
+        adj = getattr(self, kind+'adj')
         if adj is not None:
             # We already computed it
             return adj
@@ -997,14 +858,14 @@ class Connectivity(np.ndarray):
                 inv[mask] = -1
             if self.size <= 4000000:
                 # do in one step
-                adj = _elem_adj(inv,self,True)
+                adj = _elem_adj(inv, self, True)
             else:
                 # use multiprocessing
-                adj = _elem_adj_multi(inv,self,nproc=4)
+                adj = _elem_adj_multi(inv, self, nproc=4)
                 maxcols = max([a.shape[1] for a in adj])
-                adj = [at.growAxis(a,maxcols-a.shape[1],axis=1,fill=-1)
+                adj = [at.growAxis(a, maxcols-a.shape[1], axis=1, fill=-1)
                        for a in adj]
-                adj = np.concatenate(adj,axis=0)
+                adj = np.concatenate(adj, axis=0)
 
         elif kind == 'n':
             adj = np.concatenate([np.where(inv>=0, self[:, i][inv], inv)
@@ -1016,12 +877,12 @@ class Connectivity(np.ndarray):
         # Store the adjacency, because it is expensive to compute
         # True for eadj, don'tknow for nadj
         self.flags.writeable = True
-        setattr(self,kind+'adj',adj)
+        setattr(self, kind+'adj', adj)
         self.flags.writeable = False
         return adj
 
 
-    def adjacentElements(self,els,mask=None):
+    def adjacentElements(self, els, mask=None):
         """Compute adjacent elements.
 
         This creates an element adjacency table or node adjacency table.
@@ -1074,22 +935,22 @@ class Connectivity(np.ndarray):
         >>> Connectivity([[0,1],[0,2],[1,3],[0,5]]).adjacentElements(1)
         array([[0, 3]])
         """
-        els = at.checkArray1D(els,kind='i')
+        els = at.checkArray1D(els, kind='i')
         nels = els.shape[0]
         if nels <= 0:
-            return np.array([],dtype=at.Int)
+            return np.array([], dtype=at.Int)
         inv = self.inverse()
-        #print(inv)
+        # print(inv)
         if mask is not None:
             mask = at.complement(mask, inv.shape[0])
             inv[mask] = -1
-        #print(inv[self[els]])
+        # print(inv[self[els]])
         adj = inv[self[els]].reshape((nels, -1))
-        adj[adj == els.reshape(nels, -1)] = -1 # remove the element itself
+        adj[adj == els.reshape(nels, -1)] = -1  # remove the element itself
         adj.sort(axis=1)
-        adj[np.where(adj[:, :-1] == adj[:, 1:])] = -1 #remove duplicate items
+        adj[np.where(adj[:, :-1] == adj[:, 1:])] = -1  # remove duplicate items
         adj.sort(axis=1)
-        maxc = adj.max(axis=0) # find maximum per column
+        maxc = adj.max(axis=0)  # find maximum per column
         adj = adj[:, maxc>=0]   # retain columns with non-negative maximum
         return adj
 
@@ -1099,7 +960,7 @@ class Connectivity(np.ndarray):
     # TODO: This is still much slower that Adjacency.frontwalk
     #   Maybe we should just remove this (or else implement in C)
 
-    def frontGenerator(self,startat=0,frontinc=1,partinc=1):
+    def frontGenerator(self, startat=0, frontinc=1, partinc=1):
         """Generator function returning the frontal elements.
 
         This is a generator function and is normally not used directly,
@@ -1163,7 +1024,7 @@ class Connectivity(np.ndarray):
             #nodes = np.unique(np.asarray(self[elems]))
             #elems = self.connectedTo(nodes)
             elems = np.unique(self.adjacentElements(elems))
-            while elems[0] < 0: # There should only be one -1
+            while elems[0] < 0:  # There should only be one -1
                 elems = elems[1:]
             # Remove already done
             elems = np.setdiff1d(elems, np.where(p>=0)[0])
@@ -1178,7 +1039,7 @@ class Connectivity(np.ndarray):
                 prop += partinc
 
 
-    def frontWalk(self,startat=0,frontinc=1,partinc=1,maxval=-1):
+    def frontWalk(self, startat=0, frontinc=1, partinc=1, maxval=-1):
         """Walks through the elements by their node front.
 
         A frontal walk is executed starting from the given element(s).
@@ -1214,14 +1075,15 @@ class Connectivity(np.ndarray):
         >>> print(C.frontWalk())
         [0 1 1 2 4 5]
         """
-        for p in self.frontGenerator(startat=startat, frontinc=frontinc, partinc=partinc):
+        for p in self.frontGenerator(
+                startat=startat, frontinc=frontinc, partinc=partinc):
             if maxval >= 0:
                 if p.max() >= maxval:
                     break
         return p
 
 
-    def front(self,startat=0,add=False):
+    def front(self, startat=0, add=False):
         """Returns the elements of the first node front.
 
         Parameters
@@ -1301,20 +1163,15 @@ class Connectivity(np.ndarray):
                       [0, 2]])
         """
         sel = Connectivity(selector)
-        try:
-            eltype = sel.eltype
-        except:
-            eltype = None
         if sel.size > 0:
-            return Connectivity(self[:, sel].reshape(-1, sel.nplex()), eltype=eltype)
+            lo = Connectivity(self[:, sel].reshape(-1, sel.nplex()))
+            lo.eltype = sel.eltype
         else:
-            return Connectivity()
+            lo = Connectivity(eltype=sel.eltype)
+        return lo
 
 
-    # BV: should we add a 'unique=False' option to create tables of
-    # all intermediate entities without uniquifying?
-    #
-    def insertLevel(self,selector,permutations='all'):
+    def insertLevel(self, selector, permutations='all'):
         """Insert an extra hierarchical level in a Connectivity table.
 
         A Connectivity table identifies higher hierarchical entities in
@@ -1322,8 +1179,7 @@ class Connectivity(np.ndarray):
         hierarchy.
         For example, if you have volumes defined in function of points,
         you can insert an intermediate level of edges, or faces.
-        Multiple intermediate level entities may be created from each
-        element.
+        Each element may generate multiple instances of the intermediate level.
 
         Parameters
         ----------
@@ -1333,11 +1189,6 @@ class Connectivity(np.ndarray):
             of such tuples all having the same length.
             Each row of `selector` holds a list of the local node numbers that
             should be retained in the new Connectivity table.
-
-            If the Connectivity has an element type, selector can also be a
-            single integer specifying one of the hierarchical levels of element
-            entities (See the Element class). In that case the selector is
-            constructed automatically from self.eltype.getEntities(selector).
         permutations: str
             Defines which permutations of the row data are allowed while still
             considering the rows equal. Equal rows in the intermediate level
@@ -1394,30 +1245,19 @@ class Connectivity(np.ndarray):
                       [1, 2, 3],
                       [0, 1, 1]]))
         """
-        from pyformex.elements import elementType
-
-        if at.isInt(selector):
-            if hasattr(self, 'eltype'):
-                sel = self.eltype.getEntities(selector)
-            else:
-                raise ValueError("Specified an int as selector, but no eltype was defined")
-        else:
-            sel = Connectivity(selector)
-        lo = self.selectNodes(sel)
+        selector = Connectivity(selector)
+        lo = self.selectNodes(selector)
         if lo.size > 0:
-            if sel.testDegenerate().any():
-                LO = lo.copy()
-                # change the double entries to -1
-                LO[np.where(LO[:, :-1] == LO[:, 1:])] = -1
-            else:
-                LO = lo
+            # change the double entries to -1
+            LO = lo.copy()
+            LO[np.where(LO[:, :-1] == LO[:, 1:])] = -1
             uniq, uniqid = at.uniqueRowsIndex(LO, permutations=permutations)
-            hi = Connectivity(uniqid.reshape(-1, sel.nelems()))
+            hi = Connectivity(uniqid.reshape(-1, selector.nelems()))
             lo = lo[uniq]
         else:
             hi = lo = Connectivity()
-        if hasattr(sel, 'eltype') and sel.eltype is not None:
-            lo.eltype = elementType(sel.eltype)
+        if hasattr(selector, 'eltype') and selector.eltype is not None:
+            lo.eltype = selector.eltype
         return hi, lo
 
 
@@ -1440,7 +1280,7 @@ class Connectivity(np.ndarray):
 
         This is the inverse operation of :meth:`insertLevel` with a selector
         which is complete.
-        The algorithm only works if all vertex numbers of an element are
+        The algorithm only works if all node numbers of an element are
         unique.
 
         Examples
@@ -1461,7 +1301,7 @@ class Connectivity(np.ndarray):
         for i in range(elems.shape[1]):
             flags = (elems[:, i, 1] != elems1[:, i, 0]) * (elems[:, i, 1] != elems1[:, i, 1])
             elems[flags, i] = np.roll(elems[flags, i], 1, axis=1)
-        return Connectivity(elems[:,:, 0])
+        return Connectivity(elems[:, :, 0])
 
 
     def resolve(self):
@@ -1488,7 +1328,7 @@ class Connectivity(np.ndarray):
                       [2, 3]])
 
         """
-        ind = [ i for i in combinations(range(self.nplex()), 2) ]
+        ind = [i for i in combinations(range(self.nplex()), 2)]
         hi, lo = self.insertLevel(ind)
         lo.sort(axis=1)
         ind = at.sortByColumns(lo)
@@ -1496,7 +1336,7 @@ class Connectivity(np.ndarray):
 
 
     # BV: UNTESTED !
-    def reorderNodes(schemes,reverse=False):
+    def reorderNodes(schemes, reverse=False):
         """_Convert Connectivity to/from foreign node numbering schemes.
 
         The order in which the element's nodes are numbered internally in
@@ -1610,74 +1450,210 @@ class Connectivity(np.ndarray):
                       [4, 6, 7]])
 
         """
-        return Connectivity(np.concatenate([self+i*inc for i in range(n)]), eltype=self.eltype)
+        return Connectivity(
+            np.concatenate([self+i*inc for i in range(n)]), eltype=self.eltype)
 
-    # TODO: Make this an ElementType method?
 
-    def extrude(self, nnod, degree):
-        """Extrude a Connectivity to a higher level Connectivity.
+    def chain(self, disconnect=None, return_conn=False):
+        """Reorder the elements into simply connected chains.
 
-        This method is only available if the Connectivity has an
-        element type and the element type is extrudable. See
-        :mod:`elements` for more details.
+        Chaining the elements involves reordering them such that the first
+        node of the next element is equal to the last node of the previous.
+        This is especially useful in converting line elements to continuous
+        curves or polylines. It will work with any plexitude though, and
+        only look at the first and last node of the elements in the chaining
+        process.
 
         Parameters
         ----------
-        nnod: int
-            Node increment for each new node plane. It should be
-            higher than the highest node number in self.
-        degree: int
-            Number of node planes to add. This is also the degree of
-            the extrusion. Currently it is limited to 1 or 2.
-
-        The extrusion adds ``degree`` planes of nodes, each with a node
-        increment ``nnod``, to the original Connectivity and then selects
-        the target nodes from it as defined by the
-        ``self.eltype.extruded[degree]`` value.
+        disconnect: int :term:`array_like` | str, optional
+            List of node numbers where the resulting chains should be split.
+            None of the resulting chains will have any of the listed node
+            numbers as an interior node. A chain may start and end
+            at such a node. A special value 'branch' will set the disconnect
+            array to all the nodes owned by more than two elements. This will
+            split all chains at branching points.
+        return_conn: bool
+            If True, also return the list of Connectivities corresponding with
+            the chains.
 
         Returns
         -------
-        Connectivity
-            A Connectivity for the extruded element.
+        chains: list of int arrays
+            A list of tables with the same column length as those in ``conn``,
+            and having two columns. The first column contains the original
+            element numbers of a chain, and the second column a value +1 or
+            -1 depending on whether the element traversal in the connected
+            segment is in the original direction (+1) or the reverse (-1).
+            The list of chains is sorted in order of decreasing length.
+        conn: list of :class:`Connectivity` instances, optional
+            Only returned if ``return_conn`` is True: a list a Connectivity
+            tables of plexitude ``nplex`` corresponding to each chain.
+            The elements in each Connectivity are ordered to form a continuous
+            connected segment, i.e. the last node of each element in the table
+            is equal to the first node of the following element (if any).
+
+        See Also
+        --------
+        chained: return only the chained Connectivities
 
         Examples
         --------
-        >>> from pyformex.elements import Line2,Line3
-        >>> a = Connectivity([[0,1],[1,2]],eltype=Line2).extrude(3,1)
-        >>> print(a)
-        [[0 1 4 3]
-         [1 2 5 4]]
-        >>> print(a.eltype.name())
-        quad4
-        >>> a = Connectivity([[0,1,2],[0,2,3]],eltype=Line3).extrude(4,2)
-        >>> print(a)
-        [[ 0  2 10  8  1  6  9  4  5]
-         [ 0  3 11  8  2  7 10  4  6]]
-        >>> print(a.eltype.name())
-        quad9
-
+        >>> Connectivity([[0,1],[1,2],[0,4],[4,2]]).chain()
+        [array([[ 0,  1],
+                [ 1,  1],
+                [ 3, -1],
+                [ 2, -1]])]
+        >>> Connectivity([[0,1],[1,2],[0,4]]).chain()
+        [array([[ 1, -1],
+           [ 0, -1],
+           [ 2,  1]])]
+        >>> Connectivity([[0,1],[0,2],[0,3],[5,4]]).chain()
+        [array([[ 0, -1],
+                [ 1,  1]]),
+        array([[3, 1]]),
+        array([[2, 1]])]
+        >>> Connectivity([[0,1],[0,2],[0,3],[5,4]]).chain(disconnect='branch')
+        [array([[3, 1]]), array([[2, 1]]), array([[1, 1]]), array([[0, 1]])]
+        >>> Connectivity([[0,1],[0,2],[0,3],[5,4]]).chain(return_conn=True)
+        ([array([[ 0, -1],
+                 [ 1,  1]]),
+        array([[3, 1]]),
+        array([[2, 1]])],
+        [Connectivity([[1, 0],
+                       [0, 2]]),
+        Connectivity([[5, 4]]),
+        Connectivity([[0, 3]])])
+        >>> Connectivity([[0,1,2],[2,0,3],[0,3,1],[4,5,2]]).chain()
+        [array([[ 1, -1],
+               [ 0, -1],
+               [ 2,  1]]),
+        array([[3, 1]])]
+        >>> Connectivity([[0,1,2],[2,0,3],[0,3,1],[4,5,2]]).chain(
+        ...    disconnect=[0])
+        [array([[0, 1],
+           [1, 1]]), array([[3, 1]]), array([[2, 1]])]
         """
-        try:
-            eltype, reorder = self.eltype.extruded[degree]
-        except:
-            try:
-                eltype = self.eltype.name()
-            except:
-                eltype = None
-            raise ValueError("I don't know how to extrude a Connectivity of eltype '%s' in degree %s" % (eltype, degree))
-        # create hypermesh Connectivity
-        elems = np.concatenate([self+i*nnod for i in range(degree+1)], axis=-1)
-        # Reorder nodes if necessary
-        if len(reorder) > 0:
-            elems = elems[:, reorder]
-        return Connectivity(elems, eltype=eltype)
+        elems = self[:,[0, -1]]    # this allows for plexitudes > 2
+        elnrs = np.arange(elems.shape[0])  # original element numbers
+        if disconnect == 'branch':
+            disconnect = np.where(elems.nParents() > 2)[0]
+            # !! nParents computes and stores the inverse, which makes
+            # elems readonly; so we make it writable again
+            elems.inv = None
+            elems.flags.writeable = True
+        chains = []
+        ind = np.zeros((elems.shape[0], 2), dtype=at.Int)
+        while elems.size != 0:
+            ie = 0
+            je = 0
+            rev = False
+            k = elems[0][0]  # remember startpoint
+            while True:
+                # Store an element that has been found ok
+                if rev:
+                    ind[ie] = (je, -1)
+                    j = elems[je, 0]
+                else:
+                    ind[ie] = (je, +1)
+                    j = elems[je, 1]
+                ie += 1
+                elems[je] = -1  # Done with this one
+                if j == k or (disconnect is not None and j in disconnect):
+                    break
+                # Look for the next connected element
+                w = np.where(elems[:] == j)
+                if w[0].size == 0:
+                    # We've reached the end of a branch
+                    if disconnect is not None and k in disconnect:
+                        # not allowed to revert and continue past start point
+                        break
+                    # Try reversing
+                    w = np.where(elems[:, [0, -1]] == k)
+                    if w[0].size == 0:
+                        break
+                    else:
+                        j, k = k, j
+                        # reverse the table (colums and rows)
+                        ind[:ie] = ind[ie-1::-1].copy()  # rows only
+                        ind[:ie, 1] *= -1  # change sign of 2nd column
+                je = w[0][0]
+                rev = w[-1][0] > 0  # check if the target node is the first or last
+
+            indi = ind[:ie]  # get the relevant part
+            indi[:,0] = elnrs[indi[:, 0]]  # translate element numbers
+            chains.append(indi.copy())
+            todo = (elems!=-1).any(axis=1)
+            elems = elems[todo]
+            elnrs = elnrs[todo]
+
+        # sort according to decreasing number of elements
+        nel = [len(c) for c in chains]
+        srt = np.argsort(nel)[::-1]
+        chains = [chains[i] for i in srt]
+        if not return_conn:
+            return chains
+
+        conn = []
+        for i,c in enumerate(chains):
+            if c[:,1].sum() < 0:
+                c[:,1] = - c[:,1]
+                chains[i] = c = c[::-1]
+            e = c[:,0]
+            d = c[:,1] == -1
+            els = self[e]
+            els[d] = els[d,::-1]
+            conn.append(els)
+        return chains,conn
 
 
-#######################################################################
+    def chained(self, disconnect=None):
+        """Return the Connectivities of the chained elements.
+
+        This is a convenience method calling :meth:`chain` with
+        the ``return_conn=True`` parameter and only returning the
+        second return value. It is equivalent with::
+
+            self.chain(disconnect, return_conn=True)[1]
+
+        Examples
+        --------
+        >>> Connectivity([[0,1],[1,2],[0,4],[4,2]]).chained()
+        [Connectivity([[0, 1],
+                      [1, 2],
+                      [2, 4],
+                      [4, 0]])]
+
+        >>> Connectivity([[0,1],[1,2],[0,4]]).chained()
+        [Connectivity([[4, 0],
+                      [0, 1],
+                      [1, 2]])]
+
+        >>> Connectivity([[0,1],[0,2],[0,3],[4,5]]).chained()
+        [Connectivity([[1, 0],
+                      [0, 2]]), Connectivity([[4, 5]]), Connectivity([[0, 3]])]
+
+        >>> Connectivity([[0,1],[0,2],[0,3],[5,4]]).chained(disconnect='branch')
+        [Connectivity([[5, 4]]), Connectivity([[0, 3]]),
+        Connectivity([[0, 2]]), Connectivity([[0, 1]])]
+        >>> Connectivity([[0,1,2],[2,0,3],[0,3,1],[4,5,2]]).chained()
+        [Connectivity([[1, 3, 0],
+                       [0, 1, 2],
+                       [2, 0, 3]]),
+        Connectivity([[4, 5, 2]])]
+        >>> Connectivity([[0,1,2],[2,0,3],[0,3,1],[4,5,2]],).chained(
+        ...     disconnect=[0])
+        [Connectivity([[0, 1, 2],
+                      [2, 0, 3]]), \
+        Connectivity([[4, 5, 2]]), Connectivity([[0, 3, 1]])]
+        """
+        return self.chain(disconnect, return_conn=True)[1]
+
+    #################################################################
     # class and static methods #
 
     @staticmethod
-    def connect(clist,nodid=None,bias=None,loop=False):
+    def connect(clist, nodid=None, bias=None, loop=False):
         """Connect nodes from multiple Connectivity objects.
 
         Parameters
@@ -1744,13 +1720,13 @@ class Connectivity(np.ndarray):
             raise TypeError('Connectivity.connect(): first argument should be a list of Connectivities')
 
         if not nodid:
-            nodid = [ 0 for i in range(m) ]
+            nodid = [0 for i in range(m)]
         if not bias:
-            bias = [ 0 for i in range(m) ]
+            bias = [0 for i in range(m)]
         if loop:
-            n = max([ clist[i].nelems() for i in range(m) ])
+            n = max([clist[i].nelems() for i in range(m)])
         else:
-            n = min([ clist[i].nelems() - bias[i] for i in range(m) ])
+            n = min([clist[i].nelems() - bias[i] for i in range(m)])
         f = np.zeros((n, m), dtype=at.Int)
         for i, j, k in zip(range(m), nodid, bias):
             v = clist[i][k:k+n, j]
@@ -1761,290 +1737,29 @@ class Connectivity(np.ndarray):
 
 
 ############################################################################
-
-# BV: This could become one of the schemes of Connectivity.reorder
-def _findConnectedLineElems(elems,disconnect=None):
-    """Find a single path of connected line elems.
-
-    This function is intended as a helper function for
-    :func:`connectedLineElems`. It should probably not be used directly,
-    because, as a side-effect, it changes the data in the `elems` argument.
-    :func:`connectedLineElems` does not have this inconvenience.
-
-    The function searches a Connectivity table for a chain of elements
-    in which the first node of all but the first element is equal to the
-    last node of the previous element. To create such a chain, elements may
-    be reordered and the node sequence of an element may be reversed.
-
-    Parameters:
-
-    elems: Connectivity-like. Any plexitude is allowed, but only the
-      first and the last column are relevant.
-
-    disconnect: optional list/array of integers: node numbers beyond
-      which resulting chain can not continue.
-
-    Returns:
-
-    con: a Connectivity with the same shape as the input Connectivity
-      `elems`, holding a single chain extracted from the input and filled
-      with -1 for the remainder (if any). The chain will not necessarily
-      be the longest path. It will however at least contain the first element
-      of the input table.
-
-    inv: an int array with two columns and number of rows equal to that of
-      `con`. The first column holds the row number in `elems` of the entries
-      in `con`. The second column holds a value +1 or -1, flagging whether
-      the element is traversed in original direction (+1) in the chain or in
-      the reverse direction (-1).
-
-    .. warning:
-
-       As a side-effect, all elements contained in the output Connectivity
-       will have their entries in the input table `elems` changed to -1.
-
-    Examples
-
-      >>> con,inv = _findConnectedLineElems([[0,1],[1,2],[0,4],[4,2]])
-      >>> print(con)
-      [[0 1]
-       [1 2]
-       [2 4]
-       [4 0]]
-      >>> print(inv)
-      [[ 0  1]
-       [ 1  1]
-       [ 3 -1]
-       [ 2 -1]]
-
-      >>> con,inv = _findConnectedLineElems([[0,1],[1,2],[0,4]])
-      >>> print(con)
-      [[2 1]
-       [1 0]
-       [0 4]]
-      >>> print(inv)
-      [[ 1 -1]
-       [ 0 -1]
-       [ 2  1]]
-
-      >>> C = Connectivity([[0,1],[0,2],[0,3],[4,5]])
-      >>> con,inv = _findConnectedLineElems(C)
-      >>> print(con)
-      [[ 1  0]
-       [ 0  2]
-       [-1 -1]
-       [-1 -1]]
-      >>> print(inv)
-      [[ 0 -1]
-       [ 1  1]
-       [-1  0]
-       [-1  0]]
-      >>> print(C)
-      [[-1 -1]
-       [-1 -1]
-       [ 0  3]
-       [ 4  5]]
-
-    """
-
-    #
-    # BV: The side effect in this function could be removed,
-    #     because we now have the information on the used elements
-    #     in the ind array
-    #     That would avoid the need to make a copy in connectedLineElems
-    #
-
-    if not isinstance(elems, Connectivity):
-        elems = Connectivity(elems)
-    #
-    # srt will store the sorted connectivity
-    #    initialize to -1 to make all invalid
-    # ind will store the implicated element numbers and the direction
-    #    first column element number, second 1 or -1 (reverse)
-    #    first column initialized to -1, second to 0
-    # ind is only needed for the return_indices argument in connectedLineElems
-    #    but we compute it always for simplicity of the code
-    #
-    srt = np.zeros_like(elems) - 1
-    ind = np.zeros((elems.shape[0], 2), dtype=at.Int)
-    ind[:, 0] = -1
-    ie = 0
-    je = 0
-    rev = False
-    k = elems[0][0] # remember startpoint
-    while True:
-        # Store an element that has been found ok
-        if rev:
-            srt[ie] = elems[je, ::-1]
-            ind[ie] = ( je, -1 )
-        else:
-            srt[ie] = elems[je]
-            ind[ie] = ( je, +1 )
-        elems[je] = -1 # Done with this one
-        j = srt[ie][-1] # remember endpoint
-        if j == k or (disconnect is not None and j in disconnect):
-            break
-        ie += 1
-
-        # Look for the next connected element (only thru first or last node!)
-        w = np.where(elems[:, [0, -1]] == j)
-        if w[0].size == 0:
-            # We've reached the end of a branch
-            if disconnect is not None and k in disconnect:
-                # not allowed to revert and continue past start point
-                break
-            # Try reversing
-            w = np.where(elems[:, [0, -1]] == k)
-            if w[0].size == 0:
-                break
-            else:
-                j, k = k, j
-                # reverse the table (colums and rows)
-                srt[:ie] = srt[ie-1::-1, ::-1].copy()  # copy needed!!
-                ind[:ie] = ind[ie-1::-1].copy() # rows only
-                ind[:ie, 1] *= -1 # change sign of 2nd column
-        je = w[0][0]
-        rev = w[-1][0] > 0 #check if the target node is the first or last
-
-    return srt, ind
-
-
-# BV: this could become a Connectivity function splitByConnection
-
-def connectedLineElems(elems,disconnect=None,return_indices=False):
-    """Partition a collection of line segments into connected polylines.
-
-    Parameters
-    ----------
-    elems: intr array with shape (nelems,nplex)
-        An 2-dim int array where each row holds the vertex numbers of a
-        single line segment. This can e.g.be the ``elems`` Connectivity
-        table of a :class:`~mesh.Mesh` with eltype 'line2' (nplex=2).
-        But it will work as well for higher order elements like 'line3'
-    disconnect: int :term:`array_like`, optional
-        List of vertex numbers where the resulting polylines should be split.
-        None of the resulting polylines will have any of the listed vertex
-        numbers as an interior vertex. A polyline may start and end
-        at such a vertex.
-    return_indices: bool
-        If True, also return indices identifying the original elements
-        contained in each of the resulting polylines.
-
-    Returns
-    -------
-    conn: list of Connectivity objects
-        A list a Connectivity tables of plexitude ``nplex``. The line
-        elements in each Connectivity are ordered to form a continuous
-        connected segment, i.e. the last vertex of each line element in
-        the table is equal to the first vertex of the following element
-        (if any).
-        The list of connectivity tables is sorted in order of decreasing length.
-    ind: list of int arrays, optional
-        Only returned if ``return_indices`` is True: a list of tables
-        with the same column length as those in ``conn``, and having
-        always two columns. The first column contains the original element number
-        of the entries, and the second column a value +1 or -1 depending on
-        whether the element traversal in the connected segment is in the
-        original direction (+1) or the reverse (-1).
-
-    Notes
-    -----
-    A practical application of the use of the ``disconnect`` paraemter
-    is to enforce splitting of the resulting polylines at branching points.
-    Branching points can be detected by checking the number of parents.
-    ::
-
-        # M is a Mesh of some 'line.' type
-        split = where(M.elems.nParents() > 2)[0]
-        lines = connectedLineElems(M.elems,disconnect=split)
-
-    Using ``disconnect=None`` would allow polylines to continue over
-    the branch points.
-
-    Obviously, from the input elems table and the second return value,
-    the first return value could be reconstructed::
-
-      first = [
-          where(i[:,-1:] > 0, elems[i[:,0]], elems[i[:,0],::-1])
-          for i in second
-      ]
-
-    But since the construction of the first list is required by the algorithm,
-    it is returned anyway.
-
-    Examples
-    --------
-    >>> connectedLineElems([[0,1],[1,2],[0,4],[4,2]])
-    [Connectivity([[0, 1],
-                  [1, 2],
-                  [2, 4],
-                  [4, 0]])]
-
-    >>> connectedLineElems([[0,1],[1,2],[0,4]])
-    [Connectivity([[2, 1],
-                  [1, 0],
-                  [0, 4]])]
-
-    >>> connectedLineElems([[0,1],[0,2],[0,3],[4,5]])
-    [Connectivity([[1, 0],
-                  [0, 2]]), Connectivity([[4, 5]]), Connectivity([[0, 3]])]
-
-    >>> connectedLineElems([[0,1],[0,2],[0,3],[4,5]])
-    [Connectivity([[1, 0],
-                  [0, 2]]), Connectivity([[4, 5]]), Connectivity([[0, 3]])]
-
-    >>> connectedLineElems([[0,1],[0,2],[0,3],[4,5]],return_indices=True)
-    ([Connectivity([[1, 0],
-                  [0, 2]]), \
-    Connectivity([[4, 5]]), Connectivity([[0, 3]])], \
-    [array([[ 0, -1],
-           [ 1,  1]]), array([[3, 1]]), \
-    array([[2, 1]])])
-    >>> connectedLineElems([[0,1,2],[2,0,3],[0,3,1],[4,5,2]])
-    [Connectivity([[3, 0, 2],
-                  [2, 1, 0],
-                  [0, 3, 1]]), Connectivity([[4, 5, 2]])]
-    >>> connectedLineElems([[0,1,2],[2,0,3],[0,3,1],[4,5,2]],
-    ...     disconnect=[0])
-    [Connectivity([[0, 1, 2],
-                  [2, 0, 3]]), \
-    Connectivity([[4, 5, 2]]), Connectivity([[0, 3, 1]])]
-    """
-    elems = Connectivity(elems).copy() # make copy to avoid side effects
-    elnrs =  np.arange(elems.shape[0]) # needed to return indices
-    parts = []
-    chains = []
-    while elems.size != 0:
-        loop, ind = _findConnectedLineElems(elems,disconnect)
-        ind[:, 0] = elnrs[ind[:, 0]]
-        parts.append(loop[(loop!=-1).any(axis=1)])
-        chains.append(ind[(loop!=-1).any(axis=1)])
-        todo = (elems!=-1).any(axis=1)
-        elems = elems[todo]
-        elnrs = elnrs[todo]
-    # sort according to decreasing number of elements
-    nel = [ p.nelems() for p in parts ]
-    srt = np.argsort(nel)[::-1]
-    parts = [ parts[i] for i in srt ]
-    chains = [ chains[i] for i in srt ]
-    if return_indices:
-        return parts, chains
-    else:
-        return parts
-
 # Private functions for adjacency multiprocessing
 
-def _elem_adj(inv,els,check):
+def _elem_adj(inv, els, check):
     """Return elem adj for (part of) the elements"""
     adj = inv[els].reshape((els.shape[0], -1))
-    return Adjacency(adj,check_max=check)
+    return Adjacency(adj, check_max=check)
 
-def _elem_adj_multi(inv,els,nproc=-1):
+def _elem_adj_multi(inv, els, nproc=-1):
     from pyformex import multi
     datablocks = at.splitar(els, nproc)
     datalen = [0] + [d.shape[0] for d in datablocks]
     shift = np.array(datalen[:-1]).cumsum()
-    tasks = [(_elem_adj, (inv, e, False)) for e,s in zip (datablocks,shift)]
+    tasks = [(_elem_adj, (inv, e, False)) for e, s in zip(datablocks, shift)]
     return multi.multitask(tasks, nproc=nproc)
+
+
+
+######################################
+# Deprecated
+
+@utils.deprecated_by("connectivity.connectedLineElems","Connectivity.chained")
+def connectedLineElems(elems, *args,**kargs):
+    return elems.chained()
+
 
 # End

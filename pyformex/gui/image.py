@@ -98,9 +98,9 @@ def initialize():
                 'svg': gl2ps.GL2PS_SVG,
                 'pgf': gl2ps.GL2PS_PGF,
                 })
-        image_formats_gl2ps = [ fmt for fmt in _gl2ps_types ]
-        image_formats_fromeps = [ 'ppm', 'png', 'jpeg', 'rast', 'tiff',
-                                     'xwd', 'y4m' ]
+        image_formats_gl2ps = [fmt for fmt in _gl2ps_types]
+        image_formats_fromeps = ['ppm', 'png', 'jpeg', 'rast', 'tiff',
+                                     'xwd', 'y4m']
     pf.debug("""
 Qt image types for saving: %s
 Qt image types for input: %s
@@ -108,7 +108,7 @@ gl2ps image types: %s
 image types converted from EPS: %s""" % (image_formats_qt, image_formats_qtr, image_formats_gl2ps, image_formats_fromeps), pf.DEBUG.IMAGE|pf.DEBUG.INFO)
 
 
-def checkImageFormat(fmt,verbose=True):
+def checkImageFormat(fmt, verbose=True):
     """Checks image format; if verbose, warn if it is not.
 
     Returns the image format, or None if it is not OK.
@@ -145,7 +145,7 @@ def imageFormatFromExt(ext):
 
 ##### LOW LEVEL FUNCTIONS ##########
 
-def save_canvas(canvas,fn,fmt=None,quality=-1,size=None,alpha=False):
+def save_canvas(canvas, fn, fmt=None, quality=-1, size=None, alpha=False):
     """Save the rendering on canvas as an image file.
 
     canvas specifies the qtcanvas rendering window.
@@ -177,7 +177,7 @@ def save_canvas(canvas,fn,fmt=None,quality=-1,size=None,alpha=False):
             except:
                 w, h = wc, hc
             pf.debug("Saving image from virtual buffer with size %sx%s" % (w, h), pf.DEBUG.IMAGE)
-            qim = canvas.image(w,h,remove_alpha=not alpha)
+            qim = canvas.image(w, h, remove_alpha=not alpha)
 
         pf.debug("Image has alpha channel: %s" % qim.hasAlphaChannel())
         print("SAVING %s in format %s with quality %s" % (fn, fmt, quality))
@@ -207,7 +207,7 @@ initialize()
 
 if gl2ps:
 
-    def save_PS(canvas,filename,filetype=None,title='',producer='',viewport=None):
+    def save_PS(canvas, filename, filetype=None, title='', producer='', viewport=None):
         """ Export OpenGL rendering to PostScript/PDF/TeX format.
 
         Exporting OpenGL renderings to PostScript is based on the PS2GL
@@ -257,7 +257,7 @@ if gl2ps:
         return 0
 
 
-def save_window(filename,format,quality=-1,windowname=None,crop=None):
+def save_window(filename, format, quality=-1, windowname=None, crop=None):
     """Save a window as an image file.
 
     This function needs a filename AND format.
@@ -281,8 +281,8 @@ def save_window(filename,format,quality=-1,windowname=None,crop=None):
 
     if crop == 'canvas':
         windowname = pf.GUI.windowTitle()
-        x,y = relPos(pf.canvas)
-        crop = (x,y,pf.canvas.width(),pf.canvas.height())
+        x, y = relPos(pf.canvas)
+        crop = (x, y, pf.canvas.width(), pf.canvas.height())
 
     if windowname is None:
         windowname = pf.GUI.windowTitle()
@@ -290,21 +290,21 @@ def save_window(filename,format,quality=-1,windowname=None,crop=None):
     return save_window_rect(filename, format, quality, windowname, crop)
 
 
-def save_window_rect(filename,format,quality=-1,window='root',crop=None):
+def save_window_rect(filename, format, quality=-1, window='root', crop=None):
     """Save a rectangular part of the screen to a an image file.
 
     crop: (x,y,w,h)
     """
     options = ''
     if crop:
-        x,y,w,h = crop
+        x, y, w, h = crop
         options += ' -crop "%sx%s+%s+%s"' % (w, h, x, y)
     cmd = 'import -window "%s" %s %s:%s' % (window, options, format, filename)
     # We need to use shell=True because window name might contain spaces
     # thus we need to add quotes, but these are not stripped off when
     # splitting the command line.
     # TODO: utils should probably be changed to strip quotes after splitting
-    P = utils.command(cmd,shell=True)
+    P = utils.command(cmd, shell=True)
     if P.sta:   # He, isn't this standard with utils.command?
         print(P.sta)
         print(P.err)
@@ -314,7 +314,7 @@ def save_window_rect(filename,format,quality=-1,window='root',crop=None):
 
 #### USER FUNCTIONS ################
 
-def save(filename=None,window=False,multi=False,hotkey=True,autosave=False,border=False,grab=False,format=None,quality=-1,size=None,verbose=False,alpha=True,rootcrop=None):
+def save(filename=None, window=False, multi=False, hotkey=True, autosave=False, border=False, grab=False, format=None, quality=-1, size=None, verbose=False, alpha=True, rootcrop=None):
     """Saves an image to file or Starts/stops multisave mode.
 
     With a filename and multi==False (default), the current viewport rendering
@@ -378,7 +378,7 @@ def save(filename=None,window=False,multi=False,hotkey=True,autosave=False,borde
     if not format:
         return
 
-    if multi: # Start multisave mode
+    if multi:  # Start multisave mode
         names = utils.NameSequence(filename)
         while Path(names.peek()).exists():
             next(names)
@@ -477,7 +477,7 @@ def changeBackgroundColorXPM(fn, color):
     f.close()
 
 
-def saveIcon(fn,size=32,transparent=True):
+def saveIcon(fn, size=32, transparent=True):
     """Save the current rendering as an icon."""
 
     if not fn.endswith('.xpm'):
@@ -496,7 +496,7 @@ def autoSaveOn():
     return multisave and multisave[-2]
 
 
-def createMovie(files,encoder='convert',outfn='output',**kargs):
+def createMovie(files, encoder='convert', outfn='output', **kargs):
     """Create a movie from a saved sequence of images.
 
     Parameters:
@@ -531,7 +531,7 @@ def createMovie(files,encoder='convert',outfn='output',**kargs):
 
     if encoder == 'convert':
         outfile = outfn.with_suffix('.gif')
-        cmd= "convert "+" ".join(["-{} {}".format(k,kargs[k]) for k in kargs])+" %s %s"%(files, outfile)
+        cmd= "convert "+" ".join(["-{} {}".format(k, kargs[k]) for k in kargs])+" %s %s"%(files, outfile)
     elif encoder == 'mencoder':
         outfile = outfn.with_suffix('.avi')
         cmd = "mencoder \"mf://%s\" -o %s -mf fps=%s -ovc lavc -lavcopts vcodec=msmpeg4v2:vbitrate=%s" % (files, outfile, kargs['fps'], kargs['vbirate'])
@@ -544,7 +544,7 @@ def createMovie(files,encoder='convert',outfn='output',**kargs):
     return P.sta
 
 
-def saveMovie(filename,format,windowname=None):
+def saveMovie(filename, format, windowname=None):
     """Create a movie from the pyFormex window."""
     if windowname is None:
         windowname = pf.GUI.windowTitle()

@@ -40,23 +40,23 @@ from pyformex.opengl.textext import *
 def run():
     clear()
     lights(False)
-    x,y = pf.canvas.width()//2,pf.canvas.height()//2
-    H = Grid2D(x-200,y-200,x+200,y+200, 2,2,rendertype=2,color=red,linewidth=2)
+    x, y = pf.canvas.width()//2, pf.canvas.height()//2
+    H = Grid2D(x-200, y-200, x+200, y+200, 2, 2, rendertype=2, color=red, linewidth=2)
     drawActor(H)
 
 
     delay(2)
-    for g in [ 'NW', 'N', 'NE', 'W', 'C', 'E', 'SW', 'S', 'SE' ]:
-        T = drawText("XXX  %s  XXX"%g, (x,y), gravity=g, size=24)
+    for g in ['NW', 'N', 'NE', 'W', 'C', 'E', 'SW', 'S', 'SE']:
+        T = drawText("XXX  %s  XXX"%g, (x, y), gravity=g, size=24)
         wait()
         undecorate(T)
 
     delay(1)
     for f in utils.listMonoFonts():
         print(f)
-        font = FontTexture(f,24)
-        S = drawText(f, (20, 20), font=font,size=24)
-        T = drawText('X', (x, y), font=font,size=48, gravity='')
+        font = FontTexture(f, 24)
+        S = drawText(f, (20, 20), font=font, size=24)
+        T = drawText('X', (x, y), font=font, size=48, gravity='')
         wait()
         undecorate(S)
         undecorate(T)

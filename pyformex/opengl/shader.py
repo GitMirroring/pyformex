@@ -48,12 +48,12 @@ def defaultShaders():
     vendor = glversion['vendor']
     renderer = glversion['renderer']
     version = glversion['version']
-    vmajor,vminor = version.split('.')[:2]
+    vmajor, vminor = version.split('.')[:2]
     fmt = viewport.opengl_format
-    major,minor = fmt.majorVersion(), fmt.minorVersion()
-    availversion = "%s.%s" % (vmajor,vminor)
-    activeversion = "%s.%s" % (major,minor)
-    pf.debug("Vendor: %s; Renderer: %s; Available version: %s; Active version %s" % (vendor,renderer,availversion,activeversion),pf.DEBUG.OPENGL)
+    major, minor = fmt.majorVersion(), fmt.minorVersion()
+    availversion = "%s.%s" % (vmajor, vminor)
+    activeversion = "%s.%s" % (major, minor)
+    pf.debug("Vendor: %s; Renderer: %s; Available version: %s; Active version %s" % (vendor, renderer, availversion, activeversion), pf.DEBUG.OPENGL)
     #shortversion = "%s.%s" % (major,minor)
     # Default shaders
     dirname = pf.pyformexdir / 'glsl'
@@ -67,7 +67,7 @@ def defaultShaders():
 
         # Default shaders for some hardware
 
-        pf.debug("Selecting best default shader",pf.DEBUG.OPENGL)
+        pf.debug("Selecting best default shader", pf.DEBUG.OPENGL)
 
         if 'Mesa' in renderer or 'Mesa' in version:
             pf.options.shader = 'mesa'
@@ -82,7 +82,7 @@ def defaultShaders():
         fragmentshader += '_%s' % pf.options.shader
     vertexshader += '.c'
     fragmentshader += '.c'
-    return vertexshader,fragmentshader
+    return vertexshader, fragmentshader
 
 
 class Shader(object):
@@ -155,17 +155,17 @@ class Shader(object):
         'picking',
     ]
 
-    def __init__(self,vshader=None,fshader=None,attributes=None,uniforms=None):
+    def __init__(self, vshader=None, fshader=None, attributes=None, uniforms=None):
         _vertexshader, _fragmentshader = defaultShaders()
         if vshader is None:
             vshader = _vertexshader
-        pf.debug("Using vertex shader %s" % vshader,pf.DEBUG.OPENGL)
+        pf.debug("Using vertex shader %s" % vshader, pf.DEBUG.OPENGL)
         with open(vshader) as f:
             VertexShader = f.read()
 
         if fshader is None:
             fshader = _fragmentshader
-        pf.debug("Using fragment shader %s" % fshader,pf.DEBUG.OPENGL)
+        pf.debug("Using fragment shader %s" % fshader, pf.DEBUG.OPENGL)
         with open(fshader) as f:
             FragmentShader = f.read()
 
@@ -186,7 +186,7 @@ class Shader(object):
 
     def locations(self, func, keys):
         """Create a dict with the locations of the specified keys"""
-        return dict([(k, func(self.shader, k)) for k in keys ])
+        return dict([(k, func(self.shader, k)) for k in keys])
 
 
     def uniformInt(self, name, value):
@@ -229,7 +229,7 @@ class Shader(object):
         GL.glUniformMatrix3fv(loc, 1, False, value)
 
 
-    def bind(self,picking=False):
+    def bind(self, picking=False):
         """Bind the shader program"""
         shaders.glUseProgram(self.shader)
         self.uniformInt('picking', picking)

@@ -62,7 +62,7 @@ def run():
         #
         # Each line contains a point, a normal, an extrusion length
         # and the number of elements along this length
-        ((0.6, 0., 0.), (1., 0., 0.), 2.5, 5 ),
+        ((0.6, 0., 0.), (1., 0., 0.), 2.5, 5),
         ((-0.6, 0.6, 0.), (-1., 1., 0.), 4., (16, 1.0, 1.0)),
         ((-0.6, -0.6, 0.), (-1., -1., 0.), 3., 2),
         ]:

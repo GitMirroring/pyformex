@@ -28,7 +28,7 @@ and starting the pyFormex GUI.
 """
 from __future__ import absolute_import, division, print_function
 
-import sys,os
+import sys, os
 import types
 import warnings
 
@@ -63,7 +63,7 @@ def hasDRI():
 class Board(QtWidgets.QTextEdit):
     """Message board for displaying read-only plain text messages."""
 
-    def __init__(self,parent=None):
+    def __init__(self, parent=None):
         """Construct the Message Board widget."""
         super(Board, self).__init__(parent)
         self.setReadOnly(True)
@@ -75,7 +75,7 @@ class Board(QtWidgets.QTextEdit):
         font = QtGui.QFont("DejaVu Sans Mono")
         #font.setStyle(QtGui.QFont.StyleNormal)
         self.setFont(font)
-        self.stdout = self.stderr = None # redirected streams
+        self.stdout = self.stderr = None  # redirected streams
 
 
     ## def textColor(self):
@@ -91,7 +91,7 @@ class Board(QtWidgets.QTextEdit):
     ##     self.setPalette(p)
 
 
-    def write(self,s,color='black'):
+    def write(self, s, color='black'):
         """Write a string to the message board.
 
         If a color is specified, the text is shown in the specified
@@ -147,7 +147,7 @@ class Board(QtWidgets.QTextEdit):
 
 
 def toggleAppScript():
-    pf.debug("Toggle between app and script",pf.DEBUG.APPS)
+    pf.debug("Toggle between app and script", pf.DEBUG.APPS)
     from pyformex import apps
     appname = pf.cfg['curfile']
     if utils.is_script(appname):
@@ -182,13 +182,13 @@ class FileWatcher(QtCore.QFileSystemWatcher):
     """Watch for changes in files and then execute the associated function.
 
     """
-    def __init__(self,*args):
-        QtCore.QFileSystemWatcher.__init__(self,*args)
+    def __init__(self, *args):
+        QtCore.QFileSystemWatcher.__init__(self, *args)
         self.filesWatched = {}
         self.dirsWatched = {}
 
 
-    def addWatch(self,path,func):
+    def addWatch(self, path, func):
         """Watch for changes in file and the execute func.
 
         When the specified file is changed, func is executed.
@@ -203,7 +203,7 @@ class FileWatcher(QtCore.QFileSystemWatcher):
         self.fileChanged.connect(self.onFileChanged)
 
 
-    def removeWatch(self,path):
+    def removeWatch(self, path):
         """Remove the watch for file path"""
         try:
             del self.filesWatched[path]
@@ -212,9 +212,9 @@ class FileWatcher(QtCore.QFileSystemWatcher):
             pass
 
 
-    def onFileChanged(self,path):
+    def onFileChanged(self, path):
         print("FileWatcher: file %s has changed" % path)
-        f = self.filesWatched.get(path,None)
+        f = self.filesWatched.get(path, None)
         if f:
             f(path)
 
@@ -307,7 +307,7 @@ def setAppearance():
 class Gui(QtWidgets.QMainWindow):
     """Implements a GUI for pyformex."""
 
-    toolbar_area = { 'top': QtCore.Qt.TopToolBarArea,
+    toolbar_area = {'top': QtCore.Qt.TopToolBarArea,
                      'bottom': QtCore.Qt.BottomToolBarArea,
                      'left': QtCore.Qt.LeftToolBarArea,
                      'right': QtCore.Qt.RightToolBarArea,
@@ -315,7 +315,7 @@ class Gui(QtWidgets.QMainWindow):
 
 
 
-    def __init__(self,windowname,size=(800, 600),pos=(0, 0),bdsize=(0, 0)):
+    def __init__(self, windowname, size=(800, 600), pos=(0, 0), bdsize=(0, 0)):
         """Constructs the GUI.
 
         The GUI has a central canvas for drawing, a menubar and a toolbar
@@ -392,7 +392,7 @@ class Gui(QtWidgets.QMainWindow):
 
         ################# MENU ###########################
         pf.debug('Creating Menus: %s' % pf.cfg['gui/menu'], pf.DEBUG.GUI)
-        menudata = [ getMenuData(key) for key in pf.cfg['gui/menu'] ]
+        menudata = [getMenuData(key) for key in pf.cfg['gui/menu']]
         self.menu.insertItems(menudata)
         self.menu.show()
 
@@ -412,20 +412,20 @@ class Gui(QtWidgets.QMainWindow):
         ###############  CAMERA menu and toolbar #############
         if self.camerabar:
             toolbar.addCameraButtons(self.camerabar)
-            toolbar.addButton(self.camerabar,"Pick to focus",'focus',draw.pickFocus)
+            toolbar.addButton(self.camerabar, "Pick to focus", 'focus', draw.pickFocus)
             toolbar.addPerspectiveButton(self.camerabar)
 
         ###############  RENDERMODE menu and toolbar #############
         pmenu = self.menu.item('viewport')
 
         mmenu = QtWidgets.QMenu('Render Mode')
-        modes = [ 'wireframe', 'smooth', 'smoothwire', 'flat', 'flatwire' ]
+        modes = ['wireframe', 'smooth', 'smoothwire', 'flat', 'flatwire']
         self.modebtns = menu.ActionList(
             modes, guifunc.renderMode, menu=mmenu, toolbar=self.modebar)
         pmenu.insertMenu(pmenu.item('background color'), mmenu)
 
         mmenu = QtWidgets.QMenu('Wire Mode')
-        modes = [ 'none', 'all', 'border', 'feature' ]
+        modes = ['none', 'all', 'border', 'feature']
         self.wmodebtns = menu.ActionList(
             modes, guifunc.wireMode, menu=mmenu, toolbar=None)
         pmenu.insertMenu(pmenu.item('background color'), mmenu)
@@ -444,7 +444,7 @@ class Gui(QtWidgets.QMainWindow):
             toolbar.addShrinkButton(self.modebar)
 
         if self.modebar:
-            toolbar.addButton(self.modebar,"Popup dialog to interactively change object rendering",'objects',Viewport.showObjectDialog)
+            toolbar.addButton(self.modebar, "Popup dialog to interactively change object rendering", 'objects', Viewport.showObjectDialog)
 
         ###############  VIEWS menu ################
         if pf.cfg['gui/viewmenu']:
@@ -571,25 +571,25 @@ class Gui(QtWidgets.QMainWindow):
         This is typically use from setViewButtons to change the
         current buttons to a new set.
         """
-        viewbtns = getattr(self,'viewbtns',None)
+        viewbtns = getattr(self, 'viewbtns', None)
         if viewbtns:
             viewbtns.removeAll()
             self.viewbtns = None
             self.update()
 
 
-    def setViewButtons(self,defviews):
+    def setViewButtons(self, defviews):
         """Set view buttons in views toolbar and views menu.
 
         defviews can be on of 'xy' or 'xz', or else it is
         a list of tuple (viewname, viewicon)
         """
-        if isinstance(defviews,str):
+        if isinstance(defviews, str):
             self.frontview = defviews
             viewnames, realnames, viewicons = views.setOrientation(defviews)
         else:
-            viewnames = [ v[0] for v in defviews ]
-            viewicons = [ v[1] for v in defviews ]
+            viewnames = [v[0] for v in defviews]
+            viewicons = [v[1] for v in defviews]
 
         self.clearViewButtons()
 
@@ -614,10 +614,10 @@ class Gui(QtWidgets.QMainWindow):
         if name not in self.viewbtns.names():
             iconpath = utils.findIcon('userview')
             self.viewbtns.add(name, iconpath)
-        views.setAngles(name,angles)
+        views.setAngles(name, angles)
 
 
-    def saveView(self,name=None,addtogui=True):
+    def saveView(self, name=None, addtogui=True):
         """Save the current view and optionally create a button for it.
 
         This saves the current viewport ModelView and Projection matrices
@@ -665,7 +665,7 @@ class Gui(QtWidgets.QMainWindow):
             self.updateToolBar(t)
 
 
-    def updateToolBar(self,shortname,fullname=None):
+    def updateToolBar(self, shortname, fullname=None):
         """Add a toolbar or change its position.
 
         This function adds a toolbar to the GUI main window at the position
@@ -689,7 +689,7 @@ class Gui(QtWidgets.QMainWindow):
             toolbar = None
 
         if area:
-            area = self.toolbar_area.get(area, 4) # default is top
+            area = self.toolbar_area.get(area, 4)  # default is top
             # Add/reposition the toolbar
             if toolbar is None:
                 if fullname is None:
@@ -717,7 +717,7 @@ class Gui(QtWidgets.QMainWindow):
         self.statusbar.addWidget(self.input)
 
 
-    def toggleInputBox(self,onoff=None):
+    def toggleInputBox(self, onoff=None):
         if onoff is None:
             onoff = self.input.isHidden()
         self.input.setVisible(onoff)
@@ -728,7 +728,7 @@ class Gui(QtWidgets.QMainWindow):
         self.statusbar.addPermanentWidget(self.coordsbox)
 
 
-    def toggleCoordsTracker(self,onoff=None):
+    def toggleCoordsTracker(self, onoff=None):
         def track(x, y, z):
             X, Y, Z = pf.canvas.unproject(x, y, z, True)
             print("%s --> %s" % ((x, y, z), (X, Y, Z)))
@@ -768,7 +768,7 @@ class Gui(QtWidgets.QMainWindow):
             self.editor = None
 
 
-    def setcurproj(self,project=''):
+    def setcurproj(self, project=''):
         """Show the current project name."""
         self.curproj.setText(Path(project).name)
 
@@ -826,7 +826,7 @@ class Gui(QtWidgets.QMainWindow):
         self.curdir.setToolTip(str(dirname))
 
 
-    def setBusy(self,busy=True,force=False):
+    def setBusy(self, busy=True, force=False):
         if busy:
             pf.app.setOverrideCursor(QtCore.Qt.WaitCursor)
         else:
@@ -871,7 +871,7 @@ class Gui(QtWidgets.QMainWindow):
         the xwininfo command output.
         """
         res = xwininfo(self.winId())
-        ax, ay, rx, ry = [ int(res[key]) for key in [
+        ax, ay, rx, ry = [int(res[key]) for key in [
             'Absolute upper-left X', 'Absolute upper-left Y',
             'Relative upper-left X', 'Relative upper-left Y',
             ]]
@@ -883,7 +883,7 @@ class Gui(QtWidgets.QMainWindow):
 
         """
         res = xwininfo(self.winId())
-        x, y, w, h = [ int(res[key]) for key in [
+        x, y, w, h = [int(res[key]) for key in [
             'Absolute upper-left X', 'Absolute upper-left Y',
             'Width', 'Height',
             ]]
@@ -1048,7 +1048,7 @@ class Gui(QtWidgets.QMainWindow):
             event.ignore()
 
 
-    def fullScreen(self,onoff=None):
+    def fullScreen(self, onoff=None):
         """Toggle the canvas full screen mode.
 
         Fullscreen mode hides all the components of the main window, except
@@ -1083,7 +1083,7 @@ class Gui(QtWidgets.QMainWindow):
         pf.app.processEvents()
 
 
-    def enableToolbars(self,enable=True):
+    def enableToolbars(self, enable=True):
         """En/disable the toolbars."""
         for tb in self.toolbars:
             tb.setEnabled(enable)
@@ -1110,7 +1110,7 @@ def exitDialog():
 
     save_opts = ['To current project file', 'Under another name', 'Do not save']
     res = draw.askItems(
-        [ draw._I('info', itemtype='label', value="You have unsaved global variables. What shall I do?"),
+        [draw._I('info', itemtype='label', value="You have unsaved global variables. What shall I do?"),
           draw._I('save', itemtype='vradio', choices=save_opts, text='Save the current globals'),
           draw._I('reopen', pf.cfg['openlastproj'], text="Reopen the project on next startup"),
           ],
@@ -1132,7 +1132,7 @@ def exitDialog():
     return True
 
 
-def xwininfo(windowid=None,name=None):
+def xwininfo(windowid=None, name=None):
     """Returns the X window info parsed as a dict.
 
     Either the windowid or the window name has to be specified.
@@ -1156,9 +1156,9 @@ def xwininfo(windowid=None,name=None):
                 continue
             elif len(s) > 2:
                 if s[0] == 'xwininfo':
-                    s = s[-2:] # remove the xwininfo string
+                    s = s[-2:]  # remove the xwininfo string
                     t = s[1].split()
-                    s[1] = t[0] # windowid
+                    s[1] = t[0]  # windowid
                     name = ' '.join(t[1:]).strip().strip('"')
                     res['Window name'] = name
             if s[0][0] == '-':
@@ -1181,7 +1181,7 @@ def pidofxwin(windowid):
     #
     # We need a new shell here, otherwise we get a 127 exit.
     #
-    P = utils.system("xprop -id '%s' _NET_WM_PID" % windowid,shell=True)
+    P = utils.system("xprop -id '%s' _NET_WM_PID" % windowid, shell=True)
     m = re.match(r"_NET_WM_PID\(.*\)\s*=\s*(?P<pid>\d+)", P.out)
     if m:
         pid = m.group('pid')
@@ -1353,7 +1353,7 @@ def startGUI(args):
             print("Too many open pyFormex windows --- bailing out")
             return -1
 
-        pids = [ i[2] for i in running if i[2] is not None ]
+        pids = [i[2] for i in running if i[2] is not None]
         warning = """..
 
 pyFormex is already running on this screen
@@ -1396,17 +1396,17 @@ You should seriously consider to bail out now!!!
 
 
         if answer == 'Really Continue':
-            break # OK, Go ahead
+            break  # OK, Go ahead
 
         elif answer == 'Rerun the tests':
-            windowname, running = findOldProcesses() # try again
+            windowname, running = findOldProcesses()  # try again
 
         elif answer == 'Kill the running processes':
             killProcesses(pids)
-            windowname, running = findOldProcesses() # try again
+            windowname, running = findOldProcesses()  # try again
 
         else:
-            return -1 # I'm out of here!
+            return -1  # I'm out of here!
 
     splash = showSplash()
 
@@ -1448,7 +1448,7 @@ pyFormex comes with ABSOLUTELY NO WARRANTY. This is free software, and you are w
     # Set interaction functions
 
 
-    def show_warning(message,category,filename,lineno,file=None,line=None):
+    def show_warning(message, category, filename, lineno, file=None, line=None):
         """Replace the default warnings.showwarning
 
         We display the warnings using our interactive warning widget.
@@ -1459,8 +1459,8 @@ pyFormex comes with ABSOLUTELY NO WARRANTY. This is free software, and you are w
         print(full_message)
         res, check = draw.showMessage(full_message, level='warning', check="Do not show this warning anymore in future sessions")
         if check[0]:
-            utils.filterWarning(str(message),category=category)
-            utils.saveWarningFilter(str(message),category=category)
+            utils.filterWarning(str(message), category=category)
+            utils.saveWarningFilter(str(message), category=category)
 
     if pf.cfg['warnings/popup']:
         warnings.showwarning = show_warning
@@ -1510,7 +1510,7 @@ pyFormex comes with ABSOLUTELY NO WARRANTY. This is free software, and you are w
     # Create databases
     createDatabases()
     # Link them in Globals menu
-    Globals._init_(pf.GUI.database,pf.GUI.selection['geometry'])
+    Globals._init_(pf.GUI.database, pf.GUI.selection['geometry'])
 
     # Plugin menus
     if splash is not None:
@@ -1619,7 +1619,7 @@ def runGUI():
         pf.debug("Setting workdir to %s" % pf.cfg['workdir'], pf.DEBUG.INFO)
     except:
         # Save the current dir as workdir
-        Settings.updateSettings({'workdir':Path.cwd(),'_save_':True})
+        Settings.updateSettings({'workdir': Path.cwd(), '_save_': True})
     # correctly display the current workdir
     pf.GUI.setcurdir()
 
@@ -1628,7 +1628,7 @@ def runGUI():
     if pf.cfg['gui/easter_egg'] and False:
         pf.debug("Show easter egg", pf.DEBUG.INFO)
         try:
-            draw.playScript(easter_egg,encoding='egg')
+            draw.playScript(easter_egg, encoding='egg')
         except:
             pass
 

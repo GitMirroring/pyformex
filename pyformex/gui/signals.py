@@ -38,7 +38,7 @@ SIGNAL = QtCore.SIGNAL
 # signals
 CANCEL = SIGNAL("Cancel")   # cancel the operation, undoing it
 DONE   = SIGNAL("Done")     # accept and finish the operation
-TIMEOUT = SIGNAL("Timeout") # terminate what was going on
+TIMEOUT = SIGNAL("Timeout")  # terminate what was going on
 
 
 

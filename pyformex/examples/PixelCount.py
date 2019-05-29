@@ -30,8 +30,8 @@ from __future__ import absolute_import, division, print_function
 
 _status = 'checked'
 _level = 'normal'
-_topics = ['draw','camera','image']
-_techniques = ['image','delay','boolean']
+_topics = ['draw', 'camera', 'image']
+_techniques = ['image', 'delay', 'boolean']
 
 from pyformex.gui.draw import *
 import pyformex as pf
@@ -49,11 +49,11 @@ def run():
     delay(2)
     F = cylinder(L=8., D=2., nt=36, nl=20, diag='u').centered().toSurface()
     F = F.close(method='planar').fixNormals().fuse().compact()
-    draw(F,color=red)
+    draw(F, color=red)
     #create the geometry
-    G = F.rotate(57., 0).rotate(12., 1).trl([1.,0.,2.])
-    draw(G,color=green)
-    I = F.boolean(G,'-')
+    G = F.rotate(57., 0).rotate(12., 1).trl([1., 0., 2.])
+    draw(G, color=green)
+    I = F.boolean(G, '-')
     p = I.partitionByAngle(35)
     I.setProp(p+1)
     clear()
@@ -62,10 +62,10 @@ def run():
     #set the camera focus to the center of the cut and the eye set in the z direction with distance D
     focus = I.selectProp(2).compact().center()
     D = 4
-    dir = array([1,0,0,])
-    pf.canvas.camera.lookAt(focus=focus,eye=focus+dir*D)
+    dir = array([1, 0, 0, ])
+    pf.canvas.camera.lookAt(focus=focus, eye=focus+dir*D)
     #ensure that the object is between the camera clipping planes
-    pf.canvas.camera.setClip( D*1e-5, D*10000)
+    pf.canvas.camera.setClip(D*1e-5, D*10000)
     wait()
     pf.canvas.update()
 
@@ -73,10 +73,10 @@ def run():
     perspective(False)
     img = pf.canvas.rgb()
     npixels = img.shape[0] * img.shape[1]
-    uniq,ind = at.uniqueRowsIndex(img.reshape(-1,3))
-    pal = img.reshape(-1,3)[uniq]
+    uniq, ind = at.uniqueRowsIndex(img.reshape(-1, 3))
+    pal = img.reshape(-1, 3)[uniq]
     cnt = np.bincount(ind)
-    for col, npx in zip(pal,cnt):
+    for col, npx in zip(pal, cnt):
         print ('The image has color RGB %s in %d pixels (%2.0f%%)' % (col, npx, 100*npx/npixels))
     delay(0)
 

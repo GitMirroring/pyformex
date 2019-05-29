@@ -46,7 +46,7 @@ def atExit():
 line_inc = -40
 line = pf.canvas.height()+line_inc
 
-def createScene(text=None,caged=True,color=None,move=0):
+def createScene(text=None, caged=True, color=None, move=0):
     """Create a scene of the story.
 
     The scene draws the horse (H), with the specified color number (0..7),
@@ -56,7 +56,7 @@ def createScene(text=None,caged=True,color=None,move=0):
     """
     global line, H, C, CS
     if move:
-        H, C, CS = [ i.rotate(30, 1).rotate(-10., 2).translate([0., -move*0.1, 0.]) for i in [H, C, CS] ]
+        H, C, CS = [i.rotate(30, 1).rotate(-10., 2).translate([0., -move*0.1, 0.]) for i in [H, C, CS]]
 
     if caged:
         cage = draw(C, mode='wireframe', wait=False,)
@@ -84,7 +84,7 @@ def run():
     smooth()
     transparent(state=False)
     linewidth(2)
-    setDrawOptions({'bbox':None})
+    setDrawOptions({'bbox': None})
 
     # read the model of the horse
     F = Formex.read(getcfg('datadir') / 'horse.pgf')
@@ -102,29 +102,29 @@ def run():
 
     # Scene 0: The story starts idyllic
     T = 'There once was a white horse running free in the forest.'
-    script += [ createScene(text=T, caged=False, color=7) ]
+    script += [createScene(text=T, caged=False, color=7)]
     sleep(3)
 
     # Scene 1: Things turn out badly
     T = 'Some wicked pyFormex user caged the horse and transported it around.'
     # apply same transformations on model and coordinate system
-    H, CS = [ i.translate([0., 3., 6.]) for i in [H, CS] ]
+    H, CS = [i.translate([0., 3., 6.]) for i in [H, CS]]
     C = simple.cuboid(*H.bbox())
-    script += [ createScene(text=T) ]
+    script += [createScene(text=T)]
     sleep(2)
 
     # Scene 2..n: caged movements
     T = 'The angry horse randomly changed colour at each step.'
-    script += [ createScene(text=T, move=1) ]
+    script += [createScene(text=T, move=1)]
     m = len(script)
     n = 16
-    script += [ createScene(move=i) for i in range(m, n, 1) ]
+    script += [createScene(move=i) for i in range(m, n, 1)]
     sleep(2)
 
     # Scene n+1: the escape
     T = 'Finally the horse managed to escape from the cage.\nIt wanted to go back home and turned black,\nso it would not be seen in the night.'
     escape = script[-1]
-    script += [ createScene(text=T, color=0, caged=False) ]
+    script += [createScene(text=T, color=0, caged=False)]
     undraw(escape)
     sleep(3)
 
@@ -146,7 +146,7 @@ def run():
     sleep(3)
 
     T = "And the horse lived happily ever after."
-    script += [ createScene(text=T, color=7, caged=False) ]
+    script += [createScene(text=T, color=7, caged=False)]
     undraw(script[-2])
 
 

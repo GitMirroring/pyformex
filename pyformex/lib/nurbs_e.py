@@ -50,7 +50,7 @@ def length(A):
     return np.linalg.norm(A)
 
 
-def Bernstein(n,i,u):
+def Bernstein(n, i, u):
     """Compute the value of the Bernstein polynomial Bi,n at u.
 
     Parameters:
@@ -68,7 +68,7 @@ def Bernstein(n,i,u):
     0.34560000000000002
     """
     # THIS IS NOT OPTIMIZED !
-    return allBernstein(n,u)[i]
+    return allBernstein(n, u)[i]
 
 
 def allBernstein(n, u):
@@ -98,7 +98,7 @@ def allBernstein(n, u):
     return B
 
 
-def curveDegreeElevate(Pw,U,t):
+def curveDegreeElevate(Pw, U, t):
     """Elevate the degree of the Nurbs curve.
 
     Parameters:
@@ -117,34 +117,34 @@ def curveDegreeElevate(Pw,U,t):
     This is based on algorithm A5.9 from 'The NURBS Book' pg206.
 
     """
-    nk,nd = Pw.shape
+    nk, nd = Pw.shape
     n = nk-1
     m = U.shape[0]-1
     p = m-n-1
     # Workspace for return arrays
     Uh = np.zeros((U.shape[0]*(t+1)))
-    Qw = np.zeros((Pw.shape[0]*(t+1),nd))
+    Qw = np.zeros((Pw.shape[0]*(t+1), nd))
     # Workspaces
-    bezalfs = np.zeros((p+t+1,p+1))
-    bpts = np.zeros((p+1,nd))
-    ebpts = np.zeros((p+t+1,nd))
-    Nextbpts = np.zeros((p-1,nd))
+    bezalfs = np.zeros((p+t+1, p+1))
+    bpts = np.zeros((p+1, nd))
+    ebpts = np.zeros((p+t+1, nd))
+    Nextbpts = np.zeros((p-1, nd))
     alfs = np.zeros((p-1,))
 
     ph = p+t
     ph2 = ph//2
 
     # Compute Bezier degree elevation coefficients
-    bezalfs[0,0] = bezalfs[ph,p] = 1.0
-    for i in range(1,ph2+1):
-        inv = 1.0 / binomial(ph,i)
-        mpi = min(p,i)
-        for j in range(max(0,i-t),mpi+1):
-            bezalfs[i,j] = inv * binomial(p,j) * binomial(t,i-j)
-    for i in range(ph2+1,ph):
-        mpi = min(p,i)
-        for j in range(max(0,i-t),mpi+1):
-            bezalfs[i,j] = bezalfs[ph-i,p-j]
+    bezalfs[0, 0] = bezalfs[ph, p] = 1.0
+    for i in range(1, ph2+1):
+        inv = 1.0 / binomial(ph, i)
+        mpi = min(p, i)
+        for j in range(max(0, i-t), mpi+1):
+            bezalfs[i, j] = inv * binomial(p, j) * binomial(t, i-j)
+    for i in range(ph2+1, ph):
+        mpi = min(p, i)
+        for j in range(max(0, i-t), mpi+1):
+            bezalfs[i, j] = bezalfs[ph-i, p-j]
 #    print("bezalfs:",bezalfs)
 
     mh = ph
@@ -181,25 +181,25 @@ def curveDegreeElevate(Pw,U,t):
         if r > 0:
             # Insert knot to get Bezier segment
             numer = ub-ua
-            for k in range(p,mul,-1):
+            for k in range(p, mul, -1):
                 alfs[k-mul-1] = numer / (U[a+k] - ua)
 #            print("alfs = %s" % alfs[:p])
-            for j in range(1,r+1):
+            for j in range(1, r+1):
                 save = r-j
                 s = mul+j
-                for k in range(p,s-1,-1):
+                for k in range(p, s-1, -1):
                     bpts[k] = alfs[k-s]*bpts[k] + (1.0-alfs[k-s])*bpts[k-1]
                 Nextbpts[save] = bpts[p]
 #                print("Nextbpts %s = %s" %(save,Nextbpts[save]))
 #            print("bpts =\n%s" % bpts[:p+1])
 
         # Degree elevate Bezier
-        for i in range(lbz,ph+1):
+        for i in range(lbz, ph+1):
             # Only points lbz..ph are used below
             ebpts[i] = 0.0
-            mpi = min(p,i)
-            for j in range(max(0,i-t),mpi+1):
-                ebpts[i] += bezalfs[i,j]*bpts[j]
+            mpi = min(p, i)
+            for j in range(max(0, i-t), mpi+1):
+                ebpts[i] += bezalfs[i, j]*bpts[j]
 #        print("ebpts =\n%s" % ebpts[lbz:ph+1])
 
         if oldr > 1:
@@ -208,7 +208,7 @@ def curveDegreeElevate(Pw,U,t):
             last = kind
             den = ub-ua
             bet = (ub-Uh[kind-1]/den)
-            for tr in range(1,oldr):
+            for tr in range(1, oldr):
                 # Knot removal loop
                 i = first
                 j = last
@@ -236,7 +236,7 @@ def curveDegreeElevate(Pw,U,t):
                 Uh[kind] = ua
                 kind += 1
 
-        for j in range(lbz,rbz+1):
+        for j in range(lbz, rbz+1):
             # Load control points into Qw
             Qw[cind] = ebpts[j]
             cind += 1
@@ -247,7 +247,7 @@ def curveDegreeElevate(Pw,U,t):
             # Set up for next passcthru loop
             for j in range(r):
                 bpts[j] = Nextbpts[j]
-            for j in range(r,p+1):
+            for j in range(r, p+1):
                 bpts[j] = Pw[b-p+j]
             a = b
             b += 1
@@ -264,7 +264,7 @@ def curveDegreeElevate(Pw,U,t):
     return np.array(Pw), np.array(Uh), nh, mh
 
 
-def BezDegreeReduce(Q,return_errfunc=False):
+def BezDegreeReduce(Q, return_errfunc=False):
     """Degree reduce a Bezier curve.
 
     Parameters:
@@ -283,23 +283,23 @@ def BezDegreeReduce(Q,return_errfunc=False):
 
     Based on The NURBS Book.
     """
-    nk,nd = Q.shape
+    nk, nd = Q.shape
     p = nk - 1
     r = (p-1) // 2
     alfs = np.arange(p) / float(p)
     print("Bezier alfs: %s" % alfs)
     print("Input Q")
     print(Q)
-    P = np.zeros((p,nd))
+    P = np.zeros((p, nd))
     P[0] = Q[0]
-    for i in range(1,r+1):
-        P[i] = ( Q[i] - alfs[i]*P[i-1] ) / (1.0-alfs[i])
+    for i in range(1, r+1):
+        P[i] = (Q[i] - alfs[i]*P[i-1]) / (1.0-alfs[i])
     P[p-1] = Q[p]
-    for i in range(p-2,r,-1):
-        P[i] = ( Q[i+1] - (1-alfs[i+1])*P[i+1] ) / alfs[i+1]
+    for i in range(p-2, r, -1):
+        P[i] = (Q[i+1] - (1-alfs[i+1])*P[i+1]) / alfs[i+1]
     if p % 2 == 1:
-        PrR = ( Q[r+1] - (1-alfs[r+1])*P[r+1] ) / alfs[r+1]
-        Err = 0.5 * (1.0-alfs[r]) * length( P[r] - PrR )
+        PrR = (Q[r+1] - (1-alfs[r+1])*P[r+1]) / alfs[r+1]
+        Err = 0.5 * (1.0-alfs[r]) * length(P[r] - PrR)
         P[r] = 0.5 * (P[r] + PrR)
     else:
         Err = length(Q[r+1]-0.5*(P[r]+P[r+1]))
@@ -308,7 +308,7 @@ def BezDegreeReduce(Q,return_errfunc=False):
     # Max error
     # Note that maximum of Bernstein polynom (i,p) is at i/p
     if p % 2 == 0:
-        errfunc = lambda u: Err * Bernstein(p,r+1,u)
+        errfunc = lambda u: Err * Bernstein(p, r+1, u)
         # Note that maximum of Bernstein polynom (i,p) is at i/p
         #print("Bernstein(%s,%s,%s) = %s" %(p,r+1,(r+1.)/p,errfunc((r+1.)/p)))
         maxerr = errfunc((r+1.)/p)
@@ -317,20 +317,20 @@ def BezDegreeReduce(Q,return_errfunc=False):
         #print("Bernstein(%s,%s,%s) = %s" %(p,r+1,(r+0.)/p,Bernstein(p,r+1,(r+0.)/p)))
         #print("Bernstein(%s,%s,%s) = %s" %(p,r,(r+1.)/p,Bernstein(p,r,(r+1.)/p)))
         #print("Bernstein(%s,%s,%s) = %s" %(p,r,(r+0.)/p,Bernstein(p,r,(r+0.)/p)))
-        errfunc = lambda u: Err * abs(Bernstein(p,r,u) - Bernstein(p,r+1,u))
+        errfunc = lambda u: Err * abs(Bernstein(p, r, u) - Bernstein(p, r+1, u))
         # We guess that maximum is close to middle of r/p and r+1/p
-        maxerr = max(errfunc(float(r)/p),errfunc(float(r+1)/p))
+        maxerr = max(errfunc(float(r)/p), errfunc(float(r+1)/p))
 
     #print("maxerr = %s" % maxerr)
     print("Output P")
     print(P)
     if return_errfunc:
-        return P,maxerr,errfunc
+        return P, maxerr, errfunc
     else:
-        return P,maxerr
+        return P, maxerr
 
 
-def curveDegreeReduce(Qw,U):
+def curveDegreeReduce(Qw, U):
     """Reduce the degree of the Nurbs curve.
 
     Parameters:
@@ -349,20 +349,20 @@ def curveDegreeReduce(Qw,U):
     This is based on algorithm A5.11 from 'The NURBS Book' pg223.
 
     """
-    nc,nd = Qw.shape
+    nc, nd = Qw.shape
     n = nc-1
     m = U.shape[0]-1
     p = m-n-1
-    print("Reduce degree of curve from %s to %s" % (p,p-1))
+    print("Reduce degree of curve from %s to %s" % (p, p-1))
     # Workspace for return arrays
     Uh = np.zeros((2*m+1,))
-    Pw = np.zeros((2*nc+1,nd))
+    Pw = np.zeros((2*nc+1, nd))
     # Set up workspaces
-    bpts = np.zeros((p+1,nd)) # Bezier control points of current segment
-    Nextbpts = np.zeros((p-1,nd)) # leftmost control points of next Bezier segment
-    rbpts = np.zeros((p,nd)) # degree reduced Bezier control points
-    alfs = np.zeros((p-1,)) # knot insertion alphas
-    err = np.zeros((m,)) # error vector
+    bpts = np.zeros((p+1, nd))  # Bezier control points of current segment
+    Nextbpts = np.zeros((p-1, nd))  # leftmost control points of next Bezier segment
+    rbpts = np.zeros((p, nd))  # degree reduced Bezier control points
+    alfs = np.zeros((p-1,))  # knot insertion alphas
+    err = np.zeros((m,))  # error vector
 
     # Initialize some variables
     ph = p-1
@@ -389,13 +389,13 @@ def curveDegreeReduce(Qw,U):
             b += 1;
         mult = b-i+1
         mh += mult-1
-        print("Big loop b=%s < m=%s (mult=%s, mh=%s, )" % (b,m,mult,mh))
-        print("a=%s;b=%s;u[a]..u[b]=%s" % (a,b,U[a:b+1]))
-        print("Initial bpts\n",bpts)
+        print("Big loop b=%s < m=%s (mult=%s, mh=%s, )" % (b, m, mult, mh))
+        print("a=%s;b=%s;u[a]..u[b]=%s" % (a, b, U[a:b+1]))
+        print("Initial bpts\n", bpts)
         oldr = r
         r = p-mult
         lbz = (oldr+2)//2 if oldr > 0 else 1
-        print("oldr=%s; r=%s; lbz=%s" % (oldr,r,lbz))
+        print("oldr=%s; r=%s; lbz=%s" % (oldr, r, lbz))
 #
 #        ua = U[a]
 #        ub = U[b]
@@ -403,35 +403,35 @@ def curveDegreeReduce(Qw,U):
         # Insert knot U[b] r times
         if r > 0:
             # Insert knot to get Bezier segment
-            print("Insert knot %s %s times" % (U[b],r))
+            print("Insert knot %s %s times" % (U[b], r))
             numer = U[b]-U[a]
-            for k in range(p,mult-1,-1):
+            for k in range(p, mult-1, -1):
                 alfs[k-mult-1] = numer / (U[a+k] - U[a])
             print("alfs = %s" % alfs[:p])
-            for j in range(1,r+1):
+            for j in range(1, r+1):
                 save = r-j
                 s = mult+j
-                for k in range(p,s-1,-1):
+                for k in range(p, s-1, -1):
                     bpts[k] = alfs[k-s]*bpts[k] + (1.0-alfs[k-s])*bpts[k-1]
                 Nextbpts[save] = bpts[p]
-                print("Nextbpts %s = %s" %(save,Nextbpts[save]))
+                print("Nextbpts %s = %s" %(save, Nextbpts[save]))
 
         print("Bezier segment degree reduction")
-        print("bpts =\n",bpts)
+        print("bpts =\n", bpts)
         # Degree reducee Bezier segment
-        rbpts,maxErr = BezDegreeReduce(bpts)
+        rbpts, maxErr = BezDegreeReduce(bpts)
         #from pyformex.plugins.curve import PolyLine
         #from pyformex.gui.draw import draw
         #draw(PolyLine(rbpts[:,:3]),color='darkgreen')
         #draw(Coords(rbpts[:,:3]),color='black',marksize=5)
-        print("Reduced ctrl points: \n",rbpts[:p])
+        print("Reduced ctrl points: \n", rbpts[:p])
         print("Degree reduce error = %s"%maxErr)
         err[a] += maxErr
 #        if err[a] > TOL:
 #            return None  # Curve not degree reducible
 
         if oldr > 0:
-            print("Remove knot %s %s times" % (U[a],oldr))
+            print("Remove knot %s %s times" % (U[a], oldr))
             first = kind
             last = kind
             for k in range(oldr):
@@ -459,7 +459,7 @@ def curveDegreeReduce(Qw,U):
                 K = a+oldr-k
                 q = (2*p-k+1)//2
                 L = K-q
-                for ii in range(L,a+1): # These knot spans were affected
+                for ii in range(L, a+1):  # These knot spans were affected
                     err[ii] += Br
 #                    if err[ii] > TOL:
 #                        return None
@@ -472,15 +472,15 @@ def curveDegreeReduce(Qw,U):
         if a != p:
             # Load the knot U[a]
             for i in range(ph-oldr+1):
-                print("Load the knot ua=%s in Uh[%s]" % (U[a],kind))
+                print("Load the knot ua=%s in Uh[%s]" % (U[a], kind))
                 Uh[kind] = U[a]
                 kind += 1
         print("Uh is now (%s)" % kind)
         print(Uh[:kind])
 
-        for i in range(lbz,ph+1):
+        for i in range(lbz, ph+1):
             # Load control points into Pw
-            print("Load control point %s from rbpts %s = %s" % (cind,i,rbpts[i]))
+            print("Load control point %s from rbpts %s = %s" % (cind, i, rbpts[i]))
             Pw[cind] = rbpts[i]
             cind += 1
         print("Pw is now (%s)" % cind)
@@ -490,10 +490,10 @@ def curveDegreeReduce(Qw,U):
 
         #pause()
         if b < m:
-            print("%s < %s: Set up for next pass thru loop" % (b,m))
+            print("%s < %s: Set up for next pass thru loop" % (b, m))
             for i in range(r):
                 bpts[i] = Nextbpts[i]
-            for i in range(r,p+1):
+            for i in range(r, p+1):
                 bpts[i] = Qw[b-p+i]
             a = b
             b += 1
@@ -504,20 +504,20 @@ def curveDegreeReduce(Qw,U):
                 Uh[kind] = U[b]
                 kind += 1
 
-    print("cind = %s; kind = %s; mh=%s; ph=%s" % (cind,kind,mh,ph))
+    print("cind = %s; kind = %s; mh=%s; ph=%s" % (cind, kind, mh, ph))
     mh = kind-1
     nh = mh - ph - 1
     print("nh = %s" % nh)
     Uh = Uh[:mh+1]
     Pw = Pw[:nh+1]
 
-    draw(PolyLine(Pw[:,:3]),color='red',linewidth=3)
-    print("New control points:\n",Pw)
-    print("New knot vector:\n",Uh)
+    draw(PolyLine(Pw[:, :3]), color='red', linewidth=3)
+    print("New control points:\n", Pw)
+    print("New knot vector:\n", Uh)
     return Pw, Uh, nh, mh, err
 
 
-def curveUnclamp(P,U):
+def curveUnclamp(P, U):
     """Unclamp a clamped curve.
 
     Input: P,U
@@ -539,7 +539,7 @@ def curveUnclamp(P,U):
         if i == p-1:
             break
         k = p-1
-        for j in range(i,-1,-1):
+        for j in range(i, -1, -1):
             alfa = (U[p]-U[k]) / (U[p+j+1]-U[k])
             P[j] = (P[j] - alfa*P[j+1]) / (1.0-alfa)
             k -= 1
@@ -548,14 +548,14 @@ def curveUnclamp(P,U):
         U[n+i+2] = U[n+i+1] + (U[p+i+1]-U[p+i])
         if i == p-1:
             break
-        for j in range(i,-1,-1):
+        for j in range(i, -1, -1):
             alfa = (U[n+1]-U[n-j]) / (U[n-j+i+2]-U[n-j])
             P[n-j] = (P[n-j] - (1.0-alfa)*P[n-j-1]) / alfa
 
 #    print("CURVE UNCLAMP OUTPUT")
 #    print(P)
 #    print(U)
-    return P,U
+    return P, U
 
 
 

@@ -59,7 +59,7 @@ def run():
 
     draw(barrel, color=red, bkcolor=blue)
 
-    export({'Barrel':barrel})
+    export({'Barrel': barrel})
 
 if __name__ == '__draw__':
     run()

@@ -151,14 +151,14 @@ class CoordSys(object):
                                       [ 0.  0.  1.]]
 
     """
-    def __init__(self,oab=None,points=None,rot=None,trl=None):
+    def __init__(self, oab=None, points=None, rot=None, trl=None):
         """Initialize the CoordSys"""
         if oab is not None:
-            oab = at.checkArray(oab,(3,3),'f')
+            oab = at.checkArray(oab, (3, 3), 'f')
             rot = at.rotmat(oab)
             trl = oab[0]
         elif points is not None:
-            points = at.checkArray(points,(4,3),'f')
+            points = at.checkArray(points, (4, 3), 'f')
             rot = at.normalize(points[:3] - points[3])
             trl = points[3]
         else:
@@ -179,7 +179,7 @@ class CoordSys(object):
     @trl.setter
     def trl(self, value):
         """Set the origin to (3,) value"""
-        self._trl =  at.checkArray(value,shape=(3,),kind='f')
+        self._trl =  at.checkArray(value, shape=(3,), kind='f')
 
     @property
     def rot(self):
@@ -189,7 +189,7 @@ class CoordSys(object):
     @rot.setter
     def rot(self, value):
         """Set the rotation matrix to (3,3) value"""
-        self._rot = at.checkArray(value,shape=(3,3),kind='f')
+        self._rot = at.checkArray(value, shape=(3, 3), kind='f')
 
     @property
     def u(self):
@@ -216,7 +216,7 @@ class CoordSys(object):
     axes = rot
 
 
-    def axis(self,i):
+    def axis(self, i):
         """Return the unit vector along an axis.
 
         Parameters
@@ -267,31 +267,31 @@ class CoordSys(object):
     # These methods modify the object inplace
     # They still return self, so that they can be concatenated
 
-    def _translate(self,trl):
+    def _translate(self, trl):
         """Translate the CoordSys.
 
         Translates the origin of the CoordSys, keeping its axes directions.
 
         This changes the CoordSys in place!
         """
-        trl = checkArray(rot,shape=(3,),kind='f',allow='i')
+        trl = checkArray(rot, shape=(3,), kind='f', allow='i')
         self.trl += trl
         return self
 
 
-    def _rotate(self,rot):
+    def _rotate(self, rot):
         """Rotate the CoordSys.
 
         Parameters: (3,3) rotation matrix
 
         This changes the CoordSys in place!
         """
-        rot = checkArray(rot,shape=(3,3),kind='f',allow='i')
-        self.rot = np.dot(self.rot,rot)
+        rot = checkArray(rot, shape=(3, 3), kind='f', allow='i')
+        self.rot = np.dot(self.rot, rot)
         return self
 
 
-    def translate(self,*args,**kargs):
+    def translate(self, *args, **kargs):
         """Translate the CoordSys like a Coords object.
 
         Parameters are like :meth:`Coords.translate`.
@@ -308,10 +308,10 @@ class CoordSys(object):
                                           [ 0.  0.  1.]]
 
         """
-        return CoordSys(points=self.points().translate(*args,**kargs))
+        return CoordSys(points=self.points().translate(*args, **kargs))
 
 
-    def rotate(self,*args,**kargs):
+    def rotate(self, *args, **kargs):
         """Rotate the CoordSys like a Coords object.
 
         Parameters are like :meth:`Coords.rotate`.
@@ -328,10 +328,10 @@ class CoordSys(object):
                                           [ 0.    0.    1.  ]]
 
         """
-        return CoordSys(points=self.points().rotate(*args,**kargs))
+        return CoordSys(points=self.points().rotate(*args, **kargs))
 
 
-    def reverse(self,*axes):
+    def reverse(self, *axes):
         """Reverse some axes of the CoordSys.
 
         Parameters
@@ -360,15 +360,15 @@ class CoordSys(object):
 
     def __str__(self):
         """User friendly string representation"""
-        return at.stringar("CoordSys: trl=%s; rot=" % self.trl,self.rot)
+        return at.stringar("CoordSys: trl=%s; rot=" % self.trl, self.rot)
 
 
 
 class CoordinateSystem(CoordSys):
-    @utils.deprecated_by('CoordinateSystem','CoordSys')
+    @utils.deprecated_by('CoordinateSystem', 'CoordSys')
     def __init__(coords):
         """Initialize the CoordinateSystem"""
-        CoordSys.init(self,points=coords)
+        CoordSys.init(self, points=coords)
 
 
 ### End

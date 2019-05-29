@@ -33,7 +33,7 @@ _topics = ['geometry']
 _techniques = ['inertia']
 
 from pyformex.gui.draw import *
-from pyformex.simple import sphere,cuboid
+from pyformex.simple import sphere, cuboid
 from pyformex import inertia
 
 def run():
@@ -46,16 +46,16 @@ def run():
     draw(F.toMesh().getBorderMesh())
     print("Number of tetrahedrons: %s" % F.shape[0])
     print("Bounding box: %s" % F.bbox())
-    V,M,C,I = inertia.tetrahedral_inertia(F.coords)
+    V, M, C, I = inertia.tetrahedral_inertia(F.coords)
     # Analytical
     Va = 1.
     Ma = Va
-    Ca = [0.5,0.5,0.5]
-    Ia = [1./6, 1./6, 1./6, 0., 0., 0. ]
-    print("Volume = %s (corr. %s)" % (V,Va))
-    print("Mass = %s (corr. %s)" % (M,Ma))
-    print("Center of mass = %s (corr. %s)" % (C,Ca))
-    print("Inertia tensor = %s (corr. %s)" % (I,Ia))
+    Ca = [0.5, 0.5, 0.5]
+    Ia = [1./6, 1./6, 1./6, 0., 0., 0.]
+    print("Volume = %s (corr. %s)" % (V, Va))
+    print("Mass = %s (corr. %s)" % (M, Ma))
+    print("Center of mass = %s (corr. %s)" % (C, Ca))
+    print("Inertia tensor = %s (corr. %s)" % (I, Ia))
 
     pause()
     print("======================")
@@ -71,17 +71,17 @@ def run():
     draw(F.toMesh().getBorderMesh())
     print("Number of tetrahedrons: %s" % F.shape[0])
     print("Bounding box: %s" % F.bbox())
-    V,M,C,I = inertia.tetrahedral_inertia(F.coords)
+    V, M, C, I = inertia.tetrahedral_inertia(F.coords)
     # Analytical
     Va = 4*pi/3
     Ma = Va
-    Ca = [0.,0.,0.]
+    Ca = [0., 0., 0.]
     ia = 8*pi/15
-    Ia = [ia, ia, ia, 0., 0., 0. ]
-    print("Volume = %s (corr. %s)" % (V,Va))
-    print("Mass = %s (corr. %s)" % (M,Ma))
-    print("Center of mass = %s (corr. %s)" % (C,Ca))
-    print("Inertia tensor = %s (corr. %s)" % (I,Ia))
+    Ia = [ia, ia, ia, 0., 0., 0.]
+    print("Volume = %s (corr. %s)" % (V, Va))
+    print("Mass = %s (corr. %s)" % (M, Ma))
+    print("Center of mass = %s (corr. %s)" % (C, Ca))
+    print("Inertia tensor = %s (corr. %s)" % (I, Ia))
 
 if __name__ == '__draw__':
     run()

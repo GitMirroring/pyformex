@@ -47,7 +47,7 @@ from pyformex.examples.Cube import cube_quad
 def icon_smooth():
     view('iso')
     F, color = cube_quad(color='Face')
-    draw(F,color=color)
+    draw(F, color=color)
     smooth()
     zoom(0.8)
 
@@ -114,7 +114,7 @@ def icon_rerun():
     zoomAll()
 
 
-def spiral(X,dir=[0, 1, 2],rfunc=lambda x:1,zfunc=lambda x:1):
+def spiral(X, dir=[0, 1, 2], rfunc=lambda x: 1, zfunc=lambda x: 1):
     """Perform a spiral transformation on a coordinate array"""
     theta = X[..., dir[0]]
     r = rfunc(theta) + X[..., dir[1]]
@@ -140,7 +140,7 @@ def icon_reset():
 def icon_script():
     icon_run()
     from pyformex.examples import FontForge
-    okfonts = [ f for f in FontForge.fonts if 'Sans' in f and 'Oblique' in f ]
+    okfonts = [f for f in FontForge.fonts if 'Sans' in f and 'Oblique' in f]
     res = askItems([
         _I('fontname', None, choices=okfonts),
         ])
@@ -158,7 +158,7 @@ def available_icons():
 
     The icon name is the second part of the 'icon_' function names.
     """
-    icons = [ i[5:] for i in globals().keys() if i.startswith('icon_') and callable(globals()[i]) ]
+    icons = [i[5:] for i in globals().keys() if i.startswith('icon_') and callable(globals()[i])]
     return sorted(icons)
 
 
@@ -166,7 +166,7 @@ def run():
 
     resetAll()
     flat()
-    bgcolor('white') # Make sure we have a one color background
+    bgcolor('white')  # Make sure we have a one color background
 
 
     res = askItems([

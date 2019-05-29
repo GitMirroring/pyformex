@@ -24,6 +24,7 @@
 
 # This is the only pyFormex module that is imported by the main script,
 # so this is the place to put startup code
+
 """pyFormex main module
 
 This module contains the main function of pyFormex, which is run by the
@@ -44,7 +45,7 @@ def showWhereIAm():
     """Show where pyFormex is installed"""
     print(pf.fullVersion())
     print("pyFormex executable: %s" % pf.executable)
-    print("pyFormex installation (%s): %s " % (pf.installtype,pf.pyformexdir))
+    print("pyFormex installation (%s): %s " % (pf.installtype, pf.pyformexdir))
     print("Python sys.path: %s" % sys.path)
 
 
@@ -56,7 +57,6 @@ def run_docmodule(module):
     """
     from . import py2rst
     return py2rst.do_module(module)
-
 
 
 def loadRefConfig():
@@ -79,9 +79,9 @@ def loadRefConfig():
     pf.cfg['userprefs'] = pf.cfg['userconfdir'] / 'pyformex.conf'
 
     # Set the current session configurations in pyformex module
-    pf.prefcfg = None     # the preferenced configuration
-    pf.refcfg = None      # the reference configuration
-    preffile = None    # the file where the preferenced configuration will be saved
+    pf.prefcfg = None  # the preferenced configuration
+    pf.refcfg = None  # the reference configuration
+    preffile = None  # the file where the preferenced configuration will be saved
 
 
 def loadUserConfig():
@@ -98,20 +98,20 @@ def loadUserConfig():
         sysprefs = []
         userprefs = []
     else:
-        sysprefs = [ pf.cfg['siteprefs'] ]
-        userprefs = [ pf.cfg['userprefs'] ]
+        sysprefs = [pf.cfg['siteprefs']]
+        userprefs = [pf.cfg['userprefs']]
         if pf.cfg['localprefs'].exists():
             userprefs.append(pf.cfg['localprefs'])
 
-    sysprefs = [ f for f in sysprefs if f.exists() ]
-    userprefs = [ f for f in userprefs if f.exists() ]
+    sysprefs = [f for f in sysprefs if f.exists()]
+    userprefs = [f for f in userprefs if f.exists()]
 
     if pf.options.config:
         userprefs.append(Path(pf.options.config).expanduser())
 
     if len(userprefs) == 0:
         # We should always have a place to store the user preferences
-        userprefs = [ pf.cfg['userprefs'] ]
+        userprefs = [pf.cfg['userprefs']]
 
     # Use last one to save preferences
     pf.debug("System Preference Files: %s" % sysprefs, pf.DEBUG.CONFIG)
@@ -125,7 +125,7 @@ def loadUserConfig():
 
     # Set this as reference config
     pf.refcfg = pf.cfg
-    pf.debug("="*60, pf.DEBUG.CONFIG)
+    pf.debug("=" * 60, pf.DEBUG.CONFIG)
     pf.debug("RefConfig: %s" % pf.refcfg, pf.DEBUG.CONFIG)
     pf.cfg = Config(default=pf.refcfg)
 
@@ -143,7 +143,7 @@ def loadUserConfig():
         # Create the config file
         pf.debug("Creating config file %s" % pf.preffile, pf.DEBUG.CONFIG)
         try:
-            Path.mkdir(pf.preffile.parent,parents=True,exist_ok=True)
+            Path.mkdir(pf.preffile.parent, parents=True, exist_ok=True)
             print("Currently NOT creating the preffile!!")
             #pf.preffile.open('r').close()
         except:
@@ -152,7 +152,7 @@ def loadUserConfig():
 
     # Set this as preferences config
     pf.prefcfg = pf.cfg
-    pf.debug("="*60, pf.DEBUG.CONFIG)
+    pf.debug("=" * 60, pf.DEBUG.CONFIG)
     pf.debug("Config: %s" % pf.prefcfg, pf.DEBUG.CONFIG)
     pf.cfg = Config(default=pf.prefcfg)
 
@@ -170,7 +170,9 @@ def processOptions():
 
     return 0
 
+
 ###########################  main  ################################
+
 
 def run(args=[]):
     """The pyFormex main function.
@@ -223,7 +225,7 @@ def run(args=[]):
         return 0
 
     if pf.options.docmodule is not None:
-        pf.sphinx = True # Flag to pyformex_gts
+        pf.sphinx = True  # Flag to pyformex_gts
         for a in pf.options.docmodule:
             run_docmodule(a)
         # This is an all_exclusive option !!
@@ -231,7 +233,7 @@ def run(args=[]):
         return 0
 
     if pf.options.experimental:
-        sys.path.insert(1,str(pf.pyformexdir / 'experimental'))
+        sys.path.insert(1, str(pf.pyformexdir / 'experimental'))
 
     ## Process special options that can be combined, but return
     ## if any is used
@@ -292,8 +294,8 @@ def run(args=[]):
         args = pf.options.args
         extended = False
         if len(args) > 0:
-            opts = [ a for a in args if a.startswith('-') ]
-            args = [ a for a in args if not a in opts ]
+            opts = [a for a in args if a.startswith('-')]
+            args = [a for a in args if not a in opts]
             if '-a' in opts:
                 opts.remove('-a')
                 extended = True
@@ -309,7 +311,9 @@ def run(args=[]):
             if "'" in search:
                 search.replace("'", "\'")
             print("SEARCH = [%s]" % search, file=sys.stderr)
-            cmd = 'grep %s "%s" %s' % (' '.join(opts), search, ''.join([" '%s'" % f for f in files]))
+            cmd = 'grep %s "%s" %s' % (
+                ' '.join(opts), search, ''.join([" '%s'" % f for f in files])
+            )
             os.system(cmd)
         return 0
 
@@ -321,18 +325,18 @@ def run(args=[]):
 
     if pf.options.bindings is not None:
         pf.cfg['gui/bindings'] = pf.options.bindings
-    delattr(pf.options, 'bindings') # avoid abuse
+    delattr(pf.options, 'bindings')  # avoid abuse
 
     if pf.options.redirect is not None:
         pf.cfg['gui/redirect'] = pf.options.redirect
-    delattr(pf.options, 'redirect') # avoid abuse
+    delattr(pf.options, 'redirect')  # avoid abuse
 
     utils.setSaneLocale()
 
     ## Check required modules ##
     software.checkModule('numpy', fatal=True)
     # minimal supported numpy version
-    software.requireModule('numpy','1.10')
+    software.requireModule('numpy', '1.10')
 
     # Initialize the libraries
     if pf.options.uselib is None:
@@ -370,14 +374,16 @@ def run(args=[]):
         res = guimain.startGUI(args)
         if res != 0:
             print("Could not start the pyFormex GUI: %s" % res)
-            return res # EXIT
+            return res  # EXIT
 
     # Display the startup warnings and messages
     if pf.startup_warnings:
         if pf.cfg['startup_warnings']:
             pf.warning(pf.startup_warnings)
         else:
-            print("*** WARNING ***\n"+pf.startup_warnings+"****************\n")
+            print(
+                "*** WARNING ***\n" + pf.startup_warnings + "****************\n"
+            )
     if pf.startup_messages:
         print(pf.startup_messages)
 
@@ -399,12 +405,12 @@ def run(args=[]):
 
     # Prepend the inline script
     if pf.options.script:
-        args[0:0] = [ '-c', pf.options.script ]
+        args[0:0] = ['-c', pf.options.script]
 
     # Prepend the autorun script
     ar = pf.cfg['autorun']
     if ar and ar.exists():
-        args[0:0] = [ ar ]
+        args[0:0] = [ar]
 
     # remaining args are interpreted as scripts/apps and their parameters
     res = 0
@@ -417,7 +423,7 @@ def run(args=[]):
             if pf.options.gui:
                 print("There was an error while executing a script")
             else:
-                return res # EXIT
+                return res  # EXIT
 
     else:
         pf.debug("stdin is a tty: %s" % sys.stdin.isatty(), pf.DEBUG.INFO)
@@ -435,10 +441,9 @@ def run(args=[]):
             print("!!! Preferences could not be saved !!!")
 
     # Exit
-    logger.info("%s exit with status %s" % (pf.fullVersion(),res))
+    logger.info("%s exit with status %s" % (pf.fullVersion(), res))
 
     return res
-
 
 
 # End

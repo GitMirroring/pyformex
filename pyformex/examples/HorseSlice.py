@@ -68,7 +68,7 @@ def run():
     slices = S.slice(dir=d, nplanes=n)
     linewidth(2)
     draw(slices, color=c, view=None, bbox='last', nolight=True, ontop=res['ontop'])
-    export({'_HorseSlice_slices':slices})
+    export({'_HorseSlice_slices': slices})
 
     if res['remove surface']:
         undraw(SA)

@@ -73,7 +73,7 @@ def projectOnXY(F):
     Returns a copy of the structure with all z-coordinates set to zero.
     """
     G = F.copy()
-    G.coords[:,:, 2] = 0.
+    G.coords[:, :, 2] = 0.
     return G
 
 
@@ -177,7 +177,7 @@ def run():
         return
 
     # Save data for next execution
-    export({'_Manantiales_data':res})
+    export({'_Manantiales_data': res})
     do_manant(**res)
 
 

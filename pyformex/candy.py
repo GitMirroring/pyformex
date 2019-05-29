@@ -21,6 +21,7 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
+
 """Predefined geometries for a special purpose.
 
 This module contains some predefined special purpose geometries functions.
@@ -42,6 +43,7 @@ from pyformex.olist import List
 
 
 class Axes(List):
+
     """A geometry representing the three axes of a coordinate system.
 
     The default geometry consists of three colored lines of unit length
@@ -68,37 +70,50 @@ class Axes(List):
     Returns a List with two Meshes: lines and triangles.
     """
 
-    def __init__(self,cs=None,size=1.0,psize=0.5,reverse=True,color=['red','green','blue','cyan','magenta','yellow'],linewidth=2,alpha=0.5,**kargs):
+    def __init__(
+        self,
+        cs=None,
+        size=1.0,
+        psize=0.5,
+        reverse=True,
+        color=['red', 'green', 'blue', 'cyan', 'magenta', 'yellow'],
+        linewidth=2,
+        alpha=0.5,
+        **kargs
+    ):
         """Initialize the AxesGeom"""
 
         if cs is None:
             cs = CoordSys()
-        if not isinstance(cs,CoordSys):
+        if not isinstance(cs, CoordSys):
             raise ValueError("cs should be a CoordSys")
-        coords = cs.points().reshape(4,3)
+        coords = cs.points().reshape(4, 3)
 
         # Axes
-        lines = [[3,0],[3,1],[3,2]]
-        M = Mesh(coords.scale(size,center=coords[3]),lines)
+        lines = [[3, 0], [3, 1], [3, 2]]
+        M = Mesh(coords.scale(size, center=coords[3]), lines)
         col = color[:3]
         if reverse:
             # Add negative axes
-            M = Mesh.concatenate([M,M.reflect(dir=[0,1,2],pos=coords[3])])
+            M = Mesh.concatenate([M, M.reflect(dir=[0, 1, 2], pos=coords[3])])
             col = color[:6]
-        M.attrib(color=col,lighting=False,opak=True,linewidth=linewidth,**kargs)
+        M.attrib(
+            color=col, lighting=False, opak=True, linewidth=linewidth, **kargs
+        )
         L = [M]
 
         # Coord planes
         if psize > 0.0:
-            planes = [[3,1,2],[3,2,0],[3,0,1]]
-            M = Mesh(coords.scale(size*psize,center=coords[3]),planes)
+            planes = [[3, 1, 2], [3, 2, 0], [3, 0, 1]]
+            M = Mesh(coords.scale(size * psize, center=coords[3]), planes)
             col = color[:3]
             bkcol = color[3:6] if reverse else col
-            M.attrib(color=col,bkcolor=bkcol,lighting=False,alpha=alpha,**kargs)
+            M.attrib(
+                color=col, bkcolor=bkcol, lighting=False, alpha=alpha, **kargs
+            )
             L.append(M)
 
-        List.__init__(self,L)
-
+        List.__init__(self, L)
 
 
 def Horse():

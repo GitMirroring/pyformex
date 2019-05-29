@@ -248,9 +248,9 @@ class Camera(object):
     #    and afterwards back to Modelview should be performed.
 
 
-    def __init__(self, focus=(0.,0.,0.), angles=(0.,0.,0.), dist=1.,
-                 fovy=45., aspect=4./3., clip=(0.01,100.), perspective=True,
-                 area=(0.,0.,1.,1.),
+    def __init__(self, focus=(0., 0., 0.), angles=(0., 0., 0.), dist=1.,
+                 fovy=45., aspect=4./3., clip=(0.01, 100.), perspective=True,
+                 area=(0., 0., 1., 1.),
                  locked=False, keep_aspect=True, tracking=False,
     ):
         """Create a new camera.
@@ -276,7 +276,7 @@ class Camera(object):
         self.setLens(fovy, aspect)
         self.setClip(*clip)
         self.area = None
-        self.setArea(*area,relative=False)
+        self.setArea(*area, relative=False)
 
 
     @property
@@ -288,14 +288,14 @@ class Camera(object):
         size of Canvas).
         """
         return {
-            'focus' : self.focus.tolist(),
+            'focus': self.focus.tolist(),
             'angles': self.angles,
             'dist': self.dist,
             'fovy': self.fovy,
             'aspect': self.aspect,
             'clip': (self.near, self.far),
             'area': self.area.ravel().tolist(),
-            'perspective' : self.perspective,
+            'perspective': self.perspective,
             'locked': self.locked,
             'tracking': self.tracking,
             'keep_aspect': self.keep_aspect,
@@ -397,7 +397,7 @@ class Camera(object):
 
 
     @property
-    def perspective(self,on=True):
+    def perspective(self, on=True):
         """Return the perspecive flag.
 
         If the perspective flag is True, the camera uses a perspective
@@ -433,10 +433,10 @@ class Camera(object):
         Returns a tuple (longitude, latitude, twist) in local camera axes.
         """
         R = self.modelview.rot.T
-        R = R[[2,0,1]]
-        R = R[:,[2,0,1]]
-        a = [ at.Float(angle) for angle in at.cardanAngles(R) ]
-        return ( a[2], -a[1], a[0] )
+        R = R[[2, 0, 1]]
+        R = R[:, [2, 0, 1]]
+        a = [at.Float(angle) for angle in at.cardanAngles(R)]
+        return (a[2], -a[1], a[0])
 
 
     @property
@@ -474,7 +474,7 @@ class Camera(object):
                 #angles = view_angles.get(angles)
             if axes is None:
                 axes = ((0., -1., 0.), (1., 0., 0.), (0., 0., -1.))
-            self.setModelview(angles=list(zip(angles,axes))[::-1])
+            self.setModelview(angles=list(zip(angles, axes))[::-1])
 
 
     @property
@@ -484,12 +484,12 @@ class Camera(object):
 
 
     @eye.setter
-    def eye(self,eye):
+    def eye(self, eye):
         """Set the position of the camera."""
         return self.lookAt(eye=eye)
 
 
-    def lock(self,onoff=True):
+    def lock(self, onoff=True):
         """Lock/unlock a camera.
 
         When a camera is locked, its position and lens parameters can not be
@@ -538,7 +538,7 @@ class Camera(object):
 
 
     # TODO: This is broken!
-    def pan(self,val,axis=0):
+    def pan(self, val, axis=0):
         """Rotate the camera around axis through its eye.
 
         The camera is rotated around an axis through the eye point.
@@ -605,14 +605,14 @@ class Camera(object):
 
 
     # TODO
-    def translate(self,vx,vy,vz,local=True):
+    def translate(self, vx, vy, vz, local=True):
         if not self.locked:
             if local:
                 vx, vy, vz = self.toWorld([vx, vy, vz, 1])
             self.move(-vx, -vy, -vz)
 
 
-    def setLens(self,fovy=None,aspect=None):
+    def setLens(self, fovy=None, aspect=None):
         """Set the field of view of the camera.
 
         We set the field of view by the vertical opening angle fovy
@@ -635,7 +635,7 @@ class Camera(object):
         self.setArea(0., 0., 1., 1., False)
 
 
-    def setArea(self,hmin,vmin,hmax,vmax,relative=True,focus=False,center=False,clip=True):
+    def setArea(self, hmin, vmin, hmax, vmax, relative=True, focus=False, center=False, clip=True):
         """Set the viewable area of the camera.
 
         Note: Use relative=False and clip=False if you want to set the zoom
@@ -653,10 +653,10 @@ class Camera(object):
                 if self.keep_aspect:
                     aspect = diff[0] / diff[1]
                     if aspect > 1.0:
-                        diff[1] = diff[0] #/ self.aspect
+                        diff[1] = diff[0]  # / self.aspect
                         # no aspect factor: this is relative!!!
                     else:
-                        diff[0] = diff[1] #* self.aspect
+                        diff[0] = diff[1]  # * self.aspect
                 if focus:
                     mean = np.zeros(2)
                 area[0] = mean-diff
@@ -677,7 +677,7 @@ class Camera(object):
 
 
 
-    def zoomArea(self,val=0.5,area=None):
+    def zoomArea(self, val=0.5, area=None):
         """Zoom in/out by shrinking/enlarging the camera view area.
 
         The zoom factor is relative to the current setting.
@@ -744,7 +744,7 @@ class Camera(object):
     #### global manipulation ###################
 
 
-    def setTracking(self,onoff=True):
+    def setTracking(self, onoff=True):
         """Enable/disable coordinate tracking using the camera"""
         if onoff:
             self.tracking = True
@@ -808,7 +808,7 @@ class Camera(object):
 
 
 
-    def pickMatrix(self,rect,viewport=None):
+    def pickMatrix(self, rect, viewport=None):
         """Return a picking matrix.
 
         The picking matrix confines the scope of the normalized device
@@ -858,7 +858,7 @@ class Camera(object):
 ##  Operations on modelview matrix  ##
 
 
-    def lookAt(self,focus=None,eye=None,up=None):
+    def lookAt(self, focus=None, eye=None, up=None):
         """Set the Modelview matrix to look at the specified focus point.
 
         The Modelview matrix is set with the camera positioned at eye
@@ -906,7 +906,7 @@ class Camera(object):
             self.setModelview(m)
 
 
-    def setModelview (self,m=None,angles=None):
+    def setModelview(self, m=None, angles=None):
         """Set the Modelview matrix.
 
         The Modelview matrix can be set from one of the following sources:
@@ -942,7 +942,7 @@ class Camera(object):
             m.translate([0, 0, -self.dist])
             #print(list(angles))
             for angle, axis in angles:
-                m.rotate(angle,axis)
+                m.rotate(angle, axis)
             m.translate(-self.focus)
         elif m is None and self.viewChanged:
             m = Matrix4()
@@ -960,7 +960,7 @@ class Camera(object):
         self.viewChanged = False
 
 
-    def loadModelview (self):
+    def loadModelview(self):
         """Load the Modelview matrix.
 
         If camera positioning parameters have been changed, the current
@@ -980,7 +980,7 @@ class Camera(object):
         coordinates with the Modelview matrix, but is done here
         in an optimized way.
         """
-        x = at.checkArray(x, (-1,3), 'f')
+        x = at.checkArray(x, (-1, 3), 'f')
         return np.dot(x, self.modelview[:3, :3]) + self.modelview[3, :3]
 
 
@@ -1016,11 +1016,11 @@ class Camera(object):
         # This is only correct when glDepthRange(0.0, 1.0)
         # We should not change the depth range
         vp = gl_viewport()
-        x = at.checkArray(x,(-1,3),'f')
+        x = at.checkArray(x, (-1, 3), 'f')
         return normalize(x[:, :3], [[vp[0], vp[1], 0], [vp[2], vp[3], 1]])
 
 
-    def toNDC(self,x,rect=None):
+    def toNDC(self, x, rect=None):
         """Convert world coordinates to normalized device coordinates.
 
         The normalized device coordinates (NDC) have x and y values
@@ -1043,7 +1043,7 @@ class Camera(object):
         x = Coords4(x)
         x = Coords4(np.dot(x, m))
         if self._perspective:
-            x = x.toCoords() # This performs the perspective divide
+            x = x.toCoords()  # This performs the perspective divide
         else:
             # Orthogonal projection
             # This is not tested yet!!!
@@ -1051,7 +1051,7 @@ class Camera(object):
         return x
 
 
-    def toNDC1(self,x,rect=None):
+    def toNDC1(self, x, rect=None):
         """This is like toNDC without the perspective divide
 
         This function is useful to compute the vertex position of a
@@ -1099,7 +1099,7 @@ class Camera(object):
         return Coords(x[:, :3] / x[:, 3])
 
 
-    def inside(self,x,rect=None,return_depth=False):
+    def inside(self, x, rect=None, return_depth=False):
         """Test if points are visible inside camera.
 
         Parameters:
@@ -1118,7 +1118,7 @@ class Camera(object):
         ndc = self.toNDC(x, rect)
         # TODO: WHY THE abs ?????
         xy = ndc[:, :2]
-        inside = ( xy >= -1 ).all(axis=-1) * ( xy <= 1 ).all(axis=-1)
+        inside = (xy >= -1).all(axis=-1) * (xy <= 1).all(axis=-1)
         if return_depth:
             return inside, ndc[:, 2]
         else:
@@ -1132,13 +1132,13 @@ class Camera(object):
         return C
 
 
-    def save(self,filename):
+    def save(self, filename):
         """Save the camera settings to file"""
         C = self.config()
-        C.write(filename,header="#Camera settings saved from pyFormex\n",trailer="#End\n")
+        C.write(filename, header="#Camera settings saved from pyFormex\n", trailer="#End\n")
 
 
-    def loadConfig(self,config):
+    def loadConfig(self, config):
         """Load the camera settings from a Config or dict"""
         from pyformex.gui import toolbar
         self.__init__(**config)
@@ -1149,7 +1149,7 @@ class Camera(object):
     apply = loadConfig
 
 
-    def load(self,filename):
+    def load(self, filename):
         """Load the camera settings from file"""
         config = Config()
         try:
@@ -1171,7 +1171,7 @@ class Camera(object):
         self.loadModelView()
 
 
-    def setPerspective(self,on=True):
+    def setPerspective(self, on=True):
         self.perspective = on
 
 # End

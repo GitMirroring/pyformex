@@ -44,7 +44,7 @@ from pyformex.gui.draw import *
 from pyformex.plugins.imagearray import DicomStack
 
 
-def allcloseV(a,**kargs):
+def allcloseV(a, **kargs):
     """Check that all values in a have the same value
 
     a is 1D or 2D array.
@@ -52,10 +52,10 @@ def allcloseV(a,**kargs):
     inside a row may differ.
     """
     if a.ndim == 1:
-        return allclose(a[1:],a[0],**kargs)
+        return allclose(a[1:], a[0], **kargs)
     elif a.ndim == 2:
         for i in range(a.shape[-1]):
-            if not allclose(a[1:,i],a[0,i],**kargs):
+            if not allclose(a[1:, i], a[0, i], **kargs):
                 return False
         return True
     else:
@@ -79,7 +79,7 @@ def setFrame(item):
 
 
 def run():
-    global width,height,FA,dia,dotsize
+    global width, height, FA, dia, dotsize
     clear()
     smooth()
     lights(False)
@@ -92,10 +92,10 @@ def run():
     print("You selected %s" % path)
     ext = path.suffix
     if ext:
-        filepat = [ '.*\.%s$' % ext[1:] ]
+        filepat = ['.*\.%s$' % ext[1:]]
     else:
         filepat = None
-    files = path.parent.listTree(listdirs=False,sorted=True,includefiles=filepat)
+    files = path.parent.listTree(listdirs=False, sorted=True, includefiles=filepat)
 
     print("Number of files: %s" % len(files))
 
@@ -112,14 +112,14 @@ def run():
     with busyCursor():
         pixar = DS.pixar(raw).astype(Float)  # TODO: Set in DicomStack
         print(pixar.shape)
-        print("Data: %s (%s..%s)" % (pixar.dtype,pixar.min(),pixar.max()))
+        print("Data: %s (%s..%s)" % (pixar.dtype, pixar.min(), pixar.max()))
         scale = DS.pspacing()
         print(scale.shape)
         origin = DS.origin()
         print(origin.shape)
-        zscale = origin[1:,2] - origin[:-1,2]
+        zscale = origin[1:, 2] - origin[:-1, 2]
         print(zscale.shape)
-        if allcloseV(scale) and allcloseV(origin[:,:2]) and allcloseV(zscale):
+        if allcloseV(scale) and allcloseV(origin[:, :2]) and allcloseV(zscale):
             spacing[:2] = scale[0]
             spacing[2] = zscale[0]
             print("Scale: %s " % spacing)
@@ -130,7 +130,7 @@ def run():
 
         #pixar = pixar[:,:,:600]
         maxval = pixar.max()
-        nx,ny,nz = pixar.shape
+        nx, ny, nz = pixar.shape
 
 
         # Free some memory
@@ -144,19 +144,19 @@ def run():
         else:
             # Do not use: does not work well for large data sets
             base = '4:0123'
-        F = Formex(base).replic2(nx,ny).toMesh().reflect(1)  # Image rows are top down, should change in DicomStack
+        F = Formex(base).replic2(nx, ny).toMesh().reflect(1)  # Image rows are top down, should change in DicomStack
 
         for iz in range(nz):
-            color = pixar[:,:,iz] / Float(maxval)
-            color = repeat(color[...,newaxis],3).reshape(-1,3)
-            F.addField('elemc',color,'slice_%s' % iz)
+            color = pixar[:, :, iz] / Float(maxval)
+            color = repeat(color[..., newaxis], 3).reshape(-1, 3)
+            F.addField('elemc', color, 'slice_%s' % iz)
 
         FA = draw(F, color='fld:slice_0', colormap=None, marksize=dotsize, name='image')
 
     nframes = nz
     frame = 0
     dia = Dialog([
-        _I('frame',frame,itemtype='slider',min=0,max=nframes-1,func=setFrame),
+        _I('frame', frame, itemtype='slider', min=0, max=nframes-1, func=setFrame),
         ])
     dia['frame'].setMinimumWidth(800)
     dia.show()

@@ -40,14 +40,14 @@ def run():
     clear()
     wireframe()
 
-    a = 5 # verdeelparameter
-    x = -((1-sqrt(5))/2) # gulden getal
-    s = 30. # overspanning
-    m = 5; b = 360./m # pentacap (script nog vervolledigen zodat m andere waarden kan aannemen)
-    k1 = 0.035 # steilte
+    a = 5  # verdeelparameter
+    x = -((1-sqrt(5))/2)  # gulden getal
+    s = 30.  # overspanning
+    m = 5; b = 360./m  # pentacap (script nog vervolledigen zodat m andere waarden kan aannemen)
+    k1 = 0.035  # steilte
     hoek = (90.-b)/2
-    d = 2. # laagdikte
-    c = (x*s+k1*s*s/2*sin(radians(2*hoek)))/(k1*s*cos(radians(hoek))+k1*s*sin(radians(hoek))) # pentacapvoorwaarde
+    d = 2.  # laagdikte
+    c = (x*s+k1*s*s/2*sin(radians(2*hoek)))/(k1*s*cos(radians(hoek))+k1*s*sin(radians(hoek)))  # pentacapvoorwaarde
 
     # compret van 1 blad
     T = Formex([[[-a, 0, d], [-a+2, 0, d]], [[-a, 0, d], [1-a, 3, d]], [[1-a, 3, d], [2-a, 0, d]]], 1)
@@ -63,7 +63,7 @@ def run():
     vlakblad = blad.scale([s*sin(radians(b/2))/a, s*cos(radians(b/2))/a, 1.]).rotate(-45.)
     # transleren en mappen op hyperbolische paraboloide (z=k1*x*y)
     vlakblad2=vlakblad.translate([-c, -c, 0])
-    j=vlakblad2.map(lambda x, y, z:[x, y, k1*x*y])
+    j=vlakblad2.map(lambda x, y, z: [x, y, k1*x*y])
     #overige bladen genereren
     hyparcap=j.translate([c, c, 0]).rosette(m, 360./m, 2, [0., 0., 0.])
     draw(hyparcap)

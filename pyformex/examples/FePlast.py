@@ -56,9 +56,9 @@ def run():
     # Because it is thin, we use a 2D model (in the xy plane.
     # We actually only model 1/4 of the plate'
     # The full plate could be found from mirroring wrt x and y axes.
-    L = 400. # length of the plate (mm)
-    B = 100. # width of the plate (mm)
-    th = 10. # thickness of the plate (mm)
+    L = 400.  # length of the plate (mm)
+    B = 100.  # width of the plate (mm)
+    th = 10.  # thickness of the plate (mm)
     L2, B2 = L/2, B/2  # dimensions of the quarter plate
     nl, nb = 16, 10     # number of elements along length, width
     D = 20.
@@ -79,7 +79,7 @@ def run():
 
 
     # User input
-    res = askItems(store=pf.PF['FePlast_diag'],items=[
+    res = askItems(store=pf.PF['FePlast_diag'], items=[
         _I('geometry', choices=['Rectangle', 'Square with hole'], text='Plate geometry'),
         _I('material', choices=['Elastic', 'Plastic'], text='Material model'),
         _I('eltype', choices=['quad4', 'quad8', 'hex8', 'hex20'], text='Element type'),
@@ -109,7 +109,7 @@ def run():
     draw(plate)
 
     # model is completely shown, keep camera bbox fixed
-    setDrawOptions({'bbox':'last','marksize':8})
+    setDrawOptions({'bbox': 'last', 'marksize': 8})
 
     # Assemble the FEmodel (this may renumber the nodes!)
     FEM = Model(meshes=[plate])
@@ -200,9 +200,9 @@ def run():
     # 3: slightly exceeding yield stress (320 MPa)
     # 4: high plastic deformation (400MPa)
     loads = [10., 100., 320., 400.]  # tensile load in MPa
-    steps = ['step%s'%(i+1) for i in range(len(loads)) ]   # step names
+    steps = ['step%s'%(i+1) for i in range(len(loads))]   # step names
     for face in sortedelems:
-        abqface = face+1 # BEWARE: Abaqus numbers start with 1
+        abqface = face+1  # BEWARE: Abaqus numbers start with 1
         for step, load in zip(steps, loads):
             P.elemProp(tag=step, set=sortedelems[face], name='Loaded-%s'%face, dload=ElemLoad('P%s'%(abqface), -load))
 
@@ -230,7 +230,7 @@ def run():
 
     # Define the simulation steps
     # The tags refer to the property database
-    simsteps = [ Step('STATIC', time=[1., 1., 0.01, 1.], tags=[step]) for step in steps ]
+    simsteps = [Step('STATIC', time=[1., 1., 0.01, 1.], tags=[step]) for step in steps]
 
     data = AbqData(FEM, prop=P, steps=simsteps, res=result, initial=['init'])
 
@@ -239,7 +239,7 @@ def run():
     if fn:
         cmd = None
         if res['run']:
-            cmd = {'CalculiX':'ccx','Abaqus':'abaqus'}[res['format']]
+            cmd = {'CalculiX': 'ccx', 'Abaqus': 'abaqus'}[res['format']]
             if not utils.hasExternal(res['format'].lower()):
                 ans = pf.warning("I did not find the command '%s' on your system.\nIf you continue, I can prepare the model and write the input file,but not run the simulation" % cmd, actions=['Cancel', 'Continue'])
                 if ans == 'Continue':
@@ -266,7 +266,7 @@ def run():
                 ccxdat.readResults(fn, DB, DB.nnodes, DB.nelems, ngp)
                 DB.printSteps()
                 name = 'FeResult-%s'%job
-                export({name:DB})
+                export({name: DB})
                 postproc_menu.setDB(DB)
                 if showInfo("The results have been exported as %s\nYou can now use the postproc menu to display results" % name, actions=['Cancel', 'OK']) == 'OK':
                     postproc_menu.selection.set(name)

@@ -42,7 +42,7 @@ from pyformex.gui.draw import *
 from collections import OrderedDict
 from pyformex.plugins.curve import BezierSpline, PolyLine
 from pyformex.trisurface import fillBorder
-from pyformex.plugins.polygon import Polygon#, delaunay
+from pyformex.plugins.polygon import Polygon  # , delaunay
 from pyformex.geomtools import closestPair, intersectionSWP
 from pyformex import utils
 
@@ -105,7 +105,7 @@ try:
                 points.append([P.x, P.y])
                 P0 = P
                 continue
-            else: # not P0.on_curve and not P.on_curve:
+            else:  # not P0.on_curve and not P.on_curve:
                 # two quadratic segments, central point to be interpolated
                 PM = fontforge.point()
                 PM.x = 0.5*(P0.x+P.x)
@@ -167,13 +167,13 @@ try:
 
     def charCurves(fontfile, character):
         l = charContours(fontfile, character)
-        c = [ contourCurve(li) for li in l ]
+        c = [contourCurve(li) for li in l]
         fontname = utils.projectName(fontfile)
-        export({'%s-%s'%(fontname, character):c})
+        export({'%s-%s'%(fontname, character): c})
         return c
 
 
-    def drawCurve(curve,color,fill=None,with_border=True,with_points=True):
+    def drawCurve(curve, color, fill=None, with_border=True, with_points=True):
         if fill is not None:
             border = curve.approx(ndiv=24)
             if with_border:
@@ -208,7 +208,7 @@ try:
             drawNumbers(curve.pointsOff(), color=red)
 
 
-    def drawCurve2(curve,color,fill=None,with_border=True,with_points=True):
+    def drawCurve2(curve, color, fill=None, with_border=True, with_points=True):
         if fill:
             curve = connect2curves(*curve)
             drawCurve(curve, blue, fill)
@@ -217,9 +217,9 @@ try:
             drawCurve(curve[1], color, with_border=with_border, with_points=with_points)
 
 
-    def show(fontname,character,fill=None):
+    def show(fontname, character, fill=None):
         """Show a character from a font"""
-        print("Char '%s' from font '%s'" % (character,fontname))
+        print("Char '%s' from font '%s'" % (character, fontname))
         curve = charCurves(fontname, character)
         size = curve[0].pointsOn().bbox().dsize()
         clear()
@@ -249,7 +249,7 @@ try:
         global fonts
 
         if not fonts:
-            fonts =  [ f for f in my_fonts if f.exists() ] + utils.listAllFonts()
+            fonts =  [f for f in my_fonts if f.exists()] + utils.listAllFonts()
 
         print("There are %s fonts" % len(fonts))
         print("There are %s monospaced fonts" % len(utils.listMonoFonts()))

@@ -38,10 +38,10 @@ _techniques = ['color']
 from pyformex.gui.draw import *
 
 def run():
-    m = 36 # number of cells along helix
-    n = 10 # number of cells along circular cross section
+    m = 36  # number of cells along helix
+    n = 10  # number of cells along circular cross section
     reset()
-    setDrawOptions({'clear':True})
+    setDrawOptions({'clear': True})
     bgcolor(white)
     F = Formex('l:164', [1, 2, 3]); draw(F)
     F = F.replic(m, 1., 0); draw(F)

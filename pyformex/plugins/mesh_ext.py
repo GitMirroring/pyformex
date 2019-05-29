@@ -36,12 +36,13 @@ from pyformex import utils
 utils.warn('The plugins.mesh_ext module is deprecated and will be removed in future. If you need any of its functionality, ask the developers to port it to some other module.')
 
 ##############################################################################
-from pyformex.elements import _default_eltype
+from pyformex.elements import ElementType
 
 # If any of these functions is useful, they should be incorporated in elements
 
 # This is incorrect and insecure
-linearElements = [_default_eltype[k].name() for k in _default_eltype] # ['line2','tri3','quad4','tet4','wedge6','hex8']
+# BV: Not sure what this should be??
+linearElements = [e.name() for e in ElementType.default.values()] # ['line2','tri3','quad4','tet4','wedge6','hex8']
 
 # This does not work for all elements
 def elNameLinear(elname):
@@ -62,30 +63,30 @@ def isLinear(self):
 # It should probably be left to the user
 # Or we have to add data to elements that specify possible
 # toLinear transforms.
-def convertToLinear(self,fuse=False):
+def convertToLinear(self, fuse=False):
     """Return the linear conversion of the mesh
 
     E.g. if self.elName is quad8 the mesh is converted to quad4
     """
-    return self.convert(totype=elNameLinear(self.elName()),fuse=fuse)
+    return self.convert(totype=elNameLinear(self.elName()), fuse=fuse)
 
 # Better leave this to the user
 # There is no guarantee tha we can convert to linear nor back.
-def subdivideLinear(self,ndiv,fuse=True):
+def subdivideLinear(self, ndiv, fuse=True):
     """Linear subdivision
 
     A supra-linear mesh is first converted to linear mesh, then subdivided and converted back.
     """
     if isLinear(self):
-        return self.subdivide(*ndiv,fuse=fuse)
+        return self.subdivide(*ndiv, fuse=fuse)
     elname = self.elName()
-    M = convertToLinear(self,fuse=fuse)
-    M = M.subdivide(*ndiv,fuse=fuse)
-    return M.convert(elname,fuse=fuse)
+    M = convertToLinear(self, fuse=fuse)
+    M = M.subdivide(*ndiv, fuse=fuse)
+    return M.convert(elname, fuse=fuse)
 
 ## GDS: this should probably be the only sibdivide function exposed to the user!!!
 # We need examples to show where this is useful
-def subdivideIsopar(self, ndiv,totype=None,fuse=True):
+def subdivideIsopar(self, ndiv, totype=None, fuse=True):
     """Isoparametric subdivision
 
     A supra-linear mesh is subdivided using the isoparametric transformation.
@@ -98,9 +99,9 @@ def subdivideIsopar(self, ndiv,totype=None,fuse=True):
         if elNameLinear(self.elName())!=elNameLinear(totype):
             raise ValueError('you can only change element order in subdivideIsopar')
     if isLinear(self):
-        M = self.subdivide(*ndiv,fuse=fuse)
-        if totype!=None :
-            M = M.convert(totype,fuse=fuse)
+        M = self.subdivide(*ndiv, fuse=fuse)
+        if totype!=None:
+            M = M.convert(totype, fuse=fuse)
         return M
     else:
         #entrance type define isopar
@@ -110,10 +111,10 @@ def subdivideIsopar(self, ndiv,totype=None,fuse=True):
             totype = elNameLinear(self.elName())
         v = Mesh(eltype=isop).coords
         #create the patch
-        f = subdivideLinear(Mesh(eltype=totype),ndiv,fuse=fuse)
+        f = subdivideLinear(Mesh(eltype=totype), ndiv, fuse=fuse)
         # map the patch
-        M = Mesh.concatenate([f.isopar(isop,h,v) for h in self.coords[self.elems]],fuse=fuse)
-        return M.setProp(self.prop,[prod(ndiv)])
+        M = Mesh.concatenate([f.isopar(isop, h, v) for h in self.coords[self.elems]], fuse=fuse)
+        return M.setProp(self.prop, [prod(ndiv)])
 
 
 #
@@ -122,7 +123,7 @@ def subdivideIsopar(self, ndiv,totype=None,fuse=True):
 #       can the listed numerica data not be found from elements.py?
 #
 
-def scaledJacobian(self,scaled=True,blksize=100000):
+def scaledJacobian(self, scaled=True, blksize=100000):
     """Compute a quality measure for volume meshes.
 
     Parameters:
@@ -167,7 +168,7 @@ def scaledJacobian(self,scaled=True,blksize=100000):
         ], dtype=int)
         nc = 8
     acre = self.coords[self.elems][:, iacre]
-    vacre = acre[:,:,:, 1]-acre[:,:,:, 0]
+    vacre = acre[:, :, :, 1]-acre[:, :, :, 0]
     cvacre = concatenate(vacre, axis=1)
     J = vectorTripleProduct(*cvacre).reshape(ne, nc)
     if not scaled:
@@ -200,7 +201,7 @@ def scaledJacobian(self,scaled=True,blksize=100000):
 #
 
 
-def nodalAveraging(self, val, iter=1, mask=None,includeself=False):
+def nodalAveraging(self, val, iter=1, mask=None, includeself=False):
     """_Replace a nodal value with the mean value of the adjacent nodes.
 
     Parameters:
@@ -258,19 +259,19 @@ def nodalAveraging(self, val, iter=1, mask=None,includeself=False):
     # zoomAll()
     """
 
-    avgval = checkArray1D(val,kind='f',size=self.ncoords())
+    avgval = checkArray1D(val, kind='f', size=self.ncoords())
     if iter==0:
         return avgval
     nadj = self.getEdges().adjacency(kind='n')
     if includeself:
-        nadj = concatenate([nadj,arange(alen(nadj)).reshape(-1,1)],axis=1)
-    inadj = nadj>=0#False if == -1
-    lnadj = inadj.sum(axis=1)#nr of adjacent nodes
-    lnadj = lnadj.astype(Float)#NEEDED!!!, otherwise it becomes float64 and fails if mask is not None !
+        nadj = concatenate([nadj, arange(alen(nadj)).reshape(-1, 1)], axis=1)
+    inadj = nadj>=0  # False if == -1
+    lnadj = inadj.sum(axis=1)  # nr of adjacent nodes
+    lnadj = lnadj.astype(Float)  # NEEDED!!!, otherwise it becomes float64 and fails if mask is not None !
     #### Why would float64 fail and float32 not???
     if mask is None:
         for j in range(iter):
-            avgval = sum(avgval[nadj]*inadj, axis=1)/lnadj # multiplying by inadj set to zero the values where nadj==-1
+            avgval = sum(avgval[nadj]*inadj, axis=1)/lnadj  # multiplying by inadj set to zero the values where nadj==-1
     else:
         for j in range(iter):
             avgval[mask] = (sum(avgval[nadj]*inadj, axis=1)/lnadj)[mask]
@@ -302,10 +303,10 @@ def edgeSpin(edges, elems, check=True):
     edgeSpin([[0,3],...],[[0,2,3],..]) is [False,...]
     """
     n = arange(elems.shape[1])
-    n0 = column_stack([n,roll(n, -1, 0)] )
+    n0 = column_stack([n, roll(n, -1, 0)])
     spinok = [(edges == elems[:, i]).sum(axis=1)==2 for i in n0]
     spinok = array(sum(spinok, axis=0), dtype=bool)
-    if check: # check that edges are valid edges
+    if check:  # check that edges are valid edges
         n1 = n0[:, ::-1]
         spinbad = [(edges == elems[:, i]).sum(axis=1)==2 for i in n1]
         spinbad = array(sum(spinbad, axis=0), dtype=bool)
@@ -314,7 +315,7 @@ def edgeSpin(edges, elems, check=True):
             raise ValueError("there are %d edges which are not in elems" % diff)
     return spinok
 
-def doubleSpinEdges(self,return_mask=False):
+def doubleSpinEdges(self, return_mask=False):
     """Find the edges which are adjacent to two triangles with different spin.
 
     Return True if the 2 adjacent elems have different spin.
@@ -326,7 +327,7 @@ def doubleSpinEdges(self,return_mask=False):
     """
     conn = self.getElemEdges().inverse()
     conn2 = (conn >= 0).sum(axis=-1) == 2
-    conn = conn[conn2]#remove border edges
+    conn = conn[conn2]  # remove border edges
     e2 = self.getEdges()[conn2]
     spin0 = edgeSpin(e2, self.elems[conn[:, 0]])
     spin1 = edgeSpin(e2, self.elems[conn[:, 1]])
@@ -370,7 +371,7 @@ def findSpinFaces(self):
     s = self.copy()
     parts = s.partitionByConnection(level=1)
     maxpart = parts.max()
-    if maxpart > 0: # to handle multiple edge-connected parts
+    if maxpart > 0:  # to handle multiple edge-connected parts
         prev = [findSpinFaces(self.select(parts==pi)) for pi in range(maxpart+1)]
         pw = [where(parts==pi)[0] for pi in range(maxpart+1)]
         rev = [iw[irev] for iw, irev in zip(pw, prev) if len(irev)>0]
@@ -379,9 +380,9 @@ def findSpinFaces(self):
     spin2, mask = doubleSpinEdges(s, True)
     if all(~spin2):
         return array([])
-    espin = where(mask)[0][spin2]#spin edges
+    espin = where(mask)[0][spin2]  # spin edges
     p0 = s.connectedTo(espin, level=1)
-    i0 = delete(range(s.nelems()), p0, 0)[0]#this face is chosen as the start for the correct normals
+    i0 = delete(range(s.nelems()), p0, 0)[0]  # this face is chosen as the start for the correct normals
     p = frontWalkEdge(s, maskedge=espin, startat=i0, frontinc=0, partinc=0, maxval=1)
     oldfront = where(p==0)[0]
     p = s.adjacency(level=1).frontWalk(startat=oldfront, frontinc=1, partinc=0, maxval=1)
@@ -401,7 +402,7 @@ def findSpinFaces(self):
             completed = True
     return concatenate(rev)
 
-def fixNormals2(self,outwards=True):
+def fixNormals2(self, outwards=True):
     """Fix the orientation of the normals.
 
     Parameters:
@@ -445,7 +446,7 @@ def correctHexMeshOrientation(hm):
     """
     from pyformex.formex import vectorTripleProduct
     hf=hm.coords[hm.elems]
-    tp=vectorTripleProduct(hf[:, 1]-hf[:, 0], hf[:, 2]-hf[:, 1], hf[:, 4]-hf[:, 0])# from formex.py
+    tp=vectorTripleProduct(hf[:, 1]-hf[:, 0], hf[:, 2]-hf[:, 1], hf[:, 4]-hf[:, 0])  # from formex.py
     hm.elems[tp<0.]=hm.elems[tp<0.][:,  [4, 5, 6, 7, 0, 1, 2, 3]]
     return hm
 

@@ -147,7 +147,7 @@ def run():
     if draw_surf:
         # draw the Nurbs surface, with random colors
         #colors = 0.5*random.rand(*S.coords.shape)
-        draw(S, color=red) #colors[..., :3])
+        draw(S, color=red)  # colors[..., :3])
     return
 
     ###########################
@@ -155,7 +155,7 @@ def run():
     ###########################
 
     # define isoparametric values for the isocurves
-    u = uniformParamValues(kx) # creates kx+1 u-values
+    u = uniformParamValues(kx)  # creates kx+1 u-values
     v = uniformParamValues(ky)
 
     # create Nurbs curves through 1-d sets of control points, in both directions
@@ -167,8 +167,8 @@ def run():
         draw(Cv, color=blue, nolight=True, ontop=True)
 
     # get points on the Nurbs curves at isoparametric values
-    CuP = Coords.concatenate([ Ci.pointsAt(u) for Ci in Cu ]).reshape(ny, kx+1, 3)
-    CvP = Coords.concatenate([ Ci.pointsAt(v) for Ci in Cv ]).reshape(nx, ky+1, 3)
+    CuP = Coords.concatenate([Ci.pointsAt(u) for Ci in Cu]).reshape(ny, kx+1, 3)
+    CvP = Coords.concatenate([Ci.pointsAt(v) for Ci in Cv]).reshape(nx, ky+1, 3)
     if draw_curvepoints:
         # draw the isoparametric points
         draw(CuP, marksize=10, ontop=True, nolight=True, color=red)
@@ -185,11 +185,11 @@ def run():
     Uc = [NurbsCurve(PvC[i], degree=px, knots=S.uknots) for i in range(ky+1)]
     if draw_isocurves:
         # draw the isocurves
-        draw(Vc, color=red, linewidth=2, nolight=True)#,ontop=True)
+        draw(Vc, color=red, linewidth=2, nolight=True)  # ,ontop=True)
         color = 0.5*random.rand(Uc[0].coords.shape[0], 3)
         print(color.shape)
         print(color)
-        draw(Uc, color=[red, yellow, green, cyan, blue, magenta], linewidth=3, nolight=True)#,ontop=True)
+        draw(Uc, color=[red, yellow, green, cyan, blue, magenta], linewidth=3, nolight=True)  # ,ontop=True)
 
     ###########################
     ####   POINTS and TANGENTS
@@ -198,7 +198,7 @@ def run():
     if draw_tangents:
         uv = zeros((len(u), len(v), 2))
         uv[..., 0] = u.reshape(-1, 1)
-        uv[:,:, 1] = v
+        uv[:, :, 1] = v
         uv = uv.reshape(-1, 2)
         D = S.derivs(uv, (1, 1))
         P = D[0, 0]

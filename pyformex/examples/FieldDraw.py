@@ -30,7 +30,7 @@ from __future__ import absolute_import, division, print_function
 
 _status = 'checked'
 _level = 'advanced'
-_topics = [ 'mesh', 'postprocess']
+_topics = ['mesh', 'postprocess']
 _techniques = ['field', 'color']
 
 from pyformex.gui.draw import *
@@ -45,7 +45,7 @@ def run():
     smoothwire()
     layout(3)
 
-    F = simple.rectangle(4,3)
+    F = simple.rectangle(4, 3)
     M = F.toMesh()
     #M.attrib(color=yellow)
 
@@ -54,14 +54,14 @@ def run():
     # 1. distance from point 7, defined at nodes
 
     data = length(M.coords - M.coords[7])
-    M.addField('node',data,'dist')
+    M.addField('node', data, 'dist')
 
 
     # 2. convert to field defined at element nodes
-    M.convertField('dist','elemn','distn')
+    M.convertField('dist', 'elemn', 'distn')
 
     # 3. convert to field constant over elements
-    M.convertField('distn','elemc','distc')
+    M.convertField('distn', 'elemc', 'distc')
 
     print(M.fieldReport())
 

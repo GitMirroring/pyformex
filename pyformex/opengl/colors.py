@@ -105,8 +105,8 @@ def GLcolor(color):
         col = pf.X11colors[col]
 
     # str or QtCore.Globalcolor: convert to QColor
-    if ( isinstance(col, str) or
-         isinstance(col, QtCore.Qt.GlobalColor) ):
+    if (isinstance(col, str) or
+         isinstance(col, QtCore.Qt.GlobalColor)):
         try:
             col = QtGui.QColor(col)
         except:
@@ -122,7 +122,7 @@ def GLcolor(color):
         if len(col) == 3:
             if at.isInt(col[0]):
                 # convert int values to float
-                col = [ c/255. for c in col ]
+                col = [c/255. for c in col]
             col = [float(c) for c in col]
             # SUCCESS !
             return tuple(col)
@@ -185,8 +185,8 @@ def GLcolorA(color):
     if isinstance(col, str) and col in palette:
         col = palette[col]
     # str or QtCore.Globalcolor: convert to QColor
-    if ( isinstance(col, str) or
-         isinstance(col, QtCore.Qt.GlobalColor) ):
+    if (isinstance(col, str) or
+         isinstance(col, QtCore.Qt.GlobalColor)):
         try:
             col = QtGui.QColor(col)
         except:
@@ -215,9 +215,9 @@ def GLcolorA(color):
     except:
         pass
 
-    if isinstance(col, (list,tuple)):
+    if isinstance(col, (list, tuple)):
         try:
-            col = GLcolorA([ GLcolorA(ci) for ci in col ])
+            col = GLcolorA([GLcolorA(ci) for ci in col])
             return col
         except:
             pass
@@ -291,7 +291,7 @@ def colorName(color):
     return WEBcolor(color)
 
 
-def luminance(color,gamma=True):
+def luminance(color, gamma=True):
     """Compute the luminance of a color.
 
     Returns a floating point value in the range 0..1 representing the
@@ -313,9 +313,9 @@ def luminance(color,gamma=True):
     color = GLcolorA(color)
 
     if gamma:
-        color = np.where(color > 0.04045,((color+0.055)/1.055) ** 2.4,color/12.92)
+        color = np.where(color > 0.04045, ((color+0.055)/1.055) ** 2.4, color/12.92)
 
-    R,G,B = color[...,0], color[...,1], color[...,2]
+    R, G, B = color[..., 0], color[..., 1], color[..., 2]
     return 0.2126 * R + 0.7152 * G + 0.0722 * B
 
 
@@ -332,12 +332,12 @@ def closestColorName(color):
     pass
 
 
-def RGBA(rgb,alpha=1.0):
+def RGBA(rgb, alpha=1.0):
     """Adds an alpha channel to an RGB color"""
     return GLcolor(rgb)+(alpha,)
 
 
-def GREY(val,alpha=1.0):
+def GREY(val, alpha=1.0):
     """Returns a grey OpenGL color of given intensity (0..1)"""
     return (val, val, val, 1.0)
 
@@ -370,11 +370,11 @@ darkgrey = grey(0.4)
 
 def setPalette(colors):
     global palette
-    palette = OrderedDict([ (k, GLcolor(k)) for k in colors ])
+    palette = OrderedDict([(k, GLcolor(k)) for k in colors])
 
 
 # Set default palette
 # !! THIS IS CURRENTLY NOT USED YET
-palette = OrderedDict([ (k, globals()[k]) for k in ['darkgrey', 'red', 'green', 'blue', 'cyan', 'magenta', 'yellow', 'white', 'black', 'darkred', 'darkgreen', 'darkblue', 'darkcyan', 'darkmagenta', 'darkyellow', 'lightgrey'] ])
+palette = OrderedDict([(k, globals()[k]) for k in ['darkgrey', 'red', 'green', 'blue', 'cyan', 'magenta', 'yellow', 'white', 'black', 'darkred', 'darkgreen', 'darkblue', 'darkcyan', 'darkmagenta', 'darkyellow', 'lightgrey']])
 
 # End

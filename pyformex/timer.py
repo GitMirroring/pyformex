@@ -21,6 +21,7 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
+
 """A timer class.
 
 """
@@ -31,6 +32,7 @@ from pyformex import round
 
 
 class Timer(object):
+
     """A class for measuring elapsed time.
 
     A Timer object measures elapsed real time since a specified time, which
@@ -74,8 +76,7 @@ class Timer(object):
 
     def __init__(self, start=None, tag=None):
         """Create and reset the timer."""
-        self.reset(start,tag)
-
+        self.reset(start, tag)
 
     def reset(self, start=None, tag=None):
         """(Re)Start the timer.
@@ -96,7 +97,6 @@ class Timer(object):
             self.start = datetime.now()
         self.tag = str(tag)
 
-
     def read(self, reset=False):
         """Read the timer.
 
@@ -111,7 +111,6 @@ class Timer(object):
             self.start = now
         return ret
 
-
     def seconds(self, reset=False, rounded=False):
         """Return the timer readings in seconds.
 
@@ -122,16 +121,14 @@ class Timer(object):
         If reset=True, the timer is reset at the time of reading.
         """
         e = self.read(reset)
-        sec = e.days*24*3600 + e.seconds + e.microseconds / 1000000.
+        sec = e.days * 24 * 3600 + e.seconds + e.microseconds / 1000000.
         if rounded:
             sec = round(sec)
         return sec
 
-
     def report(self, format="%.2f sec."):
         """Report the elapsed time in seconds since last reset"""
-        return ("Timer: %s: "+format) % (self.tag,self.seconds(False))
-
+        return ("Timer: %s: " + format) % (self.tag, self.seconds(False))
 
     def __str__(self):
         """Report the elapsed time in a standard format"""

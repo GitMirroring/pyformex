@@ -66,7 +66,7 @@ Formex.edit = editFormex
 database = None
 drawable = None
 
-def _init_(all,draw):
+def _init_(all, draw):
     """_initialize the global variables of this module
 
     This can only be done after the database Ojects have been created
@@ -125,7 +125,7 @@ def create():
         if name in database:
             warning("The variable named '%s' already exists!")
         else:
-            export({name:'__initial__'})
+            export({name: '__initial__'})
 
 
 def edit():
@@ -154,7 +154,7 @@ def rename_():
         res = askItems([('Name', oldname)], caption = 'Rename variable')
         if res:
             name = res['Name']
-            export({name:F})
+            export({name: F})
             database.forget()
             database.set(name)
 
@@ -165,7 +165,7 @@ def delete_all():
         forgetAll()
 
 
-MenuData = (_('&Globals'),[
+MenuData = (_('&Globals'), [
     ('  &List All', printall),
     ('  &Select', select),
     ('  &Print Value', printval),

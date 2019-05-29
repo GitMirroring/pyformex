@@ -35,11 +35,11 @@ _techniques = ['animation', 'color']
 
 from pyformex.gui.draw import *
 
-def drawSurf(F,surface=False,**kargs):
+def drawSurf(F, surface=False, **kargs):
     """Draw a Formex as surface or not."""
     if surface:
         F = TriSurface(F)
-    return draw(F,**kargs)
+    return draw(F, **kargs)
 
 
 def run():

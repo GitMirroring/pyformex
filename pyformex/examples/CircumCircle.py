@@ -38,13 +38,13 @@ from pyformex.examples.Cube import cube_tri
 from pyformex.geomtools import *
 
 
-def draw_circles(circles,color=red):
+def draw_circles(circles, color=red):
     for r, c, n in circles:
         C = simple.circle(r=r, n=n, c=c)
         draw(C, color=color)
 
 
-def drawCircles(F,func,color=red):
+def drawCircles(F, func, color=red):
     r, c, n = func(F.coords)
     draw(c, color=color)
     draw_circles(zip(r, c, n), color=color)

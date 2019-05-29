@@ -66,7 +66,7 @@ class BaseMenu(object):
     QtWidgets.Menu and QtWidgets.MenuBar provide these methods.
     """
 
-    def __init__(self,title='AMenu',parent=None,before=None,items=None):
+    def __init__(self, title='AMenu', parent=None, before=None, items=None):
         """Create a menu."""
         self._title = title
         pf.debug("Creating menu %s" % title, pf.DEBUG.MENU)
@@ -83,12 +83,12 @@ class BaseMenu(object):
 
     def actionList(self):
         """Return a list with the current actions."""
-        return [ utils.strNorm(str(a.text())) for a in self.actions() ]
+        return [utils.strNorm(str(a.text())) for a in self.actions()]
 
 
     def actionsLike(self, clas):
         """Return a list with the current actions of given class."""
-        return [ a for a in self.actions() if isinstance(a, clas) ]
+        return [a for a in self.actions() if isinstance(a, clas)]
 
     def subMenus(self):
         """Return a list with the submenus"""
@@ -172,14 +172,14 @@ class BaseMenu(object):
     # The need for the following functions demonstrates how much more
     # powerful a dynamically typed language as Python is as compared to
     # the C++ language used by Qt
-    def insert_sep(self,before=None):
+    def insert_sep(self, before=None):
         """Create and insert a separator"""
         if before:
             return self.insertSeparator(before)
         else:
             return self.addSeparator()
 
-    def insert_menu(self,menu,before=None):
+    def insert_menu(self, menu, before=None):
         """Insert an existing menu."""
         self._submenus_.append(menu)
         if before:
@@ -187,14 +187,14 @@ class BaseMenu(object):
         else:
             return self.addMenu(menu)
 
-    def insert_action(self,action,before=None):
+    def insert_action(self, action, before=None):
         """Insert an action."""
         if before:
             return self.insertAction(before, action)
         else:
             return self.addAction(action)
 
-    def create_insert_action(self,name,val,before=None):
+    def create_insert_action(self, name, val, before=None):
         """Create and insert an action."""
         if before:
             raise RuntimeError("THIS CAN NOT WORK")
@@ -204,7 +204,7 @@ class BaseMenu(object):
             return self.addAction(name, val)
 
 
-    def insertItems(self,items,before=None,debug=False):
+    def insertItems(self, items, before=None, debug=False):
         """Insert a list of items in the menu.
 
         Parameters:
@@ -293,12 +293,12 @@ class BaseMenu(object):
                         a.setDisabled(True)
 
 
-    def print_report(self,recursive=False):
+    def print_report(self, recursive=False):
         print("=========== MENU: %s =============" % self.title())
         print("ALL ACTIONS: %s" % self.actionList())
         print("ITEMS: %s" % [self.item(a) for a in self.actionList()])
-        print("SUBMENUS: %s" % [ a.title() for a in self._submenus_])
-        print("SUBMENUS: %s" % [ str(a.title()) for a in self.subMenus()])
+        print("SUBMENUS: %s" % [a.title() for a in self._submenus_])
+        print("SUBMENUS: %s" % [str(a.title()) for a in self.subMenus()])
         if recursive:
             for a in self._submenus_:
                 if isinstance(a, BaseMenu):
@@ -310,7 +310,7 @@ class BaseMenu(object):
 class Menu(BaseMenu, QtWidgets.QMenu):
     """A popup/pulldown menu."""
 
-    def __init__(self,title='UserMenu',parent=None,before=None,tearoff=False,items=None):
+    def __init__(self, title='UserMenu', parent=None, before=None, tearoff=False, items=None):
         """Create a popup/pulldown menu.
 
         If parent is None, the menu is a standalone popup menu.
@@ -359,7 +359,7 @@ class Menu(BaseMenu, QtWidgets.QMenu):
 class MenuBar(BaseMenu, QtWidgets.QMenuBar):
     """A menu bar allowing easy menu creation."""
 
-    def __init__(self,title='TopMenuBar'):
+    def __init__(self, title='TopMenuBar'):
         """Create the menubar."""
         QtWidgets.QMenuBar.__init__(self)
         BaseMenu.__init__(self, title)
@@ -383,7 +383,7 @@ class DAction(QtWidgets.QAction):
     on this parameter.
     """
 
-    def __init__(self,name,icon=None,data=None,signal=None):
+    def __init__(self, name, icon=None, data=None, signal=None):
         """Create a new DAction with name, icon and string data.
 
         If the DAction is used in a menu, a name is sufficient. For use
@@ -422,7 +422,7 @@ class ActionList(object):
     connected to this signal to act dependent on the string value.
     """
 
-    def __init__(self,actions=[],function=None,menu=None,toolbar=None,icons=None,text=None):
+    def __init__(self, actions=[], function=None, menu=None, toolbar=None, icons=None, text=None):
         """Create an new action list, empty by default.
 
         A list of strings can be passed to initialize the actions.
@@ -448,7 +448,7 @@ class ActionList(object):
             self.add(name, icon, txt)
 
 
-    def add(self,name,icon=None,text=None):
+    def add(self, name, icon=None, text=None):
         """Add a new name to the actions list and create a matching DAction.
 
         If the actions list has an associated menu or toolbar,
@@ -474,7 +474,7 @@ class ActionList(object):
             self.toolbar.addAction(a)
 
 
-    def remove(self,name):
+    def remove(self, name):
         """Remove an action by name"""
         if name in self.actions:
             action = self.actions[name]

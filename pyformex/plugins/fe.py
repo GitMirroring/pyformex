@@ -46,7 +46,7 @@ class Model(Geometry):
 
     _set_coords = Geometry._set_coords_inplace
 
-    def __init__(self,coords=None,elems=None,meshes=None,fuse=True):
+    def __init__(self, coords=None, elems=None, meshes=None, fuse=True):
         """Create new model data.
 
         coords is an array with nodal coordinates
@@ -73,14 +73,14 @@ class Model(Geometry):
             self.prop = np.concatenate([M.prop for M in meshes])
         else:
             if not isinstance(elems, list):
-                elems = [ elems ]
+                elems = [elems]
             self.coords = Coords(coords)
-            self.elems = [ Connectivity(e) for e in elems ]
+            self.elems = [Connectivity(e) for e in elems]
             self.prop = None
             meshes = self.meshes()
-        nnodes = [ m.nnodes() for m in meshes ]
-        nelems = [ m.nelems() for m in meshes ]
-        nplex = [ m.nplex() for m in meshes ]
+        nnodes = [m.nnodes() for m in meshes]
+        nelems = [m.nelems() for m in meshes]
+        nplex = [m.nplex() for m in meshes]
         self.cnodes = np.cumsum([0]+nnodes)
         self.celems = np.cumsum([0]+nelems)
         print("Finite Element Model")
@@ -91,12 +91,12 @@ class Model(Geometry):
         print("Number of elements per group: %s" % nelems)
         print("Plexitude of each group: %s" % nplex)
 
-    def _select(self,sel,compact=False):
+    def _select(self, sel, compact=False):
         return self
 
     def meshes(self):
         """Return the parts as a list of meshes"""
-        return [ Mesh(self.coords, e) for e in self.elems ]
+        return [Mesh(self.coords, e) for e in self.elems]
 
     def nnodes(self):
         """Return the number of nodes in the model."""
@@ -137,10 +137,10 @@ class Model(Geometry):
             split.append(elems[n:i])
             n = i
 
-        return split, [ np.asarray(s) - ofs for s, ofs in zip(split, self.celems) ]
+        return split, [np.asarray(s) - ofs for s, ofs in zip(split, self.celems)]
 
 
-    def elemNrs(self,group,elems=None):
+    def elemNrs(self, group, elems=None):
         """Return the global element numbers for elements in group
 
         Parameters:
@@ -168,10 +168,10 @@ class Model(Geometry):
         the element groups in self.elems. Some of these arrays may
         be empty.
         """
-        return [ e[s] for e, s in zip(self.elems, sets) ]
+        return [e[s] for e, s in zip(self.elems, sets)]
 
 
-    def renumber(self,old=None,new=None):
+    def renumber(self, old=None, new=None):
         """Renumber a set of nodes.
 
         old and new are equally sized lists with unique node numbers, all
@@ -210,7 +210,7 @@ class Model(Geometry):
         oldnew = old[new]
         newold = np.argsort(oldnew)
         self.coords = self.coords[oldnew]
-        self.elems = [ Connectivity(newold[e], eltype=e.eltype) for e in self.elems ]
+        self.elems = [Connectivity(newold[e], eltype=e.eltype) for e in self.elems]
         return oldnew, newold
 
 
@@ -239,15 +239,15 @@ class FEModel(Geometry):
         """Create a new FEModel."""
         Geometry.__init__(self)
         if not isinstance(meshes, list):
-            meshes = [ meshes ]
+            meshes = [meshes]
 
         for m in meshes:
             if not isinstance(m, Mesh):
                 raise ValueError("Expected a Mesh or a list thereof.")
 
-        nnodes = [ m.nnodes() for m in meshes ]
-        nelems = [ m.nelems() for m in meshes ]
-        nplex = [ m.nplex() for m in meshes ]
+        nnodes = [m.nnodes() for m in meshes]
+        nelems = [m.nelems() for m in meshes]
+        nplex = [m.nplex() for m in meshes]
         self.meshes = meshes
         self.cnodes = cumsum([0]+nnodes)
         self.celems = cumsum([0]+nelems)
@@ -264,17 +264,17 @@ class FEModel(Geometry):
     def nelems(self):
         """Return the number of elements in the model."""
         return self.celems[-1]
-    def _select(self,sel,compact=False):
+    def _select(self, sel, compact=False):
         return self
 
 
-def mergedModel(meshes,**kargs):
+def mergedModel(meshes, **kargs):
     """Returns the fe Model obtained from merging individual meshes.
 
     The input arguments are (coords,elems) tuples.
     The return value is a merged fe Model.
     """
-    return Model(*mergeMeshes(meshes,**kargs))
+    return Model(*mergeMeshes(meshes, **kargs))
 
 
 # TODO: rename to 'collectRowsByColumnValue' and move to arraytools

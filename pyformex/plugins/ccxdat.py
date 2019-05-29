@@ -133,7 +133,7 @@ def addFeResult(DB, step, time, result):
             stress = result['stres']
             # CALCULIX HAS NO 2D: keep only half of GP's
             ngp = stress.shape[1]//2
-            stress = stress[:, :ngp,:]
+            stress = stress[:, :ngp, :]
             print("Reduced stresses: %s" % str(stress.shape))
             mesh = Mesh(DB.nodes, DB.elems[0], eltype='quad4')
             gprule = [2, 2]
@@ -154,9 +154,9 @@ def computeAveragedNodalStresses(M, data, gprule):
     from pyformex.plugins import calpy_itf
     calpy_itf.check()
 
-    gprule = (2, 2) # integration rule: minimum (1,1),  maximum (5,5)
+    gprule = (2, 2)  # integration rule: minimum (1,1),  maximum (5,5)
     Q = calpy_itf.QuadInterpolator(M.nelems(), M.nplex(), gprule)
-    ngp = prod(gprule) # number of datapoints per element
+    ngp = prod(gprule)  # number of datapoints per element
     print("Number of data points per element: %s" % ngp)
     print("Original element data: %s" % str(data.shape))
     # compute the data at the nodes, per element

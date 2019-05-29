@@ -52,8 +52,8 @@ class AppDir(object):
     When creating an AppDir, its path is added to sys.path
     """
 
-    def __init__(self,path,name=None,create=True):
-        path = guessDir(name,path)
+    def __init__(self, path, name=None, create=True):
+        path = guessDir(name, path)
         self.path = checkAppdir(path)
         if self.path is None:
             raise ValueError("Invalid application path %s" % self.path)
@@ -87,7 +87,7 @@ def setAppDirs():
     except:
         pass
 
-    pf.appdirs = [ AppDir(i[1], i[0]) for i in pf.cfg['appdirs'] ]
+    pf.appdirs = [AppDir(i[1], i[0]) for i in pf.cfg['appdirs']]
     for p in pf.appdirs:
         pf.debug(str(p), pf.DEBUG.CONFIG)
 
@@ -133,7 +133,7 @@ def findAppDir(path):
             return p
 
 
-def load(appname,refresh=False,strict=False):
+def load(appname, refresh=False, strict=False):
     """Load the named app
 
     If refresh is True, the module will be reloaded if it was already loaded
@@ -154,7 +154,7 @@ def load(appname,refresh=False,strict=False):
         if refresh:
             reload(app)
         if strict:
-            if not hasattr(app,'run') or not callable(app.run):
+            if not hasattr(app, 'run') or not callable(app.run):
                 return None
         return app
     except:
@@ -174,7 +174,7 @@ def findAppSource(app):
     be used to load the source file when the application can not be loaded.
     """
     from types import ModuleType
-    if isinstance(app, (str,ModuleType)):
+    if isinstance(app, (str, ModuleType)):
         path = pf.findModuleSource(app)
         if path:
             return Path(path)
@@ -207,7 +207,7 @@ def unload(appname):
 
 
 def listLoaded():
-    return sorted([ m for m in sys.modules if m.startswith('apps.') ])
+    return sorted([m for m in sys.modules if m.startswith('apps.')])
 
 
 def detect(appdir):
@@ -230,15 +230,15 @@ def detect(appdir):
     appdir = Path(appdir)
     appsdirfile = appdir / '.apps.dir'
     if appsdirfile.exists():
-        pf.debug("Detect apps: read %s" % appsdirfile,pf.DEBUG.APPS)
+        pf.debug("Detect apps: read %s" % appsdirfile, pf.DEBUG.APPS)
         with appsdirfile.open('r') as fil:
             apps = fil.readlines()
-            return [ a.strip('\n').strip() for a in apps ]
+            return [a.strip('\n').strip() for a in apps]
     else:
-        pf.debug("Detect apps: scan %s" % appdir,pf.DEBUG.APPS)
+        pf.debug("Detect apps: scan %s" % appdir, pf.DEBUG.APPS)
 
         files = appdir.listTree(listdirs=False, excludedirs=['.*'], includefiles=[r'.*\.py$'])
-        apps = [ f.stem for f in files if f.stem[0] not in '._' ]
+        apps = [f.stem for f in files if f.stem[0] not in '._']
         apps = sorted(apps)
         pf.debug("%s" % apps, pf.DEBUG.APPS)
         return apps

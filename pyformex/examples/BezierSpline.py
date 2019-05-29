@@ -60,7 +60,7 @@ _pts = Coords([
 npts = 5
 
 def run():
-    global npts # makes this value persistent
+    global npts  # makes this value persistent
     resetAll()
     clear()
     linewidth(2)
@@ -93,7 +93,7 @@ def run():
             idir = B.directionsAt(t)
             drawVectors(ipts, 0.2*idir)
         # Translate the points to the right
-        pts = pts.trl(0, 2.5)#[:-1]
+        pts = pts.trl(0, 2.5)  # [:-1]
 
     zoomAll()
     export(collection)

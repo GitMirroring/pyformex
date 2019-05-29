@@ -62,7 +62,7 @@ def read_gts_intersectioncurve(fn):
     return F
 
 
-def boolean(self,surf,op,check=False,verbose=False):
+def boolean(self, surf, op, check=False, verbose=False):
     """Perform a boolean operation with another surface.
 
     Boolean operations between surfaces are a basic operation in
@@ -101,7 +101,7 @@ def boolean(self,surf,op,check=False,verbose=False):
     return self.gtsset(surf, op, filt = '', ext='.gts', check=check, verbose=verbose)
 
 
-def intersection(self,surf,check=False,verbose=False):
+def intersection(self, surf, check=False, verbose=False):
     """Return the intersection curve of two surfaces.
 
     Boolean operations between surfaces are a basic operation in
@@ -122,7 +122,7 @@ def intersection(self,surf,check=False,verbose=False):
     return self.gtsset(surf, op='*', ext='.list', curve=True, check=check, verbose=verbose)
 
 
-def gtsset(self,surf,op,filt='',ext='',curve=False,check=False,verbose=False):
+def gtsset(self, surf, op, filt='', ext='', curve=False, check=False, verbose=False):
     """_Perform the boolean/intersection methods.
 
     See the boolean/intersection methods for more info.
@@ -137,7 +137,7 @@ def gtsset(self,surf,op,filt='',ext='',curve=False,check=False,verbose=False):
     """
     # import here to avoid circular import
     from pyformex.trisurface import TriSurface
-    op = {'+':'union', '-':'diff', '*':'inter'}[op]
+    op = {'+': 'union', '-': 'diff', '*': 'inter'}[op]
     options = ''
     if curve:
         options += '-i'
@@ -170,7 +170,7 @@ def gtsset(self,surf,op,filt='',ext='',curve=False,check=False,verbose=False):
 
 
 # TODO: change pts to a Coords
-def gtsinside(self,pts,dir=0):
+def gtsinside(self, pts, dir=0):
     """_Test whether points are inside the surface.
 
     pts is a plex-1 Formex.
@@ -204,7 +204,7 @@ def gtsinside(self,pts,dir=0):
         return ind
 
 
-def inside(self,pts,atol='auto',multi=True):
+def inside(self, pts, atol='auto', multi=True):
     """Test which of the points pts are inside the surface.
 
     Parameters:
@@ -240,7 +240,7 @@ def inside(self,pts,atol='auto',multi=True):
             dirs = roll(arange(3), -i)[1:]
             # clip the surface perpendicular to the shooting direction
             # !! gtsinside seems to fail sometimes when using clipping
-            S = self#.clip(testBbox(self,bb,dirs=dirs,atol=atol),compact=False)
+            S = self  # .clip(testBbox(self,bb,dirs=dirs,atol=atol),compact=False)
             # find inside points shooting in direction i
             ok = gtsinside(S, pts, dir=i)
             ins[i, ok] = True

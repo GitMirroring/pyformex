@@ -38,7 +38,7 @@ class NurbsObjects(DrawableObjects):
     def __init__(self):
         DrawableObjects.__init__(self, clas=NurbsCurve)
 
-    def toggleAnnotation(self,i=0,onoff=None):
+    def toggleAnnotation(self, i=0, onoff=None):
         """Toggle mesh annotations on/off.
 
         This functions is like DrawableObjects.toggleAnnotation but also
@@ -98,7 +98,7 @@ def drawNurbs(N):
 
 # Override some functions for nurbs
 
-def createNurbsCurve(N,name=None):
+def createNurbsCurve(N, name=None):
     """Create a new Nurbs curve in the database.
 
     This will ask for a name if none is specified.
@@ -121,7 +121,7 @@ def createNurbsCurve(N,name=None):
         an.next()
     print(name)
     print(pf.PF)
-    export({name:N})
+    export({name: N})
     print(pf.PF)
     selection.set([name])
     return name
@@ -177,7 +177,7 @@ def create_menu(before='help'):
         ("&Set grid", create_grid),
         ("&Remove grid", remove_grid),
         ("---", None),
-        ("&Toggle Preview", toggle_preview, {'checkable':True}),
+        ("&Toggle Preview", toggle_preview, {'checkable': True}),
         ("---", None),
         ("&Create Nurbs Curve ", [
             ("Interactive", createInteractive),
@@ -211,7 +211,7 @@ def reload_menu():
     from pyformex import plugins
     plugins.refresh('draw2d')
     show_menu(before=before)
-    setDrawOptions({'bbox':'last'})
+    setDrawOptions({'bbox': 'last'})
     print(pf.GUI.menu.actionList())
 
 def test_menu():
