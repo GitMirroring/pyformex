@@ -23,25 +23,26 @@ newer Python3 interfaces (PySide2) concentrate on Qt5 only.
 
 How to migrate to the Python3 version?
 --------------------------------------
+Of course you need to have all the required dependencies installed with
+their Python3 version (see below.)
 
-The Python2 and Python3 versions of pyFormex share the same codebase.
-Running the Python3 version is as simple as adding a '-3' option to the
-pyFormex command line::
+The last public release to support Python2 is pyFormex 1.0.7. Its startup
+command has an optional FIRST -2 or -3 option to select the Python2 or Python3
+version. Or alternatively, you can set an environment variable::
+  PYFORMEX_PYTHON=3
 
-    pyformex -3
+If you run pyFormex from the sources in the git repository, the master branch
+now only supports the Python3 version, and the above mentioned options and
+environment variables are no longer used. Instead you'll get an error message
+when trying to run a Python2 version, and by default Python3 will be used.
 
-In the course of 2019, this option will be made the default, and you will
-have to add the '-2' option to get the Python2 version. Note that the
-'3' or '-2' option has to be the very first option after the 'pyformex'
-command.
-
-In order for the Python3 version to run, you need of course to have all
-dependencies installed in their Python3 version. We aim for a minimum
-Python version of 3.6, with 3.7 being recommended.
+If for some reason you need to stay with the Python2 version, you should
+switch to the 1.0.7 branch of the repository (but you will not be able to
+use new developments).
 
 
-Required packages (Debian style)
---------------------------------
+Required packages (Debian style) for Python3 version
+----------------------------------------------------
 These are the requirements for the full functionality, including
 building the accelerator libraries and documentation and running pytests::
 
@@ -64,7 +65,13 @@ building the accelerator libraries and documentation and running pytests::
 - python3-scipy
 - python3-sphinx
 
-(Unfortunately there is currently no python3-pyside2-all in Debian).
+Unfortunately there is currently no python3-pyside2-all in Debian, so you have
+to install the individual packages.
+
+Depending on you OS version, you may also have python3-pyside (without the 2)
+packages available. These will likely also work. PySide is the interface with
+the older Qt4 libraries, while PySide2 provides access to the newer Qt5 (you
+may notice slight interface changes when switching from Qt4 to Qt5).
 
 Other recommended packages::
 
@@ -77,20 +84,11 @@ Other recommended packages::
 
 What to expect
 --------------
-Most of the code already runs well under Python3. But some parts (mostly
-interactive functions) have not been tested well yet. Some problems could
-occur with GUI functions, especially related to the difference between bytes
-and str types in Python3. These are the things we will typically have to fix
-during the year 2019. But in order to do that, we need users to be actively
-working with the Python3 version and to report/fix any problem they notice.
-Please help making pyFormex ready for the future.
-
-During the transition phase, we will likely start using some Python3 features
-that are not available in Python2 standard libraries. So you may have to
-install some extra backported packages if you want to continue using Python2.
-One example of this is the 'pathlib' module. We will soon start using it,
-as it has a lot of benefits for using same path code usable on Linux and on
-Mac/Windows (this may actually make it a lot easier to get pyFormex running
-natively on other OSes besides Linux).
+Most of the code already runs very well under Python3. Most of the
+GUI issues have been worked out. There may be some GUI functionality that
+has not been tested yet. Active usage is required to help iron out the last
+problems. Therefore, the Python3 version is forced upon all users of the
+development sources. We hope that by the end of 2019 the Python3 version
+will be thoroughly tested and future-proof.
 
 .. End

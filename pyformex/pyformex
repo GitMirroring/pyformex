@@ -52,6 +52,16 @@ else
     PYVER=${PYFORMEX_PYTHON}
 fi
 
+if [ "$PYVER" = "2" ]; then
+    # it was requested, either with -2 or setting PYFORMEX_PYTHON
+    echo "This version of pyFormex requires Python3."
+    echo "It is not possible to run it with Python2."
+    echo "See the file 'p3.rst' for info on migrating"
+    echo "to the Python3 version."
+    exit
+fi
+PYVER=3
+
 python="python$PYVER"
 $ECHO "Python interpreter: $python"
 
