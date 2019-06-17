@@ -1,8 +1,8 @@
 # pyFormex version
-VERSION=1.0.7
+VERSION=1.2.0
 
 # version for public documentation directory
-DOCVERSION=1.0
+DOCVERSION=1.2
 
 # For an official release, the RELEASE should be equal to VERSION
 # During development release should be equal to VERSION plus a tail
@@ -12,4 +12,4 @@ DOCVERSION=1.0
 # releases may be created, but not Debian packages.
 # Use 'make bumprelease' to increase -r? number AFTER creating a .tar.gz.
 # Use 'make bumpversion' to increase VERSION x.x.? BEFORE creating release.
-RELEASE=${VERSION}
+RELEASE=${VERSION}-r1

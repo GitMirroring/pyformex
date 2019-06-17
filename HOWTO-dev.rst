@@ -1369,18 +1369,20 @@ version is not enough. Proceed only when everything works fine.
   (you can set it in the GUI Cwd widget). This is needed to update some
   files:
 
-  - FePlast1 (save as feplast1.inp
+  - FePlast (save as feplast1.inp
   - SpaceTrussRoof_abq
   - WebGL
 
-- Create updated documentation ::
+- Create updated documentation, in sphinx ::
 
    make html
    make latexpdf
    make incdoc
 
-- At this point you may try to rebuild the, install it and checking
-  everything before proceeding to the changes that can not be undone.
+- At this point you may try to rebuild the package, install it and checking
+  everything before proceeding to the changes that can not be undone. ::
+    make dist
+    # then install and test
 
 - Check in (creating the dist may modify some files) ::
 
@@ -1388,11 +1390,12 @@ version is not enough. Proceed only when everything works fine.
 
 - Create a Tag::
 
-    make tag      # requires signing!!
+    make tag      # requires signing!! and record the created RELEASETAG
 
 - Create the final distribution ::
 
     make dist
+    make signdist
 
 - Push the last commit and the new tag::
 
@@ -1402,7 +1405,7 @@ version is not enough. Proceed only when everything works fine.
 - Push source to Savannah::
 
    git push public master
-   git push public RELEASETAG
+   git push public RELEASETAG   # replace RELEASETAG with the one created
 
 - Put the release files on Savannah::
 
@@ -1410,7 +1413,7 @@ version is not enough. Proceed only when everything works fine.
    make pubn
    make pub
 
-- Announce the release on the pyFormex news
+- Announce the release on the pyFormex news (Savannah)
 
   * news
   * submit
