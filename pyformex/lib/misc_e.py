@@ -98,9 +98,8 @@ def tofile_int32(val, fil, fmt):
     fmt = fmt * val.shape[-1]
     for row in val:
         s = fmt % tuple(row) + '\n'
-        if pf.PY3:
-            if 'b' in fil.mode:
-                s = s.encode('latin1')  # accepts all 256 bytes as chars
+        if 'b' in fil.mode:
+            s = s.encode('latin1')  # accepts all 256 bytes as chars
         fil.write(s)
 
 tofile_float32 = tofile_int32

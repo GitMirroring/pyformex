@@ -50,10 +50,7 @@ def build_matrix(atoms, vars):
     A matrix is returned where each row contains the values of atoms evaluated
     for one set of the variables.
     """
-    if pf.PY3:
-        keys = list(vars)
-    else:
-        keys = vars.keys()
+    keys = list(vars)
     nval = len(vars[keys[0]])
     aa = zeros((nval, len(atoms)), Float)
     for k, a in enumerate(atoms):

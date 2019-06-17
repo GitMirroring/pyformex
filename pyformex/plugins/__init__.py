@@ -29,10 +29,9 @@ plugin menus.
 from __future__ import absolute_import, division, print_function
 
 from types import ModuleType
+from importlib import reload
 
 import pyformex as pf
-if pf.PY3:
-    from importlib import reload
 
 
 def load(plugin):

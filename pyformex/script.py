@@ -354,7 +354,7 @@ def playScript(scr, name=None, filename=None, argv=[], encoding=None):
         import base64
         scr = base64.b64decode(scr)
 
-    if pf.PY3 and isinstance(scr, bytes):
+    if isinstance(scr, bytes):
         scr = scr.decode('utf-8')
 
     # Now we can execute the script using these collected globals

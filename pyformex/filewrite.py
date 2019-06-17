@@ -42,13 +42,8 @@ from pyformex.arraytools import checkArray
 from pyformex import utils
 
 
-if pf.PY3:
-    # We can not use the accelerated functions
-    from pyformex.lib.misc_e import tofile_int32, tofile_float32
-else:
-    from pyformex.lib import misc
-    tofile_int32 = misc.tofile_int32
-    tofile_float32 = misc.tofile_float32
+# We can not use the accelerated functions
+from pyformex.lib.misc_e import tofile_int32, tofile_float32
 
 #
 # DEVS: Do not use Int and Float here, but np.int32 and np.float32

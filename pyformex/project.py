@@ -84,37 +84,23 @@ def find_class(module, name):
     return clas
 
 
-if pf.PY3:
-    default_protocol = pickle.DEFAULT_PROTOCOL
-    class Unpickler(pickle.Unpickler):
-        """Customized Unpickler class"""
+default_protocol = pickle.DEFAULT_PROTOCOL
+class Unpickler(pickle.Unpickler):
+    """Customized Unpickler class"""
 
-        def __init__(self, f, try_resolve=True):
-            """Initialize the Unpickler"""
-            pickle.Unpickler.__init__(self, f, encoding='latin1')
-            self.try_resolve = try_resolve
-            if not try_resolve:
-                pf.debug("NOT TRYING TO RESOLVE RELOCATIONS: YOU MAY GET INTO TROUBLE", pf.DEBUG.PROJECT)
-
-        def find_class(self, module, name):
-            pf.debug("FIND MODULE %s NAME %s" % (module, name), pf.DEBUG.PROJECT)
-            clas = pickle.Unpickler.find_class(self, module, name)
-            if not clas:
-                clas = find_class(module, name)
-            return clas
-
-
-if pf.PY2 and not pf.sphinx:
-    default_protocol = pickle.HIGHEST_PROTOCOL
-    def Unpickler(f, try_resolve=True):
-        """Create an Unpickler object"""
-        unpickler = pickle.Unpickler(f)
-        if try_resolve:
-            unpickler.find_global = find_class
-        else:
+    def __init__(self, f, try_resolve=True):
+        """Initialize the Unpickler"""
+        pickle.Unpickler.__init__(self, f, encoding='latin1')
+        self.try_resolve = try_resolve
+        if not try_resolve:
             pf.debug("NOT TRYING TO RESOLVE RELOCATIONS: YOU MAY GET INTO TROUBLE", pf.DEBUG.PROJECT)
-        return unpickler
 
+    def find_class(self, module, name):
+        pf.debug("FIND MODULE %s NAME %s" % (module, name), pf.DEBUG.PROJECT)
+        clas = pickle.Unpickler.find_class(self, module, name)
+        if not clas:
+            clas = find_class(module, name)
+        return clas
 
 
 class Project(TrackedDict):
@@ -313,8 +299,7 @@ class Project(TrackedDict):
         with self.filename.open('w'+self.mode) as f:
             # write header
             header = "%s\n" % self.header_data()
-            if pf.PY3:
-                header = header.encode('utf-8')
+            header = header.encode('utf-8')
             f.write(header)
             f.flush()
             if self.gzip:

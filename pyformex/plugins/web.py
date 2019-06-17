@@ -36,24 +36,13 @@ from pyformex import Path
 from pyformex.gui.draw import busyCursor
 
 
-if pf.PY2:
-    def download(url, tgt):
-        """Download a file with a known url to tgt.
+def download(url, tgt):
+    """Download a file with a known url to tgt.
 
-        """
-        import urllib
-        urllib.urlretrieve(url, tgt)
-        fn = Path(tgt).resolve()
-        print("File downloaded to %s" % fn)
-
-if pf.PY3:
-    def download(url, tgt):
-        """Download a file with a known url to tgt.
-
-        """
-        import requests
-        with open(tgt, 'wb') as f:
-            f.write(requests.get(url).content)
+    """
+    import requests
+    with open(tgt, 'wb') as f:
+        f.write(requests.get(url).content)
 
 
 def find3ds(fn):

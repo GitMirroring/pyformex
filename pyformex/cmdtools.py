@@ -114,23 +114,8 @@ The 'pyformex --remove' command should be executed from outside the source.
 
     #
     # TEST FOR OTHER PYTHON VERSION
-    if pf.PY2:
-        this = '2'
-        other = '3'
-    if pf.PY3:
-        this = '3'
-        other = '2'
-    cmd = '%s -%s --whereami' % (script, other)
-    P = utils.system(cmd)
-    if P.sta == 0:
-        out = P.out.split('\n')
-        if out[0] == pf.fullVersion() and '(R)' in out[2]:
-            # Also remove other?
-            pass
-        else:
-            other = ''
-    else:
-        other = ''
+    this = '3'
+    other = ''
 
     scripts = [script] + glob.glob(script + '-*')
     gtsexe = ['gtscoarsen', 'gtsinside', 'gtsrefine', 'gtsset', 'gtssmooth']
@@ -156,19 +141,7 @@ The 'pyformex --remove' command should be executed from outside the source.
     other_files = scripts + data
     #print(other_files)
 
-    if other:
-        print(
-            """
-############ NOTE!
-I found a Python2 and a Python3 installation of %s
-If you continue the removal, I will only remove the Python%s version.
-Afterwards, your Python%s version will still run. You can remove that
-with the command 'pyformex -%s --remove'.
-""" % (pf.fullVersion(), this, other, other)
-        )
-        do_other = 'KEEP'
-    else:
-        do_other = 'REMOVE'
+    do_other = 'REMOVE'
 
     print(
         """
@@ -179,7 +152,7 @@ This procedure will:
 - %s some pyFormex data files (%s) in %s.
 
 You should only use this on a pyFormex installed from a source .tar.gz release
-with the command 'python(2/3) setup.py install'.
+with the command 'python3 setup.py install'.
 You need proper permissions to actually delete the files.
 After succesful removal, you will not be able to run this pyFormex again,
 unless you re-install it.

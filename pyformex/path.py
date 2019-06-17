@@ -60,14 +60,15 @@ path and file related functionally into this module and extend the Path
 class with any interesting functionality that has common use.
 
 In order for this module to be of general use however, we have kept
-things that are strictly pyFormex oriented out of this module
+things that are strictly pyFormex oriented out of this module.
+
+This version is for Python3 only. See pyFormex 1.0.7 for a version that
+supports both Python2.7 and Python3.x.
 
 """
 from __future__ import absolute_import, division, print_function
 
 import os, sys, shutil, tempfile, re
-
-PY2 = sys.hexversion < 0x03000000
 
 class Path(str):
     """
@@ -225,10 +226,6 @@ class Path(str):
         return Path(os.path.join(self, component))
 
     # We do not define __rtruediv__: use Path('...') / instead
-
-    if PY2:
-        # Just in case one runs a script without importing new style division
-        __div__ = __truediv__
 
 
     def __add__(self, suffix):
@@ -634,38 +631,27 @@ class Path(str):
         return Path(os.path.commonprefix([self]+list(other)))
 
 
-    if PY2:
-        def commonpath(self, other, *args):
-            common = self.commonprefix(self, other, *args)
-            cparts = common.parts
-            sparts = self.parts
-            last = len(cparts) - 1
-            if cparts[last] == sparts[last]:
-                return Path(*cparts)
-            else:
-                return Path(*cparts[:-1])
-    else:
-        def commonpath(self, *other):
-            """
-            Return the longest common sub-path in a list of paths.
+    def commonpath(self, *other):
+        """
+        Return the longest common sub-path in a list of paths.
 
-            Parameters
-            ----------
-            *other: one or more :term:`path_like`
-                Other file path(s) to compare with.
+        Parameters
+        ----------
+        *other: one or more :term:`path_like`
+            Other file path(s) to compare with.
 
-            Returns
-            -------
-            Path
-                The longest common sub-path in all the file paths.
+        Returns
+        -------
+        Path
+            The longest common sub-path in all the file paths.
 
-            Examples
-            --------
-            >>> p = Path('/etc/password')
-            >>> p.commonpath(p,'/etc/pam.d')
-            Path('/etc')
-            """
-            return Path(os.path.commonpath([self]+list(other)))
+        Examples
+        --------
+        >>> p = Path('/etc/password')
+        >>> p.commonpath(p,'/etc/pam.d')
+        Path('/etc')
+        """
+        return Path(os.path.commonpath([self]+list(other)))
 
 
     def joinpath(self, *other):
@@ -925,81 +911,55 @@ class Path(str):
         return grp.getgrgid(self.stat().st_gid).gr_name
 
 
-    if PY2:
+    def open(self, mode='r', buffering=-1, encoding=None, errors=None):
+        """
+        Open the file pointed to by the Path.
 
-        def open(self, mode='r', buffering=-1):
-            return open(self, mode, buffering)
-
-
-        def read_text(self):
-            with self.open('r') as f:
-                return f.read()
-
-
-        read_bytes = read_text
+        Parameters are like in Python's built-in :func:`python.open` function.
+        """
+        return open(self, mode=mode, buffering=buffering,
+        encoding=encoding, errors=errors)
 
 
-        def write_text(self, text):
-            with self.open('w') as f:
-                f.write(text)
-            return self.size()
+    def read_bytes(self):
+        """
+        Open the file in bytes mode, read it, and close the file.
+        """
+        with self.open(mode='rb') as f:
+            return f.read()
 
 
-        write_bytes = write_text
+    def write_bytes(self, data):
+        """
+        Open the file in bytes mode, write to it, and close the file.
+        """
+        with self.open('wb') as f:
+            return f.write(data)
 
 
-    else:
+    def read_text(self, encoding=None, errors=None):
+        """
+        Open the file in text mode, read it, and close the file.
+        """
+        with self.open(mode='r', encoding=encoding, errors=errors) as f:
+            return f.read()
 
 
-        def open(self, mode='r', buffering=-1, encoding=None, errors=None):
-            """
-            Open the file pointed to by the Path.
+    def write_text(self, text, encoding=None, errors=None):
+        """
+        Open the file in text mode, write to it, and close the file.
 
-            Parameters are like in Python's built-in :func:`python.open` function.
-            """
-            return open(self, mode=mode, buffering=buffering,
-            encoding=encoding, errors=errors)
+        Examples
+        --------
+        >>> p = Path('my_text_file')
+        >>> p.write_text('Text file contents')
+        18
+        >>> p.read_text()
+        'Text file contents'
 
-
-        def read_bytes(self):
-            """
-            Open the file in bytes mode, read it, and close the file.
-            """
-            with self.open(mode='rb') as f:
-                return f.read()
-
-
-        def write_bytes(self, data):
-            """
-            Open the file in bytes mode, write to it, and close the file.
-            """
-            with self.open('wb') as f:
-                return f.write(data)
-
-
-        def read_text(self, encoding=None, errors=None):
-            """
-            Open the file in text mode, read it, and close the file.
-            """
-            with self.open(mode='r', encoding=encoding, errors=errors) as f:
-                return f.read()
-
-
-        def write_text(self, text, encoding=None, errors=None):
-            """
-            Open the file in text mode, write to it, and close the file.
-
-            Examples
-            --------
-            >>> p = Path('my_text_file')
-            >>> p.write_text('Text file contents')
-            18
-            >>> p.read_text()
-            'Text file contents'
-
-            """
-            with self.open('w', encoding=encoding, errors=errors) as f:
-                return f.write(text)
+        """
+        with self.open('w', encoding=encoding, errors=errors) as f:
+            return f.write(text)
 
 
     def walk(self):
@@ -1012,62 +972,46 @@ class Path(str):
         return os.walk(self)
 
 
-    if PY2:
-        def scandir(self):
-            return next(os.walk(self))[1:]
-
-        def dir(self):
-            dirs, files = self.scandir()
-            return sorted(dirs+files)
-
-        def dirs(self):
-            return sorted(next(os.walk(self))[1])
-
-        def files(self):
-            return sorted(next(os.walk(self))[2])
-
-    else:
-
-        def scandir(self):
-            """
-            Returns all entries in a directory
-            """
-            return os.scandir(self)
+    def scandir(self):
+        """
+        Returns all entries in a directory
+        """
+        return os.scandir(self)
 
 
-        def dirs(self):
-            """
-            List the subdirectories in a directory path.
+    def dirs(self):
+        """
+        List the subdirectories in a directory path.
 
-            Returns
-            -------
-            list of str
-                A list of the names of all directory type entries in the
-                Path. If the Path is not a directory or not accessible,
-                an exception is raised.
-            """
-            return sorted([i.name for i in os.scandir(self) if i.is_dir()])
-
-
-        def files(self):
-            """
-            List the files in a directory path.
-
-            Returns
-            -------
-            list of str
-                A list of the names of all file type entries in the
-                Path. If the Path is not a directory or not accessible,
-                an exception is raised.
-            """
-            return sorted([i.name for i in os.scandir(self) if i.is_file()])
+        Returns
+        -------
+        list of str
+            A list of the names of all directory type entries in the
+            Path. If the Path is not a directory or not accessible,
+            an exception is raised.
+        """
+        return sorted([i.name for i in os.scandir(self) if i.is_dir()])
 
 
-        def symlinks(self):
-            """
-            Returns all symlinks in a drirectory.
-            """
-            return sorted([i.name for i in os.scandir(self) if i.is_symlink()])
+    def files(self):
+        """
+        List the files in a directory path.
+
+        Returns
+        -------
+        list of str
+            A list of the names of all file type entries in the
+            Path. If the Path is not a directory or not accessible,
+            an exception is raised.
+        """
+        return sorted([i.name for i in os.scandir(self) if i.is_file()])
+
+
+    def symlinks(self):
+        """
+        Returns all symlinks in a drirectory.
+        """
+        return sorted([i.name for i in os.scandir(self) if i.is_symlink()])
 
 
     def glob(self, recursive=False):

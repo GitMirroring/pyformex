@@ -33,12 +33,7 @@ import numpy as np
 
 import pyformex as pf
 
-from abc import ABCMeta, abstractmethod
-if pf.PY2:
-     abstractbaseclass = object
-if pf.PY3:
-     from abc import ABC
-     abstractbaseclass = ABC
+from abc import ABC, ABCMeta, abstractmethod
 
 from pyformex import utils
 from pyformex.coords import Coords, Int
@@ -48,7 +43,7 @@ from pyformex.olist import List
 import pyformex.arraytools as at
 
 
-class Geometry(abstractbaseclass):
+class Geometry(ABC):
     """A generic geometry class allowing manipulation of large coordinate sets.
 
     The Geometry class is a generic parent class for all geometry classes.
@@ -218,9 +213,6 @@ class Geometry(abstractbaseclass):
     #   Set the coords
     #
     ##########################################################################
-
-    if pf.PY2:
-         __metaclass__ = ABCMeta
 
 
     def _set_coords_inplace(self, coords):

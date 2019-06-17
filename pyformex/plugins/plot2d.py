@@ -56,7 +56,7 @@ def init_plot2d_system(plot2d=None):
                 import matplotlib.pyplot as plt
         else:
             plot2d = None
-            pf.error("I can not draw the plot because I could not load the requested 2d plot library '%s' for your Python version (%s). You need to install one of the supported plot libraries and/or set the appropriate preference in your pyFormex configuration file or via the Settings->Settings Dialog menu item." % (plot2d_system, 2 if pf.PY2 else 3))
+            pf.error("I can not draw the plot because I could not load the requested 2d plot library '%s' for your Python version (%s). You need to install one of the supported plot libraries and/or set the appropriate preference in your pyFormex configuration file or via the Settings->Settings Dialog menu item." % (plot2d_system, 3))
 
     plot2d_system = plot2d
     return plot2d_system

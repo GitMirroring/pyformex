@@ -76,10 +76,11 @@ known_externals = {
 # commands that require a shell should spawn the shell with the command
 # as a -c parameter (see e.g. tetgen)
 
-#  NOTE: abaqus command may hang longtime on checking the license server
+# Some detect commands are commented out because they fail on Python3 and
+# abaqus because command may hang longtime on checking the license server
 #    'abaqus': ('abaqus info=sys|head -n2|tail -n1', 'Abaqus (\S+)'),
     'admesh': ('admesh --version', r'ADMesh - version (\S+)'),
-    'calculix': ('ccx -v', r'.*version (\S+)'),
+#    'calculix': ('ccx -v', r'.*version (\S+)'),
     'calix': ('calix --version', r'CALIX-(\S+)'),
     'calpy': ('calpy --version', r'Calpy (\S+)'),
     'dxfparser': ('pyformex-dxfparser --version', r'dxfparser (\S+)'),
@@ -89,20 +90,13 @@ known_externals = {
     'gts-bin': ('gts2stl -h', r'Usage(:) '),
     'gts-extra': ('gtsinside -h', r'Usage(:) '),
     'imagemagick': ('import -version', r'Version: ImageMagick (\S+)'),
-    'postabq': ('pyformex-postabq -V', r'postabq (\S+).*'),
+#    'postabq': ('pyformex-postabq -V', r'postabq (\S+).*'),
     'python': ('python --version', r'Python (\\S+)'),
-    'recordmydesktop': ('recordmydesktop --version', r'recordMyDesktop v(\S+)'),
+#    'recordmydesktop': ('recordmydesktop --version', r'recordMyDesktop v(\S+)'),
     'tetgen': ("bash -c 'type -p tetgen'", r'(\S+)'),
     'units': ('units --version', r'GNU Units version (\S+)'),
     'vmtk': ("bash -c 'type -p vmtk'", r'(\S+)'),
     }
-
-
-if pf.PY3:
-    # Some detect commands fail on Python3
-    del known_externals['calculix']
-    del known_externals['postabq']
-    del known_externals['recordmydesktop']
 
 
 # versions of detected modules

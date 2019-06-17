@@ -182,74 +182,20 @@ def dict2Config(d):
 
 
 def bytes2str(b):
-    """Convert bytes to str in any version"""
-    s = str(b)
-    if pf.PY3:
-        s = s[2:-1]
-    return s
+    """Convert bytes to str"""
+    return str(b)[2:-1]
 
 
-if pf.PY3:
-    # Python3 correctly restores .json to 'str' (since this is unicode).
-    json_loads = json.loads
+def readStr(filename):
+    """Read a string from a saved numpy character
 
-    def readStr(filename):
-        """Read a string from a saved numpy character
-
-        The character array may be of kind 'S' (bytes) or 'U' (unicode)
-        but always returns an object of class str.
-        """
-        a = np.load(filename)
-        if a.dtype.kind == 'S':
-            a = a.astype('U')
-        return str(a)
-
-if pf.PY2:
-    # Under Python2, loading .json results in unicode strings
-    # We need to change these to bytes in order to get back 'str' types.
-    # Got this from stackoverflow.com
-
-    def _byteify(data, ignore_dicts = False):
-        # if this is a unicode string, return its string representation
-        if isinstance(data, unicode):
-            return data.encode('utf-8')
-        # if this is a list of values, return list of byteified values
-        if isinstance(data, list):
-            return [_byteify(item, ignore_dicts=True) for item in data]
-        # if this is a dictionary, return dictionary of byteified keys and values
-        # but only if we haven't already byteified it
-        if isinstance(data, dict) and not ignore_dicts:
-            return {
-                _byteify(key, ignore_dicts=True): _byteify(value, ignore_dicts=True)
-                for key, value in data.iteritems()
-            }
-        # if it's anything else, return it in its original form
-        return data
-
-    def json_load_byteified(file_handle):
-        return _byteify(
-            json.load(file_handle, object_hook=_byteify),
-            ignore_dicts=True
-        )
-
-    def json_loads_byteified(json_text):
-        return _byteify(
-            json.loads(json_text, object_hook=_byteify),
-            ignore_dicts=True
-        )
-
-    json_loads = json_loads_byteified
-
-    def readStr(filename):
-        """Read a string from a saved numpy character
-
-        The character array may be of kind 'S' (bytes) or 'U' (unicode)
-        but always returns an object of type str.
-        """
-        a = np.load(filename)
-        if a.dtype.kind == 'U':
-            a = a.astype('S')
-        return str(a)
+    The character array may be of kind 'S' (bytes) or 'U' (unicode)
+    but always returns an object of class str.
+    """
+    a = np.load(filename)
+    if a.dtype.kind == 'S':
+        a = a.astype('U')
+    return str(a)
 
 
 def Coords_pzf_dict(self):
@@ -488,8 +434,8 @@ def split_PZF_keys(d):
                 if isinstance(d[k], np.ndarray) and d[k].size == 0:
                     d[k] = None
                 od[attr] = d[k]
-                if pf.PY3 and isinstance(od[attr], np.ndarray) and od[attr].dtype.kind == 'S':
-                    # Convert bytes to unicode in Python3
+                if isinstance(od[attr], np.ndarray) and od[attr].dtype.kind == 'S':
+                    # Convert bytes to unicode
                     od[attr] = od[attr].astype('U')
                 #print(type(od[attr]))
 
@@ -524,7 +470,7 @@ def loadFields(obj, pzfd, fields):
 def loadAttrib(obj, attrib):
     """Load attrib dict on the object"""
     attrib = bytes(attrib)
-    d = json_loads(attrib)
+    d = json.loads(attrib)
     pf.debug("attribs for %s object: %s" % (obj.__class__.__name__, d), pf.DEBUG.PGF)
     obj.attrib(**d)
 
@@ -586,9 +532,8 @@ def loadPZF(fil):
         fields = dk.pop('fields', None)
         attrib = dk.pop('attrib', None)
         if clas == 'Config':
-            if pf.PY3:
-                if isinstance(dk['settings'], bytes):
-                    dk['settings'] = dk['settings'].decode('latin1')
+            if isinstance(dk['settings'], bytes):
+                dk['settings'] = dk['settings'].decode('latin1')
             O = Config()
             O.read(dk['settings'])
         else:

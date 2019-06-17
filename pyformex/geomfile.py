@@ -165,8 +165,7 @@ class GeometryFile(object):
     def readline(self):
         """Read a line from the file"""
         s = self.fil.readline()
-        if pf.PY3:
-            s = s.decode('latin1')  # accepts all 256 bytes as chars
+        s = s.decode('latin1')  # accepts all 256 bytes as chars
         return s
 
 
@@ -174,8 +173,7 @@ class GeometryFile(object):
         """Write a text line to the file"""
         if not s.endswith('\n'):
             s += '\n'
-        if pf.PY3:
-            s = s.encode('latin1')  # accepts all 256 bytes as chars
+        s = s.encode('latin1')  # accepts all 256 bytes as chars
         self.fil.write(s)
 
 

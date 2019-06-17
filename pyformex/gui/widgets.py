@@ -2855,10 +2855,7 @@ class ProjectSelection(FileDialog):
         if not exist:
             if protocol is None:
                 protocol = project.default_protocol
-            if pf.PY3:
-                tooltip = "Use at most protocol 2 if you need to read the project back from Python2"
-            if pf.PY2:
-                tooltip = "The pickle protocol to be used."
+            tooltip = "Use at most protocol 2 if you need to read the project back from Python2 version"
 
             self.pro = InputInteger("Protocol", protocol, min=0, max=pickle.HIGHEST_PROTOCOL, ticks=1, tooltip=tooltip)
             grid.addWidget(self.pro, nr, 0, 1, -1)
@@ -3162,9 +3159,8 @@ def updateText(widget, text, format=''):
         widget.setHtml(text)
     else:
         # Default is to use QT's autorecognition
-        if pf.PY3:
-            if isinstance(text, bytes):
-                text = text.decode()
+        if isinstance(text, bytes):
+            text = text.decode()
         widget.setText(text)
 
 

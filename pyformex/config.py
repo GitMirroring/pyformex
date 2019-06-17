@@ -50,7 +50,7 @@ What
 from __future__ import absolute_import, division, print_function
 
 from pyformex.mydict import Dict
-from pyformex import Path, PY3
+from pyformex import Path
 
 
 def formatDict(d):
@@ -481,7 +481,7 @@ class Config(Dict):
         line separators, if you want to be able to read it back.
         """
         filename = Path(filename)
-        with filename.open('w' if PY3 else 'wb') as fil:
+        with filename.open('w') as fil:
             fil.write(header)
             fil.write("%s" % self)
             fil.write(trailer)

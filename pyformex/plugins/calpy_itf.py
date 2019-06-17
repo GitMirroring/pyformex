@@ -78,9 +78,8 @@ def detect(trypaths=None):
 
 def check(trypaths=None):
     """Warn the user that calpy was not found."""
-    if pf.PY3:
-        pf.warning("Calpy, can currently not yet be run from Python3.")
-        return False
+    pf.warning("Calpy, can currently not yet be run from Python3.")
+    return False
 
     if calpy_path is None:
         detect(trypaths)

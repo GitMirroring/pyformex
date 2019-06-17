@@ -486,10 +486,6 @@ class Varray(object):
         self._row += 1
         return row
 
-    if pf.PY2:
-        # In Python2 the next method is used instead of __next__
-        next = __next__
-
 
     def index(self, sel):
         """Convert a selector to an index.

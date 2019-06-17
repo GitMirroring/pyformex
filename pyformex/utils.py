@@ -542,8 +542,6 @@ def splitFileDescription(fdesc, compr=False):
     >>> splitFileDescription(file_description['pgf'],compr=True)
     ('pyFormex geometry files ', ['.pgf', '.pgf.gz', '.pgf.bz2'])
     """
-    if pf.PY2 and isinstance(fdesc, unicode):
-        fdesc = fdesc.encode('utf-8')
     desc, ext, dummy = re.compile('[()]').split(fdesc)
     ext = [e.lstrip('*') for e in ext.split(' ')]
     if compr:
@@ -826,12 +824,6 @@ def moduleList(package='all'):
     dirname = files[0].parent
     dirlen = len(dirname) + 1
     modules = [fn[dirlen:].replace('.py', '').replace('/', '.') for fn in files]
-    if pf.PY3:
-        if 'compat_2k' in modules:
-            modules.remove('compat_2k')
-    if pf.PY2:
-        if 'compat_3k' in modules:
-            modules.remove('compat_3k')
     if package == 'core':
         # only core
         modules = [m for m in modules if not '.' in m]
@@ -940,51 +932,25 @@ def humanSize(size, units, ndigits=-1):
 ## Temporary Files ##
 #####################
 
-if pf.PY2:
+class TempDir(tempfile.TemporaryDirectory):
+    """A temporary directory that can be used as a context manager.
 
-    class TempDir(object):
-        """A temporary directory that can be used as a context manager."""
+    This is a wrapper around Python's tempfile.TemporaryDirectory.
+    The difference is that it has an extra .path attribute returning
+    the directory name as a Path, and the context manager also returns
+    a Path instead of a str.
 
-        def __init__(self, suffix='', prefix='tmp', dir=None):
-            self.path = Path(tempfile.mkdtemp(suffix, prefix, dir))
+    """
 
-        @property
-        def name(self):
-            return str(self.path)
+    def __init__(self, suffix=None, prefix=None, dir=None):
+        super().__init__(suffix, prefix, dir)
 
-        def __repr__(self):
-            return "<{} {!r}>".format(self.__class__.__name__, self.name)
+    @property
+    def path(self):
+        return Path(self.name)
 
-        def __enter__(self):
-            return self.path
-
-        def __exit__(self, exc, value, tb):
-            self.cleanup()
-
-        def cleanup(self):
-            self.path.removeTree()
-
-else:
-
-    class TempDir(tempfile.TemporaryDirectory):
-        """A temporary directory that can be used as a context manager.
-
-        This is a wrapper around Python's tempfile.TemporaryDirectory.
-        The difference is that it has an extra .path attribute returning
-        the directory name as a Path, and the context manager also returns
-        a Path instead of a str.
-
-        """
-
-        def __init__(self, suffix=None, prefix=None, dir=None):
-            super().__init__(suffix, prefix, dir)
-
-        @property
-        def path(self):
-            return Path(self.name)
-
-        def __enter__(self):
-            return self.path
+    def __enter__(self):
+        return self.path
 
 
 def TempFile(*args, **kargs):

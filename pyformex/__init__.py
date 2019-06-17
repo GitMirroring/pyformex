@@ -69,18 +69,15 @@ started = False
 PY2 = sys.hexversion < 0x03000000
 PY3 = not PY2
 
+if PY2:
+    raise RuntimeError("This version of pyFormex does not support Python2.x. Please use Python3 instead, or use an older pyFormex version (<= 1.0.7)")
+
+
 # intended Python version
 # We only support 3.4+
 minimal_version = 0x03040000
 target_version = 0x03070000
 future_version = 0x03080000
-
-if PY2:
-    # No more support for pre 2.7
-    # 2.7 support will end on Jan 1, 2020
-    minimal_version = 0x02070000
-    target_version = 0x02070000
-    future_version = 0x03000000
 
 
 def major(v):
@@ -121,27 +118,8 @@ if sys.hexversion & 0xFFFF0000 > target_version:
 """ % (human_version(sys.hexversion), human_version(minimal_version))
     #print(startup_warnings)
 
-if PY2:
-    if datetime.date.today() >= datetime.date(2020, 1, 1):
-        startup_warnings += """
-#######################################################################
-##  Your are running pyFormex with Python version %s, but pyFormex  ##
-##  support for Python 2.x has ended as of Jan 1, 2020.              ##
-##  Consider running pyFormex on Python 3.6 or higher, so you can    ##
-##  enjoy continued support and updates.                             ##
-#######################################################################
-""" % (human_version(sys.hexversion),)
-
-# Compatibility between Python2 and Python3
-# We keep these in separate modules, because the ones for 2k might
-# not compile in 3k and vice-versa.
-
-if PY2:
-    from pyformex.compat_2k import *
-    startup_messages += py2_warning
-if PY3:
-    from pyformex.compat_3k import *
-    startup_messages += py3_warning
+from pyformex.compat_3k import *
+startup_messages += py3_warning
 
 #### Detect install type ########
 
@@ -179,7 +157,7 @@ logging.basicConfig(
 )
 #logger = logging.getLogger('pyformex')
 logger = logging
-logger.info("%s start on Python%s" % (fullVersion(), 2 if PY2 else 3))
+logger.info("%s start on Python%s" % (fullVersion(), 3))
 
 ########## acceleration libraries ##############
 
@@ -233,10 +211,7 @@ if installtype in 'SG':
     if msg:
         # Try rebyuilding
         print("Rebuilding pyFormex libraries, please wait")
-        if PY2:
-            target = 'lib'
-        else:
-            target = 'lib3'
+        target = 'lib3'
         cmd = "cd %s/..; make %s" % (pyformexdir, target)
         os.system(cmd)
         msg = checkLibraries()
@@ -416,27 +391,8 @@ if len(sys.argv) > 1 and sys.argv[1].endswith('pyformex'):
         sys.exit(1)
 
 if options.pathlib:
-
-    if PY2:
-        try:
-            #print("Importing Path from python-pathlib2")
-            from pathlib2 import Path
-        except:
-            raise RuntimeError(
-                """
-        ##############################
-        ## Missing pathlib!
-        ## Please install python-pathlib2, if you want to use pathlib.
-        ## Or use the Python3 version: pathlib is part of its standard library.
-        ## pyFormex can however also run without the pathlib option.
-        ##############################
-        """
-            )
-
-    if PY3:
-        #print("Importing Path from Python3.pathlib")
-        from pathlib import Path
-
+    #print("Importing Path from Python3.pathlib")
+    from pathlib import Path
 else:
     #print("Importing Path from pyformex.path")
     from pyformex.path import Path

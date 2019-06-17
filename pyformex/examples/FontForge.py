@@ -291,10 +291,10 @@ except ImportError:
     def run():
 
         warning("""\
-I could not import Python%s bindings for fontforge.
+I could not import Python3 bindings for fontforge.
 If you want to run this example, first make sure
 that you have fontforge and the proper Python
-bindings, and then try again.""" % ('3' if pf.PY3 else ''))
+bindings, and then try again.""")
 
 except:
     raise
