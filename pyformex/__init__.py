@@ -184,7 +184,6 @@ if installtype in 'SG':
             import importlib
             suffix = importlib.machinery.EXTENSION_SUFFIXES[0]
             cmd = "%s --keep_modules '*%s'" % (source_clean, suffix)
-            print("Source clean command: %s" % cmd)
             run_cmd(cmd)
         except:
             print(
