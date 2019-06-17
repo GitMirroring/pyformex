@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>3. arraytools — A collection of numerical utilities. &#8212; pyFormex 1.0.6-r1 documentation</title>
+    <title>3. arraytools — A collection of numerical utilities. &#8212; pyFormex 1.0.7 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="formex.html" title="2. formex — Formex algebra in Python"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -4214,11 +4214,13 @@ user wants to control the seeds: automatically created or self specified.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.7)"><em>tuple</em></a><em> or </em><em>float :term:</em>) – <p>Action depends on the argument:</p>
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>n</strong> (int, tuple or float <a class="reference internal" href="../glossary.html#term-seed"><span class="xref std std-term">seed</span></a>) – <p>Action depends on the argument:</p>
 <ul class="simple">
 <li>if an int, returns <code class="docutils literal notranslate"><span class="pre">seed(n)</span></code>,</li>
 <li>if a tuple (n,), (n,e0) or (n,e0,e1): returns <code class="docutils literal notranslate"><span class="pre">seed(*n)</span></code>,</li>
-<li>if a float arra-like: returns the argument as array.</li>
+<li>if a float array-like, it is normally a sorted list of float
+values in the range 0.0 to 1.0: the values are returned
+unchanged in an array.</li>
 </ul>
 </td>
 </tr>
@@ -4415,7 +4417,7 @@ is the Python built-in string converter.</li>
         <li class="right" >
           <a href="formex.html" title="2. formex — Formex algebra in Python"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -4423,7 +4425,7 @@ is the Python built-in string converter.</li>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Apr 19, 2019.
+      Last updated on Jun 17, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

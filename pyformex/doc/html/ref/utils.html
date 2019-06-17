@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>14. utils — A collection of miscellaneous utility functions. &#8212; pyFormex 1.0.6-r1 documentation</title>
+    <title>14. utils — A collection of miscellaneous utility functions. &#8212; pyFormex 1.0.7 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="field.html" title="13. field — Field data in pyFormex."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -409,7 +409,7 @@ An option is provided to switch off this warning in future sessions.</p>
 <dt id="utils.deprecated">
 <code class="descclassname">utils.</code><code class="descname">deprecated</code><span class="sig-paren">(</span><em>message</em>, <em>stacklevel=4</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#deprecated"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.deprecated" title="Permalink to this definition">¶</a></dt>
 <dd><p>Decorator to deprecate a function</p>
-<p>This is like <a class="reference internal" href="#utils.warning" title="utils.warning"><code class="xref py py-func docutils literal notranslate"><span class="pre">warning()</span></code></a>, but the level is set to DeprecationWarning.</p>
+<p>This is like <a class="reference internal" href="#utils.warning" title="utils.warning"><code class="xref py py-func docutils literal notranslate"><span class="pre">warning()</span></code></a>, but the level is set to FutureWarning.</p>
 </dd></dl>
 
 <dl class="function">
@@ -656,7 +656,7 @@ his filters himself.</li>
 <span class="go">smesh = &#39;Tetgen surface mesh files (*.smesh)&#39;</span>
 <span class="go">stl = &#39;STL files (*.stl)&#39;</span>
 <span class="go">stlb = &#39;Binary STL files (*.stl)&#39;</span>
-<span class="go">surface = &#39;Surface models (*.off *.gts *.stl *.neu *.smesh *.vtp *.vtk)&#39;</span>
+<span class="go">surface = &#39;Surface models (*.off *.gts *.stl *.smesh *.vtp *.vtk)&#39;</span>
 <span class="go">tetgen = &#39;Tetgen files (*.poly *.smesh *.ele *.face *.edge *.node *.neigh)&#39;</span>
 <span class="go">vtk = &#39;All VTK types (*.vtk *.vtp)&#39;</span>
 <span class="go">vtp = &#39;vtkPolyData file (*.vtp)&#39;</span>
@@ -1394,15 +1394,25 @@ with the specified class.</td>
 <dt id="utils.prefixDict">
 <code class="descclassname">utils.</code><code class="descname">prefixDict</code><span class="sig-paren">(</span><em>d</em>, <em>prefix=''</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#prefixDict"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.prefixDict" title="Permalink to this definition">¶</a></dt>
 <dd><p>Prefix all the keys of a dict with the given prefix.</p>
-<ul class="simple">
-<li><cite>d</cite>: a dict where all the keys are strings.</li>
-<li><cite>prefix</cite>: a string</li>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>d</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.7)"><em>dict</em></a>) – A dict where all keys are strings.</li>
+<li><strong>prefix</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – A string to prepend to all keys in the dict.</li>
 </ul>
-<p>The return value is a dict with all the items of d, but where the
-keys have been prefixed with the given string.</p>
-<p>Example:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">prefixDict</span><span class="p">({</span><span class="s1">&#39;a&#39;</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span><span class="s1">&#39;b&#39;</span><span class="p">:</span><span class="mi">1</span><span class="p">},</span><span class="s1">&#39;p_&#39;</span><span class="p">)</span> <span class="o">==</span> <span class="p">{</span> <span class="s1">&#39;p_a&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;p_b&#39;</span><span class="p">:</span> <span class="mi">1</span> <span class="p">}</span>
-<span class="go">True</span>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>dict</em> – A dict with the same contents as the input, but where all keys
+have been prefixed with the given prefix string.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">prefixDict</span><span class="p">({</span><span class="s1">&#39;a&#39;</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span><span class="s1">&#39;b&#39;</span><span class="p">:</span><span class="mi">1</span><span class="p">},</span><span class="s1">&#39;p_&#39;</span><span class="p">)</span>
+<span class="go">{&#39;p_a&#39;: 0, &#39;p_b&#39;: 1}</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1411,19 +1421,29 @@ keys have been prefixed with the given string.</p>
 <dt id="utils.subDict">
 <code class="descclassname">utils.</code><code class="descname">subDict</code><span class="sig-paren">(</span><em>d</em>, <em>prefix=''</em>, <em>strip=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#subDict"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.subDict" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a dict with the items whose key starts with prefix.</p>
-<ul class="simple">
-<li><cite>d</cite>: a dict where all the keys are strings.</li>
-<li><cite>prefix</cite>: a string</li>
-<li><cite>strip</cite>: if True (default), the prefix is stripped from the keys.</li>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>d</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.7)"><em>dict</em></a>) – A dict where all the keys are strings.</li>
+<li><strong>prefix</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – The string that is to be found at the start of the keys.</li>
+<li><strong>strip</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True (default), the prefix is stripped from the keys.</li>
 </ul>
-<p>The return value is a dict with all the items from d whose key starts
-with prefix. The keys in the returned dict will have the prefix
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>dict</em> – A dict with all the items from <code class="docutils literal notranslate"><span class="pre">d</span></code> whose key starts
+with <code class="docutils literal notranslate"><span class="pre">prefix</span></code>. The keys in the returned dict will have the prefix
 stripped off, unless strip=False is specified.</p>
-<p>Example:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">subDict</span><span class="p">({</span><span class="s1">&#39;p_a&#39;</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span><span class="s1">&#39;q_a&#39;</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="s1">&#39;p_b&#39;</span><span class="p">:</span><span class="mi">2</span><span class="p">},</span><span class="s1">&#39;p_&#39;</span><span class="p">)</span> <span class="o">==</span> <span class="p">{</span><span class="s1">&#39;a&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;b&#39;</span><span class="p">:</span> <span class="mi">2</span><span class="p">}</span>
-<span class="go">True</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">subDict</span><span class="p">({</span><span class="s1">&#39;p_a&#39;</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span><span class="s1">&#39;q_a&#39;</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="s1">&#39;p_b&#39;</span><span class="p">:</span><span class="mi">2</span><span class="p">},</span><span class="s1">&#39;p_&#39;</span><span class="p">,</span><span class="n">strip</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">==</span> <span class="p">{</span><span class="s1">&#39;p_a&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;p_b&#39;</span><span class="p">:</span> <span class="mi">2</span><span class="p">}</span>
-<span class="go">True</span>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">subDict</span><span class="p">({</span><span class="s1">&#39;p_a&#39;</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span><span class="s1">&#39;q_a&#39;</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="s1">&#39;p_b&#39;</span><span class="p">:</span><span class="mi">2</span><span class="p">},</span> <span class="s1">&#39;p_&#39;</span><span class="p">)</span>
+<span class="go">{&#39;a&#39;: 0, &#39;b&#39;: 2}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">subDict</span><span class="p">({</span><span class="s1">&#39;p_a&#39;</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span><span class="s1">&#39;q_a&#39;</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="s1">&#39;p_b&#39;</span><span class="p">:</span><span class="mi">2</span><span class="p">},</span> <span class="s1">&#39;p_&#39;</span><span class="p">,</span> <span class="n">strip</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="go">{&#39;p_a&#39;: 0, &#39;p_b&#39;: 2}</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1432,14 +1452,32 @@ stripped off, unless strip=False is specified.</p>
 <dt id="utils.selectDict">
 <code class="descclassname">utils.</code><code class="descname">selectDict</code><span class="sig-paren">(</span><em>d</em>, <em>keys</em>, <em>remove=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#selectDict"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.selectDict" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a dict with the items whose key is in keys.</p>
-<ul class="simple">
-<li><cite>d</cite>: a dict.</li>
-<li><cite>keys</cite>: a set of key values, can be a list or another dict.</li>
-<li><cite>remove</cite>: if True, the selected keys are removed from the input dict.</li>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>d</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.7)"><em>dict</em></a>) – The dict to select items from.</li>
+<li><strong>keys</strong> (<em>set of str</em>) – The keys to select from <code class="docutils literal notranslate"><span class="pre">d</span></code>. This can be a set or list of key
+values, or another dict, or any object having the <code class="docutils literal notranslate"><span class="pre">key</span> <span class="pre">in</span> <span class="pre">object</span></code>
+interface.</li>
+<li><strong>remove</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, the selected keys are removed from the input dict.</li>
 </ul>
-<p>Returns a dict with all the items from d whose key is in keys.
-See <a class="reference internal" href="#utils.removeDict" title="utils.removeDict"><code class="xref py py-func docutils literal notranslate"><span class="pre">removeDict()</span></code></a> for the complementary operation.</p>
-<p>Example:</p>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>dict</em> – A dict with all the items from <code class="docutils literal notranslate"><span class="pre">d</span></code> whose key is in <code class="docutils literal notranslate"><span class="pre">keys</span></code>.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><a class="reference internal" href="#utils.removeDict" title="utils.removeDict"><code class="xref py py-func docutils literal notranslate"><span class="pre">removeDict()</span></code></a></dt>
+<dd>the complementary operation, returns items not in <code class="docutils literal notranslate"><span class="pre">keys</span></code>.</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">d</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">([(</span><span class="n">c</span><span class="p">,</span><span class="n">c</span><span class="o">*</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">)])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">selectDict</span><span class="p">(</span><span class="n">d</span><span class="p">,[</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">])</span>
 <span class="go">{0: 0, 2: 4}</span>
@@ -1456,15 +1494,32 @@ See <a class="reference internal" href="#utils.removeDict" title="utils.removeDi
 <dl class="function">
 <dt id="utils.removeDict">
 <code class="descclassname">utils.</code><code class="descname">removeDict</code><span class="sig-paren">(</span><em>d</em>, <em>keys</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#removeDict"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.removeDict" title="Permalink to this definition">¶</a></dt>
-<dd><p>Remove a set of keys from a dict.</p>
-<ul class="simple">
-<li><cite>d</cite>: a dict</li>
-<li><cite>keys</cite>: a set of key values</li>
+<dd><p>Return a dict with the specified keys removed.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>d</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.7)"><em>dict</em></a>) – The dict to select items from.</li>
+<li><strong>keys</strong> (<em>set of str</em>) – The keys to select from <code class="docutils literal notranslate"><span class="pre">d</span></code>. This can be a set or list of key
+values, or another dict, or any object having the <code class="docutils literal notranslate"><span class="pre">key</span> <span class="pre">in</span> <span class="pre">object</span></code>
+interface.</li>
 </ul>
-<p>The return value is a dict with all the items from <cite>d</cite> whose key
-is not in <cite>keys</cite>.
-This is the complementary operation of selectDict.</p>
-<p>Example:</p>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>dict</em> – A dict with all the items from <code class="docutils literal notranslate"><span class="pre">d</span></code> whose key is not in <code class="docutils literal notranslate"><span class="pre">keys</span></code>.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><a class="reference internal" href="#utils.selectDict" title="utils.selectDict"><code class="xref py py-func docutils literal notranslate"><span class="pre">selectDict()</span></code></a></dt>
+<dd>the complementary operation returning the items in <code class="docutils literal notranslate"><span class="pre">keys</span></code></dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">d</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">([(</span><span class="n">c</span><span class="p">,</span><span class="n">c</span><span class="o">*</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">)])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">removeDict</span><span class="p">(</span><span class="n">d</span><span class="p">,[</span><span class="mi">4</span><span class="p">,</span><span class="mi">0</span><span class="p">])</span>
 <span class="go">{1: 1, 2: 4, 3: 9, 5: 25}</span>
@@ -1569,14 +1624,6 @@ configuration variable.</td>
 </dd></dl>
 
 <dl class="function">
-<dt id="utils.currentScript">
-<code class="descclassname">utils.</code><code class="descname">currentScript</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#currentScript"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.currentScript" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the text of the script in execution, if any.</p>
-<p>If a script file is currently being executed, returns the text of that
-script, else returns an empty string.</p>
-</dd></dl>
-
-<dl class="function">
 <dt id="utils.interrogate">
 <code class="descclassname">utils.</code><code class="descname">interrogate</code><span class="sig-paren">(</span><em>item</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#interrogate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.interrogate" title="Permalink to this definition">¶</a></dt>
 <dd><p>Print useful information about item.</p>
@@ -1631,7 +1678,7 @@ To search other containers, add handlers to iterate over their contents:</p>
         <li class="right" >
           <a href="field.html" title="13. field — Field data in pyFormex."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1639,7 +1686,7 @@ To search other containers, add handlers to iterate over their contents:</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Apr 19, 2019.
+      Last updated on Jun 17, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

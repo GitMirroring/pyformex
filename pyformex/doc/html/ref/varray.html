@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>15. varray — Working with variable width tables. &#8212; pyFormex 1.0.6-r1 documentation</title>
+    <title>15. varray — Working with variable width tables. &#8212; pyFormex 1.0.7 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="utils.html" title="14. utils — A collection of miscellaneous utility functions."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -343,25 +343,29 @@ an empty row.</li>
 <span class="go">[1 2]</span>
 </pre></div>
 </div>
-<p>Negative numbers are allowed:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Va</span><span class="o">.</span><span class="n">row</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">))</span>
 <span class="go">[0 2]</span>
 </pre></div>
 </div>
+<p>Change elements:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Va</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Va</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="go">[3 2]</span>
+</pre></div>
+</div>
+<p>Full row can be changed with matching length:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Va</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Va</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="go">[1 2]</span>
+</pre></div>
+</div>
+<p>Negative indices are allowed:</p>
 <p>Extracted columns are filled with -1 values where needed</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Va</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
 <span class="go">[-1  2  2  2]</span>
 </pre></div>
 </div>
-<p>Indexing with an iterable of integers returns a new Varray:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Va</span><span class="p">[[</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">]])</span>
-<span class="go">Varray (2,2)</span>
-<span class="go">  [1 2]</span>
-<span class="go">  [0 2]</span>
-<span class="go">&lt;BLANKLINE&gt;</span>
-</pre></div>
-</div>
-<p>Select takes row numbers or bool:</p>
+<p>Select takes multiple rows using indices or bool:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Va</span><span class="o">.</span><span class="n">select</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">]))</span>
 <span class="go">Varray (2,2)</span>
 <span class="go">  [1 2]</span>
@@ -435,6 +439,14 @@ an empty row.</li>
 <dt id="varray.Varray.row">
 <code class="descname">row</code><span class="sig-paren">(</span><em>i</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/varray.html#Varray.row"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#varray.Varray.row" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the data for row i</p>
+<p>This returns self[i].</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="varray.Varray.setRow">
+<code class="descname">setRow</code><span class="sig-paren">(</span><em>i</em>, <em>data</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/varray.html#Varray.setRow"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#varray.Varray.setRow" title="Permalink to this definition">¶</a></dt>
+<dd><p>Replace the data of row i</p>
+<p>This is equivalent to self[i] = data.</p>
 </dd></dl>
 
 <dl class="method">
@@ -711,7 +723,7 @@ expand is True). If sort is True, rows are sorted.</p>
         <li class="right" >
           <a href="utils.html" title="14. utils — A collection of miscellaneous utility functions."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -719,7 +731,7 @@ expand is True). If sort is True, rows are sorted.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Apr 19, 2019.
+      Last updated on Jun 17, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

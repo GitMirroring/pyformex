@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>plugins.fe_post &#8212; pyFormex 1.0.6-r1 documentation</title>
+    <title>plugins.fe_post &#8212; pyFormex 1.0.7 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,12 +97,12 @@
   <h1>Source code for plugins.fe_post</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 1.0.6  (Tue Mar 19 11:06:48 CET 2019)</span>
+<span class="c1">##  This file is part of pyFormex 1.0.7  (Mon Jun 17 12:20:39 CEST 2019)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
 <span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
-<span class="c1">##  Copyright 2004-2018 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Copyright 2004-2019 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
 <span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
 <span class="c1">##</span>
 <span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
@@ -177,7 +177,7 @@
     <span class="n">re_Skey</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="s2">&quot;S[0-5]&quot;</span><span class="p">)</span>
     <span class="n">re_Ukey</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="s2">&quot;U[0-2]&quot;</span><span class="p">)</span>
 
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">name</span><span class="o">=</span><span class="n">_name_</span><span class="p">,</span><span class="n">datasize</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;U&#39;</span><span class="p">:</span><span class="mi">3</span><span class="p">,</span><span class="s1">&#39;S&#39;</span><span class="p">:</span><span class="mi">6</span><span class="p">,</span><span class="s1">&#39;COORD&#39;</span><span class="p">:</span><span class="mi">3</span><span class="p">}):</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">_name_</span><span class="p">,</span> <span class="n">datasize</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;U&#39;</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s1">&#39;S&#39;</span><span class="p">:</span> <span class="mi">6</span><span class="p">,</span> <span class="s1">&#39;COORD&#39;</span><span class="p">:</span> <span class="mi">3</span><span class="p">}):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">datasize</span> <span class="o">=</span> <span class="n">datasize</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">about</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;creator&#39;</span><span class="p">:</span> <span class="n">pf</span><span class="o">.</span><span class="n">Version</span><span class="p">(),</span>
@@ -207,10 +207,10 @@
             <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
 
     <span class="k">def</span> <span class="nf">Abqver</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">version</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">about</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s1">&#39;abqver&#39;</span><span class="p">:</span><span class="n">version</span><span class="p">})</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">about</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s1">&#39;abqver&#39;</span><span class="p">:</span> <span class="n">version</span><span class="p">})</span>
 
     <span class="k">def</span> <span class="nf">Date</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">date</span><span class="p">,</span> <span class="n">time</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">about</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s1">&#39;abqdate&#39;</span><span class="p">:</span><span class="n">date</span><span class="p">,</span><span class="s1">&#39;abqtime&#39;</span><span class="p">:</span><span class="n">time</span><span class="p">})</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">about</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s1">&#39;abqdate&#39;</span><span class="p">:</span> <span class="n">date</span><span class="p">,</span> <span class="s1">&#39;abqtime&#39;</span><span class="p">:</span> <span class="n">time</span><span class="p">})</span>
 
     <span class="k">def</span> <span class="nf">Size</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nelems</span><span class="p">,</span> <span class="n">nnodes</span><span class="p">,</span> <span class="n">length</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">nelems</span> <span class="o">=</span> <span class="n">nelems</span>
@@ -229,9 +229,9 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">datasize</span><span class="p">[</span><span class="s1">&#39;U&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">6</span>
 
     <span class="k">def</span> <span class="nf">Heading</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">head</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">about</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s1">&#39;heading&#39;</span><span class="p">:</span><span class="n">head</span><span class="p">})</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">about</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s1">&#39;heading&#39;</span><span class="p">:</span> <span class="n">head</span><span class="p">})</span>
 
-    <span class="k">def</span> <span class="nf">Node</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">nr</span><span class="p">,</span><span class="n">coords</span><span class="p">,</span><span class="n">normal</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">Node</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nr</span><span class="p">,</span> <span class="n">coords</span><span class="p">,</span> <span class="n">normal</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">nodid</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">nodnr</span><span class="p">]</span> <span class="o">=</span> <span class="n">nr</span>
         <span class="n">nn</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">coords</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">nodnr</span><span class="p">][:</span><span class="n">nn</span><span class="p">]</span> <span class="o">=</span> <span class="n">coords</span>
@@ -267,7 +267,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">step</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">inc</span> <span class="o">=</span> <span class="kc">None</span>
 
-<div class="viewcode-block" id="FeResult.Increment"><a class="viewcode-back" href="../../ref/plugins.fe_post.html#plugins.fe_post.FeResult.Increment">[docs]</a>    <span class="k">def</span> <span class="nf">Increment</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">step</span><span class="p">,</span><span class="n">inc</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+<div class="viewcode-block" id="FeResult.Increment"><a class="viewcode-back" href="../../ref/plugins.fe_post.html#plugins.fe_post.FeResult.Increment">[docs]</a>    <span class="k">def</span> <span class="nf">Increment</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">step</span><span class="p">,</span> <span class="n">inc</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Add a new step/increment to the database.</span>
 
 <span class="sd">        This method can be used to add a new increment to an existing step,</span>
@@ -313,7 +313,7 @@
         <span class="k">else</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">R</span><span class="p">[</span><span class="n">key</span><span class="p">][</span><span class="n">nodid</span><span class="o">-</span><span class="mi">1</span><span class="p">][:</span><span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)]</span> <span class="o">=</span> <span class="n">data</span>
 
-    <span class="k">def</span> <span class="nf">ElemHeader</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">ElemHeader</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">hdr</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
 
     <span class="k">def</span> <span class="nf">ElemOutput</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
@@ -330,14 +330,14 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">step</span> <span class="o">=</span> <span class="kc">None</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">inc</span> <span class="o">=</span> <span class="kc">None</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">R</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="n">export</span><span class="p">({</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">:</span><span class="bp">self</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_name_</span><span class="p">:</span><span class="bp">self</span><span class="p">})</span>
+        <span class="n">export</span><span class="p">({</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="bp">self</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_name_</span><span class="p">:</span> <span class="bp">self</span><span class="p">})</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Read </span><span class="si">%d</span><span class="s2"> nodes, </span><span class="si">%d</span><span class="s2"> elements&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nnodes</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">nelems</span><span class="p">))</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">res</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;No results&quot;</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Steps: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">res</span><span class="o">.</span><span class="n">keys</span><span class="p">()))</span></div>
 
-<div class="viewcode-block" id="FeResult.do_nothing"><a class="viewcode-back" href="../../ref/plugins.fe_post.html#plugins.fe_post.FeResult.do_nothing">[docs]</a>    <span class="k">def</span> <span class="nf">do_nothing</span><span class="p">(</span><span class="o">*</span><span class="n">arg</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+<div class="viewcode-block" id="FeResult.do_nothing"><a class="viewcode-back" href="../../ref/plugins.fe_post.html#plugins.fe_post.FeResult.do_nothing">[docs]</a>    <span class="k">def</span> <span class="nf">do_nothing</span><span class="p">(</span><span class="o">*</span><span class="n">arg</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;A do nothing function to stand in for as yet undefined functions.&quot;&quot;&quot;</span>
         <span class="k">pass</span></div>
 
@@ -347,7 +347,7 @@
     <span class="n">Displacements</span> <span class="o">=</span> <span class="n">do_nothing</span>
     <span class="n">Unknown</span> <span class="o">=</span> <span class="n">do_nothing</span>
 
-<div class="viewcode-block" id="FeResult.setStepInc"><a class="viewcode-back" href="../../ref/plugins.fe_post.html#plugins.fe_post.FeResult.setStepInc">[docs]</a>    <span class="k">def</span> <span class="nf">setStepInc</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">step</span><span class="p">,</span><span class="n">inc</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+<div class="viewcode-block" id="FeResult.setStepInc"><a class="viewcode-back" href="../../ref/plugins.fe_post.html#plugins.fe_post.FeResult.setStepInc">[docs]</a>    <span class="k">def</span> <span class="nf">setStepInc</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">step</span><span class="p">,</span> <span class="n">inc</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Set the database pointer to a given step,inc pair.</span>
 
 <span class="sd">        This sets the step and inc attributes to the given values, and puts</span>
@@ -409,7 +409,7 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">setStepInc</span><span class="p">(</span><span class="n">step</span><span class="p">,</span> <span class="n">inc</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="FeResult.getres"><a class="viewcode-back" href="../../ref/plugins.fe_post.html#plugins.fe_post.FeResult.getres">[docs]</a>    <span class="k">def</span> <span class="nf">getres</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">key</span><span class="p">,</span><span class="n">domain</span><span class="o">=</span><span class="s1">&#39;nodes&#39;</span><span class="p">):</span>
+<div class="viewcode-block" id="FeResult.getres"><a class="viewcode-back" href="../../ref/plugins.fe_post.html#plugins.fe_post.FeResult.getres">[docs]</a>    <span class="k">def</span> <span class="nf">getres</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="s1">&#39;nodes&#39;</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the results of the current step/inc for given key.</span>
 
 <span class="sd">        The key may include a component to return only a single column</span>
@@ -470,7 +470,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -478,7 +478,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Apr 19, 2019.
+      Last updated on Jun 17, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>gui.appMenu &#8212; pyFormex 1.0.6-r1 documentation</title>
+    <title>gui.appMenu &#8212; pyFormex 1.0.7 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,12 +97,12 @@
   <h1>Source code for gui.appMenu</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 1.0.6  (Tue Mar 19 11:06:48 CET 2019)</span>
+<span class="c1">##  This file is part of pyFormex 1.0.7  (Mon Jun 17 12:20:39 CEST 2019)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
 <span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
-<span class="c1">##  Copyright 2004-2018 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Copyright 2004-2019 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
 <span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
 <span class="c1">##</span>
 <span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
@@ -152,7 +152,7 @@
             <span class="n">d</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="n">k</span><span class="p">])</span></div>
 
 
-<div class="viewcode-block" id="classify"><a class="viewcode-back" href="../../ref/gui.appMenu.html#gui.appMenu.classify">[docs]</a><span class="k">def</span> <span class="nf">classify</span><span class="p">(</span><span class="n">appdir</span><span class="p">,</span><span class="n">pkg</span><span class="p">,</span><span class="n">nmax</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+<div class="viewcode-block" id="classify"><a class="viewcode-back" href="../../ref/gui.appMenu.html#gui.appMenu.classify">[docs]</a><span class="k">def</span> <span class="nf">classify</span><span class="p">(</span><span class="n">appdir</span><span class="p">,</span> <span class="n">pkg</span><span class="p">,</span> <span class="n">nmax</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Classify the files in submenus according to keywords.</span>
 
 <span class="sd">    &quot;&quot;&quot;</span>
@@ -162,13 +162,13 @@
 
     <span class="n">all_apps</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">apps</span><span class="o">.</span><span class="n">detect</span><span class="p">(</span><span class="n">appdir</span><span class="p">))</span>
     <span class="n">kat</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;all&#39;</span><span class="p">,</span> <span class="s1">&#39;status&#39;</span><span class="p">,</span> <span class="s1">&#39;level&#39;</span><span class="p">,</span> <span class="s1">&#39;topics&#39;</span><span class="p">,</span> <span class="s1">&#39;techniques&#39;</span><span class="p">]</span>
-    <span class="n">cat</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">([</span> <span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">kat</span><span class="p">])</span>
-    <span class="n">cat</span><span class="p">[</span><span class="s1">&#39;status&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span> <span class="s1">&#39;failed&#39;</span><span class="p">,</span> <span class="s1">&#39;checked&#39;</span><span class="p">,</span> <span class="s1">&#39;unchecked&#39;</span> <span class="p">]</span>
-    <span class="n">cat</span><span class="p">[</span><span class="s1">&#39;level&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span> <span class="s1">&#39;beginner&#39;</span><span class="p">,</span> <span class="s1">&#39;normal&#39;</span><span class="p">,</span> <span class="s1">&#39;advanced&#39;</span> <span class="p">]</span>
+    <span class="n">cat</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">([(</span><span class="n">k</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">kat</span><span class="p">])</span>
+    <span class="n">cat</span><span class="p">[</span><span class="s1">&#39;status&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;failed&#39;</span><span class="p">,</span> <span class="s1">&#39;checked&#39;</span><span class="p">,</span> <span class="s1">&#39;unchecked&#39;</span><span class="p">]</span>
+    <span class="n">cat</span><span class="p">[</span><span class="s1">&#39;level&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;beginner&#39;</span><span class="p">,</span> <span class="s1">&#39;normal&#39;</span><span class="p">,</span> <span class="s1">&#39;advanced&#39;</span><span class="p">]</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">cat</span><span class="p">)</span>
     <span class="n">col</span> <span class="o">=</span> <span class="p">{}</span>
 
-    <span class="k">if</span> <span class="n">nmax</span> <span class="o">&gt;</span> <span class="mi">9</span><span class="p">:</span> <span class="c1"># Do not exagerate!</span>
+    <span class="k">if</span> <span class="n">nmax</span> <span class="o">&gt;</span> <span class="mi">9</span><span class="p">:</span>  <span class="c1"># Do not exagerate!</span>
         <span class="c1"># split the full collection in alphabetical groups of length nmax</span>
         <span class="n">lbl</span><span class="p">,</span> <span class="n">grp</span> <span class="o">=</span> <span class="n">splitAlpha</span><span class="p">(</span><span class="n">all_apps</span><span class="p">,</span> <span class="n">nmax</span><span class="p">)</span>
         <span class="n">cat</span><span class="p">[</span><span class="s1">&#39;all&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">lbl</span>
@@ -180,7 +180,7 @@
         <span class="c1">#col[&#39;all&#39;].update([appname])</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">fullname</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">pkg</span><span class="p">)</span><span class="o">+</span><span class="s1">&#39;.&#39;</span><span class="o">+</span><span class="n">appname</span>
-            <span class="n">app</span> <span class="o">=</span> <span class="n">apps</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">fullname</span><span class="p">,</span><span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="n">app</span> <span class="o">=</span> <span class="n">apps</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">fullname</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">app</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;App &#39;</span><span class="si">%s</span><span class="s2">&#39; has no run method&quot;</span> <span class="o">%</span> <span class="n">fullname</span><span class="p">)</span>
         <span class="k">except</span><span class="p">:</span>
@@ -191,7 +191,7 @@
             <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">app</span><span class="p">,</span> <span class="s1">&#39;_&#39;</span><span class="o">+</span><span class="n">k</span><span class="p">):</span>
                 <span class="n">v</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">app</span><span class="p">,</span> <span class="s1">&#39;_&#39;</span><span class="o">+</span><span class="n">k</span><span class="p">)</span>
                 <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
-                    <span class="n">v</span> <span class="o">=</span> <span class="p">[</span> <span class="n">vi</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">for</span> <span class="n">vi</span> <span class="ow">in</span> <span class="n">v</span> <span class="p">]</span>
+                    <span class="n">v</span> <span class="o">=</span> <span class="p">[</span><span class="n">vi</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">for</span> <span class="n">vi</span> <span class="ow">in</span> <span class="n">v</span><span class="p">]</span>
                 <span class="k">else</span><span class="p">:</span>
                     <span class="n">v</span> <span class="o">=</span> <span class="n">v</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
                 <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;status&#39;</span><span class="p">,</span> <span class="s1">&#39;level&#39;</span><span class="p">]:</span>
@@ -210,7 +210,7 @@
     <span class="k">return</span> <span class="n">all_apps</span><span class="p">,</span> <span class="n">kat</span><span class="p">,</span> <span class="n">cat</span><span class="p">,</span> <span class="n">col</span></div>
 
 
-<div class="viewcode-block" id="splitAlpha"><a class="viewcode-back" href="../../ref/gui.appMenu.html#gui.appMenu.splitAlpha">[docs]</a><span class="k">def</span> <span class="nf">splitAlpha</span><span class="p">(</span><span class="n">strings</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">ignorecase</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<div class="viewcode-block" id="splitAlpha"><a class="viewcode-back" href="../../ref/gui.appMenu.html#gui.appMenu.splitAlpha">[docs]</a><span class="k">def</span> <span class="nf">splitAlpha</span><span class="p">(</span><span class="n">strings</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">ignorecase</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Split a series of strings in alphabetic collections.</span>
 
 <span class="sd">    The strings are split over a series of bins in alphabetical order.</span>
@@ -236,7 +236,7 @@
     <span class="k">else</span><span class="p">:</span>
         <span class="n">key</span> <span class="o">=</span> <span class="nb">str</span>
     <span class="n">strings</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">strings</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">key</span><span class="p">)</span>
-    <span class="n">mult</span><span class="p">,</span> <span class="n">bins</span> <span class="o">=</span> <span class="n">multiplicity</span><span class="p">([</span><span class="nb">ord</span><span class="p">(</span><span class="n">key</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">strings</span> <span class="p">])</span>
+    <span class="n">mult</span><span class="p">,</span> <span class="n">bins</span> <span class="o">=</span> <span class="n">multiplicity</span><span class="p">([</span><span class="nb">ord</span><span class="p">(</span><span class="n">key</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">strings</span><span class="p">])</span>
     <span class="n">count</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">bins</span><span class="p">,</span> <span class="n">mult</span><span class="p">))</span>
     <span class="n">cat</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="n">grp</span> <span class="o">=</span> <span class="p">[]</span>
@@ -250,7 +250,7 @@
             <span class="n">grp</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">strings</span><span class="p">[:</span><span class="n">mtot</span><span class="p">])</span>
         <span class="k">del</span> <span class="n">strings</span><span class="p">[:</span><span class="n">mtot</span><span class="p">]</span>
 
-    <span class="k">def</span> <span class="nf">group</span><span class="p">(</span><span class="n">fromchar</span><span class="p">,</span><span class="n">tochar</span><span class="p">,</span><span class="n">skip</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">group</span><span class="p">(</span><span class="n">fromchar</span><span class="p">,</span> <span class="n">tochar</span><span class="p">,</span> <span class="n">skip</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Take the group from fromchar to tochar, inclusive</span>
 
 <span class="sd">        fromchar and tochar are characters</span>
@@ -370,9 +370,9 @@
 <span class="sd">    when you created a new script file.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">title</span><span class="p">,</span><span class="nb">dir</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">files</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;app&#39;</span><span class="p">,</span><span class="n">ext</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">recursive</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="nb">max</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">autoplay</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">toplevel</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">parent</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">before</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">runall</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">files</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;app&#39;</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">recursive</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="nb">max</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">autoplay</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">toplevel</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">parent</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">before</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">runall</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Create a menu with pyFormex apps/scripts to play.&quot;&quot;&quot;</span>
-        <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;New AppMenu </span><span class="si">%s</span><span class="s2">: dir=</span><span class="si">%s</span><span class="s2">; files=</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">title</span><span class="p">,</span><span class="nb">dir</span><span class="p">,</span><span class="n">files</span><span class="p">),</span><span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">APPS</span><span class="p">)</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;New AppMenu </span><span class="si">%s</span><span class="s2">: dir=</span><span class="si">%s</span><span class="s2">; files=</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="nb">dir</span><span class="p">,</span> <span class="n">files</span><span class="p">),</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">APPS</span><span class="p">)</span>
         <span class="n">menu</span><span class="o">.</span><span class="n">Menu</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">parent</span><span class="o">=</span><span class="n">parent</span><span class="p">,</span> <span class="n">before</span><span class="o">=</span><span class="n">before</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">dir</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">files</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;At least one of &#39;dir&#39; or &#39;files&#39; must be set.&quot;</span><span class="p">)</span>
@@ -433,7 +433,7 @@
         <span class="k">return</span> <span class="kc">False</span>
 
 
-    <span class="k">def</span> <span class="nf">loadSubmenus</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">dirs</span><span class="o">=</span><span class="p">[]):</span>
+    <span class="k">def</span> <span class="nf">loadSubmenus</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dirs</span><span class="o">=</span><span class="p">[]):</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">dirs</span><span class="p">:</span>
             <span class="n">dirs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dir</span><span class="o">.</span><span class="n">dirs</span><span class="p">()</span>
         <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">dirs</span><span class="p">:</span>
@@ -443,11 +443,11 @@
 
 <div class="viewcode-block" id="AppMenu.getFiles"><a class="viewcode-back" href="../../ref/gui.appMenu.html#gui.appMenu.AppMenu.getFiles">[docs]</a>    <span class="k">def</span> <span class="nf">getFiles</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Get a list of scripts in self.dir&quot;&quot;&quot;</span>
-        <span class="n">files</span> <span class="o">=</span> <span class="p">[</span> <span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">dir</span><span class="o">.</span><span class="n">files</span><span class="p">()</span> <span class="k">if</span> <span class="n">f</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="s1">&#39;._&#39;</span> <span class="p">]</span>
+        <span class="n">files</span> <span class="o">=</span> <span class="p">[</span><span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">dir</span><span class="o">.</span><span class="n">files</span><span class="p">()</span> <span class="k">if</span> <span class="n">f</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="s1">&#39;._&#39;</span><span class="p">]</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">ext</span><span class="p">:</span>
             <span class="n">filtr</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="n">s</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ext</span><span class="p">)</span>
             <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ext</span><span class="p">)</span>
-            <span class="n">files</span> <span class="o">=</span> <span class="p">[</span> <span class="n">f</span><span class="p">[:</span><span class="o">-</span><span class="n">n</span><span class="p">]</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">files</span> <span class="k">if</span> <span class="n">filtr</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="p">]</span>
+            <span class="n">files</span> <span class="o">=</span> <span class="p">[</span><span class="n">f</span><span class="p">[:</span><span class="o">-</span><span class="n">n</span><span class="p">]</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">files</span> <span class="k">if</span> <span class="n">filtr</span><span class="p">(</span><span class="n">f</span><span class="p">)]</span>
 
         <span class="n">files</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">filterFiles</span><span class="p">(</span><span class="n">files</span><span class="p">))</span>
         <span class="k">return</span> <span class="n">files</span></div>
@@ -455,8 +455,8 @@
 
 <div class="viewcode-block" id="AppMenu.filterFiles"><a class="viewcode-back" href="../../ref/gui.appMenu.html#gui.appMenu.AppMenu.filterFiles">[docs]</a>    <span class="k">def</span> <span class="nf">filterFiles</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">files</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Filter a list of scripts&quot;&quot;&quot;</span>
-        <span class="n">filtr</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">s</span><span class="p">:</span><span class="n">utils</span><span class="o">.</span><span class="n">is_pyFormex</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">fileName</span><span class="p">(</span><span class="n">s</span><span class="p">))</span>
-        <span class="n">files</span> <span class="o">=</span> <span class="p">[</span> <span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">files</span> <span class="k">if</span> <span class="n">filtr</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="p">]</span>
+        <span class="n">filtr</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="n">utils</span><span class="o">.</span><span class="n">is_pyFormex</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">fileName</span><span class="p">(</span><span class="n">s</span><span class="p">))</span>
+        <span class="n">files</span> <span class="o">=</span> <span class="p">[</span><span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">files</span> <span class="k">if</span> <span class="n">filtr</span><span class="p">(</span><span class="n">f</span><span class="p">)]</span>
 
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">max</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">files</span><span class="p">)</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">max</span><span class="p">:</span>
             <span class="n">files</span> <span class="o">=</span> <span class="n">files</span><span class="p">[:</span><span class="bp">self</span><span class="o">.</span><span class="n">max</span><span class="p">]</span>
@@ -464,7 +464,7 @@
         <span class="k">return</span> <span class="n">files</span></div>
 
 
-<div class="viewcode-block" id="AppMenu.loadFiles"><a class="viewcode-back" href="../../ref/gui.appMenu.html#gui.appMenu.AppMenu.loadFiles">[docs]</a>    <span class="k">def</span> <span class="nf">loadFiles</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">files</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="AppMenu.loadFiles"><a class="viewcode-back" href="../../ref/gui.appMenu.html#gui.appMenu.AppMenu.loadFiles">[docs]</a>    <span class="k">def</span> <span class="nf">loadFiles</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">files</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Load the app/script files in this menu&quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="n">files</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="s1">&#39;app&#39;</span><span class="p">:</span>
@@ -482,7 +482,7 @@
 
         <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Found </span><span class="si">%s</span><span class="s2">s in </span><span class="si">%s</span><span class="se">\n</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mode</span><span class="o">.</span><span class="n">capitalize</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">dir</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">files</span><span class="p">),</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">INFO</span><span class="p">)</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">my_actions</span> <span class="o">=</span> <span class="p">[</span> <span class="bp">self</span><span class="o">.</span><span class="n">insert_action</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">f</span><span class="p">))</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">files</span> <span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">my_actions</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">insert_action</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">f</span><span class="p">))</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">files</span><span class="p">]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">triggered</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">run</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">current</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span></div>
@@ -548,7 +548,7 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">runApp</span><span class="p">(</span><span class="n">app</span><span class="p">,</span> <span class="n">play</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">autoplay</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="AppMenu.runApp"><a class="viewcode-back" href="../../ref/gui.appMenu.html#gui.appMenu.AppMenu.runApp">[docs]</a>    <span class="k">def</span> <span class="nf">runApp</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">app</span><span class="p">,</span><span class="n">play</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<div class="viewcode-block" id="AppMenu.runApp"><a class="viewcode-back" href="../../ref/gui.appMenu.html#gui.appMenu.AppMenu.runApp">[docs]</a>    <span class="k">def</span> <span class="nf">runApp</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">app</span><span class="p">,</span> <span class="n">play</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Set/Run the specified app.</span>
 
 <span class="sd">        Set the specified app as the current app,</span>
@@ -566,7 +566,7 @@
             <span class="n">script</span><span class="o">.</span><span class="n">runAny</span><span class="p">(</span><span class="n">appname</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="AppMenu.runAll"><a class="viewcode-back" href="../../ref/gui.appMenu.html#gui.appMenu.AppMenu.runAll">[docs]</a>    <span class="k">def</span> <span class="nf">runAll</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">startfrom</span><span class="o">=</span><span class="s1">&#39;A&#39;</span><span class="p">,</span><span class="n">stopat</span><span class="o">=</span><span class="s1">&#39;[&#39;</span><span class="p">,</span><span class="n">count</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span><span class="n">recursive</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">random</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="AppMenu.runAll"><a class="viewcode-back" href="../../ref/gui.appMenu.html#gui.appMenu.AppMenu.runAll">[docs]</a>    <span class="k">def</span> <span class="nf">runAll</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">startfrom</span><span class="o">=</span><span class="s1">&#39;A&#39;</span><span class="p">,</span> <span class="n">stopat</span><span class="o">=</span><span class="s1">&#39;[&#39;</span><span class="p">,</span> <span class="n">count</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">recursive</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">random</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Run all apps with a name in the range [startfrom,stopat].</span>
 
 <span class="sd">        Runs the apps with a name &gt;= `startfrom` and &lt; `stopat`.</span>
@@ -583,26 +583,26 @@
             <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;I can only do this in &#39;App&#39; mode, not &#39;Script&#39; mode&quot;</span><span class="p">)</span>
             <span class="k">return</span>
 
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2">, </span><span class="si">%s</span><span class="s2">, </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">startfrom</span><span class="p">,</span><span class="n">stopat</span><span class="p">,</span><span class="n">count</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2">, </span><span class="si">%s</span><span class="s2">, </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">startfrom</span><span class="p">,</span> <span class="n">stopat</span><span class="p">,</span> <span class="n">count</span><span class="p">))</span>
 
         <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">enableButtons</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">actions</span><span class="p">,</span> <span class="p">[</span><span class="s1">&#39;Stop&#39;</span><span class="p">],</span> <span class="kc">True</span><span class="p">)</span>
 
         <span class="n">files</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">files</span>
         <span class="k">if</span> <span class="n">startfrom</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">files</span> <span class="o">=</span> <span class="p">[</span> <span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">files</span> <span class="k">if</span> <span class="n">f</span> <span class="o">&gt;=</span> <span class="n">startfrom</span> <span class="p">]</span>
+            <span class="n">files</span> <span class="o">=</span> <span class="p">[</span><span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">files</span> <span class="k">if</span> <span class="n">f</span> <span class="o">&gt;=</span> <span class="n">startfrom</span><span class="p">]</span>
         <span class="k">if</span> <span class="n">stopat</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">files</span> <span class="o">=</span> <span class="p">[</span> <span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">files</span> <span class="k">if</span> <span class="n">f</span> <span class="o">&lt;</span> <span class="n">stopat</span> <span class="p">]</span>
+            <span class="n">files</span> <span class="o">=</span> <span class="p">[</span><span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">files</span> <span class="k">if</span> <span class="n">f</span> <span class="o">&lt;</span> <span class="n">stopat</span><span class="p">]</span>
         <span class="k">if</span> <span class="n">random</span><span class="p">:</span>
             <span class="n">utils</span><span class="o">.</span><span class="n">shuffle</span><span class="p">(</span><span class="n">files</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">count</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
             <span class="n">files</span> <span class="o">=</span> <span class="n">files</span><span class="p">[:</span><span class="n">count</span><span class="p">]</span>
 
         <span class="n">tcount</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">files</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2"> </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">tcount</span><span class="p">,</span><span class="n">files</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2"> </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">tcount</span><span class="p">,</span> <span class="n">files</span><span class="p">))</span>
 
         <span class="k">if</span> <span class="n">tcount</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
             <span class="c1"># Run these files</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Running </span><span class="si">%s</span><span class="s2"> applications from &#39;</span><span class="si">%s</span><span class="s2">&#39;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">files</span><span class="p">),</span><span class="bp">self</span><span class="o">.</span><span class="n">title</span><span class="p">()))</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Running </span><span class="si">%s</span><span class="s2"> applications from &#39;</span><span class="si">%s</span><span class="s2">&#39;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">files</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">title</span><span class="p">()))</span>
             <span class="nb">print</span><span class="p">(</span><span class="n">files</span><span class="p">)</span>
             <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">runallmode</span> <span class="o">=</span> <span class="kc">True</span>
             <span class="n">save</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">input_timeout</span>
@@ -617,7 +617,7 @@
                     <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Running app &#39;</span><span class="si">%s</span><span class="s2">&#39;&quot;</span> <span class="o">%</span> <span class="n">f</span><span class="p">)</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">runApp</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
                     <span class="n">script</span><span class="o">.</span><span class="n">breakpt</span><span class="p">(</span><span class="n">msg</span><span class="o">=</span><span class="s2">&quot;Breakpoint from runall&quot;</span><span class="p">)</span>
-                    <span class="n">sleep</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="c1">#,msg=&quot;EXITREQUESTED: %s&quot; % script.exitrequested)</span>
+                    <span class="n">sleep</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># ,msg=&quot;EXITREQUESTED: %s&quot; % script.exitrequested)</span>
                     <span class="k">if</span> <span class="n">script</span><span class="o">.</span><span class="n">exitrequested</span><span class="p">:</span>
                         <span class="k">break</span>
                     <span class="n">tcount</span> <span class="o">+=</span> <span class="mi">1</span>
@@ -642,7 +642,7 @@
         <span class="k">return</span> <span class="n">tcount</span></div>
 
 
-<div class="viewcode-block" id="AppMenu.runAllNext"><a class="viewcode-back" href="../../ref/gui.appMenu.html#gui.appMenu.AppMenu.runAllNext">[docs]</a>    <span class="k">def</span> <span class="nf">runAllNext</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">offset</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">count</span><span class="o">=-</span><span class="mi">1</span><span class="p">):</span>
+<div class="viewcode-block" id="AppMenu.runAllNext"><a class="viewcode-back" href="../../ref/gui.appMenu.html#gui.appMenu.AppMenu.runAllNext">[docs]</a>    <span class="k">def</span> <span class="nf">runAllNext</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">count</span><span class="o">=-</span><span class="mi">1</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Run a sequence of apps, starting with the current plus offset.</span>
 
 <span class="sd">        If a positive count is specified, at most count scripts</span>
@@ -705,7 +705,7 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">load</span><span class="p">()</span></div>
 
 
-<div class="viewcode-block" id="AppMenu.add"><a class="viewcode-back" href="../../ref/gui.appMenu.html#gui.appMenu.AppMenu.add">[docs]</a>    <span class="k">def</span> <span class="nf">add</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">name</span><span class="p">,</span><span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">skipconfig</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<div class="viewcode-block" id="AppMenu.add"><a class="viewcode-back" href="../../ref/gui.appMenu.html#gui.appMenu.AppMenu.add">[docs]</a>    <span class="k">def</span> <span class="nf">add</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">skipconfig</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Add a new filename to the front of the menu.</span>
 
 <span class="sd">        This function is used to add app/scripts to the history menus.</span>
@@ -716,7 +716,7 @@
         <span class="k">if</span> <span class="n">strict</span><span class="p">:</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="s1">&#39;app&#39;</span><span class="p">:</span>
                 <span class="n">appname</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fullAppName</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
-                <span class="n">app</span> <span class="o">=</span> <span class="n">apps</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">appname</span><span class="p">,</span><span class="n">strict</span><span class="o">=</span><span class="n">strict</span><span class="p">)</span>
+                <span class="n">app</span> <span class="o">=</span> <span class="n">apps</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">appname</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="n">strict</span><span class="p">)</span>
                 <span class="k">if</span> <span class="n">app</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                     <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2"> is not a pyFormex app!&quot;</span> <span class="o">%</span> <span class="n">appname</span><span class="p">)</span>
                     <span class="k">return</span>
@@ -738,7 +738,7 @@
             <span class="n">a</span><span class="o">.</span><span class="n">setText</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">f</span><span class="p">))</span></div>
 
 
-    <span class="k">def</span> <span class="nf">_classify</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">nmax</span><span class="o">=</span><span class="mi">20</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">_classify</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nmax</span><span class="o">=</span><span class="mi">20</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Classify, symlink and reload the scripts&quot;&quot;&quot;</span>
         <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Classifying scripts&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">APPS</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">dir</span><span class="p">:</span>
@@ -754,7 +754,7 @@
 <span class="s2">#</span>
 <span class="s2">col = </span><span class="si">%r</span><span class="s2"></span>
 <span class="s2">#</span>
-<span class="s2">&quot;&quot;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">fullVersion</span><span class="p">(),</span><span class="n">all_apps</span><span class="p">,</span> <span class="n">kat</span><span class="p">,</span> <span class="n">cat</span><span class="p">,</span> <span class="n">col</span><span class="p">)</span>
+<span class="s2">&quot;&quot;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">fullVersion</span><span class="p">(),</span> <span class="n">all_apps</span><span class="p">,</span> <span class="n">kat</span><span class="p">,</span> <span class="n">cat</span><span class="p">,</span> <span class="n">col</span><span class="p">)</span>
             <span class="k">with</span> <span class="n">fn</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fil</span><span class="p">:</span>
                 <span class="n">fil</span><span class="o">.</span><span class="n">writelines</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
             <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Created catalog </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">fn</span><span class="p">)</span>
@@ -773,7 +773,7 @@
 <span class="c1">############### The pyFormex App menu ############################</span>
 
 
-<div class="viewcode-block" id="createAppMenu"><a class="viewcode-back" href="../../ref/gui.appMenu.html#gui.appMenu.createAppMenu">[docs]</a><span class="k">def</span> <span class="nf">createAppMenu</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;app&#39;</span><span class="p">,</span><span class="n">parent</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">before</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="createAppMenu"><a class="viewcode-back" href="../../ref/gui.appMenu.html#gui.appMenu.createAppMenu">[docs]</a><span class="k">def</span> <span class="nf">createAppMenu</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;app&#39;</span><span class="p">,</span> <span class="n">parent</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">before</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Create the menu(s) with pyFormex apps</span>
 
 <span class="sd">    This creates a menu with all examples distributed with pyFormex.</span>
@@ -792,7 +792,7 @@
     <span class="n">appmenu</span> <span class="o">=</span> <span class="n">menu</span><span class="o">.</span><span class="n">Menu</span><span class="p">(</span><span class="s1">&#39;&amp;</span><span class="si">%s</span><span class="s1">&#39;</span><span class="o">%</span><span class="n">Mode</span><span class="p">,</span> <span class="n">parent</span><span class="o">=</span><span class="n">parent</span><span class="p">,</span> <span class="n">before</span><span class="o">=</span><span class="n">before</span><span class="p">)</span>
     <span class="n">appmenu</span><span class="o">.</span><span class="n">mode</span> <span class="o">=</span> <span class="n">mode</span>
     <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s1">&#39;app&#39;</span><span class="p">:</span>
-        <span class="n">appdirs</span> <span class="o">=</span> <span class="p">[</span> <span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">d</span><span class="o">.</span><span class="n">path</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">pf</span><span class="o">.</span><span class="n">appdirs</span> <span class="p">]</span>
+        <span class="n">appdirs</span> <span class="o">=</span> <span class="p">[(</span><span class="n">d</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">d</span><span class="o">.</span><span class="n">path</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">pf</span><span class="o">.</span><span class="n">appdirs</span><span class="p">]</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">appdirs</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;scriptdirs&#39;</span><span class="p">]</span>
 
@@ -801,9 +801,9 @@
 
     <span class="c1"># Fill in missing default locations : this enables the user</span>
     <span class="c1"># to keep the pyFormex installed examples in his config</span>
-    <span class="n">appdirs</span> <span class="o">=</span> <span class="p">[</span> <span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">apps</span><span class="o">.</span><span class="n">guessDir</span><span class="p">(</span><span class="o">*</span><span class="n">d</span><span class="p">))</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">appdirs</span> <span class="p">]</span>
+    <span class="n">appdirs</span> <span class="o">=</span> <span class="p">[(</span><span class="n">d</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">apps</span><span class="o">.</span><span class="n">guessDir</span><span class="p">(</span><span class="o">*</span><span class="n">d</span><span class="p">))</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">appdirs</span><span class="p">]</span>
     <span class="c1">#appdirs = [ d for d in appdirs if d[1] is not None and len(d[1]) &gt; 0 ] # may be removed?</span>
-    <span class="n">appdirs</span> <span class="o">=</span> <span class="p">[</span> <span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">appdirs</span> <span class="k">if</span> <span class="n">d</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span> <span class="ow">and</span> <span class="n">d</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">is_dir</span><span class="p">()</span> <span class="p">]</span>
+    <span class="n">appdirs</span> <span class="o">=</span> <span class="p">[</span><span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">appdirs</span> <span class="k">if</span> <span class="n">d</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span> <span class="ow">and</span> <span class="n">d</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">is_dir</span><span class="p">()]</span>
     <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">appdirs</span><span class="p">:</span>
         <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Loading menu </span><span class="si">%s</span><span class="s2"> from </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">path</span><span class="p">),</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">MENU</span><span class="p">)</span>
         <span class="n">m</span> <span class="o">=</span> <span class="n">AppMenu</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="n">mode</span><span class="p">,</span> <span class="n">autoplay</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">parent</span><span class="o">=</span><span class="n">appmenu</span><span class="p">,</span> <span class="n">runall</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -812,8 +812,8 @@
 
     <span class="n">appmenu</span><span class="o">.</span><span class="n">insertItems</span><span class="p">([</span>
         <span class="p">(</span><span class="s1">&#39;---&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
-        <span class="p">(</span><span class="n">_</span><span class="p">(</span><span class="s1">&#39;&amp;Configure </span><span class="si">%s</span><span class="s1"> Paths&#39;</span><span class="o">%</span><span class="n">Mode</span><span class="p">),</span> <span class="n">Settings</span><span class="o">.</span><span class="n">setDirs</span><span class="p">,</span> <span class="p">{</span><span class="s1">&#39;data&#39;</span><span class="p">:</span><span class="s1">&#39;</span><span class="si">%s</span><span class="s1">dirs&#39;</span><span class="o">%</span><span class="n">mode</span><span class="p">}),</span>
-        <span class="p">(</span><span class="n">_</span><span class="p">(</span><span class="s1">&#39;&amp;Reload </span><span class="si">%s</span><span class="s1"> Menu&#39;</span><span class="o">%</span><span class="n">Mode</span><span class="p">),</span> <span class="n">reloadMenu</span><span class="p">,</span> <span class="p">{</span><span class="s1">&#39;data&#39;</span><span class="p">:</span><span class="n">mode</span><span class="p">}),</span>
+        <span class="p">(</span><span class="n">_</span><span class="p">(</span><span class="s1">&#39;&amp;Configure </span><span class="si">%s</span><span class="s1"> Paths&#39;</span><span class="o">%</span><span class="n">Mode</span><span class="p">),</span> <span class="n">Settings</span><span class="o">.</span><span class="n">setDirs</span><span class="p">,</span> <span class="p">{</span><span class="s1">&#39;data&#39;</span><span class="p">:</span> <span class="s1">&#39;</span><span class="si">%s</span><span class="s1">dirs&#39;</span><span class="o">%</span><span class="n">mode</span><span class="p">}),</span>
+        <span class="p">(</span><span class="n">_</span><span class="p">(</span><span class="s1">&#39;&amp;Reload </span><span class="si">%s</span><span class="s1"> Menu&#39;</span><span class="o">%</span><span class="n">Mode</span><span class="p">),</span> <span class="n">reloadMenu</span><span class="p">,</span> <span class="p">{</span><span class="s1">&#39;data&#39;</span><span class="p">:</span> <span class="n">mode</span><span class="p">}),</span>
         <span class="p">])</span>
     <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s1">&#39;app&#39;</span><span class="p">:</span>
         <span class="n">appmenu</span><span class="o">.</span><span class="n">insertItems</span><span class="p">([</span>
@@ -826,7 +826,7 @@
 
 <div class="viewcode-block" id="reloadMenu"><a class="viewcode-back" href="../../ref/gui.appMenu.html#gui.appMenu.reloadMenu">[docs]</a><span class="k">def</span> <span class="nf">reloadMenu</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;app&#39;</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Reload the named menu.&quot;&quot;&quot;</span>
-    <span class="n">name</span> <span class="o">=</span> <span class="n">mode</span><span class="c1">#+&#39;s&#39;</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="n">mode</span>  <span class="c1"># +&#39;s&#39;</span>
     <span class="n">menu</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">menu</span><span class="o">.</span><span class="n">item</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">menu</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">before</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">menu</span><span class="o">.</span><span class="n">nextitem</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
@@ -857,7 +857,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -865,7 +865,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Apr 19, 2019.
+      Last updated on Jun 17, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

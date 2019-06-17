@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>coords &#8212; pyFormex 1.0.6-r1 documentation</title>
+    <title>coords &#8212; pyFormex 1.0.7 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,12 +97,12 @@
   <h1>Source code for coords</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 1.0.6  (Tue Mar 19 11:06:48 CET 2019)</span>
+<span class="c1">##  This file is part of pyFormex 1.0.7  (Mon Jun 17 12:20:39 CEST 2019)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
 <span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
-<span class="c1">##  Copyright 2004-2018 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Copyright 2004-2019 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
 <span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
 <span class="c1">##</span>
 <span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
@@ -311,7 +311,7 @@
 
 <span class="sd">    &quot;&quot;&quot;</span>
 
-    <span class="n">_exclude_members_</span> <span class="o">=</span> <span class="p">[</span> <span class="s1">&#39;actor&#39;</span> <span class="p">]</span>
+    <span class="n">_exclude_members_</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;actor&#39;</span><span class="p">]</span>
 
     <span class="c1">#</span>
     <span class="c1"># TODO</span>
@@ -334,8 +334,8 @@
         <span class="k">else</span><span class="p">:</span>
             <span class="c1"># turn the data into an array, and copy if requested</span>
             <span class="c1"># DO NOT ADD ndmin=1 HERE ! (see below)</span>
-            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="nb">str</span><span class="p">):</span>
-                <span class="n">data</span> <span class="o">=</span> <span class="n">pattern</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="n">aslist</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+                <span class="n">data</span> <span class="o">=</span> <span class="n">pattern</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">aslist</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
             <span class="n">ar</span> <span class="o">=</span> <span class="n">array</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtyp</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="n">copy</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">ar</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">kind</span> <span class="o">!=</span> <span class="s1">&#39;f&#39;</span><span class="p">:</span>
@@ -373,8 +373,8 @@
 
 
     <span class="c1"># for now, very simple detector of not-full coordinates</span>
-    <span class="k">def</span> <span class="nf">__getitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">i</span><span class="p">):</span>
-        <span class="n">res</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="o">.</span><span class="fm">__getitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">i</span><span class="p">)</span>
+    <span class="k">def</span> <span class="nf">__getitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">i</span><span class="p">):</span>
+        <span class="n">res</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="o">.</span><span class="fm">__getitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">res</span><span class="o">.</span><span class="n">ndim</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">res</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">3</span><span class="p">:</span>
             <span class="n">res</span> <span class="o">=</span> <span class="n">res</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">res</span>
@@ -388,8 +388,8 @@
 
     <span class="c1"># overload some some ndarray methods that could easily return</span>
     <span class="c1"># invalid Coords</span>
-<div class="viewcode-block" id="Coords.swapaxes"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.swapaxes">[docs]</a>    <span class="k">def</span> <span class="nf">swapaxes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="o">*</span><span class="n">args</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
-        <span class="n">res</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="o">.</span><span class="n">swapaxes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="o">*</span><span class="n">args</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+<div class="viewcode-block" id="Coords.swapaxes"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.swapaxes">[docs]</a>    <span class="k">def</span> <span class="nf">swapaxes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+        <span class="n">res</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="o">.</span><span class="n">swapaxes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">Coords</span><span class="o">.</span><span class="n">__is_valid__</span><span class="p">(</span><span class="n">res</span><span class="p">):</span>
             <span class="n">res</span> <span class="o">=</span> <span class="n">res</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">res</span></div>
@@ -457,7 +457,7 @@
 <span class="sd">        of all the points.</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">xyz</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">)]</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">xyz</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">)]</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span> <span class="nf">yz</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -480,32 +480,32 @@
     <span class="nd">@x</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span> <span class="nf">x</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Set the X coordinates of the points&quot;&quot;&quot;</span>
-        <span class="bp">self</span><span class="p">[</span><span class="o">...</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+        <span class="bp">self</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
 
     <span class="nd">@y</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span> <span class="nf">y</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Set the Y coordinates of the points&quot;&quot;&quot;</span>
-        <span class="bp">self</span><span class="p">[</span><span class="o">...</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+        <span class="bp">self</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
 
     <span class="nd">@z</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span> <span class="nf">z</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Set the Z coordinates of the points&quot;&quot;&quot;</span>
-        <span class="bp">self</span><span class="p">[</span><span class="o">...</span><span class="p">,</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+        <span class="bp">self</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
 
     <span class="nd">@xy</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span> <span class="nf">xy</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Set the XY coordinates of the points&quot;&quot;&quot;</span>
-        <span class="bp">self</span><span class="p">[</span><span class="o">...</span><span class="p">,:</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+        <span class="bp">self</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
 
     <span class="nd">@xz</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span> <span class="nf">xz</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Set the XZ coordinates of the points&quot;&quot;&quot;</span>
-        <span class="bp">self</span><span class="p">[</span><span class="o">...</span><span class="p">,(</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">)]</span> <span class="o">=</span> <span class="n">value</span>
+        <span class="bp">self</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">)]</span> <span class="o">=</span> <span class="n">value</span>
 
     <span class="nd">@yz</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span> <span class="nf">yz</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Set the YZ coordinates of the points&quot;&quot;&quot;</span>
-        <span class="bp">self</span><span class="p">[</span><span class="o">...</span><span class="p">,</span><span class="mi">1</span><span class="p">:]</span> <span class="o">=</span> <span class="n">value</span>
+        <span class="bp">self</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">1</span><span class="p">:]</span> <span class="o">=</span> <span class="n">value</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span> <span class="nf">coords</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -537,7 +537,7 @@
     <span class="c1">## (possibly in a more general arrayprint form)</span>
     <span class="c1">## (could be common with calpy)</span>
 
-<div class="viewcode-block" id="Coords.fprint"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.fprint">[docs]</a>    <span class="k">def</span> <span class="nf">fprint</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">fmt</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">%10.3e</span><span class="s2"> </span><span class="si">%10.3e</span><span class="s2"> </span><span class="si">%10.3e</span><span class="s2">&quot;</span><span class="p">):</span>
+<div class="viewcode-block" id="Coords.fprint"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.fprint">[docs]</a>    <span class="k">def</span> <span class="nf">fprint</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">%10.3e</span><span class="s2"> </span><span class="si">%10.3e</span><span class="s2"> </span><span class="si">%10.3e</span><span class="s2">&quot;</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Formatted printing of the points of a :class:`Coords` object.</span>
 
 <span class="sd">        Parameters</span>
@@ -662,7 +662,7 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
             <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">points</span><span class="p">()</span>
-            <span class="n">bb</span> <span class="o">=</span> <span class="n">row_stack</span><span class="p">([</span> <span class="n">x</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="n">x</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="p">])</span>
+            <span class="n">bb</span> <span class="o">=</span> <span class="n">row_stack</span><span class="p">([</span><span class="n">x</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="n">x</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)])</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">o</span> <span class="o">=</span> <span class="n">origin</span><span class="p">()</span>
             <span class="n">bb</span> <span class="o">=</span> <span class="p">[</span><span class="n">o</span><span class="p">,</span> <span class="n">o</span><span class="p">]</span>
@@ -729,7 +729,7 @@
 
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">bb</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bbox</span><span class="p">()</span>
-        <span class="n">al</span> <span class="o">=</span> <span class="p">{</span> <span class="s1">&#39;-&#39;</span><span class="p">:</span> <span class="n">bb</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s1">&#39;+&#39;</span><span class="p">:</span> <span class="n">bb</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s1">&#39;0&#39;</span><span class="p">:</span> <span class="mf">0.5</span><span class="o">*</span><span class="p">(</span><span class="n">bb</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">+</span><span class="n">bb</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="p">}</span>
+        <span class="n">al</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;-&#39;</span><span class="p">:</span> <span class="n">bb</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s1">&#39;+&#39;</span><span class="p">:</span> <span class="n">bb</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s1">&#39;0&#39;</span><span class="p">:</span> <span class="mf">0.5</span><span class="o">*</span><span class="p">(</span><span class="n">bb</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">+</span><span class="n">bb</span><span class="p">[</span><span class="mi">1</span><span class="p">])}</span>
         <span class="n">pt</span> <span class="o">=</span> <span class="n">zeros</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">position</span><span class="p">):</span>
             <span class="k">if</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">al</span><span class="p">:</span>
@@ -764,10 +764,10 @@
 <span class="sd">         [ 0.  3.  0.]]</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="kn">from</span> <span class="nn">pyformex.simple</span> <span class="k">import</span> <span class="n">cuboid</span>
-        <span class="k">return</span> <span class="n">cuboid</span><span class="p">(</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">bbox</span><span class="p">())</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="n">cuboid</span><span class="p">(</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">bbox</span><span class="p">())</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="Coords.average"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.average">[docs]</a>    <span class="k">def</span> <span class="nf">average</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">wts</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">axis</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="Coords.average"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.average">[docs]</a>    <span class="k">def</span> <span class="nf">average</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">wts</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Returns a (weighted) average of the :class:`Coords`.</span>
 
 <span class="sd">        The average of a Coords is a Coords that is obtained by averaging</span>
@@ -823,16 +823,17 @@
 <span class="sd">        &gt;&gt;&gt; print(X.average(wts=multiplex([3,1],3,0)))</span>
 <span class="sd">        [ 2.25  0.    0.  ]</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="n">axis</span> <span class="o">==</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">axis</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">axis</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ndim</span><span class="o">-</span><span class="mi">1</span><span class="p">))</span>
             <span class="k">if</span> <span class="n">wts</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">wts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">wts</span><span class="p">)</span>
                 <span class="k">if</span> <span class="n">wts</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="p">:</span>
                     <span class="k">pass</span>
                 <span class="k">elif</span> <span class="n">wts</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]:</span>
-                    <span class="n">wts</span> <span class="o">=</span> <span class="n">multiplex</span><span class="p">(</span><span class="n">wts</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+                    <span class="n">wts</span> <span class="o">=</span> <span class="n">multiplex</span><span class="p">(</span><span class="n">wts</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
                 <span class="k">else</span><span class="p">:</span>
-                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Shape of wts should match self.shape or self.pshape()&quot;</span><span class="p">)</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Shape of wts should match &quot;</span>
+                                     <span class="s2">&quot;self.shape or self.pshape()&quot;</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">average</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">wts</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">)</span></div>
 
@@ -1025,7 +1026,7 @@
     <span class="c1"># Inertia</span>
 
 <div class="viewcode-block" id="Coords.inertia"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.inertia">[docs]</a>    <span class="nd">@utils</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;warn_inertia_changed&quot;</span><span class="p">)</span>
-    <span class="k">def</span> <span class="nf">inertia</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">mass</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">inertia</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mass</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return inertia related quantities of the :class:`Coords`.</span>
 
 <span class="sd">        Parameters</span>
@@ -1063,12 +1064,12 @@
 
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">inertia</span>
-        <span class="n">M</span><span class="p">,</span><span class="n">C</span><span class="p">,</span><span class="n">I</span> <span class="o">=</span> <span class="n">inertia</span><span class="o">.</span><span class="n">point_inertia</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">points</span><span class="p">(),</span> <span class="n">mass</span><span class="p">)</span>
+        <span class="n">M</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">I</span> <span class="o">=</span> <span class="n">inertia</span><span class="o">.</span><span class="n">point_inertia</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">points</span><span class="p">(),</span> <span class="n">mass</span><span class="p">)</span>
         <span class="n">I</span> <span class="o">=</span> <span class="n">inertia</span><span class="o">.</span><span class="n">Tensor</span><span class="p">(</span><span class="n">I</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">inertia</span><span class="o">.</span><span class="n">Inertia</span><span class="p">(</span><span class="n">I</span><span class="p">,</span><span class="n">ctr</span><span class="o">=</span><span class="n">C</span><span class="p">,</span><span class="n">mass</span><span class="o">=</span><span class="n">M</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="n">inertia</span><span class="o">.</span><span class="n">Inertia</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="n">ctr</span><span class="o">=</span><span class="n">C</span><span class="p">,</span> <span class="n">mass</span><span class="o">=</span><span class="n">M</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="Coords.principalCS"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.principalCS">[docs]</a>    <span class="k">def</span> <span class="nf">principalCS</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">mass</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="Coords.principalCS"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.principalCS">[docs]</a>    <span class="k">def</span> <span class="nf">principalCS</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mass</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return a CoordSys formed by the principal axes of inertia.</span>
 
 <span class="sd">        Parameters</span>
@@ -1102,7 +1103,7 @@
         <span class="kn">from</span> <span class="nn">pyformex.coordsys</span> <span class="k">import</span> <span class="n">CoordSys</span>
         <span class="n">I</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inertia</span><span class="p">(</span><span class="n">mass</span><span class="p">)</span>
         <span class="n">prin</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">principal</span><span class="p">()</span>
-        <span class="k">return</span> <span class="n">CoordSys</span><span class="p">(</span><span class="n">rot</span><span class="o">=</span><span class="n">axes</span><span class="p">,</span><span class="n">trl</span><span class="o">=</span><span class="n">I</span><span class="o">.</span><span class="n">ctr</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="n">CoordSys</span><span class="p">(</span><span class="n">rot</span><span class="o">=</span><span class="n">axes</span><span class="p">,</span> <span class="n">trl</span><span class="o">=</span><span class="n">I</span><span class="o">.</span><span class="n">ctr</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Coords.principalSizes"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.principalSizes">[docs]</a>    <span class="k">def</span> <span class="nf">principalSizes</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -1128,7 +1129,7 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">toCS</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">principalCS</span><span class="p">())</span><span class="o">.</span><span class="n">sizes</span><span class="p">()</span></div>
 
 
-<div class="viewcode-block" id="Coords.centralCS"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.centralCS">[docs]</a>    <span class="k">def</span> <span class="nf">centralCS</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">mass</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="Coords.centralCS"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.centralCS">[docs]</a>    <span class="k">def</span> <span class="nf">centralCS</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mass</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Returns the central coordinate system of the Coords.</span>
 
 <span class="sd">        Parameters</span>
@@ -1158,7 +1159,7 @@
 
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="kn">from</span> <span class="nn">pyformex.coordsys</span> <span class="k">import</span> <span class="n">CoordSys</span>
-        <span class="n">C</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">average</span><span class="p">(</span><span class="n">wts</span><span class="o">=</span><span class="n">mass</span><span class="p">,</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">C</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">average</span><span class="p">(</span><span class="n">wts</span><span class="o">=</span><span class="n">mass</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">CoordSys</span><span class="p">(</span><span class="n">trl</span><span class="o">=</span><span class="n">C</span><span class="p">)</span></div>
 
 
@@ -1190,7 +1191,7 @@
 <span class="sd">        [ 0.    2.    3.16  1.  ]</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">p</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;f&#39;</span><span class="p">,</span><span class="n">allow</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;f&#39;</span><span class="p">,</span> <span class="n">allow</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">length</span><span class="p">(</span><span class="bp">self</span><span class="o">-</span><span class="n">p</span><span class="p">)</span></div>
 
 
@@ -1218,12 +1219,12 @@
 <span class="sd">        [ 0.   1.41 1.41 0.71]</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">p</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;f&#39;</span><span class="p">,</span><span class="n">allow</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
-        <span class="n">n</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="n">size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;f&#39;</span><span class="p">,</span><span class="n">allow</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;f&#39;</span><span class="p">,</span> <span class="n">allow</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;f&#39;</span><span class="p">,</span> <span class="n">allow</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
         <span class="n">n</span> <span class="o">=</span> <span class="n">normalize</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
         <span class="n">xp</span> <span class="o">=</span> <span class="bp">self</span><span class="o">-</span><span class="n">p</span>
-        <span class="n">xpt</span> <span class="o">=</span> <span class="n">dotpr</span><span class="p">(</span><span class="n">xp</span><span class="p">,</span><span class="n">n</span><span class="p">)</span>
-        <span class="n">a</span> <span class="o">=</span> <span class="n">dotpr</span><span class="p">(</span><span class="n">xp</span><span class="p">,</span><span class="n">xp</span><span class="p">)</span><span class="o">-</span><span class="n">xpt</span><span class="o">*</span><span class="n">xpt</span>
+        <span class="n">xpt</span> <span class="o">=</span> <span class="n">dotpr</span><span class="p">(</span><span class="n">xp</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="n">dotpr</span><span class="p">(</span><span class="n">xp</span><span class="p">,</span> <span class="n">xp</span><span class="p">)</span><span class="o">-</span><span class="n">xpt</span><span class="o">*</span><span class="n">xpt</span>
         <span class="k">return</span> <span class="n">sqrt</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span></div>
 
 
@@ -1256,8 +1257,8 @@
 <span class="sd">        [ 0.  2.  1. -1.]</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">p</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;f&#39;</span><span class="p">,</span><span class="n">allow</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
-        <span class="n">n</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="n">size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;f&#39;</span><span class="p">,</span><span class="n">allow</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;f&#39;</span><span class="p">,</span> <span class="n">allow</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;f&#39;</span><span class="p">,</span> <span class="n">allow</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
         <span class="n">n</span> <span class="o">=</span> <span class="n">normalize</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
         <span class="n">d</span> <span class="o">=</span> <span class="n">inner</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="o">-</span> <span class="n">inner</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">asarray</span><span class="p">(</span><span class="n">d</span><span class="p">)</span></div>
@@ -1291,12 +1292,12 @@
         <span class="n">d</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">distanceFromPoint</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
         <span class="n">i</span> <span class="o">=</span> <span class="n">d</span><span class="o">.</span><span class="n">argmin</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">return_dist</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">i</span><span class="p">,</span><span class="n">d</span><span class="o">.</span><span class="n">flat</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+            <span class="k">return</span> <span class="n">i</span><span class="p">,</span> <span class="n">d</span><span class="o">.</span><span class="n">flat</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">i</span></div>
 
 
-<div class="viewcode-block" id="Coords.directionalSize"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.directionalSize">[docs]</a>    <span class="k">def</span> <span class="nf">directionalSize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">p</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">return_points</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="Coords.directionalSize"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.directionalSize">[docs]</a>    <span class="k">def</span> <span class="nf">directionalSize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">return_points</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Returns the extreme distances from the plane p,n.</span>
 
 <span class="sd">        Parameters</span>
@@ -1363,7 +1364,7 @@
             <span class="k">return</span> <span class="n">dmin</span><span class="p">,</span> <span class="n">dmax</span></div>
 
 
-<div class="viewcode-block" id="Coords.directionalExtremes"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.directionalExtremes">[docs]</a>    <span class="k">def</span> <span class="nf">directionalExtremes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">p</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="Coords.directionalExtremes"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.directionalExtremes">[docs]</a>    <span class="k">def</span> <span class="nf">directionalExtremes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Returns extremal planes in the direction n.</span>
 
 <span class="sd">        Parameters: see :meth:`directionalSize`.</span>
@@ -1392,7 +1393,7 @@
 <span class="sd">        Coords([[ 0. ,  1.5,  0. ],</span>
 <span class="sd">                [ 3. ,  1.5,  0. ]])</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">directionalSize</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">return_points</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="mi">2</span><span class="p">]</span></div>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">directionalSize</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">return_points</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="mi">2</span><span class="p">]</span></div>
 
 
 <div class="viewcode-block" id="Coords.directionalWidth"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.directionalWidth">[docs]</a>    <span class="k">def</span> <span class="nf">directionalWidth</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
@@ -1428,7 +1429,7 @@
 
     <span class="c1"># Test position</span>
 
-<div class="viewcode-block" id="Coords.test"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.test">[docs]</a>    <span class="k">def</span> <span class="nf">test</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="nb">dir</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="nb">min</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="nb">max</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">atol</span><span class="o">=</span><span class="mf">0.</span><span class="p">):</span>
+<div class="viewcode-block" id="Coords.test"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.test">[docs]</a>    <span class="k">def</span> <span class="nf">test</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="nb">min</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="nb">max</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">0.</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Flag points having coordinates between min and max.</span>
 
 <span class="sd">        Test the position of the points of the :class:`Coords` with respect to</span>
@@ -1553,8 +1554,8 @@
 <span class="sd">         [ 0.  1.  0.]]</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">f</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">f</span><span class="p">,</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;f&#39;</span><span class="p">,</span><span class="n">allow</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">checkBroadcast</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span><span class="n">f</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="p">:</span>
+        <span class="n">f</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;f&#39;</span><span class="p">,</span> <span class="n">allow</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">checkBroadcast</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Invalid array shape&quot;</span><span class="p">)</span>
         <span class="bp">self</span><span class="p">[</span><span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">f</span>      <span class="c1"># do not be tempted to use self = f !</span></div>
 
@@ -1577,7 +1578,7 @@
     <span class="c1">#  is set True, however, the coordinates are changed inplace.</span>
 
 
-<div class="viewcode-block" id="Coords.scale"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.scale">[docs]</a>    <span class="k">def</span> <span class="nf">scale</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">scale</span><span class="p">,</span><span class="nb">dir</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">center</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">inplace</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="Coords.scale"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.scale">[docs]</a>    <span class="k">def</span> <span class="nf">scale</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">scale</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return a scaled copy of the :class:`Coords` object.</span>
 
 <span class="sd">        Parameters</span>
@@ -1635,7 +1636,7 @@
         <span class="k">return</span> <span class="n">out</span></div>
 
 
-<div class="viewcode-block" id="Coords.translate"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.translate">[docs]</a>    <span class="k">def</span> <span class="nf">translate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="nb">dir</span><span class="p">,</span><span class="n">step</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span><span class="n">inplace</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="Coords.translate"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.translate">[docs]</a>    <span class="k">def</span> <span class="nf">translate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">dir</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return a translated copy of the :class:`Coords` object.</span>
 
 <span class="sd">        Translate the Coords in the direction `dir` over a distance</span>
@@ -1700,7 +1701,7 @@
         <span class="k">else</span><span class="p">:</span>
             <span class="n">out</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">isInt</span><span class="p">(</span><span class="nb">dir</span><span class="p">):</span>
-            <span class="n">out</span><span class="p">[</span><span class="o">...</span><span class="p">,</span><span class="nb">dir</span><span class="p">]</span> <span class="o">+=</span> <span class="n">step</span>
+            <span class="n">out</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="nb">dir</span><span class="p">]</span> <span class="o">+=</span> <span class="n">step</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="nb">dir</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="nb">dir</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">step</span> <span class="o">!=</span> <span class="mf">1.</span><span class="p">:</span>
@@ -1739,7 +1740,7 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">center</span><span class="p">())</span></div>
 
 
-<div class="viewcode-block" id="Coords.align"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.align">[docs]</a>    <span class="k">def</span> <span class="nf">align</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">alignment</span><span class="o">=</span><span class="s1">&#39;---&#39;</span><span class="p">,</span><span class="n">point</span><span class="o">=</span><span class="p">[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">]):</span>
+<div class="viewcode-block" id="Coords.align"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.align">[docs]</a>    <span class="k">def</span> <span class="nf">align</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">alignment</span><span class="o">=</span><span class="s1">&#39;---&#39;</span><span class="p">,</span> <span class="n">point</span><span class="o">=</span><span class="p">[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">]):</span>
         <span class="sd">&quot;&quot;&quot;Align a :class:`Coords` object on a given point.</span>
 
 <span class="sd">        Alignment involves a translation such that the bounding box</span>
@@ -1785,7 +1786,7 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="n">point</span><span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">bboxPoint</span><span class="p">(</span><span class="n">alignment</span><span class="p">))</span></div>
 
 
-<div class="viewcode-block" id="Coords.rotate"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.rotate">[docs]</a>    <span class="k">def</span> <span class="nf">rotate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">angle</span><span class="p">,</span><span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="n">around</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">angle_spec</span><span class="o">=</span><span class="n">DEG</span><span class="p">):</span>
+<div class="viewcode-block" id="Coords.rotate"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.rotate">[docs]</a>    <span class="k">def</span> <span class="nf">rotate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">angle</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">around</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">angle_spec</span><span class="o">=</span><span class="n">DEG</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return a copy rotated over angle around axis.</span>
 
 <span class="sd">        Parameters</span>
@@ -1856,7 +1857,7 @@
         <span class="n">mat</span> <span class="o">=</span> <span class="n">asarray</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">mat</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
             <span class="n">mat</span> <span class="o">=</span> <span class="n">rotationMatrix</span><span class="p">(</span><span class="n">angle</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">,</span> <span class="n">angle_spec</span><span class="o">=</span><span class="n">angle_spec</span><span class="p">)</span>
-        <span class="n">mat</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">mat</span><span class="p">,</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">3</span><span class="p">),</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;f&#39;</span><span class="p">)</span>
+        <span class="n">mat</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">mat</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;f&#39;</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">around</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">around</span> <span class="o">=</span> <span class="n">asarray</span><span class="p">(</span><span class="n">around</span><span class="p">)</span>
             <span class="n">out</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="o">-</span><span class="n">around</span><span class="p">)</span>
@@ -1865,7 +1866,7 @@
         <span class="k">return</span> <span class="n">out</span><span class="o">.</span><span class="n">affine</span><span class="p">(</span><span class="n">mat</span><span class="p">,</span> <span class="n">around</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="Coords.shear"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.shear">[docs]</a>    <span class="k">def</span> <span class="nf">shear</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="nb">dir</span><span class="p">,</span><span class="n">dir1</span><span class="p">,</span><span class="n">skew</span><span class="p">,</span><span class="n">inplace</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="Coords.shear"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.shear">[docs]</a>    <span class="k">def</span> <span class="nf">shear</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">dir</span><span class="p">,</span> <span class="n">dir1</span><span class="p">,</span> <span class="n">skew</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return a copy skewed in the direction of a global axis.</span>
 
 <span class="sd">        This translates points in the direction of a global axis,</span>
@@ -1911,7 +1912,7 @@
 
     <span class="c1"># TODO: Add mirroring against any plane/axis/point</span>
     <span class="c1">#</span>
-<div class="viewcode-block" id="Coords.reflect"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.reflect">[docs]</a>    <span class="k">def</span> <span class="nf">reflect</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="nb">dir</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">pos</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span><span class="n">inplace</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="Coords.reflect"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.reflect">[docs]</a>    <span class="k">def</span> <span class="nf">reflect</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">pos</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Reflect the coordinates in the direction of a global axis.</span>
 
 <span class="sd">        Parameters</span>
@@ -1958,7 +1959,7 @@
         <span class="k">return</span> <span class="n">out</span></div>
 
 
-<div class="viewcode-block" id="Coords.affine"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.affine">[docs]</a>    <span class="k">def</span> <span class="nf">affine</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">mat</span><span class="p">,</span><span class="n">vec</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="Coords.affine"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.affine">[docs]</a>    <span class="k">def</span> <span class="nf">affine</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mat</span><span class="p">,</span> <span class="n">vec</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Perform a general affine transformation.</span>
 
 <span class="sd">        Parameters</span>
@@ -1998,7 +1999,7 @@
         <span class="k">return</span> <span class="n">out</span></div>
 
 
-<div class="viewcode-block" id="Coords.toCS"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.toCS">[docs]</a>    <span class="k">def</span> <span class="nf">toCS</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">cs</span><span class="p">):</span>
+<div class="viewcode-block" id="Coords.toCS"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.toCS">[docs]</a>    <span class="k">def</span> <span class="nf">toCS</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cs</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Transform the coordinates to another CoordSys.</span>
 
 <span class="sd">        Parameters</span>
@@ -2048,7 +2049,7 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">trl</span><span class="p">(</span><span class="o">-</span><span class="n">cs</span><span class="o">.</span><span class="n">trl</span><span class="p">)</span><span class="o">.</span><span class="n">rot</span><span class="p">(</span><span class="n">cs</span><span class="o">.</span><span class="n">rot</span><span class="o">.</span><span class="n">transpose</span><span class="p">())</span></div>
 
 
-<div class="viewcode-block" id="Coords.fromCS"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.fromCS">[docs]</a>    <span class="k">def</span> <span class="nf">fromCS</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">cs</span><span class="p">):</span>
+<div class="viewcode-block" id="Coords.fromCS"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.fromCS">[docs]</a>    <span class="k">def</span> <span class="nf">fromCS</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cs</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Transform the coordinates from another CoordSys to global axes.</span>
 
 <span class="sd">        Parameters</span>
@@ -2073,7 +2074,7 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">rot</span><span class="p">(</span><span class="n">cs</span><span class="o">.</span><span class="n">rot</span><span class="p">)</span><span class="o">.</span><span class="n">trl</span><span class="p">(</span><span class="n">cs</span><span class="o">.</span><span class="n">trl</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="Coords.transformCS"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.transformCS">[docs]</a>    <span class="k">def</span> <span class="nf">transformCS</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">cs</span><span class="p">,</span><span class="n">cs0</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="Coords.transformCS"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.transformCS">[docs]</a>    <span class="k">def</span> <span class="nf">transformCS</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cs</span><span class="p">,</span> <span class="n">cs0</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Perform a coordinate system transformation on the Coords.</span>
 
 <span class="sd">        This method transforms the Coords object by the transformation that</span>
@@ -2172,7 +2173,7 @@
 <span class="c1">#        Cylindrical, Spherical, Isoparametric</span>
 <span class="c1">#</span>
 
-<div class="viewcode-block" id="Coords.cylindrical"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.cylindrical">[docs]</a>    <span class="k">def</span> <span class="nf">cylindrical</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="nb">dir</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span><span class="n">scale</span><span class="o">=</span><span class="p">(</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">),</span><span class="n">angle_spec</span><span class="o">=</span><span class="n">DEG</span><span class="p">):</span>
+<div class="viewcode-block" id="Coords.cylindrical"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.cylindrical">[docs]</a>    <span class="k">def</span> <span class="nf">cylindrical</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">scale</span><span class="o">=</span><span class="p">(</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">),</span> <span class="n">angle_spec</span><span class="o">=</span><span class="n">DEG</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Convert from cylindrical coordinates to cartesian.</span>
 
 <span class="sd">        A cylindrical coordinate system is defined by a longitudinal axis</span>
@@ -2280,7 +2281,7 @@
         <span class="k">return</span> <span class="n">f</span></div>
 
 
-<div class="viewcode-block" id="Coords.hyperCylindrical"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.hyperCylindrical">[docs]</a>    <span class="k">def</span> <span class="nf">hyperCylindrical</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="nb">dir</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span><span class="n">scale</span><span class="o">=</span><span class="p">(</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">),</span><span class="n">rfunc</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">zfunc</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">angle_spec</span><span class="o">=</span><span class="n">DEG</span><span class="p">):</span>
+<div class="viewcode-block" id="Coords.hyperCylindrical"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.hyperCylindrical">[docs]</a>    <span class="k">def</span> <span class="nf">hyperCylindrical</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">scale</span><span class="o">=</span><span class="p">(</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">),</span> <span class="n">rfunc</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">zfunc</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">angle_spec</span><span class="o">=</span><span class="n">DEG</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Convert cylindrical coordinates to cartesian with advanced scaling.</span>
 
 <span class="sd">        This is similar to :meth:`cylindrical` but allows the specification</span>
@@ -2305,9 +2306,9 @@
 
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="n">rfunc</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">rfunc</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span><span class="mi">1</span>
+            <span class="n">rfunc</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="mi">1</span>
         <span class="k">if</span> <span class="n">zfunc</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">zfunc</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span><span class="mi">1</span>
+            <span class="n">zfunc</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="mi">1</span>
         <span class="n">f</span> <span class="o">=</span> <span class="n">zeros_like</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
         <span class="n">theta</span> <span class="o">=</span> <span class="p">(</span><span class="n">scale</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="n">angle_spec</span><span class="p">)</span> <span class="o">*</span> <span class="bp">self</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="nb">dir</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span>
         <span class="n">r</span> <span class="o">=</span> <span class="n">scale</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">rfunc</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span> <span class="o">*</span> <span class="bp">self</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="nb">dir</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
@@ -2317,7 +2318,7 @@
         <span class="k">return</span> <span class="n">f</span></div>
 
 
-<div class="viewcode-block" id="Coords.toCylindrical"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.toCylindrical">[docs]</a>    <span class="k">def</span> <span class="nf">toCylindrical</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="nb">dir</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span><span class="n">angle_spec</span><span class="o">=</span><span class="n">DEG</span><span class="p">):</span>
+<div class="viewcode-block" id="Coords.toCylindrical"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.toCylindrical">[docs]</a>    <span class="k">def</span> <span class="nf">toCylindrical</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">angle_spec</span><span class="o">=</span><span class="n">DEG</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Converts from cartesian to cylindrical coordinates.</span>
 
 <span class="sd">        Returns a Coords where the values are the coordinates of the</span>
@@ -2351,14 +2352,14 @@
 
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">f</span> <span class="o">=</span> <span class="n">zeros_like</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
-        <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span> <span class="o">=</span> <span class="p">(</span> <span class="bp">self</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">dir</span> <span class="p">)</span>
+        <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">dir</span><span class="p">)</span>
         <span class="n">f</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">sqrt</span><span class="p">(</span><span class="n">x</span><span class="o">*</span><span class="n">x</span><span class="o">+</span><span class="n">y</span><span class="o">*</span><span class="n">y</span><span class="p">)</span>
         <span class="n">f</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">arctand2</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">angle_spec</span><span class="p">)</span>
         <span class="n">f</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">z</span>
         <span class="k">return</span> <span class="n">f</span></div>
 
 
-<div class="viewcode-block" id="Coords.spherical"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.spherical">[docs]</a>    <span class="k">def</span> <span class="nf">spherical</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="nb">dir</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">),</span><span class="n">scale</span><span class="o">=</span><span class="p">(</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">),</span><span class="n">angle_spec</span><span class="o">=</span><span class="n">DEG</span><span class="p">,</span><span class="n">colat</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="Coords.spherical"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.spherical">[docs]</a>    <span class="k">def</span> <span class="nf">spherical</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">scale</span><span class="o">=</span><span class="p">(</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">),</span> <span class="n">angle_spec</span><span class="o">=</span><span class="n">DEG</span><span class="p">,</span> <span class="n">colat</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Convert spherical coordinates to cartesian coordinates.</span>
 
 <span class="sd">        Consider a spherical coordinate system with the global xy-plane as</span>
@@ -2449,7 +2450,7 @@
         <span class="k">return</span> <span class="n">Coords</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span></div>
 
 
-<div class="viewcode-block" id="Coords.superSpherical"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.superSpherical">[docs]</a>    <span class="k">def</span> <span class="nf">superSpherical</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">n</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span><span class="n">e</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span><span class="n">k</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">),</span><span class="n">scale</span><span class="o">=</span><span class="p">(</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">),</span><span class="n">angle_spec</span><span class="o">=</span><span class="n">DEG</span><span class="p">,</span><span class="n">colat</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="Coords.superSpherical"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.superSpherical">[docs]</a>    <span class="k">def</span> <span class="nf">superSpherical</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">e</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">scale</span><span class="o">=</span><span class="p">(</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">),</span> <span class="n">angle_spec</span><span class="o">=</span><span class="n">DEG</span><span class="p">,</span> <span class="n">colat</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Performs a superspherical transformation.</span>
 
 <span class="sd">        superSpherical is much like :meth:`spherical`, but adds some extra</span>
@@ -2543,6 +2544,7 @@
         <span class="k">def</span> <span class="nf">c</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="n">m</span><span class="p">):</span>
             <span class="n">c</span> <span class="o">=</span> <span class="n">cos</span><span class="p">(</span><span class="n">o</span><span class="p">)</span>
             <span class="k">return</span> <span class="n">sign</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="o">*</span><span class="nb">abs</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="o">**</span><span class="n">m</span>
+
         <span class="k">def</span> <span class="nf">s</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="n">m</span><span class="p">):</span>
             <span class="n">c</span> <span class="o">=</span> <span class="n">sin</span><span class="p">(</span><span class="n">o</span><span class="p">)</span>
             <span class="k">return</span> <span class="n">sign</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="o">*</span><span class="nb">abs</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="o">**</span><span class="n">m</span>
@@ -2561,7 +2563,7 @@
         <span class="k">return</span> <span class="n">Coords</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span></div>
 
 
-<div class="viewcode-block" id="Coords.toSpherical"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.toSpherical">[docs]</a>    <span class="k">def</span> <span class="nf">toSpherical</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="nb">dir</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span><span class="n">angle_spec</span><span class="o">=</span><span class="n">DEG</span><span class="p">):</span>
+<div class="viewcode-block" id="Coords.toSpherical"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.toSpherical">[docs]</a>    <span class="k">def</span> <span class="nf">toSpherical</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="n">angle_spec</span><span class="o">=</span><span class="n">DEG</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Converts from cartesian to spherical coordinates.</span>
 
 <span class="sd">        Returns a Coords where the values are the coordinates of the</span>
@@ -2597,14 +2599,14 @@
 
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="nb">dir</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
-        <span class="n">dist</span> <span class="o">=</span> <span class="n">sqrt</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">v</span><span class="o">*</span><span class="n">v</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">))</span>
-        <span class="n">long</span> <span class="o">=</span> <span class="n">arctand2</span><span class="p">(</span><span class="n">v</span><span class="p">[:,</span><span class="mi">0</span><span class="p">],</span> <span class="n">v</span><span class="p">[:,</span><span class="mi">2</span><span class="p">],</span> <span class="n">angle_spec</span><span class="p">)</span>
-        <span class="n">lat</span> <span class="o">=</span> <span class="n">where</span><span class="p">(</span><span class="n">dist</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">arcsind</span><span class="p">(</span><span class="n">v</span><span class="p">[:,</span><span class="mi">1</span><span class="p">]</span><span class="o">/</span><span class="n">dist</span><span class="p">,</span> <span class="n">angle_spec</span><span class="p">))</span>
+        <span class="n">dist</span> <span class="o">=</span> <span class="n">sqrt</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">v</span><span class="o">*</span><span class="n">v</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">))</span>
+        <span class="n">long</span> <span class="o">=</span> <span class="n">arctand2</span><span class="p">(</span><span class="n">v</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">v</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">],</span> <span class="n">angle_spec</span><span class="p">)</span>
+        <span class="n">lat</span> <span class="o">=</span> <span class="n">where</span><span class="p">(</span><span class="n">dist</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">arcsind</span><span class="p">(</span><span class="n">v</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span><span class="o">/</span><span class="n">dist</span><span class="p">,</span> <span class="n">angle_spec</span><span class="p">))</span>
         <span class="n">f</span> <span class="o">=</span> <span class="n">column_stack</span><span class="p">([</span><span class="n">long</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">dist</span><span class="p">])</span>
         <span class="k">return</span> <span class="n">Coords</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span></div>
 
 
-<div class="viewcode-block" id="Coords.circulize"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.circulize">[docs]</a>    <span class="k">def</span> <span class="nf">circulize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">n</span><span class="p">):</span>
+<div class="viewcode-block" id="Coords.circulize"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.circulize">[docs]</a>    <span class="k">def</span> <span class="nf">circulize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Transform sectors of a regular polygon into circular sectors.</span>
 
 <span class="sd">        Parameters</span>
@@ -2652,7 +2654,7 @@
         <span class="k">return</span> <span class="n">X</span><span class="o">.</span><span class="n">cylindrical</span><span class="p">()</span></div>
 
 
-<div class="viewcode-block" id="Coords.bump"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.bump">[docs]</a>    <span class="k">def</span> <span class="nf">bump</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="nb">dir</span><span class="p">,</span><span class="n">a</span><span class="p">,</span><span class="n">func</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">dist</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">xb</span><span class="o">=</span><span class="mf">1.</span><span class="p">):</span>
+<div class="viewcode-block" id="Coords.bump"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.bump">[docs]</a>    <span class="k">def</span> <span class="nf">bump</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">dir</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">func</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dist</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">xb</span><span class="o">=</span><span class="mf">1.</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Create a 1-, 2-, or 3-dimensional bump in a Coords.</span>
 
 <span class="sd">        A bump is a local modification of the coordinates of a collection</span>
@@ -2757,7 +2759,7 @@
 
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="n">func</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">func</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">where</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">&lt;</span><span class="n">xb</span><span class="p">,</span><span class="mf">1.</span><span class="o">-</span><span class="p">(</span><span class="n">x</span><span class="o">/</span><span class="mi">3</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">)</span>
+            <span class="n">func</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">where</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">&lt;</span><span class="n">xb</span><span class="p">,</span> <span class="mf">1.</span><span class="o">-</span><span class="p">(</span><span class="n">x</span><span class="o">/</span><span class="mi">3</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">func</span><span class="p">(</span><span class="mf">0.</span><span class="p">)</span> <span class="o">==</span> <span class="mf">0.</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Invalid func: f(0)=0&quot;</span><span class="p">)</span>
         <span class="n">f</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
@@ -2777,7 +2779,7 @@
         <span class="k">return</span> <span class="n">f</span></div>
 
 
-<div class="viewcode-block" id="Coords.flare"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.flare">[docs]</a>    <span class="k">def</span> <span class="nf">flare</span> <span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">xf</span><span class="p">,</span><span class="n">f</span><span class="p">,</span><span class="nb">dir</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">),</span><span class="n">end</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">exp</span><span class="o">=</span><span class="mf">1.</span><span class="p">):</span>
+<div class="viewcode-block" id="Coords.flare"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.flare">[docs]</a>    <span class="k">def</span> <span class="nf">flare</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">xf</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">end</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">exp</span><span class="o">=</span><span class="mf">1.</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Create a flare at the end of a :class:`Coords` block.</span>
 
 <span class="sd">        A flare is a local change of geometry (widening, narrowing)</span>
@@ -2881,7 +2883,7 @@
         <span class="k">return</span> <span class="n">f</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="Coords.map1"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.map1">[docs]</a>    <span class="k">def</span> <span class="nf">map1</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="nb">dir</span><span class="p">,</span><span class="n">func</span><span class="p">,</span><span class="n">x</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="Coords.map1"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.map1">[docs]</a>    <span class="k">def</span> <span class="nf">map1</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">dir</span><span class="p">,</span> <span class="n">func</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Map one coordinate by a 1-D function of one coordinate.</span>
 
 <span class="sd">        Parameters</span>
@@ -2934,7 +2936,7 @@
         <span class="k">return</span> <span class="n">f</span></div>
 
 
-<div class="viewcode-block" id="Coords.mapd"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.mapd">[docs]</a>    <span class="k">def</span> <span class="nf">mapd</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="nb">dir</span><span class="p">,</span><span class="n">func</span><span class="p">,</span><span class="n">point</span><span class="o">=</span><span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">),</span><span class="n">dist</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="Coords.mapd"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.mapd">[docs]</a>    <span class="k">def</span> <span class="nf">mapd</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">dir</span><span class="p">,</span> <span class="n">func</span><span class="p">,</span> <span class="n">point</span><span class="o">=</span><span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">),</span> <span class="n">dist</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Map one coordinate by a function of the distance to a point.</span>
 
 <span class="sd">        Parameters</span>
@@ -3009,7 +3011,7 @@
         <span class="k">return</span> <span class="n">f</span></div>
 
 
-<div class="viewcode-block" id="Coords.copyAxes"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.copyAxes">[docs]</a>    <span class="k">def</span> <span class="nf">copyAxes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">,</span><span class="n">other</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="Coords.copyAxes"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.copyAxes">[docs]</a>    <span class="k">def</span> <span class="nf">copyAxes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">other</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Copy the coordinates along the axes j to the axes i.</span>
 
 <span class="sd">        Parameters</span>
@@ -3100,12 +3102,12 @@
 <span class="sd">               [ 1.,  4.],</span>
 <span class="sd">               [ 2.,  5.]])</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">order</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">]</span>
-        <span class="n">order</span><span class="p">[</span><span class="n">i</span><span class="p">],</span><span class="n">order</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">j</span><span class="p">,</span><span class="n">i</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="p">[</span><span class="o">...</span><span class="p">,</span><span class="n">order</span><span class="p">]</span></div>
+        <span class="n">order</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+        <span class="n">order</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">order</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">j</span><span class="p">,</span> <span class="n">i</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">order</span><span class="p">]</span></div>
 
 
-<div class="viewcode-block" id="Coords.rollAxes"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.rollAxes">[docs]</a>    <span class="k">def</span> <span class="nf">rollAxes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">n</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+<div class="viewcode-block" id="Coords.rollAxes"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.rollAxes">[docs]</a>    <span class="k">def</span> <span class="nf">rollAxes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Roll the coordinate axes over the given amount.</span>
 
 <span class="sd">        Parameters</span>
@@ -3150,7 +3152,7 @@
         <span class="k">return</span> <span class="n">roll</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">%</span> <span class="mi">3</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="Coords.projectOnPlane"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.projectOnPlane">[docs]</a>    <span class="k">def</span> <span class="nf">projectOnPlane</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">n</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="n">P</span><span class="o">=</span><span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">)):</span>
+<div class="viewcode-block" id="Coords.projectOnPlane"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.projectOnPlane">[docs]</a>    <span class="k">def</span> <span class="nf">projectOnPlane</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">P</span><span class="o">=</span><span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">)):</span>
         <span class="sd">&quot;&quot;&quot;Project a :class:`Coords` on a plane.</span>
 
 <span class="sd">        Creates a parallel projection of the Coords on a plane.</span>
@@ -3190,18 +3192,18 @@
 <span class="sd">        Coords([[-0.5,  0.5,  2. ],</span>
 <span class="sd">                [-0.5,  0.5,  5. ]])</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
         <span class="n">P</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">P</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">isInt</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
             <span class="n">x</span><span class="p">[:,</span> <span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="n">P</span><span class="p">[:,</span> <span class="n">n</span><span class="p">]</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">n</span> <span class="o">=</span> <span class="n">normalize</span><span class="p">(</span><span class="n">Coords</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
-            <span class="n">d</span> <span class="o">=</span> <span class="n">dotpr</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">x</span><span class="o">-</span><span class="n">P</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
+            <span class="n">d</span> <span class="o">=</span> <span class="n">dotpr</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">x</span><span class="o">-</span><span class="n">P</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
             <span class="n">x</span> <span class="o">-=</span> <span class="n">d</span> <span class="o">*</span> <span class="n">n</span>
         <span class="k">return</span> <span class="n">x</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="Coords.projectOnSphere"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.projectOnSphere">[docs]</a>    <span class="k">def</span> <span class="nf">projectOnSphere</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">radius</span><span class="o">=</span><span class="mf">1.</span><span class="p">,</span><span class="n">center</span><span class="o">=</span><span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">)):</span>
+<div class="viewcode-block" id="Coords.projectOnSphere"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.projectOnSphere">[docs]</a>    <span class="k">def</span> <span class="nf">projectOnSphere</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1.</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">)):</span>
         <span class="sd">&quot;&quot;&quot;Project a :class:`Coords` on a sphere.</span>
 
 <span class="sd">        Creates a central projection of a Coords on a sphere.</span>
@@ -3247,7 +3249,7 @@
         <span class="k">return</span> <span class="n">f</span></div>
 
 
-<div class="viewcode-block" id="Coords.projectOnCylinder"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.projectOnCylinder">[docs]</a>    <span class="k">def</span> <span class="nf">projectOnCylinder</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">radius</span><span class="o">=</span><span class="mf">1.</span><span class="p">,</span><span class="nb">dir</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">center</span><span class="o">=</span><span class="p">[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">]):</span>
+<div class="viewcode-block" id="Coords.projectOnCylinder"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.projectOnCylinder">[docs]</a>    <span class="k">def</span> <span class="nf">projectOnCylinder</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1.</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="p">[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">]):</span>
         <span class="sd">&quot;&quot;&quot;Project the Coords on a cylinder with axis parallel to a global axis.</span>
 
 <span class="sd">        Given a cylinder with axis parallel to a global axis, the points</span>
@@ -3301,7 +3303,7 @@
         <span class="k">return</span> <span class="n">f</span></div>
 
 
-<div class="viewcode-block" id="Coords.projectOnSurface"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.projectOnSurface">[docs]</a>    <span class="k">def</span> <span class="nf">projectOnSurface</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">S</span><span class="p">,</span><span class="nb">dir</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">missing</span><span class="o">=</span><span class="s1">&#39;e&#39;</span><span class="p">,</span><span class="n">return_indices</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="Coords.projectOnSurface"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.projectOnSurface">[docs]</a>    <span class="k">def</span> <span class="nf">projectOnSurface</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">S</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">missing</span><span class="o">=</span><span class="s1">&#39;e&#39;</span><span class="p">,</span> <span class="n">return_indices</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Project a :class:`Coords` on a triangulated surface.</span>
 
 <span class="sd">        The points of the Coords are projected in the specified direction `dir`</span>
@@ -3365,18 +3367,20 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">olist</span>
         <span class="kn">from</span> <span class="nn">pyformex.geomtools</span> <span class="k">import</span> <span class="n">anyPerpendicularVector</span>
-        <span class="k">try</span><span class="p">:</span>
-            <span class="n">missing</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">missing</span><span class="p">)</span>
-        <span class="k">except</span><span class="p">:</span>
-            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">missing</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">missing</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-                <span class="k">if</span> <span class="n">missing</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="s1">&#39;+-&#39;</span><span class="p">:</span>
-                    <span class="n">missing</span> <span class="o">=</span> <span class="s1">&#39;+&#39;</span> <span class="o">+</span> <span class="n">missing</span>
-                <span class="n">missing</span> <span class="o">=</span> <span class="n">missing</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="n">missing</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">missing</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">&#39;e&#39;</span><span class="p">,</span> <span class="s1">&#39;o&#39;</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Invalid value for &#39;missing&#39;&quot;</span><span class="p">)</span>
+        <span class="c1"># try:</span>
+        <span class="c1">#     missing = float(missing)</span>
+        <span class="c1"># except:</span>
+        <span class="c1">#     if isinstance(missing, str) and len(missing) &gt; 0:</span>
+        <span class="c1">#         if missing[0] not in &#39;+-&#39;:</span>
+        <span class="c1">#             missing = &#39;+&#39; + missing</span>
+        <span class="c1">#         missing = missing[:2]</span>
+        <span class="c1">#     else:</span>
+        <span class="c1">#         missing = None</span>
 
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="nb">dir</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
-            <span class="nb">dir</span> <span class="o">=</span> <span class="n">unitVector</span><span class="p">()</span>
+            <span class="nb">dir</span> <span class="o">=</span> <span class="n">unitVector</span><span class="p">(</span><span class="nb">dir</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="nb">dir</span> <span class="o">=</span> <span class="n">asarray</span><span class="p">(</span><span class="nb">dir</span><span class="p">)</span>
         <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
@@ -3385,27 +3389,31 @@
         <span class="n">v1</span> <span class="o">=</span> <span class="n">anyPerpendicularVector</span><span class="p">(</span><span class="nb">dir</span><span class="p">)</span>
         <span class="n">v2</span> <span class="o">=</span> <span class="n">cross</span><span class="p">(</span><span class="nb">dir</span><span class="p">,</span> <span class="n">v1</span><span class="p">)</span>
         <span class="c1"># Create set of cuts with set of planes</span>
-        <span class="n">cuts</span> <span class="o">=</span> <span class="p">[</span> <span class="n">S</span><span class="o">.</span><span class="n">intersectionWithPlane</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="n">v1</span><span class="p">)</span> <span class="k">for</span> <span class="n">xi</span> <span class="ow">in</span> <span class="n">x</span> <span class="p">]</span>
-        <span class="n">nseg</span> <span class="o">=</span> <span class="p">[</span> <span class="n">c</span><span class="o">.</span><span class="n">nelems</span><span class="p">()</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cuts</span> <span class="p">]</span>
+        <span class="n">cuts</span> <span class="o">=</span> <span class="p">[</span><span class="n">S</span><span class="o">.</span><span class="n">intersectionWithPlane</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="n">v1</span><span class="p">)</span> <span class="k">for</span> <span class="n">xi</span> <span class="ow">in</span> <span class="n">x</span><span class="p">]</span>
+        <span class="n">nseg</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span><span class="o">.</span><span class="n">nelems</span><span class="p">()</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cuts</span><span class="p">]</span>
         <span class="c1"># remove the empty intersections</span>
-        <span class="n">cutid</span> <span class="o">=</span> <span class="p">[</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">nseg</span><span class="p">)</span> <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="p">]</span>
+        <span class="n">cutid</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">nseg</span><span class="p">)</span> <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">]</span>
         <span class="n">cuts</span> <span class="o">=</span> <span class="n">olist</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">cuts</span><span class="p">,</span> <span class="n">cutid</span><span class="p">)</span>
 
         <span class="c1"># cut the cuts with second set of planes</span>
-        <span class="n">cuts</span> <span class="o">=</span> <span class="p">[</span> <span class="n">c</span><span class="o">.</span><span class="n">toFormex</span><span class="p">()</span><span class="o">.</span><span class="n">intersectionWithPlane</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="n">v2</span><span class="p">)</span><span class="o">.</span><span class="n">coords</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">xi</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">cuts</span><span class="p">,</span> <span class="n">x</span><span class="p">[</span><span class="n">cutid</span><span class="p">])</span> <span class="p">]</span>
-        <span class="n">npts</span> <span class="o">=</span> <span class="p">[</span> <span class="n">p</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">cuts</span> <span class="p">]</span>
-        <span class="n">okid</span> <span class="o">=</span> <span class="p">[</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">npts</span><span class="p">)</span> <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="p">]</span>
+        <span class="n">cuts</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span><span class="o">.</span><span class="n">toFormex</span><span class="p">()</span><span class="o">.</span><span class="n">intersectionWithPlane</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="n">v2</span><span class="p">)</span><span class="o">.</span><span class="n">coords</span>
+                <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">xi</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">cuts</span><span class="p">,</span> <span class="n">x</span><span class="p">[</span><span class="n">cutid</span><span class="p">])]</span>
+        <span class="n">npts</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">cuts</span><span class="p">]</span>
+        <span class="n">okid</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">npts</span><span class="p">)</span> <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">]</span>
         <span class="c1"># remove the empty intersections</span>
         <span class="n">cutid</span> <span class="o">=</span> <span class="n">olist</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">cutid</span><span class="p">,</span> <span class="n">okid</span><span class="p">)</span>
         <span class="n">cuts</span> <span class="o">=</span> <span class="n">olist</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">cuts</span><span class="p">,</span> <span class="n">okid</span><span class="p">)</span>
 
         <span class="c1"># find the points closest to self</span>
-        <span class="n">cuts</span> <span class="o">=</span> <span class="p">[</span> <span class="n">p</span><span class="o">.</span><span class="n">points</span><span class="p">()[</span><span class="n">p</span><span class="o">.</span><span class="n">closestToPoint</span><span class="p">(</span><span class="n">xi</span><span class="p">)]</span> <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">xi</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">cuts</span><span class="p">,</span> <span class="n">x</span><span class="p">[</span><span class="n">cutid</span><span class="p">])</span> <span class="p">]</span>
+        <span class="n">cuts</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">points</span><span class="p">()[</span><span class="n">p</span><span class="o">.</span><span class="n">closestToPoint</span><span class="p">(</span><span class="n">xi</span><span class="p">)]</span>
+                <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">xi</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">cuts</span><span class="p">,</span> <span class="n">x</span><span class="p">[</span><span class="n">cutid</span><span class="p">])]</span>
         <span class="n">cuts</span> <span class="o">=</span> <span class="n">Coords</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">cuts</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">cuts</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
             <span class="k">if</span> <span class="n">missing</span> <span class="o">==</span> <span class="s1">&#39;e&#39;</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;The projection of some point(s) in the specified direction does not cut the surface&quot;</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="s2">&quot;The projection of some point(s) in the &quot;</span>
+                    <span class="s2">&quot;specified direction does not cut the surface&quot;</span><span class="p">)</span>
             <span class="k">elif</span> <span class="n">missing</span> <span class="o">==</span> <span class="s1">&#39;o&#39;</span><span class="p">:</span>
                 <span class="n">x</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
                 <span class="n">x</span><span class="p">[</span><span class="n">cutid</span><span class="p">]</span> <span class="o">=</span> <span class="n">cuts</span>
@@ -3422,7 +3430,8 @@
 <div class="viewcode-block" id="Coords.isopar"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.isopar">[docs]</a>    <span class="k">def</span> <span class="nf">isopar</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">eltype</span><span class="p">,</span> <span class="n">coords</span><span class="p">,</span> <span class="n">oldcoords</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Perform an isoparametric transformation on a Coords.</span>
 
-<span class="sd">        This creates an isoparametric transformation :class:`plugins.isopar.Isopar` object</span>
+<span class="sd">        This creates an isoparametric transformation</span>
+<span class="sd">        :class:`~plugins.isopar.Isopar` object</span>
 <span class="sd">        and uses it to transform the input Coords. It is equivalent to::</span>
 
 <span class="sd">          Isopar(eltype,coords,oldcoords).transform(self)</span>
@@ -3433,7 +3442,7 @@
         <span class="k">return</span> <span class="n">Isopar</span><span class="p">(</span><span class="n">eltype</span><span class="p">,</span> <span class="n">coords</span><span class="p">,</span> <span class="n">oldcoords</span><span class="p">)</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="Coords.addNoise"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.addNoise">[docs]</a>    <span class="k">def</span> <span class="nf">addNoise</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">rsize</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span><span class="n">asize</span><span class="o">=</span><span class="mf">0.0</span><span class="p">):</span>
+<div class="viewcode-block" id="Coords.addNoise"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.addNoise">[docs]</a>    <span class="k">def</span> <span class="nf">addNoise</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rsize</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">asize</span><span class="o">=</span><span class="mf">0.0</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Add random noise to a Coords.</span>
 
 <span class="sd">        A random amount is added to each individual coordinate of the Coords.</span>
@@ -3465,7 +3474,7 @@
     <span class="c1">#</span>
 
 
-<div class="viewcode-block" id="Coords.replicate"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.replicate">[docs]</a>    <span class="k">def</span> <span class="nf">replicate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="nb">dir</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">step</span><span class="o">=</span><span class="mf">1.</span><span class="p">):</span>
+<div class="viewcode-block" id="Coords.replicate"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.replicate">[docs]</a>    <span class="k">def</span> <span class="nf">replicate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="mf">1.</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Replicate a Coords n times with a fixed translation step.</span>
 
 <span class="sd">        Parameters</span>
@@ -3515,7 +3524,7 @@
         <span class="n">f</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">resize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="p">(</span><span class="n">n</span><span class="p">,)</span><span class="o">+</span><span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">isInt</span><span class="p">(</span><span class="nb">dir</span><span class="p">):</span>
             <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
-                <span class="n">f</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="o">...</span><span class="p">,</span><span class="nb">dir</span><span class="p">]</span> <span class="o">+=</span> <span class="n">i</span><span class="o">*</span><span class="n">step</span>
+                <span class="n">f</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="o">...</span><span class="p">,</span> <span class="nb">dir</span><span class="p">]</span> <span class="o">+=</span> <span class="n">i</span><span class="o">*</span><span class="n">step</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="nb">dir</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="nb">dir</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">step</span> <span class="o">!=</span> <span class="mf">1.</span><span class="p">:</span>
@@ -3547,10 +3556,10 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">ndim</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Can only split arrays with dim &gt;= 2&quot;</span><span class="p">)</span>
-        <span class="k">return</span> <span class="p">[</span> <span class="bp">self</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="p">]</span></div>
+        <span class="k">return</span> <span class="p">[</span><span class="bp">self</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])]</span></div>
 
 
-<div class="viewcode-block" id="Coords.sort"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.sort">[docs]</a>    <span class="k">def</span> <span class="nf">sort</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">order</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)):</span>
+<div class="viewcode-block" id="Coords.sort"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.sort">[docs]</a>    <span class="k">def</span> <span class="nf">sort</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)):</span>
         <span class="sd">&quot;&quot;&quot;Sort points in the specified order of their coordinates.</span>
 
 <span class="sd">        Parameters</span>
@@ -3578,10 +3587,10 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="n">isInt</span><span class="p">(</span><span class="n">order</span><span class="p">):</span>
             <span class="n">order</span> <span class="o">=</span> <span class="p">(</span><span class="n">order</span><span class="p">,)</span>
-        <span class="k">return</span> <span class="n">sortByColumns</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">points</span><span class="p">()[:,</span><span class="n">order</span><span class="p">])</span></div>
+        <span class="k">return</span> <span class="n">sortByColumns</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">points</span><span class="p">()[:,</span> <span class="n">order</span><span class="p">])</span></div>
 
 
-<div class="viewcode-block" id="Coords.boxes"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.boxes">[docs]</a>    <span class="k">def</span> <span class="nf">boxes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">ppb</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">shift</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span><span class="n">minsize</span><span class="o">=</span><span class="mf">1.e-5</span><span class="p">):</span>
+<div class="viewcode-block" id="Coords.boxes"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.boxes">[docs]</a>    <span class="k">def</span> <span class="nf">boxes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ppb</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">shift</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">minsize</span><span class="o">=</span><span class="mf">1.e-5</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Create a grid of equally sized boxes spanning the :class:`Coords`.</span>
 
 <span class="sd">        A regular 3D grid of equally sized boxes is created enclosing all</span>
@@ -3647,7 +3656,7 @@
             <span class="n">nx</span> <span class="o">=</span> <span class="n">ones</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">Int</span><span class="p">)</span>
 
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">nboxes</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">nnod</span> <span class="o">//</span> <span class="n">ppb</span><span class="p">)</span> <span class="c1"># ideal total number of boxes</span>
+            <span class="n">nboxes</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">nnod</span> <span class="o">//</span> <span class="n">ppb</span><span class="p">)</span>  <span class="c1"># ideal total number of boxes</span>
             <span class="n">vol</span> <span class="o">=</span> <span class="n">esz</span><span class="o">.</span><span class="n">prod</span><span class="p">()</span>
             <span class="c1"># avoid error message on the global sz/nx calculation</span>
             <span class="n">errh</span> <span class="o">=</span> <span class="n">seterr</span><span class="p">(</span><span class="nb">all</span><span class="o">=</span><span class="s1">&#39;ignore&#39;</span><span class="p">)</span>
@@ -3665,7 +3674,7 @@
         <span class="k">return</span> <span class="n">ox</span><span class="p">,</span> <span class="n">dx</span><span class="p">,</span> <span class="n">nx</span></div>
 
 
-<div class="viewcode-block" id="Coords.fuse"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.fuse">[docs]</a>    <span class="k">def</span> <span class="nf">fuse</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">ppb</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">shift</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span><span class="n">rtol</span><span class="o">=</span><span class="mf">1.e-5</span><span class="p">,</span><span class="n">atol</span><span class="o">=</span><span class="mf">1.e-8</span><span class="p">,</span><span class="n">repeat</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<div class="viewcode-block" id="Coords.fuse"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.fuse">[docs]</a>    <span class="k">def</span> <span class="nf">fuse</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ppb</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">shift</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1.e-5</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1.e-8</span><span class="p">,</span> <span class="n">repeat</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Find (almost) coinciding points and return a compressed set.</span>
 
 <span class="sd">        This method finds the points that are very close to each other</span>
@@ -3783,7 +3792,7 @@
         <span class="n">ind</span> <span class="o">=</span> <span class="n">floor</span><span class="p">((</span><span class="n">x</span><span class="o">-</span><span class="n">ox</span><span class="p">)</span><span class="o">/</span><span class="n">dx</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">int32</span><span class="p">)</span>
         <span class="c1"># Create unique box numbers in smallest direction first</span>
         <span class="n">o</span> <span class="o">=</span> <span class="n">argsort</span><span class="p">(</span><span class="n">nx</span><span class="p">)</span>
-        <span class="n">val</span> <span class="o">=</span> <span class="p">(</span> <span class="n">ind</span><span class="p">[:,</span> <span class="n">o</span><span class="p">[</span><span class="mi">2</span><span class="p">]]</span> <span class="o">*</span> <span class="n">nx</span><span class="p">[</span><span class="n">o</span><span class="p">[</span><span class="mi">2</span><span class="p">]]</span> <span class="o">+</span> <span class="n">ind</span><span class="p">[:,</span> <span class="n">o</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span> <span class="p">)</span> <span class="o">*</span> <span class="n">nx</span><span class="p">[</span><span class="n">o</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span> <span class="o">+</span> <span class="n">ind</span><span class="p">[:,</span> <span class="n">o</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
+        <span class="n">val</span> <span class="o">=</span> <span class="p">(</span><span class="n">ind</span><span class="p">[:,</span> <span class="n">o</span><span class="p">[</span><span class="mi">2</span><span class="p">]]</span> <span class="o">*</span> <span class="n">nx</span><span class="p">[</span><span class="n">o</span><span class="p">[</span><span class="mi">2</span><span class="p">]]</span> <span class="o">+</span> <span class="n">ind</span><span class="p">[:,</span> <span class="n">o</span><span class="p">[</span><span class="mi">1</span><span class="p">]])</span> <span class="o">*</span> <span class="n">nx</span><span class="p">[</span><span class="n">o</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span> <span class="o">+</span> <span class="n">ind</span><span class="p">[:,</span> <span class="n">o</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
         <span class="c1"># sort according to box number</span>
         <span class="n">srt</span> <span class="o">=</span> <span class="n">argsort</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
         <span class="c1"># rearrange the data according to the sort order</span>
@@ -3805,7 +3814,7 @@
         <span class="k">return</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]))</span></div>
 
 
-<div class="viewcode-block" id="Coords.unique"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.unique">[docs]</a>    <span class="k">def</span> <span class="nf">unique</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+<div class="viewcode-block" id="Coords.unique"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.unique">[docs]</a>    <span class="k">def</span> <span class="nf">unique</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Returns the unique points after fusing.</span>
 
 <span class="sd">        This is just like :meth:`fuse` and takes the same arguments,</span>
@@ -3814,7 +3823,7 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">fuse</span><span class="p">(</span><span class="o">**</span><span class="n">kargs</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span></div>
 
 
-<div class="viewcode-block" id="Coords.adjust"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.adjust">[docs]</a>    <span class="k">def</span> <span class="nf">adjust</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+<div class="viewcode-block" id="Coords.adjust"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.adjust">[docs]</a>    <span class="k">def</span> <span class="nf">adjust</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Find (almost) identical nodes and adjust them to be identical.</span>
 
 <span class="sd">        This is like the :meth:`fuse` operation, but it does not fuse the</span>
@@ -3838,11 +3847,11 @@
 <span class="sd">         [ 1.1 1.  0. ]]</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">coords</span><span class="p">,</span><span class="n">index</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fuse</span><span class="p">(</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+        <span class="n">coords</span><span class="p">,</span> <span class="n">index</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fuse</span><span class="p">(</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">coords</span><span class="p">[</span><span class="n">index</span><span class="p">]</span></div>
 
 
-<div class="viewcode-block" id="Coords.match"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.match">[docs]</a>    <span class="k">def</span> <span class="nf">match</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">coords</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+<div class="viewcode-block" id="Coords.match"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.match">[docs]</a>    <span class="k">def</span> <span class="nf">match</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">coords</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Match points in another :class:`Coords` object.</span>
 
 <span class="sd">        Find the points from another Coords object that coincide with</span>
@@ -3892,7 +3901,7 @@
 
     <span class="c1"># TODO: This is incorrect: doubles in self are not reported</span>
     <span class="c1"># It is documented, but should we fix it or remove this method??</span>
-<div class="viewcode-block" id="Coords.hasMatch"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.hasMatch">[docs]</a>    <span class="k">def</span> <span class="nf">hasMatch</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">coords</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+<div class="viewcode-block" id="Coords.hasMatch"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.hasMatch">[docs]</a>    <span class="k">def</span> <span class="nf">hasMatch</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">coords</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Find out which points are also in another Coords object.</span>
 
 <span class="sd">        Find the points from self that coincide with (or are very close to)</span>
@@ -3932,7 +3941,7 @@
 <span class="sd">        [0 1]</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">matches</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+        <span class="n">matches</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">unique</span><span class="p">(</span><span class="n">matches</span><span class="p">[</span><span class="n">matches</span><span class="o">&gt;-</span><span class="mi">1</span><span class="p">])</span></div>
 
 
@@ -3977,7 +3986,7 @@
 
 
 <div class="viewcode-block" id="Coords.concatenate"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.concatenate">[docs]</a>    <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">concatenate</span><span class="p">(</span><span class="n">clas</span><span class="p">,</span><span class="n">L</span><span class="p">,</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">concatenate</span><span class="p">(</span><span class="n">clas</span><span class="p">,</span> <span class="n">L</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Concatenate a list of :class:`Coords` objects.</span>
 
 <span class="sd">        Class method to concatenate a list of Coords along the given axis.</span>
@@ -4044,14 +4053,14 @@
         <span class="n">L2</span> <span class="o">=</span> <span class="n">atleast_2d</span><span class="p">(</span><span class="o">*</span><span class="n">L</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">L2</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="nb">max</span><span class="p">([</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">L2</span><span class="p">])</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">Coords</span><span class="p">()</span>
-        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">L</span><span class="p">)</span><span class="o">==</span><span class="mi">1</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">L</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">L2</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">Coords</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">concatenate</span><span class="p">(</span><span class="n">L2</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">))</span></div>
 
 
 <div class="viewcode-block" id="Coords.fromstring"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.fromstring">[docs]</a>    <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">fromstring</span><span class="p">(</span><span class="n">clas</span><span class="p">,</span><span class="n">s</span><span class="p">,</span><span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">,</span><span class="n">ndim</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span><span class="n">count</span><span class="o">=-</span><span class="mi">1</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">fromstring</span><span class="p">(</span><span class="n">clas</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">,</span> <span class="n">ndim</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">count</span><span class="o">=-</span><span class="mi">1</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Create a :class:`Coords` object with data from a string.</span>
 
 <span class="sd">        This uses :func:`numpy.fromstring` to read coordinates from a</span>
@@ -4103,15 +4112,17 @@
 
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">x</span> <span class="o">=</span> <span class="n">fromstring</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">Float</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="n">sep</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="n">count</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">count</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">x</span><span class="o">.</span><span class="n">size</span> <span class="o">!=</span> <span class="n">count</span> <span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Number of coordinates read: </span><span class="si">%s</span><span class="s2">, expected </span><span class="si">%s</span><span class="s2">!&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">count</span><span class="p">))</span>
-        <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">size</span> <span class="o">%</span> <span class="n">ndim</span> <span class="o">!=</span> <span class="mi">0</span> <span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Number of coordinates read: </span><span class="si">%s</span><span class="s2">, expected a multiple of </span><span class="si">%s</span><span class="s2">!&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">ndim</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">count</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">x</span><span class="o">.</span><span class="n">size</span> <span class="o">!=</span> <span class="n">count</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Number of coordinates read: </span><span class="si">%s</span><span class="s2">, &quot;</span>
+                             <span class="s2">&quot;expected </span><span class="si">%s</span><span class="s2">!&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">count</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">size</span> <span class="o">%</span> <span class="n">ndim</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Number of coordinates read: </span><span class="si">%s</span><span class="s2">, &quot;</span>
+                             <span class="s2">&quot;expected a multiple of </span><span class="si">%s</span><span class="s2">!&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">ndim</span><span class="p">))</span>
         <span class="k">return</span> <span class="n">Coords</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">ndim</span><span class="p">))</span></div>
 
 
 <div class="viewcode-block" id="Coords.fromfile"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.fromfile">[docs]</a>    <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">fromfile</span><span class="p">(</span><span class="n">clas</span><span class="p">,</span><span class="n">fil</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">fromfile</span><span class="p">(</span><span class="n">clas</span><span class="p">,</span> <span class="n">fil</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Read a :class:`Coords` from file.</span>
 
 <span class="sd">        This uses :func:`numpy.fromfile` to read coordinates from a file</span>
@@ -4142,9 +4153,10 @@
 <span class="sd">        numpy.tofile: write an array to file</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">x</span> <span class="o">=</span> <span class="n">fromfile</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span><span class="n">dtype</span><span class="o">=</span><span class="n">Float</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">size</span> <span class="o">%</span> <span class="mi">3</span> <span class="o">!=</span> <span class="mi">0</span> <span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Number of coordinates read: </span><span class="si">%s</span><span class="s2">, should be multiple of 3!&quot;</span> <span class="o">%</span> <span class="n">x</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">fromfile</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">Float</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">size</span> <span class="o">%</span> <span class="mi">3</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Number of coordinates read: </span><span class="si">%s</span><span class="s2">, &quot;</span>
+                             <span class="s2">&quot;should be multiple of 3!&quot;</span> <span class="o">%</span> <span class="n">x</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">Coords</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span></div>
 
 
@@ -4159,16 +4171,12 @@
 <span class="sd">        ----------</span>
 <span class="sd">        X: Coords object</span>
 <span class="sd">            A Coords object with same shape as `self`.</span>
-<span class="sd">        div: int or list of floats</span>
-<span class="sd">            The list of parameter values for which to compute the</span>
+<span class="sd">        div: :term:`seed`</span>
+<span class="sd">            This parameter is sent through the :func:`arraytools.smartSeed`</span>
+<span class="sd">            to generate a list of parameter values for which to compute the</span>
 <span class="sd">            interpolation. Usually, they are in the range 0.0 (self)</span>
 <span class="sd">            to 1.0 (X). Values outside the range can be used however</span>
 <span class="sd">            and result in linear extrapolations.</span>
-
-<span class="sd">            If an int is provided, a list with ``(div+1)`` parameter</span>
-<span class="sd">            values is used, obtained by dividing the interval [0..1] into</span>
-<span class="sd">            `div` equal segments. This ``F.interpolate(G,n)`` is equivalent with</span>
-<span class="sd">            ``F.interpolate(G,arange(0,n+1)/float(n))``.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -4185,23 +4193,29 @@
 <span class="sd">        &gt;&gt;&gt; Y = Coords([1])</span>
 <span class="sd">        &gt;&gt;&gt; X.interpolate(Y,4)</span>
 <span class="sd">        Coords([[ 0.  ,  0.  ,  0.  ],</span>
-<span class="sd">               [ 0.25,  0.  ,  0.  ],</span>
-<span class="sd">               [ 0.5 ,  0.  ,  0.  ],</span>
-<span class="sd">               [ 0.75,  0.  ,  0.  ],</span>
-<span class="sd">               [ 1.  ,  0.  ,  0.  ]])</span>
+<span class="sd">                [ 0.25,  0.  ,  0.  ],</span>
+<span class="sd">                [ 0.5 ,  0.  ,  0.  ],</span>
+<span class="sd">                [ 0.75,  0.  ,  0.  ],</span>
+<span class="sd">                [ 1.  ,  0.  ,  0.  ]])</span>
 <span class="sd">        &gt;&gt;&gt; X.interpolate(Y,[-0.1, 0.5, 1.25])</span>
 <span class="sd">        Coords([[-0.1 ,  0.  ,  0.  ],</span>
 <span class="sd">                [ 0.5 ,  0.  ,  0.  ],</span>
 <span class="sd">                [ 1.25,  0.  ,  0.  ]])</span>
+<span class="sd">        &gt;&gt;&gt; X.interpolate(Y,(4,0.3,0.2))</span>
+<span class="sd">        Coords([[ 0.  ,  0.  ,  0.  ],</span>
+<span class="sd">                [ 0.21,  0.  ,  0.  ],</span>
+<span class="sd">                [ 0.47,  0.  ,  0.  ],</span>
+<span class="sd">                [ 0.75,  0.  ,  0.  ],</span>
+<span class="sd">                [ 1.  ,  0.  ,  0.  ]])</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;`X` should have same shape as `self`&quot;</span><span class="p">)</span>
-        <span class="n">div</span> <span class="o">=</span> <span class="n">unitDivisor</span><span class="p">(</span><span class="n">div</span><span class="p">)</span>
+        <span class="n">div</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">smartSeed</span><span class="p">(</span><span class="n">div</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span> <span class="o">+</span> <span class="n">outer</span><span class="p">(</span><span class="n">div</span><span class="p">,</span> <span class="n">X</span><span class="o">-</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="o">-</span><span class="mi">1</span><span class="p">,)</span><span class="o">+</span><span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="Coords.convexHull"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.convexHull">[docs]</a>    <span class="k">def</span> <span class="nf">convexHull</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="nb">dir</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">return_mesh</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="Coords.convexHull"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.convexHull">[docs]</a>    <span class="k">def</span> <span class="nf">convexHull</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">return_mesh</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the 2D or 3D convex hull of a :class:`Coords`.</span>
 
 <span class="sd">        Parameters</span>
@@ -4246,18 +4260,18 @@
         <span class="k">if</span> <span class="nb">dir</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">isInt</span><span class="p">(</span><span class="nb">dir</span><span class="p">):</span>
             <span class="n">ind</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
             <span class="n">ind</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="nb">dir</span><span class="p">)</span>
-            <span class="n">points</span> <span class="o">=</span> <span class="n">points</span><span class="p">[:,</span><span class="n">ind</span><span class="p">]</span>
+            <span class="n">points</span> <span class="o">=</span> <span class="n">points</span><span class="p">[:,</span> <span class="n">ind</span><span class="p">]</span>
         <span class="n">hull</span> <span class="o">=</span> <span class="n">scipy_itf</span><span class="o">.</span><span class="n">convexHull</span><span class="p">(</span><span class="n">points</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">return_mesh</span><span class="p">:</span>
             <span class="kn">from</span> <span class="nn">pyformex.mesh</span> <span class="k">import</span> <span class="n">Mesh</span>
-            <span class="n">hull</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">points</span><span class="p">(),</span><span class="n">hull</span><span class="p">)</span><span class="o">.</span><span class="n">compact</span><span class="p">()</span>
+            <span class="n">hull</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">points</span><span class="p">(),</span> <span class="n">hull</span><span class="p">)</span><span class="o">.</span><span class="n">compact</span><span class="p">()</span>
             <span class="k">if</span> <span class="nb">dir</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">isInt</span><span class="p">(</span><span class="nb">dir</span><span class="p">):</span>
-                <span class="n">hull</span><span class="o">.</span><span class="n">coords</span><span class="p">[:,</span><span class="nb">dir</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
+                <span class="n">hull</span><span class="o">.</span><span class="n">coords</span><span class="p">[:,</span> <span class="nb">dir</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
 
         <span class="k">return</span> <span class="n">hull</span></div>
 
 
-    <span class="k">def</span> <span class="nf">actor</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">actor</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;This allows a Coords object to be drawn as Geometry&quot;&quot;&quot;</span>
 
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">npoints</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
@@ -4275,8 +4289,8 @@
 
     <span class="c1"># deprecated but kept for compatibility</span>
 
-    <span class="k">def</span> <span class="nf">bump1</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="nb">dir</span><span class="p">,</span><span class="n">a</span><span class="p">,</span><span class="n">func</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">dist</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">bump</span><span class="p">(</span><span class="nb">dir</span><span class="p">,</span><span class="n">a</span><span class="p">,</span><span class="n">func</span><span class="p">,</span><span class="n">dist</span><span class="o">=</span><span class="n">dist</span><span class="p">)</span></div>
+    <span class="k">def</span> <span class="nf">bump1</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">dir</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">func</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dist</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">bump</span><span class="p">(</span><span class="nb">dir</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">func</span><span class="p">,</span> <span class="n">dist</span><span class="o">=</span><span class="n">dist</span><span class="p">)</span></div>
 
 
 <span class="c1">###########################################################################</span>
@@ -4284,7 +4298,6 @@
 <span class="c1">##   functions</span>
 <span class="c1">##</span>
 <span class="c1">#########################</span>
-<span class="c1">#</span>
 
 <div class="viewcode-block" id="otherAxes"><a class="viewcode-back" href="../ref/coords.html#coords.otherAxes">[docs]</a><span class="k">def</span> <span class="nf">otherAxes</span><span class="p">(</span><span class="n">i</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Return all global axes except the specified one</span>
@@ -4301,11 +4314,11 @@
 <span class="sd">        that (i,j,k) is a right-handed coordinate system.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">return</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
     <span class="k">elif</span> <span class="n">i</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
-        <span class="k">return</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
     <span class="k">elif</span> <span class="n">i</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
-        <span class="k">return</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Invalid axis number&quot;</span><span class="p">)</span></div>
 
@@ -4348,13 +4361,13 @@
 <span class="sd">            [ 2.,  1.,  0.]])</span>
 
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">objects</span><span class="p">,(</span><span class="nb">list</span><span class="p">,</span><span class="nb">tuple</span><span class="p">)):</span>
-        <span class="n">objects</span> <span class="o">=</span> <span class="p">[</span> <span class="n">objects</span> <span class="p">]</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">objects</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)):</span>
+        <span class="n">objects</span> <span class="o">=</span> <span class="p">[</span><span class="n">objects</span><span class="p">]</span>
     <span class="n">bboxes</span> <span class="o">=</span> <span class="p">[</span><span class="n">f</span><span class="o">.</span><span class="n">bbox</span><span class="p">()</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">objects</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="s1">&#39;bbox&#39;</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">isnan</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">bbox</span><span class="p">())</span><span class="o">.</span><span class="n">any</span><span class="p">()]</span>
     <span class="n">bboxes</span> <span class="o">=</span> <span class="p">[</span><span class="n">bb</span> <span class="k">for</span> <span class="n">bb</span> <span class="ow">in</span> <span class="n">bboxes</span> <span class="k">if</span> <span class="n">bb</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">]</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">bboxes</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
         <span class="n">o</span> <span class="o">=</span> <span class="n">origin</span><span class="p">()</span>
-        <span class="n">bboxes</span> <span class="o">=</span> <span class="p">[</span> <span class="p">[</span><span class="n">o</span><span class="p">,</span> <span class="n">o</span><span class="p">]</span> <span class="p">]</span>
+        <span class="n">bboxes</span> <span class="o">=</span> <span class="p">[[</span><span class="n">o</span><span class="p">,</span> <span class="n">o</span><span class="p">]]</span>
     <span class="k">return</span> <span class="n">Coords</span><span class="p">(</span><span class="n">concatenate</span><span class="p">(</span><span class="n">bboxes</span><span class="p">))</span><span class="o">.</span><span class="n">bbox</span><span class="p">()</span></div>
 
 
@@ -4433,7 +4446,7 @@
     <span class="k">return</span> <span class="n">Coords</span><span class="p">(</span><span class="n">zeros</span><span class="p">((</span><span class="mi">3</span><span class="p">)))</span></div>
 
 
-<div class="viewcode-block" id="pattern"><a class="viewcode-back" href="../ref/coords.html#coords.pattern">[docs]</a><span class="k">def</span> <span class="nf">pattern</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="n">aslist</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="pattern"><a class="viewcode-back" href="../ref/coords.html#coords.pattern">[docs]</a><span class="k">def</span> <span class="nf">pattern</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">aslist</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Generate a sequence of points on a regular grid.</span>
 
 <span class="sd">    This function creates a sequence of points that are on a regular grid</span>
@@ -4561,7 +4574,7 @@
     <span class="k">return</span> <span class="n">l</span></div>
 
 
-<div class="viewcode-block" id="xpattern"><a class="viewcode-back" href="../ref/coords.html#coords.xpattern">[docs]</a><span class="k">def</span> <span class="nf">xpattern</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="n">nplex</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+<div class="viewcode-block" id="xpattern"><a class="viewcode-back" href="../ref/coords.html#coords.xpattern">[docs]</a><span class="k">def</span> <span class="nf">xpattern</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">nplex</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Create a Coords object from a string pattern.</span>
 
 <span class="sd">    Create a sequence of points using :func:`pattern`, and groups the</span>
@@ -4605,7 +4618,7 @@
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Could not reshape points list to plexitude </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">nplex</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="align"><a class="viewcode-back" href="../ref/coords.html#coords.align">[docs]</a><span class="k">def</span> <span class="nf">align</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="n">align</span><span class="p">,</span><span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">)):</span>
+<div class="viewcode-block" id="align"><a class="viewcode-back" href="../ref/coords.html#coords.align">[docs]</a><span class="k">def</span> <span class="nf">align</span><span class="p">(</span><span class="n">L</span><span class="p">,</span> <span class="n">align</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">)):</span>
     <span class="sd">&quot;&quot;&quot;Align a list of geometrical objects.</span>
 
 <span class="sd">    Parameters</span>
@@ -4661,7 +4674,7 @@
     <span class="k">return</span> <span class="n">r</span></div>
 
 
-<span class="c1">### End</span>
+<span class="c1"># End</span>
 </pre></div>
 
           </div>
@@ -4679,7 +4692,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -4687,7 +4700,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Apr 19, 2019.
+      Last updated on Jun 17, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

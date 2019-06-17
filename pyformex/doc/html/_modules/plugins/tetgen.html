@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>plugins.tetgen &#8212; pyFormex 1.0.6-r1 documentation</title>
+    <title>plugins.tetgen &#8212; pyFormex 1.0.7 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,12 +97,12 @@
   <h1>Source code for plugins.tetgen</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 1.0.6  (Tue Mar 19 11:06:48 CET 2019)</span>
+<span class="c1">##  This file is part of pyFormex 1.0.7  (Mon Jun 17 12:20:39 CEST 2019)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
 <span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
-<span class="c1">##  Copyright 2004-2018 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Copyright 2004-2019 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
 <span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
 <span class="c1">##</span>
 <span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
@@ -281,7 +281,7 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">nc</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s1">&#39;#&#39;</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">nc</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="n">line</span> <span class="o">=</span> <span class="n">line</span><span class="p">[:</span><span class="n">nc</span><span class="p">]</span> <span class="c1"># strip comments</span>
+        <span class="n">line</span> <span class="o">=</span> <span class="n">line</span><span class="p">[:</span><span class="n">nc</span><span class="p">]</span>  <span class="c1"># strip comments</span>
     <span class="k">return</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>  <span class="c1"># strips blanks and end of line</span></div>
 
 
@@ -433,7 +433,7 @@
     <span class="k">return</span> <span class="n">elems</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">:]</span></div>
 
 
-<div class="viewcode-block" id="writeNodes"><a class="viewcode-back" href="../../ref/plugins.tetgen.html#plugins.tetgen.writeNodes">[docs]</a><span class="k">def</span> <span class="nf">writeNodes</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span><span class="n">coords</span><span class="p">,</span><span class="n">offset</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+<div class="viewcode-block" id="writeNodes"><a class="viewcode-back" href="../../ref/plugins.tetgen.html#plugins.tetgen.writeNodes">[docs]</a><span class="k">def</span> <span class="nf">writeNodes</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">coords</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Write a tetgen .node file&quot;&quot;&quot;</span>
     <span class="n">coords</span> <span class="o">=</span> <span class="n">asarray</span><span class="p">(</span><span class="n">coords</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
     <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fil</span><span class="p">:</span>
@@ -441,7 +441,7 @@
         <span class="n">writeIData</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span> <span class="n">fil</span><span class="p">,</span> <span class="s2">&quot;</span><span class="si">%f</span><span class="s2"> &quot;</span><span class="p">,</span> <span class="n">ind</span><span class="o">=</span><span class="n">offset</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="writeSmesh"><a class="viewcode-back" href="../../ref/plugins.tetgen.html#plugins.tetgen.writeSmesh">[docs]</a><span class="k">def</span> <span class="nf">writeSmesh</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span><span class="n">facets</span><span class="p">,</span><span class="n">coords</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">holes</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">regions</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="writeSmesh"><a class="viewcode-back" href="../../ref/plugins.tetgen.html#plugins.tetgen.writeSmesh">[docs]</a><span class="k">def</span> <span class="nf">writeSmesh</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">facets</span><span class="p">,</span> <span class="n">coords</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">holes</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">regions</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Write a tetgen .smesh file.</span>
 
 <span class="sd">    Currently it only writes the facets of a triangular surface mesh.</span>
@@ -466,7 +466,7 @@
         <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;# Generated by pyFormex</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="writeTmesh"><a class="viewcode-back" href="../../ref/plugins.tetgen.html#plugins.tetgen.writeTmesh">[docs]</a><span class="k">def</span> <span class="nf">writeTmesh</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span><span class="n">elems</span><span class="p">,</span><span class="n">offset</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+<div class="viewcode-block" id="writeTmesh"><a class="viewcode-back" href="../../ref/plugins.tetgen.html#plugins.tetgen.writeTmesh">[docs]</a><span class="k">def</span> <span class="nf">writeTmesh</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">elems</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Write a tetgen .ele file.</span>
 
 <span class="sd">    Writes elements of a tet4 mesh.</span>
@@ -511,7 +511,7 @@
     <span class="n">writeTmesh</span><span class="p">(</span><span class="n">fn</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s1">&#39;.ele&#39;</span><span class="p">),</span> <span class="n">elems</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="runTetgen"><a class="viewcode-back" href="../../ref/plugins.tetgen.html#plugins.tetgen.runTetgen">[docs]</a><span class="k">def</span> <span class="nf">runTetgen</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span><span class="n">options</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">):</span>
+<div class="viewcode-block" id="runTetgen"><a class="viewcode-back" href="../../ref/plugins.tetgen.html#plugins.tetgen.runTetgen">[docs]</a><span class="k">def</span> <span class="nf">runTetgen</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Run tetgen mesher on the specified file.</span>
 
 <span class="sd">    The input file is a closed triangulated surface.</span>
@@ -562,7 +562,7 @@
     <span class="k">if</span> <span class="n">ext</span> <span class="o">==</span> <span class="s1">&#39;.node&#39;</span><span class="p">:</span>
         <span class="n">nodes</span> <span class="o">=</span> <span class="n">readNodeFile</span><span class="p">(</span><span class="n">fn</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
         <span class="n">res</span><span class="p">[</span><span class="s1">&#39;tetgen&#39;</span><span class="o">+</span><span class="n">ext</span><span class="p">]</span> <span class="o">=</span> <span class="n">nodes</span>
-    <span class="k">elif</span> <span class="n">ext</span> <span class="ow">in</span> <span class="p">[</span> <span class="s1">&#39;.ele&#39;</span><span class="p">,</span> <span class="s1">&#39;.face&#39;</span> <span class="p">]:</span>
+    <span class="k">elif</span> <span class="n">ext</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;.ele&#39;</span><span class="p">,</span> <span class="s1">&#39;.face&#39;</span><span class="p">]:</span>
         <span class="n">nodes</span><span class="p">,</span> <span class="n">nodenrs</span> <span class="o">=</span> <span class="n">readNodeFile</span><span class="p">(</span><span class="n">fn</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s1">&#39;.node&#39;</span><span class="p">))[:</span><span class="mi">2</span><span class="p">]</span>
         <span class="k">if</span> <span class="n">ext</span> <span class="o">==</span> <span class="s1">&#39;.ele&#39;</span><span class="p">:</span>
             <span class="n">elems</span> <span class="o">=</span> <span class="n">readEleFile</span><span class="p">(</span><span class="n">fn</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
@@ -575,12 +575,12 @@
 
     <span class="k">elif</span> <span class="n">ext</span> <span class="o">==</span> <span class="s1">&#39;.smesh&#39;</span><span class="p">:</span>
         <span class="n">nodes</span><span class="p">,</span> <span class="n">elems</span> <span class="o">=</span> <span class="n">readSmeshFile</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
-        <span class="n">ML</span> <span class="o">=</span> <span class="p">[</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="n">elems</span><span class="p">[</span><span class="n">e</span><span class="p">])</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">elems</span> <span class="p">]</span>
+        <span class="n">ML</span> <span class="o">=</span> <span class="p">[</span><span class="n">Mesh</span><span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="n">elems</span><span class="p">[</span><span class="n">e</span><span class="p">])</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">elems</span><span class="p">]</span>
         <span class="n">res</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">([(</span><span class="s1">&#39;Mesh-</span><span class="si">%s</span><span class="s1">&#39;</span><span class="o">%</span><span class="n">M</span><span class="o">.</span><span class="n">nplex</span><span class="p">(),</span> <span class="n">M</span><span class="p">)</span> <span class="k">for</span> <span class="n">M</span> <span class="ow">in</span> <span class="n">ML</span><span class="p">])</span>
 
     <span class="k">elif</span> <span class="n">ext</span> <span class="o">==</span> <span class="s1">&#39;.poly&#39;</span><span class="p">:</span>
         <span class="n">nodes</span><span class="p">,</span> <span class="n">elems</span> <span class="o">=</span> <span class="n">readPolyFile</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
-        <span class="n">ML</span> <span class="o">=</span> <span class="p">[</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="n">elems</span><span class="p">[</span><span class="n">e</span><span class="p">])</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">elems</span> <span class="p">]</span>
+        <span class="n">ML</span> <span class="o">=</span> <span class="p">[</span><span class="n">Mesh</span><span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="n">elems</span><span class="p">[</span><span class="n">e</span><span class="p">])</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">elems</span><span class="p">]</span>
         <span class="n">res</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">([(</span><span class="s1">&#39;Mesh-</span><span class="si">%s</span><span class="s1">&#39;</span><span class="o">%</span><span class="n">M</span><span class="o">.</span><span class="n">nplex</span><span class="p">(),</span> <span class="n">M</span><span class="p">)</span> <span class="k">for</span> <span class="n">M</span> <span class="ow">in</span> <span class="n">ML</span><span class="p">])</span>
 
     <span class="k">return</span> <span class="n">res</span></div>
@@ -631,7 +631,7 @@
 <span class="c1">#################################################################</span>
 <span class="c1">## Extra TriSurface Methods ##</span>
 
-<div class="viewcode-block" id="checkSelfIntersectionsWithTetgen"><a class="viewcode-back" href="../../ref/plugins.tetgen.html#plugins.tetgen.checkSelfIntersectionsWithTetgen">[docs]</a><span class="k">def</span> <span class="nf">checkSelfIntersectionsWithTetgen</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="checkSelfIntersectionsWithTetgen"><a class="viewcode-back" href="../../ref/plugins.tetgen.html#plugins.tetgen.checkSelfIntersectionsWithTetgen">[docs]</a><span class="k">def</span> <span class="nf">checkSelfIntersectionsWithTetgen</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;check self intersections using tetgen</span>
 
 <span class="sd">    Returns pairs of intersecting triangles</span>
@@ -640,13 +640,13 @@
         <span class="n">fn</span> <span class="o">=</span> <span class="n">tmpdir</span> <span class="o">/</span> <span class="s1">&#39;surface&#39;</span>
         <span class="n">writeSurface</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">)</span>
         <span class="n">options</span> <span class="o">=</span> <span class="s1">&#39;-V&#39;</span> <span class="k">if</span> <span class="n">verbose</span> <span class="k">else</span> <span class="s1">&#39;&#39;</span>
-        <span class="n">cmd</span> <span class="o">=</span> <span class="s2">&quot;tetgen -d </span><span class="si">%s</span><span class="s2"> </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">options</span><span class="p">,</span><span class="n">fn</span><span class="p">)</span>
+        <span class="n">cmd</span> <span class="o">=</span> <span class="s2">&quot;tetgen -d </span><span class="si">%s</span><span class="s2"> </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">options</span><span class="p">,</span> <span class="n">fn</span><span class="p">)</span>
         <span class="n">P</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="n">cmd</span><span class="p">)</span>
         <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">out</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">asarray</span><span class="p">(</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">l</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39; &#39;</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">P</span><span class="o">.</span><span class="n">out</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;acet #&#39;</span><span class="p">)[</span><span class="mi">1</span><span class="p">:]])</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span></div>
+        <span class="k">return</span> <span class="n">asarray</span><span class="p">([</span><span class="nb">int</span><span class="p">(</span><span class="n">l</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39; &#39;</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">P</span><span class="o">.</span><span class="n">out</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;acet #&#39;</span><span class="p">)[</span><span class="mi">1</span><span class="p">:]])</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span></div>
 
 
-<div class="viewcode-block" id="tetMesh"><a class="viewcode-back" href="../../ref/plugins.tetgen.html#plugins.tetgen.tetMesh">[docs]</a><span class="k">def</span> <span class="nf">tetMesh</span><span class="p">(</span><span class="n">surfacefile</span><span class="p">,</span><span class="n">quality</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span><span class="n">volume</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">outputdir</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="tetMesh"><a class="viewcode-back" href="../../ref/plugins.tetgen.html#plugins.tetgen.tetMesh">[docs]</a><span class="k">def</span> <span class="nf">tetMesh</span><span class="p">(</span><span class="n">surfacefile</span><span class="p">,</span> <span class="n">quality</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">volume</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">outputdir</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Create a tetrahedral mesh inside a surface</span>
 
 <span class="sd">    This uses the external program &#39;tetgen&#39; to create a tetrahedral mesh</span>
@@ -724,7 +724,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -732,7 +732,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Apr 19, 2019.
+      Last updated on Jun 17, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

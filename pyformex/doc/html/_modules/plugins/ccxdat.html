@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>plugins.ccxdat &#8212; pyFormex 1.0.6-r1 documentation</title>
+    <title>plugins.ccxdat &#8212; pyFormex 1.0.7 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,12 +97,12 @@
   <h1>Source code for plugins.ccxdat</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 1.0.6  (Tue Mar 19 11:06:48 CET 2019)</span>
+<span class="c1">##  This file is part of pyFormex 1.0.7  (Mon Jun 17 12:20:39 CEST 2019)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
 <span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
-<span class="c1">##  Copyright 2004-2018 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Copyright 2004-2019 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
 <span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
 <span class="c1">##</span>
 <span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
@@ -230,7 +230,7 @@
             <span class="n">stress</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s1">&#39;stres&#39;</span><span class="p">]</span>
             <span class="c1"># CALCULIX HAS NO 2D: keep only half of GP&#39;s</span>
             <span class="n">ngp</span> <span class="o">=</span> <span class="n">stress</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">//</span><span class="mi">2</span>
-            <span class="n">stress</span> <span class="o">=</span> <span class="n">stress</span><span class="p">[:,</span> <span class="p">:</span><span class="n">ngp</span><span class="p">,:]</span>
+            <span class="n">stress</span> <span class="o">=</span> <span class="n">stress</span><span class="p">[:,</span> <span class="p">:</span><span class="n">ngp</span><span class="p">,</span> <span class="p">:]</span>
             <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Reduced stresses: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="nb">str</span><span class="p">(</span><span class="n">stress</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span>
             <span class="n">mesh</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">DB</span><span class="o">.</span><span class="n">nodes</span><span class="p">,</span> <span class="n">DB</span><span class="o">.</span><span class="n">elems</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;quad4&#39;</span><span class="p">)</span>
             <span class="n">gprule</span> <span class="o">=</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
@@ -251,9 +251,9 @@
     <span class="kn">from</span> <span class="nn">pyformex.plugins</span> <span class="k">import</span> <span class="n">calpy_itf</span>
     <span class="n">calpy_itf</span><span class="o">.</span><span class="n">check</span><span class="p">()</span>
 
-    <span class="n">gprule</span> <span class="o">=</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="c1"># integration rule: minimum (1,1),  maximum (5,5)</span>
+    <span class="n">gprule</span> <span class="o">=</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>  <span class="c1"># integration rule: minimum (1,1),  maximum (5,5)</span>
     <span class="n">Q</span> <span class="o">=</span> <span class="n">calpy_itf</span><span class="o">.</span><span class="n">QuadInterpolator</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">nelems</span><span class="p">(),</span> <span class="n">M</span><span class="o">.</span><span class="n">nplex</span><span class="p">(),</span> <span class="n">gprule</span><span class="p">)</span>
-    <span class="n">ngp</span> <span class="o">=</span> <span class="n">prod</span><span class="p">(</span><span class="n">gprule</span><span class="p">)</span> <span class="c1"># number of datapoints per element</span>
+    <span class="n">ngp</span> <span class="o">=</span> <span class="n">prod</span><span class="p">(</span><span class="n">gprule</span><span class="p">)</span>  <span class="c1"># number of datapoints per element</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Number of data points per element: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">ngp</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Original element data: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="nb">str</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span>
     <span class="c1"># compute the data at the nodes, per element</span>
@@ -284,7 +284,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -292,7 +292,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Apr 19, 2019.
+      Last updated on Jun 17, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

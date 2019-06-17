@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>11. connectivity — A class and functions for handling nodal connectivity. &#8212; pyFormex 1.0.6-r1 documentation</title>
+    <title>11. connectivity — A class and functions for handling nodal connectivity. &#8212; pyFormex 1.0.7 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -43,7 +43,7 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="12. elements — Definition of elements." href="elements.html" />
+    <link rel="next" title="12. elements — Definition of elements for the Mesh model" href="elements.html" />
     <link rel="prev" title="10. geometry — A generic interface to the Coords transformation methods" href="geometry.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
@@ -66,12 +66,12 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="elements.html" title="12. elements — Definition of elements."
+          <a href="elements.html" title="12. elements — Definition of elements for the Mesh model"
              accesskey="N">next</a> |</li>
         <li class="right" >
           <a href="geometry.html" title="10. geometry — A generic interface to the Coords transformation methods"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -81,21 +81,12 @@
 <!-- PYFORMEX_SIDEBAR_LOGO -->
 <!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
 
-  <h3><a href="../index.html">Table of Contents</a></h3>
-  <ul>
-<li><a class="reference internal" href="#">11. <code class="docutils literal notranslate"><span class="pre">connectivity</span></code> — A class and functions for handling nodal connectivity.</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-connectivity">11.1. Classes defined in module connectivity</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-connectivity">11.2. Functions defined in module connectivity</a></li>
-</ul>
-</li>
-</ul>
-
   <h4>Previous topic</h4>
   <p class="topless"><a href="geometry.html"
                         title="previous chapter">10. <code class="docutils literal notranslate"><span class="pre">geometry</span></code> — A generic interface to the Coords transformation methods</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="elements.html"
-                        title="next chapter">12. <code class="docutils literal notranslate"><span class="pre">elements</span></code> — Definition of elements.</a></p>
+                        title="next chapter">12. <code class="docutils literal notranslate"><span class="pre">elements</span></code> — Definition of elements for the <code class="docutils literal notranslate"><span class="pre">Mesh</span></code> model</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -125,8 +116,6 @@ represented by a set of numbered points (nodes) and the geometric elements
 are described by refering to the node numbers.
 In a mesh model, points common to adjacent elements are unique, and
 adjacency of elements can easily be detected from common node numbers.</p>
-<div class="section" id="classes-defined-in-module-connectivity">
-<h2>11.1. Classes defined in module connectivity<a class="headerlink" href="#classes-defined-in-module-connectivity" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="connectivity.Connectivity">
 <em class="property">class </em><code class="descclassname">connectivity.</code><code class="descname">Connectivity</code><span class="sig-paren">(</span><em>data=[]</em>, <em>dtyp=None</em>, <em>copy=False</em>, <em>nplex=0</em>, <em>eltype=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity" title="Permalink to this definition">¶</a></dt>
@@ -358,88 +347,6 @@ non-degenerate elements.</td>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">]])</span><span class="o">.</span><span class="n">removeDegenerate</span><span class="p">()</span>
 <span class="go">Connectivity([[0, 1, 2],</span>
 <span class="go">              [0, 3, 2]])</span>
-</pre></div>
-</div>
-</dd></dl>
-
-<dl class="method">
-<dt id="connectivity.Connectivity.reduceDegenerate">
-<code class="descname">reduceDegenerate</code><span class="sig-paren">(</span><em>target=None</em>, <em>return_indices=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.reduceDegenerate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.reduceDegenerate" title="Permalink to this definition">¶</a></dt>
-<dd><p>Reduce degenerate elements to lower plexitude elements.</p>
-<p>This will try to reduce the degenerate elements of the Connectivity
-to a lower plexitude. This is only possible if an element type
-was set in the Connectivity. This function uses the data of
-the Element database in <a class="reference internal" href="elements.html#module-elements" title="elements: Definition of elements."><code class="xref py py-mod docutils literal notranslate"><span class="pre">elements</span></code></a> to reduce certain element
-types to other types depending on the kind of degeneracy.</p>
-<table class="docutils field-list" frame="void" rules="none">
-<col class="field-name" />
-<col class="field-body" />
-<tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>target</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a><em>, </em><em>optional</em>) – Target element name. If provided, only reductions to that element
-type are performed. Else, all the target element types for which
-a reduction scheme is available, will be tried.</li>
-<li><strong>return_indices</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, also returns the indices of the elements in the
-input Connectivity that are contained in each of the parts.</li>
-</ul>
-</td>
-</tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><ul class="simple">
-<li><strong>conn</strong> (<em>list of Connectivity objects</em>) – A list of Connectivities of which the first one contains
-the originally non-degenerate elements, the next one(s) contain
-the reduced elements (per reduced element type) and the last one
-contains elements that could not be reduced (may be absent).
-In the following cases a list with only the original is returned:<ul>
-<li>there are no degenerate elements in the Connectivity;</li>
-<li>the Connectivity does not have an element type;</li>
-<li>the element type of the Connectivity does not have any reduction
-scheme defined.</li>
-</ul>
-</li>
-<li><strong>ind</strong> (<em>list of indices, optional</em>) – Only returned if <code class="docutils literal notranslate"><span class="pre">return_indices</span></code> is True: the indices of the
-elements of <code class="docutils literal notranslate"><span class="pre">self</span></code> contained in each item in <code class="docutils literal notranslate"><span class="pre">conn</span></code>.</li>
-</ul>
-</p>
-</td>
-</tr>
-</tbody>
-</table>
-<div class="admonition note">
-<p class="first admonition-title">Note</p>
-<p>If the Connectivity is part of a <a class="reference internal" href="mesh.html#mesh.Mesh" title="mesh.Mesh"><code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code></a>, you should
-use the <a class="reference internal" href="mesh.html#mesh.Mesh.splitDegenerate" title="mesh.Mesh.splitDegenerate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">mesh.Mesh.splitDegenerate()</span></code></a> method instead, as that
-will preserve the property numbers in the resulting Meshes.</p>
-<p class="last">The resulting reduced Connectivities may still be degenerate for
-their own element type.</p>
-</div>
-<div class="admonition seealso">
-<p class="first admonition-title">See also</p>
-<dl class="last docutils">
-<dt><a class="reference internal" href="mesh.html#mesh.Mesh.splitDegenerate" title="mesh.Mesh.splitDegenerate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">mesh.Mesh.splitDegenerate()</span></code></a></dt>
-<dd>split mesh in non-degenerate and reduced</dd>
-</dl>
-</div>
-<p class="rubric">Examples</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">]],</span><span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;line3&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">reduceDegenerate</span><span class="p">()</span>
-<span class="go">[Connectivity([[0, 1, 2],</span>
-<span class="go">              [0, 1, 3]], eltype=&#39;line3&#39;)]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span> <span class="o">=</span> <span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">]],</span><span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;line3&#39;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span><span class="o">.</span><span class="n">reduceDegenerate</span><span class="p">()</span>
-<span class="go">[Connectivity([[0, 1, 2],</span>
-<span class="go">              [0, 3, 2]], eltype=&#39;line3&#39;),         Connectivity([[0, 1]], eltype=&#39;line2&#39;)]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span> <span class="o">=</span> <span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">]],</span><span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;line3&#39;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span><span class="o">.</span><span class="n">reduceDegenerate</span><span class="p">()</span>
-<span class="go">[Connectivity([[0, 1, 2],</span>
-<span class="go">              [0, 3, 2]], eltype=&#39;line3&#39;),         Connectivity([[1, 1],</span>
-<span class="go">              [0, 2],</span>
-<span class="go">              [0, 1]], eltype=&#39;line2&#39;)]</span>
-</pre></div>
-</div>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">C</span><span class="o">.</span><span class="n">reduceDegenerate</span><span class="p">(</span><span class="n">return_indices</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="go">([Connectivity([[0, 1, 2],</span>
-<span class="go">              [0, 3, 2]], eltype=&#39;line3&#39;), Connectivity([[1, 1],</span>
-<span class="go">              [0, 2],</span>
-<span class="go">              [0, 1]], eltype=&#39;line2&#39;)],         [array([0, 2]), array([3, 4, 1])])</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1086,23 +993,17 @@ function of lower ones. This method inserts an extra level in the
 hierarchy.
 For example, if you have volumes defined in function of points,
 you can insert an intermediate level of edges, or faces.
-Multiple intermediate level entities may be created from each
-element.</p>
+Each element may generate multiple instances of the intermediate level.</p>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>selector</strong> (<em>int :term:</em>) – <p>An object that can be converted to a 1-dim or 2-dim
+<li><strong>selector</strong> (<em>int :term:</em>) – An object that can be converted to a 1-dim or 2-dim
 int array. Examples are a tuple of local node numbers, or a list
 of such tuples all having the same length.
 Each row of <cite>selector</cite> holds a list of the local node numbers that
-should be retained in the new Connectivity table.</p>
-<p>If the Connectivity has an element type, selector can also be a
-single integer specifying one of the hierarchical levels of element
-entities (See the Element class). In that case the selector is
-constructed automatically from self.eltype.getEntities(selector).</p>
-</li>
+should be retained in the new Connectivity table.</li>
 <li><strong>permutations</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – <p>Defines which permutations of the row data are allowed while still
 considering the rows equal. Equal rows in the intermediate level
 are collapsed into single items. Possible values are:</p>
@@ -1177,7 +1078,7 @@ by 2 vertices. This method will then result in a table
 with plexitude 3 defining the triangles in function of the vertices.</p>
 <p>This is the inverse operation of <a class="reference internal" href="#connectivity.Connectivity.insertLevel" title="connectivity.Connectivity.insertLevel"><code class="xref py py-meth docutils literal notranslate"><span class="pre">insertLevel()</span></code></a> with a selector
 which is complete.
-The algorithm only works if all vertex numbers of an element are
+The algorithm only works if all node numbers of an element are
 unique.</p>
 <p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">hi</span><span class="p">,</span><span class="n">lo</span> <span class="o">=</span> <span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">]])</span><span class="o">.</span>        <span class="n">insertLevel</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">]])</span>
@@ -1271,47 +1172,136 @@ next one has its node numbers increased by <code class="docutils literal notrans
 </dd></dl>
 
 <dl class="method">
-<dt id="connectivity.Connectivity.extrude">
-<code class="descname">extrude</code><span class="sig-paren">(</span><em>nnod</em>, <em>degree</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.extrude"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.extrude" title="Permalink to this definition">¶</a></dt>
-<dd><p>Extrude a Connectivity to a higher level Connectivity.</p>
-<p>This method is only available if the Connectivity has an
-element type and the element type is extrudable. See
-<a class="reference internal" href="elements.html#module-elements" title="elements: Definition of elements."><code class="xref py py-mod docutils literal notranslate"><span class="pre">elements</span></code></a> for more details.</p>
+<dt id="connectivity.Connectivity.chain">
+<code class="descname">chain</code><span class="sig-paren">(</span><em>disconnect=None</em>, <em>return_conn=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.chain"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.chain" title="Permalink to this definition">¶</a></dt>
+<dd><p>Reorder the elements into simply connected chains.</p>
+<p>Chaining the elements involves reordering them such that the first
+node of the next element is equal to the last node of the previous.
+This is especially useful in converting line elements to continuous
+curves or polylines. It will work with any plexitude though, and
+only look at the first and last node of the elements in the chaining
+process.</p>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>nnod</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Node increment for each new node plane. It should be
-higher than the highest node number in self.</li>
-<li><strong>degree</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Number of node planes to add. This is also the degree of
-the extrusion. Currently it is limited to 1 or 2.</li>
-<li><strong>extrusion adds degree planes of nodes</strong><strong>, </strong><strong>each with a node</strong> (<em>The</em>) – </li>
-<li><strong>nnod</strong><strong>, </strong><strong>to the original Connectivity and then selects</strong> (<em>increment</em>) – </li>
-<li><strong>target nodes from it as defined by the</strong> (<em>the</em>) – </li>
-<li><strong>value.</strong> (<em>self.eltype.extruded</em><em>[</em><em>degree</em><em>]</em>) – </li>
+<li><strong>disconnect</strong> (int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> | str, optional) – List of node numbers where the resulting chains should be split.
+None of the resulting chains will have any of the listed node
+numbers as an interior node. A chain may start and end
+at such a node. A special value ‘branch’ will set the disconnect
+array to all the nodes owned by more than two elements. This will
+split all chains at branching points.</li>
+<li><strong>return_conn</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, also return the list of Connectivities corresponding with
+the chains.</li>
 </ul>
 </td>
 </tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>Connectivity</em> – A Connectivity for the extruded element.</p>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><ul class="simple">
+<li><strong>chains</strong> (<em>list of int arrays</em>) – A list of tables with the same column length as those in <code class="docutils literal notranslate"><span class="pre">conn</span></code>,
+and having two columns. The first column contains the original
+element numbers of a chain, and the second column a value +1 or
+-1 depending on whether the element traversal in the connected
+segment is in the original direction (+1) or the reverse (-1).
+The list of chains is sorted in order of decreasing length.</li>
+<li><strong>conn</strong> (list of <a class="reference internal" href="#connectivity.Connectivity" title="connectivity.Connectivity"><code class="xref py py-class docutils literal notranslate"><span class="pre">Connectivity</span></code></a> instances, optional) – Only returned if <code class="docutils literal notranslate"><span class="pre">return_conn</span></code> is True: a list a Connectivity
+tables of plexitude <code class="docutils literal notranslate"><span class="pre">nplex</span></code> corresponding to each chain.
+The elements in each Connectivity are ordered to form a continuous
+connected segment, i.e. the last node of each element in the table
+is equal to the first node of the following element (if any).</li>
+</ul>
+</p>
 </td>
 </tr>
 </tbody>
 </table>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><a class="reference internal" href="#connectivity.Connectivity.chained" title="connectivity.Connectivity.chained"><code class="xref py py-meth docutils literal notranslate"><span class="pre">chained()</span></code></a></dt>
+<dd>return only the chained Connectivities</dd>
+</dl>
+</div>
 <p class="rubric">Examples</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">pyformex.elements</span> <span class="k">import</span> <span class="n">Line2</span><span class="p">,</span><span class="n">Line3</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">]],</span><span class="n">eltype</span><span class="o">=</span><span class="n">Line2</span><span class="p">)</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
-<span class="go">[[0 1 4 3]</span>
-<span class="go"> [1 2 5 4]]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">eltype</span><span class="o">.</span><span class="n">name</span><span class="p">())</span>
-<span class="go">quad4</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">]],</span><span class="n">eltype</span><span class="o">=</span><span class="n">Line3</span><span class="p">)</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
-<span class="go">[[ 0  2 10  8  1  6  9  4  5]</span>
-<span class="go"> [ 0  3 11  8  2  7 10  4  6]]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">eltype</span><span class="o">.</span><span class="n">name</span><span class="p">())</span>
-<span class="go">quad9</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">4</span><span class="p">],[</span><span class="mi">4</span><span class="p">,</span><span class="mi">2</span><span class="p">]])</span><span class="o">.</span><span class="n">chain</span><span class="p">()</span>
+<span class="go">[array([[ 0,  1],</span>
+<span class="go">        [ 1,  1],</span>
+<span class="go">        [ 3, -1],</span>
+<span class="go">        [ 2, -1]])]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">4</span><span class="p">]])</span><span class="o">.</span><span class="n">chain</span><span class="p">()</span>
+<span class="go">[array([[ 1, -1],</span>
+<span class="go">   [ 0, -1],</span>
+<span class="go">   [ 2,  1]])]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">5</span><span class="p">,</span><span class="mi">4</span><span class="p">]])</span><span class="o">.</span><span class="n">chain</span><span class="p">()</span>
+<span class="go">[array([[ 0, -1],</span>
+<span class="go">        [ 1,  1]]),</span>
+<span class="go">array([[3, 1]]),</span>
+<span class="go">array([[2, 1]])]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">5</span><span class="p">,</span><span class="mi">4</span><span class="p">]])</span><span class="o">.</span><span class="n">chain</span><span class="p">(</span><span class="n">disconnect</span><span class="o">=</span><span class="s1">&#39;branch&#39;</span><span class="p">)</span>
+<span class="go">[array([[3, 1]]), array([[2, 1]]), array([[1, 1]]), array([[0, 1]])]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">5</span><span class="p">,</span><span class="mi">4</span><span class="p">]])</span><span class="o">.</span><span class="n">chain</span><span class="p">(</span><span class="n">return_conn</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="go">([array([[ 0, -1],</span>
+<span class="go">         [ 1,  1]]),</span>
+<span class="go">array([[3, 1]]),</span>
+<span class="go">array([[2, 1]])],</span>
+<span class="go">[Connectivity([[1, 0],</span>
+<span class="go">               [0, 2]]),</span>
+<span class="go">Connectivity([[5, 4]]),</span>
+<span class="go">Connectivity([[0, 3]])])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">2</span><span class="p">]])</span><span class="o">.</span><span class="n">chain</span><span class="p">()</span>
+<span class="go">[array([[ 1, -1],</span>
+<span class="go">       [ 0, -1],</span>
+<span class="go">       [ 2,  1]]),</span>
+<span class="go">array([[3, 1]])]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">2</span><span class="p">]])</span><span class="o">.</span><span class="n">chain</span><span class="p">(</span>
+<span class="gp">... </span>   <span class="n">disconnect</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="go">[array([[0, 1],</span>
+<span class="go">   [1, 1]]), array([[3, 1]]), array([[2, 1]])]</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="connectivity.Connectivity.chained">
+<code class="descname">chained</code><span class="sig-paren">(</span><em>disconnect=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#Connectivity.chained"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.Connectivity.chained" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the Connectivities of the chained elements.</p>
+<p>This is a convenience method calling <a class="reference internal" href="#connectivity.Connectivity.chain" title="connectivity.Connectivity.chain"><code class="xref py py-meth docutils literal notranslate"><span class="pre">chain()</span></code></a> with
+the <code class="docutils literal notranslate"><span class="pre">return_conn=True</span></code> parameter and only returning the
+second return value. It is equivalent with:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">chain</span><span class="p">(</span><span class="n">disconnect</span><span class="p">,</span> <span class="n">return_conn</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
+</pre></div>
+</div>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">4</span><span class="p">],[</span><span class="mi">4</span><span class="p">,</span><span class="mi">2</span><span class="p">]])</span><span class="o">.</span><span class="n">chained</span><span class="p">()</span>
+<span class="go">[Connectivity([[0, 1],</span>
+<span class="go">              [1, 2],</span>
+<span class="go">              [2, 4],</span>
+<span class="go">              [4, 0]])]</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">4</span><span class="p">]])</span><span class="o">.</span><span class="n">chained</span><span class="p">()</span>
+<span class="go">[Connectivity([[4, 0],</span>
+<span class="go">              [0, 1],</span>
+<span class="go">              [1, 2]])]</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">]])</span><span class="o">.</span><span class="n">chained</span><span class="p">()</span>
+<span class="go">[Connectivity([[1, 0],</span>
+<span class="go">              [0, 2]]), Connectivity([[4, 5]]), Connectivity([[0, 3]])]</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">5</span><span class="p">,</span><span class="mi">4</span><span class="p">]])</span><span class="o">.</span><span class="n">chained</span><span class="p">(</span><span class="n">disconnect</span><span class="o">=</span><span class="s1">&#39;branch&#39;</span><span class="p">)</span>
+<span class="go">[Connectivity([[5, 4]]), Connectivity([[0, 3]]),</span>
+<span class="go">Connectivity([[0, 2]]), Connectivity([[0, 1]])]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">2</span><span class="p">]])</span><span class="o">.</span><span class="n">chained</span><span class="p">()</span>
+<span class="go">[Connectivity([[1, 3, 0],</span>
+<span class="go">               [0, 1, 2],</span>
+<span class="go">               [2, 0, 3]]),</span>
+<span class="go">Connectivity([[4, 5, 2]])]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">2</span><span class="p">]],)</span><span class="o">.</span><span class="n">chained</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">disconnect</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="go">[Connectivity([[0, 1, 2],</span>
+<span class="go">              [2, 0, 3]]),         Connectivity([[4, 5, 2]]), Connectivity([[0, 3, 1]])]</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1377,112 +1367,6 @@ length in of the Connectivities in <code class="docutils literal notranslate"><s
 </dd></dl>
 
 </div>
-<div class="section" id="functions-defined-in-module-connectivity">
-<h2>11.2. Functions defined in module connectivity<a class="headerlink" href="#functions-defined-in-module-connectivity" title="Permalink to this headline">¶</a></h2>
-<dl class="function">
-<dt id="connectivity.connectedLineElems">
-<code class="descclassname">connectivity.</code><code class="descname">connectedLineElems</code><span class="sig-paren">(</span><em>elems</em>, <em>disconnect=None</em>, <em>return_indices=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/connectivity.html#connectedLineElems"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#connectivity.connectedLineElems" title="Permalink to this definition">¶</a></dt>
-<dd><p>Partition a collection of line segments into connected polylines.</p>
-<table class="docutils field-list" frame="void" rules="none">
-<col class="field-name" />
-<col class="field-body" />
-<tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>elems</strong> (<em>intr array with shape</em><em> (</em><em>nelems</em><em>,</em><em>nplex</em><em>)</em>) – An 2-dim int array where each row holds the vertex numbers of a
-single line segment. This can e.g.be the <code class="docutils literal notranslate"><span class="pre">elems</span></code> Connectivity
-table of a <a class="reference internal" href="mesh.html#mesh.Mesh" title="mesh.Mesh"><code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code></a> with eltype ‘line2’ (nplex=2).
-But it will work as well for higher order elements like ‘line3’</li>
-<li><strong>disconnect</strong> (int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, optional) – List of vertex numbers where the resulting polylines should be split.
-None of the resulting polylines will have any of the listed vertex
-numbers as an interior vertex. A polyline may start and end
-at such a vertex.</li>
-<li><strong>return_indices</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, also return indices identifying the original elements
-contained in each of the resulting polylines.</li>
-</ul>
-</td>
-</tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><ul class="simple">
-<li><strong>conn</strong> (<em>list of Connectivity objects</em>) – A list a Connectivity tables of plexitude <code class="docutils literal notranslate"><span class="pre">nplex</span></code>. The line
-elements in each Connectivity are ordered to form a continuous
-connected segment, i.e. the last vertex of each line element in
-the table is equal to the first vertex of the following element
-(if any).
-The list of connectivity tables is sorted in order of decreasing length.</li>
-<li><strong>ind</strong> (<em>list of int arrays, optional</em>) – Only returned if <code class="docutils literal notranslate"><span class="pre">return_indices</span></code> is True: a list of tables
-with the same column length as those in <code class="docutils literal notranslate"><span class="pre">conn</span></code>, and having
-always two columns. The first column contains the original element number
-of the entries, and the second column a value +1 or -1 depending on
-whether the element traversal in the connected segment is in the
-original direction (+1) or the reverse (-1).</li>
-</ul>
-</p>
-</td>
-</tr>
-</tbody>
-</table>
-<p class="rubric">Notes</p>
-<p>A practical application of the use of the <code class="docutils literal notranslate"><span class="pre">disconnect</span></code> paraemter
-is to enforce splitting of the resulting polylines at branching points.
-Branching points can be detected by checking the number of parents.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># M is a Mesh of some &#39;line.&#39; type</span>
-<span class="n">split</span> <span class="o">=</span> <span class="n">where</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">elems</span><span class="o">.</span><span class="n">nParents</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mi">2</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
-<span class="n">lines</span> <span class="o">=</span> <span class="n">connectedLineElems</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">elems</span><span class="p">,</span><span class="n">disconnect</span><span class="o">=</span><span class="n">split</span><span class="p">)</span>
-</pre></div>
-</div>
-<p>Using <code class="docutils literal notranslate"><span class="pre">disconnect=None</span></code> would allow polylines to continue over
-the branch points.</p>
-<p>Obviously, from the input elems table and the second return value,
-the first return value could be reconstructed:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">first</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="n">where</span><span class="p">(</span><span class="n">i</span><span class="p">[:,</span><span class="o">-</span><span class="mi">1</span><span class="p">:]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="n">elems</span><span class="p">[</span><span class="n">i</span><span class="p">[:,</span><span class="mi">0</span><span class="p">]],</span> <span class="n">elems</span><span class="p">[</span><span class="n">i</span><span class="p">[:,</span><span class="mi">0</span><span class="p">],::</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
-    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">second</span>
-<span class="p">]</span>
-</pre></div>
-</div>
-<p>But since the construction of the first list is required by the algorithm,
-it is returned anyway.</p>
-<p class="rubric">Examples</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">connectedLineElems</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">4</span><span class="p">],[</span><span class="mi">4</span><span class="p">,</span><span class="mi">2</span><span class="p">]])</span>
-<span class="go">[Connectivity([[0, 1],</span>
-<span class="go">              [1, 2],</span>
-<span class="go">              [2, 4],</span>
-<span class="go">              [4, 0]])]</span>
-</pre></div>
-</div>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">connectedLineElems</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">4</span><span class="p">]])</span>
-<span class="go">[Connectivity([[2, 1],</span>
-<span class="go">              [1, 0],</span>
-<span class="go">              [0, 4]])]</span>
-</pre></div>
-</div>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">connectedLineElems</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">]])</span>
-<span class="go">[Connectivity([[1, 0],</span>
-<span class="go">              [0, 2]]), Connectivity([[4, 5]]), Connectivity([[0, 3]])]</span>
-</pre></div>
-</div>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">connectedLineElems</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">]])</span>
-<span class="go">[Connectivity([[1, 0],</span>
-<span class="go">              [0, 2]]), Connectivity([[4, 5]]), Connectivity([[0, 3]])]</span>
-</pre></div>
-</div>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">connectedLineElems</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">]],</span><span class="n">return_indices</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="go">([Connectivity([[1, 0],</span>
-<span class="go">              [0, 2]]),     Connectivity([[4, 5]]), Connectivity([[0, 3]])],     [array([[ 0, -1],</span>
-<span class="go">       [ 1,  1]]), array([[3, 1]]),     array([[2, 1]])])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">connectedLineElems</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">2</span><span class="p">]])</span>
-<span class="go">[Connectivity([[3, 0, 2],</span>
-<span class="go">              [2, 1, 0],</span>
-<span class="go">              [0, 3, 1]]), Connectivity([[4, 5, 2]])]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">connectedLineElems</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">2</span><span class="p">]],</span>
-<span class="gp">... </span>    <span class="n">disconnect</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
-<span class="go">[Connectivity([[0, 1, 2],</span>
-<span class="go">              [2, 0, 3]]),     Connectivity([[4, 5, 2]]), Connectivity([[0, 3, 1]])]</span>
-</pre></div>
-</div>
-</dd></dl>
-
-</div>
-</div>
 
 
           </div>
@@ -1501,12 +1385,12 @@ it is returned anyway.</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="elements.html" title="12. elements — Definition of elements."
+          <a href="elements.html" title="12. elements — Definition of elements for the Mesh model"
              >next</a> |</li>
         <li class="right" >
           <a href="geometry.html" title="10. geometry — A generic interface to the Coords transformation methods"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1514,7 +1398,7 @@ it is returned anyway.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Apr 19, 2019.
+      Last updated on Jun 17, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

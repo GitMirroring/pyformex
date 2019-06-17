@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>plugins.neu_exp &#8212; pyFormex 1.0.6-r1 documentation</title>
+    <title>plugins.neu_exp &#8212; pyFormex 1.0.7 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,12 +97,12 @@
   <h1>Source code for plugins.neu_exp</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 1.0.6  (Tue Mar 19 11:06:48 CET 2019)</span>
+<span class="c1">##  This file is part of pyFormex 1.0.7  (Mon Jun 17 12:20:39 CEST 2019)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
 <span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
-<span class="c1">##  Copyright 2004-2018 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Copyright 2004-2019 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
 <span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
 <span class="c1">##</span>
 <span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
@@ -165,7 +165,7 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">shape</span> <span class="o">=</span> <span class="n">elems</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
     <span class="c1"># Library to define the gambit element type number</span>
-    <span class="n">gamb_el_library</span> <span class="o">=</span> <span class="p">{</span><span class="c1">#&#39;line2&#39;:1, #Edge</span>
+    <span class="n">gamb_el_library</span> <span class="o">=</span> <span class="p">{</span>  <span class="c1"># &#39;line2&#39;:1, #Edge</span>
                         <span class="s1">&#39;quad4&#39;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>  <span class="c1">#Quadrilateral</span>
                         <span class="s1">&#39;tri3&#39;</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span>  <span class="c1">#Triangle</span>
                         <span class="s1">&#39;hex8&#39;</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span>  <span class="c1">#Brick</span>
@@ -183,12 +183,12 @@
         <span class="n">elems</span> <span class="o">=</span> <span class="n">elems</span><span class="p">[:,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">6</span><span class="p">)]</span>
         <span class="n">fmt</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="si">%8d</span><span class="s1"> </span><span class="si">%2d</span><span class="s1"> </span><span class="si">%2d</span><span class="s1"> </span><span class="si">%8d%8d%8d%8d%8d%8d%8d</span><span class="se">\n</span><span class="s1">               </span><span class="si">%8d</span><span class="se">\n</span><span class="s1">&#39;</span>
     <span class="k">elif</span> <span class="n">gamb_shape</span><span class="o">==</span><span class="mi">6</span><span class="p">:</span>  <span class="c1"># tet-4</span>
-        <span class="n">elems</span> <span class="o">=</span> <span class="n">elems</span><span class="p">[:,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">1</span><span class="p">)]</span>
+        <span class="n">elems</span> <span class="o">=</span> <span class="n">elems</span><span class="p">[:,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">)]</span>
         <span class="n">fmt</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="si">%8d</span><span class="s1"> </span><span class="si">%2d</span><span class="s1"> </span><span class="si">%2d</span><span class="s1"> </span><span class="si">%8d%8d%8d%8d</span><span class="se">\n</span><span class="s1">&#39;</span>
 
     <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;      ELEMENTS/CELLS 2.4.6</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
-    <span class="k">for</span> <span class="n">i</span><span class="p">,</span><span class="n">e</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">elems</span><span class="o">+</span><span class="n">nofs</span><span class="p">):</span>
-        <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">fmt</span><span class="o">%</span><span class="p">((</span><span class="n">i</span><span class="o">+</span><span class="n">eofs</span><span class="p">,</span><span class="n">gamb_shape</span><span class="p">,</span><span class="n">shape</span><span class="p">)</span><span class="o">+</span><span class="nb">tuple</span><span class="p">(</span><span class="n">e</span><span class="p">)))</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">e</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">elems</span><span class="o">+</span><span class="n">nofs</span><span class="p">):</span>
+        <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">fmt</span><span class="o">%</span><span class="p">((</span><span class="n">i</span><span class="o">+</span><span class="n">eofs</span><span class="p">,</span> <span class="n">gamb_shape</span><span class="p">,</span> <span class="n">shape</span><span class="p">)</span><span class="o">+</span><span class="nb">tuple</span><span class="p">(</span><span class="n">e</span><span class="p">)))</span>
     <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;ENDOFSECTION</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span></div>
 
 
@@ -257,9 +257,9 @@
 <span class="sd">    for the description of the neu file syntax.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">if</span>  <span class="n">elgeotype</span><span class="o">==</span><span class="mi">4</span><span class="p">:</span>
-        <span class="n">py2neuHF</span> <span class="o">=</span> <span class="n">asarray</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">])</span><span class="c1">#hex faces numbering conversion (pyformex to gambit neu)</span>
+        <span class="n">py2neuHF</span> <span class="o">=</span> <span class="n">asarray</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">])</span>  <span class="c1"># hex faces numbering conversion (pyformex to gambit neu)</span>
     <span class="k">elif</span>  <span class="n">elgeotype</span><span class="o">==</span><span class="mi">6</span><span class="p">:</span>
-        <span class="n">py2neuHF</span> <span class="o">=</span> <span class="n">asarray</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">])</span><span class="c1"># tet faces numbering conversion (pyformex to gambit neu)</span>
+        <span class="n">py2neuHF</span> <span class="o">=</span> <span class="n">asarray</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>  <span class="c1"># tet faces numbering conversion (pyformex to gambit neu)</span>
 
     <span class="k">if</span> <span class="n">bcsets</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">bcsets</span><span class="p">:</span>
@@ -267,11 +267,11 @@
             <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;BOUNDARY CONDITIONS 2.4.6</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
             <span class="n">val</span> <span class="o">=</span> <span class="n">bcsets</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
             <span class="n">val</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span><span class="o">=</span><span class="n">py2neuHF</span><span class="p">[</span><span class="n">val</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]]</span>
-            <span class="n">val</span><span class="o">+=</span><span class="n">fofs</span><span class="c1">#faces are counted starting from 1</span>
-            <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;</span><span class="si">%32s</span><span class="s1">       1</span><span class="si">%8d</span><span class="s1">       0</span><span class="si">%8d</span><span class="se">\n</span><span class="s1">&#39;</span><span class="o">%</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">val</span><span class="p">),</span> <span class="mi">6</span><span class="p">))</span><span class="c1">#patchname, 0/1 is node/face,nr of faces, 0,</span>
+            <span class="n">val</span><span class="o">+=</span><span class="n">fofs</span>  <span class="c1"># faces are counted starting from 1</span>
+            <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;</span><span class="si">%32s</span><span class="s1">       1</span><span class="si">%8d</span><span class="s1">       0</span><span class="si">%8d</span><span class="se">\n</span><span class="s1">&#39;</span><span class="o">%</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">val</span><span class="p">),</span> <span class="mi">6</span><span class="p">))</span>  <span class="c1"># patchname, 0/1 is node/face,nr of faces, 0,</span>
             <span class="c1">#type of BC (6 = ELEMENT_SIDE : OK if you import the neu file in fluent)</span>
             <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">val</span><span class="p">:</span>
-                <span class="n">txt</span><span class="o">=</span><span class="s1">&#39;</span><span class="si">%10d%5d%5d</span><span class="se">\n</span><span class="s1">&#39;</span><span class="o">%</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">elgeotype</span><span class="p">,</span> <span class="n">v</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span><span class="c1">#elem nr, el type (4 is hex, 6 is tet), face nr</span>
+                <span class="n">txt</span><span class="o">=</span><span class="s1">&#39;</span><span class="si">%10d%5d%5d</span><span class="se">\n</span><span class="s1">&#39;</span><span class="o">%</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">elgeotype</span><span class="p">,</span> <span class="n">v</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>  <span class="c1"># elem nr, el type (4 is hex, 6 is tet), face nr</span>
                 <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">txt</span><span class="p">)</span>
             <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;ENDOFSECTION</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span></div>
 
@@ -352,7 +352,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -360,7 +360,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Apr 19, 2019.
+      Last updated on Jun 17, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

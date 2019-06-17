@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>plugins.objects &#8212; pyFormex 1.0.6-r1 documentation</title>
+    <title>plugins.objects &#8212; pyFormex 1.0.7 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,12 +97,12 @@
   <h1>Source code for plugins.objects</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 1.0.6  (Tue Mar 19 11:06:48 CET 2019)</span>
+<span class="c1">##  This file is part of pyFormex 1.0.7  (Mon Jun 17 12:20:39 CEST 2019)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
 <span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
-<span class="c1">##  Copyright 2004-2018 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Copyright 2004-2019 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
 <span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
 <span class="c1">##</span>
 <span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
@@ -143,7 +143,7 @@
 <span class="sd">    objects can be changed and the changes can be undone.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">clas</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">like</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="nb">filter</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">namelist</span><span class="o">=</span><span class="p">[]):</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">clas</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">like</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">namelist</span><span class="o">=</span><span class="p">[]):</span>
         <span class="sd">&quot;&quot;&quot;Create a new selection of objects.</span>
 
 <span class="sd">        If a filter is given, only objects passing it will be accepted.</span>
@@ -177,12 +177,12 @@
 <span class="sd">        This will also store the current values of the variables.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
-            <span class="n">names</span> <span class="o">=</span> <span class="p">[</span> <span class="n">names</span> <span class="p">]</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">names</span> <span class="o">=</span> <span class="p">[</span> <span class="n">s</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">names</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="p">]</span>
+            <span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="n">names</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="n">s</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">names</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="nb">str</span><span class="p">)]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">values</span> <span class="o">=</span> <span class="p">[</span><span class="n">named</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">names</span><span class="p">]</span></div>
 
 
-<div class="viewcode-block" id="Objects.append"><a class="viewcode-back" href="../../ref/plugins.objects.html#plugins.objects.Objects.append">[docs]</a>    <span class="k">def</span> <span class="nf">append</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">name</span><span class="p">,</span><span class="n">value</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="Objects.append"><a class="viewcode-back" href="../../ref/plugins.objects.html#plugins.objects.Objects.append">[docs]</a>    <span class="k">def</span> <span class="nf">append</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Add a name,value to a selection.</span>
 
 <span class="sd">        If no value is given, its current value is used.</span>
@@ -192,7 +192,7 @@
         <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">value</span> <span class="o">=</span> <span class="n">named</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">export</span><span class="p">({</span><span class="n">name</span><span class="p">:</span><span class="n">value</span><span class="p">})</span>
+            <span class="n">export</span><span class="p">({</span><span class="n">name</span><span class="p">:</span> <span class="n">value</span><span class="p">})</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">value</span><span class="p">)</span></div>
 
 
@@ -219,7 +219,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">listAll</span><span class="p">())</span>
 
 
-<div class="viewcode-block" id="Objects.remember"><a class="viewcode-back" href="../../ref/plugins.objects.html#plugins.objects.Objects.remember">[docs]</a>    <span class="k">def</span> <span class="nf">remember</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="Objects.remember"><a class="viewcode-back" href="../../ref/plugins.objects.html#plugins.objects.Objects.remember">[docs]</a>    <span class="k">def</span> <span class="nf">remember</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Remember the current values of the variables in selection.</span>
 
 <span class="sd">        If copy==True, the values are copied, so that the variables&#39; current</span>
@@ -247,7 +247,7 @@
         <span class="n">export2</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">names</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">values</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="Objects.check"><a class="viewcode-back" href="../../ref/plugins.objects.html#plugins.objects.Objects.check">[docs]</a>    <span class="k">def</span> <span class="nf">check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">single</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">warn</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<div class="viewcode-block" id="Objects.check"><a class="viewcode-back" href="../../ref/plugins.objects.html#plugins.objects.Objects.check">[docs]</a>    <span class="k">def</span> <span class="nf">check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">single</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">warn</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Check that we have a current selection.</span>
 
 <span class="sd">        Returns the list of Objects corresponding to the current selection.</span>
@@ -256,7 +256,7 @@
 <span class="sd">        If there is no selection, or more than one in case of single==True,</span>
 <span class="sd">        an error message is displayed and None is returned</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">names</span> <span class="o">=</span> <span class="p">[</span> <span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">names</span> <span class="k">if</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">pf</span><span class="o">.</span><span class="n">PF</span> <span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">names</span> <span class="k">if</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">pf</span><span class="o">.</span><span class="n">PF</span><span class="p">]</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">names</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">warn</span><span class="p">:</span>
                 <span class="n">warning</span><span class="p">(</span><span class="s2">&quot;No </span><span class="si">%s</span><span class="s2">objects were selected&quot;</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">object_type</span><span class="p">())</span>
@@ -280,7 +280,7 @@
         <span class="k">return</span> <span class="n">OrderedDict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">names</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">check</span><span class="p">(</span><span class="n">warn</span><span class="o">=</span><span class="kc">False</span><span class="p">)))</span></div>
 
 
-<div class="viewcode-block" id="Objects.ask"><a class="viewcode-back" href="../../ref/plugins.objects.html#plugins.objects.Objects.ask">[docs]</a>    <span class="k">def</span> <span class="nf">ask</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;multi&#39;</span><span class="p">):</span>
+<div class="viewcode-block" id="Objects.ask"><a class="viewcode-back" href="../../ref/plugins.objects.html#plugins.objects.Objects.ask">[docs]</a>    <span class="k">def</span> <span class="nf">ask</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;multi&#39;</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Show the names of known objects and let the user select one or more.</span>
 
 <span class="sd">        mode can be set to&#39;single&#39; to select a single item.</span>
@@ -322,7 +322,7 @@
 
 <div class="viewcode-block" id="Objects.keep"><a class="viewcode-back" href="../../ref/plugins.objects.html#plugins.objects.Objects.keep">[docs]</a>    <span class="k">def</span> <span class="nf">keep</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Remove everything except the selection from the globals.&quot;&quot;&quot;</span>
-        <span class="n">forget</span><span class="p">([</span> <span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">listAll</span><span class="p">()</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">n</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">names</span> <span class="p">])</span></div>
+        <span class="n">forget</span><span class="p">([</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">listAll</span><span class="p">()</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">n</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">names</span><span class="p">])</span></div>
 
 
     <span class="k">def</span> <span class="nf">printNames</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -415,16 +415,15 @@
 <span class="sd">      No annotation functions are activated by default.</span>
 
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
-        <span class="n">Objects</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+        <span class="n">Objects</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">autodraw</span> <span class="o">=</span> <span class="kc">False</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">shrink</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">annotations</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span> <span class="c1"># Active annotations</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_annotations</span> <span class="o">=</span> <span class="p">{}</span> <span class="c1"># Drawn annotations</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">annotations</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>  <span class="c1"># Active annotations</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_annotations</span> <span class="o">=</span> <span class="p">{}</span>  <span class="c1"># Drawn annotations</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_actors</span> <span class="o">=</span> <span class="p">[]</span>
 
 
-<div class="viewcode-block" id="DrawableObjects.ask"><a class="viewcode-back" href="../../ref/plugins.objects.html#plugins.objects.DrawableObjects.ask">[docs]</a>    <span class="k">def</span> <span class="nf">ask</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;multi&#39;</span><span class="p">):</span>
+<div class="viewcode-block" id="DrawableObjects.ask"><a class="viewcode-back" href="../../ref/plugins.objects.html#plugins.objects.DrawableObjects.ask">[docs]</a>    <span class="k">def</span> <span class="nf">ask</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;multi&#39;</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Interactively sets the current selection.&quot;&quot;&quot;</span>
         <span class="n">new</span> <span class="o">=</span> <span class="n">Objects</span><span class="o">.</span><span class="n">ask</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mode</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">new</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -432,12 +431,12 @@
         <span class="k">return</span> <span class="n">new</span></div>
 
 
-    <span class="k">def</span> <span class="nf">draw</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">draw</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="kn">from</span> <span class="nn">pyformex.gui.draw</span> <span class="k">import</span> <span class="n">busyCursor</span>
         <span class="n">clear</span><span class="p">()</span>
         <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Drawing SELECTION: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">names</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">DRAW</span><span class="p">)</span>
         <span class="k">with</span> <span class="n">busyCursor</span><span class="p">():</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_actors</span> <span class="o">=</span> <span class="n">draw</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">names</span><span class="p">,</span><span class="n">clear</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">shrink</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">shrink</span><span class="p">,</span><span class="n">wait</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_actors</span> <span class="o">=</span> <span class="n">draw</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">names</span><span class="p">,</span> <span class="n">clear</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">wait</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
             <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">annotations</span><span class="p">:</span>
                 <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Drawing ANNOTATION: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">f</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">DRAW</span><span class="p">)</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">drawAnnotation</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
@@ -450,7 +449,7 @@
 <span class="sd">        old are drawn in yellow, new in the current color.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">draw</span><span class="p">()</span>
-        <span class="n">draw</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;yellow&#39;</span><span class="p">,</span> <span class="n">bbox</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">clear</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">shrink</span><span class="p">,</span> <span class="n">wait</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></div>
+        <span class="n">draw</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;yellow&#39;</span><span class="p">,</span> <span class="n">bbox</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">clear</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">wait</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="DrawableObjects.undoChanges"><a class="viewcode-back" href="../../ref/plugins.objects.html#plugins.objects.DrawableObjects.undoChanges">[docs]</a>    <span class="k">def</span> <span class="nf">undoChanges</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -459,7 +458,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">draw</span><span class="p">()</span></div>
 
 
-<div class="viewcode-block" id="DrawableObjects.toggleAnnotation"><a class="viewcode-back" href="../../ref/plugins.objects.html#plugins.objects.DrawableObjects.toggleAnnotation">[docs]</a>    <span class="k">def</span> <span class="nf">toggleAnnotation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">f</span><span class="p">,</span><span class="n">onoff</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="DrawableObjects.toggleAnnotation"><a class="viewcode-back" href="../../ref/plugins.objects.html#plugins.objects.DrawableObjects.toggleAnnotation">[docs]</a>    <span class="k">def</span> <span class="nf">toggleAnnotation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">onoff</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Toggle the display of an annotation On or Off.</span>
 
 <span class="sd">        If given, onoff is True or False.</span>
@@ -480,7 +479,7 @@
 
 <div class="viewcode-block" id="DrawableObjects.drawAnnotation"><a class="viewcode-back" href="../../ref/plugins.objects.html#plugins.objects.DrawableObjects.drawAnnotation">[docs]</a>    <span class="k">def</span> <span class="nf">drawAnnotation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">f</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Draw some annotation for the current selection.&quot;&quot;&quot;</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_annotations</span><span class="p">[</span><span class="n">f</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span> <span class="n">f</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">names</span> <span class="p">]</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_annotations</span><span class="p">[</span><span class="n">f</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">f</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">names</span><span class="p">]</span></div>
 
 
 <div class="viewcode-block" id="DrawableObjects.removeAnnotation"><a class="viewcode-back" href="../../ref/plugins.objects.html#plugins.objects.DrawableObjects.removeAnnotation">[docs]</a>    <span class="k">def</span> <span class="nf">removeAnnotation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">f</span><span class="p">):</span>
@@ -494,7 +493,7 @@
             <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">_annotations</span><span class="p">[</span><span class="n">f</span><span class="p">]</span></div>
 
 
-<div class="viewcode-block" id="DrawableObjects.editAnnotations"><a class="viewcode-back" href="../../ref/plugins.objects.html#plugins.objects.DrawableObjects.editAnnotations">[docs]</a>    <span class="k">def</span> <span class="nf">editAnnotations</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">ontop</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="DrawableObjects.editAnnotations"><a class="viewcode-back" href="../../ref/plugins.objects.html#plugins.objects.DrawableObjects.editAnnotations">[docs]</a>    <span class="k">def</span> <span class="nf">editAnnotations</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ontop</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Edit the annotation properties</span>
 
 <span class="sd">        Currently only changes the ontop attribute for all drawn</span>
@@ -503,7 +502,7 @@
 
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_annotations</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
-            <span class="k">if</span> <span class="n">ontop</span> <span class="ow">in</span> <span class="p">[</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="s1">&#39;&#39;</span> <span class="p">]:</span>
+            <span class="k">if</span> <span class="n">ontop</span> <span class="ow">in</span> <span class="p">[</span><span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">]:</span>
                 <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
                    <span class="n">f</span> <span class="o">=</span> <span class="p">[</span><span class="n">f</span><span class="p">]</span>
                 <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
@@ -529,21 +528,21 @@
     <span class="k">def</span> <span class="nf">hasBbox</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">hasAnnotation</span><span class="p">(</span><span class="n">draw_bbox</span><span class="p">)</span>
 
-    <span class="k">def</span> <span class="nf">toggleNames</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">onoff</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">toggleNames</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">onoff</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">toggleAnnotation</span><span class="p">(</span><span class="n">draw_object_name</span><span class="p">,</span> <span class="n">onoff</span><span class="p">)</span>
-    <span class="k">def</span> <span class="nf">toggleNumbers</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">onoff</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">toggleNumbers</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">onoff</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">toggleAnnotation</span><span class="p">(</span><span class="n">draw_elem_numbers</span><span class="p">,</span> <span class="n">onoff</span><span class="p">)</span>
-    <span class="k">def</span> <span class="nf">toggleNodeNumbers</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">onoff</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">toggleNodeNumbers</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">onoff</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">toggleAnnotation</span><span class="p">(</span><span class="n">draw_node_numbers</span><span class="p">,</span> <span class="n">onoff</span><span class="p">)</span>
-    <span class="k">def</span> <span class="nf">toggleFreeEdges</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">onoff</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">toggleFreeEdges</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">onoff</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">toggleAnnotation</span><span class="p">(</span><span class="n">draw_free_edges</span><span class="p">,</span> <span class="n">onoff</span><span class="p">)</span>
-    <span class="k">def</span> <span class="nf">toggleNodes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">onoff</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">toggleNodes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">onoff</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">toggleAnnotation</span><span class="p">(</span><span class="n">draw_nodes</span><span class="p">,</span> <span class="n">onoff</span><span class="p">)</span>
-    <span class="k">def</span> <span class="nf">toggleBbox</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">onoff</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">toggleBbox</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">onoff</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">toggleAnnotation</span><span class="p">(</span><span class="n">draw_bbox</span><span class="p">,</span> <span class="n">onoff</span><span class="p">)</span>
 
 
-<div class="viewcode-block" id="DrawableObjects.setProp"><a class="viewcode-back" href="../../ref/plugins.objects.html#plugins.objects.DrawableObjects.setProp">[docs]</a>    <span class="k">def</span> <span class="nf">setProp</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">prop</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="DrawableObjects.setProp"><a class="viewcode-back" href="../../ref/plugins.objects.html#plugins.objects.DrawableObjects.setProp">[docs]</a>    <span class="k">def</span> <span class="nf">setProp</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">prop</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Set the property of the current selection.</span>
 
 <span class="sd">        prop should be a single integer value or None.</span>
@@ -607,7 +606,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -615,7 +614,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Apr 19, 2019.
+      Last updated on Jun 17, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

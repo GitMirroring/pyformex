@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>plugins.dxf &#8212; pyFormex 1.0.6-r1 documentation</title>
+    <title>plugins.dxf &#8212; pyFormex 1.0.7 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,12 +97,12 @@
   <h1>Source code for plugins.dxf</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 1.0.6  (Tue Mar 19 11:06:48 CET 2019)</span>
+<span class="c1">##  This file is part of pyFormex 1.0.7  (Mon Jun 17 12:20:39 CEST 2019)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
 <span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
-<span class="c1">##  Copyright 2004-2018 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Copyright 2004-2019 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
 <span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
 <span class="c1">##</span>
 <span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
@@ -285,7 +285,7 @@
         <span class="n">Vertices</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">])</span>
 
 
-    <span class="n">l</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;Line&#39;</span><span class="p">:</span><span class="n">Line</span><span class="p">,</span> <span class="s1">&#39;Arc&#39;</span><span class="p">:</span><span class="n">Arc</span><span class="p">,</span> <span class="s1">&#39;Circle&#39;</span><span class="p">:</span><span class="n">Circle</span><span class="p">,</span> <span class="s1">&#39;Polyline&#39;</span><span class="p">:</span><span class="n">Polyline</span><span class="p">,</span> <span class="s1">&#39;EndPolyline&#39;</span><span class="p">:</span><span class="n">EndPolyline</span><span class="p">,</span> <span class="s1">&#39;Vertex&#39;</span><span class="p">:</span><span class="n">Vertex</span><span class="p">}</span>
+    <span class="n">l</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;Line&#39;</span><span class="p">:</span> <span class="n">Line</span><span class="p">,</span> <span class="s1">&#39;Arc&#39;</span><span class="p">:</span> <span class="n">Arc</span><span class="p">,</span> <span class="s1">&#39;Circle&#39;</span><span class="p">:</span> <span class="n">Circle</span><span class="p">,</span> <span class="s1">&#39;Polyline&#39;</span><span class="p">:</span> <span class="n">Polyline</span><span class="p">,</span> <span class="s1">&#39;EndPolyline&#39;</span><span class="p">:</span> <span class="n">EndPolyline</span><span class="p">,</span> <span class="s1">&#39;Vertex&#39;</span><span class="p">:</span> <span class="n">Vertex</span><span class="p">}</span>
     <span class="n">execSource</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">l</span><span class="p">)</span>
     <span class="n">EndEntity</span><span class="p">()</span>
     <span class="k">return</span> <span class="n">Entities</span></div>
@@ -294,17 +294,17 @@
 <div class="viewcode-block" id="collectByType"><a class="viewcode-back" href="../../ref/plugins.dxf.html#plugins.dxf.collectByType">[docs]</a><span class="k">def</span> <span class="nf">collectByType</span><span class="p">(</span><span class="n">entities</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Collect the dxf entities by type.&quot;&quot;&quot;</span>
     <span class="n">coll</span> <span class="o">=</span> <span class="p">{}</span>
-    <span class="n">types</span> <span class="o">=</span> <span class="p">{</span> <span class="nb">type</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">entities</span> <span class="p">}</span>
+    <span class="n">types</span> <span class="o">=</span> <span class="p">{</span><span class="nb">type</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">entities</span><span class="p">}</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;DXF collection:&quot;</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">types</span><span class="p">:</span>
         <span class="n">n</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="vm">__name__</span>
-        <span class="n">cn</span> <span class="o">=</span> <span class="p">[</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">entities</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span> <span class="p">]</span>
+        <span class="n">cn</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">entities</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">t</span><span class="p">)]</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  items of type </span><span class="si">%s</span><span class="s2">: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">cn</span><span class="p">)))</span>
         <span class="n">coll</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="n">cn</span>
     <span class="k">return</span> <span class="n">coll</span></div>
 
 
-<div class="viewcode-block" id="toLines"><a class="viewcode-back" href="../../ref/plugins.dxf.html#plugins.dxf.toLines">[docs]</a><span class="k">def</span> <span class="nf">toLines</span><span class="p">(</span><span class="n">coll</span><span class="p">,</span><span class="n">chordal</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span><span class="n">arcdiv</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="toLines"><a class="viewcode-back" href="../../ref/plugins.dxf.html#plugins.dxf.toLines">[docs]</a><span class="k">def</span> <span class="nf">toLines</span><span class="p">(</span><span class="n">coll</span><span class="p">,</span> <span class="n">chordal</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">arcdiv</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Convert the dxf entities in a dxf collection to a plex-2 Formex</span>
 
 <span class="sd">    This converts Lines, Arcs and PolyLines to plex-2 elements and collects</span>
@@ -314,10 +314,10 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">Lines</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">coll</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-        <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">[</span> <span class="s1">&#39;Line&#39;</span><span class="p">,</span> <span class="s1">&#39;PolyLine&#39;</span> <span class="p">]:</span>
-            <span class="n">Lines</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span> <span class="n">a</span><span class="o">.</span><span class="n">toFormex</span><span class="p">()</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">v</span> <span class="p">]</span> <span class="p">)</span>
+        <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;Line&#39;</span><span class="p">,</span> <span class="s1">&#39;PolyLine&#39;</span><span class="p">]:</span>
+            <span class="n">Lines</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="n">a</span><span class="o">.</span><span class="n">toFormex</span><span class="p">()</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">v</span><span class="p">])</span>
         <span class="k">elif</span> <span class="n">k</span> <span class="o">==</span> <span class="s1">&#39;Arc&#39;</span><span class="p">:</span>
-            <span class="n">Lines</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span> <span class="n">a</span><span class="o">.</span><span class="n">toFormex</span><span class="p">(</span><span class="n">chordal</span><span class="o">=</span><span class="n">chordal</span><span class="p">,</span> <span class="n">ndiv</span><span class="o">=</span><span class="n">arcdiv</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">v</span> <span class="p">])</span>
+            <span class="n">Lines</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="n">a</span><span class="o">.</span><span class="n">toFormex</span><span class="p">(</span><span class="n">chordal</span><span class="o">=</span><span class="n">chordal</span><span class="p">,</span> <span class="n">ndiv</span><span class="o">=</span><span class="n">arcdiv</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">v</span><span class="p">])</span>
     <span class="k">return</span> <span class="n">Formex</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">Lines</span><span class="p">)</span></div>
 
 
@@ -330,7 +330,7 @@
 <span class="sd">    This class provides a minimum of functionality.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">filename</span><span class="p">,</span><span class="n">terminator</span><span class="o">=</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">filename</span><span class="p">,</span> <span class="n">terminator</span><span class="o">=</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Open a file for export in DXF format.</span>
 
 <span class="sd">        No check is done that the file has a &#39;.dxf&#39; extension.</span>
@@ -387,7 +387,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">out</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="n">layer</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="DxfExporter.vertex"><a class="viewcode-back" href="../../ref/plugins.dxf.html#plugins.dxf.DxfExporter.vertex">[docs]</a>    <span class="k">def</span> <span class="nf">vertex</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">x</span><span class="p">,</span><span class="n">layer</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+<div class="viewcode-block" id="DxfExporter.vertex"><a class="viewcode-back" href="../../ref/plugins.dxf.html#plugins.dxf.DxfExporter.vertex">[docs]</a>    <span class="k">def</span> <span class="nf">vertex</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">layer</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Export a vertex.</span>
 
 <span class="sd">        x is a (3,) shaped array</span>
@@ -398,7 +398,7 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">out</span><span class="p">(</span><span class="mi">10</span><span class="o">*</span><span class="p">(</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">),</span> <span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">])</span></div>
 
 
-<div class="viewcode-block" id="DxfExporter.line"><a class="viewcode-back" href="../../ref/plugins.dxf.html#plugins.dxf.DxfExporter.line">[docs]</a>    <span class="k">def</span> <span class="nf">line</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">x</span><span class="p">,</span><span class="n">layer</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+<div class="viewcode-block" id="DxfExporter.line"><a class="viewcode-back" href="../../ref/plugins.dxf.html#plugins.dxf.DxfExporter.line">[docs]</a>    <span class="k">def</span> <span class="nf">line</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">layer</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Export a line.</span>
 
 <span class="sd">        x is a (2,3) shaped array</span>
@@ -410,7 +410,7 @@
                 <span class="bp">self</span><span class="o">.</span><span class="n">out</span><span class="p">(</span><span class="mi">10</span><span class="o">*</span><span class="p">(</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">+</span><span class="n">j</span><span class="p">,</span> <span class="n">x</span><span class="p">[</span><span class="n">j</span><span class="p">][</span><span class="n">i</span><span class="p">])</span></div>
 
 
-<div class="viewcode-block" id="DxfExporter.polyline"><a class="viewcode-back" href="../../ref/plugins.dxf.html#plugins.dxf.DxfExporter.polyline">[docs]</a>    <span class="k">def</span> <span class="nf">polyline</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">x</span><span class="p">,</span><span class="n">layer</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+<div class="viewcode-block" id="DxfExporter.polyline"><a class="viewcode-back" href="../../ref/plugins.dxf.html#plugins.dxf.DxfExporter.polyline">[docs]</a>    <span class="k">def</span> <span class="nf">polyline</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">layer</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Export a polyline.</span>
 
 <span class="sd">        x is a (nvertices,3) shaped array</span>
@@ -422,7 +422,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">out</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;SEQEND&#39;</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="DxfExporter.arc"><a class="viewcode-back" href="../../ref/plugins.dxf.html#plugins.dxf.DxfExporter.arc">[docs]</a>    <span class="k">def</span> <span class="nf">arc</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">C</span><span class="p">,</span><span class="n">R</span><span class="p">,</span><span class="n">a</span><span class="p">,</span><span class="n">layer</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+<div class="viewcode-block" id="DxfExporter.arc"><a class="viewcode-back" href="../../ref/plugins.dxf.html#plugins.dxf.DxfExporter.arc">[docs]</a>    <span class="k">def</span> <span class="nf">arc</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">R</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">layer</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Export an arc.</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -513,7 +513,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -521,7 +521,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Apr 19, 2019.
+      Last updated on Jun 17, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

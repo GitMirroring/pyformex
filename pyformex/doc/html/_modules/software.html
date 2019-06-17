@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>software &#8212; pyFormex 1.0.6-r1 documentation</title>
+    <title>software &#8212; pyFormex 1.0.7 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,12 +97,12 @@
   <h1>Source code for software</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 1.0.6  (Tue Mar 19 11:06:48 CET 2019)</span>
+<span class="c1">##  This file is part of pyFormex 1.0.7  (Mon Jun 17 12:20:39 CEST 2019)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
 <span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
-<span class="c1">##  Copyright 2004-2018 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Copyright 2004-2019 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
 <span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
 <span class="c1">##</span>
 <span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
@@ -210,7 +210,7 @@
 <span class="c1"># versions of detected external commands</span>
 <span class="n">the_external</span> <span class="o">=</span> <span class="p">{}</span>
 
-<div class="viewcode-block" id="checkVersion"><a class="viewcode-back" href="../ref/software.html#software.checkVersion">[docs]</a><span class="k">def</span> <span class="nf">checkVersion</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="n">version</span><span class="p">,</span><span class="n">external</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="checkVersion"><a class="viewcode-back" href="../ref/software.html#software.checkVersion">[docs]</a><span class="k">def</span> <span class="nf">checkVersion</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">version</span><span class="p">,</span> <span class="n">external</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Checks a version of a program/module.</span>
 
 <span class="sd">    name is either a module or an external program whose availability has</span>
@@ -236,7 +236,7 @@
         <span class="k">return</span> <span class="o">-</span><span class="mi">1</span></div>
 
 
-<div class="viewcode-block" id="hasModule"><a class="viewcode-back" href="../ref/software.html#software.hasModule">[docs]</a><span class="k">def</span> <span class="nf">hasModule</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="n">check</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="hasModule"><a class="viewcode-back" href="../ref/software.html#software.hasModule">[docs]</a><span class="k">def</span> <span class="nf">hasModule</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">check</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Test if we have the named module available.</span>
 
 <span class="sd">    Returns a nonzero (version) string if the module is available,</span>
@@ -252,7 +252,7 @@
         <span class="k">return</span> <span class="n">checkModule</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="requireModule"><a class="viewcode-back" href="../ref/software.html#software.requireModule">[docs]</a><span class="k">def</span> <span class="nf">requireModule</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="n">version</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">comp</span><span class="o">=</span><span class="s1">&#39;ge&#39;</span><span class="p">):</span>
+<div class="viewcode-block" id="requireModule"><a class="viewcode-back" href="../ref/software.html#software.requireModule">[docs]</a><span class="k">def</span> <span class="nf">requireModule</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">version</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">comp</span><span class="o">=</span><span class="s1">&#39;ge&#39;</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Ensure that the named Python module/version is available.</span>
 
 <span class="sd">    Checks that the specified module is available, and that its version</span>
@@ -298,8 +298,8 @@
 
     <span class="k">else</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">version</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">op</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">operator</span><span class="p">,</span><span class="n">comp</span><span class="p">)</span>
-            <span class="k">if</span> <span class="ow">not</span> <span class="n">op</span><span class="p">(</span><span class="n">checkVersion</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">version</span><span class="p">),</span><span class="mi">0</span><span class="p">):</span>
+            <span class="n">op</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">operator</span><span class="p">,</span> <span class="n">comp</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">op</span><span class="p">(</span><span class="n">checkVersion</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">version</span><span class="p">),</span> <span class="mi">0</span><span class="p">):</span>
                 <span class="n">errmsg</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;..</span>
 
 <span class="s2">**Version of module </span><span class="si">%s</span><span class="s2"> (</span><span class="si">%s</span><span class="s2">) does not meet requirements (</span><span class="si">%s</span><span class="s2"> </span><span class="si">%s</span><span class="s2">)!**</span>
@@ -315,10 +315,10 @@
     <span class="sd">&quot;&quot;&quot;Check the existence of all known modules.</span>
 
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="p">[</span> <span class="n">checkModule</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">quiet</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">known_modules</span> <span class="p">]</span></div>
+    <span class="p">[</span><span class="n">checkModule</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">quiet</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">known_modules</span><span class="p">]</span></div>
 
 
-<div class="viewcode-block" id="checkModule"><a class="viewcode-back" href="../ref/software.html#software.checkModule">[docs]</a><span class="k">def</span> <span class="nf">checkModule</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="n">ver</span><span class="o">=</span><span class="p">(),</span><span class="n">fatal</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">quiet</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="checkModule"><a class="viewcode-back" href="../ref/software.html#software.checkModule">[docs]</a><span class="k">def</span> <span class="nf">checkModule</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">ver</span><span class="o">=</span><span class="p">(),</span> <span class="n">fatal</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">quiet</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Check if the named Python module is available, and record its version.</span>
 
 <span class="sd">    ver is a tuple of:</span>
@@ -370,8 +370,8 @@
     <span class="k">if</span> <span class="n">callable</span><span class="p">(</span><span class="n">m</span><span class="p">):</span>
         <span class="n">m</span> <span class="o">=</span> <span class="n">m</span><span class="p">()</span>
         <span class="c1"># if a tuple is returned, turned it into a string</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="nb">tuple</span><span class="p">):</span>
-            <span class="n">m</span> <span class="o">=</span> <span class="s1">&#39;.&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span><span class="n">m</span><span class="p">))</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">):</span>
+            <span class="n">m</span> <span class="o">=</span> <span class="s1">&#39;.&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">m</span><span class="p">))</span>
     <span class="c1"># make sure version is a string (e.g. gl2ps uses a float!)</span>
     <span class="n">m</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
     <span class="n">_congratulations</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="s1">&#39;module&#39;</span><span class="p">,</span> <span class="n">fatal</span><span class="p">,</span> <span class="n">quiet</span><span class="o">=</span><span class="n">quiet</span><span class="p">)</span>
@@ -379,7 +379,7 @@
     <span class="k">return</span> <span class="n">m</span></div>
 
 
-<div class="viewcode-block" id="hasExternal"><a class="viewcode-back" href="../ref/software.html#software.hasExternal">[docs]</a><span class="k">def</span> <span class="nf">hasExternal</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="n">force</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="hasExternal"><a class="viewcode-back" href="../ref/software.html#software.hasExternal">[docs]</a><span class="k">def</span> <span class="nf">hasExternal</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">force</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Test if we have the external command &#39;name&#39; available.</span>
 
 <span class="sd">    Returns a nonzero string if the command is available,</span>
@@ -433,11 +433,11 @@
 <span class="sd">    Returns a dict with all the known externals, detected or not.</span>
 <span class="sd">    The detected ones have a non-zero value, usually the version number.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="p">[</span> <span class="n">checkExternal</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">quiet</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">known_externals</span> <span class="p">]</span>
+    <span class="p">[</span><span class="n">checkExternal</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">quiet</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">known_externals</span><span class="p">]</span>
     <span class="k">return</span> <span class="n">the_external</span></div>
 
 
-<div class="viewcode-block" id="checkExternal"><a class="viewcode-back" href="../ref/software.html#software.checkExternal">[docs]</a><span class="k">def</span> <span class="nf">checkExternal</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="n">command</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">answer</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">quiet</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="checkExternal"><a class="viewcode-back" href="../ref/software.html#software.checkExternal">[docs]</a><span class="k">def</span> <span class="nf">checkExternal</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">command</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">answer</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">quiet</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Check if the named external command is available on the system.</span>
 
 <span class="sd">    name is the generic command name,</span>
@@ -481,7 +481,7 @@
     <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">version</span><span class="p">)</span></div>
 
 
-<span class="k">def</span> <span class="nf">_congratulations</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="n">version</span><span class="p">,</span><span class="n">typ</span><span class="o">=</span><span class="s1">&#39;module&#39;</span><span class="p">,</span><span class="n">fatal</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">quiet</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">severity</span><span class="o">=</span><span class="mi">2</span><span class="p">):</span>
+<span class="k">def</span> <span class="nf">_congratulations</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">version</span><span class="p">,</span> <span class="n">typ</span><span class="o">=</span><span class="s1">&#39;module&#39;</span><span class="p">,</span> <span class="n">fatal</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">quiet</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">severity</span><span class="o">=</span><span class="mi">2</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Report a detected module/program.&quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="n">version</span><span class="p">:</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">quiet</span><span class="p">:</span>
@@ -496,7 +496,7 @@
 
 <span class="k">def</span> <span class="nf">Libraries</span><span class="p">():</span>
     <span class="kn">from</span> <span class="nn">pyformex.lib</span> <span class="k">import</span> <span class="n">accelerated</span>
-    <span class="k">return</span> <span class="p">[</span> <span class="n">m</span><span class="o">.</span><span class="vm">__name__</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">accelerated</span> <span class="p">]</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">m</span><span class="o">.</span><span class="vm">__name__</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">accelerated</span><span class="p">]</span>
 
 
 <div class="viewcode-block" id="Shaders"><a class="viewcode-back" href="../ref/software.html#software.Shaders">[docs]</a><span class="k">def</span> <span class="nf">Shaders</span><span class="p">():</span>
@@ -512,9 +512,9 @@
     <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
     <span class="n">files</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;shaderdir&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">listTree</span><span class="p">(</span><span class="n">listdirs</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="nb">sorted</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="n">includefiles</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;vertex_shader_.*\.c$&#39;</span><span class="p">,</span> <span class="s1">&#39;fragment_shader_.*\.c$&#39;</span><span class="p">])</span>
-    <span class="n">files</span> <span class="o">=</span> <span class="p">[</span> <span class="n">f</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">files</span> <span class="p">]</span>
-    <span class="n">vshaders</span> <span class="o">=</span> <span class="p">[</span> <span class="n">f</span><span class="p">[</span><span class="mi">14</span><span class="p">:</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">files</span> <span class="k">if</span> <span class="n">f</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;v&#39;</span><span class="p">)</span> <span class="p">]</span>
-    <span class="n">fshaders</span> <span class="o">=</span> <span class="p">[</span> <span class="n">f</span><span class="p">[</span><span class="mi">16</span><span class="p">:</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">files</span> <span class="k">if</span> <span class="n">f</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;f&#39;</span><span class="p">)</span> <span class="p">]</span>
+    <span class="n">files</span> <span class="o">=</span> <span class="p">[</span><span class="n">f</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">files</span><span class="p">]</span>
+    <span class="n">vshaders</span> <span class="o">=</span> <span class="p">[</span><span class="n">f</span><span class="p">[</span><span class="mi">14</span><span class="p">:</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">files</span> <span class="k">if</span> <span class="n">f</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;v&#39;</span><span class="p">)]</span>
+    <span class="n">fshaders</span> <span class="o">=</span> <span class="p">[</span><span class="n">f</span><span class="p">[</span><span class="mi">16</span><span class="p">:</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">files</span> <span class="k">if</span> <span class="n">f</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;f&#39;</span><span class="p">)]</span>
     <span class="n">shaders</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">vshaders</span><span class="p">)</span> <span class="o">&amp;</span> <span class="nb">set</span><span class="p">(</span><span class="n">fshaders</span><span class="p">)</span>
     <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">shaders</span><span class="p">)</span></div>
 
@@ -547,12 +547,12 @@
     <span class="k">return</span> <span class="n">soft</span></div>
 
 
-<span class="k">def</span> <span class="nf">reportSoftware</span><span class="p">(</span><span class="n">soft</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">header</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="k">def</span> <span class="nf">reportSoftware</span><span class="p">(</span><span class="n">soft</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
     <span class="n">notfound</span> <span class="o">=</span> <span class="s1">&#39;** Not Found **&#39;</span>
-    <span class="k">def</span> <span class="nf">format_dict</span><span class="p">(</span><span class="n">d</span><span class="p">,</span><span class="n">sort</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">format_dict</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">sort</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
         <span class="n">keys</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span> <span class="k">if</span> <span class="n">sort</span> <span class="k">else</span> <span class="n">d</span>
-        <span class="n">items</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">&quot;  </span><span class="si">{}</span><span class="s2"> (</span><span class="si">{}</span><span class="s2">)&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">d</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">if</span> <span class="n">d</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">else</span> <span class="n">notfound</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span> <span class="p">]</span>
+        <span class="n">items</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;  </span><span class="si">{}</span><span class="s2"> (</span><span class="si">{}</span><span class="s2">)&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">d</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">if</span> <span class="n">d</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">else</span> <span class="n">notfound</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">]</span>
         <span class="k">return</span> <span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">items</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">soft</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -572,7 +572,7 @@
     <span class="k">return</span> <span class="n">s</span>
 
 
-<span class="k">def</span> <span class="nf">fmtDict</span><span class="p">(</span><span class="n">d</span><span class="p">,</span><span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="k">def</span> <span class="nf">fmtDict</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="n">s</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
     <span class="n">out</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span>
     <span class="k">if</span> <span class="n">name</span><span class="p">:</span>
@@ -580,7 +580,7 @@
         <span class="n">out</span> <span class="o">+=</span> <span class="s1">&#39; = &#39;</span>
     <span class="n">i</span> <span class="o">=</span> <span class="n">j</span> <span class="o">=</span> <span class="n">ind</span> <span class="o">=</span> <span class="mi">0</span>
     <span class="k">while</span> <span class="n">j</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
-        <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">,</span><span class="n">s</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">j</span><span class="o">+</span><span class="mi">1</span><span class="p">])</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">s</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">j</span><span class="o">+</span><span class="mi">1</span><span class="p">])</span>
         <span class="k">if</span> <span class="n">s</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;{&#39;</span><span class="p">:</span>
             <span class="n">out</span> <span class="o">+=</span> <span class="n">s</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">j</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span>
             <span class="n">ind</span> <span class="o">+=</span> <span class="mi">4</span>
@@ -590,7 +590,7 @@
     <span class="k">return</span> <span class="n">out</span>
 
 
-<div class="viewcode-block" id="formatDict"><a class="viewcode-back" href="../ref/software.html#software.formatDict">[docs]</a><span class="k">def</span> <span class="nf">formatDict</span><span class="p">(</span><span class="n">d</span><span class="p">,</span><span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">):</span>
+<div class="viewcode-block" id="formatDict"><a class="viewcode-back" href="../ref/software.html#software.formatDict">[docs]</a><span class="k">def</span> <span class="nf">formatDict</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Format a dict in nicely formatted Python source representation.</span>
 
 <span class="sd">    Each (key,value) pair is formatted on a line of the form::</span>
@@ -606,9 +606,9 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">s</span> <span class="o">=</span> <span class="s2">&quot;{</span><span class="se">\n</span><span class="s2">&quot;</span>
     <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">d</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-        <span class="n">s</span> <span class="o">+=</span> <span class="s2">&quot;</span><span class="si">%s</span><span class="s2">&#39;</span><span class="si">%s</span><span class="s2">&#39; : &quot;</span> <span class="o">%</span> <span class="p">(</span><span class="s1">&#39; &#39;</span><span class="o">*</span><span class="n">indent</span><span class="p">,</span><span class="n">k</span><span class="p">)</span>
+        <span class="n">s</span> <span class="o">+=</span> <span class="s2">&quot;</span><span class="si">%s</span><span class="s2">&#39;</span><span class="si">%s</span><span class="s2">&#39; : &quot;</span> <span class="o">%</span> <span class="p">(</span><span class="s1">&#39; &#39;</span><span class="o">*</span><span class="n">indent</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
-            <span class="n">s</span> <span class="o">+=</span> <span class="n">formatDict</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="n">indent</span><span class="o">+</span><span class="mi">4</span><span class="p">)</span>
+            <span class="n">s</span> <span class="o">+=</span> <span class="n">formatDict</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">indent</span><span class="o">+</span><span class="mi">4</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">s</span> <span class="o">+=</span> <span class="s2">&quot;</span><span class="si">%r</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">v</span>
         <span class="n">s</span> <span class="o">+=</span> <span class="s2">&quot;,</span><span class="se">\n</span><span class="s2">&quot;</span>
@@ -620,15 +620,15 @@
 <span class="n">comparators</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s1">&#39;==&#39;</span><span class="p">:</span> <span class="n">operator</span><span class="o">.</span><span class="fm">__eq__</span><span class="p">,</span>
     <span class="s1">&#39;!=&#39;</span><span class="p">:</span> <span class="n">operator</span><span class="o">.</span><span class="fm">__ne__</span><span class="p">,</span>
-    <span class="s1">&#39;&gt;&#39;</span> <span class="p">:</span> <span class="n">operator</span><span class="o">.</span><span class="fm">__gt__</span><span class="p">,</span>
+    <span class="s1">&#39;&gt;&#39;</span><span class="p">:</span> <span class="n">operator</span><span class="o">.</span><span class="fm">__gt__</span><span class="p">,</span>
     <span class="s1">&#39;&gt;=&#39;</span><span class="p">:</span> <span class="n">operator</span><span class="o">.</span><span class="fm">__ge__</span><span class="p">,</span>
-    <span class="s1">&#39;&lt;&#39;</span> <span class="p">:</span> <span class="n">operator</span><span class="o">.</span><span class="fm">__lt__</span><span class="p">,</span>
+    <span class="s1">&#39;&lt;&#39;</span><span class="p">:</span> <span class="n">operator</span><span class="o">.</span><span class="fm">__lt__</span><span class="p">,</span>
     <span class="s1">&#39;&lt;=&#39;</span><span class="p">:</span> <span class="n">operator</span><span class="o">.</span><span class="fm">__le__</span><span class="p">,</span>
     <span class="p">}</span>
 
 <span class="n">re_Required</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="s1">&#39;(?P&lt;cmp&gt;(==|!=|([&lt;&gt;]=?)))? *(?P&lt;require&gt;.*)&#39;</span><span class="p">)</span>
 
-<div class="viewcode-block" id="compareVersion"><a class="viewcode-back" href="../ref/software.html#software.compareVersion">[docs]</a><span class="k">def</span> <span class="nf">compareVersion</span><span class="p">(</span><span class="n">has</span><span class="p">,</span><span class="n">want</span><span class="p">):</span>
+<div class="viewcode-block" id="compareVersion"><a class="viewcode-back" href="../ref/software.html#software.compareVersion">[docs]</a><span class="k">def</span> <span class="nf">compareVersion</span><span class="p">(</span><span class="n">has</span><span class="p">,</span> <span class="n">want</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Check whether a detected version matches the requirements.</span>
 
 <span class="sd">    has is the version string detected.</span>
@@ -667,7 +667,7 @@
         <span class="n">comp</span> <span class="o">=</span> <span class="s1">&#39;==&#39;</span>
     <span class="n">has</span> <span class="o">=</span> <span class="n">SaneVersion</span><span class="p">(</span><span class="n">has</span><span class="p">)</span>
     <span class="n">want</span> <span class="o">=</span> <span class="n">SaneVersion</span><span class="p">(</span><span class="n">want</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">comparators</span><span class="p">[</span><span class="n">comp</span><span class="p">](</span><span class="n">has</span><span class="p">,</span><span class="n">want</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">comparators</span><span class="p">[</span><span class="n">comp</span><span class="p">](</span><span class="n">has</span><span class="p">,</span> <span class="n">want</span><span class="p">)</span></div>
 
 
 <span class="k">def</span> <span class="nf">checkItem</span><span class="p">(</span><span class="n">has</span><span class="p">,</span> <span class="n">want</span><span class="p">):</span>
@@ -688,8 +688,8 @@
         <span class="k">return</span> <span class="s1">&#39;Too Recent&#39;</span>
 
 
-<span class="k">def</span> <span class="nf">checkItem2</span><span class="p">(</span><span class="n">has</span><span class="p">,</span><span class="n">want</span><span class="p">):</span>
-    <span class="k">if</span> <span class="n">compareVersion</span><span class="p">(</span><span class="n">has</span><span class="p">,</span><span class="n">want</span><span class="p">):</span>
+<span class="k">def</span> <span class="nf">checkItem2</span><span class="p">(</span><span class="n">has</span><span class="p">,</span> <span class="n">want</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">compareVersion</span><span class="p">(</span><span class="n">has</span><span class="p">,</span> <span class="n">want</span><span class="p">):</span>
         <span class="k">return</span> <span class="s1">&#39;OK&#39;</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">return</span> <span class="s1">&#39;FAIL&#39;</span>
@@ -697,10 +697,10 @@
 
 <div class="viewcode-block" id="checkDict"><a class="viewcode-back" href="../ref/software.html#software.checkDict">[docs]</a><span class="k">def</span> <span class="nf">checkDict</span><span class="p">(</span><span class="n">has</span><span class="p">,</span> <span class="n">want</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Check that software dict has has the versions required in want&quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="p">[</span> <span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">has</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="n">want</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="n">checkItem2</span><span class="p">(</span><span class="n">has</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="n">want</span><span class="p">[</span><span class="n">k</span><span class="p">]))</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">want</span> <span class="p">]</span></div>
+    <span class="k">return</span> <span class="p">[(</span><span class="n">k</span><span class="p">,</span> <span class="n">has</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="n">want</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="n">checkItem2</span><span class="p">(</span><span class="n">has</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="n">want</span><span class="p">[</span><span class="n">k</span><span class="p">]))</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">want</span><span class="p">]</span></div>
 
 
-<div class="viewcode-block" id="checkSoftware"><a class="viewcode-back" href="../ref/software.html#software.checkSoftware">[docs]</a><span class="k">def</span> <span class="nf">checkSoftware</span><span class="p">(</span><span class="n">req</span><span class="p">,</span><span class="n">report</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="checkSoftware"><a class="viewcode-back" href="../ref/software.html#software.checkSoftware">[docs]</a><span class="k">def</span> <span class="nf">checkSoftware</span><span class="p">(</span><span class="n">req</span><span class="p">,</span> <span class="n">report</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Check that we have the matching components</span>
 
 <span class="sd">    Returns True or False.</span>
@@ -712,13 +712,13 @@
     <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">req</span><span class="p">:</span>
         <span class="n">comp</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">checkDict</span><span class="p">(</span><span class="n">soft</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="n">req</span><span class="p">[</span><span class="n">k</span><span class="p">]))</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">comp</span><span class="p">)</span>
-    <span class="n">result</span> <span class="o">=</span> <span class="nb">all</span><span class="p">([</span> <span class="n">s</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;OK&#39;</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">comp</span> <span class="p">])</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="nb">all</span><span class="p">([</span><span class="n">s</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;OK&#39;</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">comp</span><span class="p">])</span>
     <span class="k">if</span> <span class="n">report</span><span class="p">:</span>
         <span class="n">s</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">underlineHeader</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%30s</span><span class="s2"> </span><span class="si">%15s</span><span class="s2"> </span><span class="si">%15s</span><span class="s2"> </span><span class="si">%10s</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="s2">&quot;Item&quot;</span><span class="p">,</span> <span class="s2">&quot;Found&quot;</span><span class="p">,</span> <span class="s2">&quot;Required&quot;</span><span class="p">,</span> <span class="s2">&quot;OK?&quot;</span><span class="p">))</span>
         <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">comp</span><span class="p">:</span>
             <span class="n">s</span> <span class="o">+=</span> <span class="s2">&quot;</span><span class="si">%30s</span><span class="s2"> </span><span class="si">%15s</span><span class="s2"> </span><span class="si">%15s</span><span class="s2"> </span><span class="si">%10s</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">item</span>
         <span class="n">s</span> <span class="o">+=</span> <span class="s2">&quot;RESULT=</span><span class="si">%s</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="s1">&#39;OK&#39;</span> <span class="k">if</span> <span class="n">result</span> <span class="k">else</span> <span class="s1">&#39;FAIL&#39;</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">result</span><span class="p">,</span><span class="n">s</span>
+        <span class="k">return</span> <span class="n">result</span><span class="p">,</span> <span class="n">s</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">result</span></div>
 
@@ -752,7 +752,7 @@
     <span class="k">return</span> <span class="n">soft</span></div>
 
 
-<div class="viewcode-block" id="storeSoftware"><a class="viewcode-back" href="../ref/software.html#software.storeSoftware">[docs]</a><span class="k">def</span> <span class="nf">storeSoftware</span><span class="p">(</span><span class="n">soft</span><span class="p">,</span><span class="n">fn</span><span class="p">,</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;pretty&#39;</span><span class="p">):</span>
+<div class="viewcode-block" id="storeSoftware"><a class="viewcode-back" href="../ref/software.html#software.storeSoftware">[docs]</a><span class="k">def</span> <span class="nf">storeSoftware</span><span class="p">(</span><span class="n">soft</span><span class="p">,</span> <span class="n">fn</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;pretty&#39;</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Store the software collection on file.&quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s1">&#39;pretty&#39;</span><span class="p">:</span>
         <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fil</span><span class="p">:</span>
@@ -769,7 +769,7 @@
         <span class="n">pickle</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">soft</span><span class="p">,</span> <span class="nb">open</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">))</span></div>
 
 
-<div class="viewcode-block" id="readSoftware"><a class="viewcode-back" href="../ref/software.html#software.readSoftware">[docs]</a><span class="k">def</span> <span class="nf">readSoftware</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;python&#39;</span><span class="p">):</span>
+<div class="viewcode-block" id="readSoftware"><a class="viewcode-back" href="../ref/software.html#software.readSoftware">[docs]</a><span class="k">def</span> <span class="nf">readSoftware</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;python&#39;</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Read the software collection from file.</span>
 
 <span class="sd">    - `mode` = &#39;pretty&#39;: readable, editable</span>
@@ -793,7 +793,7 @@
 
 <span class="c1">#### execute as pyFormex script for testing ########</span>
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;draw&quot;</span><span class="p">,</span><span class="s2">&quot;script&quot;</span><span class="p">]</span> <span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;draw&quot;</span><span class="p">,</span> <span class="s2">&quot;script&quot;</span><span class="p">]:</span>
 
     <span class="n">Required</span> <span class="o">=</span> <span class="p">{</span>
         <span class="s1">&#39;System&#39;</span><span class="p">:</span> <span class="p">{</span>
@@ -816,7 +816,7 @@
     <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1"> &#39;</span><span class="p">)</span>
 
     <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;CHECK&#39;</span><span class="p">)</span>
-    <span class="n">ok</span><span class="p">,</span><span class="n">report</span> <span class="o">=</span> <span class="n">checkSoftware</span><span class="p">(</span><span class="n">Required</span><span class="p">,</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">ok</span><span class="p">,</span> <span class="n">report</span> <span class="o">=</span> <span class="n">checkSoftware</span><span class="p">(</span><span class="n">Required</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="p">)</span>
 
     <span class="n">reg</span> <span class="o">=</span> <span class="n">registerSoftware</span><span class="p">(</span><span class="n">Required</span><span class="p">)</span>
@@ -828,7 +828,7 @@
     <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;CHECK REGISTERED&#39;</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">formatDict</span><span class="p">(</span><span class="n">req</span><span class="p">))</span>
 
-    <span class="n">ok</span><span class="p">,</span><span class="n">report</span> <span class="o">=</span> <span class="n">checkSoftware</span><span class="p">(</span><span class="n">req</span><span class="p">,</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">ok</span><span class="p">,</span> <span class="n">report</span> <span class="o">=</span> <span class="n">checkSoftware</span><span class="p">(</span><span class="n">req</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="p">)</span>
 
 
@@ -850,7 +850,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -858,7 +858,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Apr 19, 2019.
+      Last updated on Jun 17, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

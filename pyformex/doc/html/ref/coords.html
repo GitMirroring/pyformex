@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>1. coords — A structured collection of 3D coordinates. &#8212; pyFormex 1.0.6-r1 documentation</title>
+    <title>1. coords — A structured collection of 3D coordinates. &#8212; pyFormex 1.0.7 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="../refman.html" title="pyFormex reference manual"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -3031,7 +3031,8 @@ Coords is.</li>
 <dt id="coords.Coords.isopar">
 <code class="descname">isopar</code><span class="sig-paren">(</span><em>eltype</em>, <em>coords</em>, <em>oldcoords</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/coords.html#Coords.isopar"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#coords.Coords.isopar" title="Permalink to this definition">¶</a></dt>
 <dd><p>Perform an isoparametric transformation on a Coords.</p>
-<p>This creates an isoparametric transformation <a class="reference internal" href="plugins.isopar.html#plugins.isopar.Isopar" title="plugins.isopar.Isopar"><code class="xref py py-class docutils literal notranslate"><span class="pre">plugins.isopar.Isopar</span></code></a> object
+<p>This creates an isoparametric transformation
+<a class="reference internal" href="plugins.isopar.html#plugins.isopar.Isopar" title="plugins.isopar.Isopar"><code class="xref py py-class docutils literal notranslate"><span class="pre">Isopar</span></code></a> object
 and uses it to transform the input Coords. It is equivalent to:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Isopar</span><span class="p">(</span><span class="n">eltype</span><span class="p">,</span><span class="n">coords</span><span class="p">,</span><span class="n">oldcoords</span><span class="p">)</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 </pre></div>
@@ -3629,15 +3630,11 @@ and with coordinates given by <code class="docutils literal notranslate"><span c
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>X</strong> (<em>Coords object</em>) – A Coords object with same shape as <cite>self</cite>.</li>
-<li><strong>div</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> or </em><em>list of floats</em>) – <p>The list of parameter values for which to compute the
+<li><strong>div</strong> (<a class="reference internal" href="../glossary.html#term-seed"><span class="xref std std-term">seed</span></a>) – This parameter is sent through the <a class="reference internal" href="arraytools.html#arraytools.smartSeed" title="arraytools.smartSeed"><code class="xref py py-func docutils literal notranslate"><span class="pre">arraytools.smartSeed()</span></code></a>
+to generate a list of parameter values for which to compute the
 interpolation. Usually, they are in the range 0.0 (self)
 to 1.0 (X). Values outside the range can be used however
-and result in linear extrapolations.</p>
-<p>If an int is provided, a list with <code class="docutils literal notranslate"><span class="pre">(div+1)</span></code> parameter
-values is used, obtained by dividing the interval [0..1] into
-<cite>div</cite> equal segments. This <code class="docutils literal notranslate"><span class="pre">F.interpolate(G,n)</span></code> is equivalent with
-<code class="docutils literal notranslate"><span class="pre">F.interpolate(G,arange(0,n+1)/float(n))</span></code>.</p>
-</li>
+and result in linear extrapolations.</li>
 </ul>
 </td>
 </tr>
@@ -3655,14 +3652,20 @@ in <cite>div</cite>.</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">Y</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([</span><span class="mi">1</span><span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">X</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">Y</span><span class="p">,</span><span class="mi">4</span><span class="p">)</span>
 <span class="go">Coords([[ 0.  ,  0.  ,  0.  ],</span>
-<span class="go">       [ 0.25,  0.  ,  0.  ],</span>
-<span class="go">       [ 0.5 ,  0.  ,  0.  ],</span>
-<span class="go">       [ 0.75,  0.  ,  0.  ],</span>
-<span class="go">       [ 1.  ,  0.  ,  0.  ]])</span>
+<span class="go">        [ 0.25,  0.  ,  0.  ],</span>
+<span class="go">        [ 0.5 ,  0.  ,  0.  ],</span>
+<span class="go">        [ 0.75,  0.  ,  0.  ],</span>
+<span class="go">        [ 1.  ,  0.  ,  0.  ]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">X</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">Y</span><span class="p">,[</span><span class="o">-</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.25</span><span class="p">])</span>
 <span class="go">Coords([[-0.1 ,  0.  ,  0.  ],</span>
 <span class="go">        [ 0.5 ,  0.  ,  0.  ],</span>
 <span class="go">        [ 1.25,  0.  ,  0.  ]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">X</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">Y</span><span class="p">,(</span><span class="mi">4</span><span class="p">,</span><span class="mf">0.3</span><span class="p">,</span><span class="mf">0.2</span><span class="p">))</span>
+<span class="go">Coords([[ 0.  ,  0.  ,  0.  ],</span>
+<span class="go">        [ 0.21,  0.  ,  0.  ],</span>
+<span class="go">        [ 0.47,  0.  ,  0.  ],</span>
+<span class="go">        [ 0.75,  0.  ,  0.  ],</span>
+<span class="go">        [ 1.  ,  0.  ,  0.  ]])</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -4228,7 +4231,7 @@ juxtaposing them.</li>
         <li class="right" >
           <a href="../refman.html" title="pyFormex reference manual"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -4236,7 +4239,7 @@ juxtaposing them.</li>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Apr 19, 2019.
+      Last updated on Jun 17, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

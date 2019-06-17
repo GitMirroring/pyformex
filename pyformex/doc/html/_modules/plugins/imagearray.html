@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>plugins.imagearray &#8212; pyFormex 1.0.6-r1 documentation</title>
+    <title>plugins.imagearray &#8212; pyFormex 1.0.7 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,12 +97,12 @@
   <h1>Source code for plugins.imagearray</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 1.0.6  (Tue Mar 19 11:06:48 CET 2019)</span>
+<span class="c1">##  This file is part of pyFormex 1.0.7  (Mon Jun 17 12:20:39 CEST 2019)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
 <span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
-<span class="c1">##  Copyright 2004-2018 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Copyright 2004-2019 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
 <span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
 <span class="c1">##</span>
 <span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
@@ -147,7 +147,7 @@
 <span class="c1"># Import/export images using PIL</span>
 
 
-<div class="viewcode-block" id="image2array"><a class="viewcode-back" href="../../ref/plugins.imagearray.html#plugins.imagearray.image2array">[docs]</a><span class="k">def</span> <span class="nf">image2array</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span><span class="n">mode</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">flip</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<div class="viewcode-block" id="image2array"><a class="viewcode-back" href="../../ref/plugins.imagearray.html#plugins.imagearray.image2array">[docs]</a><span class="k">def</span> <span class="nf">image2array</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">flip</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Read an image file into a numpy array.</span>
 
@@ -179,7 +179,7 @@
     <span class="k">return</span> <span class="n">im</span></div>
 
 
-<div class="viewcode-block" id="array2image"><a class="viewcode-back" href="../../ref/plugins.imagearray.html#plugins.imagearray.array2image">[docs]</a><span class="k">def</span> <span class="nf">array2image</span><span class="p">(</span><span class="n">ar</span><span class="p">,</span><span class="n">filename</span><span class="p">):</span>
+<div class="viewcode-block" id="array2image"><a class="viewcode-back" href="../../ref/plugins.imagearray.html#plugins.imagearray.array2image">[docs]</a><span class="k">def</span> <span class="nf">array2image</span><span class="p">(</span><span class="n">ar</span><span class="p">,</span> <span class="n">filename</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Save an image stored in a numpy array to file.</span>
 
@@ -211,7 +211,7 @@
 <span class="c1">####################################################################</span>
 <span class="c1"># Handle images using QImage</span>
 
-<div class="viewcode-block" id="resizeImage"><a class="viewcode-back" href="../../ref/plugins.imagearray.html#plugins.imagearray.resizeImage">[docs]</a><span class="k">def</span> <span class="nf">resizeImage</span><span class="p">(</span><span class="n">image</span><span class="p">,</span><span class="n">w</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">h</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+<div class="viewcode-block" id="resizeImage"><a class="viewcode-back" href="../../ref/plugins.imagearray.html#plugins.imagearray.resizeImage">[docs]</a><span class="k">def</span> <span class="nf">resizeImage</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">w</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Load and optionally resize a QImage.</span>
 
@@ -244,7 +244,7 @@
     <span class="k">return</span> <span class="n">image</span></div>
 
 
-<div class="viewcode-block" id="qimage2numpy"><a class="viewcode-back" href="../../ref/plugins.imagearray.html#plugins.imagearray.qimage2numpy">[docs]</a><span class="k">def</span> <span class="nf">qimage2numpy</span><span class="p">(</span><span class="n">image</span><span class="p">,</span><span class="n">resize</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span><span class="n">order</span><span class="o">=</span><span class="s1">&#39;RGBA&#39;</span><span class="p">,</span><span class="n">flip</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">indexed</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="qimage2numpy"><a class="viewcode-back" href="../../ref/plugins.imagearray.html#plugins.imagearray.qimage2numpy">[docs]</a><span class="k">def</span> <span class="nf">qimage2numpy</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">resize</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">order</span><span class="o">=</span><span class="s1">&#39;RGBA&#39;</span><span class="p">,</span> <span class="n">flip</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">indexed</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Transform a QImage to a :class:`numpy.ndarray`.</span>
 
@@ -323,14 +323,9 @@
 <span class="sd">    ===============   ======================   ======================</span>
 
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">expand</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">utils</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">&quot;depr_qimage2numpy_arg&quot;</span><span class="p">)</span>
-        <span class="n">indexed</span> <span class="o">=</span> <span class="ow">not</span> <span class="n">expand</span>
+    <span class="n">image</span> <span class="o">=</span> <span class="n">resizeImage</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="o">*</span><span class="n">resize</span><span class="p">)</span>
 
-
-    <span class="n">image</span> <span class="o">=</span> <span class="n">resizeImage</span><span class="p">(</span><span class="n">image</span><span class="p">,</span><span class="o">*</span><span class="n">resize</span><span class="p">)</span>
-
-    <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;IMAGE FORMAT </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">image</span><span class="o">.</span><span class="n">format</span><span class="p">(),</span><span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">IMAGE</span><span class="p">)</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;IMAGE FORMAT </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">image</span><span class="o">.</span><span class="n">format</span><span class="p">(),</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">IMAGE</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">indexed</span><span class="p">:</span>
         <span class="n">image</span> <span class="o">=</span> <span class="n">image</span><span class="o">.</span><span class="n">convertToFormat</span><span class="p">(</span><span class="n">QImage</span><span class="o">.</span><span class="n">Format_Indexed8</span><span class="p">)</span>
@@ -344,7 +339,7 @@
         <span class="k">if</span> <span class="n">gui</span><span class="o">.</span><span class="n">bindings</span> <span class="o">==</span> <span class="s1">&#39;pyqt4&#39;</span><span class="p">:</span>
             <span class="n">buf</span> <span class="o">=</span> <span class="n">buf</span><span class="o">.</span><span class="n">asstring</span><span class="p">(</span><span class="n">image</span><span class="o">.</span><span class="n">numBytes</span><span class="p">())</span>
         <span class="n">ar</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">frombuffer</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s1">&#39;ubyte&#39;</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="n">image</span><span class="o">.</span><span class="n">numBytes</span><span class="p">())</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
-        <span class="n">idx</span> <span class="o">=</span> <span class="p">[</span> <span class="s1">&#39;BGRA&#39;</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">order</span> <span class="p">]</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;BGRA&#39;</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">order</span><span class="p">]</span>
         <span class="n">ar</span> <span class="o">=</span> <span class="n">ar</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">idx</span><span class="p">]</span>
         <span class="n">ct</span> <span class="o">=</span> <span class="kc">None</span>
 
@@ -352,7 +347,7 @@
         <span class="n">ct</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">image</span><span class="o">.</span><span class="n">colorTable</span><span class="p">(),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint32</span><span class="p">)</span>
         <span class="c1">#print(&quot;IMAGE FORMAT is INDEXED with %s colors&quot; % ct.shape[0])</span>
         <span class="n">ct</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
-        <span class="n">idx</span> <span class="o">=</span> <span class="p">[</span> <span class="s1">&#39;BGRA&#39;</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">order</span> <span class="p">]</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;BGRA&#39;</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">order</span><span class="p">]</span>
         <span class="n">ct</span> <span class="o">=</span> <span class="n">ct</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">idx</span><span class="p">]</span>
         <span class="n">buf</span> <span class="o">=</span> <span class="n">image</span><span class="o">.</span><span class="n">bits</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">gui</span><span class="o">.</span><span class="n">bindings</span> <span class="o">==</span> <span class="s1">&#39;pyqt4&#39;</span><span class="p">:</span>
@@ -365,7 +360,7 @@
                 <span class="c1"># with a width that is a multiple of 8. Here we strip</span>
                 <span class="c1"># off the padding pixels of the QImage buffer to the</span>
                 <span class="c1"># reported width.</span>
-                <span class="n">ar</span> <span class="o">=</span> <span class="n">ar</span><span class="p">[:,:</span><span class="n">w</span><span class="p">]</span>
+                <span class="n">ar</span> <span class="o">=</span> <span class="n">ar</span><span class="p">[:,</span> <span class="p">:</span><span class="n">w</span><span class="p">]</span>
 
         <span class="k">if</span> <span class="n">ar</span><span class="o">.</span><span class="n">size</span> <span class="o">!=</span> <span class="n">w</span><span class="o">*</span><span class="n">h</span><span class="p">:</span>
             <span class="c1"># This should no longer happen, since we have now adjusted</span>
@@ -482,7 +477,7 @@
         <span class="k">return</span> <span class="n">result</span></div>
 
 
-<div class="viewcode-block" id="qimage2glcolor"><a class="viewcode-back" href="../../ref/plugins.imagearray.html#plugins.imagearray.qimage2glcolor">[docs]</a><span class="k">def</span> <span class="nf">qimage2glcolor</span><span class="p">(</span><span class="n">image</span><span class="p">,</span><span class="n">resize</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)):</span>
+<div class="viewcode-block" id="qimage2glcolor"><a class="viewcode-back" href="../../ref/plugins.imagearray.html#plugins.imagearray.qimage2glcolor">[docs]</a><span class="k">def</span> <span class="nf">qimage2glcolor</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">resize</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)):</span>
     <span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Convert a bitmap image to corresponding OpenGL colors.</span>
 
@@ -550,7 +545,7 @@
 <span class="sd">    This stores the image as an RGB image with equal values for all</span>
 <span class="sd">    three color components.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">a</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">checkArray</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">ndim</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;u&#39;</span><span class="p">,</span><span class="n">allow</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">checkArray</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">ndim</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;u&#39;</span><span class="p">,</span> <span class="n">allow</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
     <span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flipud</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
     <span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dstack</span><span class="p">([</span><span class="n">c</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">c</span><span class="p">])</span>
     <span class="n">im</span> <span class="o">=</span> <span class="n">numpy2qimage</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
@@ -601,7 +596,7 @@
             <span class="k">pass</span></div>
 
 
-        <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">files</span><span class="p">,</span><span class="n">zsort</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">reverse</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+        <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">files</span><span class="p">,</span> <span class="n">zsort</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
             <span class="sd">&quot;&quot;&quot;Initialize the DicomStack.&quot;&quot;&quot;</span>
             <span class="c1"># defer import for startup efficiency</span>
             <span class="kn">import</span> <span class="nn">pydicom</span>
@@ -628,9 +623,9 @@
                     <span class="k">raise</span>
 
             <span class="k">if</span> <span class="n">zsort</span><span class="p">:</span>
-                <span class="n">ok</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">obj</span><span class="p">:</span><span class="n">obj</span><span class="o">.</span><span class="n">origin</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">reverse</span><span class="o">=</span><span class="n">reverse</span><span class="p">)</span>
+                <span class="n">ok</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">obj</span><span class="p">:</span> <span class="n">obj</span><span class="o">.</span><span class="n">origin</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">reverse</span><span class="o">=</span><span class="n">reverse</span><span class="p">)</span>
 
-            <span class="bp">self</span><span class="o">.</span><span class="n">ok</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">rejected</span> <span class="o">=</span> <span class="n">ok</span><span class="p">,</span><span class="n">rejected</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">ok</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">rejected</span> <span class="o">=</span> <span class="n">ok</span><span class="p">,</span> <span class="n">rejected</span>
 
 
 
@@ -641,12 +636,12 @@
 
 <div class="viewcode-block" id="DicomStack.files"><a class="viewcode-back" href="../../ref/plugins.imagearray.html#plugins.imagearray.DicomStack.files">[docs]</a>        <span class="k">def</span> <span class="nf">files</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
             <span class="sd">&quot;&quot;&quot;Return the list of accepted filenames&quot;&quot;&quot;</span>
-            <span class="k">return</span> <span class="p">[</span> <span class="n">obj</span><span class="o">.</span><span class="n">fn</span> <span class="k">for</span> <span class="n">obj</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">ok</span> <span class="p">]</span></div>
+            <span class="k">return</span> <span class="p">[</span><span class="n">obj</span><span class="o">.</span><span class="n">fn</span> <span class="k">for</span> <span class="n">obj</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">ok</span><span class="p">]</span></div>
 
 
 <div class="viewcode-block" id="DicomStack.rejected"><a class="viewcode-back" href="../../ref/plugins.imagearray.html#plugins.imagearray.DicomStack.rejected">[docs]</a>        <span class="k">def</span> <span class="nf">rejected</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
             <span class="sd">&quot;&quot;&quot;Return the list of rejected filenames&quot;&quot;&quot;</span>
-            <span class="k">return</span> <span class="p">[</span> <span class="n">obj</span><span class="o">.</span><span class="n">fn</span> <span class="k">for</span> <span class="n">obj</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">rejected</span> <span class="p">]</span></div>
+            <span class="k">return</span> <span class="p">[</span><span class="n">obj</span><span class="o">.</span><span class="n">fn</span> <span class="k">for</span> <span class="n">obj</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">rejected</span><span class="p">]</span></div>
 
 
 <div class="viewcode-block" id="DicomStack.pspacing"><a class="viewcode-back" href="../../ref/plugins.imagearray.html#plugins.imagearray.DicomStack.pspacing">[docs]</a>        <span class="k">def</span> <span class="nf">pspacing</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -657,7 +652,7 @@
 
 <span class="sd">            Returns: a float array of shape (nfiles,3).</span>
 <span class="sd">            &quot;&quot;&quot;</span>
-            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span> <span class="n">obj</span><span class="o">.</span><span class="n">spacing</span> <span class="k">for</span> <span class="n">obj</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">ok</span> <span class="p">])</span></div>
+            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">obj</span><span class="o">.</span><span class="n">spacing</span> <span class="k">for</span> <span class="n">obj</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">ok</span><span class="p">])</span></div>
 
 
 <div class="viewcode-block" id="DicomStack.origin"><a class="viewcode-back" href="../../ref/plugins.imagearray.html#plugins.imagearray.DicomStack.origin">[docs]</a>        <span class="k">def</span> <span class="nf">origin</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -667,7 +662,7 @@
 
 <span class="sd">            Returns: a float array of shape (nfiles,3).</span>
 <span class="sd">            &quot;&quot;&quot;</span>
-            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span> <span class="n">obj</span><span class="o">.</span><span class="n">origin</span> <span class="k">for</span> <span class="n">obj</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">ok</span> <span class="p">])</span></div>
+            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">obj</span><span class="o">.</span><span class="n">origin</span> <span class="k">for</span> <span class="n">obj</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">ok</span><span class="p">])</span></div>
 
 
 <div class="viewcode-block" id="DicomStack.zvalues"><a class="viewcode-back" href="../../ref/plugins.imagearray.html#plugins.imagearray.DicomStack.zvalues">[docs]</a>        <span class="k">def</span> <span class="nf">zvalues</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -677,14 +672,14 @@
 
 <span class="sd">            Returns: a float array of shape (nfiles).</span>
 <span class="sd">            &quot;&quot;&quot;</span>
-            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span> <span class="n">obj</span><span class="o">.</span><span class="n">origin</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="k">for</span> <span class="n">obj</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">ok</span> <span class="p">])</span></div>
+            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">obj</span><span class="o">.</span><span class="n">origin</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="k">for</span> <span class="n">obj</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">ok</span><span class="p">])</span></div>
 
 
 <div class="viewcode-block" id="DicomStack.zspacing"><a class="viewcode-back" href="../../ref/plugins.imagearray.html#plugins.imagearray.DicomStack.zspacing">[docs]</a>        <span class="k">def</span> <span class="nf">zspacing</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
             <span class="sd">&quot;&quot;&quot;Check for constant slice spacing.&quot;&quot;&quot;</span>
             <span class="n">zval</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">zvalues</span><span class="p">()</span>
             <span class="n">zdif</span> <span class="o">=</span> <span class="n">zval</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">-</span> <span class="n">zval</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
-            <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">zdif</span><span class="p">,</span><span class="n">zdif</span><span class="p">[</span><span class="mi">0</span><span class="p">]):</span>
+            <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">zdif</span><span class="p">,</span> <span class="n">zdif</span><span class="p">[</span><span class="mi">0</span><span class="p">]):</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">spacingz</span> <span class="o">=</span> <span class="n">zdif</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">spacingz</span> <span class="o">=</span> <span class="kc">None</span>
@@ -694,29 +689,29 @@
 <div class="viewcode-block" id="DicomStack.spacing"><a class="viewcode-back" href="../../ref/plugins.imagearray.html#plugins.imagearray.DicomStack.spacing">[docs]</a>        <span class="k">def</span> <span class="nf">spacing</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
             <span class="sd">&quot;&quot;&quot;Return uniform spacing parameters, if uniform.&quot;&quot;&quot;</span>
             <span class="n">pspacing</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pspacing</span><span class="p">()</span>
-            <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">pspacing</span><span class="p">[:,</span><span class="mi">0</span><span class="p">],</span><span class="n">pspacing</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">])</span> <span class="ow">and</span> \
-               <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">pspacing</span><span class="p">[:,</span><span class="mi">1</span><span class="p">],</span><span class="n">pspacing</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]):</span>
+            <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">pspacing</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">pspacing</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span> <span class="ow">and</span> \
+               <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">pspacing</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">pspacing</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]):</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">spacingp</span> <span class="o">=</span> <span class="n">pspacing</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
                 <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">zspacing</span><span class="p">():</span>
-                    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">spacingp</span><span class="p">,[</span><span class="bp">self</span><span class="o">.</span><span class="n">spacingz</span><span class="p">]])</span>
+                    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">spacingp</span><span class="p">,</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">spacingz</span><span class="p">]])</span>
             <span class="k">return</span> <span class="kc">None</span></div>
 
 
-<div class="viewcode-block" id="DicomStack.image"><a class="viewcode-back" href="../../ref/plugins.imagearray.html#plugins.imagearray.DicomStack.image">[docs]</a>        <span class="k">def</span> <span class="nf">image</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">i</span><span class="p">):</span>
+<div class="viewcode-block" id="DicomStack.image"><a class="viewcode-back" href="../../ref/plugins.imagearray.html#plugins.imagearray.DicomStack.image">[docs]</a>        <span class="k">def</span> <span class="nf">image</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">i</span><span class="p">):</span>
             <span class="sd">&quot;&quot;&quot;Return the image at index i&quot;&quot;&quot;</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">ok</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">image</span></div>
 
 
-<div class="viewcode-block" id="DicomStack.pixar"><a class="viewcode-back" href="../../ref/plugins.imagearray.html#plugins.imagearray.DicomStack.pixar">[docs]</a>        <span class="k">def</span> <span class="nf">pixar</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">raw</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="DicomStack.pixar"><a class="viewcode-back" href="../../ref/plugins.imagearray.html#plugins.imagearray.DicomStack.pixar">[docs]</a>        <span class="k">def</span> <span class="nf">pixar</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">raw</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
             <span class="sd">&quot;&quot;&quot;Return the DicomStack as an array</span>
 
 <span class="sd">            Returns all images in a single array. This is only succesful</span>
 <span class="sd">            if all accepted images have the same size.</span>
 <span class="sd">            &quot;&quot;&quot;</span>
             <span class="k">if</span> <span class="n">raw</span><span class="p">:</span>
-                <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dstack</span><span class="p">([</span> <span class="n">obj</span><span class="o">.</span><span class="n">image</span> <span class="k">for</span> <span class="n">obj</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">ok</span> <span class="p">])</span>
+                <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dstack</span><span class="p">([</span><span class="n">obj</span><span class="o">.</span><span class="n">image</span> <span class="k">for</span> <span class="n">obj</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">ok</span><span class="p">])</span>
             <span class="k">else</span><span class="p">:</span>
-                 <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dstack</span><span class="p">([</span> <span class="n">obj</span><span class="o">.</span><span class="n">image</span><span class="o">*</span><span class="n">obj</span><span class="o">.</span><span class="n">slope</span><span class="o">+</span><span class="n">obj</span><span class="o">.</span><span class="n">intercept</span> <span class="k">for</span> <span class="n">obj</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">ok</span> <span class="p">])</span>
+                 <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dstack</span><span class="p">([</span><span class="n">obj</span><span class="o">.</span><span class="n">image</span><span class="o">*</span><span class="n">obj</span><span class="o">.</span><span class="n">slope</span><span class="o">+</span><span class="n">obj</span><span class="o">.</span><span class="n">intercept</span> <span class="k">for</span> <span class="n">obj</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">ok</span><span class="p">])</span>
             <span class="k">return</span> <span class="n">data</span></div></div>
 
 
@@ -760,7 +755,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -768,7 +763,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Apr 19, 2019.
+      Last updated on Jun 17, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

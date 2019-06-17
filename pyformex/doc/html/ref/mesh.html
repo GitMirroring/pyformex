@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>7. mesh — &#8212; pyFormex 1.0.6-r1 documentation</title>
+    <title>7. mesh — &#8212; pyFormex 1.0.7 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="opengl.colors.html" title="6. opengl.colors — Playing with colors."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -367,10 +367,10 @@ available:</p>
 <p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">M</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;tri3&#39;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">M</span><span class="o">.</span><span class="n">eltype</span>
-<span class="go">ElementType(&#39;Tri3&#39;)</span>
+<span class="go">Tri3</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">M</span><span class="o">.</span><span class="n">eltype</span> <span class="o">=</span> <span class="s1">&#39;line3&#39;</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">M</span><span class="o">.</span><span class="n">eltype</span>
-<span class="go">ElementType(&#39;Line3&#39;)</span>
+<span class="go">Line3</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">M</span><span class="p">)</span>
 <span class="go">Mesh: nnodes: 3, nelems: 1, nplex: 3, level: 1, eltype: line3</span>
 <span class="go">BBox: [ 0.  0.  0.], [ 1.  1.  0.]</span>
@@ -406,7 +406,7 @@ of the Mesh.</td>
 </table>
 <p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Mesh</span><span class="p">(</span><span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;tri3&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">setEltype</span><span class="p">(</span><span class="s1">&#39;line3&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">eltype</span>
-<span class="go">ElementType(&#39;Line3&#39;)</span>
+<span class="go">Line3</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -432,7 +432,7 @@ of the Mesh.</td>
 </div>
 <p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;4:0123&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">toMesh</span><span class="p">()</span><span class="o">.</span><span class="n">elType</span><span class="p">()</span>
-<span class="go">ElementType(&#39;Quad4&#39;)</span>
+<span class="go">Quad4</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -2685,7 +2685,7 @@ conversion algorithm.</td>
         <li class="right" >
           <a href="opengl.colors.html" title="6. opengl.colors — Playing with colors."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -2693,7 +2693,7 @@ conversion algorithm.</td>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on May 15, 2019.
+      Last updated on Jun 17, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

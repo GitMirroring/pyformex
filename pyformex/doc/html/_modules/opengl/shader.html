@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>opengl.shader &#8212; pyFormex 1.0.6-r1 documentation</title>
+    <title>opengl.shader &#8212; pyFormex 1.0.7 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,12 +97,12 @@
   <h1>Source code for opengl.shader</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 1.0.6  (Tue Mar 19 11:06:48 CET 2019)</span>
+<span class="c1">##  This file is part of pyFormex 1.0.7  (Mon Jun 17 12:20:39 CEST 2019)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
 <span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
-<span class="c1">##  Copyright 2004-2018 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Copyright 2004-2019 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
 <span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
 <span class="c1">##</span>
 <span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
@@ -145,12 +145,12 @@
     <span class="n">vendor</span> <span class="o">=</span> <span class="n">glversion</span><span class="p">[</span><span class="s1">&#39;vendor&#39;</span><span class="p">]</span>
     <span class="n">renderer</span> <span class="o">=</span> <span class="n">glversion</span><span class="p">[</span><span class="s1">&#39;renderer&#39;</span><span class="p">]</span>
     <span class="n">version</span> <span class="o">=</span> <span class="n">glversion</span><span class="p">[</span><span class="s1">&#39;version&#39;</span><span class="p">]</span>
-    <span class="n">vmajor</span><span class="p">,</span><span class="n">vminor</span> <span class="o">=</span> <span class="n">version</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">)[:</span><span class="mi">2</span><span class="p">]</span>
+    <span class="n">vmajor</span><span class="p">,</span> <span class="n">vminor</span> <span class="o">=</span> <span class="n">version</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">)[:</span><span class="mi">2</span><span class="p">]</span>
     <span class="n">fmt</span> <span class="o">=</span> <span class="n">viewport</span><span class="o">.</span><span class="n">opengl_format</span>
-    <span class="n">major</span><span class="p">,</span><span class="n">minor</span> <span class="o">=</span> <span class="n">fmt</span><span class="o">.</span><span class="n">majorVersion</span><span class="p">(),</span> <span class="n">fmt</span><span class="o">.</span><span class="n">minorVersion</span><span class="p">()</span>
-    <span class="n">availversion</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="si">%s</span><span class="s2">.</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">vmajor</span><span class="p">,</span><span class="n">vminor</span><span class="p">)</span>
-    <span class="n">activeversion</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="si">%s</span><span class="s2">.</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">major</span><span class="p">,</span><span class="n">minor</span><span class="p">)</span>
-    <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Vendor: </span><span class="si">%s</span><span class="s2">; Renderer: </span><span class="si">%s</span><span class="s2">; Available version: </span><span class="si">%s</span><span class="s2">; Active version </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">vendor</span><span class="p">,</span><span class="n">renderer</span><span class="p">,</span><span class="n">availversion</span><span class="p">,</span><span class="n">activeversion</span><span class="p">),</span><span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">OPENGL</span><span class="p">)</span>
+    <span class="n">major</span><span class="p">,</span> <span class="n">minor</span> <span class="o">=</span> <span class="n">fmt</span><span class="o">.</span><span class="n">majorVersion</span><span class="p">(),</span> <span class="n">fmt</span><span class="o">.</span><span class="n">minorVersion</span><span class="p">()</span>
+    <span class="n">availversion</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="si">%s</span><span class="s2">.</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">vmajor</span><span class="p">,</span> <span class="n">vminor</span><span class="p">)</span>
+    <span class="n">activeversion</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="si">%s</span><span class="s2">.</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">major</span><span class="p">,</span> <span class="n">minor</span><span class="p">)</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Vendor: </span><span class="si">%s</span><span class="s2">; Renderer: </span><span class="si">%s</span><span class="s2">; Available version: </span><span class="si">%s</span><span class="s2">; Active version </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">vendor</span><span class="p">,</span> <span class="n">renderer</span><span class="p">,</span> <span class="n">availversion</span><span class="p">,</span> <span class="n">activeversion</span><span class="p">),</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">OPENGL</span><span class="p">)</span>
     <span class="c1">#shortversion = &quot;%s.%s&quot; % (major,minor)</span>
     <span class="c1"># Default shaders</span>
     <span class="n">dirname</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">pyformexdir</span> <span class="o">/</span> <span class="s1">&#39;glsl&#39;</span>
@@ -164,7 +164,7 @@
 
         <span class="c1"># Default shaders for some hardware</span>
 
-        <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Selecting best default shader&quot;</span><span class="p">,</span><span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">OPENGL</span><span class="p">)</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Selecting best default shader&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">OPENGL</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="s1">&#39;Mesa&#39;</span> <span class="ow">in</span> <span class="n">renderer</span> <span class="ow">or</span> <span class="s1">&#39;Mesa&#39;</span> <span class="ow">in</span> <span class="n">version</span><span class="p">:</span>
             <span class="n">pf</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">shader</span> <span class="o">=</span> <span class="s1">&#39;mesa&#39;</span>
@@ -179,7 +179,7 @@
         <span class="n">fragmentshader</span> <span class="o">+=</span> <span class="s1">&#39;_</span><span class="si">%s</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="n">pf</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">shader</span>
     <span class="n">vertexshader</span> <span class="o">+=</span> <span class="s1">&#39;.c&#39;</span>
     <span class="n">fragmentshader</span> <span class="o">+=</span> <span class="s1">&#39;.c&#39;</span>
-    <span class="k">return</span> <span class="n">vertexshader</span><span class="p">,</span><span class="n">fragmentshader</span></div>
+    <span class="k">return</span> <span class="n">vertexshader</span><span class="p">,</span> <span class="n">fragmentshader</span></div>
 
 
 <div class="viewcode-block" id="Shader"><a class="viewcode-back" href="../../ref/opengl.shader.html#opengl.shader.Shader">[docs]</a><span class="k">class</span> <span class="nc">Shader</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
@@ -252,17 +252,17 @@
         <span class="s1">&#39;picking&#39;</span><span class="p">,</span>
     <span class="p">]</span>
 
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">vshader</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">fshader</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">attributes</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">uniforms</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vshader</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">fshader</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">attributes</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">uniforms</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="n">_vertexshader</span><span class="p">,</span> <span class="n">_fragmentshader</span> <span class="o">=</span> <span class="n">defaultShaders</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">vshader</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">vshader</span> <span class="o">=</span> <span class="n">_vertexshader</span>
-        <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Using vertex shader </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">vshader</span><span class="p">,</span><span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">OPENGL</span><span class="p">)</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Using vertex shader </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">vshader</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">OPENGL</span><span class="p">)</span>
         <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">vshader</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">VertexShader</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
 
         <span class="k">if</span> <span class="n">fshader</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">fshader</span> <span class="o">=</span> <span class="n">_fragmentshader</span>
-        <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Using fragment shader </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">fshader</span><span class="p">,</span><span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">OPENGL</span><span class="p">)</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Using fragment shader </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">fshader</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">OPENGL</span><span class="p">)</span>
         <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">fshader</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">FragmentShader</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
 
@@ -283,7 +283,7 @@
 
 <div class="viewcode-block" id="Shader.locations"><a class="viewcode-back" href="../../ref/opengl.shader.html#opengl.shader.Shader.locations">[docs]</a>    <span class="k">def</span> <span class="nf">locations</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">func</span><span class="p">,</span> <span class="n">keys</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Create a dict with the locations of the specified keys&quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="nb">dict</span><span class="p">([(</span><span class="n">k</span><span class="p">,</span> <span class="n">func</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">shader</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span> <span class="p">])</span></div>
+        <span class="k">return</span> <span class="nb">dict</span><span class="p">([(</span><span class="n">k</span><span class="p">,</span> <span class="n">func</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">shader</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">])</span></div>
 
 
 <div class="viewcode-block" id="Shader.uniformInt"><a class="viewcode-back" href="../../ref/opengl.shader.html#opengl.shader.Shader.uniformInt">[docs]</a>    <span class="k">def</span> <span class="nf">uniformInt</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
@@ -326,7 +326,7 @@
         <span class="n">GL</span><span class="o">.</span><span class="n">glUniformMatrix3fv</span><span class="p">(</span><span class="n">loc</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="Shader.bind"><a class="viewcode-back" href="../../ref/opengl.shader.html#opengl.shader.Shader.bind">[docs]</a>    <span class="k">def</span> <span class="nf">bind</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">picking</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="Shader.bind"><a class="viewcode-back" href="../../ref/opengl.shader.html#opengl.shader.Shader.bind">[docs]</a>    <span class="k">def</span> <span class="nf">bind</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">picking</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Bind the shader program&quot;&quot;&quot;</span>
         <span class="n">shaders</span><span class="o">.</span><span class="n">glUseProgram</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">shader</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">uniformInt</span><span class="p">(</span><span class="s1">&#39;picking&#39;</span><span class="p">,</span> <span class="n">picking</span><span class="p">)</span></div>
@@ -380,7 +380,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -388,7 +388,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Apr 19, 2019.
+      Last updated on Jun 17, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

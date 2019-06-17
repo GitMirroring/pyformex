@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>flatkeydb &#8212; pyFormex 1.0.6-r1 documentation</title>
+    <title>flatkeydb &#8212; pyFormex 1.0.7 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,12 +97,12 @@
   <h1>Source code for flatkeydb</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 1.0.6  (Tue Mar 19 11:06:48 CET 2019)</span>
+<span class="c1">##  This file is part of pyFormex 1.0.7  (Mon Jun 17 12:20:39 CEST 2019)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
 <span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
-<span class="c1">##  Copyright 2004-2018 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Copyright 2004-2019 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
 <span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
 <span class="c1">##</span>
 <span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
@@ -118,6 +118,7 @@
 <span class="c1">##  You should have received a copy of the GNU General Public License</span>
 <span class="c1">##  along with this program.  If not, see http://www.gnu.org/licenses/.</span>
 <span class="c1">##</span>
+
 <span class="sd">&quot;&quot;&quot;Flat Text File Database.</span>
 
 <span class="sd">A simple database stored as a flat text file.</span>
@@ -165,9 +166,9 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">n</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">key_sep</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">return</span> <span class="p">(</span> <span class="n">s</span><span class="p">[:</span><span class="n">n</span><span class="p">],</span> <span class="n">s</span><span class="p">[</span><span class="n">n</span><span class="o">+</span><span class="nb">len</span><span class="p">(</span><span class="n">key_sep</span><span class="p">):]</span> <span class="p">)</span>
+        <span class="k">return</span> <span class="p">(</span><span class="n">s</span><span class="p">[:</span><span class="n">n</span><span class="p">],</span> <span class="n">s</span><span class="p">[</span><span class="n">n</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">key_sep</span><span class="p">):])</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">return</span> <span class="p">(</span> <span class="n">s</span><span class="p">,</span> <span class="s1">&#39;&#39;</span> <span class="p">)</span></div>
+        <span class="k">return</span> <span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="ignore_error"><a class="viewcode-back" href="../ref/flatkeydb.html#flatkeydb.ignore_error">[docs]</a><span class="k">def</span> <span class="nf">ignore_error</span><span class="p">(</span><span class="n">dummy</span><span class="p">):</span>
@@ -181,6 +182,7 @@
 
 <span class="c1"># The Flat text file database class</span>
 <div class="viewcode-block" id="FlatDB"><a class="viewcode-back" href="../ref/flatkeydb.html#flatkeydb.FlatDB">[docs]</a><span class="k">class</span> <span class="nc">FlatDB</span><span class="p">(</span><span class="nb">dict</span><span class="p">):</span>
+
     <span class="sd">&quot;&quot;&quot;A database stored as a dictionary of dictionaries.</span>
 
 <span class="sd">    Each record is a dictionary where keys and values are just strings.</span>
@@ -252,11 +254,17 @@
 <span class="sd">    Overriding is done by changing the instance attibute.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">req_keys</span><span class="o">=</span><span class="p">[],</span> <span class="n">comment</span> <span class="o">=</span> <span class="s1">&#39;#&#39;</span><span class="p">,</span> <span class="n">key_sep</span> <span class="o">=</span> <span class="s1">&#39;=&#39;</span><span class="p">,</span>
-                 <span class="n">beginrec</span> <span class="o">=</span> <span class="s1">&#39;beginrec&#39;</span><span class="p">,</span> <span class="n">endrec</span> <span class="o">=</span> <span class="s1">&#39;endrec&#39;</span><span class="p">,</span>
-                 <span class="n">strip_blanks</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">strip_quotes</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-                 <span class="n">check_func</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-                 <span class="p">):</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">req_keys</span><span class="o">=</span><span class="p">[],</span>
+        <span class="n">comment</span><span class="o">=</span><span class="s1">&#39;#&#39;</span><span class="p">,</span>
+        <span class="n">key_sep</span><span class="o">=</span><span class="s1">&#39;=&#39;</span><span class="p">,</span>
+        <span class="n">beginrec</span><span class="o">=</span><span class="s1">&#39;beginrec&#39;</span><span class="p">,</span>
+        <span class="n">endrec</span><span class="o">=</span><span class="s1">&#39;endrec&#39;</span><span class="p">,</span>
+        <span class="n">strip_blanks</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">strip_quotes</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">check_func</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Initialize a new (empty) database.&quot;&quot;&quot;</span>
 
         <span class="nb">dict</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
@@ -272,7 +280,6 @@
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">check_func</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">callable</span><span class="p">(</span><span class="n">check_func</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">&quot;FlatDB: check_func should be callable&quot;</span><span class="p">)</span>
 
-
 <div class="viewcode-block" id="FlatDB.newRecord"><a class="viewcode-back" href="../ref/flatkeydb.html#flatkeydb.FlatDB.newRecord">[docs]</a>    <span class="k">def</span> <span class="nf">newRecord</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Returns a new (empty) record.</span>
 
@@ -282,11 +289,9 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="p">{}</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">req_keys</span><span class="p">)</span></div>
 
-
 <div class="viewcode-block" id="FlatDB.checkKeys"><a class="viewcode-back" href="../ref/flatkeydb.html#flatkeydb.FlatDB.checkKeys">[docs]</a>    <span class="k">def</span> <span class="nf">checkKeys</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">record</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Check that record has the required keys.&quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="nb">all</span><span class="p">([</span><span class="n">k</span> <span class="ow">in</span> <span class="n">record</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">req_keys</span><span class="p">])</span></div>
-
 
 <div class="viewcode-block" id="FlatDB.checkRecord"><a class="viewcode-back" href="../ref/flatkeydb.html#flatkeydb.FlatDB.checkRecord">[docs]</a>    <span class="k">def</span> <span class="nf">checkRecord</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">record</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Check a record.</span>
@@ -299,11 +304,11 @@
 <span class="sd">        This method can safely be overriden in subclasses.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">OK</span> <span class="o">=</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">checkKeys</span><span class="p">(</span><span class="n">record</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">check_func</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">check_func</span><span class="p">(</span><span class="n">record</span><span class="p">)</span> <span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">check_func</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">check_func</span><span class="p">(</span><span class="n">record</span><span class="p">)</span>
+        <span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">OK</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">record_error_handler</span><span class="p">(</span><span class="n">record</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">OK</span></div>
-
 
 <div class="viewcode-block" id="FlatDB.record_error_handler"><a class="viewcode-back" href="../ref/flatkeydb.html#flatkeydb.FlatDB.record_error_handler">[docs]</a>    <span class="k">def</span> <span class="nf">record_error_handler</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">record</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Error handler called when a check error on record is discovered.</span>
@@ -313,7 +318,6 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;FlatDB: invalid record : </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">record</span><span class="p">)</span></div>
 
-
 <div class="viewcode-block" id="FlatDB.key_error_handler"><a class="viewcode-back" href="../ref/flatkeydb.html#flatkeydb.FlatDB.key_error_handler">[docs]</a>    <span class="k">def</span> <span class="nf">key_error_handler</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Error handler called when a duplicate key is found.</span>
 
@@ -321,7 +325,6 @@
 <span class="sd">        This method can safely be overriden in subclasses.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;FlatDB: duplicate key : &#39;</span><span class="si">%s</span><span class="s2">&#39;&quot;</span> <span class="o">%</span> <span class="n">key</span><span class="p">)</span></div>
-
 
     <span class="k">def</span> <span class="nf">__setitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">record</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Sets the record with specified primary key (if record is valid).</span>
@@ -333,7 +336,6 @@
             <span class="n">record</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">key</span>
             <span class="nb">dict</span><span class="o">.</span><span class="fm">__setitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">record</span><span class="p">)</span>
 
-
 <div class="viewcode-block" id="FlatDB.insert"><a class="viewcode-back" href="../ref/flatkeydb.html#flatkeydb.FlatDB.insert">[docs]</a>    <span class="k">def</span> <span class="nf">insert</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">record</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Insert a record to the database, overwriting existing records.</span>
 
@@ -343,7 +345,6 @@
 <span class="sd">        the same primary key.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="fm">__setitem__</span><span class="p">(</span><span class="n">record</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">key</span><span class="p">],</span> <span class="n">record</span><span class="p">)</span></div>
-
 
 <div class="viewcode-block" id="FlatDB.append"><a class="viewcode-back" href="../ref/flatkeydb.html#flatkeydb.FlatDB.append">[docs]</a>    <span class="k">def</span> <span class="nf">append</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">record</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Add a record to the database.</span>
@@ -356,7 +357,6 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">key_error_handler</span><span class="p">(</span><span class="n">record</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">key</span><span class="p">])</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">record</span><span class="p">)</span></div>
-
 
 <div class="viewcode-block" id="FlatDB.splitKeyValue"><a class="viewcode-back" href="../ref/flatkeydb.html#flatkeydb.FlatDB.splitKeyValue">[docs]</a>    <span class="k">def</span> <span class="nf">splitKeyValue</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">line</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Split a line in key,value pair.</span>
@@ -373,7 +373,6 @@
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">strip_quotes</span><span class="p">:</span>
             <span class="n">value</span> <span class="o">=</span> <span class="n">unQuote</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
         <span class="k">return</span> <span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span></div>
-
 
 <div class="viewcode-block" id="FlatDB.parseLine"><a class="viewcode-back" href="../ref/flatkeydb.html#flatkeydb.FlatDB.parseLine">[docs]</a>    <span class="k">def</span> <span class="nf">parseLine</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">line</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Parse a line of the flat database file.</span>
@@ -434,7 +433,6 @@
             <span class="k">return</span> <span class="mi">0</span>
         <span class="k">return</span> <span class="mi">0</span></div>
 
-
 <div class="viewcode-block" id="FlatDB.parse"><a class="viewcode-back" href="../ref/flatkeydb.html#flatkeydb.FlatDB.parse">[docs]</a>    <span class="k">def</span> <span class="nf">parse</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">lines</span><span class="p">,</span> <span class="n">ignore</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">filename</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Read a database from text.</span>
 
@@ -450,9 +448,11 @@
         <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">lines</span><span class="p">:</span>
             <span class="n">linenr</span> <span class="o">+=</span> <span class="mi">1</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">parseLine</span><span class="p">(</span><span class="n">line</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">ignore</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;FlatDB: error while reading line </span><span class="si">%d</span><span class="s2"> of database (File: </span><span class="si">%s</span><span class="s2">)</span><span class="se">\n</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">linenr</span><span class="p">,</span> <span class="n">filename</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">error_msg</span><span class="p">))</span>
+                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                    <span class="s2">&quot;FlatDB: error while reading line </span><span class="si">%d</span><span class="s2"> of database (File: </span><span class="si">%s</span><span class="s2">)</span><span class="se">\n</span><span class="si">%s</span><span class="s2">&quot;</span>
+                    <span class="o">%</span> <span class="p">(</span><span class="n">linenr</span><span class="p">,</span> <span class="n">filename</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">error_msg</span><span class="p">)</span>
+                <span class="p">)</span>
                 <span class="k">break</span></div>
-
 
 <div class="viewcode-block" id="FlatDB.readFile"><a class="viewcode-back" href="../ref/flatkeydb.html#flatkeydb.FlatDB.readFile">[docs]</a>    <span class="k">def</span> <span class="nf">readFile</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">filename</span><span class="p">,</span> <span class="n">ignore</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Read a database from file.</span>
@@ -462,7 +462,7 @@
 <span class="sd">        If ignore is True, all lines that are not between a (beginrec,endrec)</span>
 <span class="sd">        pair are simply ignored. Default is to raise a RuntimeError.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">infile</span><span class="o">=</span><span class="kc">None</span>
+        <span class="n">infile</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">infile</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">)</span>
             <span class="n">lines</span> <span class="o">=</span> <span class="n">infile</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
@@ -472,8 +472,7 @@
 
         <span class="bp">self</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">lines</span><span class="p">,</span> <span class="n">ignore</span><span class="p">,</span> <span class="n">filename</span><span class="p">)</span></div>
 
-
-<div class="viewcode-block" id="FlatDB.writeFile"><a class="viewcode-back" href="../ref/flatkeydb.html#flatkeydb.FlatDB.writeFile">[docs]</a>    <span class="k">def</span> <span class="nf">writeFile</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">filename</span><span class="p">,</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;w&#39;</span><span class="p">,</span><span class="n">header</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="FlatDB.writeFile"><a class="viewcode-back" href="../ref/flatkeydb.html#flatkeydb.FlatDB.writeFile">[docs]</a>    <span class="k">def</span> <span class="nf">writeFile</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">filename</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;w&#39;</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Write the database to a text file.</span>
 
 <span class="sd">        Default mode is &#39;w&#39;. Use &#39;a&#39; to append to the file.</span>
@@ -484,39 +483,38 @@
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">header</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
             <span class="n">outfile</span><span class="o">.</span><span class="n">writelines</span><span class="p">(</span><span class="n">header</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
-            <span class="n">s</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">beginrec</span><span class="o">+</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span>
+            <span class="n">s</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">beginrec</span> <span class="o">+</span> <span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span>
             <span class="k">for</span> <span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span> <span class="ow">in</span> <span class="n">record</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
                 <span class="n">s</span> <span class="o">+=</span> <span class="s2">&quot;  </span><span class="si">%s%s%s</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">key_sep</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span>
-            <span class="n">s</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">endrec</span><span class="o">+</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span>
+            <span class="n">s</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">endrec</span> <span class="o">+</span> <span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span>
             <span class="n">outfile</span><span class="o">.</span><span class="n">writelines</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">outfile</span><span class="p">,</span> <span class="n">file</span><span class="p">):</span>
             <span class="n">outfile</span><span class="o">.</span><span class="n">close</span><span class="p">()</span></div>
-
 
 <div class="viewcode-block" id="FlatDB.match"><a class="viewcode-back" href="../ref/flatkeydb.html#flatkeydb.FlatDB.match">[docs]</a>    <span class="k">def</span> <span class="nf">match</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return a list of records matching key=value.</span>
 
 <span class="sd">        This returns a list of primary keys of the matching records.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="p">[</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span> <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="bp">self</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="ow">and</span>
-                 <span class="bp">self</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">key</span><span class="p">]</span> <span class="o">==</span> <span class="n">value</span> <span class="p">]</span></div></div>
-
+        <span class="k">return</span> <span class="p">[</span>
+            <span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span> <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="bp">self</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="ow">and</span> <span class="bp">self</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">key</span><span class="p">]</span> <span class="o">==</span> <span class="n">value</span>
+        <span class="p">]</span></div></div>
 
 
 <span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
 
     <span class="n">db</span> <span class="o">=</span> <span class="n">FlatDB</span><span class="p">([</span><span class="s1">&#39;aa&#39;</span><span class="p">])</span>
-    <span class="n">db</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s1">&#39;aa&#39;</span><span class="p">:</span><span class="s1">&#39;bb&#39;</span><span class="p">})</span>
-    <span class="n">db</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s1">&#39;aa&#39;</span><span class="p">:</span><span class="s1">&#39;cc&#39;</span><span class="p">})</span>
+    <span class="n">db</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s1">&#39;aa&#39;</span><span class="p">:</span> <span class="s1">&#39;bb&#39;</span><span class="p">})</span>
+    <span class="n">db</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s1">&#39;aa&#39;</span><span class="p">:</span> <span class="s1">&#39;cc&#39;</span><span class="p">})</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">db</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">db</span><span class="p">[</span><span class="s1">&#39;bb&#39;</span><span class="p">])</span>
-    <span class="n">db</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span> <span class="s1">&#39;aa&#39;</span><span class="p">:</span><span class="s1">&#39;dd&#39;</span><span class="p">}</span>
+    <span class="n">db</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;aa&#39;</span><span class="p">:</span> <span class="s1">&#39;dd&#39;</span><span class="p">}</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">db</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">db</span><span class="p">))</span>
 
     <span class="n">mat</span> <span class="o">=</span> <span class="n">FlatDB</span><span class="p">([</span><span class="s1">&#39;name&#39;</span><span class="p">],</span> <span class="n">beginrec</span><span class="o">=</span><span class="s1">&#39;material&#39;</span><span class="p">,</span> <span class="n">endrec</span><span class="o">=</span><span class="s1">&#39;endmaterial&#39;</span><span class="p">)</span>
     <span class="n">mat</span><span class="o">.</span><span class="n">readFile</span><span class="p">(</span><span class="s1">&#39;data/materials.db&#39;</span><span class="p">)</span>
-    <span class="n">mat</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s1">&#39;name&#39;</span><span class="p">:</span><span class="s1">&#39;concrete&#39;</span><span class="p">,</span> <span class="s1">&#39;junk&#39;</span><span class="p">:</span><span class="s1">&#39;&#39;</span><span class="p">})</span>
+    <span class="n">mat</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;concrete&#39;</span><span class="p">,</span> <span class="s1">&#39;junk&#39;</span><span class="p">:</span> <span class="s1">&#39;&#39;</span><span class="p">})</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">mat</span><span class="p">)</span>
 
     <span class="n">mat</span><span class="o">.</span><span class="n">writeFile</span><span class="p">(</span><span class="s1">&#39;materials.copy&#39;</span><span class="p">)</span>
@@ -525,14 +523,14 @@
         <span class="nb">print</span><span class="p">(</span><span class="n">mat</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
     <span class="n">mat</span> <span class="o">=</span> <span class="n">FlatDB</span><span class="p">(</span><span class="n">req_keys</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">],</span> <span class="n">beginrec</span><span class="o">=</span><span class="s1">&#39;material&#39;</span><span class="p">,</span> <span class="n">endrec</span><span class="o">=</span><span class="s1">&#39;endmaterial&#39;</span><span class="p">)</span>
     <span class="n">mat</span><span class="o">.</span><span class="n">readFile</span><span class="p">(</span><span class="s1">&#39;data/materials.db&#39;</span><span class="p">)</span>
-    <span class="n">mat</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s1">&#39;name&#39;</span><span class="p">:</span><span class="s1">&#39;concrete&#39;</span><span class="p">})</span>
+    <span class="n">mat</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;concrete&#39;</span><span class="p">})</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="n">mat</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s1">&#39;junk&#39;</span><span class="p">:</span><span class="s1">&#39;concrete&#39;</span><span class="p">})</span>
+        <span class="n">mat</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s1">&#39;junk&#39;</span><span class="p">:</span> <span class="s1">&#39;concrete&#39;</span><span class="p">})</span>
     <span class="k">except</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Could not append record without &#39;name&#39; field&quot;</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">mat</span><span class="p">)</span>
     <span class="n">mat</span><span class="o">.</span><span class="n">key_error_handler</span> <span class="o">=</span> <span class="n">ignore_error</span>
-    <span class="n">mat</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s1">&#39;name&#39;</span><span class="p">:</span><span class="s1">&#39;concrete&#39;</span><span class="p">})</span>
+    <span class="n">mat</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;concrete&#39;</span><span class="p">})</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">mat</span><span class="p">)</span>
 
     <span class="c1"># Variant without endmarker</span>
@@ -563,7 +561,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -571,7 +569,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Apr 19, 2019.
+      Last updated on Jun 17, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

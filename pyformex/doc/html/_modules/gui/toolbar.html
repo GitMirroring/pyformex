@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>gui.toolbar &#8212; pyFormex 1.0.6-r1 documentation</title>
+    <title>gui.toolbar &#8212; pyFormex 1.0.7 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,12 +97,12 @@
   <h1>Source code for gui.toolbar</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 1.0.6  (Tue Mar 19 11:06:48 CET 2019)</span>
+<span class="c1">##  This file is part of pyFormex 1.0.7  (Mon Jun 17 12:20:39 CEST 2019)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
 <span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
-<span class="c1">##  Copyright 2004-2018 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Copyright 2004-2019 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
 <span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
 <span class="c1">##</span>
 <span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
@@ -132,7 +132,7 @@
 
 <span class="c1">################### General Button Functions ###########</span>
 
-<div class="viewcode-block" id="addButton"><a class="viewcode-back" href="../../ref/gui.toolbar.html#gui.toolbar.addButton">[docs]</a><span class="k">def</span> <span class="nf">addButton</span><span class="p">(</span><span class="n">toolbar</span><span class="p">,</span><span class="n">tooltip</span><span class="p">,</span><span class="n">icon</span><span class="p">,</span><span class="n">func</span><span class="p">,</span><span class="n">repeat</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">toggle</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">checked</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">icon0</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<div class="viewcode-block" id="addButton"><a class="viewcode-back" href="../../ref/gui.toolbar.html#gui.toolbar.addButton">[docs]</a><span class="k">def</span> <span class="nf">addButton</span><span class="p">(</span><span class="n">toolbar</span><span class="p">,</span> <span class="n">tooltip</span><span class="p">,</span> <span class="n">icon</span><span class="p">,</span> <span class="n">func</span><span class="p">,</span> <span class="n">repeat</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">toggle</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">checked</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">icon0</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Add a button to a toolbar.</span>
 
 <span class="sd">    - `toolbar`: the toolbar where the button will be added</span>
@@ -187,17 +187,17 @@
     <span class="kn">from</span> <span class="nn">pyformex.gui.menus</span> <span class="k">import</span> <span class="n">File</span>
     <span class="n">action</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="n">avail_buttons</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="p">(</span> <span class="s2">&quot;Play&quot;</span><span class="p">,</span> <span class="s2">&quot;next&quot;</span><span class="p">,</span> <span class="n">draw</span><span class="o">.</span><span class="n">play</span><span class="p">,</span> <span class="kc">False</span> <span class="p">),</span>
-        <span class="p">(</span> <span class="s2">&quot;ReRun&quot;</span><span class="p">,</span> <span class="s2">&quot;rerun&quot;</span><span class="p">,</span> <span class="n">draw</span><span class="o">.</span><span class="n">replay</span><span class="p">,</span> <span class="kc">False</span> <span class="p">),</span>
+        <span class="p">(</span><span class="s2">&quot;Play&quot;</span><span class="p">,</span> <span class="s2">&quot;next&quot;</span><span class="p">,</span> <span class="n">draw</span><span class="o">.</span><span class="n">play</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">&quot;ReRun&quot;</span><span class="p">,</span> <span class="s2">&quot;rerun&quot;</span><span class="p">,</span> <span class="n">draw</span><span class="o">.</span><span class="n">replay</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span>
         <span class="c1">## ( &quot;Step&quot;, &quot;nextstop&quot;, draw.step, False ),</span>
-        <span class="p">(</span> <span class="s2">&quot;Continue&quot;</span><span class="p">,</span> <span class="s2">&quot;ff&quot;</span><span class="p">,</span> <span class="n">draw</span><span class="o">.</span><span class="n">fforward</span><span class="p">,</span> <span class="kc">False</span> <span class="p">),</span>
-        <span class="p">(</span> <span class="s2">&quot;Stop&quot;</span><span class="p">,</span> <span class="s2">&quot;stop&quot;</span><span class="p">,</span> <span class="n">draw</span><span class="o">.</span><span class="n">raiseExit</span><span class="p">,</span> <span class="kc">False</span> <span class="p">),</span>
-        <span class="p">(</span> <span class="s2">&quot;Edit&quot;</span><span class="p">,</span> <span class="s2">&quot;pencil&quot;</span><span class="p">,</span> <span class="n">File</span><span class="o">.</span><span class="n">editApp</span><span class="p">,</span> <span class="kc">False</span> <span class="p">),</span>
-        <span class="p">(</span> <span class="s2">&quot;Info&quot;</span><span class="p">,</span> <span class="s2">&quot;info&quot;</span><span class="p">,</span> <span class="n">draw</span><span class="o">.</span><span class="n">showDoc</span><span class="p">,</span> <span class="kc">False</span> <span class="p">),</span>
+        <span class="p">(</span><span class="s2">&quot;Continue&quot;</span><span class="p">,</span> <span class="s2">&quot;ff&quot;</span><span class="p">,</span> <span class="n">draw</span><span class="o">.</span><span class="n">fforward</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">&quot;Stop&quot;</span><span class="p">,</span> <span class="s2">&quot;stop&quot;</span><span class="p">,</span> <span class="n">draw</span><span class="o">.</span><span class="n">raiseExit</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">&quot;Edit&quot;</span><span class="p">,</span> <span class="s2">&quot;pencil&quot;</span><span class="p">,</span> <span class="n">File</span><span class="o">.</span><span class="n">editApp</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">&quot;Info&quot;</span><span class="p">,</span> <span class="s2">&quot;info&quot;</span><span class="p">,</span> <span class="n">draw</span><span class="o">.</span><span class="n">showDoc</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span>
         <span class="p">]</span>
     <span class="c1"># Filter configured buttons</span>
     <span class="n">show_buttons</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;gui/actionbuttons&#39;</span><span class="p">]</span>
-    <span class="n">show_buttons</span> <span class="o">=</span> <span class="p">[</span> <span class="n">b</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">avail_buttons</span> <span class="k">if</span> <span class="n">b</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="n">show_buttons</span> <span class="p">]</span>
+    <span class="n">show_buttons</span> <span class="o">=</span> <span class="p">[</span><span class="n">b</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">avail_buttons</span> <span class="k">if</span> <span class="n">b</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="n">show_buttons</span><span class="p">]</span>
     <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">icon</span><span class="p">,</span> <span class="n">func</span><span class="p">,</span> <span class="n">enabled</span> <span class="ow">in</span> <span class="n">show_buttons</span><span class="p">:</span>
         <span class="n">action</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">addButton</span><span class="p">(</span><span class="n">toolbar</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">icon</span><span class="p">,</span> <span class="n">func</span><span class="p">,</span> <span class="n">enabled</span><span class="o">=</span><span class="n">enabled</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">action</span></div>
@@ -215,25 +215,25 @@
     <span class="c1"># optional:</span>
     <span class="c1">#  3 : REPEAT  (default True)</span>
     <span class="kn">from</span> <span class="nn">pyformex.gui.menus</span> <span class="k">import</span> <span class="n">Camera</span>
-    <span class="n">buttons</span> <span class="o">=</span> <span class="p">[</span> <span class="p">[</span> <span class="s2">&quot;Rotate left&quot;</span><span class="p">,</span> <span class="s2">&quot;rotleft&quot;</span><span class="p">,</span> <span class="n">Camera</span><span class="o">.</span><span class="n">rotLeft</span> <span class="p">],</span>
-                <span class="p">[</span> <span class="s2">&quot;Rotate right&quot;</span><span class="p">,</span> <span class="s2">&quot;rotright&quot;</span><span class="p">,</span> <span class="n">Camera</span><span class="o">.</span><span class="n">rotRight</span> <span class="p">],</span>
-                <span class="p">[</span> <span class="s2">&quot;Rotate up&quot;</span><span class="p">,</span> <span class="s2">&quot;rotup&quot;</span><span class="p">,</span> <span class="n">Camera</span><span class="o">.</span><span class="n">rotUp</span> <span class="p">],</span>
-                <span class="p">[</span> <span class="s2">&quot;Rotate down&quot;</span><span class="p">,</span> <span class="s2">&quot;rotdown&quot;</span><span class="p">,</span> <span class="n">Camera</span><span class="o">.</span><span class="n">rotDown</span> <span class="p">],</span>
-                <span class="p">[</span> <span class="s2">&quot;Twist left&quot;</span><span class="p">,</span> <span class="s2">&quot;twistleft&quot;</span><span class="p">,</span> <span class="n">Camera</span><span class="o">.</span><span class="n">twistLeft</span> <span class="p">],</span>
-                <span class="p">[</span> <span class="s2">&quot;Twist right&quot;</span><span class="p">,</span> <span class="s2">&quot;twistright&quot;</span><span class="p">,</span> <span class="n">Camera</span><span class="o">.</span><span class="n">twistRight</span> <span class="p">],</span>
-                <span class="p">[</span> <span class="s2">&quot;Translate left&quot;</span><span class="p">,</span> <span class="s2">&quot;left&quot;</span><span class="p">,</span> <span class="n">Camera</span><span class="o">.</span><span class="n">panLeft</span> <span class="p">],</span>
-                <span class="p">[</span> <span class="s2">&quot;Translate right&quot;</span><span class="p">,</span> <span class="s2">&quot;right&quot;</span><span class="p">,</span> <span class="n">Camera</span><span class="o">.</span><span class="n">panRight</span> <span class="p">],</span>
-                <span class="p">[</span> <span class="s2">&quot;Translate down&quot;</span><span class="p">,</span> <span class="s2">&quot;down&quot;</span><span class="p">,</span> <span class="n">Camera</span><span class="o">.</span><span class="n">panDown</span> <span class="p">],</span>
-                <span class="p">[</span> <span class="s2">&quot;Translate up&quot;</span><span class="p">,</span> <span class="s2">&quot;up&quot;</span><span class="p">,</span> <span class="n">Camera</span><span class="o">.</span><span class="n">panUp</span> <span class="p">],</span>
-                <span class="p">[</span> <span class="s2">&quot;Zoom Out&quot;</span><span class="p">,</span> <span class="s2">&quot;zoomout&quot;</span><span class="p">,</span> <span class="n">Camera</span><span class="o">.</span><span class="n">dollyOut</span> <span class="p">],</span>
-                <span class="p">[</span> <span class="s2">&quot;Zoom In&quot;</span><span class="p">,</span> <span class="s2">&quot;zoomin&quot;</span><span class="p">,</span> <span class="n">Camera</span><span class="o">.</span><span class="n">dollyIn</span> <span class="p">],</span>
-                <span class="p">[</span> <span class="s2">&quot;Zoom Rectangle&quot;</span><span class="p">,</span> <span class="s2">&quot;zoomrect&quot;</span><span class="p">,</span> <span class="n">Camera</span><span class="o">.</span><span class="n">zoomRectangle</span><span class="p">,</span> <span class="kc">False</span> <span class="p">],</span>
-                <span class="p">[</span> <span class="s2">&quot;Zoom All&quot;</span><span class="p">,</span> <span class="s2">&quot;zoomall&quot;</span><span class="p">,</span> <span class="n">Camera</span><span class="o">.</span><span class="n">zoomAll</span><span class="p">,</span> <span class="kc">False</span> <span class="p">],</span>
+    <span class="n">buttons</span> <span class="o">=</span> <span class="p">[[</span><span class="s2">&quot;Rotate left&quot;</span><span class="p">,</span> <span class="s2">&quot;rotleft&quot;</span><span class="p">,</span> <span class="n">Camera</span><span class="o">.</span><span class="n">rotLeft</span><span class="p">],</span>
+                <span class="p">[</span><span class="s2">&quot;Rotate right&quot;</span><span class="p">,</span> <span class="s2">&quot;rotright&quot;</span><span class="p">,</span> <span class="n">Camera</span><span class="o">.</span><span class="n">rotRight</span><span class="p">],</span>
+                <span class="p">[</span><span class="s2">&quot;Rotate up&quot;</span><span class="p">,</span> <span class="s2">&quot;rotup&quot;</span><span class="p">,</span> <span class="n">Camera</span><span class="o">.</span><span class="n">rotUp</span><span class="p">],</span>
+                <span class="p">[</span><span class="s2">&quot;Rotate down&quot;</span><span class="p">,</span> <span class="s2">&quot;rotdown&quot;</span><span class="p">,</span> <span class="n">Camera</span><span class="o">.</span><span class="n">rotDown</span><span class="p">],</span>
+                <span class="p">[</span><span class="s2">&quot;Twist left&quot;</span><span class="p">,</span> <span class="s2">&quot;twistleft&quot;</span><span class="p">,</span> <span class="n">Camera</span><span class="o">.</span><span class="n">twistLeft</span><span class="p">],</span>
+                <span class="p">[</span><span class="s2">&quot;Twist right&quot;</span><span class="p">,</span> <span class="s2">&quot;twistright&quot;</span><span class="p">,</span> <span class="n">Camera</span><span class="o">.</span><span class="n">twistRight</span><span class="p">],</span>
+                <span class="p">[</span><span class="s2">&quot;Translate left&quot;</span><span class="p">,</span> <span class="s2">&quot;left&quot;</span><span class="p">,</span> <span class="n">Camera</span><span class="o">.</span><span class="n">panLeft</span><span class="p">],</span>
+                <span class="p">[</span><span class="s2">&quot;Translate right&quot;</span><span class="p">,</span> <span class="s2">&quot;right&quot;</span><span class="p">,</span> <span class="n">Camera</span><span class="o">.</span><span class="n">panRight</span><span class="p">],</span>
+                <span class="p">[</span><span class="s2">&quot;Translate down&quot;</span><span class="p">,</span> <span class="s2">&quot;down&quot;</span><span class="p">,</span> <span class="n">Camera</span><span class="o">.</span><span class="n">panDown</span><span class="p">],</span>
+                <span class="p">[</span><span class="s2">&quot;Translate up&quot;</span><span class="p">,</span> <span class="s2">&quot;up&quot;</span><span class="p">,</span> <span class="n">Camera</span><span class="o">.</span><span class="n">panUp</span><span class="p">],</span>
+                <span class="p">[</span><span class="s2">&quot;Zoom Out&quot;</span><span class="p">,</span> <span class="s2">&quot;zoomout&quot;</span><span class="p">,</span> <span class="n">Camera</span><span class="o">.</span><span class="n">dollyOut</span><span class="p">],</span>
+                <span class="p">[</span><span class="s2">&quot;Zoom In&quot;</span><span class="p">,</span> <span class="s2">&quot;zoomin&quot;</span><span class="p">,</span> <span class="n">Camera</span><span class="o">.</span><span class="n">dollyIn</span><span class="p">],</span>
+                <span class="p">[</span><span class="s2">&quot;Zoom Rectangle&quot;</span><span class="p">,</span> <span class="s2">&quot;zoomrect&quot;</span><span class="p">,</span> <span class="n">Camera</span><span class="o">.</span><span class="n">zoomRectangle</span><span class="p">,</span> <span class="kc">False</span><span class="p">],</span>
+                <span class="p">[</span><span class="s2">&quot;Zoom All&quot;</span><span class="p">,</span> <span class="s2">&quot;zoomall&quot;</span><span class="p">,</span> <span class="n">Camera</span><span class="o">.</span><span class="n">zoomAll</span><span class="p">,</span> <span class="kc">False</span><span class="p">],</span>
                 <span class="p">]</span>
     <span class="k">for</span> <span class="n">but</span> <span class="ow">in</span> <span class="n">buttons</span><span class="p">:</span>
         <span class="n">icon</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">pyformexIcon</span><span class="p">(</span><span class="n">but</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
         <span class="n">a</span> <span class="o">=</span> <span class="n">toolbar</span><span class="o">.</span><span class="n">addAction</span><span class="p">(</span><span class="n">icon</span><span class="p">,</span> <span class="n">but</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">but</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
-        <span class="n">b</span> <span class="o">=</span> <span class="n">toolbar</span><span class="o">.</span><span class="n">children</span><span class="p">()[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="c1"># Get the QToolButton for the last action</span>
+        <span class="n">b</span> <span class="o">=</span> <span class="n">toolbar</span><span class="o">.</span><span class="n">children</span><span class="p">()[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>  <span class="c1"># Get the QToolButton for the last action</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">but</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">4</span> <span class="ow">or</span> <span class="n">but</span><span class="p">[</span><span class="mi">3</span><span class="p">]:</span>
             <span class="n">b</span><span class="o">.</span><span class="n">setAutoRepeat</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
             <span class="n">b</span><span class="o">.</span><span class="n">setAutoRepeatDelay</span><span class="p">(</span><span class="mi">500</span><span class="p">)</span>
@@ -254,9 +254,9 @@
 
 
 <span class="k">class</span> <span class="nc">Toggle</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">state</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">state</span> <span class="o">=</span> <span class="n">state</span>
-    <span class="k">def</span> <span class="nf">toggle</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">onoff</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">toggle</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">onoff</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">onoff</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">onoff</span> <span class="o">=</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">state</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">state</span> <span class="o">=</span> <span class="n">onoff</span>
@@ -264,7 +264,7 @@
 
 
 <span class="k">class</span> <span class="nc">ViewportToggleButton</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">toolbar</span><span class="p">,</span><span class="n">tooltip</span><span class="p">,</span><span class="n">icon</span><span class="p">,</span><span class="n">func</span><span class="p">,</span><span class="n">attr</span><span class="p">,</span><span class="n">checked</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">icon0</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">toolbar</span><span class="p">,</span> <span class="n">tooltip</span><span class="p">,</span> <span class="n">icon</span><span class="p">,</span> <span class="n">func</span><span class="p">,</span> <span class="n">attr</span><span class="p">,</span> <span class="n">checked</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">icon0</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">button</span> <span class="o">=</span> <span class="n">addButton</span><span class="p">(</span><span class="n">toolbar</span><span class="p">,</span> <span class="n">tooltip</span><span class="p">,</span> <span class="n">icon</span><span class="p">,</span> <span class="n">func</span><span class="p">,</span> <span class="n">toggle</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">icon0</span><span class="o">=</span><span class="n">icon0</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">attr</span> <span class="o">=</span> <span class="n">attr</span>
 
@@ -276,7 +276,7 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">setChecked</span><span class="p">(</span><span class="n">vp</span><span class="o">.</span><span class="n">settings</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">attr</span><span class="p">])</span>
         <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">processEvents</span><span class="p">()</span>
 
-    <span class="k">def</span> <span class="nf">toggle</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">attr</span><span class="p">,</span><span class="n">state</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">toggle</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">attr</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Update the corresponding viewport attribute.</span>
 
 <span class="sd">        This does not update the button state.</span>
@@ -287,7 +287,7 @@
         <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">processEvents</span><span class="p">()</span>
 
 
-<div class="viewcode-block" id="toggleButton"><a class="viewcode-back" href="../../ref/gui.toolbar.html#gui.toolbar.toggleButton">[docs]</a><span class="k">def</span> <span class="nf">toggleButton</span><span class="p">(</span><span class="n">attr</span><span class="p">,</span><span class="n">state</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="toggleButton"><a class="viewcode-back" href="../../ref/gui.toolbar.html#gui.toolbar.toggleButton">[docs]</a><span class="k">def</span> <span class="nf">toggleButton</span><span class="p">(</span><span class="n">attr</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Update the corresponding viewport attribute.</span>
 
 <span class="sd">    This does not update the button state.</span>
@@ -323,7 +323,7 @@
 
 <span class="c1">################# Wire Button ###############</span>
 
-<span class="n">wire_button</span> <span class="o">=</span> <span class="kc">None</span> <span class="c1"># the toggle wire button</span>
+<span class="n">wire_button</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># the toggle wire button</span>
 
 <span class="k">def</span> <span class="nf">addWireButton</span><span class="p">(</span><span class="n">toolbar</span><span class="p">):</span>
     <span class="k">global</span> <span class="n">wire_button</span>
@@ -355,7 +355,7 @@
 
 <span class="c1">################# Transparency Button ###############</span>
 
-<span class="n">transparency_button</span> <span class="o">=</span> <span class="kc">None</span> <span class="c1"># the toggle transparency button</span>
+<span class="n">transparency_button</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># the toggle transparency button</span>
 
 <span class="k">def</span> <span class="nf">addTransparencyButton</span><span class="p">(</span><span class="n">toolbar</span><span class="p">):</span>
     <span class="k">global</span> <span class="n">transparency_button</span>
@@ -409,9 +409,9 @@
 
 <span class="c1">################# Perspective Button ###############</span>
 
-<span class="n">perspective_button</span> <span class="o">=</span> <span class="kc">None</span> <span class="c1"># the toggle perspective button</span>
+<span class="n">perspective_button</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># the toggle perspective button</span>
 
-<span class="k">def</span> <span class="nf">togglePerspective</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span> <span class="c1"># Called by the button, not by user</span>
+<span class="k">def</span> <span class="nf">togglePerspective</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>  <span class="c1"># Called by the button, not by user</span>
     <span class="n">vp</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">viewports</span><span class="o">.</span><span class="n">current</span>
     <span class="k">if</span> <span class="n">mode</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">mode</span> <span class="o">=</span> <span class="ow">not</span> <span class="n">vp</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">perspective</span>
@@ -448,9 +448,9 @@
 <span class="c1"># The shrink button currently does not redraw, it only sets the default</span>
 <span class="c1"># shrink factor and clears the viewport</span>
 <span class="c1">#</span>
-<span class="n">shrink_button</span> <span class="o">=</span> <span class="kc">None</span> <span class="c1"># the toggle shrink button</span>
+<span class="n">shrink_button</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># the toggle shrink button</span>
 
-<span class="k">def</span> <span class="nf">toggleShrink</span><span class="p">():</span> <span class="c1"># Called by the button</span>
+<span class="k">def</span> <span class="nf">toggleShrink</span><span class="p">():</span>  <span class="c1"># Called by the button</span>
     <span class="kn">from</span> <span class="nn">pyformex.gui</span> <span class="k">import</span> <span class="n">draw</span>
     <span class="n">mode</span> <span class="o">=</span> <span class="n">draw</span><span class="o">.</span><span class="n">DrawOptions</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;shrink&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">mode</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -473,7 +473,7 @@
 
 <span class="c1">################# Timeout Button ###############</span>
 
-<span class="n">timeout_button</span> <span class="o">=</span> <span class="kc">None</span> <span class="c1"># the timeout toggle button</span>
+<span class="n">timeout_button</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># the timeout toggle button</span>
 
 <span class="k">def</span> <span class="nf">toggleTimeout</span><span class="p">(</span><span class="n">onoff</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="k">if</span> <span class="n">onoff</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -534,7 +534,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -542,7 +542,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Apr 19, 2019.
+      Last updated on Jun 17, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

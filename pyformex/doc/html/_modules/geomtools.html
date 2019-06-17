@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>geomtools &#8212; pyFormex 1.0.6-r1 documentation</title>
+    <title>geomtools &#8212; pyFormex 1.0.7 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,12 +97,12 @@
   <h1>Source code for geomtools</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 1.0.6  (Tue Mar 19 11:06:48 CET 2019)</span>
+<span class="c1">##  This file is part of pyFormex 1.0.7  (Mon Jun 17 12:20:39 CEST 2019)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
 <span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
-<span class="c1">##  Copyright 2004-2018 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Copyright 2004-2019 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
 <span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
 <span class="c1">##</span>
 <span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
@@ -201,32 +201,32 @@
 <span class="k">class</span> <span class="nc">Line</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
     <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">P</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">n</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">P</span><span class="p">,</span><span class="n">Line</span><span class="p">):</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">Line</span><span class="p">):</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">P</span><span class="o">.</span><span class="n">data</span>
                 <span class="k">return</span>
-            <span class="k">elif</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">P</span><span class="p">,</span><span class="nb">tuple</span><span class="p">):</span>
-                <span class="n">P</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">P</span><span class="p">,</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span>
-                <span class="n">P</span><span class="p">[:,</span><span class="mi">1</span><span class="p">,:]</span> <span class="o">-=</span> <span class="n">P</span><span class="p">[:,</span><span class="mi">0</span><span class="p">,:]</span>
+            <span class="k">elif</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">):</span>
+                <span class="n">P</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+                <span class="n">P</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">,</span> <span class="p">:]</span> <span class="o">-=</span> <span class="n">P</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">,</span> <span class="p">:]</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">P</span>
                 <span class="k">return</span>
-            <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">P</span><span class="p">,</span><span class="nb">tuple</span><span class="p">):</span>
+            <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">):</span>
                 <span class="n">P</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="n">P</span>
-        <span class="n">P</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">P</span><span class="p">,</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span>
-        <span class="n">n</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="mi">3</span><span class="p">))</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">stack</span><span class="p">([</span><span class="n">P</span><span class="p">,</span><span class="n">n</span><span class="p">],</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">P</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">3</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">stack</span><span class="p">([</span><span class="n">P</span><span class="p">,</span> <span class="n">n</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 
 
     <span class="nd">@property</span>
     <span class="k">def</span> <span class="nf">p</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">[:,</span><span class="mi">0</span><span class="p">,:]</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">,</span> <span class="p">:]</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span> <span class="nf">n</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">[:,</span><span class="mi">1</span><span class="p">,:]</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">,</span> <span class="p">:]</span>
 
     <span class="k">def</span> <span class="nf">toFormex</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">P</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-        <span class="n">P</span><span class="p">[:,</span><span class="mi">1</span><span class="p">,:]</span> <span class="o">+=</span> <span class="n">P</span><span class="p">[:,</span><span class="mi">0</span><span class="p">,:]</span>
+        <span class="n">P</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">,</span> <span class="p">:]</span> <span class="o">+=</span> <span class="n">P</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">,</span> <span class="p">:]</span>
         <span class="k">return</span> <span class="n">Formex</span><span class="p">(</span><span class="n">P</span><span class="p">)</span>
 
 
@@ -263,8 +263,8 @@
 
 <span class="sd">    Returns an array with the points at parameter values t.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">q0</span> <span class="o">=</span> <span class="n">S</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">,:]</span>
-    <span class="n">q1</span> <span class="o">=</span> <span class="n">S</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">1</span><span class="p">,:]</span>
+    <span class="n">q0</span> <span class="o">=</span> <span class="n">S</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="p">:]</span>
+    <span class="n">q1</span> <span class="o">=</span> <span class="n">S</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="p">:]</span>
     <span class="k">return</span> <span class="n">pointsAtLines</span><span class="p">(</span><span class="n">q0</span><span class="p">,</span> <span class="n">q1</span><span class="o">-</span><span class="n">q0</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span></div>
 
 
@@ -273,7 +273,7 @@
 <span class="c1">#</span>
 
 
-<div class="viewcode-block" id="intersectLineWithLine"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.intersectLineWithLine">[docs]</a><span class="k">def</span> <span class="nf">intersectLineWithLine</span><span class="p">(</span><span class="n">q1</span><span class="p">,</span><span class="n">m1</span><span class="p">,</span><span class="n">q2</span><span class="p">,</span><span class="n">m2</span><span class="p">,</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">,</span><span class="n">times</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="intersectLineWithLine"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.intersectLineWithLine">[docs]</a><span class="k">def</span> <span class="nf">intersectLineWithLine</span><span class="p">(</span><span class="n">q1</span><span class="p">,</span> <span class="n">m1</span><span class="p">,</span> <span class="n">q2</span><span class="p">,</span> <span class="n">m2</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">,</span> <span class="n">times</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Find the common perpendicular of lines (q1,m1) and lines (q2,m2)</span>
 
 <span class="sd">    Return the intersection points of lines (q1,m1) and lines (q2,m2)</span>
@@ -384,7 +384,7 @@
         <span class="k">return</span> <span class="n">pointsAtLines</span><span class="p">(</span><span class="n">q1</span><span class="p">,</span> <span class="n">m1</span><span class="p">,</span> <span class="n">t1</span><span class="p">),</span> <span class="n">pointsAtLines</span><span class="p">(</span><span class="n">q2</span><span class="p">,</span> <span class="n">m2</span><span class="p">,</span> <span class="n">t2</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="intersectLineWithPlane"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.intersectLineWithPlane">[docs]</a><span class="k">def</span> <span class="nf">intersectLineWithPlane</span><span class="p">(</span><span class="n">q</span><span class="p">,</span><span class="n">m</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">,</span><span class="n">times</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="intersectLineWithPlane"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.intersectLineWithPlane">[docs]</a><span class="k">def</span> <span class="nf">intersectLineWithPlane</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">,</span> <span class="n">times</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Find the intersection of lines (q,m) and planes (p,n)</span>
 
 <span class="sd">    Return the intersection points of lines (q,m) and planes (p,n).</span>
@@ -431,10 +431,10 @@
 <span class="sd">    [[ 2. 0. 0.]</span>
 <span class="sd">     [ 0. 3. 0.]]</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">q</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">q</span><span class="p">,(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">),</span><span class="s1">&#39;f&#39;</span><span class="p">,</span><span class="s1">&#39;i&#39;</span><span class="p">)</span>
-    <span class="n">m</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">m</span><span class="p">,(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">),</span><span class="s1">&#39;f&#39;</span><span class="p">,</span><span class="s1">&#39;i&#39;</span><span class="p">)</span>
-    <span class="n">p</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">p</span><span class="p">,(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">),</span><span class="s1">&#39;f&#39;</span><span class="p">,</span><span class="s1">&#39;i&#39;</span><span class="p">)</span>
-    <span class="n">n</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">n</span><span class="p">,(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">),</span><span class="s1">&#39;f&#39;</span><span class="p">,</span><span class="s1">&#39;i&#39;</span><span class="p">)</span>
+    <span class="n">q</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s1">&#39;f&#39;</span><span class="p">,</span> <span class="s1">&#39;i&#39;</span><span class="p">)</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s1">&#39;f&#39;</span><span class="p">,</span> <span class="s1">&#39;i&#39;</span><span class="p">)</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s1">&#39;f&#39;</span><span class="p">,</span> <span class="s1">&#39;i&#39;</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s1">&#39;f&#39;</span><span class="p">,</span> <span class="s1">&#39;i&#39;</span><span class="p">)</span>
 
     <span class="n">errh</span> <span class="o">=</span> <span class="n">seterr</span><span class="p">(</span><span class="n">divide</span><span class="o">=</span><span class="s1">&#39;ignore&#39;</span><span class="p">,</span> <span class="n">invalid</span><span class="o">=</span><span class="s1">&#39;ignore&#39;</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s1">&#39;all&#39;</span><span class="p">:</span>
@@ -452,15 +452,15 @@
         <span class="k">return</span> <span class="n">pointsAtLines</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span></div>
 
 
-<span class="k">def</span> <span class="nf">intersectionTimesLWP</span><span class="p">(</span><span class="n">q</span><span class="p">,</span><span class="n">m</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">):</span>
-    <span class="k">return</span> <span class="n">intersectLineWithPlane</span><span class="p">(</span><span class="n">q</span><span class="p">,</span><span class="n">m</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">mode</span><span class="p">,</span><span class="n">times</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">def</span> <span class="nf">intersectionTimesLWP</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">intersectLineWithPlane</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">mode</span><span class="p">,</span> <span class="n">times</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
 
-<span class="k">def</span> <span class="nf">intersectionPointsLWP</span><span class="p">(</span><span class="n">q</span><span class="p">,</span><span class="n">m</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">):</span>
-    <span class="k">return</span> <span class="n">intersectLineWithPlane</span><span class="p">(</span><span class="n">q</span><span class="p">,</span><span class="n">m</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">mode</span><span class="p">)</span>
+<span class="k">def</span> <span class="nf">intersectionPointsLWP</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">intersectLineWithPlane</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">mode</span><span class="p">)</span>
 
 
-<div class="viewcode-block" id="intersectionTimesSWP"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.intersectionTimesSWP">[docs]</a><span class="k">def</span> <span class="nf">intersectionTimesSWP</span><span class="p">(</span><span class="n">S</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">):</span>
+<div class="viewcode-block" id="intersectionTimesSWP"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.intersectionTimesSWP">[docs]</a><span class="k">def</span> <span class="nf">intersectionTimesSWP</span><span class="p">(</span><span class="n">S</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Return the intersection of line segments S with planes (p,n).</span>
 
 <span class="sd">    This is like intersectionTimesLWP, but the lines are defined by two points</span>
@@ -479,12 +479,12 @@
 <span class="sd">    such that the intersection points are given by</span>
 <span class="sd">    `(1-t)*S[...,0,:] + t*S[...,1,:]`.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">q0</span> <span class="o">=</span> <span class="n">S</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">,:]</span>
-    <span class="n">q1</span> <span class="o">=</span> <span class="n">S</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">1</span><span class="p">,:]</span>
+    <span class="n">q0</span> <span class="o">=</span> <span class="n">S</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="p">:]</span>
+    <span class="n">q1</span> <span class="o">=</span> <span class="n">S</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="p">:]</span>
     <span class="k">return</span> <span class="n">intersectionTimesLWP</span><span class="p">(</span><span class="n">q0</span><span class="p">,</span> <span class="n">q1</span><span class="o">-</span><span class="n">q0</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">mode</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="intersectionSWP"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.intersectionSWP">[docs]</a><span class="k">def</span> <span class="nf">intersectionSWP</span><span class="p">(</span><span class="n">S</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">,</span><span class="n">return_all</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">atol</span><span class="o">=</span><span class="mf">0.</span><span class="p">):</span>
+<div class="viewcode-block" id="intersectionSWP"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.intersectionSWP">[docs]</a><span class="k">def</span> <span class="nf">intersectionSWP</span><span class="p">(</span><span class="n">S</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">,</span> <span class="n">return_all</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">0.</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Return the intersection points of line segments S with planes (p,n).</span>
 
 <span class="sd">    Parameters:</span>
@@ -549,7 +549,7 @@
         <span class="k">return</span> <span class="n">t</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">wl</span><span class="p">,</span> <span class="n">wt</span></div>
 
 
-<div class="viewcode-block" id="intersectionPointsSWP"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.intersectionPointsSWP">[docs]</a><span class="k">def</span> <span class="nf">intersectionPointsSWP</span><span class="p">(</span><span class="n">S</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">,</span><span class="n">return_all</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">atol</span><span class="o">=</span><span class="mf">0.</span><span class="p">):</span>
+<div class="viewcode-block" id="intersectionPointsSWP"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.intersectionPointsSWP">[docs]</a><span class="k">def</span> <span class="nf">intersectionPointsSWP</span><span class="p">(</span><span class="n">S</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">,</span> <span class="n">return_all</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">0.</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Return the intersection points of line segments S with planes (p,n) within tolerance atol.</span>
 
 <span class="sd">    This is like :func:`intersectionSWP` but does not return the parameter</span>
@@ -564,7 +564,7 @@
         <span class="k">return</span> <span class="n">res</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span></div>
 
 
-<div class="viewcode-block" id="intersectionTimesLWT"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.intersectionTimesLWT">[docs]</a><span class="k">def</span> <span class="nf">intersectionTimesLWT</span><span class="p">(</span><span class="n">q</span><span class="p">,</span><span class="n">m</span><span class="p">,</span><span class="n">F</span><span class="p">,</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">):</span>
+<div class="viewcode-block" id="intersectionTimesLWT"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.intersectionTimesLWT">[docs]</a><span class="k">def</span> <span class="nf">intersectionTimesLWT</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">F</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Return the intersection of lines (q,m) with triangles F.</span>
 
 <span class="sd">    Parameters:</span>
@@ -580,11 +580,11 @@
 <span class="sd">    Returns a (nq,nF) shaped (`mode=all`) array of parameter values t,</span>
 <span class="sd">      such that the intersection points are given q+tm.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">Fn</span> <span class="o">=</span> <span class="n">cross</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">1</span><span class="p">,:]</span><span class="o">-</span><span class="n">F</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">,:],</span> <span class="n">F</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">2</span><span class="p">,:]</span><span class="o">-</span><span class="n">F</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">1</span><span class="p">,:])</span>
-    <span class="k">return</span> <span class="n">intersectionTimesLWP</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">F</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">,:],</span> <span class="n">Fn</span><span class="p">,</span> <span class="n">mode</span><span class="p">)</span></div>
+    <span class="n">Fn</span> <span class="o">=</span> <span class="n">cross</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="p">:]</span><span class="o">-</span><span class="n">F</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="p">:],</span> <span class="n">F</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="p">:]</span><span class="o">-</span><span class="n">F</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="p">:])</span>
+    <span class="k">return</span> <span class="n">intersectionTimesLWP</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">F</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="p">:],</span> <span class="n">Fn</span><span class="p">,</span> <span class="n">mode</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="intersectionPointsLWT"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.intersectionPointsLWT">[docs]</a><span class="k">def</span> <span class="nf">intersectionPointsLWT</span><span class="p">(</span><span class="n">q</span><span class="p">,</span><span class="n">m</span><span class="p">,</span><span class="n">F</span><span class="p">,</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">,</span><span class="n">return_all</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="intersectionPointsLWT"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.intersectionPointsLWT">[docs]</a><span class="k">def</span> <span class="nf">intersectionPointsLWT</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">F</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">,</span> <span class="n">return_all</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Return the intersection points of lines (q,m) with triangles F.</span>
 
 <span class="sd">    Parameters:</span>
@@ -618,10 +618,10 @@
             <span class="c1"># If so, we should move this into distanceFromLine</span>
             <span class="c1">#</span>
 <span class="c1">##            d = distanceFromLine(c,(q,m),mode).transpose() # this is much slower for large arrays</span>
-            <span class="n">d</span> <span class="o">=</span> <span class="n">row_stack</span><span class="p">([</span> <span class="n">distanceFromLine</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="p">([</span><span class="n">q</span><span class="p">[</span><span class="n">i</span><span class="p">]],[</span><span class="n">m</span><span class="p">[</span><span class="n">i</span><span class="p">]]),</span> <span class="n">mode</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">q</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="p">])</span>
+            <span class="n">d</span> <span class="o">=</span> <span class="n">row_stack</span><span class="p">([</span><span class="n">distanceFromLine</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="p">([</span><span class="n">q</span><span class="p">[</span><span class="n">i</span><span class="p">]],</span> <span class="p">[</span><span class="n">m</span><span class="p">[</span><span class="n">i</span><span class="p">]]),</span> <span class="n">mode</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">q</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])])</span>
             <span class="n">wl</span><span class="p">,</span> <span class="n">wt</span> <span class="o">=</span> <span class="n">where</span><span class="p">(</span><span class="n">d</span><span class="o">&lt;=</span><span class="n">r</span><span class="p">)</span>
         <span class="k">elif</span> <span class="n">mode</span> <span class="o">==</span> <span class="s1">&#39;pair&#39;</span><span class="p">:</span>
-            <span class="n">d</span> <span class="o">=</span> <span class="n">distanceFromLine</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="p">(</span><span class="n">q</span><span class="p">,</span><span class="n">m</span><span class="p">),</span> <span class="n">mode</span><span class="p">)</span>
+            <span class="n">d</span> <span class="o">=</span> <span class="n">distanceFromLine</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">m</span><span class="p">),</span> <span class="n">mode</span><span class="p">)</span>
             <span class="n">wl</span> <span class="o">=</span> <span class="n">wt</span> <span class="o">=</span> <span class="n">where</span><span class="p">(</span><span class="n">d</span><span class="o">&lt;=</span><span class="n">r</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
         <span class="k">if</span> <span class="n">wl</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">empty</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span> <span class="n">wl</span><span class="p">,</span> <span class="n">wt</span>
@@ -643,7 +643,7 @@
         <span class="k">return</span> <span class="n">x</span></div>
 
 
-<div class="viewcode-block" id="intersectionTimesSWT"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.intersectionTimesSWT">[docs]</a><span class="k">def</span> <span class="nf">intersectionTimesSWT</span><span class="p">(</span><span class="n">S</span><span class="p">,</span><span class="n">F</span><span class="p">,</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">):</span>
+<div class="viewcode-block" id="intersectionTimesSWT"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.intersectionTimesSWT">[docs]</a><span class="k">def</span> <span class="nf">intersectionTimesSWT</span><span class="p">(</span><span class="n">S</span><span class="p">,</span> <span class="n">F</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Return the intersection of lines segments S with triangles F.</span>
 
 <span class="sd">    Parameters:</span>
@@ -659,11 +659,11 @@
 <span class="sd">    such that the intersection points are given by</span>
 <span class="sd">    `(1-t)*S[...,0,:] + t*S[...,1,:]`.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">Fn</span> <span class="o">=</span> <span class="n">cross</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">1</span><span class="p">,:]</span><span class="o">-</span><span class="n">F</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">,:],</span> <span class="n">F</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">2</span><span class="p">,:]</span><span class="o">-</span><span class="n">F</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">1</span><span class="p">,:])</span>
-    <span class="k">return</span> <span class="n">intersectionTimesSWP</span><span class="p">(</span><span class="n">S</span><span class="p">,</span> <span class="n">F</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">,:],</span> <span class="n">Fn</span><span class="p">,</span> <span class="n">mode</span><span class="p">)</span></div>
+    <span class="n">Fn</span> <span class="o">=</span> <span class="n">cross</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="p">:]</span><span class="o">-</span><span class="n">F</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="p">:],</span> <span class="n">F</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="p">:]</span><span class="o">-</span><span class="n">F</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="p">:])</span>
+    <span class="k">return</span> <span class="n">intersectionTimesSWP</span><span class="p">(</span><span class="n">S</span><span class="p">,</span> <span class="n">F</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="p">:],</span> <span class="n">Fn</span><span class="p">,</span> <span class="n">mode</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="intersectionPointsSWT"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.intersectionPointsSWT">[docs]</a><span class="k">def</span> <span class="nf">intersectionPointsSWT</span><span class="p">(</span><span class="n">S</span><span class="p">,</span><span class="n">F</span><span class="p">,</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">,</span><span class="n">return_all</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="intersectionPointsSWT"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.intersectionPointsSWT">[docs]</a><span class="k">def</span> <span class="nf">intersectionPointsSWT</span><span class="p">(</span><span class="n">S</span><span class="p">,</span> <span class="n">F</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">,</span> <span class="n">return_all</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Return the intersection points of lines segments S with triangles F.</span>
 
 <span class="sd">    Parameters:</span>
@@ -696,7 +696,7 @@
             <span class="c1">#</span>
 <span class="c1">##            d = distanceFromLine(c,S,mode).transpose() # this is much slower for large arrays</span>
             <span class="n">mode</span> <span class="o">=</span> <span class="s1">&#39;pair&#39;</span>
-            <span class="n">d</span> <span class="o">=</span> <span class="n">row_stack</span><span class="p">([</span> <span class="n">distanceFromLine</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">S</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">mode</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">S</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="p">])</span>
+            <span class="n">d</span> <span class="o">=</span> <span class="n">row_stack</span><span class="p">([</span><span class="n">distanceFromLine</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">S</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">mode</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">S</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])])</span>
             <span class="n">wl</span><span class="p">,</span> <span class="n">wt</span> <span class="o">=</span> <span class="n">where</span><span class="p">(</span><span class="n">d</span><span class="o">&lt;=</span><span class="n">r</span><span class="p">)</span>
         <span class="k">elif</span> <span class="n">mode</span> <span class="o">==</span> <span class="s1">&#39;pair&#39;</span><span class="p">:</span>
             <span class="n">d</span> <span class="o">=</span> <span class="n">distanceFromLine</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">S</span><span class="p">,</span> <span class="n">mode</span><span class="p">)</span>
@@ -716,7 +716,7 @@
         <span class="k">return</span> <span class="n">x</span></div>
 
 
-<div class="viewcode-block" id="intersectionPointsPWP"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.intersectionPointsPWP">[docs]</a><span class="k">def</span> <span class="nf">intersectionPointsPWP</span><span class="p">(</span><span class="n">p1</span><span class="p">,</span><span class="n">n1</span><span class="p">,</span><span class="n">p2</span><span class="p">,</span><span class="n">n2</span><span class="p">,</span><span class="n">p3</span><span class="p">,</span><span class="n">n3</span><span class="p">,</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">):</span>
+<div class="viewcode-block" id="intersectionPointsPWP"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.intersectionPointsPWP">[docs]</a><span class="k">def</span> <span class="nf">intersectionPointsPWP</span><span class="p">(</span><span class="n">p1</span><span class="p">,</span> <span class="n">n1</span><span class="p">,</span> <span class="n">p2</span><span class="p">,</span> <span class="n">n2</span><span class="p">,</span> <span class="n">p3</span><span class="p">,</span> <span class="n">n3</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Return the intersection points of planes (p1,n1), (p2,n2) and (p3,n3).</span>
 
 <span class="sd">    Parameters:</span>
@@ -747,7 +747,7 @@
     <span class="k">return</span> <span class="p">(</span><span class="n">dot1</span><span class="o">*</span><span class="n">cross23</span><span class="o">+</span><span class="n">dot2</span><span class="o">*</span><span class="n">cross31</span><span class="o">+</span><span class="n">dot3</span><span class="o">*</span><span class="n">cross12</span><span class="p">)</span><span class="o">/</span><span class="n">denom</span></div>
 
 
-<div class="viewcode-block" id="intersectionLinesPWP"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.intersectionLinesPWP">[docs]</a><span class="k">def</span> <span class="nf">intersectionLinesPWP</span><span class="p">(</span><span class="n">p1</span><span class="p">,</span><span class="n">n1</span><span class="p">,</span><span class="n">p2</span><span class="p">,</span><span class="n">n2</span><span class="p">,</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">):</span>
+<div class="viewcode-block" id="intersectionLinesPWP"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.intersectionLinesPWP">[docs]</a><span class="k">def</span> <span class="nf">intersectionLinesPWP</span><span class="p">(</span><span class="n">p1</span><span class="p">,</span> <span class="n">n1</span><span class="p">,</span> <span class="n">p2</span><span class="p">,</span> <span class="n">n2</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Return the intersection lines of planes (p1,n1) and (p2,n2).</span>
 
 <span class="sd">    Parameters:</span>
@@ -798,7 +798,7 @@
     <span class="c1">## intersectionPointsPOL    -&gt; projectPointOnLine</span>
 
 
-<div class="viewcode-block" id="projectPointOnPlane"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.projectPointOnPlane">[docs]</a><span class="k">def</span> <span class="nf">projectPointOnPlane</span><span class="p">(</span><span class="n">X</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">):</span>
+<div class="viewcode-block" id="projectPointOnPlane"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.projectPointOnPlane">[docs]</a><span class="k">def</span> <span class="nf">projectPointOnPlane</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Return the projection of points X on planes (p,n).</span>
 
 <span class="sd">    Parameters:</span>
@@ -843,7 +843,7 @@
     <span class="k">return</span> <span class="n">pointsAtLines</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="projectPointOnPlaneTimes"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.projectPointOnPlaneTimes">[docs]</a><span class="k">def</span> <span class="nf">projectPointOnPlaneTimes</span><span class="p">(</span><span class="n">X</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">):</span>
+<div class="viewcode-block" id="projectPointOnPlaneTimes"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.projectPointOnPlaneTimes">[docs]</a><span class="k">def</span> <span class="nf">projectPointOnPlaneTimes</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Return the projection of points X on planes (p,n).</span>
 
 <span class="sd">    This is like :meth:`projectPointOnPlane` but instead of returning</span>
@@ -874,7 +874,7 @@
         <span class="k">return</span> <span class="p">(</span><span class="n">dotpr</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="o">-</span> <span class="n">dotpr</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span> <span class="o">/</span> <span class="n">dotpr</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="projectPointOnLine"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.projectPointOnLine">[docs]</a><span class="k">def</span> <span class="nf">projectPointOnLine</span><span class="p">(</span><span class="n">X</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">):</span>
+<div class="viewcode-block" id="projectPointOnLine"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.projectPointOnLine">[docs]</a><span class="k">def</span> <span class="nf">projectPointOnLine</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Return the projection of points X on lines (p,n).</span>
 
 <span class="sd">    Parameters:</span>
@@ -917,7 +917,7 @@
     <span class="k">return</span> <span class="n">pointsAtLines</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="projectPointOnLineTimes"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.projectPointOnLineTimes">[docs]</a><span class="k">def</span> <span class="nf">projectPointOnLineTimes</span><span class="p">(</span><span class="n">X</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">):</span>
+<div class="viewcode-block" id="projectPointOnLineTimes"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.projectPointOnLineTimes">[docs]</a><span class="k">def</span> <span class="nf">projectPointOnLineTimes</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Return the projection of points X on lines (p,n).</span>
 
 <span class="sd">    This is like :meth:`projectPointOnLine` but instead of returning</span>
@@ -955,7 +955,7 @@
 
 <span class="c1"># TODO: we should extend the method of Coords.distanceFromLine</span>
 
-<div class="viewcode-block" id="distanceFromLine"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.distanceFromLine">[docs]</a><span class="k">def</span> <span class="nf">distanceFromLine</span><span class="p">(</span><span class="n">X</span><span class="p">,</span><span class="n">lines</span><span class="p">,</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">):</span>
+<div class="viewcode-block" id="distanceFromLine"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.distanceFromLine">[docs]</a><span class="k">def</span> <span class="nf">distanceFromLine</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">lines</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Return the distance of points X from lines (p,n).</span>
 
 <span class="sd">    Parameters:</span>
@@ -998,13 +998,13 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">lines</span> <span class="o">=</span> <span class="n">Line</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s1">&#39;all&#39;</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">column_stack</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">distanceFromLine</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span><span class="p">,</span><span class="n">n</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">lines</span><span class="o">.</span><span class="n">p</span><span class="p">,</span><span class="n">lines</span><span class="o">.</span><span class="n">n</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">column_stack</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">distanceFromLine</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">lines</span><span class="o">.</span><span class="n">p</span><span class="p">,</span> <span class="n">lines</span><span class="o">.</span><span class="n">n</span><span class="p">))</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">Y</span> <span class="o">=</span> <span class="n">projectPointOnLine</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">lines</span><span class="o">.</span><span class="n">p</span><span class="p">,</span> <span class="n">lines</span><span class="o">.</span><span class="n">n</span><span class="p">,</span> <span class="n">mode</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">at</span><span class="o">.</span><span class="n">length</span><span class="p">(</span><span class="n">Y</span><span class="o">-</span><span class="n">X</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="pointNearLine"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.pointNearLine">[docs]</a><span class="k">def</span> <span class="nf">pointNearLine</span><span class="p">(</span><span class="n">X</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">atol</span><span class="p">,</span><span class="n">nproc</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+<div class="viewcode-block" id="pointNearLine"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.pointNearLine">[docs]</a><span class="k">def</span> <span class="nf">pointNearLine</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">atol</span><span class="p">,</span> <span class="n">nproc</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Find the points from X that are near to lines (p,n).</span>
 
 <span class="sd">    Finds the points from X that are closer than atol to any of the lines (p,n).</span>
@@ -1028,18 +1028,18 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="n">isFloat</span><span class="p">(</span><span class="n">atol</span><span class="p">):</span>
          <span class="n">atol</span> <span class="o">=</span> <span class="p">[</span><span class="n">atol</span><span class="p">]</span><span class="o">*</span><span class="nb">len</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
-    <span class="n">atol</span> <span class="o">=</span> <span class="n">checkArray1D</span><span class="p">(</span><span class="n">atol</span><span class="p">,</span><span class="n">kind</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">allow</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">size</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">X</span><span class="p">))</span>
+    <span class="n">atol</span> <span class="o">=</span> <span class="n">checkArray1D</span><span class="p">(</span><span class="n">atol</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">allow</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">X</span><span class="p">))</span>
     <span class="k">if</span> <span class="n">nproc</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
-        <span class="n">ip</span> <span class="o">=</span> <span class="p">[</span> <span class="n">where</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">distanceFromLine</span><span class="p">(</span><span class="n">pi</span><span class="p">,</span><span class="n">ni</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">atol</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">pi</span><span class="p">,</span><span class="n">ni</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">)</span> <span class="p">]</span>
+        <span class="n">ip</span> <span class="o">=</span> <span class="p">[</span><span class="n">where</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">distanceFromLine</span><span class="p">(</span><span class="n">pi</span><span class="p">,</span> <span class="n">ni</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">atol</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">pi</span><span class="p">,</span> <span class="n">ni</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">n</span><span class="p">)]</span>
         <span class="k">return</span> <span class="n">ip</span>
-    <span class="n">args</span> <span class="o">=</span> <span class="n">multi</span><span class="o">.</span><span class="n">splitArgs</span><span class="p">((</span><span class="n">X</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">atol</span><span class="p">),</span><span class="n">mask</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">),</span><span class="n">nproc</span><span class="o">=</span><span class="n">nproc</span><span class="p">)</span>
+    <span class="n">args</span> <span class="o">=</span> <span class="n">multi</span><span class="o">.</span><span class="n">splitArgs</span><span class="p">((</span><span class="n">X</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">atol</span><span class="p">),</span> <span class="n">mask</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">nproc</span><span class="o">=</span><span class="n">nproc</span><span class="p">)</span>
     <span class="n">tasks</span> <span class="o">=</span> <span class="p">[(</span><span class="n">pointNearLine</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">args</span><span class="p">]</span>
     <span class="n">res</span> <span class="o">=</span> <span class="n">multi</span><span class="o">.</span><span class="n">multitask</span><span class="p">(</span><span class="n">tasks</span><span class="p">,</span> <span class="n">nproc</span><span class="p">)</span>
     <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">olist</span>
     <span class="k">return</span> <span class="n">olist</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">res</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="faceDistance"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.faceDistance">[docs]</a><span class="k">def</span> <span class="nf">faceDistance</span><span class="p">(</span><span class="n">X</span><span class="p">,</span><span class="n">Fp</span><span class="p">,</span><span class="n">return_points</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="faceDistance"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.faceDistance">[docs]</a><span class="k">def</span> <span class="nf">faceDistance</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Fp</span><span class="p">,</span> <span class="n">return_points</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Compute the closest perpendicular distance to a set of triangles.</span>
 
 <span class="sd">    X is a (nX,3) shaped array of points.</span>
@@ -1060,7 +1060,7 @@
     <span class="c1"># Compute normals on the faces</span>
     <span class="n">Fn</span> <span class="o">=</span> <span class="n">cross</span><span class="p">(</span><span class="n">Fp</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span><span class="o">-</span><span class="n">Fp</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">Fp</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">]</span><span class="o">-</span><span class="n">Fp</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">])</span>
     <span class="c1"># Compute projection of points X on facets F</span>
-    <span class="n">Y</span> <span class="o">=</span> <span class="n">projectPointOnPlane</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Fp</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">,:],</span> <span class="n">Fn</span><span class="p">)</span>
+    <span class="n">Y</span> <span class="o">=</span> <span class="n">projectPointOnPlane</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Fp</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">,</span> <span class="p">:],</span> <span class="n">Fn</span><span class="p">)</span>
     <span class="c1"># Find intersection points Y inside the facets</span>
     <span class="n">inside</span> <span class="o">=</span> <span class="n">insideTriangle</span><span class="p">(</span><span class="n">Fp</span><span class="p">,</span> <span class="n">Y</span><span class="p">)</span>
     <span class="n">pid</span> <span class="o">=</span> <span class="n">where</span><span class="p">(</span><span class="n">inside</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
@@ -1084,7 +1084,7 @@
     <span class="k">return</span> <span class="n">OKpid</span><span class="p">,</span> <span class="n">OKdist</span></div>
 
 
-<div class="viewcode-block" id="edgeDistance"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.edgeDistance">[docs]</a><span class="k">def</span> <span class="nf">edgeDistance</span><span class="p">(</span><span class="n">X</span><span class="p">,</span><span class="n">Ep</span><span class="p">,</span><span class="n">return_points</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="edgeDistance"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.edgeDistance">[docs]</a><span class="k">def</span> <span class="nf">edgeDistance</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Ep</span><span class="p">,</span> <span class="n">return_points</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Compute the closest perpendicular distance of points X to a set of edges.</span>
 
 <span class="sd">    X is a (nX,3) shaped array of points.</span>
@@ -1128,7 +1128,7 @@
     <span class="k">return</span> <span class="n">OKpid</span><span class="p">,</span> <span class="n">OKdist</span></div>
 
 
-<div class="viewcode-block" id="vertexDistance"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.vertexDistance">[docs]</a><span class="k">def</span> <span class="nf">vertexDistance</span><span class="p">(</span><span class="n">X</span><span class="p">,</span><span class="n">Vp</span><span class="p">,</span><span class="n">return_points</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="vertexDistance"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.vertexDistance">[docs]</a><span class="k">def</span> <span class="nf">vertexDistance</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Vp</span><span class="p">,</span> <span class="n">return_points</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Compute the closest distance of points X to a set of vertices.</span>
 
 <span class="sd">    X is a (nX,3) shaped array of points.</span>
@@ -1204,14 +1204,14 @@
 <span class="sd">    [ 1.]</span>
 
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">x</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">8</span><span class="p">,</span><span class="mi">3</span><span class="p">),</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;f&#39;</span><span class="p">)</span>
-    <span class="n">x71</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="o">...</span><span class="p">,</span><span class="mi">6</span><span class="p">,:]</span> <span class="o">-</span> <span class="n">x</span><span class="p">[</span><span class="o">...</span><span class="p">,</span><span class="mi">1</span><span class="p">,:]</span>
-    <span class="n">x60</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="o">...</span><span class="p">,</span><span class="mi">7</span><span class="p">,:]</span> <span class="o">-</span> <span class="n">x</span><span class="p">[</span><span class="o">...</span><span class="p">,</span><span class="mi">0</span><span class="p">,:]</span>
-    <span class="n">x72</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="o">...</span><span class="p">,</span><span class="mi">6</span><span class="p">,:]</span> <span class="o">-</span> <span class="n">x</span><span class="p">[</span><span class="o">...</span><span class="p">,</span><span class="mi">3</span><span class="p">,:]</span>
-    <span class="n">x30</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="o">...</span><span class="p">,</span><span class="mi">2</span><span class="p">,:]</span> <span class="o">-</span> <span class="n">x</span><span class="p">[</span><span class="o">...</span><span class="p">,</span><span class="mi">0</span><span class="p">,:]</span>
-    <span class="n">x50</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="o">...</span><span class="p">,</span><span class="mi">5</span><span class="p">,:]</span> <span class="o">-</span> <span class="n">x</span><span class="p">[</span><span class="o">...</span><span class="p">,</span><span class="mi">0</span><span class="p">,:]</span>
-    <span class="n">x74</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="o">...</span><span class="p">,</span><span class="mi">6</span><span class="p">,:]</span> <span class="o">-</span> <span class="n">x</span><span class="p">[</span><span class="o">...</span><span class="p">,</span><span class="mi">4</span><span class="p">,:]</span>
-    <span class="k">return</span> <span class="p">(</span><span class="n">vectorTripleProduct</span><span class="p">(</span><span class="n">x71</span><span class="o">+</span><span class="n">x60</span><span class="p">,</span><span class="n">x72</span><span class="p">,</span><span class="n">x30</span><span class="p">)</span> <span class="o">+</span> <span class="n">vectorTripleProduct</span><span class="p">(</span><span class="n">x60</span><span class="p">,</span><span class="n">x72</span><span class="o">+</span><span class="n">x50</span><span class="p">,</span><span class="n">x74</span><span class="p">)</span> <span class="o">+</span> <span class="n">vectorTripleProduct</span><span class="p">(</span><span class="n">x71</span><span class="p">,</span><span class="n">x50</span><span class="p">,</span><span class="n">x74</span><span class="o">+</span><span class="n">x30</span><span class="p">))</span> <span class="o">/</span> <span class="mi">12</span></div>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;f&#39;</span><span class="p">)</span>
+    <span class="n">x71</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="p">:]</span> <span class="o">-</span> <span class="n">x</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="p">:]</span>
+    <span class="n">x60</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="p">:]</span> <span class="o">-</span> <span class="n">x</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="p">:]</span>
+    <span class="n">x72</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="p">:]</span> <span class="o">-</span> <span class="n">x</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="p">:]</span>
+    <span class="n">x30</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="p">:]</span> <span class="o">-</span> <span class="n">x</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="p">:]</span>
+    <span class="n">x50</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="p">:]</span> <span class="o">-</span> <span class="n">x</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="p">:]</span>
+    <span class="n">x74</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="p">:]</span> <span class="o">-</span> <span class="n">x</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="p">:]</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">vectorTripleProduct</span><span class="p">(</span><span class="n">x71</span><span class="o">+</span><span class="n">x60</span><span class="p">,</span> <span class="n">x72</span><span class="p">,</span> <span class="n">x30</span><span class="p">)</span> <span class="o">+</span> <span class="n">vectorTripleProduct</span><span class="p">(</span><span class="n">x60</span><span class="p">,</span> <span class="n">x72</span><span class="o">+</span><span class="n">x50</span><span class="p">,</span> <span class="n">x74</span><span class="p">)</span> <span class="o">+</span> <span class="n">vectorTripleProduct</span><span class="p">(</span><span class="n">x71</span><span class="p">,</span> <span class="n">x50</span><span class="p">,</span> <span class="n">x74</span><span class="o">+</span><span class="n">x30</span><span class="p">))</span> <span class="o">/</span> <span class="mi">12</span></div>
 
 
 <div class="viewcode-block" id="levelVolumes"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.levelVolumes">[docs]</a><span class="k">def</span> <span class="nf">levelVolumes</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
@@ -1259,7 +1259,7 @@
     <span class="k">return</span> <span class="n">Iaxes</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">sizes</span><span class="p">[</span><span class="n">i</span><span class="p">]</span></div>
 
 
-<div class="viewcode-block" id="smallestDirection"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.smallestDirection">[docs]</a><span class="k">def</span> <span class="nf">smallestDirection</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;inertia&#39;</span><span class="p">,</span><span class="n">return_size</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="smallestDirection"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.smallestDirection">[docs]</a><span class="k">def</span> <span class="nf">smallestDirection</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">&#39;inertia&#39;</span><span class="p">,</span> <span class="n">return_size</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Return the direction of the smallest dimension of a Coords</span>
 
 <span class="sd">    - `x`: a Coords-like array</span>
@@ -1272,7 +1272,7 @@
     <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s1">&#39;inertia&#39;</span><span class="p">:</span>
         <span class="c1"># The idea is to take the smallest dimension in a coordinate</span>
         <span class="c1"># system aligned with the global axes.</span>
-        <span class="n">N</span><span class="p">,</span><span class="n">sizes</span><span class="o">=</span><span class="n">inertialDirections</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="n">N</span><span class="p">,</span> <span class="n">sizes</span><span class="o">=</span><span class="n">inertialDirections</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">return_size</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">N</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">sizes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
         <span class="k">else</span><span class="p">:</span>
@@ -1298,7 +1298,7 @@
         <span class="k">return</span> <span class="n">N</span></div>
 
 
-<div class="viewcode-block" id="largestDirection"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.largestDirection">[docs]</a><span class="k">def</span> <span class="nf">largestDirection</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">return_size</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="largestDirection"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.largestDirection">[docs]</a><span class="k">def</span> <span class="nf">largestDirection</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">return_size</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Return the direction of the largest dimension of a Coords.</span>
 
 <span class="sd">    - `x`: a Coords-like array</span>
@@ -1307,7 +1307,7 @@
 <span class="sd">      else, only return the direction vector.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">x</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
-    <span class="n">N</span><span class="p">,</span><span class="n">sizes</span> <span class="o">=</span> <span class="n">inertialDirections</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+    <span class="n">N</span><span class="p">,</span> <span class="n">sizes</span> <span class="o">=</span> <span class="n">inertialDirections</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">return_size</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">N</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">sizes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
     <span class="k">else</span><span class="p">:</span>
@@ -1326,12 +1326,12 @@
 <span class="sd">    Returns an (nX,nT) shaped array with the distances between all points of</span>
 <span class="sd">    X and Y.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">X</span> <span class="o">=</span> <span class="n">asarray</span><span class="p">(</span><span class="n">X</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">)</span>
-    <span class="n">Y</span> <span class="o">=</span> <span class="n">asarray</span><span class="p">(</span><span class="n">Y</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">)</span>
+    <span class="n">X</span> <span class="o">=</span> <span class="n">asarray</span><span class="p">(</span><span class="n">X</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+    <span class="n">Y</span> <span class="o">=</span> <span class="n">asarray</span><span class="p">(</span><span class="n">Y</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">at</span><span class="o">.</span><span class="n">length</span><span class="p">(</span><span class="n">X</span><span class="p">[:,</span> <span class="n">newaxis</span><span class="p">]</span><span class="o">-</span><span class="n">Y</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="closest"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.closest">[docs]</a><span class="k">def</span> <span class="nf">closest</span><span class="p">(</span><span class="n">X</span><span class="p">,</span><span class="n">Y</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">return_dist</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="closest"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.closest">[docs]</a><span class="k">def</span> <span class="nf">closest</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">return_dist</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Find the point of Y closest to each of the points of X.</span>
 
 <span class="sd">    Parameters:</span>
@@ -1354,7 +1354,7 @@
     <span class="k">if</span> <span class="n">Y</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">dist</span> <span class="o">=</span> <span class="n">distance</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">X</span><span class="p">)</span>   <span class="c1"># Compute all distances</span>
         <span class="n">ar</span> <span class="o">=</span> <span class="n">arange</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
-        <span class="n">dist</span><span class="p">[</span><span class="n">ar</span><span class="p">,</span><span class="n">ar</span><span class="p">]</span> <span class="o">=</span> <span class="n">dist</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">+</span><span class="mf">1.</span>
+        <span class="n">dist</span><span class="p">[</span><span class="n">ar</span><span class="p">,</span> <span class="n">ar</span><span class="p">]</span> <span class="o">=</span> <span class="n">dist</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">+</span><span class="mf">1.</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">dist</span> <span class="o">=</span> <span class="n">distance</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">)</span>   <span class="c1"># Compute all distances</span>
     <span class="n">ind</span> <span class="o">=</span> <span class="n">dist</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>       <span class="c1"># Locate the smallest distances</span>
@@ -1423,7 +1423,7 @@
     <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
         <span class="c1">#raise ValueError(&quot;Cannot compute normals for plex-2 elements&quot;</span>
         <span class="n">n</span> <span class="o">=</span> <span class="n">zeros_like</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-        <span class="n">n</span><span class="p">[:,:,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mf">1.</span>
+        <span class="n">n</span><span class="p">[:,</span> <span class="p">:,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mf">1.</span>
         <span class="k">return</span> <span class="n">n</span>
 
     <span class="n">ni</span> <span class="o">=</span> <span class="n">arange</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
@@ -1435,7 +1435,7 @@
     <span class="k">return</span> <span class="n">n</span></div>
 
 
-<div class="viewcode-block" id="averageNormals"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.averageNormals">[docs]</a><span class="k">def</span> <span class="nf">averageNormals</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span><span class="n">elems</span><span class="p">,</span><span class="n">atNodes</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">treshold</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="averageNormals"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.averageNormals">[docs]</a><span class="k">def</span> <span class="nf">averageNormals</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span> <span class="n">elems</span><span class="p">,</span> <span class="n">atNodes</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">treshold</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Compute average normals at all points of elems.</span>
 
 <span class="sd">    coords is a (ncoords,3) array of nodal coordinates.</span>
@@ -1450,7 +1450,7 @@
         <span class="c1"># TODO: AVERAGE NORMALS THRESHOLD IS NOT IMPLEMENTED!</span>
         <span class="k">pass</span>
     <span class="n">normals</span> <span class="o">=</span> <span class="n">polygonNormals</span><span class="p">(</span><span class="n">coords</span><span class="p">[</span><span class="n">elems</span><span class="p">])</span>
-    <span class="n">normals</span><span class="p">,</span><span class="n">cnt</span> <span class="o">=</span> <span class="n">nodalSum</span><span class="p">(</span><span class="n">normals</span><span class="p">,</span> <span class="n">elems</span><span class="p">,</span> <span class="n">coords</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="n">normals</span><span class="p">,</span> <span class="n">cnt</span> <span class="o">=</span> <span class="n">nodalSum</span><span class="p">(</span><span class="n">normals</span><span class="p">,</span> <span class="n">elems</span><span class="p">,</span> <span class="n">coords</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
     <span class="c1"># No need to take average, since we are going to normalize anyway</span>
     <span class="n">normals</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="n">normals</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">atNodes</span><span class="p">:</span>
@@ -1490,14 +1490,14 @@
     <span class="c1"># find intersection =&gt; center point of incircle</span>
     <span class="n">center</span> <span class="o">=</span> <span class="n">intersectLineWithLine</span><span class="p">(</span><span class="n">x</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">b0</span><span class="p">,</span> <span class="n">x</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">b1</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;pair&#39;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
     <span class="c1"># find distance to any side =&gt; radius</span>
-    <span class="n">radius</span> <span class="o">=</span> <span class="n">distanceFromLine</span><span class="p">(</span><span class="n">center</span><span class="p">,(</span><span class="n">x</span><span class="p">[:,</span><span class="mi">0</span><span class="p">],</span> <span class="n">v</span><span class="p">[:,</span><span class="mi">0</span><span class="p">]),</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;pair&#39;</span><span class="p">)</span>
+    <span class="n">radius</span> <span class="o">=</span> <span class="n">distanceFromLine</span><span class="p">(</span><span class="n">center</span><span class="p">,</span> <span class="p">(</span><span class="n">x</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">v</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]),</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;pair&#39;</span><span class="p">)</span>
     <span class="c1"># normals</span>
     <span class="n">normal</span> <span class="o">=</span> <span class="n">cross</span><span class="p">(</span><span class="n">v</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">v</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">])</span>
     <span class="n">normal</span> <span class="o">/=</span> <span class="n">at</span><span class="o">.</span><span class="n">length</span><span class="p">(</span><span class="n">normal</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">radius</span><span class="p">,</span> <span class="n">center</span><span class="p">,</span> <span class="n">normal</span></div>
 
 
-<div class="viewcode-block" id="triangleCircumCircle"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.triangleCircumCircle">[docs]</a><span class="k">def</span> <span class="nf">triangleCircumCircle</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">bounding</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="triangleCircumCircle"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.triangleCircumCircle">[docs]</a><span class="k">def</span> <span class="nf">triangleCircumCircle</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">bounding</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Compute the circumcircles of the triangles x</span>
 
 <span class="sd">    x is a Coords array with shape (ntri,3,3) representing ntri triangles.</span>
@@ -1568,14 +1568,14 @@
     <span class="k">return</span> <span class="p">(</span><span class="n">vv</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">vv</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span><span class="o">+</span><span class="n">vv</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">])</span> <span class="o">+</span> <span class="p">(</span><span class="n">vv</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">vv</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">]</span><span class="o">+</span><span class="n">vv</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">])</span> <span class="o">+</span> <span class="p">(</span><span class="n">vv</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">vv</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span><span class="o">+</span><span class="n">vv</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">])</span></div>
 
 
-<span class="nd">@utils</span><span class="o">.</span><span class="n">deprecated_by</span><span class="p">(</span><span class="s1">&#39;geomtools.lineIntersection&#39;</span><span class="p">,</span><span class="s1">&#39;geomtools.intersectLineWithLine&#39;</span><span class="p">)</span>
+<div class="viewcode-block" id="lineIntersection"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.lineIntersection">[docs]</a><span class="nd">@utils</span><span class="o">.</span><span class="n">deprecated_by</span><span class="p">(</span><span class="s1">&#39;geomtools.lineIntersection&#39;</span><span class="p">,</span> <span class="s1">&#39;geomtools.intersectLineWithLine&#39;</span><span class="p">)</span>
 <span class="k">def</span> <span class="nf">lineIntersection</span><span class="p">(</span><span class="n">P0</span><span class="p">,</span> <span class="n">N0</span><span class="p">,</span> <span class="n">P1</span><span class="p">,</span> <span class="n">N1</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Finds the intersection of 2 (sets of) lines.</span>
 
 <span class="sd">    This relies on the lines being pairwise coplanar.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">Y0</span><span class="p">,</span><span class="n">Y1</span> <span class="o">=</span> <span class="n">intersectLineWithLine</span><span class="p">(</span><span class="n">P0</span><span class="p">,</span><span class="n">N0</span><span class="p">,</span><span class="n">P1</span><span class="p">,</span><span class="n">N1</span><span class="p">,</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;pair&#39;</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">Y0</span>
+    <span class="n">Y0</span><span class="p">,</span> <span class="n">Y1</span> <span class="o">=</span> <span class="n">intersectLineWithLine</span><span class="p">(</span><span class="n">P0</span><span class="p">,</span> <span class="n">N0</span><span class="p">,</span> <span class="n">P1</span><span class="p">,</span> <span class="n">N1</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;pair&#39;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">Y0</span></div>
 
 
 <div class="viewcode-block" id="displaceLines"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.displaceLines">[docs]</a><span class="k">def</span> <span class="nf">displaceLines</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">N</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">d</span><span class="p">):</span>
@@ -1596,7 +1596,7 @@
     <span class="k">return</span> <span class="n">A</span> <span class="o">+</span> <span class="n">d</span><span class="o">*</span><span class="n">v</span><span class="p">,</span> <span class="n">N</span></div>
 
 
-<div class="viewcode-block" id="segmentOrientation"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.segmentOrientation">[docs]</a><span class="k">def</span> <span class="nf">segmentOrientation</span><span class="p">(</span><span class="n">vertices</span><span class="p">,</span><span class="n">vertices2</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">point</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="segmentOrientation"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.segmentOrientation">[docs]</a><span class="k">def</span> <span class="nf">segmentOrientation</span><span class="p">(</span><span class="n">vertices</span><span class="p">,</span> <span class="n">vertices2</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">point</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Determine the orientation of a set of line segments.</span>
 
 <span class="sd">    vertices and vertices2 are matching sets of points.</span>
@@ -1623,7 +1623,7 @@
     <span class="k">return</span> <span class="n">orient</span></div>
 
 
-<div class="viewcode-block" id="rotationAngle"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.rotationAngle">[docs]</a><span class="k">def</span> <span class="nf">rotationAngle</span><span class="p">(</span><span class="n">A</span><span class="p">,</span><span class="n">B</span><span class="p">,</span><span class="n">m</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">angle_spec</span><span class="o">=</span><span class="n">DEG</span><span class="p">):</span>
+<div class="viewcode-block" id="rotationAngle"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.rotationAngle">[docs]</a><span class="k">def</span> <span class="nf">rotationAngle</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">m</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">angle_spec</span><span class="o">=</span><span class="n">DEG</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Return rotation angles and vectors for rotations of A to B.</span>
 
 <span class="sd">    A and B are (n,3) shaped arrays where each line represents a vector.</span>
@@ -1643,9 +1643,9 @@
     <span class="k">if</span> <span class="n">m</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">A</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
         <span class="n">B</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
-        <span class="n">n</span> <span class="o">=</span> <span class="n">cross</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">)</span> <span class="c1"># vectors perpendicular to A and B</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="n">cross</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">)</span>  <span class="c1"># vectors perpendicular to A and B</span>
         <span class="n">t</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">length</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">==</span> <span class="mf">0.</span>
-        <span class="k">if</span> <span class="n">t</span><span class="o">.</span><span class="n">any</span><span class="p">():</span> <span class="c1"># some vectors A and B are parallel</span>
+        <span class="k">if</span> <span class="n">t</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>  <span class="c1"># some vectors A and B are parallel</span>
             <span class="k">if</span> <span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;=</span>  <span class="n">B</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
                 <span class="n">temp</span> <span class="o">=</span> <span class="n">A</span><span class="p">[</span><span class="n">t</span><span class="p">]</span>
             <span class="k">else</span><span class="p">:</span>
@@ -1727,11 +1727,11 @@
         <span class="n">P</span> <span class="o">=</span> <span class="n">P</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
     <span class="k">elif</span> <span class="n">P</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="n">S</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">and</span> <span class="n">P</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Second dimension of P should be first dimension of S or 1.&quot;</span><span class="p">)</span>
-    <span class="n">S</span> <span class="o">=</span> <span class="n">S</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="c1"># (nplex,nel,3)</span>
+    <span class="n">S</span> <span class="o">=</span> <span class="n">S</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>  <span class="c1"># (nplex,nel,3)</span>
     <span class="n">vp</span> <span class="o">=</span> <span class="n">P</span> <span class="o">-</span> <span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
     <span class="n">vs</span> <span class="o">=</span> <span class="n">S</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">-</span> <span class="n">S</span><span class="p">[:</span><span class="mi">1</span><span class="p">]</span>
-    <span class="n">A</span> <span class="o">=</span> <span class="n">dotpr</span><span class="p">(</span><span class="n">vs</span><span class="p">[:,</span> <span class="n">newaxis</span><span class="p">],</span> <span class="n">vs</span><span class="p">[</span><span class="n">newaxis</span><span class="p">])</span> <span class="c1"># (nplex-1,nplex-1,nel)</span>
-    <span class="n">b</span> <span class="o">=</span> <span class="n">dotpr</span><span class="p">(</span><span class="n">vp</span><span class="p">[</span><span class="n">newaxis</span><span class="p">],</span> <span class="n">vs</span><span class="p">[:,</span> <span class="n">newaxis</span><span class="p">])</span> <span class="c1"># (nplex-1,npts,nel)</span>
+    <span class="n">A</span> <span class="o">=</span> <span class="n">dotpr</span><span class="p">(</span><span class="n">vs</span><span class="p">[:,</span> <span class="n">newaxis</span><span class="p">],</span> <span class="n">vs</span><span class="p">[</span><span class="n">newaxis</span><span class="p">])</span>  <span class="c1"># (nplex-1,nplex-1,nel)</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="n">dotpr</span><span class="p">(</span><span class="n">vp</span><span class="p">[</span><span class="n">newaxis</span><span class="p">],</span> <span class="n">vs</span><span class="p">[:,</span> <span class="n">newaxis</span><span class="p">])</span>  <span class="c1"># (nplex-1,npts,nel)</span>
     <span class="c1">#import timer</span>
     <span class="c1">#T = timer.Timer()</span>
     <span class="n">t</span> <span class="o">=</span> <span class="n">solveMany</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
@@ -1747,7 +1747,7 @@
     <span class="k">return</span> <span class="n">t</span></div>
 
 
-<div class="viewcode-block" id="insideSimplex"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.insideSimplex">[docs]</a><span class="k">def</span> <span class="nf">insideSimplex</span><span class="p">(</span><span class="n">BC</span><span class="p">,</span><span class="n">bound</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<div class="viewcode-block" id="insideSimplex"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.insideSimplex">[docs]</a><span class="k">def</span> <span class="nf">insideSimplex</span><span class="p">(</span><span class="n">BC</span><span class="p">,</span> <span class="n">bound</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Check if points are in simplexes.</span>
 
 <span class="sd">    BC is an array of barycentric coordinates (along the first axis),</span>
@@ -1762,7 +1762,7 @@
 
 
 
-<div class="viewcode-block" id="insideTriangle"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.insideTriangle">[docs]</a><span class="k">def</span> <span class="nf">insideTriangle</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">P</span><span class="p">,</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;bary&#39;</span><span class="p">):</span>
+<div class="viewcode-block" id="insideTriangle"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.insideTriangle">[docs]</a><span class="k">def</span> <span class="nf">insideTriangle</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">P</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">&#39;bary&#39;</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Checks whether the points P are inside triangles x.</span>
 
 <span class="sd">    x is a Coords array with shape (ntri,3,3) representing ntri triangles.</span>
@@ -1778,8 +1778,8 @@
     <span class="k">else</span><span class="p">:</span>
         <span class="c1"># Older, slower algorithm</span>
         <span class="c1"># TODO: This can be removed?</span>
-        <span class="n">xP</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="n">newaxis</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">-</span> <span class="n">P</span><span class="p">[:,:,</span> <span class="n">newaxis</span><span class="p">,:]</span>
-        <span class="n">xx</span> <span class="o">=</span> <span class="p">[</span> <span class="n">cross</span><span class="p">(</span><span class="n">xP</span><span class="p">[:,:,</span> <span class="n">i</span><span class="p">],</span> <span class="n">xP</span><span class="p">[:,:,</span> <span class="n">j</span><span class="p">])</span> <span class="k">for</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">)</span> <span class="ow">in</span> <span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span> <span class="p">]</span>
+        <span class="n">xP</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="n">newaxis</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">-</span> <span class="n">P</span><span class="p">[:,</span> <span class="p">:,</span> <span class="n">newaxis</span><span class="p">,</span> <span class="p">:]</span>
+        <span class="n">xx</span> <span class="o">=</span> <span class="p">[</span><span class="n">cross</span><span class="p">(</span><span class="n">xP</span><span class="p">[:,</span> <span class="p">:,</span> <span class="n">i</span><span class="p">],</span> <span class="n">xP</span><span class="p">[:,</span> <span class="p">:,</span> <span class="n">j</span><span class="p">])</span> <span class="k">for</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">)</span> <span class="ow">in</span> <span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">))]</span>
         <span class="n">xy</span> <span class="o">=</span> <span class="p">(</span><span class="n">xx</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">*</span><span class="n">xx</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
         <span class="n">yz</span> <span class="o">=</span> <span class="p">(</span><span class="n">xx</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="n">xx</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
         <span class="n">d</span> <span class="o">=</span> <span class="n">dstack</span><span class="p">([</span><span class="n">xy</span><span class="p">,</span> <span class="n">yz</span><span class="p">])</span>
@@ -1807,7 +1807,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -1815,7 +1815,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Apr 19, 2019.
+      Last updated on Jun 17, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

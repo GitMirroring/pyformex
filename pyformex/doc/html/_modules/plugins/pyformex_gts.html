@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>plugins.pyformex_gts &#8212; pyFormex 1.0.6-r1 documentation</title>
+    <title>plugins.pyformex_gts &#8212; pyFormex 1.0.7 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,12 +97,12 @@
   <h1>Source code for plugins.pyformex_gts</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 1.0.6  (Tue Mar 19 11:06:48 CET 2019)</span>
+<span class="c1">##  This file is part of pyFormex 1.0.7  (Mon Jun 17 12:20:39 CEST 2019)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
 <span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
-<span class="c1">##  Copyright 2004-2018 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Copyright 2004-2019 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
 <span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
 <span class="c1">##</span>
 <span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
@@ -159,7 +159,7 @@
     <span class="k">return</span> <span class="n">F</span>
 
 
-<div class="viewcode-block" id="boolean"><a class="viewcode-back" href="../../ref/plugins.pyformex_gts.html#plugins.pyformex_gts.boolean">[docs]</a><span class="k">def</span> <span class="nf">boolean</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">surf</span><span class="p">,</span><span class="n">op</span><span class="p">,</span><span class="n">check</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="boolean"><a class="viewcode-back" href="../../ref/plugins.pyformex_gts.html#plugins.pyformex_gts.boolean">[docs]</a><span class="k">def</span> <span class="nf">boolean</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">surf</span><span class="p">,</span> <span class="n">op</span><span class="p">,</span> <span class="n">check</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Perform a boolean operation with another surface.</span>
 
 <span class="sd">    Boolean operations between surfaces are a basic operation in</span>
@@ -198,7 +198,7 @@
     <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtsset</span><span class="p">(</span><span class="n">surf</span><span class="p">,</span> <span class="n">op</span><span class="p">,</span> <span class="n">filt</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="s1">&#39;.gts&#39;</span><span class="p">,</span> <span class="n">check</span><span class="o">=</span><span class="n">check</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="n">verbose</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="intersection"><a class="viewcode-back" href="../../ref/plugins.pyformex_gts.html#plugins.pyformex_gts.intersection">[docs]</a><span class="k">def</span> <span class="nf">intersection</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">surf</span><span class="p">,</span><span class="n">check</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="intersection"><a class="viewcode-back" href="../../ref/plugins.pyformex_gts.html#plugins.pyformex_gts.intersection">[docs]</a><span class="k">def</span> <span class="nf">intersection</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">surf</span><span class="p">,</span> <span class="n">check</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Return the intersection curve of two surfaces.</span>
 
 <span class="sd">    Boolean operations between surfaces are a basic operation in</span>
@@ -219,7 +219,7 @@
     <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtsset</span><span class="p">(</span><span class="n">surf</span><span class="p">,</span> <span class="n">op</span><span class="o">=</span><span class="s1">&#39;*&#39;</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="s1">&#39;.list&#39;</span><span class="p">,</span> <span class="n">curve</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">check</span><span class="o">=</span><span class="n">check</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="n">verbose</span><span class="p">)</span></div>
 
 
-<span class="k">def</span> <span class="nf">gtsset</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">surf</span><span class="p">,</span><span class="n">op</span><span class="p">,</span><span class="n">filt</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span><span class="n">ext</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span><span class="n">curve</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">check</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="k">def</span> <span class="nf">gtsset</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">surf</span><span class="p">,</span> <span class="n">op</span><span class="p">,</span> <span class="n">filt</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">curve</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">check</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;_Perform the boolean/intersection methods.</span>
 
 <span class="sd">    See the boolean/intersection methods for more info.</span>
@@ -234,7 +234,7 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="c1"># import here to avoid circular import</span>
     <span class="kn">from</span> <span class="nn">pyformex.trisurface</span> <span class="k">import</span> <span class="n">TriSurface</span>
-    <span class="n">op</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;+&#39;</span><span class="p">:</span><span class="s1">&#39;union&#39;</span><span class="p">,</span> <span class="s1">&#39;-&#39;</span><span class="p">:</span><span class="s1">&#39;diff&#39;</span><span class="p">,</span> <span class="s1">&#39;*&#39;</span><span class="p">:</span><span class="s1">&#39;inter&#39;</span><span class="p">}[</span><span class="n">op</span><span class="p">]</span>
+    <span class="n">op</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;+&#39;</span><span class="p">:</span> <span class="s1">&#39;union&#39;</span><span class="p">,</span> <span class="s1">&#39;-&#39;</span><span class="p">:</span> <span class="s1">&#39;diff&#39;</span><span class="p">,</span> <span class="s1">&#39;*&#39;</span><span class="p">:</span> <span class="s1">&#39;inter&#39;</span><span class="p">}[</span><span class="n">op</span><span class="p">]</span>
     <span class="n">options</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span>
     <span class="k">if</span> <span class="n">curve</span><span class="p">:</span>
         <span class="n">options</span> <span class="o">+=</span> <span class="s1">&#39;-i&#39;</span>
@@ -267,7 +267,7 @@
 
 
 <span class="c1"># TODO: change pts to a Coords</span>
-<span class="k">def</span> <span class="nf">gtsinside</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">pts</span><span class="p">,</span><span class="nb">dir</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+<span class="k">def</span> <span class="nf">gtsinside</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pts</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;_Test whether points are inside the surface.</span>
 
 <span class="sd">    pts is a plex-1 Formex.</span>
@@ -301,7 +301,7 @@
         <span class="k">return</span> <span class="n">ind</span>
 
 
-<div class="viewcode-block" id="inside"><a class="viewcode-back" href="../../ref/plugins.pyformex_gts.html#plugins.pyformex_gts.inside">[docs]</a><span class="k">def</span> <span class="nf">inside</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">pts</span><span class="p">,</span><span class="n">atol</span><span class="o">=</span><span class="s1">&#39;auto&#39;</span><span class="p">,</span><span class="n">multi</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<div class="viewcode-block" id="inside"><a class="viewcode-back" href="../../ref/plugins.pyformex_gts.html#plugins.pyformex_gts.inside">[docs]</a><span class="k">def</span> <span class="nf">inside</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pts</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="s1">&#39;auto&#39;</span><span class="p">,</span> <span class="n">multi</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Test which of the points pts are inside the surface.</span>
 
 <span class="sd">    Parameters:</span>
@@ -337,7 +337,7 @@
             <span class="n">dirs</span> <span class="o">=</span> <span class="n">roll</span><span class="p">(</span><span class="n">arange</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="o">-</span><span class="n">i</span><span class="p">)[</span><span class="mi">1</span><span class="p">:]</span>
             <span class="c1"># clip the surface perpendicular to the shooting direction</span>
             <span class="c1"># !! gtsinside seems to fail sometimes when using clipping</span>
-            <span class="n">S</span> <span class="o">=</span> <span class="bp">self</span><span class="c1">#.clip(testBbox(self,bb,dirs=dirs,atol=atol),compact=False)</span>
+            <span class="n">S</span> <span class="o">=</span> <span class="bp">self</span>  <span class="c1"># .clip(testBbox(self,bb,dirs=dirs,atol=atol),compact=False)</span>
             <span class="c1"># find inside points shooting in direction i</span>
             <span class="n">ok</span> <span class="o">=</span> <span class="n">gtsinside</span><span class="p">(</span><span class="n">S</span><span class="p">,</span> <span class="n">pts</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="n">i</span><span class="p">)</span>
             <span class="n">ins</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">ok</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
@@ -369,7 +369,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -377,7 +377,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Apr 19, 2019.
+      Last updated on Jun 17, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

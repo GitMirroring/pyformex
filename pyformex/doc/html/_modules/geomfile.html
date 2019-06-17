@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>geomfile &#8212; pyFormex 1.0.6-r1 documentation</title>
+    <title>geomfile &#8212; pyFormex 1.0.7 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,12 +97,12 @@
   <h1>Source code for geomfile</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 1.0.6  (Tue Mar 19 11:06:48 CET 2019)</span>
+<span class="c1">##  This file is part of pyFormex 1.0.7  (Mon Jun 17 12:20:39 CEST 2019)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
 <span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
-<span class="c1">##  Copyright 2004-2018 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Copyright 2004-2019 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
 <span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
 <span class="c1">##</span>
 <span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
@@ -225,13 +225,13 @@
     <span class="c1"># Changes in 2.1:</span>
     <span class="c1"># Always read/write in binary mode</span>
 
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">filename</span><span class="p">,</span><span class="n">mode</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">compr</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">level</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span><span class="n">delete_temp</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-                 <span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">,</span><span class="n">ifmt</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span><span class="n">ffmt</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span><span class="n">version</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">filename</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">compr</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">delete_temp</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                 <span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">,</span> <span class="n">ifmt</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">ffmt</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">version</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Create the GeometryFile object.&quot;&quot;&quot;</span>
         <span class="n">filename</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">version</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">version</span> <span class="o">=</span> <span class="n">GeometryFile</span><span class="o">.</span><span class="n">_version_</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">version</span> <span class="ow">in</span> <span class="p">[</span> <span class="s1">&#39;1.9&#39;</span><span class="p">,</span> <span class="s1">&#39;2.0&#39;</span><span class="p">,</span> <span class="s1">&#39;2.1&#39;</span> <span class="p">]:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">version</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;1.9&#39;</span><span class="p">,</span> <span class="s1">&#39;2.0&#39;</span><span class="p">,</span> <span class="s1">&#39;2.1&#39;</span><span class="p">]:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Can not read/write GeometryFile of version </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">version</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">version</span> <span class="o">=</span> <span class="n">version</span>
 
@@ -245,16 +245,16 @@
             <span class="n">mode</span> <span class="o">+=</span> <span class="s1">&#39;b&#39;</span>
 
         <span class="c1"># Check final mode</span>
-        <span class="k">if</span> <span class="n">mode</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span> <span class="s1">&#39;rb&#39;</span><span class="p">,</span> <span class="s1">&#39;wb&#39;</span><span class="p">,</span> <span class="s1">&#39;ab&#39;</span> <span class="p">]:</span>
+        <span class="k">if</span> <span class="n">mode</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;rb&#39;</span><span class="p">,</span> <span class="s1">&#39;wb&#39;</span><span class="p">,</span> <span class="s1">&#39;ab&#39;</span><span class="p">]:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Invalid file  open mode </span><span class="si">%s</span><span class="s2"> &quot;</span> <span class="o">%</span> <span class="n">mode</span><span class="p">)</span>
 
-        <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Opening PGF file </span><span class="si">%s</span><span class="s2"> in </span><span class="si">%s</span><span class="s2"> mode&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">filename</span><span class="p">,</span><span class="n">mode</span><span class="p">),</span><span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">PGF</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">file</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">File</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span><span class="n">mode</span><span class="p">,</span><span class="n">compr</span><span class="p">,</span><span class="n">level</span><span class="p">,</span><span class="n">delete_temp</span><span class="p">)</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Opening PGF file </span><span class="si">%s</span><span class="s2"> in </span><span class="si">%s</span><span class="s2"> mode&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">mode</span><span class="p">),</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">PGF</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">file</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">File</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">mode</span><span class="p">,</span> <span class="n">compr</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">delete_temp</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_autoname</span> <span class="o">=</span> <span class="kc">None</span>
 
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">writing</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">sep</span> <span class="o">=</span> <span class="n">sep</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">fmt</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;i&#39;</span><span class="p">:</span><span class="n">ifmt</span><span class="p">,</span><span class="s1">&#39;f&#39;</span><span class="p">:</span><span class="n">ffmt</span><span class="p">}</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">fmt</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;i&#39;</span><span class="p">:</span> <span class="n">ifmt</span><span class="p">,</span> <span class="s1">&#39;f&#39;</span><span class="p">:</span> <span class="n">ffmt</span><span class="p">}</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">open</span><span class="p">()</span>
 
@@ -267,7 +267,7 @@
         <span class="k">return</span> <span class="n">s</span></div>
 
 
-<div class="viewcode-block" id="GeometryFile.writeline"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.writeline">[docs]</a>    <span class="k">def</span> <span class="nf">writeline</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">s</span><span class="p">):</span>
+<div class="viewcode-block" id="GeometryFile.writeline"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.writeline">[docs]</a>    <span class="k">def</span> <span class="nf">writeline</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">s</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Write a text line to the file&quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">s</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">):</span>
             <span class="n">s</span> <span class="o">+=</span> <span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span>
@@ -296,7 +296,7 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">readHeader</span><span class="p">()</span>
 
 
-<div class="viewcode-block" id="GeometryFile.reopen"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.reopen">[docs]</a>    <span class="k">def</span> <span class="nf">reopen</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;rb&#39;</span><span class="p">):</span>
+<div class="viewcode-block" id="GeometryFile.reopen"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.reopen">[docs]</a>    <span class="k">def</span> <span class="nf">reopen</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;rb&#39;</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Reopen the file, possibly changing the mode.</span>
 
 <span class="sd">        The default mode for the reopen is &#39;rb&#39;</span>
@@ -336,7 +336,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">header_done</span> <span class="o">=</span> <span class="kc">True</span></div>
 
 
-<div class="viewcode-block" id="GeometryFile.writeData"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.writeData">[docs]</a>    <span class="k">def</span> <span class="nf">writeData</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">data</span><span class="p">,</span><span class="n">sep</span><span class="p">):</span>
+<div class="viewcode-block" id="GeometryFile.writeData"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.writeData">[docs]</a>    <span class="k">def</span> <span class="nf">writeData</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">sep</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Write an array of data to a pyFormex geometry file.</span>
 
 <span class="sd">        If fmt is None, the data are written using numpy.tofile, with</span>
@@ -347,10 +347,10 @@
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">writing</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;File is not opened for writing&quot;</span><span class="p">)</span>
         <span class="n">filewrite</span><span class="o">.</span><span class="n">writeData</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">fil</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">sep</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">fmt</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">writeline</span><span class="p">(</span><span class="s1">&#39;&#39;</span><span class="p">)</span> <span class="c1"># Add a &#39;\n&#39;</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">writeline</span><span class="p">(</span><span class="s1">&#39;&#39;</span><span class="p">)</span>  <span class="c1"># Add a &#39;\n&#39;</span></div>
 
 
-<div class="viewcode-block" id="GeometryFile.write"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.write">[docs]</a>    <span class="k">def</span> <span class="nf">write</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">geom</span><span class="p">,</span><span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">sep</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="GeometryFile.write"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.write">[docs]</a>    <span class="k">def</span> <span class="nf">write</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">geom</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Write a collection of Geometry objects to the Geometry File.</span>
 
 <span class="sd">        Parameters:</span>
@@ -374,14 +374,14 @@
                 <span class="c1">##     # This must be a WebGL object dict</span>
                 <span class="c1">##     nobj += self.writeDict(obj)</span>
                 <span class="c1">## else:</span>
-                <span class="n">nobj</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">writeGeometry</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span><span class="n">sep</span><span class="o">=</span><span class="n">sep</span><span class="p">)</span>
+                <span class="n">nobj</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">writeGeometry</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="n">sep</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">nobj</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">writeGeometry</span><span class="p">(</span><span class="n">geom</span><span class="p">,</span><span class="n">name</span><span class="p">,</span><span class="n">sep</span><span class="p">)</span>
+            <span class="n">nobj</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">writeGeometry</span><span class="p">(</span><span class="n">geom</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">sep</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="n">nobj</span></div>
 
 
-<div class="viewcode-block" id="GeometryFile.writeGeometry"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.writeGeometry">[docs]</a>    <span class="k">def</span> <span class="nf">writeGeometry</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">geom</span><span class="p">,</span><span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">sep</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="GeometryFile.writeGeometry"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.writeGeometry">[docs]</a>    <span class="k">def</span> <span class="nf">writeGeometry</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">geom</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Write a single Geometry object to the Geometry File.</span>
 
 <span class="sd">        Writes a single Geometry object to the Geometry File, using the</span>
@@ -439,7 +439,7 @@
         <span class="k">return</span> <span class="mi">1</span></div>
 
 
-<div class="viewcode-block" id="GeometryFile.writeAttrib"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.writeAttrib">[docs]</a>    <span class="k">def</span> <span class="nf">writeAttrib</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">attrib</span><span class="p">):</span>
+<div class="viewcode-block" id="GeometryFile.writeAttrib"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.writeAttrib">[docs]</a>    <span class="k">def</span> <span class="nf">writeAttrib</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">attrib</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Write the Attributes block of the Geometry</span>
 
 <span class="sd">        attrib: the Attributes dict of a Geometry object</span>
@@ -452,11 +452,11 @@
 
 <span class="sd">            Currently, only bool, int, float and str types are stored.</span>
 <span class="sd">            &quot;&quot;&quot;</span>
-            <span class="n">okkeys</span> <span class="o">=</span> <span class="p">[</span> <span class="n">k</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">attrib</span>
+            <span class="n">okkeys</span> <span class="o">=</span> <span class="p">[</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">attrib</span>
                            <span class="k">if</span> <span class="n">k</span> <span class="ow">is</span> <span class="ow">not</span> <span class="s1">&#39;color&#39;</span> <span class="ow">and</span> <span class="p">(</span>
-                               <span class="nb">isinstance</span><span class="p">(</span><span class="n">attrib</span><span class="p">[</span><span class="n">k</span><span class="p">],(</span><span class="nb">bool</span><span class="p">,</span><span class="nb">int</span><span class="p">,</span><span class="nb">float</span><span class="p">,</span><span class="nb">str</span><span class="p">))</span>
-                               <span class="ow">or</span> <span class="n">isInt</span><span class="p">(</span><span class="n">attrib</span><span class="p">[</span><span class="n">k</span><span class="p">])</span> <span class="ow">or</span> <span class="n">isFloat</span><span class="p">(</span><span class="n">attrib</span><span class="p">[</span><span class="n">k</span><span class="p">])</span> <span class="p">)</span> <span class="p">]</span>
-            <span class="k">return</span> <span class="n">utils</span><span class="o">.</span><span class="n">selectDict</span><span class="p">(</span><span class="n">attrib</span><span class="p">,</span><span class="n">okkeys</span><span class="p">)</span>
+                               <span class="nb">isinstance</span><span class="p">(</span><span class="n">attrib</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="p">(</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">str</span><span class="p">))</span>
+                               <span class="ow">or</span> <span class="n">isInt</span><span class="p">(</span><span class="n">attrib</span><span class="p">[</span><span class="n">k</span><span class="p">])</span> <span class="ow">or</span> <span class="n">isFloat</span><span class="p">(</span><span class="n">attrib</span><span class="p">[</span><span class="n">k</span><span class="p">]))]</span>
+            <span class="k">return</span> <span class="n">utils</span><span class="o">.</span><span class="n">selectDict</span><span class="p">(</span><span class="n">attrib</span><span class="p">,</span> <span class="n">okkeys</span><span class="p">)</span>
 
         <span class="c1"># We rely on Attributes __repr__ method, but multiple line</span>
         <span class="c1"># representations are coerced to a single line to allow readback</span>
@@ -473,15 +473,15 @@
             <span class="c1"># Restore the numpy printoptions</span>
             <span class="n">np</span><span class="o">.</span><span class="n">set_printoptions</span><span class="p">(</span><span class="o">**</span><span class="n">opt</span><span class="p">)</span>
             <span class="c1"># Remove the newlines, so everything can be read as a single line</span>
-            <span class="n">s</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1"> *&#39;</span><span class="p">,</span><span class="s1">&#39;&#39;</span><span class="p">,</span><span class="n">s</span><span class="p">)</span>
+            <span class="n">s</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1"> *&#39;</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span>
             <span class="c1"># In case arrays are stored, remove the dtype (only int and float</span>
             <span class="c1"># dtypes are supported, and type is obvious from the stored values)</span>
-            <span class="n">s</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="s1">&#39;, *dtype=[^)]*\)&#39;</span><span class="p">,</span><span class="s1">&#39;)&#39;</span><span class="p">,</span><span class="n">s</span><span class="p">)</span>
+            <span class="n">s</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="s1">&#39;, *dtype=[^)]*\)&#39;</span><span class="p">,</span> <span class="s1">&#39;)&#39;</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span>
             <span class="c1"># Write the result to the file</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">writeline</span><span class="p">(</span><span class="s2">&quot;# attrib = </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">s</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="GeometryFile.writeMesh"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.writeMesh">[docs]</a>    <span class="k">def</span> <span class="nf">writeMesh</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">F</span><span class="p">,</span><span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">sep</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">objtype</span><span class="o">=</span><span class="s1">&#39;Mesh&#39;</span><span class="p">):</span>
+<div class="viewcode-block" id="GeometryFile.writeMesh"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.writeMesh">[docs]</a>    <span class="k">def</span> <span class="nf">writeMesh</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">F</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">objtype</span><span class="o">=</span><span class="s1">&#39;Mesh&#39;</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Write a Mesh to a pyFormex geometry file.</span>
 
 <span class="sd">        This writes a header line with these attributes and arguments:</span>
@@ -502,15 +502,15 @@
         <span class="n">colormap</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="n">Fc</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">attrib</span><span class="p">[</span><span class="s1">&#39;color&#39;</span><span class="p">]</span>
         <span class="k">if</span> <span class="n">Fc</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">Fc</span><span class="p">,(</span><span class="nb">str</span><span class="p">,</span><span class="n">unicode</span><span class="p">)):</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">Fc</span><span class="p">,</span> <span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">unicode</span><span class="p">)):</span>
                 <span class="n">color</span> <span class="o">=</span> <span class="n">Fc</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="k">try</span><span class="p">:</span>
-                    <span class="n">Fc</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">checkArray</span><span class="p">(</span><span class="n">Fc</span><span class="p">,</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;f&#39;</span><span class="p">)</span>
+                    <span class="n">Fc</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">checkArray</span><span class="p">(</span><span class="n">Fc</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;f&#39;</span><span class="p">)</span>
                     <span class="n">colormap</span> <span class="o">=</span> <span class="kc">None</span>
                     <span class="n">colorshape</span> <span class="o">=</span> <span class="n">Fc</span><span class="o">.</span><span class="n">shape</span>
                 <span class="k">except</span><span class="p">:</span>
-                    <span class="n">Fc</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">checkArray</span><span class="p">(</span><span class="n">Fc</span><span class="p">,</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">)</span>
+                    <span class="n">Fc</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">checkArray</span><span class="p">(</span><span class="n">Fc</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">)</span>
                     <span class="n">colormap</span> <span class="o">=</span> <span class="s1">&#39;default&#39;</span>
                     <span class="n">colorshape</span> <span class="o">=</span> <span class="n">Fc</span><span class="o">.</span><span class="n">shape</span> <span class="o">+</span> <span class="p">(</span><span class="mi">3</span><span class="p">,)</span>
                 <span class="k">if</span> <span class="n">colorshape</span> <span class="o">==</span> <span class="p">(</span><span class="mi">3</span><span class="p">,):</span>
@@ -544,11 +544,11 @@
         <span class="c1"># neglectable influence on the value. (Still the solution below</span>
         <span class="c1"># resets the original value).</span>
         <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;webgl/avoid_fewgl_read_pgf_bug&#39;</span><span class="p">]:</span>
-            <span class="n">save_first</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span>
+            <span class="n">save_first</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
             <span class="n">F</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">&amp;=</span> <span class="o">-</span><span class="mi">2</span>  <span class="c1"># Force least significant bit of the first byte to zero</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">writeData</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span> <span class="n">sep</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;webgl/avoid_fewgl_read_pgf_bug&#39;</span><span class="p">]:</span>
-            <span class="n">F</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">save_first</span>
+            <span class="n">F</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">save_first</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="n">objtype</span> <span class="o">==</span> <span class="s1">&#39;Formex&#39;</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">writeData</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">elems</span><span class="p">,</span> <span class="n">sep</span><span class="p">)</span>
@@ -561,12 +561,12 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">writeData</span><span class="p">(</span><span class="n">Fc</span><span class="p">,</span> <span class="n">sep</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="n">F</span><span class="o">.</span><span class="n">fields</span><span class="p">:</span>
             <span class="n">fld</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">fields</span><span class="p">[</span><span class="n">field</span><span class="p">]</span>
-            <span class="n">head</span> <span class="o">=</span> <span class="s2">&quot;# field=&#39;</span><span class="si">%s</span><span class="s2">&#39;; fldtype=&#39;</span><span class="si">%s</span><span class="s2">&#39;; shape=</span><span class="si">%r</span><span class="s2">; sep=&#39;</span><span class="si">%s</span><span class="s2">&#39;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">fld</span><span class="o">.</span><span class="n">fldname</span><span class="p">,</span> <span class="n">fld</span><span class="o">.</span><span class="n">fldtype</span><span class="p">,</span><span class="n">fld</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">sep</span><span class="p">)</span>
+            <span class="n">head</span> <span class="o">=</span> <span class="s2">&quot;# field=&#39;</span><span class="si">%s</span><span class="s2">&#39;; fldtype=&#39;</span><span class="si">%s</span><span class="s2">&#39;; shape=</span><span class="si">%r</span><span class="s2">; sep=&#39;</span><span class="si">%s</span><span class="s2">&#39;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">fld</span><span class="o">.</span><span class="n">fldname</span><span class="p">,</span> <span class="n">fld</span><span class="o">.</span><span class="n">fldtype</span><span class="p">,</span> <span class="n">fld</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">sep</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">writeline</span><span class="p">(</span><span class="n">head</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">writeData</span><span class="p">(</span><span class="n">fld</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">sep</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="GeometryFile.writeFormex"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.writeFormex">[docs]</a>    <span class="k">def</span> <span class="nf">writeFormex</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">F</span><span class="p">,</span><span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">sep</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="GeometryFile.writeFormex"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.writeFormex">[docs]</a>    <span class="k">def</span> <span class="nf">writeFormex</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">F</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Write a Formex to the geometry file.</span>
 
 <span class="sd">        This is equivalent to writeMesh(F,name,sep,objtype=&#39;Formex&#39;)</span>
@@ -574,7 +574,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">writeMesh</span><span class="p">(</span><span class="n">F</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="n">sep</span><span class="p">,</span> <span class="n">objtype</span><span class="o">=</span><span class="s1">&#39;Formex&#39;</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="GeometryFile.writeTriSurface"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.writeTriSurface">[docs]</a>    <span class="k">def</span> <span class="nf">writeTriSurface</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">F</span><span class="p">,</span><span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">sep</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="GeometryFile.writeTriSurface"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.writeTriSurface">[docs]</a>    <span class="k">def</span> <span class="nf">writeTriSurface</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">F</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Write a TriSurface to a pyFormex geometry file.</span>
 
 <span class="sd">        This is equivalent to writeMesh(F,name,sep,objtype=&#39;TriSurface&#39;)</span>
@@ -582,7 +582,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">writeMesh</span><span class="p">(</span><span class="n">F</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="n">sep</span><span class="p">,</span> <span class="n">objtype</span><span class="o">=</span><span class="s1">&#39;TriSurface&#39;</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="GeometryFile.writeCurve"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.writeCurve">[docs]</a>    <span class="k">def</span> <span class="nf">writeCurve</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">F</span><span class="p">,</span><span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">sep</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">objtype</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">extra</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="GeometryFile.writeCurve"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.writeCurve">[docs]</a>    <span class="k">def</span> <span class="nf">writeCurve</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">F</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">objtype</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">extra</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Write a Curve to a pyFormex geometry file.</span>
 
 <span class="sd">        This function writes any curve type to the geometry file.</span>
@@ -603,7 +603,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">writeData</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span> <span class="n">sep</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="GeometryFile.writePolyLine"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.writePolyLine">[docs]</a>    <span class="k">def</span> <span class="nf">writePolyLine</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">F</span><span class="p">,</span><span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">sep</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="GeometryFile.writePolyLine"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.writePolyLine">[docs]</a>    <span class="k">def</span> <span class="nf">writePolyLine</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">F</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Write a PolyLine to a pyFormex geometry file.</span>
 
 <span class="sd">        This is equivalent to writeCurve(F,name,sep,objtype=&#39;PolyLine&#39;)</span>
@@ -611,7 +611,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">writeCurve</span><span class="p">(</span><span class="n">F</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="n">sep</span><span class="p">,</span> <span class="n">objtype</span><span class="o">=</span><span class="s1">&#39;PolyLine&#39;</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="GeometryFile.writeBezierSpline"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.writeBezierSpline">[docs]</a>    <span class="k">def</span> <span class="nf">writeBezierSpline</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">F</span><span class="p">,</span><span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">sep</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="GeometryFile.writeBezierSpline"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.writeBezierSpline">[docs]</a>    <span class="k">def</span> <span class="nf">writeBezierSpline</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">F</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Write a BezierSpline to a pyFormex geometry file.</span>
 
 <span class="sd">        This is equivalent to writeCurve(F,name,sep,objtype=&#39;BezierSpline&#39;)</span>
@@ -619,7 +619,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">writeCurve</span><span class="p">(</span><span class="n">F</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="n">sep</span><span class="p">,</span> <span class="n">objtype</span><span class="o">=</span><span class="s1">&#39;BezierSpline&#39;</span><span class="p">,</span> <span class="n">extra</span><span class="o">=</span><span class="s2">&quot;; degree=</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">F</span><span class="o">.</span><span class="n">degree</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="GeometryFile.writeNurbsCurve"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.writeNurbsCurve">[docs]</a>    <span class="k">def</span> <span class="nf">writeNurbsCurve</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">F</span><span class="p">,</span><span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">sep</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">extra</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="GeometryFile.writeNurbsCurve"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.writeNurbsCurve">[docs]</a>    <span class="k">def</span> <span class="nf">writeNurbsCurve</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">F</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">extra</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Write a NurbsCurve to a pyFormex geometry file.</span>
 
 <span class="sd">        This function writes a NurbsCurve instance to the geometry file.</span>
@@ -640,7 +640,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">writeData</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">knots</span><span class="p">,</span> <span class="n">sep</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="GeometryFile.writeNurbsSurface"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.writeNurbsSurface">[docs]</a>    <span class="k">def</span> <span class="nf">writeNurbsSurface</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">F</span><span class="p">,</span><span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">sep</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">extra</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="GeometryFile.writeNurbsSurface"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.writeNurbsSurface">[docs]</a>    <span class="k">def</span> <span class="nf">writeNurbsSurface</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">F</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">extra</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Write a NurbsSurface to a pyFormex geometry file.</span>
 
 <span class="sd">        This function writes a NurbsSurface instance to the geometry file.</span>
@@ -666,7 +666,7 @@
         <span class="c1">### READING ###</span>
 
 
-<div class="viewcode-block" id="GeometryFile.read"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.read">[docs]</a>    <span class="k">def</span> <span class="nf">read</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">count</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span><span class="n">warn_version</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<div class="viewcode-block" id="GeometryFile.read"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.read">[docs]</a>    <span class="k">def</span> <span class="nf">read</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">count</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">warn_version</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Read objects from a pyFormex Geometry File.</span>
 
 <span class="sd">        This function reads objects from a Geometry File until the file</span>
@@ -689,11 +689,11 @@
             <span class="k">return</span> <span class="p">{}</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span> <span class="o">=</span> <span class="n">OrderedDict</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">geometry</span> <span class="o">=</span> <span class="kc">None</span> <span class="c1"># used to make sure fields follow geom block</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">geometry</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># used to make sure fields follow geom block</span>
 
         <span class="k">if</span> <span class="n">Version</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">version</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">Version</span><span class="p">(</span><span class="s1">&#39;1.6&#39;</span><span class="p">):</span>
             <span class="k">if</span> <span class="n">warn_version</span><span class="p">:</span>
-                <span class="n">pf</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;This is an old PGF format (</span><span class="si">%s</span><span class="s2">). We recommend you to convert it to a newer format. The geometry import menu contains an item to upgrade a PGF file to the latest format (</span><span class="si">%s</span><span class="s2">).&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">version</span><span class="p">,</span><span class="n">GeometryFile</span><span class="o">.</span><span class="n">_version_</span><span class="p">))</span>
+                <span class="n">pf</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;This is an old PGF format (</span><span class="si">%s</span><span class="s2">). We recommend you to convert it to a newer format. The geometry import menu contains an item to upgrade a PGF file to the latest format (</span><span class="si">%s</span><span class="s2">).&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">version</span><span class="p">,</span> <span class="n">GeometryFile</span><span class="o">.</span><span class="n">_version_</span><span class="p">))</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">readLegacy</span><span class="p">(</span><span class="n">count</span><span class="p">)</span>
 
 
@@ -732,7 +732,7 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span></div>
 
 
-<div class="viewcode-block" id="GeometryFile.decode"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.decode">[docs]</a>    <span class="k">def</span> <span class="nf">decode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">s</span><span class="p">):</span>
+<div class="viewcode-block" id="GeometryFile.decode"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.decode">[docs]</a>    <span class="k">def</span> <span class="nf">decode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">s</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Decode the announcement line.</span>
 
 <span class="sd">        Returns a dict with the interpreted values of the line.</span>
@@ -740,15 +740,15 @@
         <span class="c1"># Empty dict for return value</span>
         <span class="n">kargs</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="c1"># Dict with defined symbols used in the string repr in PGF format</span>
-        <span class="n">loc</span> <span class="o">=</span> <span class="p">{</span> <span class="s1">&#39;array&#39;</span><span class="p">:</span><span class="n">np</span><span class="o">.</span><span class="n">array</span> <span class="p">}</span>
+        <span class="n">loc</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;array&#39;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">}</span>
         <span class="k">try</span><span class="p">:</span>
-            <span class="n">exec</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="n">loc</span><span class="p">,</span><span class="n">kargs</span><span class="p">)</span>
+            <span class="n">exec</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">loc</span><span class="p">,</span> <span class="n">kargs</span><span class="p">)</span>
         <span class="k">except</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;This does not look like a regular pyFormex geometry file. I got stuck on the following line:</span><span class="se">\n</span><span class="s2">==&gt; </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">s</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">kargs</span></div>
 
 
-<div class="viewcode-block" id="GeometryFile.readHeader"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.readHeader">[docs]</a>    <span class="k">def</span> <span class="nf">readHeader</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">s</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="GeometryFile.readHeader"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.readHeader">[docs]</a>    <span class="k">def</span> <span class="nf">readHeader</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Read the header of a pyFormex geometry file.</span>
 
 <span class="sd">        Without argument, reads a line from the file and interpretes it as</span>
@@ -759,7 +759,7 @@
         <span class="k">if</span> <span class="n">s</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">s</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span>
 
-        <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;PGF header line: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">s</span><span class="p">,</span><span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">PGF</span><span class="p">)</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;PGF header line: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">s</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">PGF</span><span class="p">)</span>
         <span class="n">pos</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">rfind</span><span class="p">(</span><span class="s1">&#39;)&#39;</span><span class="p">)</span>
         <span class="n">s</span> <span class="o">=</span> <span class="n">s</span><span class="p">[</span><span class="n">pos</span><span class="o">+</span><span class="mi">1</span><span class="p">:]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
         <span class="n">kargs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
@@ -768,7 +768,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">header_done</span> <span class="o">=</span> <span class="kc">True</span></div>
 
 
-<div class="viewcode-block" id="GeometryFile.doHeader"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.doHeader">[docs]</a>    <span class="k">def</span> <span class="nf">doHeader</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">version</span><span class="o">=</span><span class="s1">&#39;1.1&#39;</span><span class="p">,</span><span class="n">sep</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+<div class="viewcode-block" id="GeometryFile.doHeader"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.doHeader">[docs]</a>    <span class="k">def</span> <span class="nf">doHeader</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">version</span><span class="o">=</span><span class="s1">&#39;1.1&#39;</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Read the header of a pyFormex geometry file.</span>
 
 <span class="sd">        Sets detected default values</span>
@@ -779,7 +779,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">header_done</span> <span class="o">=</span> <span class="kc">True</span></div>
 
 
-<div class="viewcode-block" id="GeometryFile.readGeometry"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.readGeometry">[docs]</a>    <span class="k">def</span> <span class="nf">readGeometry</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">objtype</span><span class="o">=</span><span class="s1">&#39;Formex&#39;</span><span class="p">,</span><span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">nelems</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">ncoords</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">nplex</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">props</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">eltype</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">normals</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">color</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">colormap</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">closed</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">degree</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">nknots</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">sep</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+<div class="viewcode-block" id="GeometryFile.readGeometry"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.readGeometry">[docs]</a>    <span class="k">def</span> <span class="nf">readGeometry</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">objtype</span><span class="o">=</span><span class="s1">&#39;Formex&#39;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">nelems</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ncoords</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">nplex</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">props</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">eltype</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">normals</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">colormap</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">closed</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">degree</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">nknots</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Read a geometry record of a pyFormex geometry file.</span>
 
 <span class="sd">        If an object was succesfully read, it is set in self.geometry</span>
@@ -798,18 +798,18 @@
         <span class="k">elif</span> <span class="n">objtype</span> <span class="o">==</span> <span class="s1">&#39;NurbsCurve&#39;</span><span class="p">:</span>
             <span class="n">obj</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">readNurbsCurve</span><span class="p">(</span><span class="n">ncoords</span><span class="p">,</span> <span class="n">nknots</span><span class="p">,</span> <span class="n">closed</span><span class="p">,</span> <span class="n">sep</span><span class="p">)</span>
         <span class="k">elif</span> <span class="n">objtype</span> <span class="ow">in</span> <span class="nb">globals</span><span class="p">()</span> <span class="ow">and</span> <span class="nb">hasattr</span><span class="p">(</span><span class="nb">globals</span><span class="p">()[</span><span class="n">objtype</span><span class="p">],</span> <span class="s1">&#39;read_geom&#39;</span><span class="p">):</span>
-            <span class="n">obj</span> <span class="o">=</span> <span class="nb">globals</span><span class="p">()[</span><span class="n">objtype</span><span class="p">]</span><span class="o">.</span><span class="n">read_geom</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+            <span class="n">obj</span> <span class="o">=</span> <span class="nb">globals</span><span class="p">()[</span><span class="n">objtype</span><span class="p">]</span><span class="o">.</span><span class="n">read_geom</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Can not (yet) read objects of type </span><span class="si">%s</span><span class="s2"> from geometry file: skipping&quot;</span> <span class="o">%</span> <span class="n">objtype</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">obj</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">color</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">color</span><span class="p">,</span><span class="nb">str</span><span class="p">):</span>
+                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">color</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
                     <span class="c1"># Check for special values:</span>
                     <span class="k">if</span> <span class="n">color</span> <span class="o">==</span> <span class="s1">&#39;element&#39;</span><span class="p">:</span>
                         <span class="n">colorshape</span> <span class="o">=</span> <span class="p">(</span><span class="n">nelems</span><span class="p">,)</span>
                     <span class="k">elif</span> <span class="n">color</span> <span class="o">==</span> <span class="s1">&#39;vertex&#39;</span><span class="p">:</span>
-                        <span class="n">colorshape</span> <span class="o">=</span> <span class="p">(</span><span class="n">nelems</span><span class="p">,</span><span class="n">nplex</span><span class="p">,)</span>
+                        <span class="n">colorshape</span> <span class="o">=</span> <span class="p">(</span><span class="n">nelems</span><span class="p">,</span> <span class="n">nplex</span><span class="p">,)</span>
                     <span class="k">elif</span> <span class="n">color</span> <span class="o">==</span> <span class="s1">&#39;&#39;</span><span class="p">:</span>
                         <span class="c1"># Fix for pre 1.9 versions using color=&#39;&#39; for no color</span>
                         <span class="n">color</span> <span class="o">=</span> <span class="n">colorshape</span> <span class="o">=</span> <span class="kc">None</span>
@@ -822,7 +822,7 @@
                             <span class="n">colortype</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">Int</span>
                         <span class="k">else</span><span class="p">:</span>
                             <span class="n">colortype</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">Float</span>
-                            <span class="n">colorshape</span> <span class="o">+=</span> <span class="p">(</span> <span class="mi">3</span><span class="p">,)</span>
+                            <span class="n">colorshape</span> <span class="o">+=</span> <span class="p">(</span><span class="mi">3</span><span class="p">,)</span>
 
                         <span class="k">try</span><span class="p">:</span>
                             <span class="c1"># Read the color array</span>
@@ -852,15 +852,15 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">geometry</span> <span class="o">=</span> <span class="n">obj</span></div>
 
 
-<div class="viewcode-block" id="GeometryFile.readField"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.readField">[docs]</a>    <span class="k">def</span> <span class="nf">readField</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">field</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">fldtype</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">shape</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">sep</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+<div class="viewcode-block" id="GeometryFile.readField"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.readField">[docs]</a>    <span class="k">def</span> <span class="nf">readField</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">field</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">fldtype</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Read a Field defined on the last read geometry.</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">data</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">readArray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">fil</span><span class="p">,</span> <span class="n">at</span><span class="o">.</span><span class="n">Float</span><span class="p">,</span> <span class="n">shape</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="n">sep</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">addField</span><span class="p">(</span><span class="n">fldtype</span><span class="p">,</span><span class="n">data</span><span class="p">,</span><span class="n">field</span><span class="p">)</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">addField</span><span class="p">(</span><span class="n">fldtype</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">field</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="GeometryFile.readAttrib"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.readAttrib">[docs]</a>    <span class="k">def</span> <span class="nf">readAttrib</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">attrib</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+<div class="viewcode-block" id="GeometryFile.readAttrib"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.readAttrib">[docs]</a>    <span class="k">def</span> <span class="nf">readAttrib</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">attrib</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Read an Attributes dict defined on the last read geometry.</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -888,7 +888,7 @@
         <span class="k">return</span> <span class="n">Formex</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">eltype</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="GeometryFile.readMesh"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.readMesh">[docs]</a>    <span class="k">def</span> <span class="nf">readMesh</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">ncoords</span><span class="p">,</span><span class="n">nelems</span><span class="p">,</span><span class="n">nplex</span><span class="p">,</span><span class="n">props</span><span class="p">,</span><span class="n">eltype</span><span class="p">,</span><span class="n">normals</span><span class="p">,</span><span class="n">sep</span><span class="p">,</span><span class="n">objtype</span><span class="o">=</span><span class="s1">&#39;Mesh&#39;</span><span class="p">):</span>
+<div class="viewcode-block" id="GeometryFile.readMesh"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.readMesh">[docs]</a>    <span class="k">def</span> <span class="nf">readMesh</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ncoords</span><span class="p">,</span> <span class="n">nelems</span><span class="p">,</span> <span class="n">nplex</span><span class="p">,</span> <span class="n">props</span><span class="p">,</span> <span class="n">eltype</span><span class="p">,</span> <span class="n">normals</span><span class="p">,</span> <span class="n">sep</span><span class="p">,</span> <span class="n">objtype</span><span class="o">=</span><span class="s1">&#39;Mesh&#39;</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Read a Mesh from a pyFormex geometry file.</span>
 
 <span class="sd">        The following arrays are read from the file:</span>
@@ -977,7 +977,7 @@
 <span class="c1">###########################################################################</span>
         <span class="c1">### OLD READ FUNCTIONS ###</span>
 
-<div class="viewcode-block" id="GeometryFile.readLegacy"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.readLegacy">[docs]</a>    <span class="k">def</span> <span class="nf">readLegacy</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">count</span><span class="o">=-</span><span class="mi">1</span><span class="p">):</span>
+<div class="viewcode-block" id="GeometryFile.readLegacy"><a class="viewcode-back" href="../ref/geomfile.html#geomfile.GeometryFile.readLegacy">[docs]</a>    <span class="k">def</span> <span class="nf">readLegacy</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">count</span><span class="o">=-</span><span class="mi">1</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Read the objects from a pyFormex Geometry File format &lt;= 1.7.</span>
 
 <span class="sd">        This function reads all the objects of a Geometry File.</span>
@@ -992,10 +992,10 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">header_done</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">readHeader</span><span class="p">()</span>
-        <span class="n">eltype</span> <span class="o">=</span> <span class="kc">None</span> <span class="c1"># for compatibility with pre 1.1 .formex files</span>
+        <span class="n">eltype</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># for compatibility with pre 1.1 .formex files</span>
         <span class="c1">#ndim = 3</span>
         <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
-            <span class="n">objtype</span> <span class="o">=</span> <span class="s1">&#39;Formex&#39;</span> <span class="c1"># the default obj type</span>
+            <span class="n">objtype</span> <span class="o">=</span> <span class="s1">&#39;Formex&#39;</span>  <span class="c1"># the default obj type</span>
             <span class="n">obj</span> <span class="o">=</span> <span class="kc">None</span>
             <span class="n">nelems</span> <span class="o">=</span> <span class="kc">None</span>
             <span class="n">nplex</span> <span class="o">=</span> <span class="kc">None</span>
@@ -1057,7 +1057,7 @@
                 <span class="n">obj</span> <span class="o">=</span> <span class="nb">globals</span><span class="p">()[</span><span class="n">objtype</span><span class="p">]</span><span class="o">.</span><span class="n">read_geom</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Can not (yet) read objects of type </span><span class="si">%s</span><span class="s2"> from geometry file: skipping&quot;</span> <span class="o">%</span> <span class="n">objtype</span><span class="p">)</span>
-                <span class="k">continue</span> <span class="c1"># skip to next header</span>
+                <span class="k">continue</span>  <span class="c1"># skip to next header</span>
 
 
             <span class="k">if</span> <span class="n">obj</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -1126,7 +1126,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -1134,7 +1134,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Apr 19, 2019.
+      Last updated on Jun 17, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

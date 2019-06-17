@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>plugins.sectionize &#8212; pyFormex 1.0.6-r1 documentation</title>
+    <title>plugins.sectionize &#8212; pyFormex 1.0.7 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,12 +97,12 @@
   <h1>Source code for plugins.sectionize</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 1.0.6  (Tue Mar 19 11:06:48 CET 2019)</span>
+<span class="c1">##  This file is part of pyFormex 1.0.7  (Mon Jun 17 12:20:39 CEST 2019)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
 <span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
-<span class="c1">##  Copyright 2004-2018 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Copyright 2004-2019 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
 <span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
 <span class="c1">##</span>
 <span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
@@ -131,7 +131,7 @@
 <span class="kn">from</span> <span class="nn">pyformex.gui.draw</span> <span class="k">import</span> <span class="o">*</span>
 <span class="kn">from</span> <span class="nn">pyformex.arraytools</span> <span class="k">import</span> <span class="n">isInt</span>
 
-<div class="viewcode-block" id="connectPoints"><a class="viewcode-back" href="../../ref/plugins.sectionize.html#plugins.sectionize.connectPoints">[docs]</a><span class="k">def</span> <span class="nf">connectPoints</span><span class="p">(</span><span class="n">F</span><span class="p">,</span><span class="n">close</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="connectPoints"><a class="viewcode-back" href="../../ref/plugins.sectionize.html#plugins.sectionize.connectPoints">[docs]</a><span class="k">def</span> <span class="nf">connectPoints</span><span class="p">(</span><span class="n">F</span><span class="p">,</span> <span class="n">close</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Return a Formex with straight segments connecting subsequent points.</span>
 
 <span class="sd">    F can be a Formex or data that can be turned into a Formex (e.g. an (n,3)</span>
@@ -146,7 +146,7 @@
     <span class="k">return</span> <span class="n">formex</span><span class="o">.</span><span class="n">connect</span><span class="p">([</span><span class="n">F</span><span class="p">,</span> <span class="n">F</span><span class="p">],</span> <span class="n">bias</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">loop</span><span class="o">=</span><span class="n">close</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="centerline"><a class="viewcode-back" href="../../ref/plugins.sectionize.html#plugins.sectionize.centerline">[docs]</a><span class="k">def</span> <span class="nf">centerline</span><span class="p">(</span><span class="n">F</span><span class="p">,</span><span class="nb">dir</span><span class="p">,</span><span class="n">nx</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="n">mode</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="n">th</span><span class="o">=</span><span class="mf">0.2</span><span class="p">):</span>
+<div class="viewcode-block" id="centerline"><a class="viewcode-back" href="../../ref/plugins.sectionize.html#plugins.sectionize.centerline">[docs]</a><span class="k">def</span> <span class="nf">centerline</span><span class="p">(</span><span class="n">F</span><span class="p">,</span> <span class="nb">dir</span><span class="p">,</span> <span class="n">nx</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">th</span><span class="o">=</span><span class="mf">0.2</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Compute the centerline in the direction dir.</span>
 
 <span class="sd">    &quot;&quot;&quot;</span>
@@ -166,18 +166,18 @@
 
     <span class="k">def</span> <span class="nf">localCenter</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">P</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the local center of points X in the plane P,n&quot;&quot;&quot;</span>
-        <span class="n">test</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">distanceFromPlane</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span> <span class="o">&lt;</span> <span class="n">th</span> <span class="c1"># points close to plane</span>
+        <span class="n">test</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">distanceFromPlane</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span> <span class="o">&lt;</span> <span class="n">th</span>  <span class="c1"># points close to plane</span>
         <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
             <span class="n">C</span> <span class="o">=</span> <span class="n">X</span><span class="p">[</span><span class="n">test</span><span class="p">]</span><span class="o">.</span><span class="n">center</span><span class="p">()</span>
         <span class="k">elif</span> <span class="n">mode</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
             <span class="n">C</span> <span class="o">=</span> <span class="n">X</span><span class="p">[</span><span class="n">test</span><span class="p">]</span><span class="o">.</span><span class="n">centroid</span><span class="p">()</span>
         <span class="k">return</span> <span class="n">C</span>
 
-    <span class="n">center</span> <span class="o">=</span> <span class="p">[</span> <span class="n">localCenter</span><span class="p">(</span><span class="n">F</span><span class="p">,</span> <span class="n">P</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">P</span> <span class="ow">in</span> <span class="n">grid</span> <span class="p">]</span>
+    <span class="n">center</span> <span class="o">=</span> <span class="p">[</span><span class="n">localCenter</span><span class="p">(</span><span class="n">F</span><span class="p">,</span> <span class="n">P</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">P</span> <span class="ow">in</span> <span class="n">grid</span><span class="p">]</span>
     <span class="k">return</span> <span class="n">PolyLine</span><span class="p">(</span><span class="n">center</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="createSegments"><a class="viewcode-back" href="../../ref/plugins.sectionize.html#plugins.sectionize.createSegments">[docs]</a><span class="k">def</span> <span class="nf">createSegments</span><span class="p">(</span><span class="n">F</span><span class="p">,</span><span class="n">ns</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">th</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="createSegments"><a class="viewcode-back" href="../../ref/plugins.sectionize.html#plugins.sectionize.createSegments">[docs]</a><span class="k">def</span> <span class="nf">createSegments</span><span class="p">(</span><span class="n">F</span><span class="p">,</span> <span class="n">ns</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">th</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Create segments along 0 axis for sectionizing the Formex F.&quot;&quot;&quot;</span>
     <span class="n">bb</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">bbox</span><span class="p">()</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Bounding box = </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">bb</span><span class="p">)</span>
@@ -192,15 +192,15 @@
         <span class="n">xmin</span><span class="p">,</span> <span class="n">ymin</span><span class="p">,</span> <span class="n">zmin</span> <span class="o">=</span> <span class="n">bb</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
         <span class="n">xmax</span><span class="p">,</span> <span class="n">ymax</span><span class="p">,</span> <span class="n">zmax</span> <span class="o">=</span> <span class="n">bb</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
         <span class="n">xgem</span><span class="p">,</span> <span class="n">ygem</span><span class="p">,</span> <span class="n">zgem</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">center</span><span class="p">()</span>
-        <span class="n">A</span> <span class="o">=</span> <span class="p">[</span> <span class="n">xmin</span><span class="p">,</span> <span class="n">ygem</span><span class="p">,</span> <span class="n">zgem</span> <span class="p">]</span>
-        <span class="n">B</span> <span class="o">=</span> <span class="p">[</span> <span class="n">xmax</span><span class="p">,</span> <span class="n">ygem</span><span class="p">,</span> <span class="n">zgem</span> <span class="p">]</span>
+        <span class="n">A</span> <span class="o">=</span> <span class="p">[</span><span class="n">xmin</span><span class="p">,</span> <span class="n">ygem</span><span class="p">,</span> <span class="n">zgem</span><span class="p">]</span>
+        <span class="n">B</span> <span class="o">=</span> <span class="p">[</span><span class="n">xmax</span><span class="p">,</span> <span class="n">ygem</span><span class="p">,</span> <span class="n">zgem</span><span class="p">]</span>
         <span class="n">segments</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">([[</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">]])</span><span class="o">.</span><span class="n">subdivide</span><span class="p">(</span><span class="n">ns</span><span class="p">)</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Segments: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">segments</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">ns</span><span class="p">,</span> <span class="n">th</span><span class="p">,</span> <span class="n">segments</span>
     <span class="k">return</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="p">[]</span></div>
 
 
-<div class="viewcode-block" id="sectionize"><a class="viewcode-back" href="../../ref/plugins.sectionize.html#plugins.sectionize.sectionize">[docs]</a><span class="k">def</span> <span class="nf">sectionize</span><span class="p">(</span><span class="n">F</span><span class="p">,</span><span class="n">segments</span><span class="p">,</span><span class="n">th</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span><span class="n">visual</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<div class="viewcode-block" id="sectionize"><a class="viewcode-back" href="../../ref/plugins.sectionize.html#plugins.sectionize.sectionize">[docs]</a><span class="k">def</span> <span class="nf">sectionize</span><span class="p">(</span><span class="n">F</span><span class="p">,</span> <span class="n">segments</span><span class="p">,</span> <span class="n">th</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">visual</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Sectionize a Formex in planes perpendicular to the segments.</span>
 
 <span class="sd">    F is any Formex.</span>
@@ -295,7 +295,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -303,7 +303,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Apr 19, 2019.
+      Last updated on Jun 17, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

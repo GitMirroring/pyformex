@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>plugins.webgl &#8212; pyFormex 1.0.6-r1 documentation</title>
+    <title>plugins.webgl &#8212; pyFormex 1.0.7 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,12 +97,12 @@
   <h1>Source code for plugins.webgl</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 1.0.6  (Tue Mar 19 11:06:48 CET 2019)</span>
+<span class="c1">##  This file is part of pyFormex 1.0.7  (Mon Jun 17 12:20:39 CEST 2019)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
 <span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
-<span class="c1">##  Copyright 2004-2018 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Copyright 2004-2019 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
 <span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
 <span class="c1">##</span>
 <span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
@@ -196,7 +196,7 @@
 <span class="sd">    properties are public attributes (not starting with an &#39;_&#39;) that</span>
 <span class="sd">    are not callable.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">keys</span> <span class="o">=</span> <span class="p">[</span> <span class="n">k</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">dir</span><span class="p">(</span><span class="n">o</span><span class="p">))</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">k</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;_&#39;</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">callable</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span> <span class="p">]</span>
+    <span class="n">keys</span> <span class="o">=</span> <span class="p">[</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">dir</span><span class="p">(</span><span class="n">o</span><span class="p">))</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">k</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;_&#39;</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">callable</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="n">k</span><span class="p">))]</span>
     <span class="k">return</span> <span class="n">utils</span><span class="o">.</span><span class="n">selectDict</span><span class="p">(</span><span class="n">o</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">,</span> <span class="n">keys</span><span class="p">)</span></div>
 
 
@@ -284,14 +284,14 @@
 
         <span class="k">if</span> <span class="ow">not</span> <span class="n">scripts</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;webgl/devel&#39;</span><span class="p">]:</span>
-                <span class="n">scripts</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;fewgl.js&#39;</span> <span class="p">]</span>
+                <span class="n">scripts</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;fewgl.js&#39;</span><span class="p">]</span>
                 <span class="k">if</span> <span class="n">gui</span><span class="p">:</span>
                     <span class="n">scripts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">&#39;xtk_xdat.gui.js&#39;</span><span class="p">)</span>
                 <span class="n">scripts</span> <span class="o">=</span> <span class="p">[</span>
                     <span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;webgl/devpath&#39;</span><span class="p">]</span> <span class="o">/</span> <span class="n">f</span><span class="p">)</span><span class="o">.</span><span class="n">as_uri</span><span class="p">()</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">scripts</span>
                     <span class="p">]</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="n">scripts</span> <span class="o">=</span> <span class="p">[</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;webgl/script&#39;</span><span class="p">]</span> <span class="p">]</span>
+                <span class="n">scripts</span> <span class="o">=</span> <span class="p">[</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;webgl/script&#39;</span><span class="p">]]</span>
                 <span class="k">if</span> <span class="n">gui</span><span class="p">:</span>
                     <span class="n">scripts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;webgl/guiscript&#39;</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">scripts</span> <span class="o">=</span> <span class="n">scripts</span>
@@ -316,14 +316,15 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">urlprefix</span> <span class="o">=</span> <span class="n">urlprefix</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">scenes</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">if</span> <span class="n">cleanup</span><span class="p">:</span>
-            <span class="n">p</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">parent</span>
-            <span class="n">existing</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="o">+</span><span class="s1">&#39;.html&#39;</span><span class="p">)</span> <span class="o">+</span> <span class="n">p</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="o">+</span><span class="s1">&#39;.js&#39;</span><span class="p">)</span> <span class="o">+</span> <span class="n">p</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="o">+</span><span class="s1">&#39;_*.pgf*&#39;</span><span class="p">)</span> <span class="o">+</span> <span class="n">p</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="o">+</span><span class="s1">&#39;_*.stl*&#39;</span><span class="p">)</span>
+            <span class="n">existing</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;*.html&#39;</span><span class="p">,</span> <span class="s1">&#39;*.js&#39;</span><span class="p">,</span> <span class="s1">&#39;_*.pgf*&#39;</span><span class="p">,</span> <span class="s1">&#39;_*.stl*&#39;</span><span class="p">]:</span>
+                <span class="n">existing</span> <span class="o">+=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">+</span> <span class="n">g</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">()</span>
             <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Removing existing files: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">existing</span><span class="p">)</span>
             <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">existing</span><span class="p">:</span>
                 <span class="n">f</span><span class="o">.</span><span class="n">unlink</span><span class="p">()</span>
 
 
-<div class="viewcode-block" id="WebGL.addScene"><a class="viewcode-back" href="../../ref/plugins.webgl.html#plugins.webgl.WebGL.addScene">[docs]</a>    <span class="k">def</span> <span class="nf">addScene</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">camera</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<div class="viewcode-block" id="WebGL.addScene"><a class="viewcode-back" href="../../ref/plugins.webgl.html#plugins.webgl.WebGL.addScene">[docs]</a>    <span class="k">def</span> <span class="nf">addScene</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">camera</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Add the current OpenGL scene to the WebGL model.</span>
 
 <span class="sd">        This method adds all the geometry in the current viewport to</span>
@@ -350,7 +351,7 @@
 
         <span class="bp">self</span><span class="o">.</span><span class="n">bgcolor</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">bgcolor</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Exporting </span><span class="si">%s</span><span class="s2"> actors from current scene&quot;</span> <span class="o">%</span> <span class="nb">len</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">actors</span><span class="p">))</span>
-        <span class="n">sorted_actors</span> <span class="o">=</span> <span class="p">[</span> <span class="n">a</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">actors</span> <span class="k">if</span> <span class="n">a</span><span class="o">.</span><span class="n">opak</span> <span class="p">]</span> <span class="o">+</span> <span class="p">[</span> <span class="n">a</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">actors</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">a</span><span class="o">.</span><span class="n">opak</span> <span class="p">]</span>
+        <span class="n">sorted_actors</span> <span class="o">=</span> <span class="p">[</span><span class="n">a</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">actors</span> <span class="k">if</span> <span class="n">a</span><span class="o">.</span><span class="n">opak</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="n">a</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">actors</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">a</span><span class="o">.</span><span class="n">opak</span><span class="p">]</span>
         <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">sorted_actors</span><span class="p">):</span>
             <span class="n">o</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">object</span>
             <span class="n">atype</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span>
@@ -361,7 +362,7 @@
         <span class="k">if</span> <span class="n">camera</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
             <span class="n">ca</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">camera</span>
             <span class="nb">print</span><span class="p">(</span><span class="n">ca</span><span class="o">.</span><span class="n">report</span><span class="p">())</span>
-            <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">ca</span><span class="o">.</span><span class="n">area</span><span class="p">,((</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">),(</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">))):</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">ca</span><span class="o">.</span><span class="n">area</span><span class="p">,</span> <span class="p">((</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">),</span> <span class="p">(</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">))):</span>
                 <span class="n">pf</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;You current display uses soft zooming. The exported WebGL model currently does not have that feature, so the displayed area may be different from the pyFormex view.</span><span class="se">\n</span><span class="s2">To create a pyFormex display without soft zooming, use Camera-&gt;ZoomAll and the zoom in or out using only the Camera-&gt;DollyIn and/or Camera-&gt;Dolly/Out.&quot;</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">setCamera</span><span class="p">(</span><span class="n">focus</span><span class="o">=</span><span class="n">ca</span><span class="o">.</span><span class="n">focus</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">ca</span><span class="o">.</span><span class="n">eye</span><span class="p">,</span> <span class="n">up</span><span class="o">=</span><span class="n">ca</span><span class="o">.</span><span class="n">upvector</span><span class="p">)</span>
         <span class="k">elif</span> <span class="n">camera</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
@@ -385,8 +386,8 @@
 
         <span class="c1"># add drawables</span>
         <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">actor</span><span class="o">.</span><span class="n">drawable</span><span class="p">):</span>
-            <span class="n">attrib</span> <span class="o">=</span> <span class="n">Attributes</span><span class="p">(</span><span class="n">actor</span><span class="p">,</span><span class="n">d</span><span class="p">)</span>
-            <span class="n">attrib</span><span class="o">.</span><span class="n">file</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="si">%s</span><span class="s1">_s</span><span class="si">%s</span><span class="s1">_</span><span class="si">%s%s</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">scenes</span><span class="p">),</span><span class="n">actor</span><span class="o">.</span><span class="n">name</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">dataformat</span><span class="p">)</span>
+            <span class="n">attrib</span> <span class="o">=</span> <span class="n">Attributes</span><span class="p">(</span><span class="n">actor</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span>
+            <span class="n">attrib</span><span class="o">.</span><span class="n">file</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="si">%s</span><span class="s1">_s</span><span class="si">%s</span><span class="s1">_</span><span class="si">%s%s</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">scenes</span><span class="p">),</span> <span class="n">actor</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">dataformat</span><span class="p">)</span>
             <span class="c1"># write the object to a .pgf file</span>
             <span class="c1"># we do not store the back faces, reuse the front faces file instead</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">attrib</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">&#39;_back&#39;</span><span class="p">):</span>
@@ -409,7 +410,7 @@
                         <span class="c1"># !!!! QUICK FIX for correctly reading colors</span>
                         <span class="c1">#      from the fewgl.js, which only has RGB no RGBA</span>
                         <span class="n">color</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">attrib</span><span class="o">.</span><span class="n">cbo</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
-                        <span class="n">obj</span><span class="o">.</span><span class="n">attrib</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">[</span><span class="n">elems</span><span class="p">,:</span><span class="mi">3</span><span class="p">])</span>
+                        <span class="n">obj</span><span class="o">.</span><span class="n">attrib</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">[</span><span class="n">elems</span><span class="p">,</span> <span class="p">:</span><span class="mi">3</span><span class="p">])</span>
                 <span class="c1">#print(&quot;WRITING %s&quot; % attrib.name)</span>
                 <span class="n">Geometry</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">attrib</span><span class="o">.</span><span class="n">file</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">sep</span><span class="p">)</span>
 
@@ -440,7 +441,7 @@
                     <span class="n">controllers</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">attrib</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">name</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="s1">&#39; color&#39;</span><span class="p">,</span> <span class="s1">&#39;color&#39;</span><span class="p">))</span>
 
         <span class="c1"># add faces if there are drawables for the front and back faces</span>
-        <span class="n">names</span> <span class="o">=</span> <span class="p">[</span> <span class="n">attrib</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">attrib</span> <span class="ow">in</span> <span class="n">drawables</span> <span class="p">]</span>
+        <span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="n">attrib</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">attrib</span> <span class="ow">in</span> <span class="n">drawables</span><span class="p">]</span>
         <span class="c1">#print(&quot;NAMES: %s&quot; % names)</span>
         <span class="k">if</span> <span class="n">actor</span><span class="o">.</span><span class="n">name</span><span class="o">+</span><span class="s1">&#39;_front&#39;</span> <span class="ow">in</span> <span class="n">names</span> <span class="ow">and</span> <span class="n">actor</span><span class="o">.</span><span class="n">name</span><span class="o">+</span><span class="s1">&#39;_back&#39;</span> <span class="ow">in</span> <span class="n">names</span><span class="p">:</span>
             <span class="c1">#print(&quot;ADDING FACES CONTROL&quot;)</span>
@@ -467,7 +468,7 @@
         <span class="n">contr</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">if</span> <span class="s1">&#39;visible&#39;</span> <span class="ow">in</span> <span class="n">control</span><span class="p">:</span>
             <span class="n">contr</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">attrib</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s1">&#39;visible&#39;</span><span class="p">,</span> <span class="s1">&#39;visible&#39;</span><span class="p">))</span>
-        <span class="k">if</span> <span class="n">actor</span><span class="o">.</span><span class="n">visible</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="p">:</span>
+        <span class="k">if</span> <span class="n">actor</span><span class="o">.</span><span class="n">visible</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">attrib</span><span class="o">.</span><span class="n">visible</span> <span class="o">=</span> <span class="n">actor</span><span class="o">.</span><span class="n">visible</span>
         <span class="n">drawables</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">attrib</span><span class="p">)</span>
         <span class="n">controllers</span> <span class="o">=</span> <span class="n">contr</span> <span class="o">+</span> <span class="n">controllers</span>
@@ -477,7 +478,7 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">_gui</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">actor</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">actor</span><span class="o">.</span><span class="n">caption</span><span class="p">,</span> <span class="n">controllers</span><span class="p">))</span></div>
 
 
-<div class="viewcode-block" id="WebGL.setCamera"><a class="viewcode-back" href="../../ref/plugins.webgl.html#plugins.webgl.WebGL.setCamera">[docs]</a>    <span class="k">def</span> <span class="nf">setCamera</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+<div class="viewcode-block" id="WebGL.setCamera"><a class="viewcode-back" href="../../ref/plugins.webgl.html#plugins.webgl.WebGL.setCamera">[docs]</a>    <span class="k">def</span> <span class="nf">setCamera</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Set the camera position and direction.</span>
 
 <span class="sd">        This takes two (optional) keyword parameters:</span>
@@ -492,7 +493,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_camera</span> <span class="o">=</span> <span class="n">Dict</span><span class="p">(</span><span class="n">kargs</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="WebGL.format_actor"><a class="viewcode-back" href="../../ref/plugins.webgl.html#plugins.webgl.WebGL.format_actor">[docs]</a>    <span class="k">def</span> <span class="nf">format_actor</span> <span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">actor</span><span class="p">):</span>
+<div class="viewcode-block" id="WebGL.format_actor"><a class="viewcode-back" href="../../ref/plugins.webgl.html#plugins.webgl.WebGL.format_actor">[docs]</a>    <span class="k">def</span> <span class="nf">format_actor</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">actor</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Export an actor in Javascript format for fewgl.&quot;&quot;&quot;</span>
         <span class="n">s</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
         <span class="k">for</span> <span class="n">attr</span> <span class="ow">in</span> <span class="n">actor</span><span class="p">:</span>
@@ -583,7 +584,7 @@
         <span class="k">return</span> <span class="n">s</span></div>
 
 
-<div class="viewcode-block" id="WebGL.start_js"><a class="viewcode-back" href="../../ref/plugins.webgl.html#plugins.webgl.WebGL.start_js">[docs]</a>    <span class="k">def</span> <span class="nf">start_js</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">name</span><span class="p">):</span>
+<div class="viewcode-block" id="WebGL.start_js"><a class="viewcode-back" href="../../ref/plugins.webgl.html#plugins.webgl.WebGL.start_js">[docs]</a>    <span class="k">def</span> <span class="nf">start_js</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Export the start of the js file.</span>
 
 <span class="sd">        Parameters:</span>
@@ -619,7 +620,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">jsfile</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">s</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="WebGL.exportScene"><a class="viewcode-back" href="../../ref/plugins.webgl.html#plugins.webgl.WebGL.exportScene">[docs]</a>    <span class="k">def</span> <span class="nf">exportScene</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="WebGL.exportScene"><a class="viewcode-back" href="../../ref/plugins.webgl.html#plugins.webgl.WebGL.exportScene">[docs]</a>    <span class="k">def</span> <span class="nf">exportScene</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Export the current OpenGL scene to the WebGL model.</span>
 
 <span class="sd">        Parameters:</span>
@@ -655,7 +656,7 @@
         <span class="n">js_alphablend</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">alphablend</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
         <span class="n">s</span> <span class="o">+=</span> <span class="s2">&quot;r.setAlphablend(</span><span class="si">%s</span><span class="s2">);</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">js_alphablend</span>
 
-        <span class="n">s</span> <span class="o">+=</span> <span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">format_actor</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_actors</span> <span class="p">])</span>
+        <span class="n">s</span> <span class="o">+=</span> <span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">format_actor</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_actors</span><span class="p">])</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_gui</span><span class="p">:</span>
             <span class="n">s</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">format_gui</span><span class="p">()</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_camera</span><span class="p">:</span>
@@ -679,7 +680,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">scenes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="WebGL.export"><a class="viewcode-back" href="../../ref/plugins.webgl.html#plugins.webgl.WebGL.export">[docs]</a>    <span class="k">def</span> <span class="nf">export</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">body</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span><span class="n">createdby</span><span class="o">=-</span><span class="mi">1</span><span class="p">):</span>
+<div class="viewcode-block" id="WebGL.export"><a class="viewcode-back" href="../../ref/plugins.webgl.html#plugins.webgl.WebGL.export">[docs]</a>    <span class="k">def</span> <span class="nf">export</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">body</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">createdby</span><span class="o">=-</span><span class="mi">1</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Finish the export by creating the html file.</span>
 
 <span class="sd">        Parameters:</span>
@@ -708,8 +709,8 @@
                 <span class="n">body</span> <span class="o">+=</span> <span class="n">createSceneButtons</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">scenes</span><span class="p">)</span>
 
             <span class="n">exported_webgl</span> <span class="o">=</span> <span class="n">createWebglHtml</span><span class="p">(</span>
-                <span class="n">htmlname</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">scripts</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">bgcolor</span><span class="p">,</span><span class="n">body</span><span class="p">,</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">description</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">keywords</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">author</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">title</span><span class="p">)</span>
+                <span class="n">htmlname</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">scripts</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">bgcolor</span><span class="p">,</span> <span class="n">body</span><span class="p">,</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">description</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">keywords</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">author</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">title</span><span class="p">)</span>
             <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Exported WebGL model to </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">exported_webgl</span><span class="p">)</span>
             <span class="k">return</span> <span class="n">exported_webgl</span>
         <span class="k">else</span><span class="p">:</span>
@@ -719,7 +720,7 @@
 <span class="k">def</span> <span class="nf">createSceneButtons</span><span class="p">(</span><span class="n">scenes</span><span class="p">):</span>
     <span class="n">body</span> <span class="o">=</span> <span class="s2">&quot;&lt;div style=&#39;position:absolute;top:150px;left:10px;&#39;&gt;&quot;</span>
     <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">scenes</span><span class="p">:</span>
-        <span class="n">body</span> <span class="o">+=</span> <span class="s2">&quot;&lt;button onclick=&#39;show</span><span class="si">%s</span><span class="s2">()&#39;&gt;Show </span><span class="si">%s</span><span class="s2">&lt;/button&gt;&lt;br /&gt;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">body</span> <span class="o">+=</span> <span class="s2">&quot;&lt;button onclick=&#39;show</span><span class="si">%s</span><span class="s2">()&#39;&gt;Show </span><span class="si">%s</span><span class="s2">&lt;/button&gt;&lt;br /&gt;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
     <span class="n">body</span> <span class="o">+=</span> <span class="s2">&quot;&lt;/div&gt;&quot;</span>
     <span class="k">return</span> <span class="n">body</span>
 
@@ -732,12 +733,12 @@
         <span class="n">width</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span>
     <span class="k">return</span> <span class="s2">&quot;&quot;&quot;&lt;div id=&#39;pyformex&#39; style=&#39;position:absolute;top:10px;left:10px;&#39;&gt;</span>
 <span class="s2">&lt;a href=&#39;</span><span class="si">%s</span><span class="s2">&#39; target=_blank&gt;&lt;img src=&#39;</span><span class="si">%s</span><span class="s2">&#39; border=0</span><span class="si">%s</span><span class="s2">&gt;&lt;/a&gt;</span>
-<span class="s2">&lt;/div&gt;&quot;&quot;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;webgl/logo_link&#39;</span><span class="p">],</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;webgl/logo&#39;</span><span class="p">],</span><span class="n">width</span><span class="p">)</span></div>
+<span class="s2">&lt;/div&gt;&quot;&quot;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;webgl/logo_link&#39;</span><span class="p">],</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;webgl/logo&#39;</span><span class="p">],</span> <span class="n">width</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="createWebglHtml"><a class="viewcode-back" href="../../ref/plugins.webgl.html#plugins.webgl.createWebglHtml">[docs]</a><span class="k">def</span> <span class="nf">createWebglHtml</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="n">scripts</span><span class="o">=</span><span class="p">[],</span><span class="n">bgcolor</span><span class="o">=</span><span class="s1">&#39;white&#39;</span><span class="p">,</span><span class="n">body</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span>
+<div class="viewcode-block" id="createWebglHtml"><a class="viewcode-back" href="../../ref/plugins.webgl.html#plugins.webgl.createWebglHtml">[docs]</a><span class="k">def</span> <span class="nf">createWebglHtml</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">scripts</span><span class="o">=</span><span class="p">[],</span> <span class="n">bgcolor</span><span class="o">=</span><span class="s1">&#39;white&#39;</span><span class="p">,</span> <span class="n">body</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span>
                     <span class="n">description</span><span class="o">=</span><span class="s1">&#39;WebGL model&#39;</span><span class="p">,</span> <span class="n">keywords</span><span class="o">=</span><span class="s2">&quot;pyFormex, WebGL&quot;</span><span class="p">,</span>
-                    <span class="n">author</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">&#39;pyFormex WebGL model&#39;</span><span class="p">,</span><span class="n">header</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">):</span>
+                    <span class="n">author</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">&#39;pyFormex WebGL model&#39;</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Create a html file for a WebGL model.</span>
 
 <span class="sd">    Returns the absolute pathname to the created HTML file.</span>
@@ -766,14 +767,14 @@
 <span class="si">%s</span><span class="s2"></span>
 <span class="s2">&lt;/body&gt;</span>
 <span class="s2">&lt;/html&gt;</span>
-<span class="s2">&quot;&quot;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">colors</span><span class="o">.</span><span class="n">WEBcolor</span><span class="p">(</span><span class="n">bgcolor</span><span class="p">),</span><span class="n">body</span><span class="p">)</span>
+<span class="s2">&quot;&quot;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">colors</span><span class="o">.</span><span class="n">WEBcolor</span><span class="p">(</span><span class="n">bgcolor</span><span class="p">),</span> <span class="n">body</span><span class="p">)</span>
 
     <span class="n">htmlfile</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
     <span class="n">htmlfile</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">htmlfile</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span></div>
 
 
-<div class="viewcode-block" id="surface2webgl"><a class="viewcode-back" href="../../ref/plugins.webgl.html#plugins.webgl.surface2webgl">[docs]</a><span class="k">def</span> <span class="nf">surface2webgl</span><span class="p">(</span><span class="n">S</span><span class="p">,</span><span class="n">name</span><span class="p">,</span><span class="n">caption</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="surface2webgl"><a class="viewcode-back" href="../../ref/plugins.webgl.html#plugins.webgl.surface2webgl">[docs]</a><span class="k">def</span> <span class="nf">surface2webgl</span><span class="p">(</span><span class="n">S</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">caption</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Create a WebGL model of a surface</span>
 
 <span class="sd">    - `S`: TriSurface</span>
@@ -790,10 +791,10 @@
 <div class="viewcode-block" id="createMultiWebGL"><a class="viewcode-back" href="../../ref/plugins.webgl.html#plugins.webgl.createMultiWebGL">[docs]</a><span class="k">def</span> <span class="nf">createMultiWebGL</span><span class="p">():</span>
     <span class="sd">&quot;&quot;&quot;Creates a multimodel WebGL from single WebGL models&quot;&quot;&quot;</span>
     <span class="kn">from</span> <span class="nn">pyformex.gui.draw</span> <span class="k">import</span> <span class="n">askFilename</span><span class="p">,</span> <span class="n">askNewFilename</span><span class="p">,</span> <span class="n">ack</span><span class="p">,</span> <span class="n">showHTML</span>
-    <span class="n">models</span> <span class="o">=</span> <span class="n">askFilename</span><span class="p">(</span><span class="nb">filter</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;html&#39;</span><span class="p">,</span><span class="s1">&#39;js&#39;</span><span class="p">],</span><span class="n">multi</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">models</span> <span class="o">=</span> <span class="n">askFilename</span><span class="p">(</span><span class="nb">filter</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;html&#39;</span><span class="p">,</span> <span class="s1">&#39;js&#39;</span><span class="p">],</span> <span class="n">multi</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">models</span><span class="p">:</span>
         <span class="k">return</span>
-    <span class="n">combined</span> <span class="o">=</span> <span class="n">askNewFilename</span><span class="p">(</span><span class="nb">filter</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;html&#39;</span><span class="p">,</span><span class="s1">&#39;js&#39;</span><span class="p">],</span><span class="n">caption</span><span class="o">=</span><span class="s2">&quot;Enter name of the combined model&quot;</span><span class="p">)</span>
+    <span class="n">combined</span> <span class="o">=</span> <span class="n">askNewFilename</span><span class="p">(</span><span class="nb">filter</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;html&#39;</span><span class="p">,</span> <span class="s1">&#39;js&#39;</span><span class="p">],</span> <span class="n">caption</span><span class="o">=</span><span class="s2">&quot;Enter name of the combined model&quot;</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">combined</span><span class="p">:</span>
         <span class="k">return</span>
 
@@ -805,15 +806,15 @@
 <span class="s2">    window.onload = function() {</span>
 <span class="s2">    show</span><span class="si">%s</span><span class="s2">()</span>
 <span class="s2">    }</span>
-<span class="s2">    &quot;&quot;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">fullVersion</span><span class="p">(),</span><span class="n">utils</span><span class="o">.</span><span class="n">projectName</span><span class="p">(</span><span class="n">models</span><span class="p">[</span><span class="mi">0</span><span class="p">])),</span><span class="n">file</span><span class="o">=</span><span class="n">fout</span><span class="p">)</span>
+<span class="s2">    &quot;&quot;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">fullVersion</span><span class="p">(),</span> <span class="n">utils</span><span class="o">.</span><span class="n">projectName</span><span class="p">(</span><span class="n">models</span><span class="p">[</span><span class="mi">0</span><span class="p">])),</span> <span class="n">file</span><span class="o">=</span><span class="n">fout</span><span class="p">)</span>
 
         <span class="n">body</span> <span class="o">=</span> <span class="n">createdBy</span><span class="p">()</span>
         <span class="n">body</span> <span class="o">+=</span> <span class="s2">&quot;&lt;div style=&#39;position:absolute;top:150px;left:10px;&#39;&gt;&quot;</span>
         <span class="k">for</span> <span class="n">model</span> <span class="ow">in</span> <span class="n">models</span><span class="p">:</span>
             <span class="n">name</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">stem</span>
-            <span class="n">body</span> <span class="o">+=</span> <span class="s2">&quot;&lt;button onclick=&#39;show</span><span class="si">%s</span><span class="s2">()&#39;&gt;Show </span><span class="si">%s</span><span class="s2">&lt;/button&gt;&lt;br /&gt;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="n">name</span><span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&#39;</span><span class="p">,</span><span class="n">file</span><span class="o">=</span><span class="n">fout</span><span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;show</span><span class="si">%s</span><span class="s2"> = function() {&quot;</span> <span class="o">%</span> <span class="n">name</span><span class="p">,</span><span class="n">file</span><span class="o">=</span><span class="n">fout</span><span class="p">)</span>
+            <span class="n">body</span> <span class="o">+=</span> <span class="s2">&quot;&lt;button onclick=&#39;show</span><span class="si">%s</span><span class="s2">()&#39;&gt;Show </span><span class="si">%s</span><span class="s2">&lt;/button&gt;&lt;br /&gt;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">fout</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;show</span><span class="si">%s</span><span class="s2"> = function() {&quot;</span> <span class="o">%</span> <span class="n">name</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">fout</span><span class="p">)</span>
             <span class="k">with</span> <span class="n">model</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s1">&#39;.js&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s1">&#39;r&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
                 <span class="n">s</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
             <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
@@ -826,15 +827,15 @@
 <span class="s2">    if (the_renderer != null) the_renderer.destroy();</span>
 <span class="s2">    the_renderer = new X.renderer3D();</span>
 <span class="s2">    var r = the_renderer;</span>
-<span class="s2">    &quot;&quot;&quot;</span><span class="p">,</span><span class="n">file</span><span class="o">=</span><span class="n">fout</span><span class="p">)</span>
+<span class="s2">    &quot;&quot;&quot;</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">fout</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Invalid WebGL script </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">fn</span><span class="p">)</span>
 
             <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
                 <span class="n">line</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
-                <span class="nb">print</span><span class="p">(</span><span class="n">line</span><span class="p">,</span><span class="n">file</span><span class="o">=</span><span class="n">fout</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="n">line</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">fout</span><span class="p">)</span>
                 <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;var gui = new dat.GUI&quot;</span><span class="p">):</span>
-                    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;the_menu = gui;&quot;</span><span class="p">,</span><span class="n">file</span><span class="o">=</span><span class="n">fout</span><span class="p">)</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;the_menu = gui;&quot;</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">fout</span><span class="p">)</span>
         <span class="n">fout</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 
     <span class="n">body</span> <span class="o">+=</span> <span class="s2">&quot;&lt;/div&gt;&quot;</span>
@@ -870,7 +871,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -878,7 +879,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Apr 19, 2019.
+      Last updated on Jun 17, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

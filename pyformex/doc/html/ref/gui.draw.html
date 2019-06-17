@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>5. gui.draw — Create 3D graphical representations. &#8212; pyFormex 1.0.6-r1 documentation</title>
+    <title>5. gui.draw — Create 3D graphical representations. &#8212; pyFormex 1.0.7 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="script.html" title="4. script — Basic pyFormex script functions"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -929,7 +929,8 @@ target volume is unchanged.</li>
 or specified shrink_factor as a parameter), thus showing
 all the elements of the object separately (sometimes called
 an ‘exploded’ view).</li>
-<li><strong>shrink_factor</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Overrides the default shrink_factor for the current draw operation.</li>
+<li><strong>shrink_factor</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Overrides the default shrink_factor for the current draw operation.
+If provided, it forces <code class="docutils literal notranslate"><span class="pre">shrink=True</span></code>.</li>
 <li><strong>wait</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True (initial default), the draw action activates
 a locking mechanism for the next draw action, which will only be
 allowed after <cite>drawdelay</cite> seconds have elapsed. This makes it easier
@@ -1064,9 +1065,32 @@ keyword arguments.</p>
 </dd></dl>
 
 <dl class="function">
-<dt id="gui.draw.shrink">
-<code class="descclassname">gui.draw.</code><code class="descname">shrink</code><span class="sig-paren">(</span><em>onoff</em>, <em>factor=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#shrink"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.shrink" title="Permalink to this definition">¶</a></dt>
-<dd><p>Set shrinking on or off, and optionally set shrink factor</p>
+<dt id="gui.draw.setShrink">
+<code class="descclassname">gui.draw.</code><code class="descname">setShrink</code><span class="sig-paren">(</span><em>shrink=None</em>, <em>factor=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#setShrink"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.setShrink" title="Permalink to this definition">¶</a></dt>
+<dd><p>Set shrink mode on or off, and optionally the shrink factor.</p>
+<p>In shrink mode, all elements are drawn shrinked around their
+centroid. This results in an exploded view showing individual
+elements and permitting look through the inter-element gaps to
+what is behind.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>shrink</strong> (<em>float | bool | None</em>) – If a float, switches shrink mode on and sets the shrink factor to the
+provided value. If True, switches on shrink mode with the current
+shrink factor (pf.canvas.drawoptions[‘shrink_factor’]).
+If False, switches off shrink mode.</li>
+<li><strong>factor</strong> (float, optional, <em>deprecated</em>) – If provided, sets the default shrink factor to this value.</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Notes</p>
+<p>Useful values for the shrink factor are in the range 0.0 to 1.0.
+The initial value is 0.8.
+The current shrink status and factor are stored in pf.canvas.drawoptions.</p>
 </dd></dl>
 
 <dl class="function">
@@ -1589,7 +1613,7 @@ not reset it.</p>
         <li class="right" >
           <a href="script.html" title="4. script — Basic pyFormex script functions"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1597,7 +1621,7 @@ not reset it.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Apr 19, 2019.
+      Last updated on Jun 17, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

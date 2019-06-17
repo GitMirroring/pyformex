@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>opengl.canvas &#8212; pyFormex 1.0.6-r1 documentation</title>
+    <title>opengl.canvas &#8212; pyFormex 1.0.7 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,12 +97,12 @@
   <h1>Source code for opengl.canvas</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 1.0.6  (Tue Mar 19 11:06:48 CET 2019)</span>
+<span class="c1">##  This file is part of pyFormex 1.0.7  (Mon Jun 17 12:20:39 CEST 2019)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
 <span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
-<span class="c1">##  Copyright 2004-2018 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Copyright 2004-2019 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
 <span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
 <span class="c1">##</span>
 <span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
@@ -168,12 +168,12 @@
 <div class="viewcode-block" id="gl_pickbuffer"><a class="viewcode-back" href="../../ref/opengl.canvas.html#opengl.canvas.gl_pickbuffer">[docs]</a><span class="k">def</span> <span class="nf">gl_pickbuffer</span><span class="p">():</span>
     <span class="s2">&quot;Return a list of the 2nd numbers in the openGL pick buffer.&quot;</span>
     <span class="n">buf</span> <span class="o">=</span> <span class="n">GL</span><span class="o">.</span><span class="n">glRenderMode</span><span class="p">(</span><span class="n">GL</span><span class="o">.</span><span class="n">GL_RENDER</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">([</span> <span class="n">r</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">buf</span> <span class="p">])</span></div>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">([</span><span class="n">r</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">buf</span><span class="p">])</span></div>
 
 <span class="c1"># Used in CanvasSettings.glOverride !</span>
 <span class="kn">from</span> <span class="nn">OpenGL.GL</span> <span class="k">import</span> <span class="n">glLineWidth</span> <span class="k">as</span> <span class="n">glLinewidth</span><span class="p">,</span> <span class="n">glPointSize</span> <span class="k">as</span> <span class="n">glPointsize</span>
 
-<span class="n">fill_modes</span> <span class="o">=</span> <span class="p">[</span> <span class="n">GL</span><span class="o">.</span><span class="n">GL_FRONT_AND_BACK</span><span class="p">,</span> <span class="n">GL</span><span class="o">.</span><span class="n">GL_FRONT</span><span class="p">,</span> <span class="n">GL</span><span class="o">.</span><span class="n">GL_BACK</span> <span class="p">]</span>
+<span class="n">fill_modes</span> <span class="o">=</span> <span class="p">[</span><span class="n">GL</span><span class="o">.</span><span class="n">GL_FRONT_AND_BACK</span><span class="p">,</span> <span class="n">GL</span><span class="o">.</span><span class="n">GL_FRONT</span><span class="p">,</span> <span class="n">GL</span><span class="o">.</span><span class="n">GL_BACK</span><span class="p">]</span>
 <span class="n">fill_mode</span> <span class="o">=</span> <span class="n">GL</span><span class="o">.</span><span class="n">GL_FRONT_AND_BACK</span>
 
 <span class="k">def</span> <span class="nf">glFillMode</span><span class="p">(</span><span class="n">mode</span><span class="p">):</span>
@@ -308,7 +308,7 @@
 <span class="c1">############### OpenGL Lighting #################################</span>
 
 <span class="k">class</span> <span class="nc">Material</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">name</span><span class="p">,</span><span class="n">ambient</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span><span class="n">diffuse</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span><span class="n">specular</span><span class="o">=</span><span class="mf">0.9</span><span class="p">,</span><span class="n">emission</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span><span class="n">shininess</span><span class="o">=</span><span class="mf">2.0</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">ambient</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">diffuse</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">specular</span><span class="o">=</span><span class="mf">0.9</span><span class="p">,</span> <span class="n">emission</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">shininess</span><span class="o">=</span><span class="mf">2.0</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">ambient</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">ambient</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">diffuse</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">diffuse</span><span class="p">)</span>
@@ -317,7 +317,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">shininess</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">shininess</span><span class="p">)</span>
 
 
-    <span class="k">def</span> <span class="nf">setValues</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">setValues</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="c1">#print &quot;setValues&quot;,kargs</span>
         <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">kargs</span><span class="p">:</span>
             <span class="c1">#print k,kargs[k]</span>
@@ -353,7 +353,7 @@
     <span class="n">mats</span> <span class="o">=</span> <span class="n">getMaterials</span><span class="p">()</span>
     <span class="n">matdb</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">mats</span><span class="p">:</span>
-        <span class="n">matdb</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="n">Material</span><span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="o">**</span><span class="n">mats</span><span class="p">[</span><span class="n">m</span><span class="p">])</span>
+        <span class="n">matdb</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="n">Material</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="o">**</span><span class="n">mats</span><span class="p">[</span><span class="n">m</span><span class="p">])</span>
     <span class="k">return</span> <span class="n">matdb</span>
 
 
@@ -366,11 +366,11 @@
 
 <span class="sd">    &quot;&quot;&quot;</span>
 
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">ambient</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span><span class="n">diffuse</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span><span class="n">specular</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span><span class="n">position</span><span class="o">=</span><span class="p">[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">],</span><span class="n">enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ambient</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">diffuse</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">specular</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="p">[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">],</span> <span class="n">enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">setValues</span><span class="p">(</span><span class="n">ambient</span><span class="p">,</span> <span class="n">diffuse</span><span class="p">,</span> <span class="n">specular</span><span class="p">,</span> <span class="n">position</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">enable</span><span class="p">(</span><span class="n">enabled</span><span class="p">)</span>
 
-    <span class="k">def</span> <span class="nf">setValues</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">ambient</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">diffuse</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">specular</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">position</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">setValues</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ambient</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">diffuse</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">specular</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">ambient</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">ambient</span> <span class="o">=</span> <span class="n">colors</span><span class="o">.</span><span class="n">GLcolor</span><span class="p">(</span><span class="n">ambient</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">diffuse</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -380,14 +380,14 @@
         <span class="k">if</span> <span class="n">position</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">position</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">checkArray</span><span class="p">(</span><span class="n">position</span><span class="p">,</span> <span class="p">(</span><span class="mi">3</span><span class="p">,),</span> <span class="s1">&#39;f&#39;</span><span class="p">)</span>
 
-    <span class="k">def</span> <span class="nf">enable</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">onoff</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">enable</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">onoff</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">enabled</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">onoff</span><span class="p">)</span>
 
     <span class="k">def</span> <span class="nf">disable</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">enable</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
 
 
-    <span class="k">def</span> <span class="nf">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">):</span>
         <span class="k">return</span> <span class="s2">&quot;&quot;&quot;LIGHT</span><span class="si">%s</span><span class="s2"> (enabled: </span><span class="si">%s</span><span class="s2">):</span>
 <span class="s2">    ambient color:  </span><span class="si">%s</span><span class="s2"></span>
 <span class="s2">    diffuse color:  </span><span class="si">%s</span><span class="s2"></span>
@@ -525,15 +525,15 @@
             <span class="s1">&#39;avgnormals&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
             <span class="p">}),</span>
         <span class="p">}</span>
-    <span class="n">bgcolor_modes</span> <span class="o">=</span> <span class="p">[</span> <span class="s1">&#39;solid&#39;</span><span class="p">,</span> <span class="s1">&#39;vertical&#39;</span><span class="p">,</span> <span class="s1">&#39;horizontal&#39;</span><span class="p">,</span> <span class="s1">&#39;full&#39;</span> <span class="p">]</span>
-    <span class="n">edge_modes</span> <span class="o">=</span> <span class="p">[</span> <span class="s1">&#39;none&#39;</span><span class="p">,</span> <span class="s1">&#39;feature&#39;</span><span class="p">,</span> <span class="s1">&#39;all&#39;</span> <span class="p">]</span>
+    <span class="n">bgcolor_modes</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;solid&#39;</span><span class="p">,</span> <span class="s1">&#39;vertical&#39;</span><span class="p">,</span> <span class="s1">&#39;horizontal&#39;</span><span class="p">,</span> <span class="s1">&#39;full&#39;</span><span class="p">]</span>
+    <span class="n">edge_modes</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;none&#39;</span><span class="p">,</span> <span class="s1">&#39;feature&#39;</span><span class="p">,</span> <span class="s1">&#39;all&#39;</span><span class="p">]</span>
 
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Create a new set of CanvasSettings.&quot;&quot;&quot;</span>
         <span class="n">Dict</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">kargs</span><span class="p">)</span>
 
-<div class="viewcode-block" id="CanvasSettings.reset"><a class="viewcode-back" href="../../ref/opengl.canvas.html#opengl.canvas.CanvasSettings.reset">[docs]</a>    <span class="k">def</span> <span class="nf">reset</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">d</span><span class="o">=</span><span class="p">{}):</span>
+<div class="viewcode-block" id="CanvasSettings.reset"><a class="viewcode-back" href="../../ref/opengl.canvas.html#opengl.canvas.CanvasSettings.reset">[docs]</a>    <span class="k">def</span> <span class="nf">reset</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">d</span><span class="o">=</span><span class="p">{}):</span>
         <span class="sd">&quot;&quot;&quot;Reset the CanvasSettings to its defaults.</span>
 
 <span class="sd">        The default values are taken from the configuration files.</span>
@@ -546,7 +546,7 @@
         <span class="k">if</span> <span class="n">d</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">d</span><span class="p">)</span></div>
 
-<div class="viewcode-block" id="CanvasSettings.update"><a class="viewcode-back" href="../../ref/opengl.canvas.html#opengl.canvas.CanvasSettings.update">[docs]</a>    <span class="k">def</span> <span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">d</span><span class="p">,</span><span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<div class="viewcode-block" id="CanvasSettings.update"><a class="viewcode-back" href="../../ref/opengl.canvas.html#opengl.canvas.CanvasSettings.update">[docs]</a>    <span class="k">def</span> <span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Update current values with the specified settings</span>
 
 <span class="sd">        Returns the sanitized update values.</span>
@@ -555,19 +555,19 @@
         <span class="n">Dict</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ok</span><span class="p">)</span></div>
 
 <div class="viewcode-block" id="CanvasSettings.checkDict"><a class="viewcode-back" href="../../ref/opengl.canvas.html#opengl.canvas.CanvasSettings.checkDict">[docs]</a>    <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">checkDict</span><span class="p">(</span><span class="n">clas</span><span class="p">,</span><span class="nb">dict</span><span class="p">,</span><span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">checkDict</span><span class="p">(</span><span class="n">clas</span><span class="p">,</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Transform a dict to acceptable settings.&quot;&quot;&quot;</span>
         <span class="n">ok</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">dict</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
             <span class="k">try</span><span class="p">:</span>
-                <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">[</span> <span class="s1">&#39;bgcolor&#39;</span><span class="p">,</span> <span class="s1">&#39;fgcolor&#39;</span><span class="p">,</span> <span class="s1">&#39;bkcolor&#39;</span><span class="p">,</span> <span class="s1">&#39;slcolor&#39;</span><span class="p">,</span>
-                          <span class="s1">&#39;colormap&#39;</span><span class="p">,</span> <span class="s1">&#39;bkcolormap&#39;</span> <span class="p">]:</span>
+                <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;bgcolor&#39;</span><span class="p">,</span> <span class="s1">&#39;fgcolor&#39;</span><span class="p">,</span> <span class="s1">&#39;bkcolor&#39;</span><span class="p">,</span> <span class="s1">&#39;slcolor&#39;</span><span class="p">,</span>
+                          <span class="s1">&#39;colormap&#39;</span><span class="p">,</span> <span class="s1">&#39;bkcolormap&#39;</span><span class="p">]:</span>
                     <span class="k">if</span> <span class="n">v</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                         <span class="n">v</span> <span class="o">=</span> <span class="n">saneColor</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
                 <span class="k">elif</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;bgimage&#39;</span><span class="p">]:</span>
                     <span class="n">v</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
                 <span class="k">elif</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;smooth&#39;</span><span class="p">,</span> <span class="s1">&#39;fill&#39;</span><span class="p">,</span> <span class="s1">&#39;lighting&#39;</span><span class="p">,</span> <span class="s1">&#39;culling&#39;</span><span class="p">,</span>
-                           <span class="s1">&#39;alphablend&#39;</span><span class="p">,</span> <span class="s1">&#39;avgnormals&#39;</span><span class="p">,]:</span>
+                           <span class="s1">&#39;alphablend&#39;</span><span class="p">,</span> <span class="s1">&#39;avgnormals&#39;</span><span class="p">,</span> <span class="p">]:</span>
                     <span class="n">v</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
                 <span class="k">elif</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;linewidth&#39;</span><span class="p">,</span> <span class="s1">&#39;pointsize&#39;</span><span class="p">,</span> <span class="s1">&#39;marksize&#39;</span><span class="p">]:</span>
                     <span class="n">v</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
@@ -682,7 +682,7 @@
 <span class="sd">    OpenGL format, which is only established by the derived OpenGL widget.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">settings</span><span class="o">=</span><span class="p">{}):</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">settings</span><span class="o">=</span><span class="p">{}):</span>
         <span class="sd">&quot;&quot;&quot;Initialize an empty canvas with default settings.&quot;&quot;&quot;</span>
         <span class="kn">from</span> <span class="nn">pyformex.gui</span> <span class="k">import</span> <span class="n">views</span>
         <span class="n">loadLibGL</span><span class="p">()</span>
@@ -708,7 +708,7 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_focus</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
 
     <span class="nd">@focus</span><span class="o">.</span><span class="n">setter</span>
-    <span class="k">def</span> <span class="nf">focus</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">onoff</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">focus</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">onoff</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">onoff</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">add_focus_rectangle</span><span class="p">()</span>
         <span class="k">else</span><span class="p">:</span>
@@ -735,7 +735,7 @@
     <span class="c1">##     glLighting(state)</span>
 
 
-<div class="viewcode-block" id="Canvas.resetDefaults"><a class="viewcode-back" href="../../ref/opengl.canvas.html#opengl.canvas.Canvas.resetDefaults">[docs]</a>    <span class="k">def</span> <span class="nf">resetDefaults</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="nb">dict</span><span class="o">=</span><span class="p">{}):</span>
+<div class="viewcode-block" id="Canvas.resetDefaults"><a class="viewcode-back" href="../../ref/opengl.canvas.html#opengl.canvas.Canvas.resetDefaults">[docs]</a>    <span class="k">def</span> <span class="nf">resetDefaults</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">dict</span><span class="o">=</span><span class="p">{}):</span>
         <span class="sd">&quot;&quot;&quot;Return all the settings to their default values.&quot;&quot;&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="nb">dict</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">resetLighting</span><span class="p">()</span></div>
@@ -755,7 +755,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">lightmodel</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;render/lightmodel&#39;</span><span class="p">]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">setMaterial</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;render/material&#39;</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">lightset</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;render/lights&#39;</span><span class="p">]</span>
-        <span class="n">lights</span> <span class="o">=</span> <span class="p">[</span> <span class="n">Light</span><span class="p">(</span><span class="o">**</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;light/</span><span class="si">%s</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="n">light</span><span class="p">])</span> <span class="k">for</span> <span class="n">light</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">lightset</span> <span class="p">]</span>
+        <span class="n">lights</span> <span class="o">=</span> <span class="p">[</span><span class="n">Light</span><span class="p">(</span><span class="o">**</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;light/</span><span class="si">%s</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="n">light</span><span class="p">])</span> <span class="k">for</span> <span class="n">light</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">lightset</span><span class="p">]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">lightprof</span> <span class="o">=</span> <span class="n">LightProfile</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;render/ambient&#39;</span><span class="p">],</span> <span class="n">lights</span><span class="p">)</span></div>
 
 
@@ -780,13 +780,13 @@
         <span class="c1">## # to store these (in __init__.draw) and Dict does not allow</span>
         <span class="c1">## # a &#39;clear&#39; key.</span>
 
-        <span class="k">if</span> <span class="s1">&#39;clear&#39;</span> <span class="ow">in</span> <span class="n">d</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s1">&#39;clear&#39;</span><span class="p">],</span><span class="nb">bool</span><span class="p">):</span>
+        <span class="k">if</span> <span class="s1">&#39;clear&#39;</span> <span class="ow">in</span> <span class="n">d</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s1">&#39;clear&#39;</span><span class="p">],</span> <span class="nb">bool</span><span class="p">):</span>
             <span class="n">d</span><span class="p">[</span><span class="s1">&#39;clear_&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s1">&#39;clear&#39;</span><span class="p">]</span>
             <span class="k">del</span> <span class="n">d</span><span class="p">[</span><span class="s1">&#39;clear&#39;</span><span class="p">]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">drawoptions</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">d</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="Canvas.setRenderMode"><a class="viewcode-back" href="../../ref/opengl.canvas.html#opengl.canvas.Canvas.setRenderMode">[docs]</a>    <span class="k">def</span> <span class="nf">setRenderMode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">mode</span><span class="p">,</span><span class="n">lighting</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="Canvas.setRenderMode"><a class="viewcode-back" href="../../ref/opengl.canvas.html#opengl.canvas.Canvas.setRenderMode">[docs]</a>    <span class="k">def</span> <span class="nf">setRenderMode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mode</span><span class="p">,</span> <span class="n">lighting</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Set the rendering mode.</span>
 
 <span class="sd">        This sets or changes the rendermode and lighting attributes.</span>
@@ -815,11 +815,11 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
 
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;NO camera, but setting rendermode anyways&quot;</span><span class="p">,</span><span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">OPENGL</span><span class="p">)</span>
+            <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;NO camera, but setting rendermode anyways&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">OPENGL</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">rendermode</span> <span class="o">=</span> <span class="n">mode</span></div>
 
 
-<div class="viewcode-block" id="Canvas.setWireMode"><a class="viewcode-back" href="../../ref/opengl.canvas.html#opengl.canvas.Canvas.setWireMode">[docs]</a>    <span class="k">def</span> <span class="nf">setWireMode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">state</span><span class="p">,</span><span class="n">mode</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="Canvas.setWireMode"><a class="viewcode-back" href="../../ref/opengl.canvas.html#opengl.canvas.Canvas.setWireMode">[docs]</a>    <span class="k">def</span> <span class="nf">setWireMode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Set the wire mode.</span>
 
 <span class="sd">        This toggles the drawing of edges on top of 2D and 3D geometry.</span>
@@ -906,7 +906,7 @@
 
 <div class="viewcode-block" id="Canvas.setLineStipple"><a class="viewcode-back" href="../../ref/opengl.canvas.html#opengl.canvas.Canvas.setLineStipple">[docs]</a>    <span class="k">def</span> <span class="nf">setLineStipple</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">repeat</span><span class="p">,</span> <span class="n">pattern</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Set the linestipple for line rendering.&quot;&quot;&quot;</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s1">&#39;linestipple&#39;</span><span class="p">:(</span><span class="n">repeat</span><span class="p">,</span> <span class="n">pattern</span><span class="p">)})</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s1">&#39;linestipple&#39;</span><span class="p">:</span> <span class="p">(</span><span class="n">repeat</span><span class="p">,</span> <span class="n">pattern</span><span class="p">)})</span></div>
 
 
 <div class="viewcode-block" id="Canvas.setPointSize"><a class="viewcode-back" href="../../ref/opengl.canvas.html#opengl.canvas.Canvas.setPointSize">[docs]</a>    <span class="k">def</span> <span class="nf">setPointSize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sz</span><span class="p">):</span>
@@ -914,7 +914,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">pointsize</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">sz</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="Canvas.setBackground"><a class="viewcode-back" href="../../ref/opengl.canvas.html#opengl.canvas.Canvas.setBackground">[docs]</a>    <span class="k">def</span> <span class="nf">setBackground</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">color</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">image</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="Canvas.setBackground"><a class="viewcode-back" href="../../ref/opengl.canvas.html#opengl.canvas.Canvas.setBackground">[docs]</a>    <span class="k">def</span> <span class="nf">setBackground</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">image</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Set the color(s) and image.</span>
 
 <span class="sd">        Change the background settings according to the specified parameters</span>
@@ -941,7 +941,7 @@
 
 <div class="viewcode-block" id="Canvas.createBackground"><a class="viewcode-back" href="../../ref/opengl.canvas.html#opengl.canvas.Canvas.createBackground">[docs]</a>    <span class="k">def</span> <span class="nf">createBackground</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Create the background object.&quot;&quot;&quot;</span>
-        <span class="n">F</span> <span class="o">=</span> <span class="n">cuboid2d</span><span class="p">(</span><span class="n">xmin</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mf">1.</span><span class="p">,</span><span class="o">-</span><span class="mf">1.</span><span class="p">],</span><span class="n">xmax</span><span class="o">=</span><span class="p">[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">])</span>
+        <span class="n">F</span> <span class="o">=</span> <span class="n">cuboid2d</span><span class="p">(</span><span class="n">xmin</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mf">1.</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.</span><span class="p">],</span> <span class="n">xmax</span><span class="o">=</span><span class="p">[</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">])</span>
         <span class="c1"># TODO: Currently need a Mesh for texture</span>
         <span class="n">F</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">toMesh</span><span class="p">()</span>
         <span class="n">image</span> <span class="o">=</span> <span class="kc">None</span>
@@ -951,9 +951,9 @@
                 <span class="n">image</span> <span class="o">=</span> <span class="n">qimage2numpy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">bgimage</span><span class="p">,</span> <span class="n">indexed</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
             <span class="k">except</span><span class="p">:</span>
                 <span class="k">pass</span>
-        <span class="n">actor</span> <span class="o">=</span> <span class="n">Actor</span><span class="p">(</span><span class="n">F</span><span class="p">,</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;background&#39;</span><span class="p">,</span><span class="n">rendermode</span><span class="o">=</span><span class="s1">&#39;smooth&#39;</span><span class="p">,</span>
-                      <span class="n">color</span><span class="o">=</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">bgcolor</span><span class="p">],</span><span class="n">texture</span><span class="o">=</span><span class="n">image</span><span class="p">,</span>
-                      <span class="n">rendertype</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span><span class="n">opak</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">lighting</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">view</span><span class="o">=</span><span class="s1">&#39;front&#39;</span><span class="p">,</span>
+        <span class="n">actor</span> <span class="o">=</span> <span class="n">Actor</span><span class="p">(</span><span class="n">F</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;background&#39;</span><span class="p">,</span> <span class="n">rendermode</span><span class="o">=</span><span class="s1">&#39;smooth&#39;</span><span class="p">,</span>
+                      <span class="n">color</span><span class="o">=</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">bgcolor</span><span class="p">],</span> <span class="n">texture</span><span class="o">=</span><span class="n">image</span><span class="p">,</span>
+                      <span class="n">rendertype</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">opak</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">lighting</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">view</span><span class="o">=</span><span class="s1">&#39;front&#39;</span><span class="p">,</span>
                       <span class="n">sticky</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">scene</span><span class="o">.</span><span class="n">addAny</span><span class="p">(</span><span class="n">actor</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">update</span><span class="p">()</span></div>
@@ -970,7 +970,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">slcolor</span> <span class="o">=</span> <span class="n">colors</span><span class="o">.</span><span class="n">GLcolor</span><span class="p">(</span><span class="n">color</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="Canvas.setTriade"><a class="viewcode-back" href="../../ref/opengl.canvas.html#opengl.canvas.Canvas.setTriade">[docs]</a>    <span class="k">def</span> <span class="nf">setTriade</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">pos</span><span class="o">=</span><span class="s1">&#39;lb&#39;</span><span class="p">,</span><span class="n">siz</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span><span class="n">triade</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="Canvas.setTriade"><a class="viewcode-back" href="../../ref/opengl.canvas.html#opengl.canvas.Canvas.setTriade">[docs]</a>    <span class="k">def</span> <span class="nf">setTriade</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pos</span><span class="o">=</span><span class="s1">&#39;lb&#39;</span><span class="p">,</span> <span class="n">siz</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">triade</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Set the Triade for this canvas.</span>
 
 <span class="sd">        Display the Triade on the current viewport.</span>
@@ -1014,7 +1014,7 @@
                 <span class="n">y0</span> <span class="o">=</span> <span class="n">y</span> <span class="o">+</span> <span class="n">h</span> <span class="o">-</span> <span class="n">siz</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">y0</span> <span class="o">=</span> <span class="n">y</span> <span class="o">+</span> <span class="n">h</span> <span class="o">//</span> <span class="mi">2</span>
-            <span class="n">A</span> <span class="o">=</span> <span class="n">draw</span><span class="p">(</span><span class="n">triade</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="n">siz</span><span class="p">),</span><span class="n">rendertype</span><span class="o">=-</span><span class="mi">2</span><span class="p">,</span><span class="n">single</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">size</span><span class="o">=</span><span class="n">siz</span><span class="p">,</span><span class="n">x</span><span class="o">=</span><span class="n">x0</span><span class="p">,</span><span class="n">y</span><span class="o">=</span><span class="n">y0</span><span class="p">)</span>
+            <span class="n">A</span> <span class="o">=</span> <span class="n">draw</span><span class="p">(</span><span class="n">triade</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="n">siz</span><span class="p">),</span> <span class="n">rendertype</span><span class="o">=-</span><span class="mi">2</span><span class="p">,</span> <span class="n">single</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">siz</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="n">x0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">y0</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">triade</span> <span class="o">=</span> <span class="n">A</span>
         <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">triade</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">addAny</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">triade</span><span class="p">)</span></div>
@@ -1045,7 +1045,7 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">triade</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">triade</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">scene</span><span class="o">.</span><span class="n">decorations</span></div>
 
 
-<div class="viewcode-block" id="Canvas.setGrid"><a class="viewcode-back" href="../../ref/opengl.canvas.html#opengl.canvas.Canvas.setGrid">[docs]</a>    <span class="k">def</span> <span class="nf">setGrid</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">grid</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="Canvas.setGrid"><a class="viewcode-back" href="../../ref/opengl.canvas.html#opengl.canvas.Canvas.setGrid">[docs]</a>    <span class="k">def</span> <span class="nf">setGrid</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">grid</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Set the canvas Grid for this canvas.</span>
 
 <span class="sd">        Display the Grid on the current viewport.</span>
@@ -1107,8 +1107,8 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">setDefaults</span><span class="p">()</span></div>
 
 
-    <span class="k">def</span> <span class="nf">setSize</span> <span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">h</span><span class="p">):</span>
-        <span class="k">if</span> <span class="n">h</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>	<span class="c1"># prevent divide by zero</span>
+    <span class="k">def</span> <span class="nf">setSize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">h</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">h</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>  <span class="c1"># prevent divide by zero</span>
             <span class="n">h</span> <span class="o">=</span> <span class="mi">1</span>
         <span class="n">GL</span><span class="o">.</span><span class="n">glViewport</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">h</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">aspect</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">w</span><span class="p">)</span><span class="o">/</span><span class="n">h</span>
@@ -1180,22 +1180,22 @@
 <span class="sd">        Else, the objects are drawn in the order submitted.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="n">alphablend</span><span class="p">:</span>
-            <span class="n">opaque</span> <span class="o">=</span> <span class="p">[</span> <span class="n">a</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">objects</span> <span class="k">if</span> <span class="n">a</span><span class="o">.</span><span class="n">opak</span> <span class="p">]</span>
-            <span class="n">transp</span> <span class="o">=</span> <span class="p">[</span> <span class="n">a</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">objects</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">a</span><span class="o">.</span><span class="n">opak</span> <span class="p">]</span>
+            <span class="n">opaque</span> <span class="o">=</span> <span class="p">[</span><span class="n">a</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">objects</span> <span class="k">if</span> <span class="n">a</span><span class="o">.</span><span class="n">opak</span><span class="p">]</span>
+            <span class="n">transp</span> <span class="o">=</span> <span class="p">[</span><span class="n">a</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">objects</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">a</span><span class="o">.</span><span class="n">opak</span><span class="p">]</span>
             <span class="k">for</span> <span class="n">obj</span> <span class="ow">in</span> <span class="n">opaque</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">setDefaults</span><span class="p">()</span>
                 <span class="n">obj</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">canvas</span><span class="o">=</span><span class="bp">self</span><span class="p">)</span>
-            <span class="n">GL</span><span class="o">.</span><span class="n">glEnable</span> <span class="p">(</span><span class="n">GL</span><span class="o">.</span><span class="n">GL_BLEND</span><span class="p">)</span>
-            <span class="n">GL</span><span class="o">.</span><span class="n">glDepthMask</span> <span class="p">(</span><span class="n">GL</span><span class="o">.</span><span class="n">GL_FALSE</span><span class="p">)</span>
+            <span class="n">GL</span><span class="o">.</span><span class="n">glEnable</span><span class="p">(</span><span class="n">GL</span><span class="o">.</span><span class="n">GL_BLEND</span><span class="p">)</span>
+            <span class="n">GL</span><span class="o">.</span><span class="n">glDepthMask</span><span class="p">(</span><span class="n">GL</span><span class="o">.</span><span class="n">GL_FALSE</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;draw/disable_depth_test&#39;</span><span class="p">]:</span>
                 <span class="n">GL</span><span class="o">.</span><span class="n">glDisable</span><span class="p">(</span><span class="n">GL</span><span class="o">.</span><span class="n">GL_DEPTH_TEST</span><span class="p">)</span>
-            <span class="n">GL</span><span class="o">.</span><span class="n">glBlendFunc</span> <span class="p">(</span><span class="n">GL</span><span class="o">.</span><span class="n">GL_SRC_ALPHA</span><span class="p">,</span> <span class="n">GL</span><span class="o">.</span><span class="n">GL_ONE_MINUS_SRC_ALPHA</span><span class="p">)</span>
+            <span class="n">GL</span><span class="o">.</span><span class="n">glBlendFunc</span><span class="p">(</span><span class="n">GL</span><span class="o">.</span><span class="n">GL_SRC_ALPHA</span><span class="p">,</span> <span class="n">GL</span><span class="o">.</span><span class="n">GL_ONE_MINUS_SRC_ALPHA</span><span class="p">)</span>
             <span class="k">for</span> <span class="n">obj</span> <span class="ow">in</span> <span class="n">transp</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">setDefaults</span><span class="p">()</span>
                 <span class="n">obj</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">canvas</span><span class="o">=</span><span class="bp">self</span><span class="p">)</span>
             <span class="n">GL</span><span class="o">.</span><span class="n">glEnable</span><span class="p">(</span><span class="n">GL</span><span class="o">.</span><span class="n">GL_DEPTH_TEST</span><span class="p">)</span>
-            <span class="n">GL</span><span class="o">.</span><span class="n">glDepthMask</span> <span class="p">(</span><span class="n">GL</span><span class="o">.</span><span class="n">GL_TRUE</span><span class="p">)</span>
-            <span class="n">GL</span><span class="o">.</span><span class="n">glDisable</span> <span class="p">(</span><span class="n">GL</span><span class="o">.</span><span class="n">GL_BLEND</span><span class="p">)</span>
+            <span class="n">GL</span><span class="o">.</span><span class="n">glDepthMask</span><span class="p">(</span><span class="n">GL</span><span class="o">.</span><span class="n">GL_TRUE</span><span class="p">)</span>
+            <span class="n">GL</span><span class="o">.</span><span class="n">glDisable</span><span class="p">(</span><span class="n">GL</span><span class="o">.</span><span class="n">GL_BLEND</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">obj</span> <span class="ow">in</span> <span class="n">objects</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">setDefaults</span><span class="p">()</span>
@@ -1236,7 +1236,7 @@
         <span class="n">GL</span><span class="o">.</span><span class="n">glFlush</span><span class="p">()</span></div>
 
 
-    <span class="k">def</span> <span class="nf">zoom_2D</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">zoom</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">zoom_2D</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">zoom</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">zoom</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">zoom</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="p">(),</span> <span class="mi">0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">height</span><span class="p">())</span>
         <span class="n">GLU</span><span class="o">.</span><span class="n">gluOrtho2D</span><span class="p">(</span><span class="o">*</span><span class="n">zoom</span><span class="p">)</span>
@@ -1305,7 +1305,7 @@
     <span class="n">removeActor</span> <span class="o">=</span> <span class="n">removeAnnotation</span> <span class="o">=</span> <span class="n">removeDecoration</span> <span class="o">=</span> <span class="n">removeAny</span>
 
 
-    <span class="k">def</span> <span class="nf">removeAll</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">sticky</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">removeAll</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sticky</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">scene</span><span class="o">.</span><span class="n">clear</span><span class="p">(</span><span class="n">sticky</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">highlights</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
 
@@ -1321,7 +1321,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">scene</span><span class="o">.</span><span class="n">bbox</span> <span class="o">=</span> <span class="n">bbox</span>
 
 
-<div class="viewcode-block" id="Canvas.setCamera"><a class="viewcode-back" href="../../ref/opengl.canvas.html#opengl.canvas.Canvas.setCamera">[docs]</a>    <span class="k">def</span> <span class="nf">setCamera</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">bbox</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">angles</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">orient</span><span class="o">=</span><span class="s1">&#39;xy&#39;</span><span class="p">):</span>
+<div class="viewcode-block" id="Canvas.setCamera"><a class="viewcode-back" href="../../ref/opengl.canvas.html#opengl.canvas.Canvas.setCamera">[docs]</a>    <span class="k">def</span> <span class="nf">setCamera</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bbox</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">angles</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">orient</span><span class="o">=</span><span class="s1">&#39;xy&#39;</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Sets the camera looking under angles at bbox.</span>
 
 <span class="sd">        This function sets the camera parameters to view the specified</span>
@@ -1378,11 +1378,11 @@
                 <span class="c1">#print(&quot;canvas3: %s&quot; % str(axes))</span>
                 <span class="k">if</span> <span class="n">orient</span> <span class="o">==</span> <span class="s1">&#39;xz&#39;</span><span class="p">:</span>
                     <span class="n">angles</span> <span class="o">=</span> <span class="n">angles</span> <span class="o">+</span> <span class="p">(</span><span class="o">-</span><span class="mf">90.</span><span class="p">,)</span>
-                    <span class="n">axes</span> <span class="o">=</span> <span class="n">axes</span> <span class="o">+</span> <span class="p">((</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">),)</span>
+                    <span class="n">axes</span> <span class="o">=</span> <span class="n">axes</span> <span class="o">+</span> <span class="p">((</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">),)</span>
                     <span class="c1">#print(&quot;canvas4: %s (%s)&quot; % (angles, axes))</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">setAngles</span><span class="p">(</span><span class="n">angles</span><span class="p">,</span><span class="n">axes</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">setAngles</span><span class="p">(</span><span class="n">angles</span><span class="p">,</span> <span class="n">axes</span><span class="p">)</span>
             <span class="k">except</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Invalid view angles specified: </span><span class="si">%s</span><span class="s2"> </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">angles</span><span class="p">,</span><span class="n">orient</span><span class="p">))</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Invalid view angles specified: </span><span class="si">%s</span><span class="s2"> </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">angles</span><span class="p">,</span> <span class="n">orient</span><span class="p">))</span>
 
         <span class="c1"># set camera distance and clipping planes</span>
         <span class="k">if</span> <span class="n">bbox</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -1397,7 +1397,7 @@
             <span class="n">tf</span> <span class="o">=</span> <span class="n">coords</span><span class="o">.</span><span class="n">tand</span><span class="p">(</span><span class="n">fovy</span><span class="o">/</span><span class="mf">2.</span><span class="p">)</span>
 
             <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">simple</span>
-            <span class="n">bbix</span> <span class="o">=</span> <span class="n">simple</span><span class="o">.</span><span class="n">regularGrid</span><span class="p">(</span><span class="n">X0</span><span class="p">,</span> <span class="n">X1</span><span class="p">,</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span><span class="n">swapaxes</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="n">bbix</span> <span class="o">=</span> <span class="n">simple</span><span class="o">.</span><span class="n">regularGrid</span><span class="p">(</span><span class="n">X0</span><span class="p">,</span> <span class="n">X1</span><span class="p">,</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">swapaxes</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
             <span class="n">bbix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">bbix</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">rot</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="p">:</span><span class="mi">3</span><span class="p">])</span>
             <span class="n">bbox</span> <span class="o">=</span> <span class="n">coords</span><span class="o">.</span><span class="n">Coords</span><span class="p">(</span><span class="n">bbix</span><span class="p">)</span><span class="o">.</span><span class="n">bbox</span><span class="p">()</span>
             <span class="n">dx</span><span class="p">,</span> <span class="n">dy</span><span class="p">,</span> <span class="n">dz</span> <span class="o">=</span> <span class="n">bbox</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">bbox</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
@@ -1430,7 +1430,7 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">resetArea</span><span class="p">()</span></div>
 
 
-<div class="viewcode-block" id="Canvas.project"><a class="viewcode-back" href="../../ref/opengl.canvas.html#opengl.canvas.Canvas.project">[docs]</a>    <span class="k">def</span> <span class="nf">project</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="n">z</span><span class="p">,</span><span class="n">locked</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="Canvas.project"><a class="viewcode-back" href="../../ref/opengl.canvas.html#opengl.canvas.Canvas.project">[docs]</a>    <span class="k">def</span> <span class="nf">project</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">locked</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="s2">&quot;Map the object coordinates (x,y,z) to window coordinates.&quot;&quot;&quot;</span>
         <span class="c1">## locked=False</span>
         <span class="c1">## if locked:</span>
@@ -1448,7 +1448,7 @@
         <span class="k">return</span> <span class="n">X</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span></div>
 
 
-<div class="viewcode-block" id="Canvas.unproject"><a class="viewcode-back" href="../../ref/opengl.canvas.html#opengl.canvas.Canvas.unproject">[docs]</a>    <span class="k">def</span> <span class="nf">unproject</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="n">z</span><span class="p">,</span><span class="n">locked</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="Canvas.unproject"><a class="viewcode-back" href="../../ref/opengl.canvas.html#opengl.canvas.Canvas.unproject">[docs]</a>    <span class="k">def</span> <span class="nf">unproject</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">locked</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="s2">&quot;Map the window coordinates (x,y,z) to object coordinates.&quot;&quot;&quot;</span>
         <span class="c1">## locked=False</span>
         <span class="c1">## if locked:</span>
@@ -1461,12 +1461,12 @@
         <span class="c1">##     view = GL.glGetIntegerv(GL.GL_VIEWPORT)</span>
         <span class="c1">## objx, objy, objz = GLU.gluUnProject(x, y, z, model, proj, view)</span>
         <span class="c1">## return (objx, objy, objz)</span>
-        <span class="n">X</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">unproject</span><span class="p">([[</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="n">z</span><span class="p">]])</span>
+        <span class="n">X</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">unproject</span><span class="p">([[</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">]])</span>
         <span class="c1">#print(X)</span>
         <span class="k">return</span> <span class="n">X</span></div>
 
 
-<div class="viewcode-block" id="Canvas.zoom"><a class="viewcode-back" href="../../ref/opengl.canvas.html#opengl.canvas.Canvas.zoom">[docs]</a>    <span class="k">def</span> <span class="nf">zoom</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">f</span><span class="p">,</span><span class="n">dolly</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<div class="viewcode-block" id="Canvas.zoom"><a class="viewcode-back" href="../../ref/opengl.canvas.html#opengl.canvas.Canvas.zoom">[docs]</a>    <span class="k">def</span> <span class="nf">zoom</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">dolly</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Dolly zooming.</span>
 
 <span class="sd">        Zooms in with a factor `f` by moving the camera closer</span>
@@ -1493,7 +1493,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">setArea</span><span class="p">(</span><span class="n">x0</span><span class="o">/</span><span class="n">w</span><span class="p">,</span> <span class="n">y0</span><span class="o">/</span><span class="n">h</span><span class="p">,</span> <span class="n">x1</span><span class="o">/</span><span class="n">w</span><span class="p">,</span> <span class="n">y1</span><span class="o">/</span><span class="n">h</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="Canvas.zoomCentered"><a class="viewcode-back" href="../../ref/opengl.canvas.html#opengl.canvas.Canvas.zoomCentered">[docs]</a>    <span class="k">def</span> <span class="nf">zoomCentered</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">w</span><span class="p">,</span><span class="n">h</span><span class="p">,</span><span class="n">x</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">y</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="Canvas.zoomCentered"><a class="viewcode-back" href="../../ref/opengl.canvas.html#opengl.canvas.Canvas.zoomCentered">[docs]</a>    <span class="k">def</span> <span class="nf">zoomCentered</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Rectangle zooming with specified center.</span>
 
 <span class="sd">        This is like zoomRectangle, but the zoom rectangle is specified</span>
@@ -1519,11 +1519,11 @@
         <span class="k">pass</span></div>
 
 
-<div class="viewcode-block" id="Canvas.add_focus_rectangle"><a class="viewcode-back" href="../../ref/opengl.canvas.html#opengl.canvas.Canvas.add_focus_rectangle">[docs]</a>    <span class="k">def</span> <span class="nf">add_focus_rectangle</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">color</span><span class="o">=</span><span class="n">colors</span><span class="o">.</span><span class="n">pyformex_pink</span><span class="p">):</span>
+<div class="viewcode-block" id="Canvas.add_focus_rectangle"><a class="viewcode-back" href="../../ref/opengl.canvas.html#opengl.canvas.Canvas.add_focus_rectangle">[docs]</a>    <span class="k">def</span> <span class="nf">add_focus_rectangle</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">colors</span><span class="o">.</span><span class="n">pyformex_pink</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Draw the focus rectangle.&quot;&quot;&quot;</span>
         <span class="kn">from</span> <span class="nn">.</span> <span class="k">import</span> <span class="n">decors</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_focus</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_focus</span> <span class="o">=</span> <span class="n">decors</span><span class="o">.</span><span class="n">Grid2D</span><span class="p">(</span><span class="o">-</span><span class="mf">1.</span><span class="p">,</span><span class="o">-</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">rendertype</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_focus</span> <span class="o">=</span> <span class="n">decors</span><span class="o">.</span><span class="n">Grid2D</span><span class="p">(</span><span class="o">-</span><span class="mf">1.</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">rendertype</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_focus</span><span class="o">.</span><span class="n">sticky</span> <span class="o">=</span> <span class="kc">True</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_focus</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">scene</span><span class="o">.</span><span class="n">backgrounds</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">addAny</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_focus</span><span class="p">)</span>
@@ -1579,7 +1579,7 @@
                 <span class="bp">self</span><span class="o">.</span><span class="n">closest_pick</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">picked</span><span class="p">[</span><span class="n">w</span><span class="p">],</span> <span class="n">buf</span><span class="p">[</span><span class="n">w</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span></div>
 
 
-<div class="viewcode-block" id="Canvas.pick_parts"><a class="viewcode-back" href="../../ref/opengl.canvas.html#opengl.canvas.Canvas.pick_parts">[docs]</a>    <span class="k">def</span> <span class="nf">pick_parts</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">obj_type</span><span class="p">,</span><span class="n">store_closest</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="Canvas.pick_parts"><a class="viewcode-back" href="../../ref/opengl.canvas.html#opengl.canvas.Canvas.pick_parts">[docs]</a>    <span class="k">def</span> <span class="nf">pick_parts</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj_type</span><span class="p">,</span> <span class="n">store_closest</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Set the list of actor parts inside the pick_window.</span>
 
 <span class="sd">        obj_type can be &#39;element&#39;, &#39;face&#39;, &#39;edge&#39; or &#39;point&#39;.</span>
@@ -1600,7 +1600,7 @@
         <span class="c1"># This is e.g. used in the draw2d plugin</span>
         <span class="c1"># It should however not be set by the user</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">pickable</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">pickable</span> <span class="o">=</span> <span class="p">[</span> <span class="n">a</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">actors</span> <span class="k">if</span> <span class="n">a</span><span class="o">.</span><span class="n">pickable</span> <span class="p">]</span>
+            <span class="n">pickable</span> <span class="o">=</span> <span class="p">[</span><span class="n">a</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">actors</span> <span class="k">if</span> <span class="n">a</span><span class="o">.</span><span class="n">pickable</span><span class="p">]</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">pickable</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pickable</span>
 
@@ -1614,14 +1614,14 @@
                 <span class="c1">#print(&quot;PICK_PARTS %s&quot; % self.pick_mode)</span>
                 <span class="c1">#print(picked)</span>
                 <span class="k">if</span> <span class="n">store_closest</span><span class="p">:</span>
-                    <span class="n">picked</span><span class="p">,</span><span class="n">zdepth</span> <span class="o">=</span> <span class="n">picked</span>
+                    <span class="n">picked</span><span class="p">,</span> <span class="n">zdepth</span> <span class="o">=</span> <span class="n">picked</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">picked</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">picked</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">i</span><span class="p">)</span>
 
                 <span class="k">if</span> <span class="n">store_closest</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">picked</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
                     <span class="n">w</span> <span class="o">=</span> <span class="n">zdepth</span><span class="o">.</span><span class="n">argmin</span><span class="p">()</span>
                     <span class="c1">#print(&quot;PICK_PARTS CLOSEST: %s&quot; % w)</span>
                     <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">closest_pick</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">zdepth</span><span class="p">[</span><span class="n">w</span><span class="p">]</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">closest_pick</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span>
-                        <span class="bp">self</span><span class="o">.</span><span class="n">closest_pick</span> <span class="o">=</span> <span class="p">([</span><span class="n">i</span><span class="p">,</span><span class="n">picked</span><span class="p">[</span><span class="n">w</span><span class="p">]],</span><span class="n">zdepth</span><span class="p">[</span><span class="n">w</span><span class="p">])</span></div>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">closest_pick</span> <span class="o">=</span> <span class="p">([</span><span class="n">i</span><span class="p">,</span> <span class="n">picked</span><span class="p">[</span><span class="n">w</span><span class="p">]],</span> <span class="n">zdepth</span><span class="p">[</span><span class="n">w</span><span class="p">])</span></div>
                     <span class="c1">#print(&quot;CLOSEST_PICK: &quot; + str(self.closest_pick))</span>
 
 
@@ -1717,7 +1717,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">scene</span><span class="o">.</span><span class="n">removeHighlight</span><span class="p">()</span></div>
 
 
-    <span class="n">highlight_funcs</span> <span class="o">=</span> <span class="p">{</span> <span class="s1">&#39;actor&#39;</span><span class="p">:</span> <span class="n">highlightActors</span><span class="p">,</span>
+    <span class="n">highlight_funcs</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;actor&#39;</span><span class="p">:</span> <span class="n">highlightActors</span><span class="p">,</span>
                         <span class="s1">&#39;element&#39;</span><span class="p">:</span> <span class="n">highlightElements</span><span class="p">,</span>
                         <span class="s1">&#39;point&#39;</span><span class="p">:</span> <span class="n">highlightPoints</span><span class="p">,</span>
                         <span class="s1">&#39;edge&#39;</span><span class="p">:</span> <span class="n">highlightEdges</span><span class="p">,</span>
@@ -1742,7 +1742,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -1750,7 +1750,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Apr 19, 2019.
+      Last updated on Jun 17, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

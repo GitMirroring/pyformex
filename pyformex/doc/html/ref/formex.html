@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>2. formex — Formex algebra in Python &#8212; pyFormex 1.0.6-r1 documentation</title>
+    <title>2. formex — Formex algebra in Python &#8212; pyFormex 1.0.7 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="coords.html" title="1. coords — A structured collection of 3D coordinates."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -188,9 +188,9 @@ See more details below.</li>
 <li><strong>prop</strong> (int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, optional) – 1-dim int array with non-negative element property numbers.
 If provided, <code class="xref py py-meth docutils literal notranslate"><span class="pre">setProp()</span></code> will be called to assign the
 specified properties.</li>
-<li><strong>eltype</strong> (str or <a class="reference internal" href="elements.html#elements.ElementType" title="elements.ElementType"><code class="xref py py-class docutils literal notranslate"><span class="pre">ElementType</span></code></a>, optional) – The element type of the geometric entities (elements).
-If provided, it should be one of the <a class="reference internal" href="elements.html#elements.ElementType" title="elements.ElementType"><code class="xref py py-class docutils literal notranslate"><span class="pre">ElementType</span></code></a>
-subclasses or the element name of such a subclass.
+<li><strong>eltype</strong> (str | <a class="reference internal" href="elements.html#elements.ElementType" title="elements.ElementType"><code class="xref py py-class docutils literal notranslate"><span class="pre">ElementType</span></code></a>, optional) – The element type of the geometric entities (elements).
+If provided, it should be an <a class="reference internal" href="elements.html#elements.ElementType" title="elements.ElementType"><code class="xref py py-class docutils literal notranslate"><span class="pre">ElementType</span></code></a>
+instance or the name of such an instance.
 If not provided, the pyFormex default is used when needed and is
 based on the plexitude: 1 = point, 2 = line segment,
 3 = triangle, 4 or more is a polygon.</li>
@@ -533,7 +533,7 @@ the corresponding ElementType; else returns None.</td>
 <p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;l:1234&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">elType</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;l:1234&#39;</span><span class="p">,</span><span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;line2&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">elType</span><span class="p">()</span>
-<span class="go">&lt;class &#39;pyformex.elements.Line2&#39;&gt;</span>
+<span class="go">Line2</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -555,7 +555,7 @@ the name of the ElementType ; else returns None.</td>
 <p class="first admonition-title">See also</p>
 <dl class="last docutils">
 <dt><a class="reference internal" href="#formex.Formex.elType" title="formex.Formex.elType"><code class="xref py py-meth docutils literal notranslate"><span class="pre">elType()</span></code></a></dt>
-<dd>Return the ElementType subclass</dd>
+<dd>Return the ElementType</dd>
 </dl>
 </div>
 <p class="rubric">Examples</p>
@@ -748,7 +748,9 @@ Formex. Property numbers <code class="xref py py-attr docutils literal notransla
 <span class="gp">&gt;&gt;&gt; </span><span class="n">M</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">toMesh</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">M</span><span class="p">)</span>
 <span class="go">Mesh: nnodes: 3, nelems: 2, nplex: 2, level: 1, eltype: line2</span>
-<span class="go">  BBox: [ 0.  0.  0.], [ 1.  1.  0.]    Size: [ 1.  1.  0.]</span>
+<span class="go">  BBox: [ 0.  0.  0.], [ 1.  1.  0.]</span>
+<span class="go">  Size: [ 1.  1.  0.]</span>
+<span class="go">  Length: 2.0</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -788,7 +790,9 @@ Any other input geometry will fail to convert.</p>
 <span class="go">     [ 0.,  0.,  0.]]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">toSurface</span><span class="p">())</span>
 <span class="go">Mesh: nnodes: 4, nelems: 2, nplex: 3, level: 2, eltype: tri3</span>
-<span class="go">  BBox: [ 0.  0.  0.], [ 1.  1.  0.]    Size: [ 1.  1.  0.]</span>
+<span class="go">  BBox: [ 0.  0.  0.], [ 1.  1.  0.]</span>
+<span class="go">  Size: [ 1.  1.  0.]</span>
+<span class="go">  Area: 1.0</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -2427,7 +2431,7 @@ The Formex has the same eltype as self, if it is set.</p>
         <li class="right" >
           <a href="coords.html" title="1. coords — A structured collection of 3D coordinates."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -2435,7 +2439,7 @@ The Formex has the same eltype as self, if it is set.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Apr 19, 2019.
+      Last updated on Jun 17, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

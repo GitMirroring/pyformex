@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>29. gui.viewport — Interactive OpenGL Canvas embedded in a Qt4 widget. &#8212; pyFormex 1.0.6-r1 documentation</title>
+    <title>29. gui.viewport — Interactive OpenGL Canvas embedded in a Qt4 widget. &#8212; pyFormex 1.0.7 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="gui.colorscale.html" title="28. gui.colorscale — Mapping numerical values into colors."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -823,8 +823,15 @@ The default OpenGL format can be changed by command line options:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">--</span><span class="n">dri</span>   <span class="p">:</span> <span class="n">use</span> <span class="n">the</span> <span class="n">Direct</span> <span class="n">Rendering</span> <span class="n">Infrastructure</span><span class="p">,</span> <span class="k">if</span> <span class="n">available</span>
 <span class="o">--</span><span class="n">nodri</span> <span class="p">:</span> <span class="n">do</span> <span class="ow">not</span> <span class="n">use</span> <span class="n">the</span> <span class="n">DRI</span>
 <span class="o">--</span><span class="n">opengl</span> <span class="p">:</span> <span class="nb">set</span> <span class="n">the</span> <span class="n">opengl</span> <span class="n">version</span>
+<span class="o">--</span><span class="p">(</span><span class="n">no</span><span class="p">)</span><span class="n">multisample</span>
 </pre></div>
 </div>
+</dd></dl>
+
+<dl class="function">
+<dt id="gui.viewport.OpenGLFormat">
+<code class="descclassname">gui.viewport.</code><code class="descname">OpenGLFormat</code><span class="sig-paren">(</span><em>fmt=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#OpenGLFormat"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.OpenGLFormat" title="Permalink to this definition">¶</a></dt>
+<dd><p>Report information about the OpenGL format.</p>
 </dd></dl>
 
 <dl class="function">
@@ -837,9 +844,9 @@ version and v is True or False.</p>
 </dd></dl>
 
 <dl class="function">
-<dt id="gui.viewport.OpenGLFormat">
-<code class="descclassname">gui.viewport.</code><code class="descname">OpenGLFormat</code><span class="sig-paren">(</span><em>fmt=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#OpenGLFormat"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.OpenGLFormat" title="Permalink to this definition">¶</a></dt>
-<dd><p>Some information about the OpenGL format.</p>
+<dt id="gui.viewport.OpenGLVersions">
+<code class="descclassname">gui.viewport.</code><code class="descname">OpenGLVersions</code><span class="sig-paren">(</span><em>fmt=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#OpenGLVersions"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.OpenGLVersions" title="Permalink to this definition">¶</a></dt>
+<dd><p>Report information about the supported OpenGL versions.</p>
 </dd></dl>
 
 <dl class="function">
@@ -896,7 +903,7 @@ ny=0 draws 1 horizontal line (at y1). ny=-1 draws no horizontal lines.</p>
         <li class="right" >
           <a href="gui.colorscale.html" title="28. gui.colorscale — Mapping numerical values into colors."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -904,7 +911,7 @@ ny=0 draws 1 horizontal line (at y1). ny=-1 draws no horizontal lines.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Apr 19, 2019.
+      Last updated on Jun 17, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

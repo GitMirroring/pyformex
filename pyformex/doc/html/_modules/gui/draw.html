@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>gui.draw &#8212; pyFormex 1.0.6-r1 documentation</title>
+    <title>gui.draw &#8212; pyFormex 1.0.7 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,12 +97,12 @@
   <h1>Source code for gui.draw</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 1.0.6  (Tue Mar 19 11:06:48 CET 2019)</span>
+<span class="c1">##  This file is part of pyFormex 1.0.7  (Mon Jun 17 12:20:39 CEST 2019)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
 <span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
-<span class="c1">##  Copyright 2004-2018 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Copyright 2004-2019 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
 <span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
 <span class="c1">##</span>
 <span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
@@ -137,7 +137,7 @@
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">coords</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">Path</span>
 <span class="kn">from</span> <span class="nn">pyformex.attributes</span> <span class="k">import</span> <span class="n">Attributes</span>
-<span class="kn">from</span> <span class="nn">pyformex.formex</span> <span class="k">import</span> <span class="n">Formex</span><span class="p">,</span><span class="n">connect</span>
+<span class="kn">from</span> <span class="nn">pyformex.formex</span> <span class="k">import</span> <span class="n">Formex</span><span class="p">,</span> <span class="n">connect</span>
 <span class="kn">from</span> <span class="nn">pyformex.gui</span> <span class="k">import</span> <span class="n">widgets</span><span class="p">,</span> <span class="n">QtCore</span>
 <span class="kn">from</span> <span class="nn">pyformex.gui</span> <span class="k">import</span> <span class="n">toolbar</span>
 <span class="kn">from</span> <span class="nn">pyformex.gui</span> <span class="k">import</span> <span class="n">image</span>
@@ -199,7 +199,7 @@
     <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">closeDialog</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="showMessage"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.showMessage">[docs]</a><span class="k">def</span> <span class="nf">showMessage</span><span class="p">(</span><span class="n">text</span><span class="p">,</span><span class="n">actions</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;OK&#39;</span><span class="p">],</span><span class="n">level</span><span class="o">=</span><span class="s1">&#39;info&#39;</span><span class="p">,</span><span class="n">modal</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">align</span><span class="o">=</span><span class="s1">&#39;00&#39;</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+<div class="viewcode-block" id="showMessage"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.showMessage">[docs]</a><span class="k">def</span> <span class="nf">showMessage</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">actions</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;OK&#39;</span><span class="p">],</span> <span class="n">level</span><span class="o">=</span><span class="s1">&#39;info&#39;</span><span class="p">,</span> <span class="n">modal</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s1">&#39;00&#39;</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Show a short message widget and wait for user acknowledgement.</span>
 
 <span class="sd">    There are three levels of messages: &#39;info&#39;, &#39;warning&#39; and &#39;error&#39;.</span>
@@ -208,7 +208,7 @@
 <span class="sd">    The dialog is closed if the user clicks a button.</span>
 <span class="sd">    The return value is the button text.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">w</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">MessageBox</span><span class="p">(</span><span class="n">text</span><span class="p">,</span><span class="n">level</span><span class="o">=</span><span class="n">level</span><span class="p">,</span><span class="n">actions</span><span class="o">=</span><span class="n">actions</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">MessageBox</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="n">level</span><span class="p">,</span> <span class="n">actions</span><span class="o">=</span><span class="n">actions</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">align</span> <span class="o">==</span> <span class="s1">&#39;--&#39;</span><span class="p">:</span>
         <span class="n">w</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">modal</span><span class="p">:</span>
@@ -218,34 +218,34 @@
         <span class="k">return</span> <span class="kc">None</span></div>
 
 
-<div class="viewcode-block" id="showInfo"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.showInfo">[docs]</a><span class="k">def</span> <span class="nf">showInfo</span><span class="p">(</span><span class="n">text</span><span class="p">,</span><span class="n">actions</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;OK&#39;</span><span class="p">],</span><span class="n">modal</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<div class="viewcode-block" id="showInfo"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.showInfo">[docs]</a><span class="k">def</span> <span class="nf">showInfo</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">actions</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;OK&#39;</span><span class="p">],</span> <span class="n">modal</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Show an informational message and wait for user acknowledgement.&quot;&quot;&quot;</span>
     <span class="k">return</span> <span class="n">showMessage</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">actions</span><span class="p">,</span> <span class="s1">&#39;info&#39;</span><span class="p">,</span> <span class="n">modal</span><span class="p">)</span></div>
 
-<div class="viewcode-block" id="warning"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.warning">[docs]</a><span class="k">def</span> <span class="nf">warning</span><span class="p">(</span><span class="n">text</span><span class="p">,</span><span class="n">actions</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;OK&#39;</span><span class="p">]):</span>
+<div class="viewcode-block" id="warning"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.warning">[docs]</a><span class="k">def</span> <span class="nf">warning</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">actions</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;OK&#39;</span><span class="p">]):</span>
     <span class="sd">&quot;&quot;&quot;Show a warning message and wait for user acknowledgement.&quot;&quot;&quot;</span>
     <span class="k">return</span> <span class="n">showMessage</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">actions</span><span class="p">,</span> <span class="s1">&#39;warning&#39;</span><span class="p">)</span></div>
 
-<div class="viewcode-block" id="error"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.error">[docs]</a><span class="k">def</span> <span class="nf">error</span><span class="p">(</span><span class="n">text</span><span class="p">,</span><span class="n">actions</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;OK&#39;</span><span class="p">]):</span>
+<div class="viewcode-block" id="error"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.error">[docs]</a><span class="k">def</span> <span class="nf">error</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">actions</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;OK&#39;</span><span class="p">]):</span>
     <span class="sd">&quot;&quot;&quot;Show an error message and wait for user acknowledgement.&quot;&quot;&quot;</span>
     <span class="k">return</span> <span class="n">showMessage</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">actions</span><span class="p">,</span> <span class="s1">&#39;error&#39;</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="ask"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.ask">[docs]</a><span class="k">def</span> <span class="nf">ask</span><span class="p">(</span><span class="n">question</span><span class="p">,</span><span class="n">choices</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+<div class="viewcode-block" id="ask"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.ask">[docs]</a><span class="k">def</span> <span class="nf">ask</span><span class="p">(</span><span class="n">question</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Ask a question and present possible answers.</span>
 
 <span class="sd">    Return answer if accepted or default if rejected.</span>
 <span class="sd">    The remaining arguments are passed to the InputDialog getResult method.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="n">showMessage</span><span class="p">(</span><span class="n">question</span><span class="p">,</span><span class="n">choices</span><span class="p">,</span><span class="s1">&#39;question&#39;</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">showMessage</span><span class="p">(</span><span class="n">question</span><span class="p">,</span> <span class="n">choices</span><span class="p">,</span> <span class="s1">&#39;question&#39;</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="ack"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.ack">[docs]</a><span class="k">def</span> <span class="nf">ack</span><span class="p">(</span><span class="n">question</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+<div class="viewcode-block" id="ack"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.ack">[docs]</a><span class="k">def</span> <span class="nf">ack</span><span class="p">(</span><span class="n">question</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Show a Yes/No question and return True/False depending on answer.&quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="n">ask</span><span class="p">(</span><span class="n">question</span><span class="p">,[</span><span class="s1">&#39;Yes&#39;</span><span class="p">,</span> <span class="s1">&#39;No&#39;</span><span class="p">],</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span> <span class="o">==</span> <span class="s1">&#39;Yes&#39;</span></div>
+    <span class="k">return</span> <span class="n">ask</span><span class="p">(</span><span class="n">question</span><span class="p">,</span> <span class="p">[</span><span class="s1">&#39;Yes&#39;</span><span class="p">,</span> <span class="s1">&#39;No&#39;</span><span class="p">],</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span> <span class="o">==</span> <span class="s1">&#39;Yes&#39;</span></div>
 
 
-<div class="viewcode-block" id="showText"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.showText">[docs]</a><span class="k">def</span> <span class="nf">showText</span><span class="p">(</span><span class="n">text</span><span class="p">,</span><span class="n">itemtype</span><span class="o">=</span><span class="s1">&#39;text&#39;</span><span class="p">,</span><span class="n">actions</span><span class="o">=</span><span class="p">[(</span><span class="s1">&#39;OK&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)],</span><span class="n">modal</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">mono</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="showText"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.showText">[docs]</a><span class="k">def</span> <span class="nf">showText</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">itemtype</span><span class="o">=</span><span class="s1">&#39;text&#39;</span><span class="p">,</span> <span class="n">actions</span><span class="o">=</span><span class="p">[(</span><span class="s1">&#39;OK&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)],</span> <span class="n">modal</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">mono</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Display a text in a dialog window.</span>
 
 <span class="sd">    Creates a dialog window displaying some text. The dialog can be modal</span>
@@ -291,7 +291,7 @@
         <span class="k">return</span> <span class="n">w</span></div>
 
 
-<div class="viewcode-block" id="showFile"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.showFile">[docs]</a><span class="k">def</span> <span class="nf">showFile</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span><span class="n">mono</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+<div class="viewcode-block" id="showFile"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.showFile">[docs]</a><span class="k">def</span> <span class="nf">showFile</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">mono</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Display a text file.</span>
 
 <span class="sd">    This will use the :func:`showText()` function to display a text read</span>
@@ -303,11 +303,11 @@
         <span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">)</span>
     <span class="k">except</span> <span class="ne">IOError</span><span class="p">:</span>
         <span class="k">return</span>
-    <span class="n">showText</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">(),</span><span class="n">mono</span><span class="o">=</span><span class="n">mono</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+    <span class="n">showText</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">(),</span> <span class="n">mono</span><span class="o">=</span><span class="n">mono</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
     <span class="n">f</span><span class="o">.</span><span class="n">close</span><span class="p">()</span></div>
 
 
-<div class="viewcode-block" id="showDoc"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.showDoc">[docs]</a><span class="k">def</span> <span class="nf">showDoc</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">rst</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">modal</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="showDoc"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.showDoc">[docs]</a><span class="k">def</span> <span class="nf">showDoc</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">rst</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">modal</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Show the docstring of an object.</span>
 
 <span class="sd">    Parameters:</span>
@@ -353,7 +353,7 @@
         <span class="c1"># probably when runall?</span>
         <span class="c1">#</span>
         <span class="k">try</span><span class="p">:</span>
-            <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">doc_dialog</span><span class="o">.</span><span class="n">updateData</span><span class="p">({</span><span class="s1">&#39;text&#39;</span><span class="p">:</span><span class="n">text</span><span class="p">})</span>
+            <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">doc_dialog</span><span class="o">.</span><span class="n">updateData</span><span class="p">({</span><span class="s1">&#39;text&#39;</span><span class="p">:</span> <span class="n">text</span><span class="p">})</span>
             <span class="c1"># pf.GUI.doc_dialog.show()</span>
             <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">doc_dialog</span><span class="o">.</span><span class="n">raise_</span><span class="p">()</span>
             <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">doc_dialog</span><span class="o">.</span><span class="n">update</span><span class="p">()</span>
@@ -362,7 +362,7 @@
             <span class="k">pass</span></div>
 
 
-<div class="viewcode-block" id="editFile"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.editFile">[docs]</a><span class="k">def</span> <span class="nf">editFile</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span><span class="n">exist</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="editFile"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.editFile">[docs]</a><span class="k">def</span> <span class="nf">editFile</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">exist</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Load a file into the editor.</span>
 
 <span class="sd">    Parameters:</span>
@@ -383,7 +383,7 @@
         <span class="n">fn</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">exist</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">fn</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
             <span class="k">return</span>
-        <span class="n">utils</span><span class="o">.</span><span class="n">system</span><span class="p">(</span><span class="s1">&#39;</span><span class="si">%s</span><span class="s1"> </span><span class="si">%s</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;editor&#39;</span><span class="p">],</span> <span class="n">fn</span><span class="p">),</span><span class="n">wait</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">utils</span><span class="o">.</span><span class="n">system</span><span class="p">(</span><span class="s1">&#39;</span><span class="si">%s</span><span class="s1"> </span><span class="si">%s</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;editor&#39;</span><span class="p">],</span> <span class="n">fn</span><span class="p">),</span> <span class="n">wait</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">warning</span><span class="p">(</span><span class="s1">&#39;No known editor was found or configured&#39;</span><span class="p">)</span></div>
 
@@ -392,7 +392,7 @@
 <span class="n">_dialog_widget</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="n">_dialog_result</span> <span class="o">=</span> <span class="kc">None</span>
 
-<div class="viewcode-block" id="askItems"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.askItems">[docs]</a><span class="k">def</span> <span class="nf">askItems</span><span class="p">(</span><span class="n">items</span><span class="p">,</span><span class="n">timeout</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+<div class="viewcode-block" id="askItems"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.askItems">[docs]</a><span class="k">def</span> <span class="nf">askItems</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Ask the value of some items to the user.</span>
 
 <span class="sd">    Create an interactive widget to let the user set the value of some items.</span>
@@ -421,7 +421,7 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">global</span> <span class="n">_dialog_widget</span><span class="p">,</span> <span class="n">_dialog_result</span>
 
-    <span class="n">w</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">InputDialog</span><span class="p">(</span><span class="n">items</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">InputDialog</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
 
     <span class="n">_dialog_widget</span> <span class="o">=</span> <span class="n">w</span>
     <span class="n">_dialog_result</span> <span class="o">=</span> <span class="kc">None</span>
@@ -453,7 +453,7 @@
     <span class="k">return</span> <span class="n">_dialog_result</span> <span class="o">==</span> <span class="n">widgets</span><span class="o">.</span><span class="n">TIMEOUT</span></div>
 
 
-<div class="viewcode-block" id="askFile"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.askFile">[docs]</a><span class="k">def</span> <span class="nf">askFile</span><span class="p">(</span><span class="n">cur</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="nb">filter</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">,</span><span class="n">exist</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">multi</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">compr</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">change</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">timeout</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">caption</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">sidebar</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+<div class="viewcode-block" id="askFile"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.askFile">[docs]</a><span class="k">def</span> <span class="nf">askFile</span><span class="p">(</span><span class="n">cur</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">,</span> <span class="n">exist</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">multi</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">compr</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">change</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">caption</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">sidebar</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Ask for one or more files using a customized file dialog.</span>
 
 <span class="sd">    This is like :func:`askFileName` but returns a Dict with the full</span>
@@ -479,13 +479,13 @@
         <span class="n">fn</span> <span class="o">=</span> <span class="n">cur</span><span class="o">.</span><span class="n">name</span>
         <span class="n">cur</span> <span class="o">=</span> <span class="n">cur</span><span class="o">.</span><span class="n">parent</span>
     <span class="k">if</span> <span class="nb">filter</span> <span class="o">==</span> <span class="s1">&#39;pgf&#39;</span><span class="p">:</span>
-        <span class="n">w</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">GeometryFileDialog</span><span class="p">(</span><span class="n">cur</span><span class="p">,</span> <span class="nb">filter</span><span class="p">,</span> <span class="n">exist</span><span class="p">,</span> <span class="n">compr</span><span class="o">=</span><span class="n">compr</span><span class="p">,</span> <span class="n">caption</span><span class="o">=</span><span class="n">caption</span><span class="p">,</span><span class="n">sidebar</span><span class="o">=</span><span class="n">sidebar</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">GeometryFileDialog</span><span class="p">(</span><span class="n">cur</span><span class="p">,</span> <span class="nb">filter</span><span class="p">,</span> <span class="n">exist</span><span class="p">,</span> <span class="n">compr</span><span class="o">=</span><span class="n">compr</span><span class="p">,</span> <span class="n">caption</span><span class="o">=</span><span class="n">caption</span><span class="p">,</span> <span class="n">sidebar</span><span class="o">=</span><span class="n">sidebar</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">w</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">FileDialog</span><span class="p">(</span><span class="n">cur</span><span class="p">,</span> <span class="nb">filter</span><span class="p">,</span> <span class="n">exist</span><span class="p">,</span> <span class="n">multi</span><span class="o">=</span><span class="n">multi</span><span class="p">,</span> <span class="n">compr</span><span class="o">=</span><span class="n">compr</span><span class="p">,</span> <span class="n">caption</span><span class="o">=</span><span class="n">caption</span><span class="p">,</span> <span class="n">sidebar</span><span class="o">=</span><span class="n">sidebar</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">FileDialog</span><span class="p">(</span><span class="n">cur</span><span class="p">,</span> <span class="nb">filter</span><span class="p">,</span> <span class="n">exist</span><span class="p">,</span> <span class="n">multi</span><span class="o">=</span><span class="n">multi</span><span class="p">,</span> <span class="n">compr</span><span class="o">=</span><span class="n">compr</span><span class="p">,</span> <span class="n">caption</span><span class="o">=</span><span class="n">caption</span><span class="p">,</span> <span class="n">sidebar</span><span class="o">=</span><span class="n">sidebar</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">fn</span><span class="p">:</span>
         <span class="n">w</span><span class="o">.</span><span class="n">selectFile</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
-    <span class="n">res</span> <span class="o">=</span> <span class="n">w</span><span class="o">.</span><span class="n">getResults</span><span class="p">(</span><span class="n">timeout</span><span class="p">)</span> <span class="c1"># results dict</span>
-    <span class="n">_dialog_result</span> <span class="o">=</span> <span class="n">w</span><span class="o">.</span><span class="n">result</span><span class="p">()</span> <span class="c1"># Accepted, rejected or timeout</span>
+    <span class="n">res</span> <span class="o">=</span> <span class="n">w</span><span class="o">.</span><span class="n">getResults</span><span class="p">(</span><span class="n">timeout</span><span class="p">)</span>  <span class="c1"># results dict</span>
+    <span class="n">_dialog_result</span> <span class="o">=</span> <span class="n">w</span><span class="o">.</span><span class="n">result</span><span class="p">()</span>  <span class="c1"># Accepted, rejected or timeout</span>
     <span class="k">if</span> <span class="n">res</span><span class="p">:</span>
         <span class="n">fn</span> <span class="o">=</span> <span class="n">res</span><span class="o">.</span><span class="n">fn</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">exist</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">multi</span><span class="p">:</span>
@@ -508,7 +508,7 @@
     <span class="k">return</span> <span class="n">res</span></div>
 
 
-<div class="viewcode-block" id="askFilename"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.askFilename">[docs]</a><span class="k">def</span> <span class="nf">askFilename</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+<div class="viewcode-block" id="askFilename"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.askFilename">[docs]</a><span class="k">def</span> <span class="nf">askFilename</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Ask for a file name or multiple file names using a file dialog.</span>
 
 <span class="sd">    Parameters</span>
@@ -558,15 +558,15 @@
 <span class="sd">        The selected file Path(s) if the user accepted the dialog, or None</span>
 <span class="sd">        if the user canceled the dialog.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">res</span> <span class="o">=</span> <span class="n">askFile</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+    <span class="n">res</span> <span class="o">=</span> <span class="n">askFile</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">res</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">res</span><span class="o">.</span><span class="n">fn</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">return</span> <span class="kc">None</span></div>
 
 
-<div class="viewcode-block" id="askNewFilename"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.askNewFilename">[docs]</a><span class="k">def</span> <span class="nf">askNewFilename</span><span class="p">(</span><span class="n">cur</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="nb">filter</span><span class="o">=</span><span class="s2">&quot;All files (*.*)&quot;</span><span class="p">,</span><span class="n">compr</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-                   <span class="n">timeout</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">caption</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">sidebar</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+<div class="viewcode-block" id="askNewFilename"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.askNewFilename">[docs]</a><span class="k">def</span> <span class="nf">askNewFilename</span><span class="p">(</span><span class="n">cur</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="s2">&quot;All files (*.*)&quot;</span><span class="p">,</span> <span class="n">compr</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                   <span class="n">timeout</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">caption</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">sidebar</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Ask a single new filename.</span>
 
 <span class="sd">    This is a convenience function for calling askFilename with the</span>
@@ -574,10 +574,10 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">return</span> <span class="n">askFilename</span><span class="p">(</span><span class="n">cur</span><span class="o">=</span><span class="n">cur</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="nb">filter</span><span class="p">,</span> <span class="n">exist</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">multi</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
                        <span class="n">compr</span><span class="o">=</span><span class="n">compr</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="n">timeout</span><span class="p">,</span> <span class="n">caption</span><span class="o">=</span><span class="n">caption</span><span class="p">,</span>
-                       <span class="n">sidebar</span><span class="o">=</span><span class="n">sidebar</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span></div>
+                       <span class="n">sidebar</span><span class="o">=</span><span class="n">sidebar</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="askDirname"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.askDirname">[docs]</a><span class="k">def</span> <span class="nf">askDirname</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">change</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">byfile</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">caption</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="askDirname"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.askDirname">[docs]</a><span class="k">def</span> <span class="nf">askDirname</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">change</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">byfile</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">caption</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Interactively select a directory and change the current workdir.</span>
 
 <span class="sd">    The user is asked to select a directory through the standard file</span>
@@ -596,7 +596,7 @@
         <span class="n">dirmode</span> <span class="o">=</span> <span class="s1">&#39;auto&#39;</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">dirmode</span> <span class="o">=</span> <span class="kc">True</span>
-    <span class="n">fn</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">FileDialog</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s1">&#39;*&#39;</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="n">dirmode</span><span class="p">,</span><span class="n">caption</span><span class="o">=</span><span class="n">caption</span><span class="p">)</span><span class="o">.</span><span class="n">getFilename</span><span class="p">()</span>
+    <span class="n">fn</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">FileDialog</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s1">&#39;*&#39;</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="n">dirmode</span><span class="p">,</span> <span class="n">caption</span><span class="o">=</span><span class="n">caption</span><span class="p">)</span><span class="o">.</span><span class="n">getFilename</span><span class="p">()</span>
     <span class="k">if</span> <span class="n">fn</span><span class="p">:</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">fn</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
             <span class="n">fn</span> <span class="o">=</span> <span class="n">fn</span><span class="o">.</span><span class="n">parent</span>
@@ -607,7 +607,7 @@
     <span class="k">return</span> <span class="n">fn</span></div>
 
 
-<span class="k">def</span> <span class="nf">askImageFile</span><span class="p">(</span><span class="n">fn</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">compr</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="k">def</span> <span class="nf">askImageFile</span><span class="p">(</span><span class="n">fn</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">compr</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">fn</span><span class="p">:</span>
         <span class="n">fn</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;pyformexdir&#39;</span><span class="p">]</span>
     <span class="k">return</span> <span class="n">askFilename</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;img&#39;</span><span class="p">,</span> <span class="s1">&#39;all&#39;</span><span class="p">],</span> <span class="n">multi</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">exist</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -633,7 +633,7 @@
 <span class="n">logfile</span> <span class="o">=</span> <span class="kc">None</span>     <span class="c1"># the log file</span>
 
 
-<div class="viewcode-block" id="printMessage"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.printMessage">[docs]</a><span class="k">def</span> <span class="nf">printMessage</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+<div class="viewcode-block" id="printMessage"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.printMessage">[docs]</a><span class="k">def</span> <span class="nf">printMessage</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Print a message on the message board.</span>
 
 <span class="sd">    Parameters:</span>
@@ -647,7 +647,7 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="n">logfile</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">logfile</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="o">+</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
-    <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">board</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">s</span><span class="p">),</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">board</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">update</span><span class="p">()</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">app</span><span class="o">.</span><span class="n">processEvents</span><span class="p">()</span></div>
 
@@ -731,7 +731,7 @@
 <span class="c1"># is left in the pause,</span>
 <span class="c1"># maybe also with buttons to repeat, pause indefinitely, ...</span>
 <span class="c1">#</span>
-<div class="viewcode-block" id="pause"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.pause">[docs]</a><span class="k">def</span> <span class="nf">pause</span><span class="p">(</span><span class="n">timeout</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">msg</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="pause"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.pause">[docs]</a><span class="k">def</span> <span class="nf">pause</span><span class="p">(</span><span class="n">timeout</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">msg</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Pause the execution until an external event occurs or timeout.</span>
 
 <span class="sd">    When the pause statement is executed, execution of the pyformex script</span>
@@ -766,7 +766,7 @@
     <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">drawlock</span><span class="o">.</span><span class="n">release</span><span class="p">()</span></div>
 
 
-<div class="viewcode-block" id="sleep"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.sleep">[docs]</a><span class="k">def</span> <span class="nf">sleep</span><span class="p">(</span><span class="n">duration</span><span class="p">,</span><span class="n">granularity</span><span class="o">=</span><span class="mf">0.01</span><span class="p">):</span>
+<div class="viewcode-block" id="sleep"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.sleep">[docs]</a><span class="k">def</span> <span class="nf">sleep</span><span class="p">(</span><span class="n">duration</span><span class="p">,</span> <span class="n">granularity</span><span class="o">=</span><span class="mf">0.01</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Hold execution for some duration</span>
 
 <span class="sd">    This holds the execution of the thread where the function is</span>
@@ -777,7 +777,7 @@
     <span class="n">R</span><span class="o">.</span><span class="n">start</span><span class="p">()</span></div>
 
 
-<div class="viewcode-block" id="do_after"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.do_after">[docs]</a><span class="k">def</span> <span class="nf">do_after</span><span class="p">(</span><span class="n">sec</span><span class="p">,</span><span class="n">func</span><span class="p">):</span>
+<div class="viewcode-block" id="do_after"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.do_after">[docs]</a><span class="k">def</span> <span class="nf">do_after</span><span class="p">(</span><span class="n">sec</span><span class="p">,</span> <span class="n">func</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Call a function in another thread after a specified elapsed time.</span>
 
 <span class="sd">    Parameters</span>
@@ -792,7 +792,7 @@
     <span class="kn">import</span> <span class="nn">threading</span>
     <span class="n">t</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Timer</span><span class="p">(</span><span class="n">sec</span><span class="p">,</span> <span class="n">func</span><span class="p">)</span>
     <span class="n">t</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
-    <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Started timer for </span><span class="si">%s</span><span class="s2">: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">sec</span><span class="p">,</span><span class="n">func</span><span class="p">))</span></div>
+    <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Started timer for </span><span class="si">%s</span><span class="s2">: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">sec</span><span class="p">,</span> <span class="n">func</span><span class="p">))</span></div>
 
 
 <span class="c1">########################## print information ################################</span>
@@ -899,14 +899,14 @@
 
 <span class="k">def</span> <span class="nf">saveCamera</span><span class="p">(</span><span class="n">fn</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="k">if</span> <span class="n">fn</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">fn</span> <span class="o">=</span> <span class="n">askNewFilename</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;workdir&#39;</span><span class="p">],</span><span class="s1">&#39;all&#39;</span><span class="p">)</span>
+        <span class="n">fn</span> <span class="o">=</span> <span class="n">askNewFilename</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;workdir&#39;</span><span class="p">],</span> <span class="s1">&#39;all&#39;</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">fn</span><span class="p">:</span>
         <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Saved Camera Settings to &#39;</span><span class="si">%s</span><span class="s2">&#39;&quot;</span> <span class="o">%</span> <span class="n">fn</span><span class="p">)</span>
 
 <span class="k">def</span> <span class="nf">loadCamera</span><span class="p">(</span><span class="n">fn</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="k">if</span> <span class="n">fn</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">fn</span> <span class="o">=</span> <span class="n">askFilename</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;workdir&#39;</span><span class="p">],</span><span class="s1">&#39;all&#39;</span><span class="p">)</span>
+        <span class="n">fn</span> <span class="o">=</span> <span class="n">askFilename</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;workdir&#39;</span><span class="p">],</span> <span class="s1">&#39;all&#39;</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">fn</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Loading Camera Settings from &#39;</span><span class="si">%s</span><span class="s2">&#39;&quot;</span> <span class="o">%</span> <span class="n">fn</span><span class="p">)</span>
         <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
@@ -967,11 +967,11 @@
 <span class="sd">    the center of camera rotations.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">focus</span> <span class="o">=</span> <span class="n">point</span>
-    <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">setArea</span><span class="p">(</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="kc">True</span><span class="p">,</span><span class="n">center</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">setArea</span><span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">update</span><span class="p">()</span></div>
 
 
-<div class="viewcode-block" id="flyAlong"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.flyAlong">[docs]</a><span class="k">def</span> <span class="nf">flyAlong</span><span class="p">(</span><span class="n">path</span><span class="p">,</span><span class="n">upvector</span><span class="o">=</span><span class="p">[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">],</span><span class="n">sleeptime</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="flyAlong"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.flyAlong">[docs]</a><span class="k">def</span> <span class="nf">flyAlong</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">upvector</span><span class="o">=</span><span class="p">[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">],</span> <span class="n">sleeptime</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Fly through the current scene along the specified path.</span>
 
 <span class="sd">    - `path`: a plex-2 or plex-3 Formex (or convertibel to such Formex)</span>
@@ -1046,7 +1046,7 @@
     <span class="sd">&quot;&quot;&quot;Return the number of viewports.&quot;&quot;&quot;</span>
     <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">viewports</span><span class="o">.</span><span class="n">all</span><span class="p">)</span></div>
 
-<div class="viewcode-block" id="layout"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.layout">[docs]</a><span class="k">def</span> <span class="nf">layout</span><span class="p">(</span><span class="n">nvps</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">ncols</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">nrows</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">pos</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">rstretch</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">cstretch</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="layout"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.layout">[docs]</a><span class="k">def</span> <span class="nf">layout</span><span class="p">(</span><span class="n">nvps</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ncols</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">nrows</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">pos</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">rstretch</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cstretch</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Set the viewports layout.&quot;&quot;&quot;</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">viewports</span><span class="o">.</span><span class="n">changeLayout</span><span class="p">(</span><span class="n">nvps</span><span class="p">,</span> <span class="n">ncols</span><span class="p">,</span> <span class="n">nrows</span><span class="p">,</span> <span class="n">pos</span><span class="p">,</span> <span class="n">rstretch</span><span class="p">,</span> <span class="n">cstretch</span><span class="p">)</span>
     <span class="n">viewport</span><span class="p">()</span></div>
@@ -1098,7 +1098,7 @@
     <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">update</span><span class="p">()</span></div>
 
 
-<div class="viewcode-block" id="pick"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.pick">[docs]</a><span class="k">def</span> <span class="nf">pick</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;actor&#39;</span><span class="p">,</span><span class="nb">filter</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">oneshot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">func</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">pickable</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">prompt</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">_rect</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="pick"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.pick">[docs]</a><span class="k">def</span> <span class="nf">pick</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;actor&#39;</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">oneshot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">func</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">pickable</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">prompt</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">_rect</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Enter interactive picking mode and return selection.</span>
 
 <span class="sd">    See :func:`canvas.Canvas.pick` for more details.</span>
@@ -1151,9 +1151,9 @@
 <span class="sd">        the returned Collection is always empty.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s1">&#39;prop&#39;</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">pickProps</span><span class="p">(</span><span class="nb">filter</span><span class="p">,</span><span class="n">oneshot</span><span class="p">,</span><span class="n">func</span><span class="p">,</span><span class="n">pickable</span><span class="p">,</span><span class="n">prompt</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">pickProps</span><span class="p">(</span><span class="nb">filter</span><span class="p">,</span> <span class="n">oneshot</span><span class="p">,</span> <span class="n">func</span><span class="p">,</span> <span class="n">pickable</span><span class="p">,</span> <span class="n">prompt</span><span class="p">)</span>
 
-    <span class="n">subsel_values</span> <span class="o">=</span> <span class="p">{</span> <span class="s1">&#39;any&#39;</span><span class="p">:</span> <span class="s1">&#39;any vertex&#39;</span><span class="p">,</span> <span class="s1">&#39;all&#39;</span><span class="p">:</span> <span class="s1">&#39;all vertices&#39;</span> <span class="p">}</span>
+    <span class="n">subsel_values</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;any&#39;</span><span class="p">:</span> <span class="s1">&#39;any vertex&#39;</span><span class="p">,</span> <span class="s1">&#39;all&#39;</span><span class="p">:</span> <span class="s1">&#39;all vertices&#39;</span><span class="p">}</span>
 
     <span class="k">def</span> <span class="nf">_set_selection_filter</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Set the selection filter mode</span>
@@ -1190,7 +1190,7 @@
     <span class="k">if</span> <span class="nb">filter</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">filter</span> <span class="ow">in</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">selection_filters</span><span class="p">:</span>
         <span class="n">filter_combo</span><span class="o">.</span><span class="n">setValue</span><span class="p">(</span><span class="nb">filter</span><span class="p">)</span>
 
-    <span class="k">if</span> <span class="n">mode</span> <span class="ow">in</span> <span class="p">[</span> <span class="s1">&#39;actor&#39;</span><span class="p">,</span> <span class="s1">&#39;element&#39;</span><span class="p">,</span> <span class="s1">&#39;face&#39;</span><span class="p">,</span> <span class="s1">&#39;edge&#39;</span> <span class="p">]:</span>
+    <span class="k">if</span> <span class="n">mode</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;actor&#39;</span><span class="p">,</span> <span class="s1">&#39;element&#39;</span><span class="p">,</span> <span class="s1">&#39;face&#39;</span><span class="p">,</span> <span class="s1">&#39;edge&#39;</span><span class="p">]:</span>
         <span class="n">txt</span> <span class="o">=</span> <span class="n">subsel_values</span><span class="p">[</span><span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">pick_mode_subsel</span><span class="p">]</span>
         <span class="c1">#subsel_button = widgets.ButtonBox(&#39;Pick by &#39;, [(txt, _toggle_subsel_mode), ])</span>
         <span class="n">subsel_button</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">InputCombo</span><span class="p">(</span><span class="s1">&#39;Pick by &#39;</span><span class="p">,</span> <span class="n">txt</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">subsel_values</span><span class="o">.</span><span class="n">values</span><span class="p">()),</span> <span class="n">onselect</span><span class="o">=</span><span class="n">_set_subsel_mode</span><span class="p">)</span>
@@ -1201,7 +1201,7 @@
         <span class="n">func</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">highlight_funcs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">mode</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">prompt</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">prompt</span> <span class="o">=</span> <span class="s2">&quot;Pick: Mode </span><span class="si">%s</span><span class="s2">; Filter </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">mode</span><span class="p">,</span><span class="nb">filter</span><span class="p">)</span>
+        <span class="n">prompt</span> <span class="o">=</span> <span class="s2">&quot;Pick: Mode </span><span class="si">%s</span><span class="s2">; Filter </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">mode</span><span class="p">,</span> <span class="nb">filter</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">prompt</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="n">prompt</span><span class="p">)</span>
 
@@ -1223,21 +1223,21 @@
 
 
 <span class="c1"># These are undocumented, and deprecated: use pick() instead</span>
-<span class="k">def</span> <span class="nf">pickActors</span><span class="p">(</span><span class="nb">filter</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">oneshot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">func</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="k">def</span> <span class="nf">pickActors</span><span class="p">(</span><span class="nb">filter</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">oneshot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">func</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="k">return</span> <span class="n">pick</span><span class="p">(</span><span class="s1">&#39;actor&#39;</span><span class="p">,</span> <span class="nb">filter</span><span class="p">,</span> <span class="n">oneshot</span><span class="p">,</span> <span class="n">func</span><span class="p">)</span>
 
-<span class="k">def</span> <span class="nf">pickElements</span><span class="p">(</span><span class="nb">filter</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">oneshot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">func</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="k">def</span> <span class="nf">pickElements</span><span class="p">(</span><span class="nb">filter</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">oneshot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">func</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="k">return</span> <span class="n">pick</span><span class="p">(</span><span class="s1">&#39;element&#39;</span><span class="p">,</span> <span class="nb">filter</span><span class="p">,</span> <span class="n">oneshot</span><span class="p">,</span> <span class="n">func</span><span class="p">)</span>
 
-<span class="k">def</span> <span class="nf">pickPoints</span><span class="p">(</span><span class="nb">filter</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">oneshot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">func</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="k">def</span> <span class="nf">pickPoints</span><span class="p">(</span><span class="nb">filter</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">oneshot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">func</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="k">return</span> <span class="n">pick</span><span class="p">(</span><span class="s1">&#39;point&#39;</span><span class="p">,</span> <span class="nb">filter</span><span class="p">,</span> <span class="n">oneshot</span><span class="p">,</span> <span class="n">func</span><span class="p">)</span>
 
-<span class="k">def</span> <span class="nf">pickEdges</span><span class="p">(</span><span class="nb">filter</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">oneshot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">func</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="k">def</span> <span class="nf">pickEdges</span><span class="p">(</span><span class="nb">filter</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">oneshot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">func</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="k">return</span> <span class="n">pick</span><span class="p">(</span><span class="s1">&#39;edge&#39;</span><span class="p">,</span> <span class="nb">filter</span><span class="p">,</span> <span class="n">oneshot</span><span class="p">,</span> <span class="n">func</span><span class="p">)</span>
 
 
 <span class="c1"># This could probably be moved into the canvas picking functions</span>
-<div class="viewcode-block" id="pickProps"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.pickProps">[docs]</a><span class="k">def</span> <span class="nf">pickProps</span><span class="p">(</span><span class="nb">filter</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">oneshot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">func</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">pickable</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">prompt</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="pickProps"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.pickProps">[docs]</a><span class="k">def</span> <span class="nf">pickProps</span><span class="p">(</span><span class="nb">filter</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">oneshot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">func</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">pickable</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">prompt</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Pick property numbers</span>
 
 <span class="sd">    This is like pick(&#39;element&#39;), but returns the (unique) property numbers</span>
@@ -1248,7 +1248,7 @@
         <span class="n">actor</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">actors</span><span class="p">[</span><span class="n">a</span><span class="p">]</span>
         <span class="nb">object</span> <span class="o">=</span> <span class="n">actor</span><span class="o">.</span><span class="n">object</span>
         <span class="n">elems</span> <span class="o">=</span> <span class="n">C</span><span class="p">[</span><span class="n">a</span><span class="p">]</span>
-        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="nb">object</span><span class="p">,</span><span class="s1">&#39;prop&#39;</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">object</span><span class="o">.</span><span class="n">prop</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="nb">object</span><span class="p">,</span> <span class="s1">&#39;prop&#39;</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">object</span><span class="o">.</span><span class="n">prop</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="c1"># Replace elem ids with unique props</span>
             <span class="n">C</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="nb">object</span><span class="o">.</span><span class="n">prop</span><span class="p">[</span><span class="n">elems</span><span class="p">])</span>
         <span class="k">else</span><span class="p">:</span>
@@ -1271,7 +1271,7 @@
 <span class="sd">    This enters interactive point picking mode and</span>
 <span class="sd">    sets the focus to the center of the picked points.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">K</span> <span class="o">=</span> <span class="n">pick</span><span class="p">(</span><span class="s1">&#39;point&#39;</span><span class="p">,</span><span class="n">oneshot</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">K</span> <span class="o">=</span> <span class="n">pick</span><span class="p">(</span><span class="s1">&#39;point&#39;</span><span class="p">,</span> <span class="n">oneshot</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="n">removeHighlight</span><span class="p">()</span>
     <span class="k">if</span> <span class="n">K</span><span class="p">:</span>
         <span class="n">X</span> <span class="o">=</span> <span class="p">[]</span>
@@ -1295,7 +1295,7 @@
         <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">edit_drawing</span><span class="p">(</span><span class="n">s</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="drawLinesInter"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.drawLinesInter">[docs]</a><span class="k">def</span> <span class="nf">drawLinesInter</span><span class="p">(</span><span class="n">mode</span> <span class="o">=</span><span class="s1">&#39;line&#39;</span><span class="p">,</span><span class="n">single</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">func</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="drawLinesInter"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.drawLinesInter">[docs]</a><span class="k">def</span> <span class="nf">drawLinesInter</span><span class="p">(</span><span class="n">mode</span> <span class="o">=</span><span class="s1">&#39;line&#39;</span><span class="p">,</span> <span class="n">single</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">func</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Enter interactive drawing mode and return the line drawing.</span>
 
 <span class="sd">    See viewport.py for more details.</span>
@@ -1335,7 +1335,7 @@
         <span class="n">decorate</span><span class="p">(</span><span class="n">LineDrawing</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="exportWebGL"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.exportWebGL">[docs]</a><span class="k">def</span> <span class="nf">exportWebGL</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span><span class="n">createdby</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+<div class="viewcode-block" id="exportWebGL"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.exportWebGL">[docs]</a><span class="k">def</span> <span class="nf">exportWebGL</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">createdby</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Export the current scene to WebGL.</span>
 
 <span class="sd">    Parameters:</span>
@@ -1357,9 +1357,9 @@
     <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Exporting current scene to </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">fn</span><span class="p">)</span>
     <span class="n">curdir</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span>
     <span class="k">with</span> <span class="n">busyCursor</span><span class="p">():</span>
-        <span class="n">chdir</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span><span class="n">create</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">chdir</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">create</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="n">name</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">projectName</span><span class="p">(</span><span class="n">fn</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
-        <span class="n">W</span> <span class="o">=</span> <span class="n">WebGL</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+        <span class="n">W</span> <span class="o">=</span> <span class="n">WebGL</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
         <span class="n">W</span><span class="o">.</span><span class="n">addScene</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
         <span class="n">fn</span> <span class="o">=</span> <span class="n">W</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="n">createdby</span><span class="o">=</span><span class="n">createdby</span><span class="p">)</span>
     <span class="n">chdir</span><span class="p">(</span><span class="n">curdir</span><span class="p">)</span>
@@ -1368,7 +1368,7 @@
 
 <span class="n">the_multiWebGL</span> <span class="o">=</span> <span class="kc">None</span>
 
-<div class="viewcode-block" id="multiWebGL"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.multiWebGL">[docs]</a><span class="k">def</span> <span class="nf">multiWebGL</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">fn</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">title</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">description</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">keywords</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">author</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">createdby</span><span class="o">=</span><span class="mi">50</span><span class="p">):</span>
+<div class="viewcode-block" id="multiWebGL"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.multiWebGL">[docs]</a><span class="k">def</span> <span class="nf">multiWebGL</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">fn</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">keywords</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">author</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">createdby</span><span class="o">=</span><span class="mi">50</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Export the current scene to WebGL.</span>
 
 <span class="sd">    fn is the (relative or absolute) pathname of the .html and .js files to be</span>
@@ -1388,7 +1388,7 @@
                 <span class="n">the_multiWebGL</span><span class="o">.</span><span class="n">export</span><span class="p">()</span>
                 <span class="n">the_multiWebGL</span> <span class="o">=</span> <span class="kc">None</span>
 
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;OK&quot;</span><span class="p">,</span><span class="n">the_multiWebGL</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;OK&quot;</span><span class="p">,</span> <span class="n">the_multiWebGL</span><span class="p">)</span>
 
             <span class="k">if</span> <span class="n">fn</span><span class="o">.</span><span class="n">is_absolute</span><span class="p">():</span>
                 <span class="n">chdir</span><span class="p">(</span><span class="n">fn</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span>
@@ -1401,7 +1401,7 @@
                 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Exporting current scene to </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">the_multiWebGL</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
                 <span class="n">the_multiWebGL</span><span class="o">.</span><span class="n">addScene</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
 
-            <span class="k">elif</span> <span class="n">fn</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span> <span class="c1"># No name, and not just starting</span>
+            <span class="k">elif</span> <span class="n">fn</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>  <span class="c1"># No name, and not just starting</span>
                 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Finishing export of </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">the_multiWebGL</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
                 <span class="n">ret</span> <span class="o">=</span> <span class="n">the_multiWebGL</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="n">createdby</span><span class="o">=</span><span class="n">createdby</span><span class="p">)</span>
                 <span class="n">the_multiWebGL</span> <span class="o">=</span> <span class="kc">None</span>
@@ -1455,7 +1455,7 @@
 
 <span class="c1">############################## drawing functions ########################</span>
 
-<div class="viewcode-block" id="flatten"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.flatten">[docs]</a><span class="k">def</span> <span class="nf">flatten</span><span class="p">(</span><span class="n">objects</span><span class="p">,</span><span class="n">recurse</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<div class="viewcode-block" id="flatten"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.flatten">[docs]</a><span class="k">def</span> <span class="nf">flatten</span><span class="p">(</span><span class="n">objects</span><span class="p">,</span> <span class="n">recurse</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Flatten a list of objects.</span>
 
 <span class="sd">    Each item in the list should be either:</span>
@@ -1532,8 +1532,8 @@
 <span class="sd">    list of objects</span>
 <span class="sd">        The list of objects that can be drawn.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">r</span> <span class="o">=</span> <span class="p">[</span> <span class="n">drawn_as</span><span class="p">(</span><span class="n">o</span><span class="p">)</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">objects</span> <span class="p">]</span>
-    <span class="k">return</span> <span class="p">[</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">r</span> <span class="k">if</span> <span class="n">i</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="p">]</span></div>
+    <span class="n">r</span> <span class="o">=</span> <span class="p">[</span><span class="n">drawn_as</span><span class="p">(</span><span class="n">o</span><span class="p">)</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">objects</span><span class="p">]</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">r</span> <span class="k">if</span> <span class="n">i</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">]</span></div>
 
 
 <span class="c1"># Accepted keyword parameters for draw</span>
@@ -1612,6 +1612,7 @@
 <span class="sd">        an &#39;exploded&#39; view).</span>
 <span class="sd">    shrink_factor: float</span>
 <span class="sd">        Overrides the default shrink_factor for the current draw operation.</span>
+<span class="sd">        If provided, it forces ``shrink=True``.</span>
 <span class="sd">    wait: bool</span>
 <span class="sd">        If True (initial default), the draw action activates</span>
 <span class="sd">        a locking mechanism for the next draw action, which will only be</span>
@@ -1736,18 +1737,24 @@
     <span class="k">if</span> <span class="n">clear</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">kargs</span><span class="p">[</span><span class="s1">&#39;clear_&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">clear</span>
 
-    <span class="n">draw_options</span> <span class="o">=</span> <span class="p">[</span> <span class="s1">&#39;view&#39;</span><span class="p">,</span> <span class="s1">&#39;bbox&#39;</span><span class="p">,</span> <span class="s1">&#39;clear_&#39;</span><span class="p">,</span><span class="s1">&#39;shrink&#39;</span><span class="p">,</span> <span class="s1">&#39;shrink_factor&#39;</span><span class="p">,</span>
-                     <span class="s1">&#39;allviews&#39;</span> <span class="s1">&#39;wait&#39;</span><span class="p">,</span><span class="s1">&#39;silent&#39;</span><span class="p">,</span> <span class="s1">&#39;single&#39;</span><span class="p">,</span> <span class="p">]</span>
+    <span class="n">draw_options</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;view&#39;</span><span class="p">,</span> <span class="s1">&#39;bbox&#39;</span><span class="p">,</span> <span class="s1">&#39;clear_&#39;</span><span class="p">,</span> <span class="s1">&#39;shrink&#39;</span><span class="p">,</span> <span class="s1">&#39;shrink_factor&#39;</span><span class="p">,</span>
+                     <span class="s1">&#39;wait&#39;</span><span class="p">,</span> <span class="s1">&#39;silent&#39;</span><span class="p">,</span> <span class="s1">&#39;single&#39;</span><span class="p">,</span> <span class="p">]</span>
+
+    <span class="c1"># handle the shrink special case: bool or float</span>
+    <span class="k">if</span> <span class="s1">&#39;shrink&#39;</span> <span class="ow">in</span> <span class="n">kargs</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">at</span><span class="o">.</span><span class="n">isFloat</span><span class="p">(</span><span class="n">kargs</span><span class="p">[</span><span class="s1">&#39;shrink&#39;</span><span class="p">]):</span>
+            <span class="n">kargs</span><span class="p">[</span><span class="s1">&#39;shrink_factor&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">kargs</span><span class="p">[</span><span class="s1">&#39;shrink&#39;</span><span class="p">]</span>
+            <span class="n">kargs</span><span class="p">[</span><span class="s1">&#39;shrink&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
 
     <span class="c1"># Get default drawing options and overwrite with specified values</span>
     <span class="n">opts</span> <span class="o">=</span> <span class="n">Attributes</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">drawoptions</span><span class="p">)</span>
-    <span class="n">opts</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">utils</span><span class="o">.</span><span class="n">selectDict</span><span class="p">(</span><span class="n">kargs</span><span class="p">,</span><span class="n">draw_options</span><span class="p">,</span><span class="n">remove</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+    <span class="n">opts</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">utils</span><span class="o">.</span><span class="n">selectDict</span><span class="p">(</span><span class="n">kargs</span><span class="p">,</span> <span class="n">draw_options</span><span class="p">,</span> <span class="n">remove</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
 
     <span class="c1"># First try as a single drawable object</span>
     <span class="n">FL</span> <span class="o">=</span> <span class="n">drawn_as</span><span class="p">(</span><span class="n">F</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">FL</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="c1"># For simplicity of the code, put the object always in a list</span>
-        <span class="n">FL</span> <span class="o">=</span> <span class="p">[</span> <span class="n">FL</span> <span class="p">]</span>
+        <span class="n">FL</span> <span class="o">=</span> <span class="p">[</span><span class="n">FL</span><span class="p">]</span>
         <span class="n">single</span> <span class="o">=</span> <span class="kc">True</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="c1"># First flatten the input (force list</span>
@@ -1765,7 +1772,7 @@
 
     <span class="c1"># Shrink the objects if requested</span>
     <span class="k">if</span> <span class="n">opts</span><span class="o">.</span><span class="n">shrink</span><span class="p">:</span>
-        <span class="n">FL</span> <span class="o">=</span> <span class="p">[</span> <span class="n">_shrink</span><span class="p">(</span><span class="n">Fi</span><span class="p">,</span> <span class="n">opts</span><span class="o">.</span><span class="n">shrink_factor</span><span class="p">)</span> <span class="k">for</span> <span class="n">Fi</span> <span class="ow">in</span> <span class="n">FL</span> <span class="p">]</span>
+        <span class="n">FL</span> <span class="o">=</span> <span class="p">[</span><span class="n">_shrink</span><span class="p">(</span><span class="n">Fi</span><span class="p">,</span> <span class="n">opts</span><span class="o">.</span><span class="n">shrink_factor</span><span class="p">)</span> <span class="k">for</span> <span class="n">Fi</span> <span class="ow">in</span> <span class="n">FL</span><span class="p">]</span>
 
     <span class="c1">## # Execute the drawlock wait before doing first canvas change</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">drawlock</span><span class="o">.</span><span class="n">wait</span><span class="p">()</span>
@@ -1773,7 +1780,7 @@
     <span class="k">if</span> <span class="n">opts</span><span class="o">.</span><span class="n">clear_</span><span class="p">:</span>
         <span class="n">clear_canvas</span><span class="p">()</span>
 
-    <span class="k">if</span> <span class="n">opts</span><span class="o">.</span><span class="n">view</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;last&#39;</span><span class="p">,</span> <span class="s1">&#39;cur&#39;</span><span class="p">]:</span>
+    <span class="k">if</span> <span class="n">opts</span><span class="o">.</span><span class="n">view</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;last&#39;</span><span class="p">,</span> <span class="s1">&#39;cur&#39;</span><span class="p">]:</span>
         <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;SETTING VIEW to </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">opts</span><span class="o">.</span><span class="n">view</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">DRAW</span><span class="p">)</span>
         <span class="n">setView</span><span class="p">(</span><span class="n">opts</span><span class="o">.</span><span class="n">view</span><span class="p">)</span>
 
@@ -1817,7 +1824,7 @@
             <span class="k">if</span> <span class="n">view</span> <span class="o">==</span> <span class="s1">&#39;last&#39;</span><span class="p">:</span>
                 <span class="n">view</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">drawoptions</span><span class="p">[</span><span class="s1">&#39;view&#39;</span><span class="p">]</span>
             <span class="c1"># bbox can be an ndarray, for which &#39;==&#39; would fail</span>
-            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">bbox</span><span class="p">,</span><span class="nb">str</span><span class="p">):</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">bbox</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
                 <span class="k">if</span> <span class="n">bbox</span> <span class="o">==</span> <span class="s1">&#39;auto&#39;</span><span class="p">:</span>
                     <span class="n">bbox</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">scene</span><span class="o">.</span><span class="n">bbox</span>
                 <span class="k">elif</span> <span class="n">bbox</span> <span class="o">==</span> <span class="s1">&#39;last&#39;</span><span class="p">:</span>
@@ -1853,7 +1860,7 @@
     <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">update</span><span class="p">()</span>
 
 
-<div class="viewcode-block" id="setDrawOptions"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.setDrawOptions">[docs]</a><span class="k">def</span> <span class="nf">setDrawOptions</span><span class="p">(</span><span class="n">kargs0</span><span class="o">=</span><span class="p">{},</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+<div class="viewcode-block" id="setDrawOptions"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.setDrawOptions">[docs]</a><span class="k">def</span> <span class="nf">setDrawOptions</span><span class="p">(</span><span class="n">kargs0</span><span class="o">=</span><span class="p">{},</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Set default values for the draw options.</span>
 
 <span class="sd">    Draw options are a set of options that hold default values for the</span>
@@ -1892,14 +1899,41 @@
     <span class="n">wireframe</span><span class="p">()</span>
 
 
-<div class="viewcode-block" id="shrink"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.shrink">[docs]</a><span class="k">def</span> <span class="nf">shrink</span><span class="p">(</span><span class="n">onoff</span><span class="p">,</span><span class="n">factor</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Set shrinking on or off, and optionally set shrink factor&quot;&quot;&quot;</span>
-    <span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;shrink&#39;</span><span class="p">:</span><span class="nb">bool</span><span class="p">(</span><span class="n">onoff</span><span class="p">)}</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="n">data</span><span class="p">[</span><span class="s1">&#39;shrink_factor&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">factor</span><span class="p">)</span>
-    <span class="k">except</span><span class="p">:</span>
-        <span class="k">pass</span>
-    <span class="n">setDrawOptions</span><span class="p">(</span><span class="n">data</span><span class="p">)</span></div>
+<div class="viewcode-block" id="setShrink"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.setShrink">[docs]</a><span class="k">def</span> <span class="nf">setShrink</span><span class="p">(</span><span class="n">shrink</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">factor</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Set shrink mode on or off, and optionally the shrink factor.</span>
+
+<span class="sd">    In shrink mode, all elements are drawn shrinked around their</span>
+<span class="sd">    centroid. This results in an exploded view showing individual</span>
+<span class="sd">    elements and permitting look through the inter-element gaps to</span>
+<span class="sd">    what is behind.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    shrink: float | bool | None</span>
+<span class="sd">        If a float, switches shrink mode on and sets the shrink factor to the</span>
+<span class="sd">        provided value. If True, switches on shrink mode with the current</span>
+<span class="sd">        shrink factor (pf.canvas.drawoptions[&#39;shrink_factor&#39;]).</span>
+<span class="sd">        If False, switches off shrink mode.</span>
+<span class="sd">    factor: float, optional, *deprecated*</span>
+<span class="sd">        If provided, sets the default shrink factor to this value.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    Useful values for the shrink factor are in the range 0.0 to 1.0.</span>
+<span class="sd">    The initial value is 0.8.</span>
+<span class="sd">    The current shrink status and factor are stored in pf.canvas.drawoptions.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">factor</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">&quot;The use of the &#39;factor&#39; argument in setShrink is deprecated.&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">at</span><span class="o">.</span><span class="n">isFloat</span><span class="p">(</span><span class="n">shrink</span><span class="p">):</span>
+        <span class="n">factor</span> <span class="o">=</span> <span class="n">shrink</span>
+        <span class="n">shrink</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">elif</span> <span class="n">shrink</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">shrink</span> <span class="o">=</span> <span class="ow">not</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">drawoptions</span><span class="p">[</span><span class="s1">&#39;shrink&#39;</span><span class="p">]</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;shrink&#39;</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">shrink</span><span class="p">)}</span>
+    <span class="k">if</span> <span class="n">factor</span><span class="p">:</span>
+        <span class="n">d</span><span class="p">[</span><span class="s1">&#39;shrink_factor&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">factor</span><span class="p">)</span>
+    <span class="n">setDrawOptions</span><span class="p">(</span><span class="n">d</span><span class="p">)</span></div>
 
 
 <span class="k">def</span> <span class="nf">_shrink</span><span class="p">(</span><span class="n">F</span><span class="p">,</span> <span class="n">factor</span><span class="p">):</span>
@@ -1913,7 +1947,7 @@
     <span class="k">return</span> <span class="n">F</span><span class="o">.</span><span class="n">shrink</span><span class="p">(</span><span class="n">factor</span><span class="p">)</span>
 
 
-<div class="viewcode-block" id="drawVectors"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.drawVectors">[docs]</a><span class="k">def</span> <span class="nf">drawVectors</span><span class="p">(</span><span class="n">P</span><span class="p">,</span><span class="n">v</span><span class="p">,</span><span class="n">size</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">nolight</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="o">**</span><span class="n">drawOptions</span><span class="p">):</span>
+<div class="viewcode-block" id="drawVectors"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.drawVectors">[docs]</a><span class="k">def</span> <span class="nf">drawVectors</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">nolight</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="o">**</span><span class="n">drawOptions</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Draw a set of vectors.</span>
 
 <span class="sd">    If size is None, draws the vectors v at the points P.</span>
@@ -1927,16 +1961,16 @@
         <span class="n">Q</span> <span class="o">=</span> <span class="n">P</span> <span class="o">+</span> <span class="n">v</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">Q</span> <span class="o">=</span> <span class="n">P</span> <span class="o">+</span> <span class="n">size</span><span class="o">*</span><span class="n">at</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">draw</span><span class="p">(</span><span class="n">connect</span><span class="p">([</span><span class="n">P</span><span class="p">,</span> <span class="n">Q</span><span class="p">]),</span><span class="n">nolight</span><span class="o">=</span><span class="n">nolight</span><span class="p">,</span><span class="o">**</span><span class="n">drawOptions</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">draw</span><span class="p">(</span><span class="n">connect</span><span class="p">([</span><span class="n">P</span><span class="p">,</span> <span class="n">Q</span><span class="p">]),</span> <span class="n">nolight</span><span class="o">=</span><span class="n">nolight</span><span class="p">,</span> <span class="o">**</span><span class="n">drawOptions</span><span class="p">)</span></div>
 
 
-<span class="k">def</span> <span class="nf">drawPlane</span><span class="p">(</span><span class="n">P</span><span class="p">,</span><span class="n">N</span><span class="p">,</span><span class="n">size</span><span class="p">,</span><span class="o">**</span><span class="n">drawOptions</span><span class="p">):</span>
+<span class="k">def</span> <span class="nf">drawPlane</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">N</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="o">**</span><span class="n">drawOptions</span><span class="p">):</span>
     <span class="kn">from</span> <span class="nn">pyformex.plugins.tools</span> <span class="k">import</span> <span class="n">Plane</span>
     <span class="n">p</span> <span class="o">=</span> <span class="n">Plane</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">N</span><span class="p">,</span> <span class="n">size</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">draw</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">bbox</span><span class="o">=</span><span class="s1">&#39;last&#39;</span><span class="p">,</span><span class="o">**</span><span class="n">drawOptions</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">draw</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">bbox</span><span class="o">=</span><span class="s1">&#39;last&#39;</span><span class="p">,</span> <span class="o">**</span><span class="n">drawOptions</span><span class="p">)</span>
 
 
-<div class="viewcode-block" id="drawMarks"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.drawMarks">[docs]</a><span class="k">def</span> <span class="nf">drawMarks</span><span class="p">(</span><span class="n">X</span><span class="p">,</span><span class="n">M</span><span class="p">,</span><span class="n">color</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">,</span><span class="n">prefix</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span><span class="n">ontop</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+<div class="viewcode-block" id="drawMarks"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.drawMarks">[docs]</a><span class="k">def</span> <span class="nf">drawMarks</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">M</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">ontop</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Draw a list of marks at points X.</span>
 
 <span class="sd">    Parameters:</span>
@@ -1961,13 +1995,13 @@
     <span class="k">return</span> <span class="n">A</span></div>
 
 
-<div class="viewcode-block" id="drawFreeEdges"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.drawFreeEdges">[docs]</a><span class="k">def</span> <span class="nf">drawFreeEdges</span><span class="p">(</span><span class="n">M</span><span class="p">,</span><span class="n">color</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">):</span>
+<div class="viewcode-block" id="drawFreeEdges"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.drawFreeEdges">[docs]</a><span class="k">def</span> <span class="nf">drawFreeEdges</span><span class="p">(</span><span class="n">M</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Draw the feature edges of a Mesh&quot;&quot;&quot;</span>
     <span class="n">B</span> <span class="o">=</span> <span class="n">M</span><span class="o">.</span><span class="n">getFreeEdgesMesh</span><span class="p">()</span>
     <span class="k">return</span> <span class="n">draw</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">nolight</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="drawNumbers"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.drawNumbers">[docs]</a><span class="k">def</span> <span class="nf">drawNumbers</span><span class="p">(</span><span class="n">G</span><span class="p">,</span><span class="n">numbers</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">color</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">,</span><span class="n">trl</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">offset</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">prefix</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span><span class="n">ontop</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+<div class="viewcode-block" id="drawNumbers"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.drawNumbers">[docs]</a><span class="k">def</span> <span class="nf">drawNumbers</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">numbers</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">,</span> <span class="n">trl</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">ontop</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Draw numbers on all elements of a Geometry G.</span>
 
 <span class="sd">    Parameters:</span>
@@ -1998,10 +2032,10 @@
     <span class="n">X</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">numbers</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">numbers</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
-    <span class="k">return</span> <span class="n">drawMarks</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">numbers</span><span class="o">+</span><span class="n">offset</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="n">prefix</span><span class="p">,</span> <span class="n">ontop</span><span class="o">=</span><span class="n">ontop</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">drawMarks</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">numbers</span><span class="o">+</span><span class="n">offset</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="n">prefix</span><span class="p">,</span> <span class="n">ontop</span><span class="o">=</span><span class="n">ontop</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="drawPropNumbers"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.drawPropNumbers">[docs]</a><span class="k">def</span> <span class="nf">drawPropNumbers</span><span class="p">(</span><span class="n">F</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+<div class="viewcode-block" id="drawPropNumbers"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.drawPropNumbers">[docs]</a><span class="k">def</span> <span class="nf">drawPropNumbers</span><span class="p">(</span><span class="n">F</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Draw property numbers on all elements of F.</span>
 
 <span class="sd">    This calls drawNumbers to draw the property numbers on the elements.</span>
@@ -2012,10 +2046,10 @@
         <span class="n">nrs</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">nelems</span><span class="p">(),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">Int</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">nrs</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">prop</span>
-    <span class="n">drawNumbers</span><span class="p">(</span><span class="n">F</span><span class="p">,</span><span class="n">nrs</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span></div>
+    <span class="n">drawNumbers</span><span class="p">(</span><span class="n">F</span><span class="p">,</span> <span class="n">nrs</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="drawVertexNumbers"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.drawVertexNumbers">[docs]</a><span class="k">def</span> <span class="nf">drawVertexNumbers</span><span class="p">(</span><span class="n">F</span><span class="p">,</span><span class="n">color</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">,</span><span class="n">trl</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">ontop</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="drawVertexNumbers"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.drawVertexNumbers">[docs]</a><span class="k">def</span> <span class="nf">drawVertexNumbers</span><span class="p">(</span><span class="n">F</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">,</span> <span class="n">trl</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ontop</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Draw (local) numbers on all vertices of F.</span>
 
 <span class="sd">    Normally, the numbers are drawn at the location of the vertices.</span>
@@ -2029,7 +2063,7 @@
     <span class="k">return</span> <span class="n">drawMarks</span><span class="p">(</span><span class="n">FC</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">resize</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">]),</span> <span class="p">(</span><span class="n">FC</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])),</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">ontop</span><span class="o">=</span><span class="n">ontop</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="drawBbox"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.drawBbox">[docs]</a><span class="k">def</span> <span class="nf">drawBbox</span><span class="p">(</span><span class="n">F</span><span class="p">,</span><span class="n">color</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+<div class="viewcode-block" id="drawBbox"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.drawBbox">[docs]</a><span class="k">def</span> <span class="nf">drawBbox</span><span class="p">(</span><span class="n">F</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Draw the bounding box of the geometric object F.</span>
 
 <span class="sd">    F is any object that has a `bbox` method.</span>
@@ -2040,7 +2074,8 @@
     <span class="k">return</span> <span class="n">A</span></div>
 
 
-<div class="viewcode-block" id="drawText"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.drawText">[docs]</a><span class="k">def</span> <span class="nf">drawText</span><span class="p">(</span><span class="n">text</span><span class="p">,</span><span class="n">pos</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+<div class="viewcode-block" id="drawText"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.drawText">[docs]</a><span class="nd">@utils</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;warn_drawText&quot;</span><span class="p">)</span>
+<span class="k">def</span> <span class="nf">drawText</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">pos</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Show a text at position pos.</span>
 
 <span class="sd">    Draws a text at a given position. The position can be either a 2D</span>
@@ -2058,7 +2093,6 @@
 <span class="sd">    - any other parameters are passed to :class:`opengl.textext.Text`.</span>
 
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">utils</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">&quot;warn_drawText&quot;</span><span class="p">)</span>
     <span class="n">A</span> <span class="o">=</span> <span class="n">actors</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">pos</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
     <span class="n">drawActor</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">A</span></div>
@@ -2067,14 +2101,14 @@
 
 
 <span class="c1"># This function should be completed</span>
-<div class="viewcode-block" id="drawViewportAxes3D"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.drawViewportAxes3D">[docs]</a><span class="k">def</span> <span class="nf">drawViewportAxes3D</span><span class="p">(</span><span class="n">pos</span><span class="p">,</span><span class="n">color</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="drawViewportAxes3D"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.drawViewportAxes3D">[docs]</a><span class="k">def</span> <span class="nf">drawViewportAxes3D</span><span class="p">(</span><span class="n">pos</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Draw two viewport axes at a 3D position.&quot;&quot;&quot;</span>
-    <span class="n">A</span> <span class="o">=</span> <span class="n">actors</span><span class="o">.</span><span class="n">Mark</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span><span class="mi">200</span><span class="p">,</span><span class="mi">0</span><span class="p">),</span><span class="n">image</span><span class="p">,</span><span class="n">size</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span><span class="n">color</span><span class="o">=</span><span class="n">colors</span><span class="o">.</span><span class="n">red</span><span class="p">)</span>
+    <span class="n">A</span> <span class="o">=</span> <span class="n">actors</span><span class="o">.</span><span class="n">Mark</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">image</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">colors</span><span class="o">.</span><span class="n">red</span><span class="p">)</span>
     <span class="n">drawActor</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">A</span></div>
 
 
-<div class="viewcode-block" id="drawAxes"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.drawAxes">[docs]</a><span class="k">def</span> <span class="nf">drawAxes</span><span class="p">(</span><span class="n">cs</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+<div class="viewcode-block" id="drawAxes"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.drawAxes">[docs]</a><span class="k">def</span> <span class="nf">drawAxes</span><span class="p">(</span><span class="n">cs</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Draw the axes of a coordinate system.</span>
 
 <span class="sd">    Parameters:</span>
@@ -2092,11 +2126,11 @@
     <span class="k">if</span> <span class="n">cs</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">cs</span> <span class="o">=</span> <span class="n">CoordSys</span><span class="p">()</span>
 
-    <span class="n">A</span> <span class="o">=</span> <span class="n">draw</span><span class="p">(</span><span class="n">Axes</span><span class="p">(</span><span class="n">cs</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">))</span>
+    <span class="n">A</span> <span class="o">=</span> <span class="n">draw</span><span class="p">(</span><span class="n">Axes</span><span class="p">(</span><span class="n">cs</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">))</span>
     <span class="k">return</span> <span class="n">A</span></div>
 
 
-<div class="viewcode-block" id="drawPrincipal"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.drawPrincipal">[docs]</a><span class="k">def</span> <span class="nf">drawPrincipal</span><span class="p">(</span><span class="n">F</span><span class="p">,</span><span class="n">weight</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+<div class="viewcode-block" id="drawPrincipal"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.drawPrincipal">[docs]</a><span class="k">def</span> <span class="nf">drawPrincipal</span><span class="p">(</span><span class="n">F</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Draw the principal axes of the geometric object F.</span>
 
 <span class="sd">    F is Coords or Geometry.</span>
@@ -2104,10 +2138,10 @@
 <span class="sd">    of F. It should have the same length as `F.coords`.</span>
 <span class="sd">    Other parameter are drawing attributes passed to :func:`drawAxes`.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="n">drawAxes</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">principalCS</span><span class="p">(</span><span class="n">weight</span><span class="p">),</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">drawAxes</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">principalCS</span><span class="p">(</span><span class="n">weight</span><span class="p">),</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="drawImage3D"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.drawImage3D">[docs]</a><span class="k">def</span> <span class="nf">drawImage3D</span><span class="p">(</span><span class="n">image</span><span class="p">,</span><span class="n">nx</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">ny</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">pixel</span><span class="o">=</span><span class="s1">&#39;dot&#39;</span><span class="p">):</span>
+<div class="viewcode-block" id="drawImage3D"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.drawImage3D">[docs]</a><span class="k">def</span> <span class="nf">drawImage3D</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">nx</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">ny</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">pixel</span><span class="o">=</span><span class="s1">&#39;dot&#39;</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Draw an image as a colored Formex</span>
 
 <span class="sd">    Draws a raster image as a colored Formex. While there are other and</span>
@@ -2138,10 +2172,10 @@
     <span class="k">with</span> <span class="n">busyCursor</span><span class="p">():</span>
         <span class="c1"># Create the colors</span>
         <span class="c1">#print(&quot;TYPE %s&quot; % type(image))</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">image</span><span class="p">,</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
             <span class="c1"># undocumented feature: allow direct draw of 2d array</span>
             <span class="n">color</span> <span class="o">=</span> <span class="n">GLcolorA</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>
-            <span class="n">nx</span><span class="p">,</span><span class="n">ny</span> <span class="o">=</span> <span class="n">color</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span>
+            <span class="n">nx</span><span class="p">,</span> <span class="n">ny</span> <span class="o">=</span> <span class="n">color</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span>
             <span class="n">colortable</span> <span class="o">=</span> <span class="kc">None</span>
             <span class="nb">print</span><span class="p">(</span><span class="n">color</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
@@ -2158,14 +2192,14 @@
         <span class="k">else</span><span class="p">:</span>
             <span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;1:0&#39;</span><span class="p">)</span>
         <span class="n">F</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">replicm</span><span class="p">((</span><span class="n">nx</span><span class="p">,</span> <span class="n">ny</span><span class="p">))</span><span class="o">.</span><span class="n">centered</span><span class="p">()</span>
-        <span class="n">F</span><span class="o">.</span><span class="n">_imageshape_</span> <span class="o">=</span> <span class="p">(</span><span class="n">nx</span><span class="p">,</span><span class="n">ny</span><span class="p">)</span>
+        <span class="n">F</span><span class="o">.</span><span class="n">_imageshape_</span> <span class="o">=</span> <span class="p">(</span><span class="n">nx</span><span class="p">,</span> <span class="n">ny</span><span class="p">)</span>
 
         <span class="c1"># Draw the grid using the image colors</span>
         <span class="n">FA</span> <span class="o">=</span> <span class="n">draw</span><span class="p">(</span><span class="n">F</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">colormap</span><span class="o">=</span><span class="n">colortable</span><span class="p">,</span> <span class="n">nolight</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">FA</span></div>
 
 
-<div class="viewcode-block" id="drawImage"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.drawImage">[docs]</a><span class="k">def</span> <span class="nf">drawImage</span><span class="p">(</span><span class="n">image</span><span class="p">,</span><span class="n">w</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">h</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">x</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span><span class="n">y</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span><span class="n">color</span><span class="o">=</span><span class="n">colors</span><span class="o">.</span><span class="n">white</span><span class="p">,</span><span class="n">ontop</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="drawImage"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.drawImage">[docs]</a><span class="k">def</span> <span class="nf">drawImage</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">w</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">x</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">y</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">colors</span><span class="o">.</span><span class="n">white</span><span class="p">,</span> <span class="n">ontop</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Draws an image as a viewport decoration.</span>
 
 <span class="sd">    Parameters:</span>
@@ -2206,7 +2240,7 @@
     <span class="k">return</span> <span class="n">R</span></div>
 
 
-<div class="viewcode-block" id="drawField"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.drawField">[docs]</a><span class="k">def</span> <span class="nf">drawField</span><span class="p">(</span><span class="n">fld</span><span class="p">,</span><span class="n">comp</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">scale</span><span class="o">=</span><span class="s1">&#39;RAINBOW&#39;</span><span class="p">,</span><span class="n">symmetric_scale</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">cvalues</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+<div class="viewcode-block" id="drawField"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.drawField">[docs]</a><span class="k">def</span> <span class="nf">drawField</span><span class="p">(</span><span class="n">fld</span><span class="p">,</span> <span class="n">comp</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="s1">&#39;RAINBOW&#39;</span><span class="p">,</span> <span class="n">symmetric_scale</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">cvalues</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Draw intensity of a scalar field over a Mesh.</span>
 
 <span class="sd">    Parameters:</span>
@@ -2254,7 +2288,7 @@
 
     <span class="n">scalev</span> <span class="o">=</span> <span class="p">[</span><span class="n">vmin</span><span class="p">,</span> <span class="n">vmid</span><span class="p">,</span> <span class="n">vmax</span><span class="p">]</span>
     <span class="k">if</span> <span class="nb">max</span><span class="p">(</span><span class="n">scalev</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
-        <span class="n">logv</span> <span class="o">=</span> <span class="p">[</span> <span class="nb">abs</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">scalev</span> <span class="k">if</span> <span class="n">a</span> <span class="o">!=</span> <span class="mf">0.0</span> <span class="p">]</span>
+        <span class="n">logv</span> <span class="o">=</span> <span class="p">[</span><span class="nb">abs</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">scalev</span> <span class="k">if</span> <span class="n">a</span> <span class="o">!=</span> <span class="mf">0.0</span><span class="p">]</span>
         <span class="n">logs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">logv</span><span class="p">)</span>
         <span class="n">logma</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">logs</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
     <span class="k">else</span><span class="p">:</span>
@@ -2262,7 +2296,7 @@
         <span class="n">logma</span> <span class="o">=</span> <span class="mi">0</span>
 
     <span class="k">if</span> <span class="n">logma</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="n">multiplier</span> <span class="o">=</span> <span class="mi">3</span> <span class="o">*</span> <span class="p">((</span><span class="mi">2</span> <span class="o">-</span> <span class="n">logma</span><span class="p">)</span> <span class="o">//</span> <span class="mi">3</span> <span class="p">)</span>
+        <span class="n">multiplier</span> <span class="o">=</span> <span class="mi">3</span> <span class="o">*</span> <span class="p">((</span><span class="mi">2</span> <span class="o">-</span> <span class="n">logma</span><span class="p">)</span> <span class="o">//</span> <span class="mi">3</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">multiplier</span> <span class="o">=</span> <span class="mi">0</span>
 
@@ -2271,7 +2305,7 @@
     <span class="n">cval</span> <span class="o">=</span> <span class="n">cval</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="o">+</span><span class="p">(</span><span class="mi">3</span><span class="p">,))</span>
     <span class="n">CLA</span> <span class="o">=</span> <span class="n">ColorLegend</span><span class="p">(</span><span class="n">CS</span><span class="p">,</span> <span class="mi">256</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="n">multiplier</span><span class="p">)</span>
     <span class="n">drawActor</span><span class="p">(</span><span class="n">CLA</span><span class="p">)</span>
-    <span class="n">decorate</span><span class="p">(</span><span class="n">drawText</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">{}</span><span class="s2"> (1.e</span><span class="si">{}</span><span class="s2">)&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">fld</span><span class="o">.</span><span class="n">fldname</span><span class="p">,</span><span class="o">-</span><span class="n">multiplier</span><span class="p">),(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">250</span><span class="p">),</span><span class="n">size</span><span class="o">=</span><span class="mi">18</span><span class="p">,</span><span class="n">color</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">))</span>
+    <span class="n">decorate</span><span class="p">(</span><span class="n">drawText</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">{}</span><span class="s2"> (1.e</span><span class="si">{}</span><span class="s2">)&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">fld</span><span class="o">.</span><span class="n">fldname</span><span class="p">,</span> <span class="o">-</span><span class="n">multiplier</span><span class="p">),</span> <span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">250</span><span class="p">),</span> <span class="n">size</span><span class="o">=</span><span class="mi">18</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">))</span>
     <span class="k">if</span> <span class="n">fld</span><span class="o">.</span><span class="n">fldtype</span> <span class="o">==</span> <span class="s1">&#39;node&#39;</span><span class="p">:</span>
         <span class="n">draw</span><span class="p">(</span><span class="n">fld</span><span class="o">.</span><span class="n">geometry</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">cval</span><span class="p">[</span><span class="n">fld</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">elems</span><span class="p">],</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
@@ -2307,16 +2341,16 @@
 
 
 <span class="c1"># TODO: merge with view??</span>
-<span class="k">def</span> <span class="nf">viewAngles</span><span class="p">(</span><span class="n">long</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span><span class="n">lat</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span><span class="n">twist</span><span class="o">=</span><span class="mf">0.</span><span class="p">):</span>
+<span class="k">def</span> <span class="nf">viewAngles</span><span class="p">(</span><span class="n">long</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span> <span class="n">lat</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span> <span class="n">twist</span><span class="o">=</span><span class="mf">0.</span><span class="p">):</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">drawlock</span><span class="o">.</span><span class="n">wait</span><span class="p">()</span>
     <span class="n">orient</span> <span class="o">=</span> <span class="n">views</span><span class="o">.</span><span class="n">getOrientation</span><span class="p">()</span>
-    <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">setCamera</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span><span class="n">angles</span><span class="o">=</span><span class="p">(</span><span class="n">long</span><span class="p">,</span><span class="n">lat</span><span class="p">,</span><span class="n">twist</span><span class="p">),</span><span class="n">orient</span><span class="o">=</span><span class="n">orient</span><span class="p">)</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">setCamera</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">angles</span><span class="o">=</span><span class="p">(</span><span class="n">long</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">twist</span><span class="p">),</span> <span class="n">orient</span><span class="o">=</span><span class="n">orient</span><span class="p">)</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">update</span><span class="p">()</span>
     <span class="k">if</span> <span class="n">wait</span><span class="p">:</span>
         <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">drawlock</span><span class="o">.</span><span class="n">lock</span><span class="p">()</span>
 
 
-<div class="viewcode-block" id="view"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.view">[docs]</a><span class="k">def</span> <span class="nf">view</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="n">wait</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<div class="viewcode-block" id="view"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.view">[docs]</a><span class="k">def</span> <span class="nf">view</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">wait</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Show a named view, either a builtin or a user defined.</span>
 
 <span class="sd">    This shows the current scene from another viewing angle.</span>
@@ -2340,19 +2374,19 @@
         <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">drawlock</span><span class="o">.</span><span class="n">lock</span><span class="p">()</span></div>
 
 
-<div class="viewcode-block" id="createView"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.createView">[docs]</a><span class="k">def</span> <span class="nf">createView</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="n">angles</span><span class="p">,</span><span class="n">addtogui</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="createView"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.createView">[docs]</a><span class="k">def</span> <span class="nf">createView</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">angles</span><span class="p">,</span> <span class="n">addtogui</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Create a new named view (or redefine an old).</span>
 
 <span class="sd">    The angles are (longitude, latitude, twist).</span>
 <span class="sd">    The named view is global to all viewports.</span>
 <span class="sd">    If addtogui is True, a view button to set this view is added to the GUI.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">views</span><span class="o">.</span><span class="n">setAngles</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="n">angles</span><span class="p">)</span>
+    <span class="n">views</span><span class="o">.</span><span class="n">setAngles</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">angles</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">addtogui</span><span class="p">:</span>
         <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">createView</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">angles</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="setView"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.setView">[docs]</a><span class="k">def</span> <span class="nf">setView</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="n">angles</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="setView"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.setView">[docs]</a><span class="k">def</span> <span class="nf">setView</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">angles</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Set the default view for future drawing operations.</span>
 
 <span class="sd">    If no angles are specified, the name should be an existing view, or</span>
@@ -2362,10 +2396,10 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="n">name</span> <span class="o">!=</span> <span class="s1">&#39;last&#39;</span> <span class="ow">and</span> <span class="n">angles</span><span class="p">:</span>
         <span class="n">createView</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">angles</span><span class="p">)</span>
-    <span class="n">setDrawOptions</span><span class="p">({</span><span class="s1">&#39;view&#39;</span><span class="p">:</span><span class="n">name</span><span class="p">})</span></div>
+    <span class="n">setDrawOptions</span><span class="p">({</span><span class="s1">&#39;view&#39;</span><span class="p">:</span> <span class="n">name</span><span class="p">})</span></div>
 
 
-<span class="k">def</span> <span class="nf">saveView</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="n">addtogui</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="k">def</span> <span class="nf">saveView</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">addtogui</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">saveView</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
 
 
@@ -2388,7 +2422,7 @@
 <span class="c1">#########################################################################</span>
 <span class="c1">## decorations ##</span>
 
-<div class="viewcode-block" id="setTriade"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.setTriade">[docs]</a><span class="k">def</span> <span class="nf">setTriade</span><span class="p">(</span><span class="n">on</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">pos</span><span class="o">=</span><span class="s1">&#39;lb&#39;</span><span class="p">,</span><span class="n">siz</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span><span class="n">triade</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="setTriade"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.setTriade">[docs]</a><span class="k">def</span> <span class="nf">setTriade</span><span class="p">(</span><span class="n">on</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">pos</span><span class="o">=</span><span class="s1">&#39;lb&#39;</span><span class="p">,</span> <span class="n">siz</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">triade</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Toggle the display of the global axes on or off.</span>
 
 <span class="sd">    This is a convenient feature to display the global axes</span>
@@ -2432,14 +2466,14 @@
             <span class="n">triade</span> <span class="o">=</span> <span class="n">candy</span><span class="o">.</span><span class="n">Axes</span><span class="p">(</span><span class="n">reverse</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
         <span class="k">elif</span> <span class="n">triade</span> <span class="o">==</span> <span class="s1">&#39;man&#39;</span><span class="p">:</span>
             <span class="n">triade</span> <span class="o">=</span> <span class="n">Formex</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;datadir&#39;</span><span class="p">]</span> <span class="o">/</span> <span class="s1">&#39;man.pgf&#39;</span><span class="p">)</span>
-        <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">setTriade</span><span class="p">(</span><span class="n">pos</span><span class="p">,</span><span class="n">siz</span><span class="p">,</span><span class="n">triade</span><span class="p">)</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">setTriade</span><span class="p">(</span><span class="n">pos</span><span class="p">,</span> <span class="n">siz</span><span class="p">,</span> <span class="n">triade</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">removeTriade</span><span class="p">()</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">update</span><span class="p">()</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">app</span><span class="o">.</span><span class="n">processEvents</span><span class="p">()</span></div>
 
 
-<div class="viewcode-block" id="setGrid"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.setGrid">[docs]</a><span class="k">def</span> <span class="nf">setGrid</span><span class="p">(</span><span class="n">on</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">d</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">s</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+<div class="viewcode-block" id="setGrid"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.setGrid">[docs]</a><span class="k">def</span> <span class="nf">setGrid</span><span class="p">(</span><span class="n">on</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">d</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Toggle the display of the canvas grid on or off.</span>
 
 <span class="sd">    Parameters</span>
@@ -2476,15 +2510,15 @@
         <span class="n">on</span> <span class="o">=</span> <span class="ow">not</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">hasGrid</span><span class="p">()</span>
     <span class="k">if</span> <span class="n">on</span><span class="p">:</span>
         <span class="c1"># show grid</span>
-        <span class="n">w</span><span class="p">,</span><span class="n">h</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">width</span><span class="p">(),</span><span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">height</span><span class="p">()</span>
+        <span class="n">w</span><span class="p">,</span> <span class="n">h</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">width</span><span class="p">(),</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">height</span><span class="p">()</span>
         <span class="c1"># anchor point is at the center</span>
-        <span class="n">x</span><span class="p">,</span><span class="n">y</span> <span class="o">=</span> <span class="n">w</span><span class="o">//</span><span class="mi">2</span><span class="p">,</span><span class="n">h</span><span class="o">//</span><span class="mi">2</span>
+        <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">w</span><span class="o">//</span><span class="mi">2</span><span class="p">,</span> <span class="n">h</span><span class="o">//</span><span class="mi">2</span>
         <span class="k">if</span> <span class="n">s</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="c1"># Use full desktop size, and anchor at the lower left</span>
             <span class="n">g</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">app</span><span class="o">.</span><span class="n">desktop</span><span class="p">()</span><span class="o">.</span><span class="n">screenGeometry</span><span class="p">()</span>
-            <span class="n">w</span><span class="p">,</span><span class="n">h</span> <span class="o">=</span> <span class="n">g</span><span class="o">.</span><span class="n">width</span><span class="p">(),</span> <span class="n">g</span><span class="o">.</span><span class="n">height</span><span class="p">()</span>
-            <span class="n">x</span><span class="p">,</span><span class="n">y</span> <span class="o">=</span> <span class="n">w</span><span class="o">//</span><span class="mi">2</span><span class="p">,</span><span class="n">h</span><span class="o">//</span><span class="mi">2</span>
-            <span class="n">s</span> <span class="o">=</span> <span class="p">(</span><span class="n">w</span><span class="p">,</span><span class="n">h</span><span class="p">)</span>
+            <span class="n">w</span><span class="p">,</span> <span class="n">h</span> <span class="o">=</span> <span class="n">g</span><span class="o">.</span><span class="n">width</span><span class="p">(),</span> <span class="n">g</span><span class="o">.</span><span class="n">height</span><span class="p">()</span>
+            <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">w</span><span class="o">//</span><span class="mi">2</span><span class="p">,</span> <span class="n">h</span><span class="o">//</span><span class="mi">2</span>
+            <span class="n">s</span> <span class="o">=</span> <span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">h</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">d</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="c1"># reuse or default</span>
             <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">grid</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -2496,18 +2530,18 @@
         <span class="k">if</span> <span class="n">d</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="c1"># create grid</span>
             <span class="k">if</span> <span class="n">at</span><span class="o">.</span><span class="n">isInt</span><span class="p">(</span><span class="n">d</span><span class="p">):</span>
-                <span class="n">dx</span><span class="p">,</span><span class="n">dy</span> <span class="o">=</span> <span class="n">d</span><span class="p">,</span><span class="n">d</span>
+                <span class="n">dx</span><span class="p">,</span> <span class="n">dy</span> <span class="o">=</span> <span class="n">d</span><span class="p">,</span> <span class="n">d</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="n">dx</span><span class="p">,</span><span class="n">dy</span> <span class="o">=</span> <span class="n">d</span>
+                <span class="n">dx</span><span class="p">,</span> <span class="n">dy</span> <span class="o">=</span> <span class="n">d</span>
             <span class="k">if</span> <span class="n">at</span><span class="o">.</span><span class="n">isInt</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
-                <span class="n">sx</span><span class="p">,</span><span class="n">sy</span> <span class="o">=</span> <span class="n">s</span><span class="p">,</span><span class="n">s</span>
+                <span class="n">sx</span><span class="p">,</span> <span class="n">sy</span> <span class="o">=</span> <span class="n">s</span><span class="p">,</span> <span class="n">s</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="n">sx</span><span class="p">,</span><span class="n">sy</span> <span class="o">=</span> <span class="n">s</span>
-            <span class="n">nx</span><span class="p">,</span><span class="n">ny</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">sx</span><span class="p">)</span><span class="o">/</span><span class="n">dx</span><span class="o">/</span><span class="mi">2</span><span class="p">)),</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">sy</span><span class="p">)</span><span class="o">/</span><span class="n">dy</span><span class="o">/</span><span class="mi">2</span><span class="p">))</span>
-            <span class="n">x0</span><span class="p">,</span><span class="n">y0</span> <span class="o">=</span> <span class="n">x</span><span class="o">-</span><span class="n">nx</span><span class="o">*</span><span class="n">dx</span><span class="p">,</span> <span class="n">y</span><span class="o">-</span><span class="n">ny</span><span class="o">*</span><span class="n">dy</span>
-            <span class="n">x1</span><span class="p">,</span><span class="n">y1</span> <span class="o">=</span> <span class="n">x</span><span class="o">+</span><span class="n">nx</span><span class="o">*</span><span class="n">dx</span><span class="p">,</span> <span class="n">y</span><span class="o">+</span><span class="n">ny</span><span class="o">*</span><span class="n">dy</span>
-            <span class="nb">print</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span><span class="n">y0</span><span class="p">,</span><span class="n">x1</span><span class="p">,</span><span class="n">y1</span><span class="p">)</span>
-            <span class="n">grid</span> <span class="o">=</span> <span class="n">decors</span><span class="o">.</span><span class="n">Grid2D</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span><span class="n">y0</span><span class="p">,</span><span class="n">x1</span><span class="p">,</span><span class="n">y1</span><span class="p">,</span><span class="mi">2</span><span class="o">*</span><span class="n">nx</span><span class="p">,</span><span class="mi">2</span><span class="o">*</span><span class="n">ny</span><span class="p">,</span><span class="n">rendertype</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+                <span class="n">sx</span><span class="p">,</span> <span class="n">sy</span> <span class="o">=</span> <span class="n">s</span>
+            <span class="n">nx</span><span class="p">,</span> <span class="n">ny</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">sx</span><span class="p">)</span><span class="o">/</span><span class="n">dx</span><span class="o">/</span><span class="mi">2</span><span class="p">)),</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">sy</span><span class="p">)</span><span class="o">/</span><span class="n">dy</span><span class="o">/</span><span class="mi">2</span><span class="p">))</span>
+            <span class="n">x0</span><span class="p">,</span> <span class="n">y0</span> <span class="o">=</span> <span class="n">x</span><span class="o">-</span><span class="n">nx</span><span class="o">*</span><span class="n">dx</span><span class="p">,</span> <span class="n">y</span><span class="o">-</span><span class="n">ny</span><span class="o">*</span><span class="n">dy</span>
+            <span class="n">x1</span><span class="p">,</span> <span class="n">y1</span> <span class="o">=</span> <span class="n">x</span><span class="o">+</span><span class="n">nx</span><span class="o">*</span><span class="n">dx</span><span class="p">,</span> <span class="n">y</span><span class="o">+</span><span class="n">ny</span><span class="o">*</span><span class="n">dy</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">y0</span><span class="p">,</span> <span class="n">x1</span><span class="p">,</span> <span class="n">y1</span><span class="p">)</span>
+            <span class="n">grid</span> <span class="o">=</span> <span class="n">decors</span><span class="o">.</span><span class="n">Grid2D</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">y0</span><span class="p">,</span> <span class="n">x1</span><span class="p">,</span> <span class="n">y1</span><span class="p">,</span> <span class="mi">2</span><span class="o">*</span><span class="n">nx</span><span class="p">,</span> <span class="mi">2</span><span class="o">*</span><span class="n">ny</span><span class="p">,</span> <span class="n">rendertype</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
         <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">setGrid</span><span class="p">(</span><span class="n">grid</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="c1"># hide grid</span>
@@ -2534,7 +2568,7 @@
     <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">removeDecoration</span><span class="p">(</span><span class="n">decor</span><span class="p">)</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">update</span><span class="p">()</span>
 
-<div class="viewcode-block" id="bgcolor"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.bgcolor">[docs]</a><span class="k">def</span> <span class="nf">bgcolor</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">image</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="bgcolor"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.bgcolor">[docs]</a><span class="k">def</span> <span class="nf">bgcolor</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">image</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Change the background color and image.</span>
 
 <span class="sd">    Parameters:</span>
@@ -2587,7 +2621,7 @@
     <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">CanvasSettings</span><span class="o">.</span><span class="n">RenderProfiles</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span></div>
 
 
-<div class="viewcode-block" id="renderMode"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.renderMode">[docs]</a><span class="k">def</span> <span class="nf">renderMode</span><span class="p">(</span><span class="n">mode</span><span class="p">,</span><span class="n">light</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="renderMode"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.renderMode">[docs]</a><span class="k">def</span> <span class="nf">renderMode</span><span class="p">(</span><span class="n">mode</span><span class="p">,</span> <span class="n">light</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Change the rendering profile to a predefined mode.</span>
 
 <span class="sd">    Currently the following modes are defined:</span>
@@ -2615,7 +2649,7 @@
 <span class="sd">    Currently the following modes are defined: &#39;none&#39;, &#39;border&#39;,</span>
 <span class="sd">    &#39;feature&#39;,&#39;all&#39;</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">modes</span> <span class="o">=</span> <span class="p">[</span> <span class="s1">&#39;all&#39;</span><span class="p">,</span> <span class="s1">&#39;border&#39;</span><span class="p">,</span> <span class="s1">&#39;feature&#39;</span> <span class="p">]</span>
+    <span class="n">modes</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;all&#39;</span><span class="p">,</span> <span class="s1">&#39;border&#39;</span><span class="p">,</span> <span class="s1">&#39;feature&#39;</span><span class="p">]</span>
     <span class="k">if</span> <span class="n">mode</span> <span class="ow">in</span> <span class="n">modes</span><span class="p">:</span>
         <span class="n">state</span> <span class="o">=</span> <span class="kc">True</span>
         <span class="n">mode</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">modes</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">mode</span><span class="p">)</span>
@@ -2685,9 +2719,9 @@
     <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">update</span><span class="p">()</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">app</span><span class="o">.</span><span class="n">processEvents</span><span class="p">()</span></div>
 
-<span class="k">def</span> <span class="nf">set_light</span><span class="p">(</span><span class="n">light</span><span class="p">,</span><span class="o">**</span><span class="n">args</span><span class="p">):</span>
+<span class="k">def</span> <span class="nf">set_light</span><span class="p">(</span><span class="n">light</span><span class="p">,</span> <span class="o">**</span><span class="n">args</span><span class="p">):</span>
     <span class="n">light</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">light</span><span class="p">)</span>
-    <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">lights</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">light</span><span class="p">,</span><span class="o">**</span><span class="n">args</span><span class="p">)</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">lights</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">light</span><span class="p">,</span> <span class="o">**</span><span class="n">args</span><span class="p">)</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">setLighting</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">update</span><span class="p">()</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">app</span><span class="o">.</span><span class="n">processEvents</span><span class="p">()</span>
@@ -2755,7 +2789,7 @@
 
 <span class="k">def</span> <span class="nf">saveCanvas</span><span class="p">(</span><span class="n">fn</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="k">if</span> <span class="n">fn</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">fn</span> <span class="o">=</span> <span class="n">askNewFilename</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;workdir&#39;</span><span class="p">],</span><span class="s1">&#39;all&#39;</span><span class="p">)</span>
+        <span class="n">fn</span> <span class="o">=</span> <span class="n">askNewFilename</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;workdir&#39;</span><span class="p">],</span> <span class="s1">&#39;all&#39;</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">fn</span><span class="p">:</span>
         <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">viewports</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Saved Canvas Settings to &#39;</span><span class="si">%s</span><span class="s2">&#39;&quot;</span> <span class="o">%</span> <span class="n">fn</span><span class="p">)</span>
@@ -2763,17 +2797,22 @@
 
 <span class="k">def</span> <span class="nf">loadCanvas</span><span class="p">(</span><span class="n">fn</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="k">if</span> <span class="n">fn</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">fn</span> <span class="o">=</span> <span class="n">askFilename</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;workdir&#39;</span><span class="p">],</span><span class="s1">&#39;all&#39;</span><span class="p">)</span>
+        <span class="n">fn</span> <span class="o">=</span> <span class="n">askFilename</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;workdir&#39;</span><span class="p">],</span> <span class="s1">&#39;all&#39;</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">fn</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Loading Canvas Settings from &#39;</span><span class="si">%s</span><span class="s2">&#39;&quot;</span> <span class="o">%</span> <span class="n">fn</span><span class="p">)</span>
         <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">viewports</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
+
+
+<span class="nd">@utils</span><span class="o">.</span><span class="n">deprecated_by</span><span class="p">(</span><span class="s1">&#39;draw.shrink&#39;</span><span class="p">,</span> <span class="s1">&#39;draw.setShrink&#39;</span><span class="p">)</span>
+<span class="k">def</span> <span class="nf">shrink</span><span class="p">(</span><span class="n">onoff</span><span class="p">,</span> <span class="n">factor</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">setShrink</span><span class="p">(</span><span class="n">onoff</span><span class="p">,</span> <span class="n">factor</span><span class="p">)</span>
 
 
 <span class="c1">###########################################################################</span>
 <span class="c1"># Make _I, _G, _H, _T be included when doing &#39;from gui.draw import *&#39;</span>
 <span class="c1">#</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span> <span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="nb">globals</span><span class="p">()</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">n</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;_&#39;</span><span class="p">)]</span> <span class="o">+</span> <span class="p">[</span><span class="s1">&#39;_I&#39;</span><span class="p">,</span> <span class="s1">&#39;_G&#39;</span><span class="p">,</span> <span class="s1">&#39;_H&#39;</span><span class="p">,</span> <span class="s1">&#39;_T&#39;</span> <span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="nb">globals</span><span class="p">()</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">n</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;_&#39;</span><span class="p">)]</span> <span class="o">+</span> <span class="p">[</span><span class="s1">&#39;_I&#39;</span><span class="p">,</span> <span class="s1">&#39;_G&#39;</span><span class="p">,</span> <span class="s1">&#39;_H&#39;</span><span class="p">,</span> <span class="s1">&#39;_T&#39;</span><span class="p">]</span>
 
 <span class="c1">## End</span>
 </pre></div>
@@ -2793,7 +2832,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -2801,7 +2840,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Apr 19, 2019.
+      Last updated on Jun 17, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

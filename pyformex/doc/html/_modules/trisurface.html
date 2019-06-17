@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>trisurface &#8212; pyFormex 1.0.6-r1 documentation</title>
+    <title>trisurface &#8212; pyFormex 1.0.7 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,12 +97,12 @@
   <h1>Source code for trisurface</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 1.0.6  (Tue Mar 19 11:06:48 CET 2019)</span>
+<span class="c1">##  This file is part of pyFormex 1.0.7  (Mon Jun 17 12:20:39 CEST 2019)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
 <span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
-<span class="c1">##  Copyright 2004-2018 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Copyright 2004-2019 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
 <span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
 <span class="c1">##</span>
 <span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
@@ -133,7 +133,7 @@
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">arraytools</span> <span class="k">as</span> <span class="n">at</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">fileread</span><span class="p">,</span> <span class="n">filewrite</span><span class="p">,</span> <span class="n">geomtools</span><span class="p">,</span> <span class="n">inertia</span><span class="p">,</span> <span class="n">utils</span>
 <span class="kn">from</span> <span class="nn">pyformex.coords</span> <span class="k">import</span> <span class="n">Coords</span>
-<span class="kn">from</span> <span class="nn">pyformex.connectivity</span> <span class="k">import</span> <span class="n">Connectivity</span><span class="p">,</span> <span class="n">connectedLineElems</span>
+<span class="kn">from</span> <span class="nn">pyformex.connectivity</span> <span class="k">import</span> <span class="n">Connectivity</span>
 <span class="kn">from</span> <span class="nn">pyformex.mesh</span> <span class="k">import</span> <span class="n">Mesh</span>
 <span class="kn">from</span> <span class="nn">pyformex.formex</span> <span class="k">import</span> <span class="n">Formex</span>
 <span class="kn">from</span> <span class="nn">pyformex.geometry</span> <span class="k">import</span> <span class="n">Geometry</span>
@@ -149,7 +149,7 @@
 <span class="c1"># TODO: the following functions have to be checked for their need</span>
 <span class="c1"># and opportunity, and replaced by more general infrastrucuture</span>
 <span class="c1">#</span>
-<div class="viewcode-block" id="adjacencyArrays"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.adjacencyArrays">[docs]</a><span class="k">def</span> <span class="nf">adjacencyArrays</span><span class="p">(</span><span class="n">elems</span><span class="p">,</span><span class="n">nsteps</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+<div class="viewcode-block" id="adjacencyArrays"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.adjacencyArrays">[docs]</a><span class="k">def</span> <span class="nf">adjacencyArrays</span><span class="p">(</span><span class="n">elems</span><span class="p">,</span> <span class="n">nsteps</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Create adjacency arrays for 2-node elements.</span>
 
 <span class="sd">    elems is a (nr,2) shaped integer array.</span>
@@ -191,7 +191,7 @@
     <span class="c1"># Construct table of nodes connected to each node</span>
     <span class="n">adj1</span> <span class="o">=</span> <span class="n">elems</span><span class="o">.</span><span class="n">adjacency</span><span class="p">(</span><span class="s1">&#39;n&#39;</span><span class="p">)</span>
     <span class="n">m</span> <span class="o">=</span> <span class="n">adj1</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-    <span class="n">adj</span> <span class="o">=</span> <span class="p">[</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">m</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">adj1</span> <span class="p">]</span>
+    <span class="n">adj</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">m</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">adj1</span><span class="p">]</span>
     <span class="n">nodes</span> <span class="o">=</span> <span class="n">adj1</span>
     <span class="n">step</span> <span class="o">=</span> <span class="mi">2</span>
     <span class="k">while</span> <span class="n">step</span> <span class="o">&lt;=</span> <span class="n">nsteps</span> <span class="ow">and</span> <span class="n">nodes</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
@@ -203,7 +203,7 @@
         <span class="n">nodes</span> <span class="o">=</span> <span class="n">adjacency</span><span class="o">.</span><span class="n">_reduceAdjacency</span><span class="p">(</span><span class="n">nodes</span><span class="p">)</span>
         <span class="c1"># Remove nodes of lower adjacency</span>
         <span class="n">ladj</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">adj</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">:],</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
-        <span class="n">t</span> <span class="o">=</span> <span class="p">[</span> <span class="n">np</span><span class="o">.</span><span class="n">in1d</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">assume_unique</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">l</span> <span class="ow">in</span> <span class="nb">zip</span> <span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="n">ladj</span><span class="p">)</span> <span class="p">]</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">in1d</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">assume_unique</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">l</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="n">ladj</span><span class="p">)]</span>
         <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
         <span class="n">nodes</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
         <span class="n">nodes</span> <span class="o">=</span> <span class="n">adjacency</span><span class="o">.</span><span class="n">_sortAdjacency</span><span class="p">(</span><span class="n">nodes</span><span class="p">)</span>
@@ -216,7 +216,7 @@
 <span class="c1">#</span>
 <span class="c1"># TODO: this should unzip compressed input files and zip compressed output</span>
 <span class="c1">#</span>
-<div class="viewcode-block" id="stlConvert"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.stlConvert">[docs]</a><span class="k">def</span> <span class="nf">stlConvert</span><span class="p">(</span><span class="n">stlname</span><span class="p">,</span><span class="n">outname</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">binary</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">options</span><span class="o">=</span><span class="s1">&#39;-d&#39;</span><span class="p">):</span>
+<div class="viewcode-block" id="stlConvert"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.stlConvert">[docs]</a><span class="k">def</span> <span class="nf">stlConvert</span><span class="p">(</span><span class="n">stlname</span><span class="p">,</span> <span class="n">outname</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">binary</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="s1">&#39;-d&#39;</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Convert an .stl file to .off or .gts or binary .stl format.</span>
 
 <span class="sd">    Parameters</span>
@@ -274,7 +274,7 @@
     <span class="k">if</span> <span class="n">ftype</span> <span class="o">==</span> <span class="s1">&#39;off&#39;</span><span class="p">:</span>
         <span class="n">utils</span><span class="o">.</span><span class="n">hasExternal</span><span class="p">(</span><span class="s1">&#39;admesh&#39;</span><span class="p">)</span>
         <span class="n">cmd</span> <span class="o">=</span> <span class="s2">&quot;admesh </span><span class="si">%s</span><span class="s2"> --write-off &#39;</span><span class="si">%s</span><span class="s2">&#39; &#39;</span><span class="si">%s</span><span class="s2">&#39;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">options</span><span class="p">,</span> <span class="n">outname</span><span class="p">,</span> <span class="n">stlname</span><span class="p">)</span>
-    <span class="k">elif</span> <span class="n">ftype</span> <span class="ow">in</span> <span class="p">[</span> <span class="s1">&#39;stl&#39;</span><span class="p">,</span> <span class="s1">&#39;stla&#39;</span> <span class="p">]:</span>
+    <span class="k">elif</span> <span class="n">ftype</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;stl&#39;</span><span class="p">,</span> <span class="s1">&#39;stla&#39;</span><span class="p">]:</span>
         <span class="n">utils</span><span class="o">.</span><span class="n">hasExternal</span><span class="p">(</span><span class="s1">&#39;admesh&#39;</span><span class="p">)</span>
         <span class="n">cmd</span> <span class="o">=</span> <span class="s2">&quot;admesh </span><span class="si">%s</span><span class="s2"> -a &#39;</span><span class="si">%s</span><span class="s2">&#39; &#39;</span><span class="si">%s</span><span class="s2">&#39;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">options</span><span class="p">,</span> <span class="n">outname</span><span class="p">,</span> <span class="n">stlname</span><span class="p">)</span>
     <span class="k">elif</span> <span class="n">ftype</span> <span class="o">==</span> <span class="s1">&#39;stlb&#39;</span><span class="p">:</span>
@@ -291,7 +291,7 @@
 
 <span class="c1"># Input of surface file formats</span>
 
-<div class="viewcode-block" id="read_stl"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.read_stl">[docs]</a><span class="k">def</span> <span class="nf">read_stl</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span><span class="n">intermediate</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="read_stl"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.read_stl">[docs]</a><span class="k">def</span> <span class="nf">read_stl</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">intermediate</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Read a surface from .stl file.</span>
 
 <span class="sd">    This is done by first coverting the .stl to .gts or .off format.</span>
@@ -308,7 +308,7 @@
         <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
         <span class="k">return</span> <span class="p">()</span>
 
-    <span class="n">ftype</span><span class="p">,</span><span class="n">compr</span> <span class="o">=</span> <span class="n">ofn</span><span class="o">.</span><span class="n">ftype_compr</span><span class="p">()</span>
+    <span class="n">ftype</span><span class="p">,</span> <span class="n">compr</span> <span class="o">=</span> <span class="n">ofn</span><span class="o">.</span><span class="n">ftype_compr</span><span class="p">()</span>
     <span class="k">if</span> <span class="n">ftype</span> <span class="o">==</span> <span class="s1">&#39;off&#39;</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">fileread</span><span class="o">.</span><span class="n">read_off</span><span class="p">(</span><span class="n">ofn</span><span class="p">)</span>
     <span class="k">elif</span> <span class="n">ftype</span> <span class="o">==</span> <span class="s1">&#39;gts&#39;</span><span class="p">:</span>
@@ -316,7 +316,7 @@
 
 
 
-<div class="viewcode-block" id="curvature"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.curvature">[docs]</a><span class="k">def</span> <span class="nf">curvature</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span><span class="n">elems</span><span class="p">,</span><span class="n">edges</span><span class="p">,</span><span class="n">neighbours</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+<div class="viewcode-block" id="curvature"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.curvature">[docs]</a><span class="k">def</span> <span class="nf">curvature</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span> <span class="n">elems</span><span class="p">,</span> <span class="n">edges</span><span class="p">,</span> <span class="n">neighbours</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Calculate curvature parameters at the nodes.</span>
 
 <span class="sd">    Algorithms based on Dong and Wang 2005; Koenderink and Van Doorn 1992.</span>
@@ -355,7 +355,7 @@
         <span class="n">imax</span> <span class="o">=</span> <span class="n">nanargmax</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
         <span class="n">kmax</span> <span class="o">=</span>  <span class="n">k</span><span class="p">[</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">k</span><span class="p">)),</span> <span class="n">imax</span><span class="p">]</span>
         <span class="n">tmax</span> <span class="o">=</span> <span class="n">t</span><span class="p">[</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">k</span><span class="p">)),</span> <span class="n">imax</span><span class="p">]</span>
-    <span class="k">except</span><span class="p">:</span> <span class="c1"># bug with numpy.nanargmax: cannot convert float NaN to integer</span>
+    <span class="k">except</span><span class="p">:</span>  <span class="c1"># bug with numpy.nanargmax: cannot convert float NaN to integer</span>
         <span class="n">kmax</span> <span class="o">=</span> <span class="n">resize</span><span class="p">(</span><span class="n">NaN</span><span class="p">,</span> <span class="p">(</span><span class="n">k</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
         <span class="n">tmax</span> <span class="o">=</span> <span class="n">resize</span><span class="p">(</span><span class="n">NaN</span><span class="p">,</span> <span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">3</span><span class="p">))</span>
         <span class="n">w</span> <span class="o">=</span> <span class="o">~</span><span class="p">(</span><span class="n">isnan</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
@@ -370,7 +370,7 @@
     <span class="n">theta</span> <span class="o">=</span> <span class="n">theta</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="mi">2</span><span class="p">])</span>
     <span class="n">rot</span> <span class="o">=</span> <span class="n">rot</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
     <span class="c1"># check the sign of the angles</span>
-    <span class="n">d</span> <span class="o">=</span>  <span class="n">dotpr</span><span class="p">(</span><span class="n">rot</span><span class="p">,</span> <span class="n">n</span><span class="p">[:,</span> <span class="n">newaxis</span><span class="p">])</span><span class="o">/</span><span class="p">(</span><span class="n">length</span><span class="p">(</span><span class="n">rot</span><span class="p">)</span><span class="o">*</span><span class="n">length</span><span class="p">(</span><span class="n">n</span><span class="p">)[:,</span> <span class="n">newaxis</span><span class="p">])</span> <span class="c1"># divide by length for round-off errors</span>
+    <span class="n">d</span> <span class="o">=</span>  <span class="n">dotpr</span><span class="p">(</span><span class="n">rot</span><span class="p">,</span> <span class="n">n</span><span class="p">[:,</span> <span class="n">newaxis</span><span class="p">])</span><span class="o">/</span><span class="p">(</span><span class="n">length</span><span class="p">(</span><span class="n">rot</span><span class="p">)</span><span class="o">*</span><span class="n">length</span><span class="p">(</span><span class="n">n</span><span class="p">)[:,</span> <span class="n">newaxis</span><span class="p">])</span>  <span class="c1"># divide by length for round-off errors</span>
     <span class="n">cw</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="p">[</span><span class="o">-</span><span class="mf">1.</span><span class="p">])</span>
     <span class="n">theta</span><span class="p">[</span><span class="n">cw</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="n">theta</span><span class="p">[</span><span class="n">cw</span><span class="p">]</span>
     <span class="c1"># calculate coefficients</span>
@@ -404,7 +404,7 @@
 <span class="c1">############################################################################</span>
 
 
-<div class="viewcode-block" id="fillBorder"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.fillBorder">[docs]</a><span class="k">def</span> <span class="nf">fillBorder</span><span class="p">(</span><span class="n">border</span><span class="p">,</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;radial&#39;</span><span class="p">,</span><span class="nb">dir</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="fillBorder"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.fillBorder">[docs]</a><span class="k">def</span> <span class="nf">fillBorder</span><span class="p">(</span><span class="n">border</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">&#39;radial&#39;</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Create a triangulated surface inside a given closed polygonal line.</span>
 
 <span class="sd">    Parameters</span>
@@ -497,12 +497,12 @@
             <span class="n">j</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">argmin</span><span class="p">()</span>
             <span class="n">i</span> <span class="o">=</span> <span class="p">(</span><span class="n">j</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="n">n</span>
             <span class="n">k</span> <span class="o">=</span> <span class="p">(</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="n">n</span>
-            <span class="n">tri</span><span class="p">[</span><span class="n">itri</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span> <span class="n">e</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">e</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">e</span><span class="p">[</span><span class="n">k</span><span class="p">]]</span>
+            <span class="n">tri</span><span class="p">[</span><span class="n">itri</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">e</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">e</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">e</span><span class="p">[</span><span class="n">k</span><span class="p">]]</span>
             <span class="c1"># remove the point j of triangle i,j,k</span>
             <span class="c1"># recompute adjacent angles of edge i,k</span>
             <span class="n">ii</span> <span class="o">=</span> <span class="p">(</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="n">n</span>
-            <span class="n">v1</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">normalize</span><span class="p">([</span> <span class="n">v</span><span class="p">[</span><span class="n">e</span><span class="p">[</span><span class="n">ii</span><span class="p">]],</span> <span class="n">x</span><span class="p">[</span><span class="n">e</span><span class="p">[</span><span class="n">k</span><span class="p">]]</span> <span class="o">-</span> <span class="n">x</span><span class="p">[</span><span class="n">e</span><span class="p">[</span><span class="n">i</span><span class="p">]]</span> <span class="p">])</span>
-            <span class="n">v2</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">normalize</span><span class="p">([</span> <span class="n">x</span><span class="p">[</span><span class="n">e</span><span class="p">[</span><span class="n">k</span><span class="p">]]</span> <span class="o">-</span> <span class="n">x</span><span class="p">[</span><span class="n">e</span><span class="p">[</span><span class="n">i</span><span class="p">]],</span> <span class="n">v</span><span class="p">[</span><span class="n">e</span><span class="p">[</span><span class="n">k</span><span class="p">]]</span> <span class="p">])</span>
+            <span class="n">v1</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">normalize</span><span class="p">([</span><span class="n">v</span><span class="p">[</span><span class="n">e</span><span class="p">[</span><span class="n">ii</span><span class="p">]],</span> <span class="n">x</span><span class="p">[</span><span class="n">e</span><span class="p">[</span><span class="n">k</span><span class="p">]]</span> <span class="o">-</span> <span class="n">x</span><span class="p">[</span><span class="n">e</span><span class="p">[</span><span class="n">i</span><span class="p">]]])</span>
+            <span class="n">v2</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">normalize</span><span class="p">([</span><span class="n">x</span><span class="p">[</span><span class="n">e</span><span class="p">[</span><span class="n">k</span><span class="p">]]</span> <span class="o">-</span> <span class="n">x</span><span class="p">[</span><span class="n">e</span><span class="p">[</span><span class="n">i</span><span class="p">]],</span> <span class="n">v</span><span class="p">[</span><span class="n">e</span><span class="p">[</span><span class="n">k</span><span class="p">]]])</span>
             <span class="n">cnew</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">vectorPairCosAngle</span><span class="p">(</span><span class="n">v1</span><span class="p">,</span> <span class="n">v2</span><span class="p">)</span>
             <span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">roll</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">cnew</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">roll</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="mi">1</span><span class="o">-</span><span class="n">j</span><span class="p">)[</span><span class="mi">3</span><span class="p">:]]),</span> <span class="n">j</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
             <span class="n">e</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">roll</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">roll</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="o">-</span><span class="n">j</span><span class="p">)[</span><span class="mi">1</span><span class="p">:],</span> <span class="n">j</span><span class="p">)</span>
@@ -561,9 +561,9 @@
 <span class="sd">    specify property values, as in :class:`Mesh`.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
-    <span class="n">_exclude_members_</span> <span class="o">=</span> <span class="p">[</span> <span class="s1">&#39;intersectionWithLines&#39;</span> <span class="p">]</span>
+    <span class="n">_exclude_members_</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;intersectionWithLines&#39;</span><span class="p">]</span>
 
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="o">*</span><span class="n">args</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Create a new surface.&quot;&quot;&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_areas</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fnormals</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">adj</span> <span class="o">=</span> <span class="kc">None</span>
@@ -647,7 +647,7 @@
             <span class="n">state</span><span class="p">[</span><span class="s1">&#39;_areas&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">state</span><span class="p">[</span><span class="s1">&#39;areas&#39;</span><span class="p">]</span>
             <span class="k">del</span> <span class="n">state</span><span class="p">[</span><span class="s1">&#39;areas&#39;</span><span class="p">]</span>
         <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">setType</span><span class="p">(</span><span class="s1">&#39;tri3&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">eltype</span> <span class="o">=</span> <span class="s1">&#39;tri3&#39;</span>
 
 
 <span class="c1">###########################################################################</span>
@@ -737,7 +737,7 @@
     <span class="c1">#</span>
 
 <div class="viewcode-block" id="TriSurface.read"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.read">[docs]</a>    <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">read</span><span class="p">(</span><span class="n">clas</span><span class="p">,</span><span class="n">fn</span><span class="p">,</span><span class="n">ftype</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">read</span><span class="p">(</span><span class="n">clas</span><span class="p">,</span> <span class="n">fn</span><span class="p">,</span> <span class="n">ftype</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Read a surface from file.</span>
 
 <span class="sd">        If no file type is specified, it is derived from the filename</span>
@@ -760,9 +760,9 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">fn</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">ftype</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">ftype</span><span class="p">,</span><span class="n">compr</span> <span class="o">=</span> <span class="n">fn</span><span class="o">.</span><span class="n">ftype_compr</span><span class="p">()</span>
+            <span class="n">ftype</span><span class="p">,</span> <span class="n">compr</span> <span class="o">=</span> <span class="n">fn</span><span class="o">.</span><span class="n">ftype_compr</span><span class="p">()</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">ftype</span><span class="p">,</span><span class="n">compr</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">&#39;a.&#39;</span><span class="o">+</span><span class="n">ftype</span><span class="p">)</span><span class="o">.</span><span class="n">ftype_compr</span><span class="p">()</span>
+            <span class="n">ftype</span><span class="p">,</span> <span class="n">compr</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">&#39;a.&#39;</span><span class="o">+</span><span class="n">ftype</span><span class="p">)</span><span class="o">.</span><span class="n">ftype_compr</span><span class="p">()</span>
 
         <span class="k">if</span> <span class="n">ftype</span> <span class="o">==</span> <span class="s1">&#39;off&#39;</span><span class="p">:</span>
             <span class="n">data</span> <span class="o">=</span> <span class="n">fileread</span><span class="o">.</span><span class="n">read_off</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
@@ -787,14 +787,14 @@
             <span class="n">data</span> <span class="o">=</span> <span class="n">tetgen</span><span class="o">.</span><span class="n">readSurface</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
         <span class="k">elif</span> <span class="n">ftype</span> <span class="o">==</span> <span class="s1">&#39;neu&#39;</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">compr</span><span class="p">:</span>
             <span class="n">data</span> <span class="o">=</span> <span class="n">fileread</span><span class="o">.</span><span class="n">read_gambit_neutral</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
-        <span class="k">elif</span> <span class="n">ftype</span> <span class="ow">in</span> <span class="p">[</span> <span class="s1">&#39;vtp&#39;</span><span class="p">,</span> <span class="s1">&#39;vtk&#39;</span><span class="p">]</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">compr</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">ftype</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;vtp&#39;</span><span class="p">,</span> <span class="s1">&#39;vtk&#39;</span><span class="p">]</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">compr</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">read_vtk_surface</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">raise</span> <span class="s2">&quot;Unknown TriSurface type, cannot read file </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">fn</span>
         <span class="k">return</span> <span class="n">TriSurface</span><span class="p">(</span><span class="o">*</span><span class="n">data</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="TriSurface.write"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.write">[docs]</a>    <span class="k">def</span> <span class="nf">write</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">fname</span><span class="p">,</span><span class="n">ftype</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">color</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="TriSurface.write"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.write">[docs]</a>    <span class="k">def</span> <span class="nf">write</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">fname</span><span class="p">,</span> <span class="n">ftype</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Write the surface to file.</span>
 
 <span class="sd">        If no filetype is given, it is deduced from the filename extension.</span>
@@ -805,9 +805,9 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">fname</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">ftype</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">ftype</span><span class="p">,</span><span class="n">compr</span> <span class="o">=</span> <span class="n">fname</span><span class="o">.</span><span class="n">ftype_compr</span><span class="p">()</span>
+            <span class="n">ftype</span><span class="p">,</span> <span class="n">compr</span> <span class="o">=</span> <span class="n">fname</span><span class="o">.</span><span class="n">ftype_compr</span><span class="p">()</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">ftype</span><span class="p">,</span><span class="n">compr</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">&#39;a.&#39;</span><span class="o">+</span><span class="n">ftype</span><span class="p">)</span><span class="o">.</span><span class="n">ftype_compr</span><span class="p">()</span>
+            <span class="n">ftype</span><span class="p">,</span> <span class="n">compr</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">&#39;a.&#39;</span><span class="o">+</span><span class="n">ftype</span><span class="p">)</span><span class="o">.</span><span class="n">ftype_compr</span><span class="p">()</span>
 
         <span class="k">if</span> <span class="n">compr</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Compressed surface export is not active (yet)&quot;</span><span class="p">)</span>
@@ -870,7 +870,7 @@
         <span class="k">return</span> <span class="n">inertia</span><span class="o">.</span><span class="n">surface_volume</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span></div>
 
 
-<div class="viewcode-block" id="TriSurface.volumeInertia"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.volumeInertia">[docs]</a>    <span class="k">def</span> <span class="nf">volumeInertia</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">density</span><span class="o">=</span><span class="mf">1.0</span><span class="p">):</span>
+<div class="viewcode-block" id="TriSurface.volumeInertia"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.volumeInertia">[docs]</a>    <span class="k">def</span> <span class="nf">volumeInertia</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">density</span><span class="o">=</span><span class="mf">1.0</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the inertia properties of the enclosed volume of the surface.</span>
 
 <span class="sd">        The surface should be a closed manifold and is supposed to be</span>
@@ -902,15 +902,15 @@
 
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">]</span>
-        <span class="n">V</span><span class="p">,</span><span class="n">C</span><span class="p">,</span><span class="n">I</span> <span class="o">=</span> <span class="n">inertia</span><span class="o">.</span><span class="n">surface_volume_inertia</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="n">V</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">I</span> <span class="o">=</span> <span class="n">inertia</span><span class="o">.</span><span class="n">surface_volume_inertia</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
         <span class="n">I</span> <span class="o">=</span> <span class="n">inertia</span><span class="o">.</span><span class="n">Tensor</span><span class="p">(</span><span class="n">I</span><span class="p">)</span>
-        <span class="n">I</span> <span class="o">=</span> <span class="n">inertia</span><span class="o">.</span><span class="n">Inertia</span><span class="p">(</span><span class="n">I</span><span class="p">,</span><span class="n">mass</span><span class="o">=</span><span class="n">V</span><span class="p">,</span><span class="n">ctr</span><span class="o">=</span><span class="n">C</span><span class="p">)</span>
+        <span class="n">I</span> <span class="o">=</span> <span class="n">inertia</span><span class="o">.</span><span class="n">Inertia</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="n">mass</span><span class="o">=</span><span class="n">V</span><span class="p">,</span> <span class="n">ctr</span><span class="o">=</span><span class="n">C</span><span class="p">)</span>
         <span class="n">I</span><span class="o">.</span><span class="n">mass</span> <span class="o">*=</span> <span class="n">density</span>
         <span class="n">I</span> <span class="o">*=</span> <span class="n">density</span>
         <span class="k">return</span> <span class="n">I</span></div>
 
 
-<div class="viewcode-block" id="TriSurface.inertia"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.inertia">[docs]</a>    <span class="k">def</span> <span class="nf">inertia</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">volume</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">density</span><span class="o">=</span><span class="mf">1.0</span><span class="p">):</span>
+<div class="viewcode-block" id="TriSurface.inertia"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.inertia">[docs]</a>    <span class="k">def</span> <span class="nf">inertia</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">volume</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">density</span><span class="o">=</span><span class="mf">1.0</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return inertia related quantities of the surface.</span>
 
 <span class="sd">        This computes the inertia properties of the centroids of the</span>
@@ -932,7 +932,7 @@
             <span class="k">return</span> <span class="n">I</span></div>
 
 
-<div class="viewcode-block" id="TriSurface.curvature"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.curvature">[docs]</a>    <span class="k">def</span> <span class="nf">curvature</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">neighbours</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+<div class="viewcode-block" id="TriSurface.curvature"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.curvature">[docs]</a>    <span class="k">def</span> <span class="nf">curvature</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">neighbours</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the curvature parameters at the nodes.</span>
 
 <span class="sd">        This uses the nodes that are connected to the node via a shortest</span>
@@ -1066,12 +1066,12 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">border</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getEdges</span><span class="p">()[</span><span class="bp">self</span><span class="o">.</span><span class="n">borderEdges</span><span class="p">()]</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">border</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">connectedLineElems</span><span class="p">(</span><span class="n">border</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">border</span><span class="o">.</span><span class="n">chained</span><span class="p">()</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">return</span> <span class="p">[]</span></div>
 
 
-<div class="viewcode-block" id="TriSurface.border"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.border">[docs]</a>    <span class="k">def</span> <span class="nf">border</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">compact</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<div class="viewcode-block" id="TriSurface.border"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.border">[docs]</a>    <span class="k">def</span> <span class="nf">border</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">compact</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the border(s) of TriSurface.</span>
 
 <span class="sd">        The complete border of the surface is returned as a list</span>
@@ -1081,13 +1081,13 @@
 <span class="sd">        surface coordinate sets. This is usefull for filling the</span>
 <span class="sd">        border and adding to the surface.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">ML</span> <span class="o">=</span> <span class="p">[</span> <span class="n">Mesh</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">checkBorder</span><span class="p">()</span> <span class="p">]</span>
+        <span class="n">ML</span> <span class="o">=</span> <span class="p">[</span><span class="n">Mesh</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">checkBorder</span><span class="p">()]</span>
         <span class="k">if</span> <span class="n">compact</span><span class="p">:</span>
-            <span class="n">ML</span> <span class="o">=</span> <span class="p">[</span> <span class="n">M</span><span class="o">.</span><span class="n">compact</span><span class="p">()</span> <span class="k">for</span> <span class="n">M</span> <span class="ow">in</span> <span class="n">ML</span> <span class="p">]</span>
+            <span class="n">ML</span> <span class="o">=</span> <span class="p">[</span><span class="n">M</span><span class="o">.</span><span class="n">compact</span><span class="p">()</span> <span class="k">for</span> <span class="n">M</span> <span class="ow">in</span> <span class="n">ML</span><span class="p">]</span>
         <span class="k">return</span> <span class="n">ML</span></div>
 
 
-<div class="viewcode-block" id="TriSurface.fillBorder"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.fillBorder">[docs]</a>    <span class="k">def</span> <span class="nf">fillBorder</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;radial&#39;</span><span class="p">,</span><span class="nb">dir</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">compact</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<div class="viewcode-block" id="TriSurface.fillBorder"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.fillBorder">[docs]</a>    <span class="k">def</span> <span class="nf">fillBorder</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">&#39;radial&#39;</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">compact</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Fill the border areas of a surface to make it closed.</span>
 
 <span class="sd">        Returns a list of surfaces, each of which fills a singly connected</span>
@@ -1103,25 +1103,25 @@
             <span class="n">mprop</span> <span class="o">=</span> <span class="mi">1</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">mprop</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">prop</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">+</span><span class="mi">1</span>
-        <span class="k">return</span> <span class="p">[</span> <span class="n">fillBorder</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">method</span><span class="p">,</span> <span class="nb">dir</span><span class="p">)</span><span class="o">.</span><span class="n">setProp</span><span class="p">(</span><span class="n">mprop</span><span class="o">+</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">border</span><span class="p">(</span><span class="n">compact</span><span class="o">=</span><span class="n">compact</span><span class="p">))</span> <span class="p">]</span></div>
+        <span class="k">return</span> <span class="p">[</span><span class="n">fillBorder</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">method</span><span class="p">,</span> <span class="nb">dir</span><span class="p">)</span><span class="o">.</span><span class="n">setProp</span><span class="p">(</span><span class="n">mprop</span><span class="o">+</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">border</span><span class="p">(</span><span class="n">compact</span><span class="o">=</span><span class="n">compact</span><span class="p">))]</span></div>
 
 
-<div class="viewcode-block" id="TriSurface.close"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.close">[docs]</a>    <span class="k">def</span> <span class="nf">close</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;radial&#39;</span><span class="p">,</span><span class="nb">dir</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="TriSurface.close"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.close">[docs]</a>    <span class="k">def</span> <span class="nf">close</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">&#39;radial&#39;</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;This method needs documentation!!!!&quot;&quot;&quot;</span>
         <span class="n">border</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fillBorder</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="nb">dir</span><span class="p">,</span> <span class="n">compact</span><span class="o">=</span><span class="n">method</span><span class="o">==</span><span class="s1">&#39;radial&#39;</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s1">&#39;radial&#39;</span><span class="p">:</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="bp">self</span><span class="p">]</span><span class="o">+</span><span class="n">border</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">elems</span> <span class="o">=</span> <span class="n">concatenate</span><span class="p">([</span> <span class="n">m</span><span class="o">.</span><span class="n">elems</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="p">[</span><span class="bp">self</span><span class="p">]</span><span class="o">+</span><span class="n">border</span> <span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+            <span class="n">elems</span> <span class="o">=</span> <span class="n">concatenate</span><span class="p">([</span><span class="n">m</span><span class="o">.</span><span class="n">elems</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="p">[</span><span class="bp">self</span><span class="p">]</span><span class="o">+</span><span class="n">border</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">prop</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">prop</span> <span class="o">=</span> <span class="n">zeros</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">nelems</span><span class="p">(),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">Int</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">prop</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">prop</span>
-            <span class="n">prop</span> <span class="o">=</span> <span class="n">concatenate</span><span class="p">(</span> <span class="p">[</span><span class="n">prop</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span> <span class="n">m</span><span class="o">.</span><span class="n">prop</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">border</span> <span class="p">])</span>
+            <span class="n">prop</span> <span class="o">=</span> <span class="n">concatenate</span><span class="p">([</span><span class="n">prop</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="n">m</span><span class="o">.</span><span class="n">prop</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">border</span><span class="p">])</span>
             <span class="k">return</span> <span class="n">TriSurface</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span> <span class="n">elems</span><span class="p">,</span> <span class="n">prop</span><span class="o">=</span><span class="n">prop</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="TriSurface.edgeCosAngles"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.edgeCosAngles">[docs]</a>    <span class="k">def</span> <span class="nf">edgeCosAngles</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">return_mask</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="TriSurface.edgeCosAngles"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.edgeCosAngles">[docs]</a>    <span class="k">def</span> <span class="nf">edgeCosAngles</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">return_mask</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the cos of the angles over all edges.</span>
 
 <span class="sd">        The surface should be a manifold (max. 2 elements per edge).</span>
@@ -1170,7 +1170,7 @@
         <span class="k">return</span> <span class="n">arccosd</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">edgeCosAngles</span><span class="p">())</span></div>
 
 
-<div class="viewcode-block" id="TriSurface.edgeSignedAngles"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.edgeSignedAngles">[docs]</a>    <span class="k">def</span> <span class="nf">edgeSignedAngles</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">return_mask</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="TriSurface.edgeSignedAngles"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.edgeSignedAngles">[docs]</a>    <span class="k">def</span> <span class="nf">edgeSignedAngles</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">return_mask</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the signed angles over all edges (in degrees). It is the angle (-180 to 180) between 2 face normals.</span>
 
 <span class="sd">        Positive/negative angles are associated to convexity/concavity at that edge.</span>
@@ -1190,7 +1190,7 @@
         <span class="n">n</span> <span class="o">=</span> <span class="n">n</span><span class="p">[</span><span class="n">conn</span><span class="p">[</span><span class="n">conn2</span><span class="p">]]</span>
         <span class="n">edg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">getEdges</span><span class="p">()]</span>
         <span class="n">edg</span> <span class="o">=</span> <span class="n">edg</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span><span class="o">-</span><span class="n">edg</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span>
-        <span class="n">ang</span> <span class="o">=</span> <span class="n">geomtools</span><span class="o">.</span><span class="n">rotationAngle</span><span class="p">(</span><span class="n">n</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">n</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span><span class="n">m</span><span class="o">=</span><span class="n">edg</span><span class="p">[</span><span class="n">conn2</span><span class="p">],</span> <span class="n">angle_spec</span><span class="o">=</span><span class="n">DEG</span><span class="p">)</span>
+        <span class="n">ang</span> <span class="o">=</span> <span class="n">geomtools</span><span class="o">.</span><span class="n">rotationAngle</span><span class="p">(</span><span class="n">n</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">n</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">m</span><span class="o">=</span><span class="n">edg</span><span class="p">[</span><span class="n">conn2</span><span class="p">],</span> <span class="n">angle_spec</span><span class="o">=</span><span class="n">DEG</span><span class="p">)</span>
         <span class="c1"># Initialize signed angles to all 0. values</span>
         <span class="n">sangles</span> <span class="o">=</span> <span class="n">ones</span><span class="p">((</span><span class="n">conn</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],))</span>
         <span class="n">sangles</span><span class="p">[</span><span class="n">conn2</span><span class="p">]</span> <span class="o">=</span> <span class="n">ang</span>
@@ -1297,10 +1297,10 @@
 <span class="s2">Edge length: min </span><span class="si">%s</span><span class="s2">; mean </span><span class="si">%s</span><span class="s2">; max </span><span class="si">%s</span><span class="s2"></span>
 <span class="s2">Shortest altitude: </span><span class="si">%s</span><span class="s2">; largest aspect ratio: </span><span class="si">%s</span><span class="s2"></span>
 <span class="s2">Quality: </span><span class="si">%s</span><span class="s2"> .. </span><span class="si">%s</span><span class="s2"></span>
-<span class="s2">&quot;&quot;&quot;</span> <span class="o">%</span> <span class="p">(</span> <span class="bp">self</span><span class="o">.</span><span class="n">ncoords</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">nedges</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">nfaces</span><span class="p">(),</span>
+<span class="s2">&quot;&quot;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ncoords</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">nedges</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">nfaces</span><span class="p">(),</span>
         <span class="n">bbox</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">bbox</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
         <span class="n">mincon</span><span class="p">,</span> <span class="n">maxcon</span><span class="p">,</span>
-        <span class="p">{</span><span class="kc">True</span><span class="p">:</span><span class="s1">&#39;&#39;</span><span class="p">,</span><span class="kc">False</span><span class="p">:</span><span class="s1">&#39; not&#39;</span><span class="p">}[</span><span class="n">manifold</span><span class="p">],</span> <span class="p">{</span><span class="kc">True</span><span class="p">:</span><span class="s1">&#39; closed&#39;</span><span class="p">,</span><span class="kc">False</span><span class="p">:</span><span class="s1">&#39;&#39;</span><span class="p">}[</span><span class="n">closed</span><span class="p">],</span>
+        <span class="p">{</span><span class="kc">True</span><span class="p">:</span> <span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">:</span> <span class="s1">&#39; not&#39;</span><span class="p">}[</span><span class="n">manifold</span><span class="p">],</span> <span class="p">{</span><span class="kc">True</span><span class="p">:</span> <span class="s1">&#39; closed&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">:</span> <span class="s1">&#39;&#39;</span><span class="p">}[</span><span class="n">closed</span><span class="p">],</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_areas</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">_areas</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">_areas</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">edglen</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">edglen</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">edglen</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">altmin</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">aspect</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span>
@@ -1314,7 +1314,7 @@
                 <span class="n">volume</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">volume</span><span class="p">()</span>
 
             <span class="n">s</span> <span class="o">+=</span> <span class="s2">&quot;&quot;&quot;Angle between adjacent facets: min: </span><span class="si">%s</span><span class="s2">; mean: </span><span class="si">%s</span><span class="s2">; max: </span><span class="si">%s</span><span class="s2"></span>
-<span class="s2">&quot;&quot;&quot;</span> <span class="o">%</span> <span class="p">(</span> <span class="n">angles</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">angles</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">angles</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+<span class="s2">&quot;&quot;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">angles</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">angles</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">angles</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
 
         <span class="n">s</span> <span class="o">+=</span> <span class="s2">&quot;Total area: </span><span class="si">%s</span><span class="s2">; &quot;</span> <span class="o">%</span> <span class="n">area</span>
         <span class="k">if</span> <span class="n">manifold</span> <span class="ow">and</span> <span class="n">closed</span><span class="p">:</span>
@@ -1324,7 +1324,7 @@
         <span class="k">return</span> <span class="n">s</span></div>
 
 
-<div class="viewcode-block" id="TriSurface.distanceOfPoints"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.distanceOfPoints">[docs]</a>    <span class="k">def</span> <span class="nf">distanceOfPoints</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">X</span><span class="p">,</span><span class="n">return_points</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="TriSurface.distanceOfPoints"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.distanceOfPoints">[docs]</a>    <span class="k">def</span> <span class="nf">distanceOfPoints</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">return_points</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Find the distances of points X to the TriSurface.</span>
 
 <span class="sd">        The distance of a point is either:</span>
@@ -1346,7 +1346,7 @@
 
         <span class="c1"># distance from edges</span>
         <span class="n">Ep</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">getEdges</span><span class="p">()]</span>
-        <span class="n">res</span> <span class="o">=</span> <span class="n">geomtools</span><span class="o">.</span><span class="n">edgeDistance</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Ep</span><span class="p">,</span> <span class="n">return_points</span><span class="p">)</span> <span class="c1"># OKpid, OKdist, (OKpoints)</span>
+        <span class="n">res</span> <span class="o">=</span> <span class="n">geomtools</span><span class="o">.</span><span class="n">edgeDistance</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Ep</span><span class="p">,</span> <span class="n">return_points</span><span class="p">)</span>  <span class="c1"># OKpid, OKdist, (OKpoints)</span>
         <span class="n">okE</span><span class="p">,</span> <span class="n">distE</span> <span class="o">=</span> <span class="n">res</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span>
         <span class="n">closer</span> <span class="o">=</span> <span class="n">distE</span> <span class="o">&lt;</span> <span class="n">dist</span><span class="p">[</span><span class="n">okE</span><span class="p">]</span>
         <span class="c1">#print okE,closer</span>
@@ -1359,7 +1359,7 @@
 
         <span class="c1"># distance from faces</span>
         <span class="n">Fp</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">]</span>
-        <span class="n">res</span> <span class="o">=</span> <span class="n">geomtools</span><span class="o">.</span><span class="n">faceDistance</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Fp</span><span class="p">,</span> <span class="n">return_points</span><span class="p">)</span> <span class="c1"># OKpid, OKdist, (OKpoints)</span>
+        <span class="n">res</span> <span class="o">=</span> <span class="n">geomtools</span><span class="o">.</span><span class="n">faceDistance</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Fp</span><span class="p">,</span> <span class="n">return_points</span><span class="p">)</span>  <span class="c1"># OKpid, OKdist, (OKpoints)</span>
         <span class="n">okF</span><span class="p">,</span> <span class="n">distF</span> <span class="o">=</span> <span class="n">res</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span>
         <span class="n">closer</span> <span class="o">=</span> <span class="n">distF</span> <span class="o">&lt;</span> <span class="n">dist</span><span class="p">[</span><span class="n">okF</span><span class="p">]</span>
         <span class="c1">#print okF,closer</span>
@@ -1387,7 +1387,7 @@
         <span class="k">return</span> <span class="n">geomtools</span><span class="o">.</span><span class="n">degenerate</span><span class="p">(</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">areaNormals</span><span class="p">())</span></div>
 
 
-<div class="viewcode-block" id="TriSurface.removeDegenerate"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.removeDegenerate">[docs]</a>    <span class="k">def</span> <span class="nf">removeDegenerate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">compact</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="TriSurface.removeDegenerate"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.removeDegenerate">[docs]</a>    <span class="k">def</span> <span class="nf">removeDegenerate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">compact</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Remove the degenerate elements from a TriSurface.</span>
 
 <span class="sd">        Returns a TriSurface with all degenerate elements removed.</span>
@@ -1399,7 +1399,7 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">cselect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">degenerate</span><span class="p">(),</span> <span class="n">compact</span><span class="o">=</span><span class="n">compact</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="TriSurface.collapseEdge"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.collapseEdge">[docs]</a>    <span class="k">def</span> <span class="nf">collapseEdge</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">edg</span><span class="p">):</span>
+<div class="viewcode-block" id="TriSurface.collapseEdge"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.collapseEdge">[docs]</a>    <span class="k">def</span> <span class="nf">collapseEdge</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">edg</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Collapse an edge in a TriSurface.</span>
 
 <span class="sd">        Collapsing an edge removes all the triangles connected to the edge</span>
@@ -1418,24 +1418,24 @@
         <span class="n">invee</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getElemEdges</span><span class="p">()</span><span class="o">.</span><span class="n">inverse</span><span class="p">()</span>
         <span class="n">els</span> <span class="o">=</span> <span class="n">invee</span><span class="p">[</span><span class="n">edg</span><span class="p">]</span>
         <span class="n">els</span> <span class="o">=</span> <span class="n">els</span><span class="p">[</span><span class="n">els</span><span class="o">&gt;=</span><span class="mi">0</span><span class="p">]</span>
-        <span class="n">keep</span> <span class="o">=</span> <span class="n">complement</span><span class="p">(</span><span class="n">els</span><span class="p">,</span><span class="n">n</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">nelems</span><span class="p">())</span>
+        <span class="n">keep</span> <span class="o">=</span> <span class="n">complement</span><span class="p">(</span><span class="n">els</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">nelems</span><span class="p">())</span>
         <span class="n">elems</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">[</span><span class="n">keep</span><span class="p">]</span>
         <span class="n">prop</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">prop</span>
         <span class="k">if</span> <span class="n">prop</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">prop</span> <span class="o">=</span> <span class="n">prop</span><span class="p">[</span><span class="n">keep</span><span class="p">]</span>
         <span class="c1"># replace the first node with the mean of the two</span>
-        <span class="n">node0</span><span class="p">,</span><span class="n">node1</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">edg</span><span class="p">]</span>
+        <span class="n">node0</span><span class="p">,</span> <span class="n">node1</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">edg</span><span class="p">]</span>
         <span class="c1">#print(&quot;Collapsing nodes %s and %s&quot; % (node0,node1))</span>
         <span class="n">elems</span><span class="p">[</span><span class="n">elems</span><span class="o">==</span><span class="n">node1</span><span class="p">]</span> <span class="o">=</span> <span class="n">node0</span>
         <span class="n">coords</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-        <span class="n">coords</span><span class="p">[</span><span class="n">node0</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span> <span class="n">coords</span><span class="p">[</span><span class="n">node0</span><span class="p">]</span> <span class="o">+</span> <span class="n">coords</span><span class="p">[</span><span class="n">node1</span><span class="p">]</span> <span class="p">)</span>
-        <span class="k">return</span> <span class="n">TriSurface</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span><span class="n">elems</span><span class="p">,</span><span class="n">prop</span><span class="o">=</span><span class="n">prop</span><span class="p">)</span><span class="o">.</span><span class="n">compact</span><span class="p">()</span></div>
+        <span class="n">coords</span><span class="p">[</span><span class="n">node0</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">coords</span><span class="p">[</span><span class="n">node0</span><span class="p">]</span> <span class="o">+</span> <span class="n">coords</span><span class="p">[</span><span class="n">node1</span><span class="p">])</span>
+        <span class="k">return</span> <span class="n">TriSurface</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span> <span class="n">elems</span><span class="p">,</span> <span class="n">prop</span><span class="o">=</span><span class="n">prop</span><span class="p">)</span><span class="o">.</span><span class="n">compact</span><span class="p">()</span></div>
 
 
 <span class="c1">##################  Transform surface #############################</span>
     <span class="c1"># All transformations now return a new surface</span>
 
-<div class="viewcode-block" id="TriSurface.offset"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.offset">[docs]</a>    <span class="k">def</span> <span class="nf">offset</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">distance</span><span class="o">=</span><span class="mf">1.</span><span class="p">):</span>
+<div class="viewcode-block" id="TriSurface.offset"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.offset">[docs]</a>    <span class="k">def</span> <span class="nf">offset</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">distance</span><span class="o">=</span><span class="mf">1.</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Offset a surface with a certain distance.</span>
 
 <span class="sd">        All the nodes of the surface are translated over a specified distance</span>
@@ -1443,7 +1443,7 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">n</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">avgVertexNormals</span><span class="p">()</span>
         <span class="n">coordsNew</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span> <span class="o">+</span> <span class="n">n</span><span class="o">*</span><span class="n">distance</span>
-        <span class="k">return</span> <span class="n">TriSurface</span><span class="p">(</span><span class="n">coordsNew</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">getElems</span><span class="p">(),</span> <span class="n">prop</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">prop</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="n">TriSurface</span><span class="p">(</span><span class="n">coordsNew</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">,</span> <span class="n">prop</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">prop</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="TriSurface.dualMesh"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.dualMesh">[docs]</a>    <span class="k">def</span> <span class="nf">dualMesh</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">&#39;median&#39;</span><span class="p">):</span>
@@ -1482,7 +1482,7 @@
 <span class="c1">##################  Partitioning a surface  #############################</span>
 
 
-<div class="viewcode-block" id="TriSurface.featureEdges"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.featureEdges">[docs]</a>    <span class="k">def</span> <span class="nf">featureEdges</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">angle</span><span class="o">=</span><span class="mf">60.</span><span class="p">):</span>
+<div class="viewcode-block" id="TriSurface.featureEdges"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.featureEdges">[docs]</a>    <span class="k">def</span> <span class="nf">featureEdges</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">angle</span><span class="o">=</span><span class="mf">60.</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the feature edges of the surface.</span>
 
 <span class="sd">        Feature edges are edges that are prominent features of the geometry.</span>
@@ -1517,7 +1517,7 @@
         <span class="k">return</span> <span class="n">feature</span></div>
 
 
-<div class="viewcode-block" id="TriSurface.partitionByAngle"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.partitionByAngle">[docs]</a>    <span class="k">def</span> <span class="nf">partitionByAngle</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">angle</span><span class="o">=</span><span class="mf">60.</span><span class="p">,</span><span class="n">sort</span><span class="o">=</span><span class="s1">&#39;number&#39;</span><span class="p">):</span>
+<div class="viewcode-block" id="TriSurface.partitionByAngle"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.partitionByAngle">[docs]</a>    <span class="k">def</span> <span class="nf">partitionByAngle</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">angle</span><span class="o">=</span><span class="mf">60.</span><span class="p">,</span> <span class="n">sort</span><span class="o">=</span><span class="s1">&#39;number&#39;</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Partition the surface by splitting it at sharp edges.</span>
 
 <span class="sd">        The surface is partitioned in parts in which all elements can be</span>
@@ -1551,7 +1551,7 @@
 
     <span class="c1"># This may replace CutWithPlane after it has been proved stable</span>
     <span class="c1"># and has been expanded to multiple planes</span>
-<div class="viewcode-block" id="TriSurface.cutWithPlane1"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.cutWithPlane1">[docs]</a>    <span class="k">def</span> <span class="nf">cutWithPlane1</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">side</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span><span class="n">return_intersection</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">atol</span><span class="o">=</span><span class="mf">0.</span><span class="p">):</span>
+<div class="viewcode-block" id="TriSurface.cutWithPlane1"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.cutWithPlane1">[docs]</a>    <span class="k">def</span> <span class="nf">cutWithPlane1</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">return_intersection</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">0.</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Cut a surface with a plane.</span>
 
 <span class="sd">        Cuts the surface with a plane defined by a point p and normal n.</span>
@@ -1577,10 +1577,10 @@
             <span class="c1"># Result</span>
             <span class="n">res</span> <span class="o">=</span> <span class="p">[]</span>
             <span class="k">if</span> <span class="n">side</span> <span class="ow">in</span> <span class="s1">&#39;+&#39;</span><span class="p">:</span>
-                <span class="n">Sp</span> <span class="o">=</span> <span class="n">Sp</span><span class="o">.</span><span class="n">compact</span><span class="p">()</span><span class="c1">#.fixNormals()</span>
+                <span class="n">Sp</span> <span class="o">=</span> <span class="n">Sp</span><span class="o">.</span><span class="n">compact</span><span class="p">()</span>  <span class="c1"># .fixNormals()</span>
                 <span class="n">res</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Sp</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">side</span> <span class="ow">in</span> <span class="s1">&#39;-&#39;</span><span class="p">:</span>
-                <span class="n">Sn</span> <span class="o">=</span> <span class="n">Sn</span><span class="o">.</span><span class="n">compact</span><span class="p">()</span><span class="c1">#.fixNormals()</span>
+                <span class="n">Sn</span> <span class="o">=</span> <span class="n">Sn</span><span class="o">.</span><span class="n">compact</span><span class="p">()</span>  <span class="c1"># .fixNormals()</span>
                 <span class="n">res</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Sn</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">return_intersection</span><span class="p">:</span>
                 <span class="n">res</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">I</span><span class="p">)</span>
@@ -1743,7 +1743,7 @@
                 <span class="n">quad</span> <span class="o">=</span> <span class="n">edg</span><span class="p">[</span><span class="n">cut_edges</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
                 <span class="c1">#print quad</span>
                 <span class="c1">#print quad != corner.reshape(-1,1)</span>
-                <span class="n">quad2</span> <span class="o">=</span> <span class="n">quad</span><span class="p">[</span> <span class="n">quad</span> <span class="o">!=</span> <span class="n">corner</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="p">]</span>
+                <span class="n">quad2</span> <span class="o">=</span> <span class="n">quad</span><span class="p">[</span><span class="n">quad</span> <span class="o">!=</span> <span class="n">corner</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)]</span>
                 <span class="c1">#print quad2</span>
                 <span class="c1"># Identify the node numbers</span>
                 <span class="c1"># 0   : vertex on positive side</span>
@@ -1778,7 +1778,7 @@
                 <span class="n">quad</span> <span class="o">=</span> <span class="n">edg</span><span class="p">[</span><span class="n">cut_edges</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
                 <span class="c1">#print quad</span>
                 <span class="c1">#print quad != corner.reshape(-1,1)</span>
-                <span class="n">quad2</span> <span class="o">=</span> <span class="n">quad</span><span class="p">[</span> <span class="n">quad</span> <span class="o">!=</span> <span class="n">corner</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="p">]</span>
+                <span class="n">quad2</span> <span class="o">=</span> <span class="n">quad</span><span class="p">[</span><span class="n">quad</span> <span class="o">!=</span> <span class="n">corner</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)]</span>
                 <span class="c1">#print quad2</span>
 
                 <span class="c1"># 0   : vertex on negative side</span>
@@ -1803,13 +1803,13 @@
         <span class="k">return</span> <span class="n">finalize</span><span class="p">(</span><span class="n">Sp</span><span class="p">,</span> <span class="n">Sn</span><span class="p">,</span> <span class="n">I</span><span class="p">)</span>
         <span class="c1"># Result</span>
         <span class="k">if</span> <span class="n">side</span> <span class="ow">in</span> <span class="s1">&#39;+&#39;</span><span class="p">:</span>
-            <span class="n">Sp</span> <span class="o">=</span> <span class="n">Sp</span><span class="o">.</span><span class="n">compact</span><span class="p">()</span><span class="c1">#.fixNormals()</span>
+            <span class="n">Sp</span> <span class="o">=</span> <span class="n">Sp</span><span class="o">.</span><span class="n">compact</span><span class="p">()</span>  <span class="c1"># .fixNormals()</span>
         <span class="k">if</span> <span class="n">side</span> <span class="ow">in</span> <span class="s1">&#39;-&#39;</span><span class="p">:</span>
-            <span class="n">Sn</span> <span class="o">=</span> <span class="n">Sn</span><span class="o">.</span><span class="n">compact</span><span class="p">()</span><span class="c1">#.fixNormals()</span>
+            <span class="n">Sn</span> <span class="o">=</span> <span class="n">Sn</span><span class="o">.</span><span class="n">compact</span><span class="p">()</span>  <span class="c1"># .fixNormals()</span>
         <span class="k">return</span> <span class="n">_select_side</span><span class="p">(</span><span class="n">side</span><span class="p">,</span> <span class="p">[</span><span class="n">Sp</span><span class="p">,</span> <span class="n">Sn</span><span class="p">])</span></div>
 
 
-<div class="viewcode-block" id="TriSurface.cutWithPlane"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.cutWithPlane">[docs]</a>    <span class="k">def</span> <span class="nf">cutWithPlane</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="o">*</span><span class="n">args</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+<div class="viewcode-block" id="TriSurface.cutWithPlane"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.cutWithPlane">[docs]</a>    <span class="k">def</span> <span class="nf">cutWithPlane</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Cut a surface with a plane or a set of planes.</span>
 
 <span class="sd">        Cuts the surface with one or more plane and returns either one side</span>
@@ -1826,9 +1826,9 @@
 <span class="sd">        The returned surface will have its normals fixed wherever possible.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">F</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">toFormex</span><span class="p">()</span>
-        <span class="n">R</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">cutWithPlane</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+        <span class="n">R</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">cutWithPlane</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">R</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
-            <span class="k">return</span> <span class="p">[</span> <span class="n">TriSurface</span><span class="p">(</span><span class="n">r</span><span class="p">)</span><span class="o">.</span><span class="n">fixNormals</span><span class="p">()</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">R</span> <span class="p">]</span>
+            <span class="k">return</span> <span class="p">[</span><span class="n">TriSurface</span><span class="p">(</span><span class="n">r</span><span class="p">)</span><span class="o">.</span><span class="n">fixNormals</span><span class="p">()</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">R</span><span class="p">]</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">TriSurface</span><span class="p">(</span><span class="n">R</span><span class="p">)</span><span class="o">.</span><span class="n">fixNormals</span><span class="p">()</span></div>
 
@@ -1844,7 +1844,7 @@
     <span class="c1">## it sohuld replace oit.</span>
 <span class="c1">##</span>
 
-    <span class="k">def</span> <span class="nf">intersectionWithLines</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">q</span><span class="p">,</span><span class="n">q2</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">&#39;line&#39;</span><span class="p">,</span><span class="n">atol</span><span class="o">=</span><span class="mf">1.e-5</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">intersectionWithLines</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">q2</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">&#39;line&#39;</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1.e-5</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Intersects a surface with lines.</span>
 
 <span class="sd">        Parameters:</span>
@@ -1869,7 +1869,7 @@
 <span class="sd">        &quot;&quot;&quot;</span>
 
 
-        <span class="k">def</span> <span class="nf">insideLine</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="n">v0</span><span class="p">,</span><span class="n">v1</span><span class="p">,</span><span class="n">atol</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">&#39;segment&#39;</span><span class="p">):</span>
+        <span class="k">def</span> <span class="nf">insideLine</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">v0</span><span class="p">,</span> <span class="n">v1</span><span class="p">,</span> <span class="n">atol</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">&#39;segment&#39;</span><span class="p">):</span>
             <span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">            Check points inside a segments or a ray</span>
 
@@ -1879,18 +1879,18 @@
             <span class="k">if</span> <span class="n">method</span><span class="o">==</span><span class="s1">&#39;segment&#39;</span><span class="p">:</span>
                 <span class="n">ir</span><span class="o">=</span><span class="n">length</span><span class="p">(</span><span class="n">v</span><span class="o">-</span><span class="n">v0</span><span class="p">)</span><span class="o">+</span> <span class="n">length</span><span class="p">(</span><span class="n">v</span><span class="o">-</span><span class="n">v1</span><span class="p">)</span><span class="o">&lt;</span> <span class="n">length</span><span class="p">(</span><span class="n">v1</span><span class="o">-</span><span class="n">v0</span><span class="p">)</span><span class="o">+</span><span class="n">atol</span>
             <span class="k">if</span> <span class="n">method</span><span class="o">==</span><span class="s1">&#39;ray&#39;</span><span class="p">:</span>
-                <span class="n">ir0</span> <span class="o">=</span> <span class="n">dotpr</span><span class="p">(</span><span class="n">v</span><span class="o">-</span><span class="n">v0</span><span class="p">,</span> <span class="n">normalize</span><span class="p">(</span><span class="n">v1</span><span class="o">-</span><span class="n">v0</span><span class="p">))</span><span class="o">&gt;</span><span class="mi">0</span><span class="c1">#equivalent to ir0=length(normalize(v-v0)-m)&lt;atol</span>
-                <span class="n">ir1</span> <span class="o">=</span> <span class="n">length</span><span class="p">(</span><span class="n">v</span><span class="o">-</span><span class="n">v0</span><span class="p">)</span><span class="o">&lt;</span><span class="n">atol</span><span class="c1">#point close to the ray&#39;s end</span>
+                <span class="n">ir0</span> <span class="o">=</span> <span class="n">dotpr</span><span class="p">(</span><span class="n">v</span><span class="o">-</span><span class="n">v0</span><span class="p">,</span> <span class="n">normalize</span><span class="p">(</span><span class="n">v1</span><span class="o">-</span><span class="n">v0</span><span class="p">))</span><span class="o">&gt;</span><span class="mi">0</span>  <span class="c1"># equivalent to ir0=length(normalize(v-v0)-m)&lt;atol</span>
+                <span class="n">ir1</span> <span class="o">=</span> <span class="n">length</span><span class="p">(</span><span class="n">v</span><span class="o">-</span><span class="n">v0</span><span class="p">)</span><span class="o">&lt;</span><span class="n">atol</span>  <span class="c1"># point close to the ray&#39;s end</span>
                 <span class="n">ir</span><span class="o">=</span><span class="n">ir0</span><span class="o">+</span><span class="n">ir1</span>
             <span class="k">return</span> <span class="n">ir</span>
 
-        <span class="n">r</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="n">geomtools</span><span class="o">.</span><span class="n">triangleBoundingCircle</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">])</span><span class="c1">#triangles&#39; bounding sphere</span>
+        <span class="n">r</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="n">geomtools</span><span class="o">.</span><span class="n">triangleBoundingCircle</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">])</span>  <span class="c1"># triangles&#39; bounding sphere</span>
         <span class="n">m</span> <span class="o">=</span> <span class="n">normalize</span><span class="p">(</span><span class="n">q2</span><span class="o">-</span><span class="n">q</span><span class="p">)</span>
-        <span class="n">ip</span> <span class="o">=</span> <span class="n">geomtools</span><span class="o">.</span><span class="n">pointNearLine</span><span class="p">(</span><span class="n">C</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="c1">#detects candidate lines/triangles (slow part)</span>
-        <span class="n">il</span> <span class="o">=</span> <span class="p">[</span> <span class="p">[</span> <span class="n">i</span> <span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">ip</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">ip</span><span class="p">))</span> <span class="p">]</span>
-        <span class="n">t</span><span class="p">,</span> <span class="n">l</span> <span class="o">=</span> <span class="n">concatenate</span><span class="p">(</span><span class="n">ip</span><span class="p">),</span><span class="n">concatenate</span><span class="p">(</span><span class="n">il</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">Int</span><span class="p">)</span>
-        <span class="n">p</span> <span class="o">=</span> <span class="n">geomtools</span><span class="o">.</span><span class="n">intersectionPointsLWP</span><span class="p">(</span><span class="n">q</span><span class="p">[</span><span class="n">l</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="n">l</span><span class="p">],</span> <span class="n">C</span><span class="p">[</span><span class="n">t</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">areaNormals</span><span class="p">()[</span><span class="mi">1</span><span class="p">][</span><span class="n">t</span><span class="p">],</span>  <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;pair&#39;</span><span class="p">)</span><span class="c1">#intersects candidate lines/triangles</span>
-        <span class="n">prl</span><span class="o">=</span><span class="n">where</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">isinf</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="o">+</span> <span class="n">isnan</span><span class="p">(</span><span class="n">p</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">&gt;</span><span class="mi">0</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="c1">#remove nan/inf (lines parallel to triangles)</span>
+        <span class="n">ip</span> <span class="o">=</span> <span class="n">geomtools</span><span class="o">.</span><span class="n">pointNearLine</span><span class="p">(</span><span class="n">C</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># detects candidate lines/triangles (slow part)</span>
+        <span class="n">il</span> <span class="o">=</span> <span class="p">[[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">ip</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">ip</span><span class="p">))]</span>
+        <span class="n">t</span><span class="p">,</span> <span class="n">l</span> <span class="o">=</span> <span class="n">concatenate</span><span class="p">(</span><span class="n">ip</span><span class="p">),</span> <span class="n">concatenate</span><span class="p">(</span><span class="n">il</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">Int</span><span class="p">)</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">geomtools</span><span class="o">.</span><span class="n">intersectionPointsLWP</span><span class="p">(</span><span class="n">q</span><span class="p">[</span><span class="n">l</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="n">l</span><span class="p">],</span> <span class="n">C</span><span class="p">[</span><span class="n">t</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">areaNormals</span><span class="p">()[</span><span class="mi">1</span><span class="p">][</span><span class="n">t</span><span class="p">],</span>  <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;pair&#39;</span><span class="p">)</span>  <span class="c1"># intersects candidate lines/triangles</span>
+        <span class="n">prl</span><span class="o">=</span><span class="n">where</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">isinf</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="o">+</span> <span class="n">isnan</span><span class="p">(</span><span class="n">p</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">&gt;</span><span class="mi">0</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>  <span class="c1"># remove nan/inf (lines parallel to triangles)</span>
         <span class="n">i1</span> <span class="o">=</span> <span class="n">complement</span><span class="p">(</span><span class="n">prl</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">p</span><span class="p">))</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">i1</span><span class="p">)</span><span class="o">==</span><span class="mi">0</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">Coords</span><span class="p">(),</span> <span class="p">[]</span>
@@ -1899,9 +1899,9 @@
         <span class="c1"># The use of shrink here is not a good technique!!!</span>
         <span class="c1"># Better is to include a tolerance in geomtools.insideTriangle</span>
         <span class="c1">#</span>
-        <span class="n">xt</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">t</span><span class="p">)</span><span class="o">.</span><span class="n">toFormex</span><span class="p">()</span><span class="o">.</span><span class="n">shrink</span><span class="p">(</span><span class="mf">1.</span><span class="o">+</span><span class="n">atol</span><span class="p">)[:]</span><span class="c1">#atol: insideTriangle sometimes fails on border!!</span>
+        <span class="n">xt</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">t</span><span class="p">)</span><span class="o">.</span><span class="n">toFormex</span><span class="p">()</span><span class="o">.</span><span class="n">shrink</span><span class="p">(</span><span class="mf">1.</span><span class="o">+</span><span class="n">atol</span><span class="p">)[:]</span>  <span class="c1"># atol: insideTriangle sometimes fails on border!!</span>
         <span class="n">xt</span><span class="p">,</span> <span class="n">xp</span><span class="p">,</span> <span class="n">xl</span> <span class="o">=</span> <span class="n">xt</span><span class="p">[</span><span class="n">i1</span><span class="p">],</span> <span class="n">p</span><span class="p">[</span><span class="n">i1</span><span class="p">],</span> <span class="n">l</span><span class="p">[</span><span class="n">i1</span><span class="p">]</span>
-        <span class="n">i2</span> <span class="o">=</span> <span class="n">geomtools</span><span class="o">.</span><span class="n">insideTriangle</span><span class="p">(</span><span class="n">xt</span><span class="p">,</span> <span class="n">xp</span><span class="p">[</span><span class="n">newaxis</span><span class="p">,</span> <span class="o">...</span><span class="p">])</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="c1">#remove intersections outside triangles</span>
+        <span class="n">i2</span> <span class="o">=</span> <span class="n">geomtools</span><span class="o">.</span><span class="n">insideTriangle</span><span class="p">(</span><span class="n">xt</span><span class="p">,</span> <span class="n">xp</span><span class="p">[</span><span class="n">newaxis</span><span class="p">,</span> <span class="o">...</span><span class="p">])</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># remove intersections outside triangles</span>
         <span class="n">i</span><span class="o">=</span><span class="n">i1</span><span class="p">[</span><span class="n">i2</span><span class="p">]</span>
         <span class="k">if</span> <span class="n">method</span><span class="o">!=</span><span class="s1">&#39;line&#39;</span><span class="p">:</span>
             <span class="n">xp</span><span class="p">,</span> <span class="n">xl</span><span class="o">=</span><span class="n">xp</span><span class="p">[</span><span class="n">i2</span><span class="p">],</span> <span class="n">xl</span><span class="p">[</span><span class="n">i2</span><span class="p">]</span>
@@ -1911,7 +1911,7 @@
         <span class="k">return</span> <span class="n">p</span><span class="p">,</span> <span class="n">column_stack</span><span class="p">([</span><span class="n">j</span><span class="p">,</span> <span class="n">l</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">t</span><span class="p">[</span><span class="n">i</span><span class="p">]])</span>
 
 
-<div class="viewcode-block" id="TriSurface.intersectionWithPlane"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.intersectionWithPlane">[docs]</a>    <span class="k">def</span> <span class="nf">intersectionWithPlane</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">atol</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span><span class="n">sort</span><span class="o">=</span><span class="s1">&#39;number&#39;</span><span class="p">):</span>
+<div class="viewcode-block" id="TriSurface.intersectionWithPlane"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.intersectionWithPlane">[docs]</a>    <span class="k">def</span> <span class="nf">intersectionWithPlane</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span> <span class="n">sort</span><span class="o">=</span><span class="s1">&#39;number&#39;</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the intersection lines with plane (p,n).</span>
 
 <span class="sd">        Returns a plex-2 mesh with the line segments obtained by cutting</span>
@@ -1979,7 +1979,7 @@
         <span class="n">d_ele</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="n">ele</span><span class="p">]</span>
         <span class="n">ins</span> <span class="o">=</span> <span class="n">d_ele</span> <span class="o">==</span> <span class="mf">0.</span>
         <span class="n">nins</span> <span class="o">=</span> <span class="n">ins</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-        <span class="n">ins0</span><span class="p">,</span> <span class="n">ins1</span><span class="p">,</span> <span class="n">ins2</span><span class="p">,</span> <span class="n">ins3</span> <span class="o">=</span> <span class="p">[</span> <span class="n">where</span><span class="p">(</span><span class="n">nins</span><span class="o">==</span><span class="n">i</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span> <span class="p">]</span>
+        <span class="n">ins0</span><span class="p">,</span> <span class="n">ins1</span><span class="p">,</span> <span class="n">ins2</span><span class="p">,</span> <span class="n">ins3</span> <span class="o">=</span> <span class="p">[</span><span class="n">where</span><span class="p">(</span><span class="n">nins</span><span class="o">==</span><span class="n">i</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">)]</span>
 
         <span class="c1"># No inside vertices -&gt; 2 cutting edges</span>
         <span class="k">if</span> <span class="n">ins0</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
@@ -1990,7 +1990,7 @@
         <span class="c1"># One inside vertex</span>
         <span class="k">if</span> <span class="n">ins1</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
             <span class="n">ncut1</span> <span class="o">=</span> <span class="n">ncut</span><span class="p">[</span><span class="n">ins1</span><span class="p">]</span>
-            <span class="n">cut10</span><span class="p">,</span> <span class="n">cut11</span> <span class="o">=</span> <span class="p">[</span> <span class="n">where</span><span class="p">(</span><span class="n">ncut1</span><span class="o">==</span><span class="n">i</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="p">]</span>
+            <span class="n">cut10</span><span class="p">,</span> <span class="n">cut11</span> <span class="o">=</span> <span class="p">[</span><span class="n">where</span><span class="p">(</span><span class="n">ncut1</span><span class="o">==</span><span class="n">i</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">)]</span>
             <span class="c1"># 0 cutting edges: does not generate a line segment</span>
             <span class="c1"># 1 cutting edge</span>
             <span class="k">if</span> <span class="n">cut11</span><span class="o">.</span><span class="n">size</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
@@ -2027,18 +2027,18 @@
             <span class="n">M</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span> <span class="n">M</span><span class="o">.</span><span class="n">elems</span><span class="o">.</span><span class="n">removeDegenerate</span><span class="p">()</span><span class="o">.</span><span class="n">removeDuplicate</span><span class="p">())</span>
 
             <span class="c1"># Split in connected loops</span>
-            <span class="n">parts</span> <span class="o">=</span> <span class="n">connectedLineElems</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">elems</span><span class="p">)</span>
-            <span class="n">prop</span> <span class="o">=</span> <span class="n">concatenate</span><span class="p">([</span> <span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">*</span><span class="n">part</span><span class="o">.</span><span class="n">nelems</span><span class="p">()</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">part</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">parts</span><span class="p">)])</span>
+            <span class="n">parts</span> <span class="o">=</span> <span class="n">M</span><span class="o">.</span><span class="n">elems</span><span class="o">.</span><span class="n">chained</span><span class="p">()</span>
+            <span class="n">prop</span> <span class="o">=</span> <span class="n">concatenate</span><span class="p">([[</span><span class="n">i</span><span class="p">]</span><span class="o">*</span><span class="n">part</span><span class="o">.</span><span class="n">nelems</span><span class="p">()</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">part</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">parts</span><span class="p">)])</span>
             <span class="n">elems</span> <span class="o">=</span> <span class="n">concatenate</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">sort</span> <span class="o">==</span> <span class="s1">&#39;distance&#39;</span><span class="p">:</span>
-                <span class="n">d</span> <span class="o">=</span> <span class="n">array</span><span class="p">([</span> <span class="n">M</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="n">part</span><span class="p">]</span><span class="o">.</span><span class="n">distanceFromPoint</span><span class="p">(</span><span class="n">p</span><span class="p">)</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">parts</span> <span class="p">])</span>
+                <span class="n">d</span> <span class="o">=</span> <span class="n">array</span><span class="p">([</span><span class="n">M</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="n">part</span><span class="p">]</span><span class="o">.</span><span class="n">distanceFromPoint</span><span class="p">(</span><span class="n">p</span><span class="p">)</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">parts</span><span class="p">])</span>
                 <span class="n">srt</span> <span class="o">=</span> <span class="n">argsort</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
                 <span class="n">inv</span> <span class="o">=</span> <span class="n">inverseUniqueIndex</span><span class="p">(</span><span class="n">srt</span><span class="p">)</span>
                 <span class="n">prop</span> <span class="o">=</span> <span class="n">inv</span><span class="p">[</span><span class="n">prop</span><span class="p">]</span>
             <span class="k">return</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span> <span class="n">elems</span><span class="p">,</span> <span class="n">prop</span><span class="o">=</span><span class="n">prop</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="TriSurface.slice"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.slice">[docs]</a>    <span class="k">def</span> <span class="nf">slice</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="nb">dir</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">nplanes</span><span class="o">=</span><span class="mi">20</span><span class="p">):</span>
+<div class="viewcode-block" id="TriSurface.slice"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.slice">[docs]</a>    <span class="k">def</span> <span class="nf">slice</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">nplanes</span><span class="o">=</span><span class="mi">20</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Intersect a surface with a sequence of planes.</span>
 
 <span class="sd">        A sequence of nplanes planes with normal dir is constructed</span>
@@ -2054,13 +2054,13 @@
             <span class="nb">dir</span> <span class="o">=</span> <span class="n">unitVector</span><span class="p">(</span><span class="nb">dir</span><span class="p">)</span>
         <span class="n">xmin</span><span class="p">,</span> <span class="n">xmax</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">directionalExtremes</span><span class="p">(</span><span class="nb">dir</span><span class="p">,</span> <span class="n">o</span><span class="p">)</span>
         <span class="n">P</span> <span class="o">=</span> <span class="n">Coords</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">xmin</span><span class="p">,</span> <span class="n">xmax</span><span class="p">,</span> <span class="n">nplanes</span><span class="p">)</span>
-        <span class="k">return</span> <span class="p">[</span> <span class="bp">self</span><span class="o">.</span><span class="n">intersectionWithPlane</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="nb">dir</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">P</span> <span class="p">]</span></div>
+        <span class="k">return</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">intersectionWithPlane</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="nb">dir</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">P</span><span class="p">]</span></div>
 
 
 <span class="c1">##################  Smooth a surface #############################</span>
 
 
-<div class="viewcode-block" id="TriSurface.smooth"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.smooth">[docs]</a>    <span class="k">def</span> <span class="nf">smooth</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;lowpass&#39;</span><span class="p">,</span><span class="n">iterations</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">lambda_value</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span><span class="n">neighbourhood</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span><span class="n">beta</span><span class="o">=</span><span class="mf">0.2</span><span class="p">):</span>
+<div class="viewcode-block" id="TriSurface.smooth"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.smooth">[docs]</a>    <span class="k">def</span> <span class="nf">smooth</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">&#39;lowpass&#39;</span><span class="p">,</span> <span class="n">iterations</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">lambda_value</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">neighbourhood</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">beta</span><span class="o">=</span><span class="mf">0.2</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Smooth the surface.</span>
 
 <span class="sd">        Returns a TriSurface which is a smoothed version of the original.</span>
@@ -2109,7 +2109,7 @@
                 <span class="n">xd</span> <span class="o">=</span> <span class="n">xn</span> <span class="o">-</span> <span class="p">(</span><span class="n">alpha</span><span class="o">*</span><span class="n">xo</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">alpha</span><span class="p">)</span><span class="o">*</span><span class="n">x</span><span class="p">)</span>
                 <span class="n">x</span><span class="p">[</span><span class="n">inter_vertex</span><span class="p">]</span> <span class="o">=</span> <span class="n">xn</span><span class="p">[</span><span class="n">inter_vertex</span><span class="p">]</span> <span class="o">-</span> <span class="p">(</span><span class="n">beta</span><span class="o">*</span><span class="n">xd</span><span class="p">[</span><span class="n">inter_vertex</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">beta</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="n">w</span><span class="p">[</span><span class="n">inter_vertex</span><span class="p">]</span><span class="o">*</span><span class="n">xd</span><span class="p">[</span><span class="n">adj</span><span class="p">[</span><span class="n">inter_vertex</span><span class="p">]])</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
 
-        <span class="k">else</span><span class="p">:</span> <span class="c1"># default: lowpass</span>
+        <span class="k">else</span><span class="p">:</span>  <span class="c1"># default: lowpass</span>
             <span class="n">k</span> <span class="o">=</span> <span class="mf">0.1</span>
             <span class="n">mu_value</span> <span class="o">=</span> <span class="o">-</span><span class="n">lambda_value</span><span class="o">/</span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">k</span><span class="o">*</span><span class="n">lambda_value</span><span class="p">)</span>
             <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
@@ -2120,17 +2120,17 @@
         <span class="k">return</span> <span class="n">TriSurface</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">,</span> <span class="n">prop</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">prop</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="TriSurface.smoothLowPass"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.smoothLowPass">[docs]</a>    <span class="k">def</span> <span class="nf">smoothLowPass</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">iterations</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="n">lambda_value</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span><span class="n">neighbours</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+<div class="viewcode-block" id="TriSurface.smoothLowPass"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.smoothLowPass">[docs]</a>    <span class="k">def</span> <span class="nf">smoothLowPass</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">iterations</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">lambda_value</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">neighbours</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Apply a low pass smoothing to the surface.&quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">smooth</span><span class="p">(</span><span class="s1">&#39;lowpass&#39;</span><span class="p">,</span> <span class="n">iterations</span><span class="o">//</span><span class="mi">2</span><span class="p">,</span> <span class="n">lambda_value</span><span class="p">,</span> <span class="n">neighbours</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="TriSurface.smoothLaplaceHC"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.smoothLaplaceHC">[docs]</a>    <span class="k">def</span> <span class="nf">smoothLaplaceHC</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">iterations</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="n">lambda_value</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span><span class="n">beta</span><span class="o">=</span><span class="mf">0.2</span><span class="p">):</span>
+<div class="viewcode-block" id="TriSurface.smoothLaplaceHC"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.smoothLaplaceHC">[docs]</a>    <span class="k">def</span> <span class="nf">smoothLaplaceHC</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">iterations</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">lambda_value</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span> <span class="n">beta</span><span class="o">=</span><span class="mf">0.2</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Apply Laplace smoothing with shrinkage compensation to the surface.&quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">smooth</span><span class="p">(</span><span class="s1">&#39;laplace&#39;</span><span class="p">,</span> <span class="n">iterations</span><span class="p">,</span> <span class="n">lambda_value</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="n">alpha</span><span class="p">,</span> <span class="n">beta</span><span class="o">=</span><span class="n">beta</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="TriSurface.refine"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.refine">[docs]</a>    <span class="k">def</span> <span class="nf">refine</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">max_edges</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">min_cost</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;gts&#39;</span><span class="p">):</span>
+<div class="viewcode-block" id="TriSurface.refine"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.refine">[docs]</a>    <span class="k">def</span> <span class="nf">refine</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">max_edges</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">min_cost</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">&#39;gts&#39;</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Refine the TriSurface.</span>
 
 <span class="sd">        Refining a TriSurface means increasing the number of triangles and</span>
@@ -2161,7 +2161,7 @@
 
 
 
-<div class="viewcode-block" id="TriSurface.similarity"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.similarity">[docs]</a>    <span class="k">def</span> <span class="nf">similarity</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">S</span><span class="p">):</span>
+<div class="viewcode-block" id="TriSurface.similarity"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.similarity">[docs]</a>    <span class="k">def</span> <span class="nf">similarity</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">S</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Compute the similarity with another TriSurface.</span>
 
 <span class="sd">        Compute a quantitative measure of the similarity of the volumes</span>
@@ -2185,21 +2185,21 @@
 <span class="sd">        This method uses gts library to compute the intersection or union.</span>
 <span class="sd">        If that fails, nan values are returned.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">A</span><span class="p">,</span><span class="n">B</span> <span class="o">=</span> <span class="bp">self</span><span class="p">,</span><span class="n">S</span>
+        <span class="n">A</span><span class="p">,</span> <span class="n">B</span> <span class="o">=</span> <span class="bp">self</span><span class="p">,</span> <span class="n">S</span>
         <span class="n">VA</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">volume</span><span class="p">()</span>
         <span class="n">VB</span> <span class="o">=</span> <span class="n">B</span><span class="o">.</span><span class="n">volume</span><span class="p">()</span>
         <span class="k">try</span><span class="p">:</span>
-            <span class="n">VC</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">boolean</span><span class="p">(</span><span class="n">B</span><span class="p">,</span><span class="s1">&#39;*&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">volume</span><span class="p">()</span>
+            <span class="n">VC</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">boolean</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="s1">&#39;*&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">volume</span><span class="p">()</span>
             <span class="n">VD</span> <span class="o">=</span> <span class="n">VA</span> <span class="o">+</span> <span class="n">VB</span> <span class="o">-</span> <span class="n">VC</span>
         <span class="k">except</span><span class="p">:</span>
             <span class="k">try</span><span class="p">:</span>
-                <span class="n">VD</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">boolean</span><span class="p">(</span><span class="n">B</span><span class="p">,</span><span class="s1">&#39;+&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">volume</span><span class="p">()</span>
+                <span class="n">VD</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">boolean</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="s1">&#39;+&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">volume</span><span class="p">()</span>
                 <span class="n">VC</span> <span class="o">=</span> <span class="n">VA</span> <span class="o">+</span> <span class="n">VB</span> <span class="o">-</span> <span class="n">VD</span>
             <span class="k">except</span><span class="p">:</span>
                 <span class="n">VC</span> <span class="o">=</span> <span class="n">VD</span> <span class="o">=</span> <span class="n">nan</span>
 
         <span class="n">dice</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">VC</span> <span class="o">/</span> <span class="p">(</span><span class="n">VA</span><span class="o">+</span><span class="n">VB</span><span class="p">)</span>
-        <span class="n">overlap</span> <span class="o">=</span> <span class="n">VC</span> <span class="o">/</span> <span class="nb">min</span><span class="p">([</span><span class="n">VA</span><span class="p">,</span><span class="n">VB</span><span class="p">])</span>
+        <span class="n">overlap</span> <span class="o">=</span> <span class="n">VC</span> <span class="o">/</span> <span class="nb">min</span><span class="p">([</span><span class="n">VA</span><span class="p">,</span> <span class="n">VB</span><span class="p">])</span>
         <span class="n">jaccard</span> <span class="o">=</span> <span class="n">VC</span> <span class="o">/</span> <span class="n">VD</span>
         <span class="k">return</span>  <span class="n">jaccard</span><span class="p">,</span> <span class="n">dice</span><span class="p">,</span> <span class="n">overlap</span></div>
 
@@ -2210,7 +2210,7 @@
 <span class="c1">##############################</span>
 
 
-<div class="viewcode-block" id="TriSurface.fixNormals"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.fixNormals">[docs]</a>    <span class="k">def</span> <span class="nf">fixNormals</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">outwards</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<div class="viewcode-block" id="TriSurface.fixNormals"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.fixNormals">[docs]</a>    <span class="k">def</span> <span class="nf">fixNormals</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">outwards</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Fix the orientation of the normals.</span>
 
 <span class="sd">        Some surface operations may result in improperly oriented normals,</span>
@@ -2254,7 +2254,7 @@
             <span class="k">return</span> <span class="n">S</span></div>
 
 
-<div class="viewcode-block" id="TriSurface.check"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.check">[docs]</a>    <span class="k">def</span> <span class="nf">check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">matched</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="TriSurface.check"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.check">[docs]</a>    <span class="k">def</span> <span class="nf">check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">matched</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Check the surface using gtscheck.</span>
 
 <span class="sd">        Uses the external program `gtscheck` to check whether the surface</span>
@@ -2297,7 +2297,7 @@
         <span class="k">with</span> <span class="n">utils</span><span class="o">.</span><span class="n">TempDir</span><span class="p">()</span> <span class="k">as</span> <span class="n">tmpdir</span><span class="p">:</span>
             <span class="n">tmp</span> <span class="o">=</span> <span class="n">tmpdir</span> <span class="o">/</span> <span class="s1">&#39;surface.gts&#39;</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span> <span class="s1">&#39;gts&#39;</span><span class="p">)</span>
-            <span class="n">P</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">system</span><span class="p">(</span><span class="s2">&quot;gtscheck -v&quot;</span><span class="p">,</span><span class="n">stdin</span><span class="o">=</span><span class="n">tmp</span><span class="p">)</span>
+            <span class="n">P</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">system</span><span class="p">(</span><span class="s2">&quot;gtscheck -v&quot;</span><span class="p">,</span> <span class="n">stdin</span><span class="o">=</span><span class="n">tmp</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
                 <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">sta</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
@@ -2322,7 +2322,7 @@
                 <span class="k">return</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span><span class="p">,</span> <span class="kc">None</span></div>
 
 
-<div class="viewcode-block" id="TriSurface.split"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.split">[docs]</a>    <span class="k">def</span> <span class="nf">split</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">base</span><span class="p">,</span><span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="TriSurface.split"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.split">[docs]</a>    <span class="k">def</span> <span class="nf">split</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">base</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Split the surface using gtssplit.</span>
 
 <span class="sd">        Splits the surface into connected and manifold components.</span>
@@ -2349,7 +2349,7 @@
             <span class="c1">#</span>
 
 
-<div class="viewcode-block" id="TriSurface.coarsen"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.coarsen">[docs]</a>    <span class="k">def</span> <span class="nf">coarsen</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">min_edges</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">max_cost</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+<div class="viewcode-block" id="TriSurface.coarsen"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.coarsen">[docs]</a>    <span class="k">def</span> <span class="nf">coarsen</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">min_edges</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">max_cost</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
                 <span class="n">mid_vertex</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">length_cost</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">max_fold</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
                 <span class="n">volume_weight</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">boundary_weight</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">shape_weight</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
                 <span class="n">progressive</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">log</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
@@ -2425,7 +2425,7 @@
             <span class="k">return</span> <span class="n">S</span></div>
 
 
-<div class="viewcode-block" id="TriSurface.gts_refine"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.gts_refine">[docs]</a>    <span class="k">def</span> <span class="nf">gts_refine</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">max_edges</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">min_cost</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">log</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="TriSurface.gts_refine"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.gts_refine">[docs]</a>    <span class="k">def</span> <span class="nf">gts_refine</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">max_edges</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">min_cost</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">log</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Refine the TriSurface.</span>
 
 <span class="sd">        Refining a TriSurface means increasing the number of triangles and</span>
@@ -2471,7 +2471,7 @@
             <span class="k">return</span> <span class="n">S</span></div>
 
 
-<div class="viewcode-block" id="TriSurface.gts_smooth"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.gts_smooth">[docs]</a>    <span class="k">def</span> <span class="nf">gts_smooth</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">iterations</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">lambda_value</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span><span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="TriSurface.gts_smooth"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.gts_smooth">[docs]</a>    <span class="k">def</span> <span class="nf">gts_smooth</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">iterations</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">lambda_value</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Smooth the surface using gtssmooth.</span>
 
 <span class="sd">        Smooth a surface by applying iterations of a Laplacian filter.</span>
@@ -2514,7 +2514,7 @@
             <span class="k">return</span> <span class="n">S</span></div>
 
 
-<div class="viewcode-block" id="TriSurface.inside"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.inside">[docs]</a>    <span class="k">def</span> <span class="nf">inside</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">pts</span><span class="p">,</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;gts&#39;</span><span class="p">,</span><span class="n">tol</span><span class="o">=</span><span class="s1">&#39;auto&#39;</span><span class="p">,</span><span class="n">multi</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="TriSurface.inside"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.inside">[docs]</a>    <span class="k">def</span> <span class="nf">inside</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pts</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">&#39;gts&#39;</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="s1">&#39;auto&#39;</span><span class="p">,</span> <span class="n">multi</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Test which of the points pts are inside the surface.</span>
 
 <span class="sd">        Parameters</span>
@@ -2557,7 +2557,7 @@
         <span class="k">return</span> <span class="n">complement</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inside</span><span class="p">(</span><span class="n">pts</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">pts</span><span class="p">))</span></div>
 
 
-<div class="viewcode-block" id="TriSurface.voxelize"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.voxelize">[docs]</a>    <span class="k">def</span> <span class="nf">voxelize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">bbox</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span><span class="n">return_formex</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="TriSurface.voxelize"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.voxelize">[docs]</a>    <span class="k">def</span> <span class="nf">voxelize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">bbox</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">return_formex</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Voxelize the volume inside a closed surface.</span>
 
 <span class="sd">        Parameters</span>
@@ -2598,27 +2598,27 @@
 
         <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">simple</span>
         <span class="k">if</span> <span class="n">isFloat</span><span class="p">(</span><span class="n">bbox</span><span class="p">):</span>
-            <span class="n">a</span><span class="p">,</span><span class="n">b</span> <span class="o">=</span> <span class="mf">1.0</span><span class="o">+</span><span class="n">bbox</span><span class="p">,</span> <span class="n">bbox</span>
+            <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="mf">1.0</span><span class="o">+</span><span class="n">bbox</span><span class="p">,</span> <span class="n">bbox</span>
             <span class="n">bbox</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bbox</span><span class="p">()</span>
-            <span class="n">bbox</span> <span class="o">=</span> <span class="p">[</span> <span class="n">a</span><span class="o">*</span><span class="n">bbox</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">-</span><span class="n">b</span><span class="o">*</span><span class="n">bbox</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">a</span><span class="o">*</span><span class="n">bbox</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">-</span><span class="n">b</span><span class="o">*</span><span class="n">bbox</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
-        <span class="n">bbox</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">bbox</span><span class="p">,</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">),</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;f&#39;</span><span class="p">)</span>
+            <span class="n">bbox</span> <span class="o">=</span> <span class="p">[</span><span class="n">a</span><span class="o">*</span><span class="n">bbox</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">-</span><span class="n">b</span><span class="o">*</span><span class="n">bbox</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">a</span><span class="o">*</span><span class="n">bbox</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">-</span><span class="n">b</span><span class="o">*</span><span class="n">bbox</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
+        <span class="n">bbox</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">bbox</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;f&#39;</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">isInt</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
             <span class="n">sz</span> <span class="o">=</span> <span class="n">bbox</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">-</span><span class="n">bbox</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
             <span class="n">step</span> <span class="o">=</span> <span class="n">sz</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">/</span> <span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
             <span class="n">n</span> <span class="o">=</span> <span class="n">ceil</span><span class="p">(</span><span class="n">sz</span> <span class="o">/</span> <span class="n">step</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">Int</span><span class="p">)</span>
-        <span class="n">n</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="mi">3</span><span class="p">,),</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">)</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="mi">3</span><span class="p">,),</span> <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">)</span>
         <span class="n">X</span> <span class="o">=</span> <span class="n">simple</span><span class="o">.</span><span class="n">regularGrid</span><span class="p">(</span><span class="n">bbox</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">bbox</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">+</span><span class="n">n</span><span class="o">*</span><span class="n">step</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">swapaxes</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="n">ind</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inside</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
         <span class="n">vox</span> <span class="o">=</span> <span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">uint8</span><span class="p">)</span>
         <span class="n">vox</span><span class="o">.</span><span class="n">ravel</span><span class="p">()[</span><span class="n">ind</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
         <span class="k">if</span> <span class="n">return_formex</span><span class="p">:</span>
-            <span class="n">P</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span>
+            <span class="n">P</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
             <span class="n">P</span><span class="o">.</span><span class="n">setProp</span><span class="p">(</span><span class="n">vox</span><span class="o">.</span><span class="n">ravel</span><span class="p">())</span>
-            <span class="k">return</span> <span class="n">vox</span><span class="p">,</span><span class="n">P</span>
+            <span class="k">return</span> <span class="n">vox</span><span class="p">,</span> <span class="n">P</span>
         <span class="k">return</span> <span class="n">vox</span></div>
 
 
-<div class="viewcode-block" id="TriSurface.tetgen"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.tetgen">[docs]</a>    <span class="k">def</span> <span class="nf">tetgen</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">quality</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span><span class="n">volume</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">filename</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="TriSurface.tetgen"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.tetgen">[docs]</a>    <span class="k">def</span> <span class="nf">tetgen</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">quality</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">volume</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">filename</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Create a tetrahedral mesh inside the surface.</span>
 
 <span class="sd">        This uses :func:`~plugins.tetgen.tetMesh` to generate a quality</span>
@@ -2671,7 +2671,7 @@
         <span class="k">return</span> <span class="n">res</span><span class="p">[</span><span class="s1">&#39;tetgen.ele&#39;</span><span class="p">]</span></div>
 
 
-    <span class="nd">@utils</span><span class="o">.</span><span class="n">deprecated_by</span><span class="p">(</span><span class="s1">&#39;TriSurface.facetArea&#39;</span><span class="p">,</span><span class="s1">&#39;TriSurface.areas&#39;</span><span class="p">)</span>
+    <span class="nd">@utils</span><span class="o">.</span><span class="n">deprecated_by</span><span class="p">(</span><span class="s1">&#39;TriSurface.facetArea&#39;</span><span class="p">,</span> <span class="s1">&#39;TriSurface.areas&#39;</span><span class="p">)</span>
     <span class="k">def</span> <span class="nf">facetArea</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">areas</span><span class="p">()</span></div>
 
@@ -2680,19 +2680,19 @@
 <span class="c1">####### Deprecated functions #######################</span>
 
 
-<span class="nd">@utils</span><span class="o">.</span><span class="n">deprecated_by</span><span class="p">(</span><span class="s1">&#39;trisurface.Sphere&#39;</span><span class="p">,</span><span class="s1">&#39;simple.sphere&#39;</span><span class="p">)</span>
-<span class="k">def</span> <span class="nf">Sphere</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span><span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span><span class="n">filename</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="nd">@utils</span><span class="o">.</span><span class="n">deprecated_by</span><span class="p">(</span><span class="s1">&#39;trisurface.Sphere&#39;</span><span class="p">,</span> <span class="s1">&#39;simple.sphere&#39;</span><span class="p">)</span>
+<span class="k">def</span> <span class="nf">Sphere</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">filename</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">simple</span>
     <span class="k">return</span> <span class="n">simple</span><span class="o">.</span><span class="n">sphere</span><span class="p">(</span><span class="n">ndiv</span><span class="o">=</span><span class="mi">2</span><span class="o">**</span><span class="p">(</span><span class="n">level</span><span class="o">-</span><span class="mi">1</span><span class="p">))</span>
 
-<span class="nd">@utils</span><span class="o">.</span><span class="n">deprecated_by</span><span class="p">(</span><span class="s1">&#39;trisurface.intersectSurfaceWithLines&#39;</span><span class="p">,</span><span class="s1">&#39;trisurface.intersectionWithLines&#39;</span><span class="p">)</span>
+<span class="nd">@utils</span><span class="o">.</span><span class="n">deprecated_by</span><span class="p">(</span><span class="s1">&#39;trisurface.intersectSurfaceWithLines&#39;</span><span class="p">,</span> <span class="s1">&#39;trisurface.intersectionWithLines&#39;</span><span class="p">)</span>
 <span class="k">def</span> <span class="nf">intersectSurfaceWithLines</span><span class="p">(</span><span class="n">ts</span><span class="p">,</span> <span class="n">qli</span><span class="p">,</span> <span class="n">mli</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1.e-5</span><span class="p">):</span>
     <span class="k">pass</span>
 <span class="c1">##this function has been removed. You can get the same results using:</span>
 <span class="c1">##      P,X=intersectionWithLines(self, q, m, q2,atol=1.e-5)</span>
 <span class="c1">##      P,L,T = P[X[:, 0]], X[:, 1], X[:, 2]</span>
 
-<span class="nd">@utils</span><span class="o">.</span><span class="n">deprecated_by</span><span class="p">(</span><span class="s1">&#39;trisurface.intersectSurfaceWithSegments&#39;</span><span class="p">,</span><span class="s1">&#39;trisurface.intersectionWithLines&#39;</span><span class="p">)</span>
+<span class="nd">@utils</span><span class="o">.</span><span class="n">deprecated_by</span><span class="p">(</span><span class="s1">&#39;trisurface.intersectSurfaceWithSegments&#39;</span><span class="p">,</span> <span class="s1">&#39;trisurface.intersectionWithLines&#39;</span><span class="p">)</span>
 <span class="k">def</span> <span class="nf">intersectSurfaceWithSegments</span><span class="p">(</span><span class="n">s1</span><span class="p">,</span> <span class="n">segm</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1.e-5</span><span class="p">):</span>
     <span class="k">pass</span>
 <span class="c1">##this function has been removed. You can get the same results using:</span>
@@ -2740,7 +2740,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.6-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -2748,7 +2748,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Apr 19, 2019.
+      Last updated on Jun 17, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
