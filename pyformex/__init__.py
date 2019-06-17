@@ -172,7 +172,7 @@ if installtype in 'SG':
         """Run command"""
         import subprocess
         P = subprocess.Popen(
-            cmd, stdout=subprocess.PIPE, shell=True, universal_newlines=True
+            str(cmd), stdout=subprocess.PIPE, shell=True, universal_newlines=True
         )
         out, err = P.communicate()
         return P.returncode, out, err
@@ -181,7 +181,11 @@ if installtype in 'SG':
     source_clean = os.path.join(pyformexdir, 'source_clean')
     if os.path.exists(source_clean):
         try:
-            run_cmd(str(source_clean))
+            import importlib
+            suffix = importlib.machinery.EXTENSION_SUFFIXES[0]
+            cmd = "%s --keep_modules '*%s'" % (source_clean, suffix)
+            print("Source clean command: %s" % cmd)
+            run_cmd(cmd)
         except:
             print(
                 "Error while executing %s, ignore error and continue" %

@@ -2618,8 +2618,6 @@ static PyMethodDef extension_methods[] =
 };
 
 /* Initialize the module */
-#if PY_MAJOR_VERSION >= 3
-
 static struct PyModuleDef moduledef = {
         PyModuleDef_HEAD_INIT,
         "misc_",   // module name
@@ -2632,30 +2630,17 @@ static struct PyModuleDef moduledef = {
         NULL
 };
 
-
-#define INITERROR return NULL
 PyMODINIT_FUNC PyInit_nurbs_(void)
-#else
-#define INITERROR return
-void initnurbs_(void)
-#endif
 {
-  PyObject* m;
-#if PY_MAJOR_VERSION >= 3
-  m = PyModule_Create(&moduledef);
-#else
-  m = Py_InitModule3("nurbs_", extension_methods, NULL);
-#endif
-  if (m == NULL)
-    INITERROR;
-  PyModule_AddStringConstant(m,"__version__",__version__);
-  PyModule_AddStringConstant(m,"__doc__",__doc__);
-  PyModule_AddIntConstant(m,"accelerated",1);
-  import_array(); /* Get access to numpy array API */
-
-#if PY_MAJOR_VERSION >= 3
-  return m;
-#endif
+    PyObject* m;
+    m = PyModule_Create(&moduledef);
+    if (m == NULL)
+	return NULL;
+    PyModule_AddStringConstant(m,"__version__",__version__);
+    PyModule_AddStringConstant(m,"__doc__",__doc__);
+    PyModule_AddIntConstant(m,"accelerated",1);
+    import_array(); /* Get access to numpy array API */
+    return m;
 }
 
 /* End */

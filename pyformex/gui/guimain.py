@@ -1625,7 +1625,7 @@ def runGUI():
 
     pf.interactive = True
 
-    if pf.cfg['gui/easter_egg'] and False:
+    if pf.cfg['gui/easter_egg'] and True:
         pf.debug("Show easter egg", pf.DEBUG.INFO)
         try:
             draw.playScript(easter_egg, encoding='egg')

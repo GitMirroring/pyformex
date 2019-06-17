@@ -1,12 +1,19 @@
 #!/bin/bash
-
 #
-# Script to clean pyFormex SVN TREE
+# Script to clean pyFormex source tree
+# This is run when pyFormex is starting from the source, to cleanup
+# any lingering files from old versions that may hinder correct working.
 #
-echo "CLEANING pyFormex SVN TREE"
+echo "CLEANING pyFormex SOURCE TREE"
 pyformexdir=$(dirname $0)
 cd $pyformexdir
 pwd
+keep_modules=
+if [ "$1" = "--keep_modules" ]; then
+    keep_modules="-not -name '$2'"
+fi
+find . -name '*.pyc' -delete
+eval "find lib -name *.so $keep_modules -delete"
 rm -rf legacy
 rm -f lib/drawgl*
 rm -f misc.pyc scriptsmenu.pyc gui/drawgl.pyc gui/gui.pyc gui/help.pyc gui/imagecolor.pyc gui/messages.pyc plugins/surface.pyc plugins/mesh.pyc plugins/mesh_menu.pyc plugins/geomtools.pyc opengl/draw.pyc gui/actors.pyc gui/decors.pyc gui/marks.pyc gui/canvas.pyc gui/colors.pyc plugins/inertia.pyc plugins/trisurface.pyc
