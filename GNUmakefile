@@ -188,11 +188,7 @@ bumprelease:
 	python3 release.py bumprelease
 	make version
 
-# We do not need this: it is only used when running from git sources
-# and we set it dynamically then from __init__.py
-#revision:
-	#sed -i "s|__revision__ = .*|__revision__ = '$$(git describe --always)'|" ${PYFORMEXDIR}/__init__.py
-
+# Fix version in the source files after changing RELEASE file
 version: ${PYFORMEXDIR}/__init__.py setup.py ${SPHINXDIR}/conf.py ${SPHINXDIR}/defines.inc ${LIBSOURCE} ${PYFORMEXDIR}/plugins/fe_abq.py showversion
 
 ${PYFORMEXDIR}/__init__.py: RELEASE
