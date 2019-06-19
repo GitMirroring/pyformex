@@ -53,7 +53,7 @@ def detect(trypaths=None):
     path = ''
     calpy = calpy.split('-')[0]  # trim the version trailer
     if software.checkVersion('calpy', '0.3.4-rev3', external=True) >= 0:
-        P = utils.command('calpy --whereami')
+        P = utils.command('calpy3 --whereami')
         if not P.sta:
             path = P.out.splitlines()[0]
             pf.debug("I found calpy in %s" % path)
@@ -77,9 +77,6 @@ def detect(trypaths=None):
 
 
 def check(trypaths=None):
-    """Warn the user that calpy was not found."""
-    pf.warning("Calpy, can currently not yet be run from Python3.")
-    return False
 
     if calpy_path is None:
         detect(trypaths)

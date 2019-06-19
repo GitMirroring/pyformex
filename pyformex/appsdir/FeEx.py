@@ -24,12 +24,8 @@
 """FeEx
 
 """
-from __future__ import absolute_import, division, print_function
 
-_status = 'checked'
-_level = 'advanced'
-_topics = ['FEA']
-_techniques = ['menu', 'dialog', 'persistence', 'color', 'isopar']
+from importlib import reload
 
 from pyformex.gui.draw import *
 from pyformex import utils
