@@ -80,7 +80,7 @@ known_externals = {
 # abaqus because command may hang longtime on checking the license server
 #    'abaqus': ('abaqus info=sys|head -n2|tail -n1', 'Abaqus (\S+)'),
     'admesh': ('admesh --version', r'ADMesh - version (\S+)'),
-#    'calculix': ('ccx -v', r'.*version (\S+)'),
+    'calculix': ("ccx -v|tr '\n' ' '", r'[\n]*.*ersion (\S+)'),
     'calix': ('calix --version', r'CALIX-(\S+)'),
     'calpy': ('calpy3 --version', r'calpy (\S+)'),
     'dxfparser': ('pyformex-dxfparser --version', r'dxfparser (\S+)'),
@@ -90,9 +90,9 @@ known_externals = {
     'gts-bin': ('gts2stl -h', r'Usage(:) '),
     'gts-extra': ('gtsinside -h', r'Usage(:) '),
     'imagemagick': ('import -version', r'Version: ImageMagick (\S+)'),
-#    'postabq': ('pyformex-postabq -V', r'postabq (\S+).*'),
+    'postabq': ('pyformex-postabq -V', r'postabq (\S+).*'),
     'python': ('python3 --version', r'Python (\S+)'),
-#    'recordmydesktop': ('recordmydesktop --version', r'recordMyDesktop v(\S+)'),
+    'recordmydesktop': ('recordmydesktop --version', r'recordMyDesktop v(\S+)'),
     'tetgen': ("bash -c 'type -p tetgen'", r'(\S+)'),
     'units': ('units --version', r'GNU Units version (\S+)'),
     'vmtk': ("bash -c 'type -p vmtk'", r'(\S+)'),
@@ -366,6 +366,10 @@ def checkExternal(name, command=None, answer=None, quiet=False):
     pf.debug("Status:\n%s\nStdout:\n%s\nStderr:\n%s" % (P.sta, P.out, P.err), pf.DEBUG.DETECT)
     version = ''
     # Beware: some programs write their version to stderr, others to stdout
+    print(command)
+    print(f"out:{P.out}")
+    print(f"err:{P.err}")
+    print(f"sta:{P.sta}")
     m = None
     if P.out:
         m = re.match(answer, P.out)
