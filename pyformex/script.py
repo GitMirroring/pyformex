@@ -62,6 +62,8 @@ from pyformex.olist import List
 from pyformex.varray import Varray
 from pyformex.formex import *
 from pyformex.mesh import Mesh
+from pyformex.coords import Coords
+from pyformex.elements import Elems
 from pyformex.trisurface import TriSurface
 from pyformex.coordsys import CoordSys
 from pyformex.plugins.curve import PolyLine, BezierSpline

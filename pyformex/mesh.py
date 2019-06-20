@@ -2899,7 +2899,7 @@ class Mesh(Geometry):
 
         coords, elems = mergeMeshes(meshes, fuse=fuse, **kargs)
         elems = concatenate(elems, axis=0)
-        return clas(coords, elems, prop=prop, eltype=eltype.pop())
+        return clas(coords, Elems(elems, eltype=eltype.pop()), prop=prop)
 
 
     # Test and clipping functions
@@ -3225,24 +3225,30 @@ def mergeNodes(nodes, fuse=True, **kargs):
 
 
 def mergeMeshes(meshes, fuse=True, **kargs):
-    """Merge all the nodes of a list of Meshes.
+    """Merge a list of Meshes to a single list of nodes.
 
-    Each item in meshes is a Mesh instance.
-    The return value is a tuple with:
+    Parameters
+    ----------
+    meshes: list of Mesh instances
+        The Meshes to be merged.
+    fuse: bool
+        If True (default), coinciding nodes will be fused to single nodes.
+        If set False, all original nodes are retained, only renumbered.
+    **kargs: other parameters to pass to the :meth:`mergeNodes` method.
 
-    - the coordinates of all unique nodes,
-    - a list of elems corresponding to the input list,
-      but with numbers referring to the new coordinates.
+    Returns
+    -------
+    coords: Coords
+        The single list of nodal coordinates obtained from merging the Meshes.
+    elems: list of Elems
+        A list of Elems instances corresponding to those of the input Meshes,
+        but with numbers referring to the new (single) coords array.
 
-    The merging operation can be tuned by specifying extra arguments
-    that will be passed to :meth:`coords.Coords:fuse`.
-    Setting fuse=False will merely concatenate all the mesh.coords, but
-    not fuse them.
     """
     coords = [m.coords for m in meshes]
     elems = [m.elems for m in meshes]
     coords, index = mergeNodes(coords, fuse, **kargs)
-    return coords, [Connectivity(i[e], eltype=e.eltype) for i, e in zip(index, elems)]
+    return coords, [Elems(i[e], eltype=e.eltype) for i, e in zip(index, elems)]
 
 
 def line2_wts(seed0):
