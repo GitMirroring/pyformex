@@ -614,7 +614,8 @@ def importCalculix(fn=None):
         parts = readInpFile(meshfile)
         print(type(parts))
         print(parts.keys())
-        meshes = parts.values()[0]
+        # TODO: this does no longer work in py3
+        meshes = list(parts.values())[0]
         print(type(meshes))
         #fem = Model(meshes=meshes,fuse=False)
         DB = ccxdat.createResultDB(meshes)
@@ -719,7 +720,8 @@ def dialog_getresults():
     """Return the dialog data with short keys."""
     dialog.acceptData()
     data = dialog.results
-    data['resindex'] = result_types.values().index(data['restype'])
+    # TODO sanitize the use of list
+    data['resindex'] = list(result_types.values()).index(data['restype'])
     return data
 
 
@@ -779,7 +781,7 @@ def show_results(data):
     # Get the scalar element result values from the results.
     val = None
     if resindex > 0:
-        key = result_types.keys()[resindex]
+        key = list(result_types.keys())[resindex]
         print("RESULT KEY = %s" % key)
         if key == 'Computed':
             if askPoint():
@@ -789,7 +791,7 @@ def show_results(data):
             if key == 'U':
                 val = norm2(val)
     if val is not None:
-        txt += result_types.values()[resindex]
+        txt += list(result_types.values())[resindex]
     #print("RESULT ELTYPE: %s" % [e.eltype.name() for e in elems])
     showResults(nodes, elems, displ, txt, val, showref, dscale, count, sleeptime, symmetric_scale)
     return val
@@ -845,7 +847,7 @@ def open_dialog():
             _I('step', text='Step', choices=DB.getSteps(), onselect=set_inc_choices),
             _I('inc', text='Increment', choices=[1]),
             _I('elgroup', text='Element Group', choices=['--ALL--', ]),
-            _I('restype', text='Type of result', choices=result_types.values()),
+            _I('restype', text='Type of result', choices=list(result_types.values())),
             _I('autoscale', text='Autocalculate deformation scale', value=True),
             _I('dscale', text='Deformation scale', value=100.),
             _I('symmetric_scale', text='Symmetric scale', value=False),
@@ -887,19 +889,19 @@ def open_dialog():
         default='Show',
         )
     # Update the data items from saved values
-    try:
-        newdata = named('PostProcMenu_data')
-    except:
-        newdata = {}
-        pass
-    if selection.check(single=True):
-        newdata['feresult'] = selection.names[0]
-    if DB:
-        newdata['elgroup'] = ['--ALL--', ] + DB.elems.keys()
-    dialog.updateData(newdata)
+    # try:
+    #     newdata = named('PostProcMenu_data')
+    # except:
+    #     newdata = {}
+    #     pass
+    # if selection.check(single=True):
+    #     newdata['feresult'] = selection.names[0]
+    # if DB:
+    #     newdata['elgroup'] = ['--ALL--', ] + list(DB.elems.keys())
+    # dialog.updateData(newdata)
 
-    dialog['step'].setChoices(DB.getSteps())
-    dialog['inc'].setChoices(DB.getIncs(DB.getSteps()[0]))
+    # dialog['step'].setChoices(DB.getSteps())
+    # dialog['inc'].setChoices(DB.getIncs(DB.getSteps()[0]))
     dialog.show()
     #pf.PF['__PostProcMenu_dialog__'] = dialog
 

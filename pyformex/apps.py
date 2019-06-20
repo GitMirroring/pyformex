@@ -191,13 +191,8 @@ def unload(appname):
         refcnt = sys.getrefcount(app)
         if refcnt == 4:
             pf.debug("Unloading %s" % name, pf.DEBUG.APPS)
-            ## k = globals().keys()
-            ## k.sort()
-            ## print k
             del globals()[appname]
             del sys.modules[name]
-            ## refcnt = sys.getrefcount(app)
-            ## print refcnt
             del app
         else:
             print("Can not unload %s" % name)

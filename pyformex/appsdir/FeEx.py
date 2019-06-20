@@ -29,7 +29,6 @@ from importlib import reload
 
 from pyformex.gui.draw import *
 from pyformex import utils
-from pyformex import zip
 from pyformex import GUI, PF
 from pyformex.gui import menu
 from pyformex import elements
