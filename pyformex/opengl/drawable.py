@@ -922,12 +922,12 @@ class Actor(BaseActor):
         if wiremode > 0 and self.edges is not None:
             if wiremode == 1:
                 # all edges:
-                print("ADDWIRES %s" % self.edges)
-                print(self.edges.shape)
+                #print("ADDWIRES %s" % self.edges)
+                #print(self.edges.shape)
                 elems = self.subElems(nsel=self.edges)
             elif wiremode == 2:
                 # border edges
-                print("SELF.ELEMS",self.elems)
+                #print("SELF.ELEMS",self.elems)
                 inv = at.inverseIndex(self.elems.reshape(-1, 1))[:, -1]
                 #print("INVERSE",inv)
                 M = Mesh(self.coords, self.elems)
