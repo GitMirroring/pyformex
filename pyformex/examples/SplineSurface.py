@@ -49,7 +49,6 @@ splines can be chosen. The number of elements across the splines is
 currently unused.
 """
 from __future__ import absolute_import, division, print_function
-from pyformex import zip
 
 _status = 'checked'
 _level = 'advanced'

@@ -56,7 +56,6 @@ if (sys.hexversion & 0xFFFF0000) == 0x03010000:
 
     __builtins__['callable'] = callable
 
-zip = __builtins__['zip']
 round = __builtins__['round']
 __builtins__['unicode'] = str
 

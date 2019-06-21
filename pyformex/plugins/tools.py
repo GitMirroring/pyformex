@@ -27,7 +27,6 @@
 Graphic Tools for pyFormex.
 """
 from __future__ import absolute_import, division, print_function
-from pyformex import zip
 
 import pyformex as pf
 from pyformex.coords import *

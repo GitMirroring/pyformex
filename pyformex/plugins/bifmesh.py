@@ -26,7 +26,6 @@
 
 """
 from __future__ import absolute_import, division, print_function
-from pyformex import zip
 
 from numpy import *
 from pyformex.trisurface import *

@@ -31,7 +31,6 @@ from __future__ import absolute_import, division, print_function
 import numpy as np
 
 import pyformex as pf
-from pyformex import zip
 from pyformex import arraytools as at
 from pyformex.coords import Coords
 from pyformex.connectivity import Connectivity

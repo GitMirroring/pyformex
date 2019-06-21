@@ -30,7 +30,6 @@ orientation in a confined space. Finally, the stars are drawn with random
 RGB colors.
 """
 from __future__ import absolute_import, division, print_function
-from pyformex import zip
 
 _status = 'checked'
 _level = 'beginner'

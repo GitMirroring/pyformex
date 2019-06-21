@@ -32,7 +32,6 @@ pyFormex in a unified way.
 from __future__ import absolute_import, division, print_function
 
 import pyformex as pf
-from pyformex import zip
 from pyformex.arraytools import splitar
 
 from multiprocessing import Pool, cpu_count, Process, Queue

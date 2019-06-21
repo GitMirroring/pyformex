@@ -44,7 +44,6 @@ of results from Finite Element simulation programs.
 
 """
 from __future__ import absolute_import, division, print_function
-from pyformex import zip
 
 from pyformex.opengl.colors import *
 from pyformex.arraytools import stuur

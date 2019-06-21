@@ -30,7 +30,6 @@ in n variables.
 """
 
 from __future__ import absolute_import, division, print_function
-from pyformex import zip
 
 import numpy as np
 from pyformex import arraytools as at

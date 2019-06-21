@@ -33,7 +33,6 @@ _topics = ['geometry']
 _techniques = ['color']
 
 from pyformex.gui.draw import *
-from pyformex import zip
 from pyformex import simple
 
 

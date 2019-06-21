@@ -31,7 +31,6 @@ http://paulbourke.net/geometry/polygonise/
 
 """
 from __future__ import absolute_import, division, print_function
-from pyformex import zip
 
 import numpy as np
 from pyformex.multi import multitask, cpu_count, splitar

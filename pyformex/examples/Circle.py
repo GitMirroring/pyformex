@@ -34,7 +34,6 @@ _techniques = ['connect', 'dialog', 'animation']
 
 from pyformex.gui.draw import *
 
-from pyformex import zip
 from pyformex.simple import circle
 from pyformex.geomtools import rotationAngle
 

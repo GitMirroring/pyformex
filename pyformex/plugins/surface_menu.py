@@ -31,7 +31,6 @@ from __future__ import absolute_import, division, print_function
 from collections import OrderedDict
 
 import pyformex as pf
-from pyformex import zip, simple, timer
 from pyformex.gui import widgets, menu
 from pyformex.plugins import plot2d, fe_abq
 
