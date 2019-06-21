@@ -30,10 +30,10 @@ from __future__ import absolute_import, division, print_function
 
 import sys
 import gzip
+import pickle
 
 import pyformex as pf
 from pyformex import Path
-from pyformex import pickle
 from pyformex import utils
 
 from pyformex.track import TrackedDict

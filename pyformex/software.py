@@ -665,7 +665,7 @@ def storeSoftware(soft, fn, mode='pretty'):
         conf = soft2config(soft)
         conf.write(fn)
     elif mode == 'pickle':
-        from pyformex import pickle
+        import pickle
         print(("PICKLING", soft))
         pickle.dump(soft, open(fn, 'w'))
 
@@ -687,7 +687,7 @@ def readSoftware(fn, mode='python'):
         conf = config.Config(fn)
         soft = config2soft(conf)
     elif mode == 'pickle':
-        from pyformex import pickle
+        import pickle
         soft = pickle.load(open(fn, 'r'))
     return soft
 

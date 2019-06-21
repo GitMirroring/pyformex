@@ -35,15 +35,6 @@ versions might cause compilation to fail.
 from __future__ import absolute_import, division, print_function
 
 py3_warning = ''
-# py3_warning = """
-# #####################################################################
-# ##  Warning! This is an experimental Python3 version of pyFormex.  ##
-# ##  While most things will work correctly, you should be aware of  ##
-# ##  this and pay extra attention to warnings and messages.         ##
-# ##  For production purposes, we recommend the Python2 version.     ##
-# #####################################################################
-# """
-# print(py3_warning)
 
 import sys
 if (sys.hexversion & 0xFFFF0000) == 0x03010000:
@@ -69,10 +60,6 @@ def to_str(s):
     else:
         raise valueError("Input should be str or bytes")
 
-
-# from pathlib import Path
-
-import pickle
 
 
 def execFile(f, *args, **kargs):
