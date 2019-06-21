@@ -219,10 +219,13 @@ def showModel(nodes=True, elems=True):
     lights(False)
     transparent(True)
     clear()
-    print('Elements in model:')
-    for k, v in DB.elems.items():
-        print("%s: %s" % (k, len(v)))
-    M = [Mesh(DB.nodes, el, eltype='quad%d'%el.shape[1], prop=i) for i, el in enumerate(DB.elems.values())]
+    #print(DB.elems)
+    for k in DB.elems:
+        # TODO: WHY HAS THIS LOST THE ELTYPE coming from EeEx calpy????????
+        #print("%s: %s" % (k, len(DB.elems[k])))
+        #print(type(DB.elems[k]))
+        DB.elems[k] = Elems(DB.elems[k], eltype='quad%d'%DB.elems[k].shape[1])
+    M = [Mesh(DB.nodes, DB.elems[k], prop=k) for k in DB.elems]
     if nodes:
         draw([m.coords for m in M], nolight=True)
     if elems:
@@ -258,10 +261,10 @@ def showResults(nodes, elems, displ, text, val, showref=False, dscale=100.,
             warning("The displacements do not match the mesh: the mesh coords have shape %s; but the displacements have shape %s. I will continue without displacements." % (nodes.shape, displ.shape))
             displ = None
 
+    # print(f"Type of elems is {type(elems)}")
     if not isinstance(elems, list):
         elems = [elems]
 
-    print(["ELEMS: %s" % str(el.shape) for el in elems])
     if val is not None:
         print("VAL: %s" % str(val.shape))
 
@@ -749,12 +752,12 @@ def show_results(data):
 
     nodes = DB.nodes
     if elgroup == '--ALL--':
-        elems = DB.elems.values()
+        elems = list(DB.elems.values())
+        print("ALL ELEMS")
     else:
         elems = [DB.elems[elgroup]]
 
     dscale = data['dscale']
-    print(DB.step, DB.inc)
     displ = DB.getres('U')
     if displ is not None:
         displ = displ[:, 0:3]
@@ -782,7 +785,6 @@ def show_results(data):
     val = None
     if resindex > 0:
         key = list(result_types.keys())[resindex]
-        print("RESULT KEY = %s" % key)
         if key == 'Computed':
             if askPoint():
                 val = Coords(nodes).distanceFromPoint(point)
@@ -792,7 +794,6 @@ def show_results(data):
                 val = norm2(val)
     if val is not None:
         txt += list(result_types.values())[resindex]
-    #print("RESULT ELTYPE: %s" % [e.eltype.name() for e in elems])
     showResults(nodes, elems, displ, txt, val, showref, dscale, count, sleeptime, symmetric_scale)
     return val
 

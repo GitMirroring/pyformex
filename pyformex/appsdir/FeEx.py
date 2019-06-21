@@ -222,7 +222,7 @@ def drawModel(offset=0):
     flatwire()
     transparent(True)
     clear()
-    meshes =  [Mesh(model.coords, e, eltype='quad4') for e in model.elems]
+    meshes =  [Mesh(model.coords, Elems(e, eltype='quad4')) for e in model.elems]
     draw(meshes, color='yellow')
     drawNumbers(Formex(model.coords), color=red, offset=offset)
     [drawNumbers(m, prefix='%s-'%i) for i, m in enumerate(meshes)]
@@ -1036,13 +1036,14 @@ def runCalpyAnalysis(jobname=None, verbose=False, flavia=False):
     DB.nodes = model.coords
     DB.nnodes = model.coords.shape[0]
     DB.nodid = arange(DB.nnodes)
-    DB.elems = dict(enumerate(model.elems))
+    DB.elems = {}
+    for i,e in enumerate(model.elems):
+        DB.elems[i] = Elems(e,eltype='quad4')
     DB.nelems = model.celems[-1]
     DB.Finalize()
     DB.datasize['S'] = 3
-    #print DB.elems
     for lc in range(calpyModel.nloads):
-        DB.Increment(lc, 0)
+        DB.Increment(lc, 1)
         d = zeros((calpyModel.nnodes, 3))
         d[:, :2] = displ[:, :, lc]
         DB.R['U'] = d
@@ -1067,7 +1068,7 @@ def autoRun(quadratic=False):
     else:
         nx, ny = 4, 4
     createRectPart(dict(x0=0., x2=1., y0=0., y2=1., nx=nx, ny=ny, eltype='quad'))
-    createRectPart(dict(x0=0., x2=-1., y0=0., y2=1., nx=nx, ny=ny, eltype='quad'))
+#    createRectPart(dict(x0=0., x2=-1., y0=0., y2=1., nx=nx, ny=ny, eltype='quad'))
     if quadratic:
         convertQuadratic()
     createModel()
@@ -1078,6 +1079,7 @@ def autoRun(quadratic=False):
     PDB.nodeProp(set=nodenrs[:ny+1], bound=[1, 1, 0, 0, 0, 0])
     PDB.nodeProp(set=nodenrs[-(ny+1):], cload=[10., 0., 0., 0., 0., 0.])
     runCalpyAnalysis('FeEx', verbose=True)
+
 
 def autoRun2():
     clear()

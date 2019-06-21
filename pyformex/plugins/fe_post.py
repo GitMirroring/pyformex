@@ -355,4 +355,9 @@ class FeResult(object):
                         print("Step %s, Inc %s, Res %s (%s)" % (i, j, k, data))
 
 
+    def save(self,filename):
+        from pyformex.plugins.saveload import savePZF
+        savePZF(filename, _type="FeResult", **self.__dict__)
+
+
 #End
