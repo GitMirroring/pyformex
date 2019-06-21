@@ -152,17 +152,20 @@ class Repeater(object):
     def start(self, *args, **kargs):
         """Start repeated execution"""
         timer = None
+        self.exitcode = 0
         if self.duration >= 0:
             timer = threading.Timer(self.duration, self.timeOut)
             timer.start()
-        self.exitcode = 0
         count = 0
-        while not self.exitcode:
+        while self.exitcode == 0:
             pf.debug("Loop Exitcode %s, Count: %s" % (self.exitcode, count), pf.DEBUG.SCRIPT)
             pf.app.processEvents()
             if callable(self.func):
-                self.exitcode = self.func(*args, **kargs)
-                if self.exitcode:
+                # DO NOT USE self.exitcode HERE
+                # the timeOut might have passed while in the func
+                exitcode = self.func(*args, **kargs)
+                if exitcode:
+                    self.exitcode = exitcode
                     break
             count += 1
             if self.maxcount >= 0 and count >= self.maxcount:

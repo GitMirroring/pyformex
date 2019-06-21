@@ -44,6 +44,7 @@ from pyformex.formex import Formex, connect
 from pyformex.gui import widgets, QtCore
 from pyformex.gui import toolbar
 from pyformex.gui import image
+from pyformex.gui import drawlock
 from pyformex.opengl import colors, actors, decors
 
 # Extra things that we want in the scripting language
@@ -647,7 +648,6 @@ def pause(timeout=None, msg=None):
     - `msg`: string: a message to write to the board to explain the user
       about the pause
     """
-    from pyformex.gui.drawlock import Repeater
     def _continue_():
         return not pf.GUI.drawlock.locked
 
@@ -664,19 +664,35 @@ def pause(timeout=None, msg=None):
         pf.GUI.drawlock.locked = True
     if timeout is None:
         timeout = widgets.input_timeout
-    R = Repeater(_continue_, timeout, sleep=0.1)
+    R = drawlock.Repeater(_continue_, timeout, sleep=0.1)
     R.start()
     pf.GUI.drawlock.release()
 
 
-def sleep(duration, granularity=0.01):
+def sleep(duration, granularity=0.01, func=None):
     """Hold execution for some duration
 
     This holds the execution of the thread where the function is
     called for the specified time (in seconds).
+
+    See also
+    --------
+    `delay`
+
+    Notes
+    -----
+    Because of the setup of the operation, in case of very small duration
+    times the actual duration may be considerably longer than the specified
+    value.
+    If the sleep is intended to slow down drawing instructions, you may
+    consider the use of :func:`delay`. Even if you do not have a draw function
+    in the block you want to delay, a :func:`view` function could be added
+    to apply the delay.
+    Normally you should set granularity < duration.
     """
-    from pyformex.gui.drawlock import Repeater
-    R = Repeater(None, duration, sleep=granularity)
+    if duration > 0:
+        granularity = min(granularity,duration)
+    R = drawlock.Repeater(func, duration=duration, sleep=granularity)
     R.start()
 
 
