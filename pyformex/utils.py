@@ -44,7 +44,7 @@ from pyformex import Path
 from pyformex.process import Process
 
 # These are here to re-export them as utils functions
-from pyformex import (round, isFile, isString)
+from pyformex import (isFile, isString)
 from pyformex.software import (hasModule, checkModule, requireModule,
                                hasExternal, checkExternal, requireExternal,
                                checkVersion)

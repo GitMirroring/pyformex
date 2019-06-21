@@ -32,7 +32,7 @@ from __future__ import absolute_import, division, print_function
 
 import numpy as np
 
-from pyformex import utils, round
+from pyformex import utils
 from pyformex.formex import Formex, connect
 from pyformex import arraytools as at
 

@@ -29,7 +29,6 @@ from __future__ import absolute_import, division, print_function
 from numpy import *
 
 import pyformex as pf
-from pyformex import round
 from pyformex import utils
 from pyformex.gui import menu, QtGui, QtCore, QtWidgets
 

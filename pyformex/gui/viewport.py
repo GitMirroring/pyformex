@@ -40,7 +40,7 @@ from numpy import *
 
 
 import pyformex as pf
-from pyformex import round, utils
+from pyformex import utils
 
 from pyformex.opengl import canvas
 from pyformex.gui import (
