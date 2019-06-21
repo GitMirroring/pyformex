@@ -42,6 +42,11 @@ from pyformex.gui.menus import Settings, Actions
 catname = 'apps.cat'
 
 
+
+def execFile(f, *args, **kargs):
+    return exec(compile(open(f, 'r').read(), f, 'exec'), *args, **kargs)
+
+
 def sortSets(d):
     """Turn the set values in d into sorted lists.
 
@@ -310,7 +315,7 @@ class AppMenu(menu.Menu):
     def loadCatalog(self):
         catfile = self.dir / catname
         if catfile.exists():
-            pf.execFile(str(catfile), globals())
+            execFile(str(catfile), globals())
             for k in kat:
                 if k == 'all_apps' and self.mode != 'app':
                     files = col[k]

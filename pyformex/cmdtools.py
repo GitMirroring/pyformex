@@ -163,7 +163,7 @@ unless you re-install it.
         )
     )
 
-    s = pf.userInput("Are you sure you want to remove pyFormex? yes/NO: ")
+    s = input("Are you sure you want to remove pyFormex? yes/NO: ")
     if s == 'yes':
         print("Removing pyformex tree: %s" % pyformexdir)
         pyformexdir.removeTree()

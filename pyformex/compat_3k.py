@@ -48,12 +48,4 @@ def to_str(s):
 
 
 
-def execFile(f, *args, **kargs):
-    return exec(compile(open(f, 'r').read(), f, 'exec'), *args, **kargs)
-
-
-def userInput(*args, **kargs):
-    return input(*args, **kargs)
-
-
 # End

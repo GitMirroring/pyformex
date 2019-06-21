@@ -210,7 +210,7 @@ def ask(question, choices=None, default=''):
         question += " (%s) " % ', '.join(choices)
         choices = [c.lower() for c in choices]
     while True:
-        res = pf.userInput(question)
+        res = input(question)
         if res == '' and default:
             res = default
         if not choices:
