@@ -200,7 +200,7 @@ class ColorLegend(Actor):
 
             if font is None:
                 font = FontTexture.default()
-            elif isinstance(font, (str, unicode)):
+            elif isinstance(font, str):
                 font = FontTexture(font, size)
             self.font = font
             fh = self.font.height

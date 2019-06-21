@@ -1119,7 +1119,7 @@ class Path(str):
         handling.
 
         """
-        force_list = lambda s: (s,) if isinstance(s, (str, unicode, bytes)) else s
+        force_list = lambda s: (s,) if isinstance(s, (str, bytes)) else s
         excludedirs = force_list(excludedirs)
         includedirs = force_list(includedirs)
         excludefiles = force_list(excludefiles)

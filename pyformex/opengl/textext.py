@@ -262,7 +262,7 @@ class Text(Actor):
         # set the font characteristics
         if font is None:
             font = FontTexture.default(size)
-        if isinstance(font, (str, unicode)):
+        if isinstance(font, str):
             font = FontTexture(font, size)
         if width is None:
             #print("Font %s / %s" % (font.height,font.width))

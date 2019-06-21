@@ -55,7 +55,7 @@ class Texture(object):
 
     def __init__(self, image, mode=1, format=GL.GL_RGBA, texformat=GL.GL_RGBA):
         self.texid = None
-        if isinstance(image, (str, unicode)):
+        if isinstance(image, str):
             from pyformex.plugins.imagearray import image2array
             image = image2array(image, 'RGBA')
         else:

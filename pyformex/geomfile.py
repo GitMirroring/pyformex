@@ -403,7 +403,7 @@ class GeometryFile(object):
         colormap = None
         Fc = F.attrib['color']
         if Fc is not None:
-            if isinstance(Fc, (str, unicode)):
+            if isinstance(Fc, str):
                 color = Fc
             else:
                 try:

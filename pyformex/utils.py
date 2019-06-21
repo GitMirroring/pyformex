@@ -989,7 +989,7 @@ def zipExtract(filename, members=None):
     zfil = ZipFile(filename, 'r')
     if members is None:
         zfil.extractAll()
-    elif isinstance(members, (str, unicode)):
+    elif isinstance(members, str):
         zfil.extract(members)
     else:
         zfil.extractAll(members=members)
@@ -1052,7 +1052,7 @@ def slugify(text, delim='-'):
 
     """
     import unicodedata
-    text = unicode(text)
+    text = str(text)
     result = []
     for word in _punct_re.split(text.lower()):
         word = unicodedata.normalize('NFKD', word).encode('ascii', 'ignore')

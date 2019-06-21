@@ -56,9 +56,6 @@ if (sys.hexversion & 0xFFFF0000) == 0x03010000:
 
     __builtins__['callable'] = callable
 
-round = __builtins__['round']
-__builtins__['unicode'] = str
-
 
 def to_str(s):
     """Silently convert bytes to str.

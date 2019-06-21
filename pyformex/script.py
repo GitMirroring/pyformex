@@ -336,7 +336,7 @@ def playScript(scr, name=None, filename=None, argv=[], encoding=None):
         pf.GUI.startRun()
 
     # Read the script, if a file was specified
-    if not isinstance(scr, (str, unicode)):
+    if not isinstance(scr, str):
         # scr should be an open file/stream
         if filename is None:
             filename = scr.name
