@@ -44,7 +44,6 @@ from pyformex import Path
 from pyformex.process import Process
 
 # These are here to re-export them as utils functions
-from pyformex import (isFile, isString)
 from pyformex.software import (hasModule, checkModule, requireModule,
                                hasExternal, checkExternal, requireExternal,
                                checkVersion)
@@ -1531,6 +1530,17 @@ def userName():
     """Find the name of the user."""
     import getpass
     return getpass.getuser()
+
+
+def isString(o):
+    """Test if an object is a string (ascii or unicode)"""
+    return isinstance(o, (str, bytes))
+
+
+def isFile(o):
+    """Test if an object is a file"""
+    import io
+    return isinstance(o, io.IOBase)
 
 
 def is_script(appname):

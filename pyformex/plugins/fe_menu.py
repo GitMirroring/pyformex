@@ -28,7 +28,7 @@ Finite Element Plugin Menu for pyFormex.
 """
 from __future__ import absolute_import, division, print_function
 
-from pyformex import Path, isString
+from pyformex import Path, utils
 from pyformex.plugins import formex_menu
 
 
@@ -69,7 +69,7 @@ def readModel(fn):
 
 def importModel(fn=None):
     if fn:
-        if isString(fn):
+        if utils.isString(fn):
             fn = [fn]
         fn = [Path(f) for f in fn]
     else:

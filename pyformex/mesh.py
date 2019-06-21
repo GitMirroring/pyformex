@@ -489,7 +489,7 @@ class Mesh(Geometry):
         from pyformex import geomtools as gt
         if normals is None:
             pass
-        elif pf.isString(normals):
+        elif utils.isString(normals):
             if normals == 'auto':
                 normals = gt.polygonNormals(self.coords[self.elems])
             elif normals == 'avg':
@@ -2938,7 +2938,7 @@ class Mesh(Geometry):
         if min is None and max is None:
             raise ValueError("At least one of min or max have to be specified.")
 
-        if pf.isString(nodes):
+        if utils.isString(nodes):
             nod = arange(self.nplex())
         else:
             nod = nodes

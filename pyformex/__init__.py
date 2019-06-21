@@ -119,7 +119,6 @@ if sys.hexversion & 0xFFFF0000 > target_version:
     #print(startup_warnings)
 
 from pyformex.compat_3k import *
-startup_messages += py3_warning
 
 #### Detect install type ########
 

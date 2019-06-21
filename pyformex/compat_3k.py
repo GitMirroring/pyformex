@@ -32,20 +32,6 @@ Note that we can not implement this as a single module and test for
 the Python version inside that module. The differences between the
 versions might cause compilation to fail.
 """
-from __future__ import absolute_import, division, print_function
-
-py3_warning = ''
-
-import sys
-if (sys.hexversion & 0xFFFF0000) == 0x03010000:
-
-    # Python 3.1 has no callable(), let's define it here
-    import collections
-
-    def callable(f):
-        return isinstance(f, collections.Callable)
-
-    __builtins__['callable'] = callable
 
 
 def to_str(s):
@@ -68,21 +54,6 @@ def execFile(f, *args, **kargs):
 
 def userInput(*args, **kargs):
     return input(*args, **kargs)
-
-
-# Print a string only in Python3
-print3 = print
-
-
-def isFile(o):
-    """Test if an object is a file"""
-    import io
-    return isinstance(o, io.IOBase)
-
-
-def isString(o):
-    """Test if an object is a string (ascii or unicode)"""
-    return isinstance(o, (str, bytes))
 
 
 def findModuleSource(module):

@@ -209,7 +209,7 @@ def run(args=[]):
     not writable.
 
     """
-    if pf.isString(args):
+    if isinstance(args, (str, bytes)):
         args = args.split()
 
     if not pf.executable.stem == 'pyformex':

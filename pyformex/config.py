@@ -67,12 +67,11 @@ def formatDict(d):
 
     This format is the storage format of the Config class.
     """
-    from pyformex import isString
 
     s = ""
     if isinstance(d, dict):
         for k, v in d.items():
-            if isString(v):
+            if isinstance(v, (str, bytes)):
                 s += "%s = %r\n" % (k, v)
             elif isinstance(v, Path):
                 s += "%s = Path('%s')\n" % (k, v)
