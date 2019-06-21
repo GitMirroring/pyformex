@@ -118,8 +118,6 @@ if sys.hexversion & 0xFFFF0000 > target_version:
 """ % (human_version(sys.hexversion), human_version(minimal_version))
     #print(startup_warnings)
 
-from pyformex.compat_3k import *
-
 #### Detect install type ########
 
 # Install type.
