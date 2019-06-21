@@ -366,10 +366,6 @@ def checkExternal(name, command=None, answer=None, quiet=False):
     pf.debug("Status:\n%s\nStdout:\n%s\nStderr:\n%s" % (P.sta, P.out, P.err), pf.DEBUG.DETECT)
     version = ''
     # Beware: some programs write their version to stderr, others to stdout
-    print(command)
-    print(f"out:{P.out}")
-    print(f"err:{P.err}")
-    print(f"sta:{P.sta}")
     m = None
     if P.out:
         m = re.match(answer, P.out)
