@@ -56,24 +56,4 @@ def userInput(*args, **kargs):
     return input(*args, **kargs)
 
 
-def findModuleSource(module):
-    """Find the path of the source file of a module
-
-    module is either an imported module (pkg.mod) or a string with the module
-    name ('pkg.mod'), imported or not.
-    Returns the source file from which the module was/would be loaded when
-    imported.
-    Raises an error if the module can not be imported or
-    does not have a source file.
-    """
-    import importlib.util
-    if isinstance(module, str):
-        spec = importlib.util.find_spec(module)
-        if spec is None:
-            raise ImportError("Can't find module {}".format(module))
-    else:
-        spec = module.__spec__
-    return spec.origin
-
-
 # End

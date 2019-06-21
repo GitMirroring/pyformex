@@ -174,7 +174,7 @@ def findAppSource(app):
     """
     from types import ModuleType
     if isinstance(app, (str, ModuleType)):
-        path = pf.findModuleSource(app)
+        path = utils.findModuleSource(app)
         if path:
             return Path(path)
         else:
