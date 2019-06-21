@@ -43,7 +43,6 @@ These all have the obvious meaning. Seed numpy documentation for details:
 **linalg.norm**
 
 """
-from __future__ import absolute_import, division, print_function
 
 import warnings
 from itertools import combinations, permutations

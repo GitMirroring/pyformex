@@ -24,7 +24,6 @@
 """OpenGL rendering objects for the new OpenGL2 engine.
 
 """
-from __future__ import absolute_import, division, print_function
 
 import numpy as np
 from numpy import int32, float32

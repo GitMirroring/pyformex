@@ -25,7 +25,6 @@
 
 Count the pixels from a snapshot of the pyFormex canvas
 """
-from __future__ import absolute_import, division, print_function
 
 
 _status = 'checked'

@@ -11,7 +11,6 @@ and put into the dialog.
 """
 
 
-from __future__ import absolute_import, division, print_function
 from pyformex.gui.draw import *
 from pyformex.opengl.actors import *
 from pyformex.opengl.textext import *

@@ -26,7 +26,6 @@
 Saves the contour of an object as shown in the viewport.
 
 """
-from __future__ import absolute_import, division, print_function
 
 
 _status = 'checked'

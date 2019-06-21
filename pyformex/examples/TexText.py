@@ -26,7 +26,6 @@
 This example illustrates some of the possibilities of text drawing
 using textures.
 """
-from __future__ import absolute_import, division, print_function
 
 _status = 'checked'
 _level = 'normal'

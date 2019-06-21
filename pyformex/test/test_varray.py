@@ -27,7 +27,6 @@
 These unit test are based on the pytest framework.
 
 """
-from __future__ import print_function
 import pyformex as pf
 import numpy as np
 from pyformex.varray import *

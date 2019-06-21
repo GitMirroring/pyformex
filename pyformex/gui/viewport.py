@@ -28,7 +28,6 @@ module :mod:`canvas`.
 `QtCanvas` is a single interactive OpenGL canvas, while `MultiCanvas`
 implements a dynamic array of multiple canvases.
 """
-from __future__ import absolute_import, division, print_function
 
 import logging
 import math

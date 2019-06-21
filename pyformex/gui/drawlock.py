@@ -24,7 +24,6 @@
 """A locking mechanism for the drawing functions.
 
 """
-from __future__ import absolute_import, division, print_function
 
 
 import pyformex as pf

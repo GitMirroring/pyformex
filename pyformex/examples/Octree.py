@@ -33,7 +33,6 @@ Finally all the octants of the octree which include at least one point are
 shown.
 
 """
-from __future__ import absolute_import, division, print_function
 
 
 _status = 'checked'

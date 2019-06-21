@@ -57,7 +57,6 @@ Available functions for solving eigenproblems:
 - lanczos: for large generalized problems
 
 """
-from __future__ import print_function
 
 # Notes with subspace:
 # - size of vector space:  min (2p, p+8) is p eigenvectors required

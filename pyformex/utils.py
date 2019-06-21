@@ -30,7 +30,6 @@ that users can always call the utils functions without explicitely
 importing the module.
 
 """
-from __future__ import absolute_import, division, print_function
 
 import os
 import re

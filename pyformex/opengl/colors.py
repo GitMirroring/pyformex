@@ -49,7 +49,6 @@ RGB values in 0..1 range and luminance.
    lightgrey = (0.8, 0.8, 0.8) -> 0.604
 
 """
-from __future__ import absolute_import, division, print_function
 
 import numpy as np
 

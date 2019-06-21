@@ -49,7 +49,6 @@ stored (using arrays) in two ways:
   use case has not yet been found.
 
 """
-from __future__ import absolute_import, division, print_function
 
 import numpy as np
 from pyformex import arraytools as at

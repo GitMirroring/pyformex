@@ -31,7 +31,6 @@ are described by refering to the node numbers.
 In a mesh model, points common to adjacent elements are unique, and
 adjacency of elements can easily be detected from common node numbers.
 """
-from __future__ import absolute_import, division, print_function
 
 from itertools import combinations
 import numpy as np

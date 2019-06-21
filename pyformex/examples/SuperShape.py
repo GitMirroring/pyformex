@@ -34,7 +34,6 @@ resulting structure can be shown. The parameters can also be saved to a
 file. Finally, the GUi also allows to replay the whole set of saved
 structures.
 """
-from __future__ import absolute_import, division, print_function
 
 
 _status = 'checked'

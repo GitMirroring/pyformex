@@ -43,7 +43,6 @@ of results from Finite Element simulation programs.
   'GWB', 'BWG', 'BW', 'WB', 'PLASMA', 'VIRIDIS', 'INFERNO', 'MAGMA'.
 
 """
-from __future__ import absolute_import, division, print_function
 
 from pyformex.opengl.colors import *
 from pyformex.arraytools import stuur

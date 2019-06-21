@@ -27,7 +27,6 @@
 This example illustrates the use of the NurbsCurve class from the nurbs
 plugin.
 """
-from __future__ import absolute_import, division, print_function
 
 
 _status = 'checked'

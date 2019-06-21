@@ -26,7 +26,6 @@
 This examples shows how to interactively change the colors displayed
 on an object.
 """
-from __future__ import absolute_import, division, print_function
 
 
 _status = 'checked'

@@ -27,7 +27,6 @@
 Position an object A thus that its three points X are aligned with the
 three points X of object B.
 """
-from __future__ import absolute_import, division, print_function
 
 
 _status = 'checked'

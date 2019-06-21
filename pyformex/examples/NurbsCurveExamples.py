@@ -27,7 +27,6 @@
 A collection of NurbsCurve examples taken from the Nurbs book.
 
 """
-from __future__ import absolute_import, division, print_function
 
 
 _status = 'checked'

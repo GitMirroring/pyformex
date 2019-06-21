@@ -29,7 +29,6 @@ You need to import this module in your scripts to have access to its
 contents.
 """
 
-from __future__ import absolute_import, division, print_function
 
 from pyformex.arraytools import checkArray
 import numpy as np

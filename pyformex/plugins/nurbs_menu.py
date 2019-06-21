@@ -25,7 +25,6 @@
 """Nurbs menu
 
 """
-from __future__ import absolute_import, division, print_function
 
 from pyformex.gui import menu
 

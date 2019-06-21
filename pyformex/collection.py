@@ -26,7 +26,6 @@
 
 This module defines the Collection class.
 """
-from __future__ import absolute_import, division, print_function
 
 import pyformex as pf
 import numpy as np

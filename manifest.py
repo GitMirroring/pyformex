@@ -27,7 +27,6 @@
 This script creates the list of files to be included in
 the pyFormex source distribution.
 """
-from __future__ import print_function
 import os,re
 
 def prefixFiles(prefix,files):

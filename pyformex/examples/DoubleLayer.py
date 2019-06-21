@@ -26,7 +26,6 @@
 Shows a spatial frame structure consisting of two layers of horizontal
 bars (in red and green) connected by diagonals (blue).
 """
-from __future__ import absolute_import, division, print_function
 
 
 _status = 'checked'

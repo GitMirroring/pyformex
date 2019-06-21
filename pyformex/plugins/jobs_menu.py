@@ -24,7 +24,6 @@
 """Jobs Menu
 
 """
-from __future__ import absolute_import, division, print_function
 
 import pyformex as pf
 from pyformex import utils

@@ -25,7 +25,6 @@
 
 Show models of animals retrieved over the web.
 """
-from __future__ import absolute_import, division, print_function
 
 _status = 'failed'
 _level = 'advanced'

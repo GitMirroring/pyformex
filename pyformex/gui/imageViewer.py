@@ -25,7 +25,6 @@
 
 Part of this code was borrowed from the TrollTech Qt examples.
 """
-from __future__ import absolute_import, division, print_function
 
 
 caption = "pyFormex Image Viewer"

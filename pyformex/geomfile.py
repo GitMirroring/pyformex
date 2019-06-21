@@ -27,7 +27,6 @@
 This module defines a class to work with files in the native
 pyFormex Geometry File Format.
 """
-from __future__ import absolute_import, division, print_function
 
 import re
 from distutils.version import StrictVersion as Version

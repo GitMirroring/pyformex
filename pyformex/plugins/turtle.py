@@ -41,7 +41,6 @@ The followin example turtle script creates a unit square::
 
   fd();ro(90);fd();ro(90);fd();ro(90);fd()
 """
-from __future__ import absolute_import, division, print_function
 
 
 import math

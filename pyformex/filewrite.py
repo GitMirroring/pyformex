@@ -32,7 +32,6 @@ The basic routines are very versatile as well as optimized (using the version
 in the pyFormex C-library) and allow to easily create new exporters for
 other formats.
 """
-from __future__ import absolute_import, division, print_function
 
 import numpy as np
 

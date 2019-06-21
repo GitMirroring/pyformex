@@ -35,7 +35,6 @@ turtle
 The turtle plugin allows the creation of line drawings through Turtle
 graphics.
 """
-from __future__ import absolute_import, division, print_function
 
 
 _status = 'checked'

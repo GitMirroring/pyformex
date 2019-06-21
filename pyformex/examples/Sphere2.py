@@ -30,7 +30,6 @@ one a triangulated surface (simple.sphere3).
 Remark that simple.sphere3 may contain degenerate triangles at the north and
 south pole.
 """
-from __future__ import absolute_import, division, print_function
 
 
 _status = 'checked'

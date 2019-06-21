@@ -27,7 +27,6 @@ A triangulated surface is a surface consisting solely of triangles.
 Any surface in space, no matter how complex, can be approximated with
 a triangulated surface.
 """
-from __future__ import absolute_import, division, print_function
 
 import numpy as np
 

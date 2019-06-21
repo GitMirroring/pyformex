@@ -25,7 +25,6 @@
 
 Generic 2D plotting functions for pyFormex.
 """
-from __future__ import absolute_import, division, print_function
 
 
 import pyformex as pf

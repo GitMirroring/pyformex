@@ -24,7 +24,6 @@
 """Menu with pyFormex apps.
 
 """
-from __future__ import absolute_import, division, print_function
 
 import random
 from gettext import gettext as _

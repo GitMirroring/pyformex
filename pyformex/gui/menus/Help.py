@@ -24,7 +24,6 @@
 """Display help
 
 """
-from __future__ import absolute_import, division, print_function
 
 import sys
 from gettext import gettext as _

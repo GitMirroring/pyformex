@@ -26,7 +26,6 @@
 This module uses textures on quads to render text on an OpenGL canvas.
 It is dependent on freetype and the Python bindings freetype-py.
 """
-from __future__ import absolute_import, division, print_function
 
 from pyformex import Path
 from OpenGL import GL

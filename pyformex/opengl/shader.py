@@ -32,7 +32,6 @@ and its data onto the graphics system.
 (C) 2013 Benedict Verhegghe and the pyFormex project.
 
 """
-from __future__ import absolute_import, division, print_function
 
 from OpenGL import GL
 from OpenGL.GL import shaders

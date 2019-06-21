@@ -32,7 +32,6 @@ the current OpenGL framework in pyFormex.
 (C) 2013 Benedict Verhegghe and the pyFormex project.
 
 """
-from __future__ import absolute_import, division, print_function
 
 import numpy as np
 import OpenGL.GL as GL

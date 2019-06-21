@@ -27,7 +27,6 @@ This example demonstrates the use of RGBA color model in drawing
 operations.
 
 """
-from __future__ import absolute_import, division, print_function
 
 
 _status = 'checked'

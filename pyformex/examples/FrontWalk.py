@@ -25,7 +25,6 @@
 
 Show applications of the front walk method of a Mesh.
 """
-from __future__ import absolute_import, division, print_function
 
 
 _status = 'checked'

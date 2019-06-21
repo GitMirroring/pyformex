@@ -27,7 +27,6 @@ This module contains some functions to export
 pyFormex mesh models to Gambit neutral files.
 
 """
-from __future__ import absolute_import, division, print_function
 
 from time import strftime, gmtime
 from numpy import *

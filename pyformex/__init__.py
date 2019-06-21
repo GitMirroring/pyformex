@@ -29,7 +29,6 @@ defines a few essential functions.
 It is the very first thing that is executed when starting pyFormex.
 It is loaded even before main.
 """
-from __future__ import absolute_import, division, print_function
 
 import os, sys
 import time, datetime

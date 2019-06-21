@@ -30,7 +30,6 @@ Documentation for VTK can be found on http://www.vtk.org/
 This module provides the basic interface to convert data structures between
 vtk and pyFormex.
 """
-from __future__ import absolute_import, division, print_function
 
 import sys
 import re

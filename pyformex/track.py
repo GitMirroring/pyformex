@@ -28,7 +28,6 @@ Functions for creating classes with access tracking facilities.
 This can e.g. be use to detect if the contents of a list or dict
 has been changed.
 """
-from __future__ import absolute_import, division, print_function
 
 _attributes_ = ['track_methods']
 

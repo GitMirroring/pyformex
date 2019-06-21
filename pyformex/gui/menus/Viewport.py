@@ -25,7 +25,6 @@
 
 This module defines the functions of the Viewport menu.
 """
-from __future__ import absolute_import, division, print_function
 
 from gettext import gettext as _
 

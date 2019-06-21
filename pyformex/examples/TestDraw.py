@@ -25,7 +25,6 @@
 
 Example for testing the low level drawing functions
 """
-from __future__ import absolute_import, division, print_function
 
 
 _status = 'checked'

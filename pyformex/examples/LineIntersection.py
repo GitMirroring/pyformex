@@ -25,7 +25,6 @@
 
 Find the intersection points of polylines
 """
-from __future__ import absolute_import, division, print_function
 
 
 _status = 'checked'

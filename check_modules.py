@@ -1,5 +1,4 @@
 #!/usr/bin/python
-from __future__ import print_function
 failed=[]
 with open('pyformex.imports','r') as fil:
     for line in fil:

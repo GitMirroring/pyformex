@@ -36,7 +36,6 @@ Example showing the use of the PolyLine concatenate method.
    parameter. Notice how the concatenation has selected the closest point
    for the concatenation. (Last row)
 """
-from __future__ import absolute_import, division, print_function
 
 
 _status = 'checked'

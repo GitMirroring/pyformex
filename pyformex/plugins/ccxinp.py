@@ -27,7 +27,6 @@ Interface with Abaqus/Calculix FE input files (.inp).
 
 
 """
-from __future__ import absolute_import, division, print_function
 
 import re
 import numpy as np

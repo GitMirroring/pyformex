@@ -27,7 +27,6 @@
 The :mod:`nurbs` module defines functions and classes to manipulate
 NURBS curves and surface in pyFormex.
 """
-from __future__ import absolute_import, division, print_function
 
 import numpy as np
 

@@ -29,7 +29,6 @@ and to check the versions of it.
 This module is currently experimental. It contains some old functions
 moved here from utils.py.
 """
-from __future__ import absolute_import, division, print_function
 
 import os
 import sys

@@ -34,7 +34,6 @@ The script starts by preference with a docstring (like this),
 composed of a short first line, then a blank line and
 one or more lines explaining the intention of the script.
 """
-from __future__ import print_function
 from pyformex import zip
 
 clear()

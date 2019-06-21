@@ -66,7 +66,6 @@ This version is for Python3 only. See pyFormex 1.0.7 for a version that
 supports both Python2.7 and Python3.x.
 
 """
-from __future__ import absolute_import, division, print_function
 
 import os, sys, shutil, tempfile, re
 

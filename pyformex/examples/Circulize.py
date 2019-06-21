@@ -31,7 +31,6 @@ transformex into a circular sector. The circular sector is finally
 rotationally repeated to create a full circle.
 
 """
-from __future__ import absolute_import, division, print_function
 
 
 _status = 'checked'

@@ -67,7 +67,6 @@ No change ::
   ref(i,j)|F  -> F.reflect(i-1,j)
 
 """
-from __future__ import absolute_import, division, print_function
 
 from pyformex.formex import Formex
 

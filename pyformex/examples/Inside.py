@@ -26,7 +26,6 @@
 This example shows how to find out if points are inside a closed surface.
 
 """
-from __future__ import absolute_import, division, print_function
 
 _status = 'checked'
 _level = 'normal'

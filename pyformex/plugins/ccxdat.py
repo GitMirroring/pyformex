@@ -26,7 +26,6 @@
 Interface with Calculix FE result files (.dat).
 
 """
-from __future__ import absolute_import, division, print_function
 
 
 from pyformex.plugins.fe_post import FeResult

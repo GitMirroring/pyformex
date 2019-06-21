@@ -29,7 +29,6 @@ tetgen program
 tetgen is a quality tetrahedral mesh generator and a 3D Delaunay triangulator.
 See http://tetgen.org
 """
-from __future__ import absolute_import, division, print_function
 
 from pyformex import software
 software.requireExternal('tetgen')

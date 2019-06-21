@@ -27,7 +27,6 @@ Interface with flavia FE result files.
 
 (C) 2010 Benedict Verhegghe.
 """
-from __future__ import absolute_import, division, print_function
 
 from pyformex.arraytools import *
 from pyformex.mesh import Mesh, mergeMeshes

@@ -30,7 +30,6 @@ Some of the code is based on the example by Paul Bourke from
 http://paulbourke.net/geometry/polygonise/
 
 """
-from __future__ import absolute_import, division, print_function
 
 import numpy as np
 from pyformex.multi import multitask, cpu_count, splitar

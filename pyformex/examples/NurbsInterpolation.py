@@ -27,7 +27,6 @@
 This example illustrates the creation of NurbsCurves interpolating or
 approximating a given point set.
 """
-from __future__ import absolute_import, division, print_function
 
 
 _status = 'checked'

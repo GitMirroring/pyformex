@@ -32,7 +32,6 @@ possibly also some geometry data files. The HTML file is loaded in the
 browser and starts the Javascript program, responsible for rendering the
 WebGL scene.
 """
-from __future__ import absolute_import, division, print_function
 
 import numpy as np
 

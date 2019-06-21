@@ -25,7 +25,6 @@
 """Exporting finite element models in code Aster file formats (.mail and .comm).
 
 """
-from __future__ import absolute_import, division, print_function
 
 from datetime import datetime
 import sys

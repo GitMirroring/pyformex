@@ -26,7 +26,6 @@
 This module contains the main functions responsible for constructing
 and starting the pyFormex GUI.
 """
-from __future__ import absolute_import, division, print_function
 
 import sys, os
 import types

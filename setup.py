@@ -27,7 +27,6 @@
 To install pyFormex: python setup.py install --prefix=/usr/local
 To uninstall pyFormex: pyformex --remove
 """
-from __future__ import print_function
 
 print(__file__)
 

@@ -33,7 +33,6 @@ and can be loaded very early in the startup procedure.
 This allows options to be used to influence the further startup process
 and the modules that are imported.
 """
-from __future__ import absolute_import, division, print_function
 
 import argparse
 

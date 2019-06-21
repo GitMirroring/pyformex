@@ -37,7 +37,6 @@ specialisation of the :class:`~connectivity.Connectivity` using an
 ElementType instance as the eltype. The Elems class is one of the basic
 data holders in the :class:`Mesh` model.
 """
-from __future__ import absolute_import, division, print_function
 
 import re
 import numpy as np

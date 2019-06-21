@@ -26,7 +26,6 @@
 This modules implements specialized classes and functions for building
 the pyFormex GUI menu system.
 """
-from __future__ import absolute_import, division, print_function
 
 import os
 from gettext import gettext as _

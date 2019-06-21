@@ -28,7 +28,6 @@
 Determine the (inner) voronoi diagram of a triangulated surface.
 Determine approximation for the centerline.
 """
-from __future__ import absolute_import, division, print_function
 
 from numpy import *
 

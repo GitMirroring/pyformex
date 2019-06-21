@@ -38,7 +38,6 @@ while still preserving the intended functionality.
 (C) 2005,2008,2019 Benedict Verhegghe
 Distributed under the GNU GPL version 3 or later
 """
-from __future__ import absolute_import, division, print_function
 
 from collections import defaultdict
 try:

@@ -26,7 +26,6 @@
 This module contains the functions to detect and load the pyFormex
 applications.
 """
-from __future__ import absolute_import, division, print_function
 
 import os, sys
 

@@ -27,7 +27,6 @@
 This example illustrates the use of the gtsinside program to create a
 voxelization of a closed surface.
 """
-from __future__ import absolute_import, division, print_function
 
 
 _status = 'checked'

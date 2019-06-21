@@ -68,7 +68,6 @@ Not sorting the entries in the Varray provides a further gain.
 The Varray class defined below therefore does not sort the rows
 by default, but provides methods to sort them when needed.
 """
-from __future__ import absolute_import, division, print_function
 
 import numpy as np
 import pyformex as pf

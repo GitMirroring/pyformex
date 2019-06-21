@@ -27,7 +27,6 @@
 This module contains some tools that can be used to interactively
 modify the rendered scene.
 """
-from __future__ import absolute_import, division, print_function
 
 import pyformex as pf
 from pyformex.opengl.drawable import GeomActor

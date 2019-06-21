@@ -31,7 +31,6 @@ These classes do not necessarily implement all features of the specified
 formats. They are usually fitted to export and sometimes imports simple
 mesh format geometries.
 """
-from __future__ import absolute_import, division, print_function
 
 import sys
 import pyformex as pf

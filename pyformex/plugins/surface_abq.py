@@ -31,7 +31,6 @@ For every INPUT.stl or INPUT.off file, generates INPUT-surface.inp
 and INPUT-volume.inp with the surface and volume modules in Abaqus(R)
 input format.
 """
-from __future__ import absolute_import, division, print_function
 
 import pyformex as pf
 from pyformex import Path

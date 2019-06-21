@@ -34,7 +34,6 @@ of which some elements are degenerate (those touching the axis). The
 splitDegenerate method is then used to split the mesh in nondegenerat meshes
 of Wedge6 (magenta) and Hex8 (cyan) type.
 """
-from __future__ import absolute_import, division, print_function
 
 
 _status = 'checked'

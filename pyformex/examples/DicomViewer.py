@@ -30,7 +30,6 @@ Select a single image from a DICOM stack to read all the images.
 Then use the slider to traverse the images.
 
 """
-from __future__ import print_function
 
 
 _status = 'checked'

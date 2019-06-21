@@ -48,7 +48,6 @@ consisting of quadrilaterals). The number of elements along the
 splines can be chosen. The number of elements across the splines is
 currently unused.
 """
-from __future__ import absolute_import, division, print_function
 
 _status = 'checked'
 _level = 'advanced'

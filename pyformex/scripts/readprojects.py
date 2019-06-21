@@ -13,7 +13,6 @@ In case of failures, set the PROJECT debug flag to get more info.
 """
 
 
-from __future__ import absolute_import, division, print_function
 
 dirname = pf.pyformexdir / 'pyformex' / 'data'
 dirname = askDirname(dirname)

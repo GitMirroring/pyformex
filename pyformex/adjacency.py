@@ -28,7 +28,6 @@ This module defines a specialized array class for representing adjacency
 of items of a single type. This is e.g. used in mesh models, to store
 the adjacent elements.
 """
-from __future__ import absolute_import, division, print_function
 
 import numpy as np
 

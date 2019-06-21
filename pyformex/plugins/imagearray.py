@@ -30,7 +30,6 @@ that reads a full stack of Dicom images into a 3D numpy array.
 
 Some of this code was based on ideas found on the PyQwt mailing list.
 """
-from __future__ import absolute_import, division, print_function
 
 import numpy as np
 import PIL.Image

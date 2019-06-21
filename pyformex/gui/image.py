@@ -28,7 +28,6 @@ OpenGL rendering and the pyFormex GUI to image files. There are even
 provisions for automatic saving to a series of files and creating
 a movie from these images.
 """
-from __future__ import absolute_import, division, print_function
 
 from OpenGL import GL
 

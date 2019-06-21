@@ -29,7 +29,6 @@ steel plate, how to add material properties, boundary conditions and loads,
 and how to export the resulting model as an input file for Abaqus(tm) or
 Calculix.
 """
-from __future__ import absolute_import, division, print_function
 
 _status = 'checked'
 _level = 'advanced'

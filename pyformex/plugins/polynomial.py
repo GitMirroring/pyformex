@@ -29,7 +29,6 @@ This module defines the class Polynomial, representing a polynomial
 in n variables.
 """
 
-from __future__ import absolute_import, division, print_function
 
 import numpy as np
 from pyformex import arraytools as at

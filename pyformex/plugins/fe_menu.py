@@ -26,7 +26,6 @@ Finite Element Plugin Menu for pyFormex.
 
 (C) 2009 Benedict Verhegghe.
 """
-from __future__ import absolute_import, division, print_function
 
 from pyformex import Path, utils
 from pyformex.plugins import formex_menu

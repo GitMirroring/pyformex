@@ -29,7 +29,6 @@ major classes for representing geometry in pyFormex (the other one being
 3-dim Coords array. This allows an implementation of most functionality
 of Formex algebra with a consistent and easy to use syntax.
 """
-from __future__ import absolute_import, division, print_function
 
 import re
 

@@ -27,7 +27,6 @@ Example illustrating the saving to and loading from a file in
 the new pyFormex zip format (PZF).
 
 """
-from __future__ import absolute_import, division, print_function
 
 _status = 'checked'
 _level = 'normal'

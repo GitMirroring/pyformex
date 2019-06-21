@@ -24,7 +24,6 @@
 """This implements an OpenGL drawing widget for painting 3D scenes.
 
 """
-from __future__ import absolute_import, division, print_function
 
 import numpy as np
 
