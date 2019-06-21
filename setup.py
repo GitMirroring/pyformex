@@ -122,14 +122,6 @@ class build_py(_build_py):
         modules = []
         setup_script = os.path.abspath(self.distribution.script_name)
 
-        # Remove the nonmatchin compat module
-        if (sys.hexversion) < 0x03000000:
-            remove = 'compat_3k.py'
-        else:
-            remove = 'compat_2k.py'
-        module_files = [m for m in module_files if not m.endswith(remove)]
-        # End removal
-
         for f in module_files:
             abs_f = os.path.abspath(f)
             if abs_f != setup_script:
