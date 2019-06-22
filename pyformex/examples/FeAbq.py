@@ -26,7 +26,6 @@
 
 """
 
-
 _status = 'checked'
 _level = 'advanced'
 _topics = ['FEA']
@@ -34,7 +33,7 @@ _techniques = ['persistence', 'dialog', 'color']
 
 from pyformex.gui.draw import *
 
-from pyformex.plugins.fe import mergedModel
+from pyformex.plugins.fe import FEModel
 from pyformex.plugins.properties import PropertyDB, ElemSection, Eset
 from pyformex.plugins.fe_abq import Step, Output, Result, AbqData
 
@@ -119,8 +118,8 @@ def run():
         parts = [p.convert('quad8') for p in parts]
 
     # Create the finite element model
-    # A model contains a single set of nodes and one or more sets of elements
-    M = mergedModel(parts)
+    # A model contains multiple Meshes with a single merged set of nodes
+    M = FEModel(parts)
     #drawFEModel(M)
     #return
 

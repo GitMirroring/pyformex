@@ -37,7 +37,7 @@ _techniques = ['properties', 'export', 'extrude']
 
 from pyformex.gui.draw import *
 
-from pyformex.plugins.fe import *
+from pyformex.plugins.fe import FEModel
 from pyformex.plugins.properties import *
 from pyformex.plugins.fe_abq import Step, Output, Result, AbqData
 from pyformex.plugins import ccxdat
@@ -111,10 +111,10 @@ def run():
     setDrawOptions({'bbox': 'last', 'marksize': 8})
 
     # Assemble the FEmodel (this may renumber the nodes!)
-    FEM = Model(meshes=[plate])
+    FEM = FEModel(meshes=[plate])
 
     # Create an empty property database
-    P = PropertyDB()
+    PDB = PropertyDB()
 
     # Define the material data: here we use an elasto-plastic model
     # for the steel
@@ -158,7 +158,8 @@ def run():
     # Give the elements their properties: this is simple here because
     # all elements have the same properties. The element type is
     # for an Abaqus plain stress quadrilateral element with 4 nodes.
-    P.elemProp(name='Plate', eltype='CPS4', section=ElemSection(section=steel_plate, material=steel))
+    PDB.elemProp(name='Plate', eltype='CPS4',
+                 section=ElemSection(section=steel_plate, material=steel))
 
     # Set the boundary conditions
     # The xz and yz planes should be defined as symmetry planes.
@@ -174,16 +175,16 @@ def run():
 
     # Define the boundary conditions
     # For Abaqus, we could define it like follows
-    #P.nodeProp(tag='init',set=nyz,name='YZ_plane',bound='XSYMM')
-    #P.nodeProp(tag='init',set=nxz,name='XZ_plane',bound='YSYMM')
+    #PDB.nodeProp(tag='init',set=nyz,name='YZ_plane',bound='XSYMM')
+    #PDB.nodeProp(tag='init',set=nxz,name='XZ_plane',bound='YSYMM')
     # But as Calculix does not have the XSYMM/YSYMM possibilities
     # we define the conditions explicitely
-    P.nodeProp(tag='init', set=nyz, name='YZ_plane', bound=[1, 0, 0, 0, 0, 0])
-    P.nodeProp(tag='init', set=nxz, name='XZ_plane', bound=[0, 1, 0, 0, 0, 0])
+    PDB.nodeProp(tag='init', set=nyz, name='YZ_plane', bound=[1, 0, 0, 0, 0, 0])
+    PDB.nodeProp(tag='init', set=nxz, name='XZ_plane', bound=[0, 1, 0, 0, 0, 0])
 
     # The plate is loaded by a uniform tensile stress in the x-direction
     # First we detect the border
-    brd, ind = FEM.meshes()[0].getBorder(return_indices=True)
+    brd, ind = FEM.meshes[0].getBorder(return_indices=True)
     BRD = Mesh(FEM.coords, brd).compact()
     draw(BRD, color=red, linewidth=2)
     xmax = BRD.bbox()[1][0]   # the maximum x coordinate
@@ -191,7 +192,10 @@ def run():
     # The loaded border elements
     loaded = where(loaded)[0]
     draw(BRD.select(loaded), color=blue, linewidth=4)
-    sortedelems = sortElemsByLoadedFace(ind[loaded])
+    # sort the load elements by the local loaded edge number
+    lind = ind[loaded]
+    samefacerows = collectRowsByColumnValue(ind[loaded], 1)
+    sortedelems = dict((k,ind[loaded][samefacerows[k],0]) for k in samefacerows)
     # Define the load
     # Apply 4 load steps:
     # 1: small load (10 MPa)
@@ -203,10 +207,10 @@ def run():
     for face in sortedelems:
         abqface = face+1  # BEWARE: Abaqus numbers start with 1
         for step, load in zip(steps, loads):
-            P.elemProp(tag=step, set=sortedelems[face], name='Loaded-%s'%face, dload=ElemLoad('P%s'%(abqface), -load))
+            PDB.elemProp(tag=step, set=sortedelems[face], name='Loaded-%s'%face, dload=ElemLoad('P%s'%(abqface), -load))
 
     # Print the property database
-    P.print()
+    PDB.print()
 
     # Create requests for output to the .fil file.
     # - the displacements in all nodes
@@ -231,7 +235,7 @@ def run():
     # The tags refer to the property database
     simsteps = [Step('STATIC', time=[1., 1., 0.01, 1.], tags=[step]) for step in steps]
 
-    data = AbqData(FEM, prop=P, steps=simsteps, res=result, initial=['init'])
+    data = AbqData(FEM, prop=PDB, steps=simsteps, res=result, initial=['init'])
 
     fn = askNewFilename(pf.cfg['workdir'] / 'feplast1.inp', filter='inp')
 

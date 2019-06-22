@@ -34,7 +34,7 @@ _techniques = ['properties', 'export']
 
 from pyformex.gui.draw import *
 
-from pyformex.plugins.fe import *
+from pyformex.plugins.fe import FEModel
 from pyformex.plugins.properties import *
 from pyformex.plugins.fe_abq import Step, Output, Result, AbqData
 
@@ -97,10 +97,10 @@ def run():
     setDrawOptions({'bbox': 'last', 'marksize': 8})
 
     # Assemble the model
-    M = Model(meshes=[Bol, topplate, botplate])
+    FEM = FEModel(meshes=[Bol, topplate, botplate])
 
     # Create the property database
-    P = PropertyDB()
+    PDB = PropertyDB()
 
     # In this simple example, we do not use a material/section database,
     # but define the data directly
@@ -141,59 +141,59 @@ def run():
         }
 
     # Set the element properties
-    eset = dict([(p, where(M.prop==p)[0]) for p in [pbol, ptop, pbot]])
+    eset = dict([(p, where(FEM.prop==p)[0]) for p in [pbol, ptop, pbot]])
 
     # Bol is elasto/plastic
-    P.elemProp(set=eset[pbol], name='Bol', eltype='C3D4', section=ElemSection(section=solid_steel, material=steel))
+    PDB.elemProp(set=eset[pbol], name='Bol', eltype='C3D4', section=ElemSection(section=solid_steel, material=steel))
 
     # Top plate is rigid or elasto-plastic
     topplate_rigid = True
     if topplate_rigid:
         # Rigid bodies need a reference node.
         # We select the most central node, but any node would also work,
-        # e.g. pbref = M.elems[1][0][0], the very first node in the group
-        reftop = groupCentralPoint(M, 1)
+        # e.g. pbref = FEM.elems[1][0][0], the very first node in the group
+        reftop = groupCentralPoint(FEM, 1)
         print("Top plate refnode: %s" % reftop)
-        draw(M.coords[reftop], color=green)
-        P.elemProp(set=eset[ptop], name='TopPlate', eltype='R3D4', section=ElemSection(sectiontype='rigid', refnode=reftop))
+        draw(FEM.coords[reftop], color=green)
+        PDB.elemProp(set=eset[ptop], name='TopPlate', eltype='R3D4', section=ElemSection(sectiontype='rigid', refnode=reftop))
     else:
-        P.elemProp(set=eset[ptop], name='TopPlate', eltype='CPS4', section=ElemSection(section=steel_plate, material=steel))
+        PDB.elemProp(set=eset[ptop], name='TopPlate', eltype='CPS4', section=ElemSection(section=steel_plate, material=steel))
 
 
     # Bottom plate is rigid or elasto-plastic
-    refbot = groupCentralPoint(M, 2)
+    refbot = groupCentralPoint(FEM, 2)
     print("Bottom plate refnode: %s" % refbot)
-    draw(M.coords[refbot], color=blue)
-    P.elemProp(set=eset[pbot], name='BottomPlate', eltype='R3D4', section=ElemSection(sectiontype='rigid', refnode=refbot))
+    draw(FEM.coords[refbot], color=blue)
+    PDB.elemProp(set=eset[pbot], name='BottomPlate', eltype='R3D4', section=ElemSection(sectiontype='rigid', refnode=refbot))
 
     # Set the boundary conditions
     # Bottom plate is fixed
-    fixed = unique(M.elems[2])
-    P.nodeProp(tag='init', set=[refbot], name='Fixed', bound=[1, 1, 1, 1, 1, 1])
+    fixed = unique(FEM.elems[2])
+    PDB.nodeProp(tag='init', set=[refbot], name='Fixed', bound=[1, 1, 1, 1, 1, 1])
 
     # Set the loading conditions
     # Top plate gets z-displacement of -5 mm
-    displ = unique(M.elems[1])
-    P.nodeProp(tag='init', set=[reftop], name='Displ', bound=[1, 1, 0, 1, 1, 1])
-    P.nodeProp(tag='step1', set=[reftop], name='Refnod', displ=[(2, -0.5)])
+    displ = unique(FEM.elems[1])
+    PDB.nodeProp(tag='init', set=[reftop], name='Displ', bound=[1, 1, 0, 1, 1, 1])
+    PDB.nodeProp(tag='step1', set=[reftop], name='Refnod', displ=[(2, -0.5)])
 
     ## # Set the loading conditions
     ## # All elements of Plate1 have a pressure loading of 10 MPa
-    ## loaded = M.elemNrs(1)
-    ## P.elemProp(tag='step1',set=loaded,name='Loaded',dload=ElemLoad('P',10.0))
+    ## loaded = FEM.elemNrs(1)
+    ## PDB.elemProp(tag='step1',set=loaded,name='Loaded',dload=ElemLoad('P',10.0))
 
     from pyformex.plugins.fe_abq import Interaction
-    P.Prop(tag='init', generalinteraction=Interaction(name='interaction1', friction=0.1))
-    P.Prop(tag='init', generalcontact='interaction1')
+    PDB.Prop(tag='init', generalinteraction=Interaction(name='interaction1', friction=0.1))
+    PDB.Prop(tag='init', generalcontact='interaction1')
 
     print("Element properties")
-    for p in P.getProp('e'):
+    for p in PDB.getProp('e'):
         print(p)
     print("Node properties")
-    for p in P.getProp('n'):
+    for p in PDB.getProp('n'):
         print(p)
     print("Model properties")
-    for p in P.getProp(''):
+    for p in PDB.getProp(''):
         print(p)
 
     out = [Output(type='history'),
@@ -215,7 +215,7 @@ def run():
     # Define steps (default is static)
     step1 = Step('DYNAMIC', time=[1., 1., 0.01, 1.], tags=['step1'])
 
-    data = AbqData(M, prop=P, steps=[step1], res=res, initial=['init'])
+    data = AbqData(FEM, prop=PDB, steps=[step1], res=res, initial=['init'])
 
     if ack('Export this model in ABAQUS input format?', default='No'):
         fn = askNewFilename(filter='inp')

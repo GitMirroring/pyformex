@@ -145,7 +145,7 @@ def run():
                 Result(kind='node', keys=['U'])
                 ]
         )
-    model = Model(M.coords, M.elems)
+    model = FEModel(M)
 
     if not checkWorkdir():
         return

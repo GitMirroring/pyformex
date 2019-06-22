@@ -52,7 +52,7 @@ from datetime import datetime
 import pyformex as pf
 from pyformex import Path
 from pyformex.plugins.properties import *
-from pyformex.plugins.fe import Model
+from pyformex.plugins.fe import Model, FEModel
 from pyformex.mydict import Dict
 from pyformex import utils
 from pyformex.arraytools import isInt, fmtData1d, isqrt
@@ -2674,29 +2674,45 @@ class Step(Dict):
 
 
 class AbqData(object):
-    """Contains all data required to write the Abaqus input file.
+    """A class collecting all data required to write the Abaqus input file.
 
-    - `model` : a :class:`Model` instance.
-    - `prop`  : the `Property` database.
-    - `nprop` : the node property numbers to be used for by-prop properties.
-    - `eprop` : the element property numbers to be used for by-prop properties.
-    - `steps` : a list of `Step` instances.
-    - `res` : a list of `Result` instances to be applied on all steps.
-    - `out` : a list of `Output` instances to be applied on all steps.
-    - `initial` : a tag or alist of the initial data, such as boundary
-      conditions. The default is to apply ALL boundary conditions initially.
-      Specify a (possibly non-existing) tag to override the default.
-    - `eofs` : integer defining the element offset for the abaqus numbering.
-      Default value is 1.
-    - `nofs` : integer defining the node offset for the abaqus numbering.
-      Default value is 1.
-    - `extra` : string to be added at model level.
+    Parameters
+    ----------
+    model: :class:`~plugins.fe.FEModel`
+        The FEModel representing the geometry of the problem. This is a
+        Finite Element discretization of the real geometry.
+    prop: :class:`plugins.properties.PropertyDB`
+        The database containing all physical properties (materials, loads,
+        boundary conditions) pretaining to the FEModel.
+    nprop: int array-like
+        The node property numbers to be used for by-prop properties.
+    eprop: int array-like
+        The element property numbers to be used for by-prop properties.
+    steps: list of `Step`
+        A list of load/boundary conditions to be applied to the model.
+    res: list of `Result`
+        A list of result requests to be applied on all steps.
+    out: list of `Output`
+        A list of output requests to be applied on all steps.
+    initial: str or list
+        A tag or a list of initial data, such as boundary conditions, that
+        will be applied as initial conditions (i.e. before the first step
+        is applied. The default is to apply ALL boundary conditions initially.
+        Specify a (possibly non-existing) tag to override the default.
+    eofs: int
+        An offset for the element numbering. Default value is 1.
+    nofs: int
+        An offset for the node numbering. Default value is 1.
+    extra: str
+        A (multiline) string to be added as is to the .inp file at the
+        model level.
     """
 
-    def __init__(self, model, prop, nprop=None, eprop=None, steps=[], res=[], out=[], initial=None, eofs=1, nofs=1, extra=''):
+    def __init__(self, model, prop, nprop=None, eprop=None, steps=[],
+                 res=[], out=[], initial=None, eofs=1, nofs=1, extra=''):
         """Create new AbqData."""
-        if not isinstance(model, Model) or not isinstance(prop, PropertyDB):
-            raise ValueError("Invalid arguments: expected Model and PropertyDB, got %s and %s" % (type(model), type(prop)))
+        if not isinstance(model, (Model, FEModel)) or not isinstance(prop, PropertyDB):
+            raise ValueError("Invalid arguments: expected Model/FEModel and PropertyDB, got %s and %s" % (type(model), type(prop)))
 
         self.model = model
         self.prop = prop
@@ -2711,7 +2727,8 @@ class AbqData(object):
         self.extra = extra
 
 
-    def write(self, jobname=None, group_by_eset=True, group_by_group=False, subsets=True, comment=None, header='', create_part=False):
+    def write(self, jobname=None, group_by_eset=True, group_by_group=False,
+              subsets=True, comment=None, header='', create_part=False):
         """Write an Abaqus input (INP) file.
 
         - `jobname`: relative or absolute path name of the exported Abaqus INP
@@ -2744,7 +2761,7 @@ class AbqData(object):
         fil.write(fmtWatermark())
         if comment is not None:
             fil.write(fmtComment(comment))
-        fil.write(fmtHeading("""Model: %s     Date: %s      Created by pyFormex
+        fil.write(fmtHeading("""FEModel: %s     Date: %s      Created by pyFormex
 Script: %s
 %s""" % (jobname, datetime.now(), pf.scriptName, header)))
 

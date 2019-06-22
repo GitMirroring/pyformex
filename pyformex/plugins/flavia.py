@@ -29,7 +29,7 @@ Interface with flavia FE result files.
 """
 
 from pyformex.arraytools import *
-from pyformex.mesh import Mesh, mergeMeshes
+from pyformex.mesh import Mesh
 from pyformex.plugins.fe_post import FeResult
 import shlex
 
@@ -180,7 +180,6 @@ from pyformex.plugins.fe_post import FeResult
 
 def createFeResult(model, results):
     """Create an FeResult from meshes and results"""
-    #model = Model(*mergeMeshes(meshes,fuse=False))
     DB = FeResult()
     DB.nodes = model.coords
     DB.nnodes = model.coords.shape[0]

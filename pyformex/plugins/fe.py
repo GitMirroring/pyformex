@@ -212,30 +212,42 @@ class Model(Geometry):
         return oldnew, newold
 
 
-class FEModel(Geometry):
-    """A Finite Element Model.
+class FEModel():
+    """A base class for a Finite Element Model.
 
-    This class is intended to collect all data concerning a Finite Element
-    Model. In due time it may replace the Model class. Currently it only
-    holds geometrical data, but will probably be expanded later to include
-    a property database holding material data, boundary conditions, loading
-    conditions and simulation step data.
+    An FEModel is a collection of :class:`Mesh` instances which share a
+    single group of nodes.
 
-    While the Model class stores the geometry  in a single coords block
-    and multiple elems blocks, the new FEModel class uses a list of Meshes.
-    The Meshes do not have to be compact though, and thus all Meshes in the
-    FEModel could used the same coords block, resulting in an equivalent
-    model as the old Model class. But the Meshes may also use different
-    coords blocks, allowing to accomodate better to versatile applications.
-
-
+    Examples
+    --------
+    >>> from ..formex import Formex
+    >>> M0 = Formex('4:01234412').toMesh().setProp(1)
+    >>> M1 = Formex('3:027138').toMesh().setProp(2)
+    >>> FEM = FEModel([M0,M1])
+    Finite Element Model
+    Number of nodes: 7
+    Number of elements: 4
+    Number of element groups: 2
+    Number of elements per group: [2, 2]
+    Plexitude of each group: [4, 3]
+    >>> print(FEM.celems)
+    [0 2 4]
+    >>> for p in FEM.props: print(p)
+    [1 1]
+    [2 2]
+    >>> for M in FEM.meshes: print(M)
+    Mesh: nnodes: 7, nelems: 2, nplex: 4, level: 2, eltype: quad4
+      BBox: [-1. -1.  0.], [ 1.  1.  0.]
+      Size: [ 2.  2.  0.]
+      Area: 2.0
+    Mesh: nnodes: 7, nelems: 2, nplex: 3, level: 2, eltype: tri3
+      BBox: [-1. -1.  0.], [ 1.  1.  0.]
+      Size: [ 2.  2.  0.]
+      Area: 1.0
     """
 
-    _set_coords = Geometry._set_coords_inplace
-
-    def __init__(self, meshes):
+    def __init__(self, meshes, fuse=True, **kargs):
         """Create a new FEModel."""
-        Geometry.__init__(self)
         if not isinstance(meshes, list):
             meshes = [meshes]
 
@@ -246,9 +258,16 @@ class FEModel(Geometry):
         nnodes = [m.nnodes() for m in meshes]
         nelems = [m.nelems() for m in meshes]
         nplex = [m.nplex() for m in meshes]
-        self.meshes = meshes
-        self.cnodes = cumsum([0]+nnodes)
-        self.celems = cumsum([0]+nelems)
+        coords, elems = mergeMeshes(meshes, fuse=fuse, **kargs)
+        prop = [m.prop if m.prop is not None else m.toProp(0) for m in meshes]
+        # Store the info
+        # We do not store the Meshes, to keep coords/elems info mutable
+        self.coords = coords
+        self.elems = elems
+        self.prop = np.concatenate(prop)
+        # Store info to translate node/element numbers from Mesh to FEModel
+        self.cnodes = np.cumsum([0] + nnodes)
+        self.celems = np.cumsum([0] + nelems)
         print("Finite Element Model")
         print("Number of nodes: %s" % self.coords.shape[0])
         print("Number of elements: %s" % self.celems[-1])
@@ -257,13 +276,131 @@ class FEModel(Geometry):
         print("Number of elements per group: %s" % nelems)
         print("Plexitude of each group: %s" % nplex)
 
-    # implement abstractmethods
-
     def nelems(self):
-        """Return the number of elements in the model."""
+        """Return the total number of elements in the model."""
         return self.celems[-1]
-    def _select(self, sel, compact=False):
-        return self
+
+    def nnodes(self):
+        """Return the total number of nodes in the model."""
+        return self.coords.shape[0]
+
+    def ngroups(self):
+        """Return the number of element groups in the model."""
+        return len(self.elems)
+
+    def mplex(self):
+        """Return the plexitude of all the element groups in the model.
+
+        Returns a list of integers.
+        """
+        return [m.nplex() for e in self.elems]
+
+    @property
+    def props(self):
+        """Return the individual prop for all meshes"""
+        return [self.prop[i:j] for i,j in zip(self.celems[:-1],self.celems[1:])]
+
+    @property
+    def meshes(self):
+        """Return the parts as a list of meshes"""
+        return [Mesh(self.coords, e, prop=p) for e,p in zip(self.elems,self.props)]
+
+    def splitElems(self, elems):
+        """Splits a set of element numbers over the element groups.
+
+        Parameters:
+
+        - `elems`: a list of element numbers in the range 0..self.nelems()
+
+        Returns two lists of element sets, the first in global numbering,
+        the second in group numbering.
+        Each item contains the element numbers from the given set that
+        belong to the corresponding group.
+        """
+        elems = np.unique(elems)
+        split = []
+        n = 0
+        for e in self.celems[1:]:
+            i = elems.searchsorted(e)
+            split.append(elems[n:i])
+            n = i
+
+        return split, [np.asarray(s) - ofs for s, ofs in zip(split, self.celems)]
+
+
+    def elemNrs(self, group, elems=None):
+        """Return the global element numbers for elements in group
+
+        Parameters:
+
+        - `group`: group number
+        - `elems`: list of local element numbers. If omitted, the list of all
+          the elements in that group is used.
+
+        Returns a list with corresponding global element numbers.
+        """
+        if elems is None:
+            elems = np.arange(len(self.elems[group]))
+        return self.celems[group] + elems
+
+
+    def getElems(self, sets):
+        """Return the definitions of the elements in sets.
+
+        sets should be a list of element sets with length equal to the
+        number of element groups. Each set contains element numbers local
+        to that group.
+
+        As the elements can be grouped according to plexitude,
+        this function returns a list of element arrays matching
+        the element groups in self.elems. Some of these arrays may
+        be empty.
+        """
+        return [e[s] for e, s in zip(self.elems, sets)]
+
+
+    def renumber(self, old=None, new=None):
+        """Renumber a set of nodes.
+
+        old and new are equally sized lists with unique node numbers, all
+        smaller than the number of nodes in the model.
+        The old numbers will be renumbered to the new numbers.
+        If one of the lists is None, a range with the length of the
+        other is used.
+        If the lists are shorter than the number of nodes, the remaining
+        nodes will be numbered in an unspecified order.
+        If both lists are None, the nodes are renumbered randomly.
+
+        This function returns a tuple (old,new) with the full renumbering
+        vectors used. The first gives the old node numbers of the current
+        numbers, the second gives the new numbers corresponding with the
+        old ones.
+        """
+        nnodes = self.nnodes()
+        if old is None and new is None:
+            old = np.unique(np.random.randint(0, nnodes-1, nnodes))
+            new = np.unique(np.random.randint(0, nnodes-1, nnodes))
+            nn = max(old.size, new.size)
+            old = old[:nn]
+            new = new[:nn]
+        elif old is None:
+            new = np.asarray(new).reshape(-1)
+            at.checkUniqueNumbers(new, 0, nnodes)
+            old = np.arange(new.size)
+        elif new is None:
+            old = np.asarray(old).reshape(-1)
+            at.checkUniqueNumbers(old, 0, nnodes)
+            new = np.arange(old.size)
+
+        all = np.arange(nnodes)
+        old = np.concatenate([old, np.setdiff1d(all, old)])
+        new = np.concatenate([new, np.setdiff1d(all, new)])
+        oldnew = old[new]
+        newold = np.argsort(oldnew)
+        self.coords = self.coords[oldnew]
+        self.elems = [Connectivity(newold[e], eltype=e.eltype) for e in self.elems]
+        return oldnew, newold
+
 
 
 def mergedModel(meshes, **kargs):
@@ -276,7 +413,7 @@ def mergedModel(meshes, **kargs):
 
 
 # TODO: rename to 'collectRowsByColumnValue' and move to arraytools
-def sortElemsByLoadedFace(ind):
+def sortElemsByLoadedFace(ind,col):
     """Sort a set of face loaded elements by the loaded face local number
 
     ind is a (nelems,2) array, where ind[:,0] are element numbers and
@@ -286,11 +423,26 @@ def sortElemsByLoadedFace(ind):
     element numbers as value.
 
     For a typical use case, see the FePlast example.
+
+    Examples
+    --------
+    >>> a = np.array([[0,0], [1,1], [1,0], [0,1], [4,0]])
+    >>> print(a)
+    [[0 0]
+     [1 1]
+     [1 0]
+     [0 1]
+     [4 0]]
+    >>> d = sortElemsByLoadedFace(a,0)
+    >>> print(d)
+    >>> d = sortElemsByLoadedFace(a,1)
+    >>> print(d)
+    {0: array([0, 2, 4]), 1: array([1, 3])}
     """
-    edgset = np.unique(ind[:, 1])
+    edgset = np.unique(ind[:, col])
     d = {}
     for e in edgset:
-        d[e] = ind[np.where(ind[:, 1]==e)[0], 0]
+        d[e] = ind[np.where(ind[:, col]==e)[0], 0]
     return d
 
 

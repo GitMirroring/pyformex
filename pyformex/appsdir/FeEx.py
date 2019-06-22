@@ -34,7 +34,7 @@ from pyformex.gui import menu
 from pyformex import elements
 
 from pyformex.simple import rectangle
-from pyformex.plugins.fe import *
+from pyformex.plugins.fe import FEModel
 from pyformex.plugins.properties import *
 from pyformex.plugins.fe_abq import *
 from pyformex.plugins.fe_post import FeResult
@@ -209,7 +209,7 @@ def drawParts():
 def createModel():
     """Merge all the parts into a Finite Element model."""
     global model, PDB
-    model = Model(*mergeMeshes(parts))
+    model = FEModel(parts)
     PDB = PropertyDB()
     export({'FeEx-parts': parts, 'FeEx-model': model, 'FeEx-propdb': PDB})
     drawModel()
