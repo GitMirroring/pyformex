@@ -292,7 +292,7 @@ def checkArray(a, shape=None, kind=None, allow=None, size=None, ndim=None, bcast
 
     Parameters
     ----------
-    a: :term:
+    a: :term:`array_like`
         Anything that can be converted into a numpy array.
     shape: tuple of ints, optional
         If provided, the shape of the array should match this value
@@ -470,7 +470,7 @@ def addAxis(a, axis, warn=True):
 
     Parameters
     ----------
-    a : :term:
+    a: :term:`array_like`
         The array in wich to add an extra axis.
     axis: int
         Position in the expanded array where the new axis is created.
@@ -478,7 +478,7 @@ def addAxis(a, axis, warn=True):
 
     Returns
     -------
-    :term:
+    array
         Same type and data as `a`, but shape has one extra axis with length 1
         in the specified position.
 
@@ -517,7 +517,7 @@ def growAxis(a, add, axis=-1, fill=0):
 
     Parameters
     ----------
-    a : :term:
+    a: :term:`array_like`
         The array in which to extend n axis.
     add: int
         The length over which the specified axis should grow.
@@ -529,7 +529,7 @@ def growAxis(a, add, axis=-1, fill=0):
 
     Returns
     -------
-    :term:
+    array
         Same type and data as `a`, but length of specified axis has been
         increased with a value `add` and the new elements are filled with
         the value `fill`.
@@ -568,7 +568,7 @@ def reorderAxis(a, order, axis=-1):
 
     Parameters
     ----------
-    a : :term:
+    a: :term:`array_like`
         The array in which to reorder the elements.
     order: int :term:`array_like` | str
         Specifies how to reorder the elements. It can be an integer index
@@ -588,7 +588,7 @@ def reorderAxis(a, order, axis=-1):
 
     Returns
     -------
-    :term:
+    array
         Same type and data as `a`, but the element planes are along `axis`
         have been reordered.
 
@@ -615,7 +615,7 @@ def reverseAxis(a, axis=-1):
 
     Parameters
     ----------
-    a : :term:
+    a: :term:`array_like`
         The array in which to reorder the elements.
     axis: int
         The axis of the array along which the elements are to be reordered.
@@ -623,7 +623,7 @@ def reverseAxis(a, axis=-1):
 
     Returns
     -------
-    :term:
+    array
         Same type and data as `a`, but the elements along `axis` are now
         in reversed order.
 
@@ -653,16 +653,16 @@ def interleave(a, b):
 
     Parameters
     ----------
-    a: :term:
+    a: :term:`array_like`
         First array
-    b: :term:
+    b: :term:`array_like`
         Second array, with same type and shape as `a`, except that the first
         dimension may be one less than that of `a`, and if data type of `b`
         can be one that is convertible to that of `a`.
 
     Returns
     -------
-    :term:
+    array
         An array with interleaved rows from `a` and `b`. The array has the
         datatype of `a` and its first axis has the combined length of that
         of `a` and `b`.
@@ -697,7 +697,7 @@ def multiplex(a, n, axis, warn=True):
 
     Parameters
     ----------
-    a: :term:
+    a: :term:`array_like`
         The input array.
     n: int
         Number of times to repeat the data in direction of `axis`.
@@ -858,7 +858,7 @@ def splitar(a, nblk, axis=0, close=False):
 
     Parameters
     ----------
-    a: :term:
+    a: :term:`array_like`
         Array to be divided in subarrays.
     nblk: int
         Number of subarrays to obtain. The subarrays will be
@@ -911,7 +911,7 @@ def minmax(a, axis=-1):
 
     Parameters
     ----------
-    a: :term:
+    a: :term:`array_like`
         The data array for which to compute the minimum and maximum.
     axis: int
         The array axis along which to compute the minimum and maximum.
@@ -1128,7 +1128,7 @@ def writeArray(fil, array, sep=' '):
     ----------
     fil: file or str
         Open file object or filename.
-    array: :term:
+    array: :term:`array_like`
         The array to write to the file.
     sep: str
         If empty, the array is written in binary mode.
@@ -1607,9 +1607,9 @@ def dotpr(A, B, axis=-1):
 
     Parameters
     ----------
-    A: float :term:
+    A: float :term:`array_like`
         Array containing vectors in the direction of axis.
-    B: float :term:
+    B: float :term:`array_like`
         Array containing vectors in the direction of axis. Same shape
         as A, or broadcast-compatible.
     axis: int
@@ -1619,7 +1619,7 @@ def dotpr(A, B, axis=-1):
 
     Returns
     -------
-    : float :term:`array_like`, shape as A and B with axis direction removed.
+    float array, shape as A and B with axis direction removed.
         The elements contain the dot product of the vectors of A and B at
         that position.
 
@@ -1648,7 +1648,7 @@ def length(A, axis=-1):
 
     Parameters
     ----------
-    A: float :term:
+    A: float :term:`array_like`
         Array containing vectors in the direction of axis.
     axis: int
         Axis of A in which direction the vectors are layed out.
@@ -1657,7 +1657,7 @@ def length(A, axis=-1):
 
     Returns
     -------
-    : float :term:`array_like`, shape of A with axis direction removed.
+    : float array, shape of A with axis direction removed.
         The elements contain the length of the vector in A at that position.
 
     Note
@@ -1682,7 +1682,7 @@ def normalize(A, axis=-1, on_zeros='n', return_length=False, ignore_zeros=False)
 
     Parameters
     ----------
-    A: float :term:
+    A: float :term:`array_like`
         Array containing vectors in the direction of axis.
     axis: int
         Axis of A in which direction the vectors are layed out.
@@ -1762,9 +1762,9 @@ def projection(A, B, axis=-1):
 
     Parameters
     ----------
-    A: float :term:
+    A: float :term:`array_like`
         Array containing vectors in the direction of axis.
-    B: float :term:
+    B: float :term:`array_like`
         Array containing vectors in the direction of axis. Same shape
         as A, or broadcast-compatible.
     axis: int
@@ -1774,7 +1774,7 @@ def projection(A, B, axis=-1):
 
     Returns
     -------
-    : float :term:`array_like`, shape as A and B with axis direction removed.
+    : float array, shape as A and B with axis direction removed.
         The elements contain the length of the projections of vectors of A
         on the directions of the corresponding vectors of B.
 
@@ -1806,7 +1806,7 @@ def parallel(A, B, axis=-1):
 
     Parameters
     ----------
-    A, B: float :term:
+    A, B: float :term:`array_like`
         Broadcast compatible arrays containing vectors in the direction of
         axis.
     axis: int
@@ -1816,7 +1816,7 @@ def parallel(A, B, axis=-1):
 
     Returns
     -------
-    : float :term:`array_like`, same shape as A and B.
+    : float array, same shape as A and B.
         The vectors in the axis direction are the vectors of A projected
         on the direction of the corresponding vectors of B.
 
@@ -1851,9 +1851,9 @@ def orthog(A, B, axis=-1):
 
     Parameters
     ----------
-    A: float :term:
+    A: float :term:`array_like`
         Array containing vectors in the direction of axis.
-    B: float :term:
+    B: float :term:`array_like`
         Array containing vectors in the direction of axis. Same shape
         as A, or broadcast-compatible.
     axis: int
@@ -1863,7 +1863,7 @@ def orthog(A, B, axis=-1):
 
     Returns
     -------
-    : float :term:`array_like`, same shape as A and B.
+    : float array, same shape as A and B.
         The vectors in the axis direction are the components of the vectors
         of A orthogonal to the direction of the corresponding vectors of B.
 
@@ -1925,7 +1925,7 @@ def unitVector(v):
 
     Parameters
     ----------
-    v: a single integer or a (3,) shaped float :term:.
+    v: a single integer or a (3,) shaped float :term:`array_like`
         If an int, it specifies one of the global axes (0,1,2).
         Else, it is a vector in 3D space.
 
@@ -2278,10 +2278,10 @@ def rotMatrix(u, w=[0., 0., 1.]):
 
     Parameters
     ----------
-    u: (3,) :term:
+    u: (3,) :term:`array_like`
         Vector specifying the direction to which the global axis 0 should
         be rotated by the returned rotation matrix.
-    w: (3,) :term:
+    w: (3,) :term:`array_like`
         Vector that is not parallel to u. This vector is used to uniquely
         define the resulting rotation. It will be equivalen to rotating
         first around ``w``, until the target ``u`` lies in the plane
@@ -2357,9 +2357,9 @@ def rotMatrix2(vec1, vec2, upvec=None):
 
     Parameters
     ----------
-    vec1: (3,) :term:
+    vec1: (3,) :term:`array_like`
         Original vector.
-    vec2: (3,) :term:
+    vec2: (3,) :term:`array_like`
         Direction of ``vec1`` after rotation.
     upvec: (3,) :term:`array_like`, optional
         If provided, the rotation matrix will be such that the plane of
@@ -2984,7 +2984,7 @@ def sortSubsets(a, w=None):
 
     Parameters
     ----------
-    a: 1-dim int :term:
+    a: 1-dim int :term:`array_like`
         Input array containing non-negative integer sets to be sorted.
     w: 1-dim int or float :term:`array_like`, optional
         If provided, it should have the same length as a. Each element of a
@@ -3075,7 +3075,7 @@ def complement(index, n=-1):
 
     Parameters
     ----------
-    index: 1-dim :term:`array_like`, of type int or bool.
+    index: 1-dim int or bool :term:`array_like`
         If integer, the array contains non-negative numbers in the range(0,n)
         and the return value will be the numbers in range(0,n) not included
         in index.
@@ -3640,7 +3640,7 @@ def groupArgmin(val, gid):
     ----------
     val: 1-dim array
         Data values
-    gid: 1-dim int :term:
+    gid: 1-dim int :term:`array_like`
         Array with same length as val, containing the group identifiers.
 
     Returns
@@ -3667,6 +3667,47 @@ def groupArgmin(val, gid):
     return ugid, minpos
 
 
+def collectRowsByColumnValue(a, col):
+    """Collects rows of a 2D array by common value in a specified column.
+
+    Parameters
+    ----------
+    a: 2-dim :term:`array_like`
+        Any 2-dim array.
+    col: int
+        Column number on which values to collect the rows.
+
+    Returns
+    -------
+    dict
+        A dict where the keys are the unique values of the specified
+        column of the array `a`. The values are int arrays with the
+        indices of the rows that have the key value in their `col`
+        column.
+
+    Examples
+    --------
+    >>> a = np.array([[0,0], [1,1], [1,0], [0,1], [4,0]])
+    >>> print(a)
+    [[0 0]
+     [1 1]
+     [1 0]
+     [0 1]
+     [4 0]]
+    >>> d = collectRowsByColumnValue(a,0)
+    >>> print(d)
+    {0: array([0, 3]), 1: array([1, 2]), 4: array([4])}
+    >>> d = collectRowsByColumnValue(a,1)
+    >>> print(d)
+    {0: array([0, 2, 4]), 1: array([1, 3])}
+    """
+    edgset = np.unique(a[:, col])
+    d = {}
+    for e in edgset:
+        d[e] = np.where(a[:, col]==e)[0]
+    return d
+
+
 ###########################################################
 # Working with sets of vectors
 ###########################
@@ -3676,9 +3717,9 @@ def vectorPairAreaNormals(vec1, vec2):
 
     Parameters
     ----------
-    vec1: (3,) or (n,3) shaped float :term:
+    vec1: (3,) or (n,3) shaped float :term:`array_like`
         Array with 1 or n vectors in 3D space.
-    vec2: (3,) or (n,3) shaped float :term:.
+    vec2: (3,) or (n,3) shaped float :term:`array_like`
         Array with 1 or n vectors in 3D space.
 
     Returns
@@ -3725,9 +3766,9 @@ def vectorPairNormals(vec1, vec2):
 
     Parameters
     ----------
-    vec1: (3,) or (n,3) shaped float :term:
+    vec1: (3,) or (n,3) shaped float :term:`array_like`
         Array with 1 or n vectors in 3D space.
-    vec2: (3,) or (n,3) shaped float :term:.
+    vec2: (3,) or (n,3) shaped float :term:`array_like`
         Array with 1 or n vectors in 3D space.
 
     Returns
@@ -3758,9 +3799,9 @@ def vectorPairArea(vec1, vec2):
 
     Parameters
     ----------
-    vec1: (3,) or (n,3) shaped float :term:
+    vec1: (3,) or (n,3) shaped float :term:`array_like`
         Array with 1 or n vectors in 3D space.
-    vec2: (3,) or (n,3) shaped float :term:.
+    vec2: (3,) or (n,3) shaped float :term:`array_like`
         Array with 1 or n vectors in 3D space.
 
     Returns
@@ -3792,7 +3833,7 @@ def vectorTripleProduct(vec1, vec2, vec3):
 
     Parameters
     ----------
-    (vec1, vec2, vec3): three (3,) or (n,3) shaped float :term:
+    (vec1, vec2, vec3): three (3,) or (n,3) shaped float :term:`array_like`
         Three arrays with same shape holding 1 or n vectors in 3D space.
 
     Returns
@@ -3870,7 +3911,7 @@ def det2(a):
 
     Parameters
     ----------
-    a: int or float :term:(...,2,2)
+    a: int or float :term:`array_like` (...,2,2)
         Array containing one or more (2,2) square matrices.
 
     Returns
@@ -3910,7 +3951,7 @@ def det3(a):
 
     Parameters
     ----------
-    a: int or float :term:(...,3,3)
+    a: int or float :term:`array_like` (...,3,3)
         Array containing one or more (3,3) square matrices.
 
     Returns
@@ -3946,7 +3987,7 @@ def det4(a):
 
     Parameters
     ----------
-    a: int or float :term:(...,4,4)
+    a: int or float :term:`array_like` (...,4,4)
         Array containing one or more (4,4) square matrices.
 
     Returns
@@ -3991,9 +4032,9 @@ def percentile(values, perc=[25., 50., 75.], wts=None):
 
     Parameters
     ----------
-    values: 1-dim int or float :term:
+    values: 1-dim int or float :term:`array_like`
         The set of values for which to compute the percentiles.
-    perc: 1-dim int or float :term:
+    perc: 1-dim int or float :term:`array_like`
         One or multiple percentile values to compute. All values should be
         in the range [0,100]. By default, the quartiles are computed.
     wts: 1-dim array
@@ -4042,7 +4083,7 @@ def histogram2(a, bins, range=None):
 
     Parameters
     ----------
-    a: :term:`array_like`.
+    a: :term:`array_like`
         Input data. The histogram is computed over the flattened array.
     bins: int or sequence of scalars.
         If `bins` is an int, it defines the number of equal-width bins
@@ -4139,7 +4180,7 @@ def movingView(a, size):
 
     Parameters
     ----------
-    a : :term:`array_like`
+    a: :term:`array_like`
         Array for which to create a moving view.
     size : int
         Size of the moving view: this is the number of rows to include
@@ -4409,7 +4450,7 @@ def unitAttractor(x, e0=0., e1=0.):
 
     Parameters
     ----------
-    x: float :term:
+    x: float :term:`array_like`
         Values in the range 0.0 to 1.0, to be pulled to/pushed from ends.
     e0: float
         Attractor force to the start of the interval (0.0). A negative
@@ -4562,7 +4603,7 @@ def smartSeed(n):
 
     Parameters
     ----------
-    n: int, tuple or float :term:`seed`
+    n: int, tuple or float :term:`array_like`seed`
         Action depends on the argument:
 
         - if an int, returns ``seed(n)``,
