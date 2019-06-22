@@ -669,7 +669,7 @@ class Geometry(ABC):
 
         Parameters
         ----------
-        prop: int or int :term:
+        prop: int or int :term:`array_like`
             The property values to turn into a valid set for the object.
             If a single int, all elements get the same property value.
             If the number of passed values is less than the number of elements,
@@ -736,7 +736,7 @@ class Geometry(ABC):
 
         Parameters
         ----------
-        prop: int or int :term:
+        prop: int or int :term:`array_like`
             The property value(s) to be found.
 
         Returns
@@ -908,7 +908,7 @@ class Geometry(ABC):
 
         Parameters
         ----------
-        prop: int or int :term:
+        prop: int or int :term:`array_like`
             The property value(s) for which the elements should be selected.
 
         Returns
@@ -938,7 +938,7 @@ class Geometry(ABC):
 
         Parameters
         ----------
-        prop: int or int :term:
+        prop: int or int :term:`array_like`
             The property value(s) of the elements that should be left out.
 
         Returns
@@ -1026,7 +1026,7 @@ class Geometry(ABC):
         ----------
         fldtype: str
             The field type. See :class:`~field.Field` for details.
-        data: :term:
+        data: :term:`array_like`
             The field data. See :class:`~field.Field` for details.
         fldname: str
             The field name. See :class:`~field.Field` for details. This name

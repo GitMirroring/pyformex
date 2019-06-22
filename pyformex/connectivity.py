@@ -81,7 +81,7 @@ class Connectivity(np.ndarray):
 
     Parameters
     ----------
-    data: int :term:
+    data: int :term:`array_like`
         Data to initialize the Connectivity. The data should be 2-dim with
         shape ``(nelems,nplex)``, where ``nelems`` is the number of elements and
         ``nplex`` is the plexitude of the elements.
@@ -705,7 +705,7 @@ class Connectivity(np.ndarray):
 
         Parameters
         ----------
-        nodes: int or int :term:
+        nodes: int or int :term:`array_like`
             One or more node numbers to check for connections in the table.
         return_ncon: bool, optional
             If True, also return the number of connections for each element.
@@ -1132,7 +1132,7 @@ class Connectivity(np.ndarray):
 
         Parameters
         ----------
-        selector: int :term:
+        selector: int :term:`array_like`
             An object that can be converted to a 1-dim or 2-dim
             int array. Examples are a tuple of local node numbers, or a list
             of such tuples all having the same length.
@@ -1182,7 +1182,7 @@ class Connectivity(np.ndarray):
 
         Parameters
         ----------
-        selector: int :term:
+        selector: int :term:`array_like`
             An object that can be converted to a 1-dim or 2-dim
             int array. Examples are a tuple of local node numbers, or a list
             of such tuples all having the same length.
@@ -1395,7 +1395,7 @@ class Connectivity(np.ndarray):
 
         Parameters
         ----------
-        elist: int :term:
+        elist: int :term:`array_like`
             List of element numbers. If not specified,
             all elements are considered.
 

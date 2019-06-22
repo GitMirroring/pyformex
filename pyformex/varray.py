@@ -581,7 +581,7 @@ class Varray(object):
 
         Parameters
         ----------
-        ind: int or int :term:
+        ind: int or int :term:`array_like`
             Index in the flat data of the element(s) to remove.
 
         Returns

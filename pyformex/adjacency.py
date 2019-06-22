@@ -189,7 +189,7 @@ class Adjacency(np.ndarray):
 
     Parameters
     ----------
-    data: int :term:
+    data: int :term:`array_like`
         Data to initialize the Connectivity. The data should be 2-dim with
         shape ``(nelems,ncon)``, where ``nelems`` is the number of elements and
         ``ncon`` is the maximum number of connections per element.

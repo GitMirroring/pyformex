@@ -1915,7 +1915,7 @@ maxprop  = %s
             Number of copies to create
         angle: float
             Angle between successive copies.
-        axis: int or (3,) float :term:
+        axis: int or (3,) float :term:`array_like`
             The rotation axis. If an int
             one of 0,1,2, specifying a global axis, or a vector with 3 components
             specifying an axis through the origin. The returned matrix is 3D.

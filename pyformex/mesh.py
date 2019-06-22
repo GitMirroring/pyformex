@@ -1333,7 +1333,7 @@ class Mesh(Geometry):
 
         Parameters
         ----------
-        entities: int or int :term:`array_like`.
+        entities: int or int :term:`array_like`
             The indices of the lower entities to which connection should
             exist.
         level: int
@@ -1413,7 +1413,8 @@ class Mesh(Geometry):
             from any of the specified elements by walking over entities of the
             specified level. The list will include the original set of elements.
         """
-        return where(self.frontWalk(startat=elements, level=level, frontinc=0, partinc=1, maxval=1) == 0)[0]
+        return where(self.frontWalk(startat=elements, level=level,
+                                    frontinc=0, partinc=1, maxval=1) == 0)[0]
 
 
 #############################################################################
@@ -1758,18 +1759,21 @@ class Mesh(Geometry):
         Nodes that are within the tolerance limits of each other
         are merged into a single node.
 
-        Parameters:
-
-        - `parts`: int :term:`array_like` with length equal to number of elements.
-          If specified, it will be used to split the Mesh into parts (see
-          :func:`splitProp`) and do the fuse operation per part.
-          Elements for which the value of `nparts` is negative will not
-          be involved in the fuse operations.
-        - `nodes`: int :term:: a list of node numbers. If specified,
-          only these nodes will be involved in the fuse operation. This
-          option can not be used together with the `parts` option.
-        - Extra arguments for tuning the fuse operation are passed to the
-          :meth:`coords.Coords:fuse` method.
+        Parameters
+        ----------
+        parts: int :term:`array_like`, optional
+            If provided, it is an int array with length equal to the number
+            of elements that will be used to split the Mesh into parts (see
+            :func:`splitProp`) and the fuse operation will be executed per part.
+            Elements for which the value of `nparts` is negative will not
+            be involved in the fuse operations.
+        nodes: int :term:`array_like`, optional
+            A list of node numbers. If provided, only these nodes will be
+            involved in the fuse operation. This option can not be used
+            together with the `parts` option.
+        **kargs:
+            Extra arguments for tuning the fuse operation are passed to the
+            :meth:`coords.Coords:fuse` method.
 
         """
         if parts is None:
