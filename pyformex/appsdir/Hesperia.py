@@ -26,7 +26,7 @@
 
 """
 
-_status = 'unchecked'
+_status = 'checked'
 _level = 'advanced'
 _topics = ['geometry', 'FEA', 'domes', 'surface']
 _techniques = ['menu', 'dialog', 'persistence', 'color']
@@ -42,17 +42,19 @@ import time
 
 
 def howto():
-    showInfo("""   How to use this menu?
+    showInfo("""..
 
-1. If you want to save your work, start by opening a new project (File menu).
+How to use the Hesperia application?
+------------------------------------
+#. If you want to save your work, start by opening a new project (File menu).
 
-2. Create the geometry: it will be put in a Formex named 'F'.
+#. Create the geometry: it will be put in a Formex named 'F'.
 
-3. Add (or read) properties to be used for the snow loading: enter a property number, then select the corresponding facets. Save the properties if you want to use them again later.
+#. Add (or read) properties to be used for the snow loading: enter a property number, then select the corresponding facets. Save the properties if you want to use them again later.
 
-4. Create a Finite Element model : either shell or frame.
+#. Create a Finite Element model : either shell or frame.
 
-5. Perform the calculation:
+#. Perform the calculation:
 
    For a shell model:
      5a. Create an Abaqus input file
@@ -62,7 +64,7 @@ def howto():
    For a frame model:
      5a. Directly calculate using the CALPY module
 
-6. Postprocess:
+#. Postprocess:
 
    For an Abaqus job: use the postproc menu
 
@@ -490,8 +492,6 @@ def createShellModel():
     # This guarantees that element i of the Formex is element i of the TriSurface
     S = TriSurface(F)
     print("The structure has %s nodes, %s edges and %s faces" % (S.ncoords(), S.nedges(), S.nfaces()))
-    nodes = S.coords
-    elems = S.elems  # the triangles
 
     clear()
     draw(F)
@@ -517,7 +517,7 @@ def createShellModel():
 
     PDB = PropertyDB()
     # All elements have same property:
-    PDB.elemProp(set=arange(len(elems)), section=glasssection, eltype='STRI3')
+    PDB.elemProp(set=arange(S.nelems()), section=glasssection, eltype='STRI3')
 
     # Calculate the nodal loads
 
@@ -561,15 +561,15 @@ def createShellModel():
             PDB.nodeProp(tag=step, set=[i], cload=[P[0], P[1], P[2], 0., 0., 0.])
 
     # Get support nodes
-    botnodes = where(np.isclose(nodes[:, 2], 0.0))[0]
-    bot = nodes[botnodes].reshape((-1, 1, 3))
+    botnodes = where(np.isclose(S.coords[:, 2], 0.0))[0]
+    bot = S.coords[botnodes].reshape((-1, 1, 3))
     print("There are %s support nodes." % bot.shape[0])
 
     botofs = bot + [0., 0., -0.2]
     bbot2 = concatenate([bot, botofs], axis=1)
     print(bbot2.shape)
-    S = Formex(bbot2)
-    draw(S)
+    Sup = Formex(bbot2)
+    draw(Sup)
 
 ##     np_central_loaded = NodeProperty(3, displacement=[[1,radial_displacement]],coords='cylindrical',coordset=[0,0,0,0,0,1])
 ##     #np_transf = NodeProperty(0,coords='cylindrical',coordset=[0,0,0,0,0,1])
@@ -583,7 +583,7 @@ def createShellModel():
     # And we record the name of the bottom nodes set
     botnodeset = Nset(bc.nr)
 
-    fe_model = Dict(dict(nodes=nodes, elems=elems, prop=PDB, botnodeset=botnodeset, nsteps=step))
+    fe_model = Dict(dict(model=FEModel(S), prop=PDB, botnodeset=botnodeset, nsteps=step))
     export({'fe_model': fe_model})
     smooth()
     lights(False)
@@ -601,8 +601,7 @@ def createAbaqusInput():
     checkWorkdir()
     try:
         FE = named('fe_model')
-        nodes = FE.nodes
-        elems = FE.elems
+        model = FE.model
         prop = FE.prop
         nsteps = FE.nsteps
     except:
@@ -631,8 +630,6 @@ def createAbaqusInput():
 
     step1 = Step(time=[1., 1., 0.01, 1.], nlgeom='no', tags=[1])
     step2 = Step(time=[1., 1., 0.01, 1.], nlgeom='no', tags=[2])
-
-    model = Model(nodes, elems)
 
     AbqData(model, prop, [step1, step2], out=out, res=res).write(jobname)
 
