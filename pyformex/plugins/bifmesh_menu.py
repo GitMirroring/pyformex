@@ -41,7 +41,7 @@ from pyformex.plugins import (
 from pyformex.gui import menu
 
 from pyformex.gui.draw import *
-from pyformex.plugins.fe import mergedModel
+from pyformex.plugins.fe import FEModel
 from pyformex.trisurface import fillBorder
 from pyformex.plugins.curve import *
 
@@ -671,7 +671,7 @@ def sweepingMesher():
         ## m=[]
         ## [ m.extend(i) for i in Vmesh ]
         ## n, e=mergeMeshes(m)
-        M = mergedModel(Vmesh)
+        M = FEModel(Vmesh)
         export({'CFD_lumen_model': M})
         export({'inner_surface_mesh': Smesh})
         clear()

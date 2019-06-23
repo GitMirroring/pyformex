@@ -618,7 +618,7 @@ def importCalculix(fn=None):
         # TODO: this does no longer work in py3
         meshes = list(parts.values())[0]
         print(type(meshes))
-        #fem = Model(meshes=meshes,fuse=False)
+        #fem = FEModel(meshes=meshes,fuse=False)
         DB = ccxdat.createResultDB(meshes)
         ngp = 8
         ccxdat.readResults(resfile, DB, DB.nnodes, DB.nelems, ngp)
