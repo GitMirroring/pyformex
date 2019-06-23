@@ -779,6 +779,10 @@ def sourceFiles(relative=False, symlinks=True, extended=False):
     files = path.listTree(listdirs=False, sorted=True,
                      includedirs=pf.cfg['sourcedirs'],
                      includefiles=['.*\.py$', 'pyformexrc'], symlinks=symlinks)
+    # Add the one file from vtk_light that is really pyFormex source
+    onemore = path / "vtk_light" / "__init__.py"
+    if onemore.exists():
+        files.append(onemore.relative_to(Path.cwd()))
     if extended:
         searchdirs = [Path(i[1]) for i in pf.cfg['appdirs'] + pf.cfg['scriptdirs']]
         for path in set(searchdirs):

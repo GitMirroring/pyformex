@@ -31,10 +31,10 @@ This module initializes the vtk_light package, a replacement for python-vtk:
 
 import os
 import sys
-from pyformex import findModuleSource
+from pyformex import utils
 
 # Find the standard python-vtk package
-fn = findModuleSource('vtk')
+fn = utils.findModuleSource('vtk')
 if not fn:
     raise ImportError("Could not find python-vtk.")
 
