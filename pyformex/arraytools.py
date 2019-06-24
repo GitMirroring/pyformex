@@ -3260,7 +3260,7 @@ def findEqualRows(a, permutations='none'):
     -----
     This function provides the functionality for detecting equal rows,
     but is seldomly used directly. There are wrapper functions providing more
-    paractical return values. See below.
+    practical return values. See below.
 
     See Also
     --------

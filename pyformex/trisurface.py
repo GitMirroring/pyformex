@@ -1384,6 +1384,51 @@ Quality: %s .. %s
 ##################  Partitioning a surface  #############################
 
 
+    def partitionByCurve(self, edges, sort='number'):
+        """Partition a Trisurface by closed polyline along the edges.
+
+        Parameters
+        ----------
+        edges: bool or int :term:`array_like`
+            If a bool type, it flags for every edge with a True value whether
+            the edge is part of the partitioning polyline(s).
+            The ordering of the edges is that as obtained from :meth:`getEdges`.
+            If an int type, it is a list of edge nummers that constitute the
+            polyline(s). Numbers refer to the :meth:`getEdges` order of edges.
+            The order in which the edge numbers are given is irrelevant though.
+        sort: str
+            Defines how the resulting parts are sorted (by assigning them
+            increasing part numbers). The following sort criteria are currently
+            defined (any other value will return the parts unsorted):
+
+            - 'number': sort in decreasing order of the number of triangles
+              in the part. This is the default.
+            - 'area': sort according to decreasing surface area of the part.
+
+        Returns
+        -------
+        int array
+            An int array specifying for each triangle to which part it belongs.
+            Values are in the range 0..nparts.
+
+        Notes
+        -----
+        In order for the operation to be non-trivial, the specified edges,
+        possibly together with (parts of) the border, should form one or
+        more closed loops.
+        """
+        nedges = self.getEdges().shape[0]
+        mask = at.complement(edges,nedges)
+        p = self.maskedEdgeFrontWalk(mask=mask, frontinc=0)
+
+        if sort == 'number':
+            p = sortSubsets(p)
+        elif sort == 'area':
+            p = sortSubsets(p, self.areaNormals()[0])
+
+        return p
+
+
     def featureEdges(self, angle=60.):
         """Return the feature edges of the surface.
 
@@ -1392,20 +1437,25 @@ Quality: %s .. %s
         adjacent triangles differ more than a given angle.
         The non feature edges then represent edges on a rather smooth surface.
 
-        Parameters:
+        Parameters
+        ----------
+        angle: float
+            The minimum value of the angle (in degrees) between the normals on
+            two adjacent triangles in order for the edge to be considered a
+            feature edge.
 
-        - `angle`: The angle by which the normals on adjacent triangles
-          should differ in order for the edge to be marked as a feature.
+        Returns
+        -------
+        bool array
+            An array with shape (nedg,) where the feature angles
+            are marked True.
 
-        Returns a boolean array with shape (nedg,) where the feature angles
-        are marked with True.
-
-        .. note::
-
-           As a side effect, this also sets the `elem_edges` and `edges`
-           attributes, which can be used to get the edge data with the same
-           numbering as used in the returned mask. Thus, the following
-           constructs a Mesh with the feature edges of a surface S::
+        Notes
+        -----
+        As a side effect, this also sets the `elem_edges` and `edges`
+        attributes, which can be used to get the edge data with the same
+        numbering as used in the returned mask. Thus, the following
+        constructs a Mesh with the feature edges of a surface S::
 
              p = S.featureEdges()
              Mesh(S.coords,S.edges[p])
@@ -1423,32 +1473,45 @@ Quality: %s .. %s
         """Partition the surface by splitting it at sharp edges.
 
         The surface is partitioned in parts in which all elements can be
-        reach without ever crossing a sharp edge angle. More precisely,
-        any two elements that can be connected by a line not crossing an
-        edge between two elements having their normals differ more than
-        angle (in degrees), will belong to the same part.
+        reached without ever crossing a sharp edge angle. More precisely,
+        any two triangles will belong to the same part if the can be connected
+        by a line in the surface that does not cross an edge between
+        two elements having their normals differ more than the specified
+        angle.
 
-        The partitioning is returned as an integer array specifying the part
-        number for eacht triangle.
+        Parameters
+        ----------
+        angle: float
+            The minimum value of the angle (in degrees) between the normals on
+            two adjacent triangles in order for the edge to be considered a
+            sharp edge.
+        sort: str
+            Defines how the resulting parts are sorted (by assigning them
+            increasing part numbers). The following sort criteria are currently
+            defined (any other value will return the parts unsorted):
 
-        By default the parts are assigned property numbers in decreasing
-        order of the number of triangles in the part. Setting the sort
-        argument to 'area' will sort the parts according to decreasing
-        area. Any other value will return the parts unsorted.
+            - 'number': sort in decreasing order of the number of triangles
+              in the part. This is the default.
+            - 'area': sort according to decreasing surface area of the part.
+
+        Returns
+        -------
+        int array
+            An int array specifying for each triangle to which part it belongs.
+            Values are in the range 0..nparts.
+
+        Notes
+        -----
+        In order for the operation to be non-trivial, the specified edges,
+        possibly together with (parts of) the border, should form one or
+        more closed loops.
 
         Beware that the existence of degenerate elements may cause
         unexpected results. If unsure, use the :meth:`removeDegenerate`
         method first to remove those elements.
         """
         feat = self.featureEdges(angle=angle)
-        p = self.maskedEdgeFrontWalk(mask=~feat, frontinc=0)
-
-        if sort == 'number':
-            p = sortSubsets(p)
-        elif sort == 'area':
-            p = sortSubsets(p, self.areaNormals()[0])
-
-        return p
+        return self.partitionByCurve(feat, sort)
 
 
     # This may replace CutWithPlane after it has been proved stable
