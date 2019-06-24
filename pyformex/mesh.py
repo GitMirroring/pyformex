@@ -1613,6 +1613,66 @@ class Mesh(Geometry):
         return where(p>=0)[0]
 
 
+    def partitionByCurve(self, edges, sort='number'):
+        """Partition a level-2 Mesh by closed curve(s) along the edges.
+
+        Parameters
+        ----------
+        edges: bool or int :term:`array_like` | level-1 Mesh
+            If a bool type array, it flags for every edge with a True value
+            whether the edge is part of the partitioning curve(s).
+            The ordering of the edges is that as obtained from :meth:`getEdges`.
+
+            If an int type array, it is a list of edge nummers that constitute
+            the curve(s). Numbers refer to the :meth:`getEdges` order of edges.
+            The order in which the edge numbers are given is irrelevant though.
+
+            If a level-1 Mesh, it is a Mesh containing the edges that constitute
+            the partitioning curve(s). In this case the edge numbers will be
+            determined by matching the edges centroids on the level-2 Mesh.
+        sort: str
+            Defines how the resulting parts are sorted (by assigning them
+            increasing part numbers). The following sort criteria are currently
+            defined (any other value will return the parts unsorted):
+
+            - 'number': sort in decreasing order of the number of triangles
+              in the part. This is the default.
+            - 'area': sort according to decreasing surface area of the part.
+
+        Returns
+        -------
+        int array
+            An int array specifying for each triangle to which part it belongs.
+            Values are in the range 0..nparts.
+
+        Notes
+        -----
+        In order for the operation to be non-trivial, the specified edges,
+        possibly together with (parts of) the border, should form one or
+        more closed loops.
+        """
+        if not self.level() == 2:
+            raise ValueError(
+                "partitionByCurve can only be applied to level-2 Meshes")
+        if isinstance(edges, Mesh):
+            print(edges)
+            if not edges.level() == 1:
+                raise ValueError(
+                    "edges should be a level-1 Mesh")
+            edges = self.edgeMesh().matchCentroids(edges)
+
+        nedges = self.getEdges().shape[0]
+        mask = at.complement(edges,nedges)
+        p = self.maskedEdgeFrontWalk(mask=mask, frontinc=0)
+
+        if sort == 'number':
+            p = sortSubsets(p)
+        elif sort == 'area':
+            p = sortSubsets(p, self.areas())
+
+        return p
+
+
     def partitionByAngle(self, **kargs):
         """Partition a level-2 Mesh by the angle between adjacent elements.
 

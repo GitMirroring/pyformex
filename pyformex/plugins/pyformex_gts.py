@@ -47,6 +47,14 @@ if not pf.sphinx:
 
 
 def read_gts_intersectioncurve(fn):
+    """Read the intersection curve of a boolean operation
+
+    Returns
+    -------
+    Mesh
+        A Mesh of eltype Line2 containing the line segments on the
+        intersection curve.
+    """
     import re
     from pyformex.formex import Formex
     RE = re.compile("^VECT 1 2 0 2 0 (?P<data>.*)$")
@@ -57,8 +65,7 @@ def read_gts_intersectioncurve(fn):
             r.append(m.group('data'))
     nelems = len(r)
     x = fromstring('\n'.join(r), sep=' ').reshape(-1, 2, 3)
-    F = Formex(x)
-    return F
+    return Formex(x).toMesh()
 
 
 def boolean(self, surf, op, check=False, verbose=False):
@@ -97,26 +104,33 @@ def boolean(self, surf, op, check=False, verbose=False):
     This method uses the external command 'gtsset' and will not run if
     it is not installed (available from pyformex/extras).
     """
-    return self.gtsset(surf, op, filt = '', ext='.gts', check=check, verbose=verbose)
+    return self.gtsset(surf, op, filt = '', ext='.gts', check=check, verbose=verbose).fuse().compact()
 
 
 def intersection(self, surf, check=False, verbose=False):
-    """Return the intersection curve of two surfaces.
+    """Return the intersection curve(s) of two surfaces.
 
     Boolean operations between surfaces are a basic operation in
     free surface modeling. Both surfaces should be closed orientable
     non-intersecting manifolds.
     Use the :meth:`check` method to find out.
 
-    Parameters:
+    Parameters
+    ----------
+    surf: TriSurface
+        A closed manifold surface.
+    check: bool, optional
+        If True, a check is made that the surfaces are not self-intersecting;
+        if one of them is, the set of self-intersecting faces is written
+        (as a GtsSurface) on standard output
+    verbose: bool, optional
+        If True, statistics about the surface are printed on stdout.
 
-    - `surf`: a closed manifold surface
-    - `check`: boolean: check that the surfaces are not self-intersecting;
-      if one of them is, the set of self-intersecting faces is written
-      (as a GtsSurface) on standard output
-    - `verbose`: boolean: print statistics about the surface
-
-    Returns: a list of intersection curves.
+    Returns
+    -------
+    Mesh
+        A Mesh with eltype Line2 holding all the line segments of the
+        intersection curve(s).
     """
     return self.gtsset(surf, op='*', ext='.list', curve=True, check=check, verbose=verbose)
 
@@ -131,8 +145,8 @@ def gtsset(self, surf, op, filt='', ext='', curve=False, check=False, verbose=Fa
     - `ext`: extension of the result file
     - curve: if True, an intersection curve is computed, else the surface.
 
-    Returns the resulting TriSurface (curve=False), or a plex-2 Formex
-    (curve=True), or None if the input surfaces do not intersect.
+    Returns the resulting TriSurface (curve=False), or Mesh with eltype
+    Line2 (curve=True), or None if the input surfaces do not intersect.
     """
     # import here to avoid circular import
     from pyformex.trisurface import TriSurface

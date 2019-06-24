@@ -1384,51 +1384,6 @@ Quality: %s .. %s
 ##################  Partitioning a surface  #############################
 
 
-    def partitionByCurve(self, edges, sort='number'):
-        """Partition a Trisurface by closed polyline along the edges.
-
-        Parameters
-        ----------
-        edges: bool or int :term:`array_like`
-            If a bool type, it flags for every edge with a True value whether
-            the edge is part of the partitioning polyline(s).
-            The ordering of the edges is that as obtained from :meth:`getEdges`.
-            If an int type, it is a list of edge nummers that constitute the
-            polyline(s). Numbers refer to the :meth:`getEdges` order of edges.
-            The order in which the edge numbers are given is irrelevant though.
-        sort: str
-            Defines how the resulting parts are sorted (by assigning them
-            increasing part numbers). The following sort criteria are currently
-            defined (any other value will return the parts unsorted):
-
-            - 'number': sort in decreasing order of the number of triangles
-              in the part. This is the default.
-            - 'area': sort according to decreasing surface area of the part.
-
-        Returns
-        -------
-        int array
-            An int array specifying for each triangle to which part it belongs.
-            Values are in the range 0..nparts.
-
-        Notes
-        -----
-        In order for the operation to be non-trivial, the specified edges,
-        possibly together with (parts of) the border, should form one or
-        more closed loops.
-        """
-        nedges = self.getEdges().shape[0]
-        mask = at.complement(edges,nedges)
-        p = self.maskedEdgeFrontWalk(mask=mask, frontinc=0)
-
-        if sort == 'number':
-            p = sortSubsets(p)
-        elif sort == 'area':
-            p = sortSubsets(p, self.areaNormals()[0])
-
-        return p
-
-
     def featureEdges(self, angle=60.):
         """Return the feature edges of the surface.
 
@@ -2479,6 +2434,77 @@ Quality: %s .. %s
             return S
 
 
+    def boolean(self, surf, op, check=False, verbose=False):
+        """Perform a boolean operation with another surface.
+
+        Boolean operations between surfaces are a basic operation in
+        free surface modeling. Both surfaces should be closed orientable
+        non-intersecting manifolds.
+        Use the :meth:`check` method to find out.
+
+        The boolean operations are set operations on the enclosed volumes:
+        union('+'), difference('-') or intersection('*').
+
+        Parameters
+        ----------
+        surf: TriSurface
+            Another TriSurface that is a closed manifold surface.
+        op: '+', '-' or '*'
+            The boolean operation to perform: union('+'), difference('-')
+            or intersection('*').
+        check: bool
+            If True, a check is done that the surfaces are not self-intersecting;
+            if one of them is, the set of self-intersecting faces is written
+            (as a GtsSurface) on standard output
+        verbose: bool
+             If True, print statistics about the surface.
+
+        Returns
+        -------
+        TriSurface
+            A closed manifold TriSurface that is the volume union, difference or
+            intersection of self with surf.
+
+        Note
+        ----
+        This method uses the external command 'gtsset' and will not run if
+        it is not installed (available from pyformex/extras).
+        """
+        from pyformex.plugins.pyformex_gts import gtsset
+        return gtsset(self, surf, op, filt = '', ext='.gts',
+                      check=check, verbose=verbose).fuse().compact()
+
+
+    def intersection(self, surf, check=False, verbose=False):
+        """Return the intersection curve(s) of two surfaces.
+
+        Boolean operations between surfaces are a basic operation in
+        free surface modeling. Both surfaces should be closed orientable
+        non-intersecting manifolds.
+        Use the :meth:`check` method to find out.
+
+        Parameters
+        ----------
+        surf: TriSurface
+            A closed manifold surface.
+        check: bool, optional
+            If True, a check is made that the surfaces are not self-intersecting;
+            if one of them is, the set of self-intersecting faces is written
+            (as a GtsSurface) on standard output
+        verbose: bool, optional
+            If True, statistics about the surface are printed on stdout.
+
+        Returns
+        -------
+        Mesh
+            A Mesh with eltype Line2 holding all the line segments of the
+            intersection curve(s).
+        """
+        from pyformex.plugins.pyformex_gts import gtsset
+        return gtsset(self, surf, op='*', ext='.list', curve=True,
+                           check=check, verbose=verbose)
+
+
     def inside(self, pts, method='gts', tol='auto', multi=False):
         """Test which of the points pts are inside the surface.
 
@@ -2667,11 +2693,6 @@ def intersectSurfaceWithSegments(s1, segm, atol=1.e-5):
 
 
 # Set TriSurface methods defined elsewhere
-
-from pyformex.plugins import pyformex_gts
-TriSurface.boolean = pyformex_gts.boolean
-TriSurface.intersection = pyformex_gts.intersection
-TriSurface.gtsset = pyformex_gts.gtsset
 
 from pyformex.plugins import webgl
 TriSurface.webgl = webgl.surface2webgl

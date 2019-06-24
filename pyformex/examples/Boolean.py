@@ -36,44 +36,35 @@ from pyformex.simple import cylinder
 from pyformex.trisurface import fillBorder
 
 
-def splitAlongPath(path, mesh, atol=0.0):
-    '''
-    Given split mesh into opposite regions along a closed path matching coords of mesh
-    '''
-    cpath= Mesh(mesh.coords, mesh.getEdges()).matchCentroids(path)
-    mask=complement(cpath, mesh.getEdges().shape[0])
-    p=mesh.maskedEdgeFrontWalk(mask=mask, frontinc=0)
-    msplit=mesh.setProp(p)
-    return msplit
-
-
 def drawResults(**res):
-
     op = res['op'][0]
     verbose = res['verbose']
     split = res['split']
-    path = None
     if op in '+-*':
-        I = F.boolean(G, op, verbose=verbose)
+        # Compute result of boolen operation
+        R = F.boolean(G, op, verbose=verbose)
         if split:
-            path = F.intersection(G, verbose=verbose)
-            I = splitAlongPath(path.toMesh(), I.fuse(atol=0).compact())  # with atol = 0 removes repeted nodes which may results after boolean operation
+            # Compute intersection curve
+            I = F.intersection(G, verbose=verbose)
+            # Partition the surface by the curve(s)
+            p = R.partitionByCurve(I)
+            R.setProp(p)
     else:
-        I = F.intersection(G, verbose=verbose)
+        R = F.intersection(G, verbose=verbose)
     clear()
-    draw(I)
+    draw(R)
 
     if op in '+-*':
         return
 
     else:
         if ack('Create a surface inside the curve ?'):
-            I = I.toMesh()
-            e = I.elems.chained()
-            I = Mesh(I.coords, I.elems.chained()[0])
+            R = R.toMesh()
+            e = R.elems.chained()
+            R = Mesh(R.coords, R.elems.chained()[0])
             clear()
-            draw(I, color=red, linewidth=3)
-            S = fillBorder(I, method='planar')
+            draw(R, color=red, linewidth=3)
+            S = fillBorder(R, method='planar')
             draw(S)
 
 

@@ -35,31 +35,20 @@ _techniques = ['surface', 'subdivide', 'frontwalk', 'layers', 'partitioning']
 from pyformex.gui.draw import *
 from pyformex.simple import cylinder
 
-def splitAlongPath(path, mesh, atol=0.0, sort='area'):
-    '''
-    Given split mesh into different regions along closed path(s) matching coords of mesh
-    '''
-    cpath= Mesh(mesh.coords, mesh.getEdges()).matchCentroids(path)
-    mask=complement(cpath, mesh.getEdges().shape[0])
-    p=mesh.maskedEdgeFrontWalk(mask=mask, frontinc=0)
-    if sort=='area':
-        p = sortSubsets(p, mesh.areas())
-    return p
-
 def run():
-    pass
-
     clear()
     cyl = cylinder(L=8., D=2., nt=36, nl=20, diag='').centered().toMesh()
     cyl = cyl.connect(cyl.scale([1.2, 1.2, 1]))
     cyl = cyl.subdivide(1, 1, [0, 0.1, 0.3, 0.6, 1])
-    draw(cyl, color=red)
+    # drawing the border mesh for hex Meshes gives nicer graphics
+    draw(cyl.getBorderMesh(), color=red)
     pause()
     clear()
 
     cylbrd = cyl.getBorderMesh()
     cyledgs = cyl.getFreeEntitiesMesh(level=1)
-    pcyl = splitAlongPath(cyledgs, cylbrd)
+    pcyl = cylbrd.partitionByCurve(cyledgs)
+
     cylbrd = cylbrd.setProp(pcyl)
 
     innds = cyl.matchCoords(cylbrd.selectProp(1, compact=True))
@@ -67,7 +56,7 @@ def run():
 
     play = cyl.frontWalk(startat=inelems)
     cyl = cyl.setProp(play)
-    draw(cyl, color='prop')
+    draw(cyl.getBorderMesh(), color='prop')
 
 
 if __name__ == '__draw__':
