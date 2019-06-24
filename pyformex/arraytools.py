@@ -3595,6 +3595,34 @@ def findFirst(target, values):
     return array([inv[i][0] if i < inv.nrows and len(inv[i]) > 0 else -1 for i in values])
 
 
+def matchLine2(edges,edges1):
+    """Match Line elems in a given Connectivity.
+
+    Find the rows in edges that have the same nodes as the rows of edges1.
+
+    Parameters
+    ----------
+    edges: int :term:`array_like`
+        An int array (nedges,2), e.g. a Line2 :class:`Connectivity`.
+    edges1: int :term:`array_like`
+        An int array (nedges1,2), e.g. a Line2 :class:`Connectivity`.
+
+    Returns
+    -------
+    int array
+        An int array (nedges1,) specifying for each row of edges1 which row
+        of edges contains the same two nodes (in any order). Rows that do
+        not occur in edges get a value -1. If multiple rows are matching,
+        the first one is returned.
+    """
+    e = np.sort(edges, axis=-1)
+    e1 = np.sort(edges1, axis=-1)
+    maxv = max(e.max(), e1.max()) + 1
+    e = maxv*e[:,0] + e[:,1]
+    e1 = maxv*e1[:,0] + e1[:,1]
+    return findFirst(e,e1)
+
+
 def findAll(target, values):
     """Find all locations of values in target.
 
