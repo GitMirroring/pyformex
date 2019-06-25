@@ -116,9 +116,15 @@ def showMessage(text, actions=['OK'], level='info', modal=True, align='00', **ka
         w.move(100, 100)
     if modal:
         return w.getResults()
-    else:
-        w.show()
-        return None
+    # else:
+    #     w.show()
+    #     while not w.result() == 3:
+    #         print(w.result())
+    #         pf.app.processEvents()
+    #         sleep(1)
+    #     print(w.result())
+    #     w.accept()
+    #     return 'exit'
 
 
 def showInfo(text, actions=['OK'], modal=True):
@@ -138,7 +144,7 @@ def ask(question, choices=None, **kargs):
     """Ask a question and present possible answers.
 
     Return answer if accepted or default if rejected.
-    The remaining arguments are passed to the InputDialog getResult method.
+    The remaining arguments are passed to :func:`showMessage`.
     """
     return showMessage(question, choices, 'question', **kargs)
 

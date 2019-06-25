@@ -150,13 +150,18 @@ def gtsset(self, surf, op, filt='', ext='', curve=False, check=False, verbose=Fa
     """
     # import here to avoid circular import
     from pyformex.trisurface import TriSurface
-    op = {'+': 'union', '-': 'diff', '*': 'inter'}[op]
+    op = {
+        '+': 'union',
+        '-': 'diff',
+        '*': 'inter',
+        'a': 'all',
+    }[op]
     options = ''
     if curve:
         options += '-i'
     if check:
         options += ' -s'
-    if not verbose:
+    if verbose:
         options += ' -v'
     with utils.TempDir() as tmpdir:
         tmp = tmpdir / 'surface1.gts'
@@ -167,16 +172,19 @@ def gtsset(self, surf, op, filt='', ext='', curve=False, check=False, verbose=Fa
         #print("Writing temp file %s" % tmp1)
         surf.write(tmp1, 'gts')
         print("Performing boolean operation")
-        cmd = "gtsset %s %s %s %s %s" % (options, op, tmp, tmp1, filt)
-        P = utils.system(cmd, stdout=open(tmp2, 'w'))
+        cmd = f"cd {tmpdir} && gtsset {options} {op} {tmp} {tmp1} {filt}"
+        P = utils.system(cmd, stdout=open(tmp2, 'w'), shell=True, verbose=verbose)
         if P.sta or verbose:
             print(P.out)
         if P.sta:
             print(P.err)
             return None
-        #print("Reading result from %s" % tmp2)
         if curve:
             res = read_gts_intersectioncurve(tmp2)
+        elif op=='all':
+            res = {}
+            for k in ['s1in2', 's1out2', 's2in1', 's2out1']:
+                res[k] = TriSurface.read(tmpdir / (k+'.gts'))
         else:
             res = TriSurface.read(tmp2)
         return res
