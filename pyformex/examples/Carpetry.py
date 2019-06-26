@@ -56,7 +56,7 @@ def run():
 
     clear()
     view('front')
-    smoothwire()
+    smooth()
     transparent()
     linewidth(1)
 
@@ -82,15 +82,15 @@ def run():
             i = random.randint(len(possible_conversions))
             conv = possible_conversions[i]
             conversions.append(conv)
-            M = M.convert(conv)
+            M = M.convert(conv,fuse=False)
 
         if M.elType() != Tri3:
-            M = M.convert('tri3')
+            M = M.convert('tri3',fuse=False)
             conversions.append('tri3')
 
+        M = M.fuse().compact()
         print("%s patches" % M.nelems())
         print("conversions: %s" % conversions)
-
         # Coloring
         key = possible_keys[random.randint(nkeys)]
         print("colored by %s" % key)
@@ -104,42 +104,42 @@ def run():
             undraw(a)
 
     clear()
-    flatwire()
+    flat()
     lights(True)
     transparent(False)
 
     if pf.interactive:
-        with busyCursor():
-            canvasSize(nx*200, ny*200)
-            #canvasSize(720,576)
-            print("running interactively")
-            res = askItems([
-                _I('n', 1, text='Number of carpets'),
-                _I('save', False, text='Save images'),
-                ])
-            if not res:
-                return
+        canvasSize(nx*200, ny*200)
+        #canvasSize(720,576)
+        print("running interactively")
+        res = askItems([
+            _I('n', 1, text='Number of carpets'),
+            _I('save', False, text='Save images'),
+            ])
+        if not res:
+            return
 
-            n = res['n']
-            save = res['save']
-            if save:
-                from pyformex.gui import image
-                image.save(filename='Carpetry-000.jpg', window=False, multi=True, hotkey=False, autosave=False, border=False, format=None, quality=95, verbose=False)
+        n = res['n']
+        save = res['save']
+        if save:
+            from pyformex.gui import image
+            image.save(filename='Carpetry-000.jpg', window=False, multi=True, hotkey=False, autosave=False, border=False, format=None, quality=95, verbose=False)
 
-            A = None
-            for i in range(n):
+        A = None
+        for i in range(n):
+            with busyCursor():
                 carpet(M)
-                B = pf.canvas.actors[-1:]
-                if A:
-                    undraw(A)
-                A = B
-                if save:
-                    image.saveNext()
-
+            B = pf.canvas.actors[-1:]
+            if A:
+                undraw(A)
+            A = B
             if save:
-                files = utils.globFiles(image.multisave[0].glob())
-                image.createMovie(files, encoder='convert', delay=1, colors=256)
-                image.save()   # reset the multisave mode, disabling further saves
+                image.saveNext()
+
+        if save:
+            files = utils.globFiles(image.multisave[0].glob())
+            image.createMovie(files, encoder='convert', delay=1, colors=256)
+            image.save()   # reset the multisave mode, disabling further saves
 
     else:
         import sys
@@ -148,7 +148,8 @@ def run():
         canvasSize(nx*200, ny*200)
         print("just saving image")
         from pyformex.gui import image, guimain
-        carpet(M)
+        with busyCursor():
+            carpet(M)
         image.save('testje2.png')
         #return(all=True)
         guimain.quitGUI()

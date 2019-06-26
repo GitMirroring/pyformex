@@ -1488,7 +1488,8 @@ class Mesh(Geometry):
         -------
         int array
             An array of ints specifying for each element in which step
-            the element was reached by the walker.
+            the element was reached by the walker. Unwalked elements have
+            a value -1.
 
         See Also
         --------
@@ -1499,66 +1500,77 @@ class Mesh(Geometry):
         >>> M = Mesh(eltype='quad4').subdivide(5,2)
         >>> print(M.frontWalk())
         [0 1 2 3 4 1 1 2 3 4]
+        >>> print(M.frontWalk(maxval=2))
+        [ 0  1  2 -1 -1  1  1  2 -1 -1]
         """
-        return self.adjacency(level).frontWalk(startat=startat, frontinc=frontinc, partinc=partinc, maxval=maxval)
+        return self.adjacency(level).frontWalk(startat=startat,
+            frontinc=frontinc, partinc=partinc, maxval=maxval)
 
 
-    def maskedEdgeFrontWalk(self, mask=None, startat=0, frontinc=1, partinc=1, maxval=-1):
+    def maskedEdgeFrontWalk(self, mask=None, startat=0, frontinc=1,
+                            partinc=1, maxval=-1):
         """Perform a front walk over masked edge connections.
 
-        This is like frontWalk(level=1), but allows to specify a mask to
-        select the edges that are used as connectors between elements.
+        This is like `frontWalk(level=1)`, but has an extra parameter `mask`
+        to select the edges that are used as connectors between elements.
+        The remainder of the parameters are like in :meth:`frontWalk`.
 
-        Parameters:
+        Parameters
+        ----------
+        mask: :term:`array_like`, bool or int
+            A boolean array or index flagging the nodes  which are to be
+            considered as connectors between elements. If None, all nodes
+            are connections.
 
-        - `mask`: Either None or a boolean array or index flagging the nodes
-          which are to be considered connectors between elements. If None,
-          all nodes are considered connections.
-
-        The remainder of the parameters are like in
-        :meth:`adjacency.Adjacency.frontWalk`.
+        See Also
+        --------
+        :meth:`frontWalk`
         """
         if self.level() != 1:
             hi, lo = self.elems.insertLevel(1)
         else:
             hi = self.elems
         adj = hi.adjacency(mask=mask)
-        return adj.frontWalk(startat=startat, frontinc=frontinc, partinc=partinc, maxval=maxval)
+        return adj.frontWalk(startat=startat, frontinc=frontinc,
+                             partinc=partinc, maxval=maxval)
 
 
-    # BV: DO WE NEED THE nparts ?
     def partitionByConnection(self, level=0, startat=0, sort='number', nparts=-1):
-        """
-        Detect the connected parts of a Mesh.
+        """Detect the connected parts of a Mesh.
 
         The Mesh is partitioned in parts in which all elements are
         connected. Two elements are connected if it is possible to draw a
         continuous line from a point in one element to a point in
         the other element without leaving the Mesh.
 
+        Parameters
+        ----------
+        sort: str, optional
+            One of 'number' (default), 'length', 'area', 'volume'. Defines
+            the weights to be used in sorting the parts. Specifying another
+            string will leave the parts unsorted.
+        level: int, optional
+            Hierarchy of the geometric items connecting two elements:
+            0 = node, 1 = edge, 2 = face. Only values of a lower hierarchy than
+            the elements of the Mesh itself make sense. There are no
+            connections on the upper level.
+        startat: int or list of ints, optional
+            Initial element number(s) in the front. Beware: if you specify
+            unconnected elements, their parts will be returned as a single
+            part.
+        nparts: int, optional
+            Maximum number of parts to detect. If negative, the procedure
+            continues until all elements have been attributed to some part.
 
-        Parameters:
-
-        - `sort`: str. Weighted sorting method. It can assume values
-          'number' (default), 'length', 'area', 'volume'.
-        - `nparts`: is the equivalent of parameter `maxval` in
-          :meth:`frontWalk`.
-          Maximum frontal value. If negative (default) the walk will
-          continue until all elements have been reached. If non-negative,
-          walking will stop as soon as the frontal value reaches this
-          maximum.
-
-        The remainder of the parameters are like in
-        :meth:`frontWalk`.
-
-        The partitioning is returned as a integer array having a value
-        for each element corresponding to the part number it belongs to.
-
-        By default the parts are sorted in decreasing order of the number
-        of elements. If you specify nparts, you may wish to switch off the
-        sorting by specifying sort=''.
+        Returns
+        -------
+        int array
+            An int array specifyin for each element the part number to which
+            it belongs. By default the parts are sorted in decreasing order
+            of the number of elements.
         """
-        p = self.frontWalk(level=level, startat=startat, frontinc=0, partinc=1, maxval=nparts)
+        p = self.frontWalk(level=level, startat=startat, frontinc=0, partinc=1,
+                           maxval=nparts)
         if sort=='number':
             p = sortSubsets(p)
         if sort=='length':
@@ -1570,17 +1582,23 @@ class Mesh(Geometry):
         return p
 
 
-    def splitByConnection(self, level=0, startat=0, sort='number'):
-        """Split the Mesh into connected parts.
+    def splitByConnection(self, level=0, startat=0, sort='number', nparts=-1):
+        """Split a Mesh into connected parts.
 
-        The parameters `level` and `startat` are like in
-        :meth:`frontWalk`.
-        The parameter `sort` is like in
-        :meth:`partitionByConnection`.
+        This is like :meth:`partitionByConnection` but returns a list
+        of partial Meshes.
+        The parameters are like in :meth:`partitionByConnection`
 
-        Returns a list of Meshes that each form a connected part.
-        By default the parts are sorted in decreasing order of the number
-        of elements.
+        See Also
+        --------
+        largestByConnection
+
+        Returns
+        -------
+        list of Mesh
+            A list of Meshes that each form a connected part.
+            By default the parts are sorted in decreasing order of the number
+            of elements.
         """
         p = self.partitionByConnection(level=level, startat=startat, sort=sort)
         return self.splitProp(p)
@@ -1589,6 +1607,12 @@ class Mesh(Geometry):
     def largestByConnection(self, level=0):
         """Return the largest connected part of the Mesh.
 
+        See Also
+        --------
+        splitByConnection
+
+        Notes
+        -----
         This is equivalent with, but more efficient than ::
 
           self.splitByConnection(level)[0]
@@ -1598,15 +1622,25 @@ class Mesh(Geometry):
 
 
     def growSelection(self, sel, mode='node', nsteps=1):
-        """Grow a selection of a surface.
+        """Grow a selection of a Mesh by frontal steps.
 
-        `p` is a single element number or a list of numbers.
-        The return value is a list of element numbers obtained by
-        growing the front `nsteps` times.
-        The `mode` argument specifies how a single frontal step is done:
+        Parameters
+        ----------
+        sel: int or list of ints
+            Initial element number(s) in the selection.
+        mode: str
+            Specifies how a single frontal step is done:
 
-        - 'node' : include all elements that have a node in common,
-        - 'edge' : include all elements that have an edge in common.
+            - 'node' : add all elements that have a node in common,
+            - 'edge' : add all elements that have an edge in common.
+        nsteps: int
+            Number of frontal steps to undertake.
+
+        Returns
+        -------
+        int array
+            The list of element numbers obtained by growing the front
+            `nsteps` times.
         """
         level = {'node': 0, 'edge': 1}[mode]
         p = self.frontWalk(level=level, startat=sel, maxval=nsteps)
@@ -2005,7 +2039,7 @@ class Mesh(Geometry):
         """Return a Mesh only holding the selected elements.
 
         This is the low level select method. The normal user interface
-        is via the Geometry.select method.
+        is via the :meth:`select` method.
         """
         selected = checkArray1D(selected)
         M = self.__class__(self.coords, self.elems[selected], eltype=self.elType())
@@ -2016,15 +2050,67 @@ class Mesh(Geometry):
         return M
 
 
+    def selectNodes(self, nodsel, eltype=None):
+        """Return a Mesh with subsets of the original nodes.
+
+        Parameters
+        ----------
+        nodsel: 1-dim or 2-dim int :term:`array_like`
+            An object that can be converted to a 1-dim or 2-dim array.
+            Each row of `nodsel` holds a list of local node numbers that
+            should be retained in the new connectivity table. See also
+            :meth:`connectivity.Connectivity.selectNodes`.
+        eltype: :class:`ElementType` or str, optional
+            The element type or name for the new Mesh. It should be specified
+            if the default for the plexitude would not be correct.
+
+        Returns
+        -------
+        Mesh
+            A Mesh with the same node set as the input but other element
+            connectivity and eltype
+
+        Examples
+        --------
+        From a Mesh of triangles, create a Mesh with the edges.
+
+        >>> M = Formex('3:.12.34').toMesh()
+        >>> M.elems
+        Elems([[0, 1, 3],
+               [3, 2, 0]], eltype=Tri3)
+        >>> M1 = M.selectNodes([(0,1), (1,2), (2,0)])
+        >>> M1.elems
+        Elems([[0, 1],
+               [1, 3],
+               [3, 0],
+               [3, 2],
+               [2, 0],
+               [0, 3]], eltype=Line2)
+        """
+        elems = self.elems.selectNodes(nodsel)
+        prop = self.prop
+        if prop is not None:
+            prop = column_stack([prop]*len(nodsel)).reshape(-1)
+        return Mesh(self.coords, elems, prop=prop, eltype=eltype)
+
+
     def avgNodes(self, nodsel, wts=None):
         """Create average nodes from the existing nodes of a mesh.
 
-        `nodsel` is a local node selector as in :meth:`selectNodes`
-        Returns the (weighted) average coordinates of the points in the
-        selector as `(nelems*nnod,3)` array of coordinates, where
-        nnod is the length of the node selector.
-        `wts` is a 1-D array of weights to be attributed to the points.
-        Its length should be equal to that of nodsel.
+        Parameters
+        ----------
+        nodsel:
+            is a local node selector as in :meth:`selectNodes`
+        wts:
+            is a 1-D array of weights to be attributed to the points.
+            Its length should be equal to that of nodsel.
+
+        Returns
+        -------
+        array
+            the (weighted) average coordinates of the points in the
+            selector as `(nelems*nnod,3)` array of coordinates, where
+            nnod is the length of the node selector.
         """
         elems = self.elems.selectNodes(nodsel)
         return self.coords[elems].average(wts=wts, axis=1)
@@ -2069,22 +2155,6 @@ class Mesh(Geometry):
         """
         newcoords = self.meanNodes(nodsel)
         return self.addNodes(newcoords, eltype)
-
-
-    def selectNodes(self, nodsel, eltype=None):
-        """Return a mesh with subsets of the original nodes.
-
-        `nodsel` is an object that can be converted to a 1-dim or 2-dim
-        array. Examples are a tuple of local node numbers, or a list
-        of such tuples all having the same length.
-        Each row of `nodsel` holds a list of local node numbers that
-        should be retained in the new connectivity table.
-        """
-        elems = self.elems.selectNodes(nodsel)
-        prop = self.prop
-        if prop is not None:
-            prop = column_stack([prop]*len(nodsel)).reshape(-1)
-        return Mesh(self.coords, elems, prop=prop, eltype=eltype)
 
 
     @utils.deprecated_by('Mesh.withProp', 'Mesh.selectProp')
@@ -2132,7 +2202,7 @@ class Mesh(Geometry):
     ## simple mesh transformations ##
 
     def reverse(self, sel=None):
-        """Return a Mesh where the elements have been reversed.
+        """Reverse some or all elements of a Mesh.
 
         Reversing an element has the following meaning:
 
@@ -2140,14 +2210,23 @@ class Mesh(Geometry):
         - for 2D elements: reverse the direction of the positive normal,
         - for 3D elements: reverse inside and outside directions of the
           element's border surface. This also changes the sign of the
-          elementt's volume.
+          element's volume.
 
+        Parameters
+        ----------
+        sel: int or boolean :term:`array_like`, optional
+            The selected elements to be reversed. Default is to reverse all
+            elements.
+
+        Returns
+        -------
+        Mesh
+            A Mesh like the input but with the specified elements reversed.
+
+        Notes
+        -----
         The :meth:`reflect` method by default calls this method to undo
         the element reversal caused by the reflection operation.
-
-        Parameters:
-
-        -`sel`: a selector (index or True/False array)
         """
         utils.warn('warn_mesh_reverse')
         # TODO: These can be merged
@@ -2170,15 +2249,22 @@ class Mesh(Geometry):
     def reflect(self, dir=0, pos=0.0, reverse=True, **kargs):
         """Reflect the coordinates in one of the coordinate directions.
 
-        Parameters:
+        This applies the :meth:`~coords.Coords.reflect` transformation
+        on the coords of the Mesh, and then by default does a reversal
+        of the elements.
 
-        - `dir`: int: direction of the reflection (default 0)
-        - `pos`: float: offset of the mirror plane from origin (default 0.0)
-        - `reverse`: boolean: if True, the :meth:`reverse` method is
-          called after the reflection to undo the element reversal caused
-          by the reflection of its coordinates. This will in most cases have
-          the desired effect. If not however, the user can set this to False
-          to skip the element reversal.
+        Parameters
+        ----------
+        dir: int (0,1,2)
+            Global axis direction of the reflection (default 0 or x-axis).
+        pos: float
+            Offset of the mirror plane from origin (default 0.0)
+        reverse: bool,optional
+            If True (default), the :meth:`reverse` method is called after
+            the reflection to undo the element reversal caused by the
+            reflection of its coordinates. This has in most cases
+            the desired effect. If not, the user can set this to False
+            to skip the element reversal.
         """
         if reverse is None:
             reverse = True
@@ -2190,37 +2276,71 @@ class Mesh(Geometry):
         return M
 
 
-    def convert(self, totype, fuse=False, verbose=False):
+    def convert(self, totype, fuse=None, verbose=False):
         """Convert a Mesh to another element type.
 
         Converting a Mesh from one element type to another can only be
         done if both element types are of the same dimensionality.
         Thus, 3D elements can only be converted to 3D elements.
 
-        The conversion is done by splitting the elements in smaller parts
-        and/or by adding new nodes to the elements.
+        Parameters
+        ----------
+        totype: str or ElementType
+            The name or type of the target element to which to convert.
+        fuse: bool, optional
+            If True, the resulting Mesh will be :meth:`fuse`d
+            before returning. If False, no fuse will be done.
+            The default (None) will is a smart mode: a fuse will be
+            applied if new nodes were added during the conversion.
+        verbose: bool, optional
+            If True, intermediate steps during the conversion will
+            be reported.
+
+        Returns
+        -------
+        Mesh
+            A Mesh of the requested element type, representing
+            the same geometry (possibly approximatively) as the original Mesh.
+
+        Raises
+        ------
+        ValueError
+            If the Mesh can not be transformed to the specified eltype.
+
+        Notes
+        -----
+        The conversion uses two basic methods for converting the element
+        type: split the elements in smaller parts and add new nodes to the
+        elements. Adding new nodes may produce duplicate nodes at the common
+        border of elements. Not using a final fuse operation will then
+        likely produce unwanted results.
+
+        In many cases a conversion is done over one (or more) intermediary
+        element types. The fuse operation is only done once, after all
+        transformation steps have occurred.
+
+        If the user wants/needs to apply multiple conversions in sequence,
+        he may opt to switch off the fusing for all but the last conversion.
 
         Not all conversions between elements of the same dimensionality
         are possible. The possible conversion strategies are implemented
-        in a table. New strategies may be added however.
+        in a table in :mod:`elements`. New strategies may be added however.
 
-        The return value is a Mesh of the requested element type, representing
-        the same geometry (possibly approximatively) as the original mesh.
-
-        If the requested conversion is not implemented, an error is raised.
-
-        .. warning:: Conversion strategies that add new nodes may produce
-          double nodes at the common border of elements. The :meth:`fuse`
-          method can be used to merge such coincident nodes. Specifying
-          fuse=True will also enforce the fusing. This option become the
-          default in future.
+        Examples
+        --------
+        >>> M = Mesh(eltype='quad4').convert('tri3')
+        >>> M.coords
+        Coords([[ 0.,  0.,  0.],
+                [ 1.,  0.,  0.],
+                [ 1.,  1.,  0.],
+                [ 0.,  1.,  0.]])
+        >>> M.elems
+        Elems([[0, 1, 2],
+               [2, 3, 0]], eltype=Tri3)
         """
-        #
-        # totype is a string !
-        #
-        if verbose:
-            print("Convert Mesh from %s to %s" % (self.elName(), totype))
 
+        if not isinstance(totype,str):
+            totype = totype.name()
 
         if totype == self.elName():
             return self
@@ -2240,13 +2360,19 @@ class Mesh(Geometry):
             # Randomly convert elements to one of the types in list
             return self.convertRandom(stepdata)
         elif steptype == 'v':
-            return self.convert(stepdata).convert(totype)
+            return self.convert(stepdata,fuse=fuse,verbose=verbose).convert(
+                totype,fuse=fuse,verbose=verbose)
 
         # Execute a strategy
+        if verbose:
+            print("Convert Mesh from %s to %s" % (self.elName(), totype))
         mesh = self
         totype = totype.split('-')[0]
         for step in strategy:
             steptype, stepdata = step
+
+            if fuse is None and steptype in 'ax':
+                fuse = True
 
             if steptype == 'a':
                 mesh = mesh.addMeanNodes(stepdata, totype)
@@ -2561,7 +2687,7 @@ class Mesh(Geometry):
         level: int
             Specifies how elements can be reached: via node (0), edge (1)
             or face (2).
-        mask: :term:`array_like`, bool or int.
+        mask: :term:`array_like`, bool or int
             Flags the elements that are considered walkable. It is an int array
             with the walkable element numbers, or a bool array flagging the
             these elements with a value True.
