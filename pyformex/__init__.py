@@ -73,8 +73,8 @@ if PY2:
 
 
 # intended Python version
-# We only support 3.4+
-minimal_version = 0x03040000
+# We only support 3.6+
+minimal_version = 0x03060000
 target_version = 0x03070000
 future_version = 0x03080000
 
