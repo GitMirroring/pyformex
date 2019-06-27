@@ -52,6 +52,10 @@ from pyformex.elements import ElementType, Elems
 from pyformex.geometry import Geometry
 
 
+__all__ = [ 'Mesh', 'mergeNodes', 'mergeMeshes', 'quadgrid', 'rectangle',
+            'rectangleWithHole', 'quadrilateral', 'continuousCurves',
+            'triangleQuadMesh', 'quarterCircle' ]
+
 ##############################################################
 
 # TODO: replace Connectivity with Elems wherever needed
@@ -3768,13 +3772,12 @@ def quadgrid(seed0, seed1, roll=0):
         The node and element numbers vary first in the direction0, then in the
         direction 1.
     """
-    from pyformex.elements import Quad4
     seed0 = at.smartSeed(seed0)
     seed1 = at.smartSeed(seed1)
     wts = at.gridpoints(seed0, seed1)
     n0 = len(seed0)-1
     n1 = len(seed1)-1
-    E = Quad4.toMesh()
+    E = Mesh(eltype='quad4')
     if roll:
         E = E.rollAxes(roll)
     X = E.coords.reshape(-1, 4, 3)
@@ -3794,20 +3797,26 @@ def rectangle(L=1., W=1., nl=1, nw=1):
         The length of the rectangle.
     W: float
         The width of the rectangle.
-    nl: int
-        The number of elements along the length.
-    nw: int
-        The number of elements along the width.
+    nl: :term:`seed`
+        The element seed along the length.
+    nw: :term:`seed`
+        The element seed along the width.
 
     Returns
     -------
     Mesh
         A Mesh of eltype Quad4 representing a rectangular domain.
+
+    Notes
+    -----
+        This is syntactical sugar for::
+
+            quadgrid(nl, nw).resized([L, W, 1.0])
     """
     return quadgrid(nl, nw).resized([L, W, 1.0])
 
 
-def rectangleWithHole(L, W, r, nr, nl, nw=None, e0=0.0):
+def rectangleWithHole(L, W, r, nr, nl, nw=None):
     """Create a Mesh of quarter of a rectangle with a central circular hole.
 
     Parameters
@@ -3818,17 +3827,13 @@ def rectangleWithHole(L, W, r, nr, nl, nw=None, e0=0.0):
         Width of the (quarter) rectangle.
     r: float
         Radius of the hole.
-    nr: int
-        Number of elements in radial direction.
-    nl: int
-        Number of elements in tangential direction along L.
-    nw: int, optional
-        Number of elements in tangential direction along W.
-        If None (default), it is set equal to `nl`.
-    e0: float
-        Concentration factor for elements in the radial direction,
-        for use in :meth:`~arraytools.smartSeed`.
-
+    nr: :term:`seed`
+        The element seed in radial direction.
+    nl: :term:`seed`
+        The element seed in tangential direction along L.
+    nw: :term:`seed`, optional
+        The element seed in tangential direction along W.
+        If not provided, it is set equal to `nl`.
 
     Returns
     -------
@@ -3836,7 +3841,6 @@ def rectangleWithHole(L, W, r, nr, nl, nw=None, e0=0.0):
         A Mesh of eltype Quad4 representing a quarter of a rectangular
         domain with a central hole.
     """
- #   L = W
     from pyformex import elements
     if nw is None:
         nw = nl
@@ -3849,7 +3853,7 @@ def rectangleWithHole(L, W, r, nr, nl, nw=None, e0=0.0):
     trf0 = Coords([X0[0], X2[0], X2[2], X0[2], X1[0], X2[1], X1[2], X0[1], X1[1]])
     trf1 = Coords([X0[2], X2[2], X2[4], X0[4], X1[2], X2[3], X1[4], X0[3], X1[3]])
 
-    seedr = at.smartSeed((nr, e0))
+    seedr = at.smartSeed(nr)
     seedl = at.smartSeed(nl)
     seedw = at.smartSeed(nw)
     gridl = quadgrid(seedr, seedl).resized([L, W, 1.0])
@@ -3880,7 +3884,7 @@ def quadrilateral(x, n1, n2):
     """
     from pyformex.elements import Quad4
     x = checkArray(x, (4, 3), 'f')
-    M = rectangle(1., 1., nl, nw).isopar('quad4', x, Quad4.vertices)
+    M = rectangle(1., 1., n1, n2).isopar('quad4', x, Quad4.vertices)
     return M
 
 
@@ -3924,7 +3928,7 @@ def triangleQuadMesh(P0, C0, n, P0wgt=1.0):
     C: :class:`Curve`
         A Curve defining one side of the domain. The other two sides
         are the lines connecting the point with the curve endpoints.
-    ndiv: tuple of 3 ints
+    n: tuple of 3 ints
         Specifies the number of elements along the subdomain edges.
         Near the point is a quad kernel with n0*n1 elements (n0 along the
         straight line to the startpoint of the curve, n1 along the straight
@@ -3934,6 +3938,7 @@ def triangleQuadMesh(P0, C0, n, P0wgt=1.0):
     """
     from pyformex.plugins.curve import PolyLine
     # Make sure we have PolyLines
+    P0 = Coords(P0)
     C = [
         PolyLine([P0, C0.coords[0]]),
         C0.approx(),

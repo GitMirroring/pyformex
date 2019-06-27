@@ -79,7 +79,7 @@ def run():
 
     # User input
     res = askItems(store=pf.PF['FePlast_diag'], items=[
-        _I('geometry', choices=['Rectangle', 'Square with hole'], text='Plate geometry'),
+        _I('geometry', choices=['Plain rectangle', 'Rectangle with hole'], text='Plate geometry'),
         _I('material', choices=['Elastic', 'Plastic'], text='Material model'),
         _I('eltype', choices=['quad4', 'quad8', 'hex8', 'hex20'], text='Element type'),
         _I('interpolation', choices=['Linear', 'Quadratic'], text='Degree of interpolation'),
@@ -94,10 +94,10 @@ def run():
 
 
     # Create geometry
-    if res['geometry'] == 'Rectangle':
+    if res['geometry'] == 'Plain rectangle':
         plate = rectangle(L2, B2, nl, nb)
     else:
-        plate = rectangleWithHole(L2, B2, r, nl, nb, e0=e0)
+        plate = rectangleWithHole(L2, B2, r, (nl,e0), nb)
 
 
     if res['eltype'].startswith('hex'):

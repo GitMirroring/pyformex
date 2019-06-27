@@ -44,7 +44,7 @@ Description = "pyFormex is a tool for generating, manipulating and transforming 
 
 def Version():
     """Return a string with the pyFormex name and version"""
-    return 'pyFormex %s' % __version__
+    return f"pyFormex {__version__}"
 
 
 def fullVersion():
@@ -52,7 +52,7 @@ def fullVersion():
     if __revision__ == __version__:
         return Version()
     else:
-        return "%s (%s) DEVELOPMENT VERSION" % (Version(), __revision__)
+        return f"{Version()} ({__revision__}) DEVELOPMENT VERSION"
 
 
 # set start date/time
@@ -69,7 +69,9 @@ PY2 = sys.hexversion < 0x03000000
 PY3 = not PY2
 
 if PY2:
-    raise RuntimeError("This version of pyFormex does not support Python2.x. Please use Python3 instead, or use an older pyFormex version (<= 1.0.7)")
+    raise RuntimeError("This version of pyFormex does not support Python2.x. "
+                       "Please use Python3 instead, or use an older pyFormex "
+                       "version (<= 1.0.7)")
 
 
 # intended Python version
@@ -91,7 +93,7 @@ def minor(v):
 
 def human_version(v):
     """Return the human readable string for version"""
-    return "%s.%s" % (major(v), minor(v))
+    return f"{major(v)}.{minor(v)}"
 
 
 if sys.hexversion < minimal_version:
@@ -115,7 +117,6 @@ if sys.hexversion & 0xFFFF0000 > target_version:
 ##  contact the developers at http://pyformex.org.                   ##
 #######################################################################
 """ % (human_version(sys.hexversion), human_version(minimal_version))
-    #print(startup_warnings)
 
 #### Detect install type ########
 
@@ -146,14 +147,14 @@ if os.path.exists(os.path.join(parentdir, '.git')):
 ########## start the logger ####################
 
 logging.basicConfig(
-    filename='pyformex.log',
+    filename='.pyformex.log',
     filemode='a',
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     level=logging.INFO
 )
 #logger = logging.getLogger('pyformex')
 logger = logging
-logger.info("%s start on Python%s" % (fullVersion(), 3))
+logger.info(f"{fullVersion()} start on Python{human_version(sys.hexversion)}")
 
 ########## acceleration libraries ##############
 
@@ -247,8 +248,8 @@ You should probably exit pyFormex, fix the problem first and then restart pyForm
     set_revision()
     set_branch()
 
-logger.info("This is %s" % fullVersion())
-logger.info("Installation type %s at %s" % (installtype, pyformexdir))
+logger.info(f"This is {fullVersion()}")
+logger.info("Installation type {installtype} at {pyformexdir}")
 
 ################ pyFormex global variables and functions ###############
 
@@ -365,12 +366,12 @@ def debug(s, level=DEBUG.ALL):
             raise
         pass
     except:
-        print("DEBUG(%s): %s" % (level, s))
+        print(f"DEBUG({level}): {s}")
 
 
 def debugt(s, level):
     """Print a debug message with timer"""
-    debug("%s: %s" % (time.time(), s))
+    debug(f"{time.time()}: {s}")
 
 
 def run(args=[]):
