@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>3. arraytools — A collection of numerical utilities. &#8212; pyFormex 1.0.7 documentation</title>
+    <title>3. arraytools — A collection of numerical utilities. &#8212; pyFormex 1.2.0-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="formex.html" title="2. formex — Formex algebra in Python"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -391,7 +391,7 @@ of both arrays has the same length, or one of the shapes has a length
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>a</strong> – Anything that can be converted into a numpy array.</li>
+<li><strong>a</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Anything that can be converted into a numpy array.</li>
 <li><strong>shape</strong> (<em>tuple of ints</em><em>, </em><em>optional</em>) – If provided, the shape of the array should match this value
 along each axis for which a nonzero value is specified. The
 length of the shape tuple should also match.</li>
@@ -516,13 +516,13 @@ the specified limmits.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>a</strong> – The array in wich to add an extra axis.</li>
+<li><strong>a</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – The array in wich to add an extra axis.</li>
 <li><strong>axis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Position in the expanded array where the new axis is created.
 Should be in the range [-a.ndim,a.ndim].</li>
 </ul>
 </td>
 </tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>term:</em> – Same type and data as <cite>a</cite>, but shape has one extra axis with length 1
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>array</em> – Same type and data as <cite>a</cite>, but shape has one extra axis with length 1
 in the specified position.</p>
 </td>
 </tr>
@@ -564,7 +564,7 @@ with older pyFormex versions (&lt;= 1.0.4).</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>a</strong> – The array in which to extend n axis.</li>
+<li><strong>a</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – The array in which to extend n axis.</li>
 <li><strong>add</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – The length over which the specified axis should grow.
 If add&lt;=0, the array is returned unchanged.</li>
 <li><strong>axis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Position of the target axis in the array. Default is last (-1).</li>
@@ -572,7 +572,7 @@ If add&lt;=0, the array is returned unchanged.</li>
 </ul>
 </td>
 </tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first"><em>term:</em> – Same type and data as <cite>a</cite>, but length of specified axis has been
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first"><em>array</em> – Same type and data as <cite>a</cite>, but length of specified axis has been
 increased with a value <cite>add</cite> and the new elements are filled with
 the value <cite>fill</cite>.</p>
 </td>
@@ -606,7 +606,7 @@ the value <cite>fill</cite>.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>a</strong> – The array in which to reorder the elements.</li>
+<li><strong>a</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – The array in which to reorder the elements.</li>
 <li><strong>order</strong> (int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> | str) – <p>Specifies how to reorder the elements. It can be an integer index
 which should be a permutation of <cite>arange(a.shape[axis])</cite>. Each value
 in the index specified the old index of the elements that should be
@@ -623,7 +623,7 @@ Default is last (-1).</li>
 </ul>
 </td>
 </tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>term:</em> – Same type and data as <cite>a</cite>, but the element planes are along <cite>axis</cite>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>array</em> – Same type and data as <cite>a</cite>, but the element planes are along <cite>axis</cite>
 have been reordered.</p>
 </td>
 </tr>
@@ -646,13 +646,13 @@ have been reordered.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>a</strong> – The array in which to reorder the elements.</li>
+<li><strong>a</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – The array in which to reorder the elements.</li>
 <li><strong>axis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – The axis of the array along which the elements are to be reordered.
 Default is last (-1).</li>
 </ul>
 </td>
 </tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>term:</em> – Same type and data as <cite>a</cite>, but the elements along <cite>axis</cite> are now
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>array</em> – Same type and data as <cite>a</cite>, but the elements along <cite>axis</cite> are now
 in reversed order.</p>
 </td>
 </tr>
@@ -686,14 +686,14 @@ an indexing operation. Thus <strong>reverseAxis(A,-1)</strong> is equivalent to
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>a</strong> – First array</li>
-<li><strong>b</strong> – Second array, with same type and shape as <cite>a</cite>, except that the first
+<li><strong>a</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – First array</li>
+<li><strong>b</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Second array, with same type and shape as <cite>a</cite>, except that the first
 dimension may be one less than that of <cite>a</cite>, and if data type of <cite>b</cite>
 can be one that is convertible to that of <cite>a</cite>.</li>
 </ul>
 </td>
 </tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>term:</em> – An array with interleaved rows from <cite>a</cite> and <cite>b</cite>. The array has the
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>array</em> – An array with interleaved rows from <cite>a</cite> and <cite>b</cite>. The array has the
 datatype of <cite>a</cite> and its first axis has the combined length of that
 of <cite>a</cite> and <cite>b</cite>.</p>
 </td>
@@ -724,7 +724,7 @@ the data of the array <cite>n</cite> times in the direction of the new axis.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>a</strong> – The input array.</li>
+<li><strong>a</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – The input array.</li>
 <li><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Number of times to repeat the data in direction of <cite>axis</cite>.</li>
 <li><strong>axis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em>, </em><em>optional</em>) – Position of the new axis in the expanded array. Should be
 in the range -a.ndim..a.ndim.</li>
@@ -885,7 +885,7 @@ If nblk &gt;= n, returns range(n+1), thus all slices have length 1.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>a</strong> – Array to be divided in subarrays.</li>
+<li><strong>a</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Array to be divided in subarrays.</li>
 <li><strong>nblk</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Number of subarrays to obtain. The subarrays will be
 of almost the same size.</li>
 <li><strong>axis</strong> (<em>int:</em>) – Axis along which to split the array (default 0)</li>
@@ -930,7 +930,7 @@ a list with only the original array is returned.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>a</strong> – The data array for which to compute the minimum and maximum.</li>
+<li><strong>a</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – The data array for which to compute the minimum and maximum.</li>
 <li><strong>axis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – The array axis along which to compute the minimum and maximum.</li>
 </ul>
 </td>
@@ -1130,7 +1130,7 @@ alignment</li>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
 <li><strong>fil</strong> (<em>file</em><em> or </em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – Open file object or filename.</li>
-<li><strong>array</strong> – The array to write to the file.</li>
+<li><strong>array</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – The array to write to the file.</li>
 <li><strong>sep</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – If empty, the array is written in binary mode.
 If not empty, the array is written in text mode, with this
 string as separator between the elements.</li>
@@ -1568,8 +1568,8 @@ a single decimal digit.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>A</strong> (<em>float :term:</em>) – Array containing vectors in the direction of axis.</li>
-<li><strong>B</strong> (<em>float :term:</em>) – Array containing vectors in the direction of axis. Same shape
+<li><strong>A</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Array containing vectors in the direction of axis.</li>
+<li><strong>B</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Array containing vectors in the direction of axis. Same shape
 as A, or broadcast-compatible.</li>
 <li><strong>axis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Axis of A and B in which direction the vectors are layed out.
 Default is the last axis. A and B should have the same length
@@ -1577,7 +1577,7 @@ along this axis.</li>
 </ul>
 </td>
 </tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last">float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, shape as A and B with axis direction removed. – The elements contain the dot product of the vectors of A and B at
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>float array, shape as A and B with axis direction removed.</em> – The elements contain the dot product of the vectors of A and B at
 that position.</p>
 </td>
 </tr>
@@ -1608,14 +1608,14 @@ in the direction of the specified axis.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>A</strong> (<em>float :term:</em>) – Array containing vectors in the direction of axis.</li>
+<li><strong>A</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Array containing vectors in the direction of axis.</li>
 <li><strong>axis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Axis of A in which direction the vectors are layed out.
 Default is the last axis. A and B shoud have the same length
 along this axis.</li>
 </ul>
 </td>
 </tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last">float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, shape of A with axis direction removed. – The elements contain the length of the vector in A at that position.</p>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>float array, shape of A with axis direction removed.</em> – The elements contain the length of the vector in A at that position.</p>
 </td>
 </tr>
 </tbody>
@@ -1643,7 +1643,7 @@ along this axis.</li>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>A</strong> (<em>float :term:</em>) – Array containing vectors in the direction of axis.</li>
+<li><strong>A</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Array containing vectors in the direction of axis.</li>
 <li><strong>axis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Axis of A in which direction the vectors are layed out.</li>
 <li><strong>on_zeros</strong> (<em>'n'</em><em>, </em><em>'e'</em><em> or </em><em>'i'</em>) – <p>Specifies how to treat occurrences of zero length vectors (having
 all components equal to zero):</p>
@@ -1707,8 +1707,8 @@ if <code class="docutils literal notranslate"><span class="pre">return_length=Tr
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>A</strong> (<em>float :term:</em>) – Array containing vectors in the direction of axis.</li>
-<li><strong>B</strong> (<em>float :term:</em>) – Array containing vectors in the direction of axis. Same shape
+<li><strong>A</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Array containing vectors in the direction of axis.</li>
+<li><strong>B</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Array containing vectors in the direction of axis. Same shape
 as A, or broadcast-compatible.</li>
 <li><strong>axis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Axis of A and B in which direction the vectors are layed out.
 Default is the last axis. A and B should have the same length
@@ -1716,7 +1716,7 @@ along this axis.</li>
 </ul>
 </td>
 </tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first">float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, shape as A and B with axis direction removed. – The elements contain the length of the projections of vectors of A
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first"><em>float array, shape as A and B with axis direction removed.</em> – The elements contain the length of the projections of vectors of A
 on the directions of the corresponding vectors of B.</p>
 </td>
 </tr>
@@ -1758,7 +1758,7 @@ along this axis.</li>
 </ul>
 </td>
 </tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last">float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, same shape as A and B. – The vectors in the axis direction are the vectors of A projected
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>float array, same shape as A and B.</em> – The vectors in the axis direction are the vectors of A projected
 on the direction of the corresponding vectors of B.</p>
 </td>
 </tr>
@@ -1795,8 +1795,8 @@ on the direction of the corresponding vectors of B.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>A</strong> (<em>float :term:</em>) – Array containing vectors in the direction of axis.</li>
-<li><strong>B</strong> (<em>float :term:</em>) – Array containing vectors in the direction of axis. Same shape
+<li><strong>A</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Array containing vectors in the direction of axis.</li>
+<li><strong>B</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Array containing vectors in the direction of axis. Same shape
 as A, or broadcast-compatible.</li>
 <li><strong>axis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Axis of A and B in which direction the vectors are layed out.
 Default is the last axis. A and B should have the same length
@@ -1804,7 +1804,7 @@ along this axis.</li>
 </ul>
 </td>
 </tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last">float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, same shape as A and B. – The vectors in the axis direction are the components of the vectors
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>float array, same shape as A and B.</em> – The vectors in the axis direction are the components of the vectors
 of A orthogonal to the direction of the corresponding vectors of B.</p>
 </td>
 </tr>
@@ -1870,7 +1870,7 @@ n-dimensional points (mi,ma).</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>v</strong> (<em>a single integer</em><em> or </em><em>a</em><em> (</em><em>3</em><em>,</em><em>) </em><em>shaped float :term:.</em>) – If an int, it specifies one of the global axes (0,1,2).
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>v</strong> (a single integer or a (3,) shaped float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – If an int, it specifies one of the global axes (0,1,2).
 Else, it is a vector in 3D space.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>(3,) shaped float array</em> – A unit vector along the specified direction.</td>
@@ -2173,9 +2173,9 @@ by <code class="docutils literal notranslate"><span class="pre">(coords-x0)*rot+
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>u</strong> (<em>(</em><em>3</em><em>,</em><em>) </em><em>:term:</em>) – Vector specifying the direction to which the global axis 0 should
+<li><strong>u</strong> ((3,) <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Vector specifying the direction to which the global axis 0 should
 be rotated by the returned rotation matrix.</li>
-<li><strong>w</strong> (<em>(</em><em>3</em><em>,</em><em>) </em><em>:term:</em>) – Vector that is not parallel to u. This vector is used to uniquely
+<li><strong>w</strong> ((3,) <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Vector that is not parallel to u. This vector is used to uniquely
 define the resulting rotation. It will be equivalen to rotating
 first around <code class="docutils literal notranslate"><span class="pre">w</span></code>, until the target <code class="docutils literal notranslate"><span class="pre">u</span></code> lies in the plane
 of the rotated axis 0 and <code class="docutils literal notranslate"><span class="pre">w</span></code>, then rotated in that plane until
@@ -2251,8 +2251,8 @@ coordinates.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>vec1</strong> (<em>(</em><em>3</em><em>,</em><em>) </em><em>:term:</em>) – Original vector.</li>
-<li><strong>vec2</strong> (<em>(</em><em>3</em><em>,</em><em>) </em><em>:term:</em>) – Direction of <code class="docutils literal notranslate"><span class="pre">vec1</span></code> after rotation.</li>
+<li><strong>vec1</strong> ((3,) <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Original vector.</li>
+<li><strong>vec2</strong> ((3,) <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Direction of <code class="docutils literal notranslate"><span class="pre">vec1</span></code> after rotation.</li>
 <li><strong>upvec</strong> ((3,) <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, optional) – If provided, the rotation matrix will be such that the plane of
 vec2 and the rotated upvec will be parallel to the original upvec.
 If not provided, the rotation matrix will perform a rotation
@@ -2768,7 +2768,7 @@ according to decreasing sum of weights in the set.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>a</strong> (<em>1-dim int :term:</em>) – Input array containing non-negative integer sets to be sorted.</li>
+<li><strong>a</strong> (1-dim int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Input array containing non-negative integer sets to be sorted.</li>
 <li><strong>w</strong> (1-dim int or float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, optional) – If provided, it should have the same length as a. Each element of a
 will be attributed the corresponding weight.
 Specifying no weigth is equivalent to giving all elements the same
@@ -2843,7 +2843,7 @@ not included in the index.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>index</strong> (1-dim <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, of type int or bool.) – If integer, the array contains non-negative numbers in the range(0,n)
+<li><strong>index</strong> (1-dim int or bool <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – If integer, the array contains non-negative numbers in the range(0,n)
 and the return value will be the numbers in range(0,n) not included
 in index.
 If boolean, False value flag elements to be included (having a value
@@ -3001,7 +3001,7 @@ row is equal to the previous.</li>
 <p class="rubric">Notes</p>
 <p>This function provides the functionality for detecting equal rows,
 but is seldomly used directly. There are wrapper functions providing more
-paractical return values. See below.</p>
+practical return values. See below.</p>
 <div class="admonition seealso">
 <p class="first admonition-title">See also</p>
 <dl class="last docutils">
@@ -3336,6 +3336,31 @@ currently undefined which of those positions is returned.</p>
 </dd></dl>
 
 <dl class="function">
+<dt id="arraytools.matchLine2">
+<code class="descclassname">arraytools.</code><code class="descname">matchLine2</code><span class="sig-paren">(</span><em>edges</em>, <em>edges1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/arraytools.html#matchLine2"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#arraytools.matchLine2" title="Permalink to this definition">¶</a></dt>
+<dd><p>Match Line elems in a given Connectivity.</p>
+<p>Find the rows in edges that have the same nodes as the rows of edges1.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>edges</strong> (int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – An int array (nedges,2), e.g. a Line2 <code class="xref py py-class docutils literal notranslate"><span class="pre">Connectivity</span></code>.</li>
+<li><strong>edges1</strong> (int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – An int array (nedges1,2), e.g. a Line2 <code class="xref py py-class docutils literal notranslate"><span class="pre">Connectivity</span></code>.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>int array</em> – An int array (nedges1,) specifying for each row of edges1 which row
+of edges contains the same two nodes (in any order). Rows that do
+not occur in edges get a value -1. If multiple rows are matching,
+the first one is returned.</p>
+</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="function">
 <dt id="arraytools.findAll">
 <code class="descclassname">arraytools.</code><code class="descname">findAll</code><span class="sig-paren">(</span><em>target</em>, <em>values</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/arraytools.html#findAll"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#arraytools.findAll" title="Permalink to this definition">¶</a></dt>
 <dd><p>Find all locations of values in target.</p>
@@ -3384,7 +3409,7 @@ a group number.</p>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>val</strong> (<em>1-dim array</em>) – Data values</li>
-<li><strong>gid</strong> (<em>1-dim int :term:</em>) – Array with same length as val, containing the group identifiers.</li>
+<li><strong>gid</strong> (1-dim int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Array with same length as val, containing the group identifiers.</li>
 </ul>
 </td>
 </tr>
@@ -3410,6 +3435,46 @@ obtained with <code class="docutils literal notranslate"><span class="pre">val[m
 </dd></dl>
 
 <dl class="function">
+<dt id="arraytools.collectRowsByColumnValue">
+<code class="descclassname">arraytools.</code><code class="descname">collectRowsByColumnValue</code><span class="sig-paren">(</span><em>a</em>, <em>col</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/arraytools.html#collectRowsByColumnValue"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#arraytools.collectRowsByColumnValue" title="Permalink to this definition">¶</a></dt>
+<dd><p>Collects rows of a 2D array by common value in a specified column.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>a</strong> (2-dim <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Any 2-dim array.</li>
+<li><strong>col</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Column number on which values to collect the rows.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>dict</em> – A dict where the keys are the unique values of the specified
+column of the array <cite>a</cite>. The values are int arrays with the
+indices of the rows that have the key value in their <cite>col</cite>
+column.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span><span class="mi">0</span><span class="p">]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+<span class="go">[[0 0]</span>
+<span class="go"> [1 1]</span>
+<span class="go"> [1 0]</span>
+<span class="go"> [0 1]</span>
+<span class="go"> [4 0]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">d</span> <span class="o">=</span> <span class="n">collectRowsByColumnValue</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+<span class="go">{0: array([0, 3]), 1: array([1, 2]), 4: array([4])}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">d</span> <span class="o">=</span> <span class="n">collectRowsByColumnValue</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+<span class="go">{0: array([0, 2, 4]), 1: array([1, 3])}</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="function">
 <dt id="arraytools.vectorPairAreaNormals">
 <code class="descclassname">arraytools.</code><code class="descname">vectorPairAreaNormals</code><span class="sig-paren">(</span><em>vec1</em>, <em>vec2</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/arraytools.html#vectorPairAreaNormals"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#arraytools.vectorPairAreaNormals" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute area of and normals on parallellograms formed by vec1 and vec2.</p>
@@ -3418,8 +3483,8 @@ obtained with <code class="docutils literal notranslate"><span class="pre">val[m
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>vec1</strong> (<em>(</em><em>3</em><em>,</em><em>) or </em><em>(</em><em>n</em><em>,</em><em>3</em><em>) </em><em>shaped float :term:</em>) – Array with 1 or n vectors in 3D space.</li>
-<li><strong>vec2</strong> (<em>(</em><em>3</em><em>,</em><em>) or </em><em>(</em><em>n</em><em>,</em><em>3</em><em>) </em><em>shaped float :term:.</em>) – Array with 1 or n vectors in 3D space.</li>
+<li><strong>vec1</strong> ((3,) or (n,3) shaped float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Array with 1 or n vectors in 3D space.</li>
+<li><strong>vec2</strong> ((3,) or (n,3) shaped float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Array with 1 or n vectors in 3D space.</li>
 </ul>
 </td>
 </tr>
@@ -3472,8 +3537,8 @@ an axis with components NaN.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>vec1</strong> (<em>(</em><em>3</em><em>,</em><em>) or </em><em>(</em><em>n</em><em>,</em><em>3</em><em>) </em><em>shaped float :term:</em>) – Array with 1 or n vectors in 3D space.</li>
-<li><strong>vec2</strong> (<em>(</em><em>3</em><em>,</em><em>) or </em><em>(</em><em>n</em><em>,</em><em>3</em><em>) </em><em>shaped float :term:.</em>) – Array with 1 or n vectors in 3D space.</li>
+<li><strong>vec1</strong> ((3,) or (n,3) shaped float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Array with 1 or n vectors in 3D space.</li>
+<li><strong>vec2</strong> ((3,) or (n,3) shaped float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Array with 1 or n vectors in 3D space.</li>
 </ul>
 </td>
 </tr>
@@ -3512,8 +3577,8 @@ an axis with components NaN.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>vec1</strong> (<em>(</em><em>3</em><em>,</em><em>) or </em><em>(</em><em>n</em><em>,</em><em>3</em><em>) </em><em>shaped float :term:</em>) – Array with 1 or n vectors in 3D space.</li>
-<li><strong>vec2</strong> (<em>(</em><em>3</em><em>,</em><em>) or </em><em>(</em><em>n</em><em>,</em><em>3</em><em>) </em><em>shaped float :term:.</em>) – Array with 1 or n vectors in 3D space.</li>
+<li><strong>vec1</strong> ((3,) or (n,3) shaped float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Array with 1 or n vectors in 3D space.</li>
+<li><strong>vec2</strong> ((3,) or (n,3) shaped float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Array with 1 or n vectors in 3D space.</li>
 </ul>
 </td>
 </tr>
@@ -3608,7 +3673,7 @@ each pair of vectors (vec1,vec2).</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>a</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> or </em><em>float :term:</em><em>(</em><em>..</em><em>,</em><em>2</em><em>,</em><em>2</em><em>)</em>) – Array containing one or more (2,2) square matrices.</td>
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>a</strong> (int or float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (…,2,2)) – Array containing one or more (2,2) square matrices.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>int or float number or array(…)</em> – The determinant(s) of the matrices. The result has the same type
 as the input array.</td>
@@ -3647,7 +3712,7 @@ as the input array.</td>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>a</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> or </em><em>float :term:</em><em>(</em><em>..</em><em>,</em><em>3</em><em>,</em><em>3</em><em>)</em>) – Array containing one or more (3,3) square matrices.</td>
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>a</strong> (int or float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (…,3,3)) – Array containing one or more (3,3) square matrices.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>int or float number or array(…)</em> – The determinant(s) of the matrices. The result has the same type
 as the input array.</td>
@@ -3687,7 +3752,7 @@ as the input array.</td>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>a</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> or </em><em>float :term:</em><em>(</em><em>..</em><em>,</em><em>4</em><em>,</em><em>4</em><em>)</em>) – Array containing one or more (4,4) square matrices.</td>
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>a</strong> (int or float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (…,4,4)) – Array containing one or more (4,4) square matrices.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>int or float number or array(…)</em> – The determinant(s) of the matrices. The result has the same type
 as the input array.</td>
@@ -3728,8 +3793,8 @@ values is lower or equal than the value.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>values</strong> (<em>1-dim int</em><em> or </em><em>float :term:</em>) – The set of values for which to compute the percentiles.</li>
-<li><strong>perc</strong> (<em>1-dim int</em><em> or </em><em>float :term:</em>) – One or multiple percentile values to compute. All values should be
+<li><strong>values</strong> (1-dim int or float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – The set of values for which to compute the percentiles.</li>
+<li><strong>perc</strong> (1-dim int or float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – One or multiple percentile values to compute. All values should be
 in the range [0,100]. By default, the quartiles are computed.</li>
 <li><strong>wts</strong> (<em>1-dim array</em>) – Array with same shape as values and all positive values. These are
 weights to be assigned to the values.</li>
@@ -3763,7 +3828,7 @@ the bin index for each individual entry in the data set.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>a</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>.) – Input data. The histogram is computed over the flattened array.</li>
+<li><strong>a</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Input data. The histogram is computed over the flattened array.</li>
 <li><strong>bins</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> or </em><em>sequence of scalars.</em>) – If <cite>bins</cite> is an int, it defines the number of equal-width bins
 in the given range (nbins).
 If <cite>bins</cite> is a sequence, it defines the bin edges, including the
@@ -4073,7 +4138,7 @@ empty array is returned.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
-<li><strong>x</strong> (<em>float :term:</em>) – Values in the range 0.0 to 1.0, to be pulled to/pushed from ends.</li>
+<li><strong>x</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Values in the range 0.0 to 1.0, to be pulled to/pushed from ends.</li>
 <li><strong>e0</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Attractor force to the start of the interval (0.0). A negative
 value will push the values away from this point.</li>
 <li><strong>e1</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Attractor force to the end of the interval (1.0). A negative
@@ -4170,22 +4235,33 @@ along lines for meshing purposes.</p>
 in <cite>n+1</cite> seed values. While the intervals are by default of equal
 length, the <cite>nuni</cite> and <cite>e0</cite> can be used to create unevenly spaced
 seed values.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>n</cite>: positive integer: the number of elements (yielding <cite>n+1</cite>
-parameter values).</li>
-<li><cite>nuni</cite>: 0..n-1: number of intervals at the end of the range that
-will have equal length. If n &lt; 2, this funnction is equivalent
-with seed(n,e0,0.0).</li>
-<li><cite>e0</cite> : float: attractor for the start of the range.
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – The number of intervals in which to divide the range. This will
+yield <cite>n+1</cite> parameter values.</li>
+<li><strong>nuni</strong> (<em>0..n-1</em>) – The number of intervals at the end of the range that
+will have equal length. If n &lt; 2, this function is equivalent
+with <cite>seed(n,e0,0.0)</cite>.</li>
+<li><strong>e0</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Attractor for the start of the range.
 A value larger than zero will attract the points closer to the
 startpoint, while a negative value will repulse them.</li>
 </ul>
-<p>Returns a list of <cite>n+1</cite> float values in the range 0.0 to 1.0.
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>float array</em> – A list of <cite>n+1</cite> float values in the range 0.0 to 1.0.
 The values are in ascending order, starting with 0.0 and ending with 1.0.</p>
-<p>See also :func: <cite>seed</cite> for an analogue function with attractors at
-both ends of the range.</p>
-<p>Example:</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<p class="last"><cite>seed</cite>: an analogue function with attractors at both ends of the range.</p>
+</div>
+<p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">set_printoptions</span><span class="p">(</span><span class="n">precision</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">S</span> <span class="o">=</span> <span class="n">seed1</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mf">1.</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">S</span><span class="p">)</span>
@@ -4291,17 +4367,21 @@ unchanged in an array.</li>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>val</strong> (<em>float array</em><em> (</em><em>nelems</em><em>,</em><em>nplex</em><em>,</em><em>nval</em><em>)</em>) – Array with <code class="docutils literal notranslate"><span class="pre">nval</span></code> values at <code class="docutils literal notranslate"><span class="pre">nplex</span></code> nodes of <code class="docutils literal notranslate"><span class="pre">nelems</span></code> elements.</li>
 <li><strong>elems</strong> (<em>int array</em><em> (</em><em>nelems</em><em>,</em><em>nplex</em><em>)</em>) – The node indices of the elements.</li>
 <li><strong>nnod</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em>, </em><em>optional</em>) – If provided, the length of the output arrays will be set to
 this value. It should be higher than the highest node number
 appering in elems. The default will set it automatically to
 <code class="docutils literal notranslate"><span class="pre">elems.max()</span> <span class="pre">+</span> <span class="pre">1</span></code>.</li>
-<li><strong>Returns</strong> – </li>
-<li><strong>sum</strong> (<em>float array</em><em> (</em><em>nnod</em><em>, </em><em>nval</em><em>)</em>) – The sum of all the values at the same node.</li>
-<li><strong>cnt</strong> (<em>int array</em><em> (</em><em>nnod</em><em>)</em>) – The number of values summed at each node.</li>
 </ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><ul class="simple">
+<li><strong>sum</strong> (<em>float array (nnod, nval)</em>) – The sum of all the values at the same node.</li>
+<li><strong>cnt</strong> (<em>int array (nnod)</em>) – The number of values summed at each node.</li>
+</ul>
+</p>
 </td>
 </tr>
 </tbody>
@@ -4323,16 +4403,17 @@ appering in elems. The default will set it automatically to
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>val</strong> (<em>float array</em><em> (</em><em>nelems</em><em>,</em><em>nplex</em><em>,</em><em>nval</em><em>)</em>) – Array with <code class="docutils literal notranslate"><span class="pre">nval</span></code> values at <code class="docutils literal notranslate"><span class="pre">nplex</span></code> nodes of <code class="docutils literal notranslate"><span class="pre">nelems</span></code> elements.</li>
 <li><strong>elems</strong> (<em>int array</em><em> (</em><em>nelems</em><em>,</em><em>nplex</em><em>)</em>) – The node indices of the elements.</li>
 <li><strong>nnod</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em>, </em><em>optional</em>) – If provided, the length of the output arrays will be set to
 this value. It should be higher than the highest node number
 appering in elems. The default will set it automatically to
 <code class="docutils literal notranslate"><span class="pre">elems.max()</span> <span class="pre">+</span> <span class="pre">1</span></code>.</li>
-<li><strong>Returns</strong> – </li>
-<li><strong>avg</strong> (<em>float array</em><em> (</em><em>nnod</em><em>, </em><em>nval</em><em>)</em>) – The average of all the values at the same node.</li>
 </ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><strong>avg</strong> (<em>float array (nnod, nval)</em>) – The average of all the values at the same node.</p>
 </td>
 </tr>
 </tbody>
@@ -4417,7 +4498,7 @@ is the Python built-in string converter.</li>
         <li class="right" >
           <a href="formex.html" title="2. formex — Formex algebra in Python"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -4425,7 +4506,7 @@ is the Python built-in string converter.</li>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jun 17, 2019.
+      Last updated on Jun 27, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

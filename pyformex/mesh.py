@@ -2288,7 +2288,7 @@ class Mesh(Geometry):
         totype: str or ElementType
             The name or type of the target element to which to convert.
         fuse: bool, optional
-            If True, the resulting Mesh will be :meth:`fuse`d
+            If True, the resulting Mesh will be run through :meth:`fuse`
             before returning. If False, no fuse will be done.
             The default (None) will is a smart mode: a fuse will be
             applied if new nodes were added during the conversion.
@@ -2416,39 +2416,39 @@ class Mesh(Geometry):
     def subdivide(self, *ndiv, **kargs):
         """Subdivide the elements of a Mesh.
 
+        Parameters
+        ----------
+        ndiv:
+            Specifies the number (and place) of divisions (seeds)
+            along the edges of the elements. Accepted type and value depend
+            on the element type of the Mesh. Currently implemented:
+
+            - 'tri3': ndiv is a single int value specifying the number of
+              divisions (of equal size) for each edge.
+
+            - 'quad4': ndiv is a sequence of two int values nx,ny, specifying
+              the number of divisions along the first, resp. second
+              parametric direction of the element
+
+            - 'hex8': ndiv is a sequence of three int values nx,ny,nz specifying
+              the number of divisions along the first, resp. second and the third
+              parametric direction of the element
+
+        fuse: bool, optional
+            If True (default), the resulting Mesh is completely fused.
+            If False, the Mesh is only fused over each individual
+            element of the original Mesh.
+
+        Returns
+        -------
+        Mesh
+            A Mesh where each element is replaced by a number of
+            smaller elements of the same type.
+
         Note
         ----
-        This only works for some element types: 'line2', 'tri3', 'quad4',
-        'hex8'.
-
-        Parameters:
-
-        - `ndiv`: specifies the number (and place) of divisions (seeds)
-          along the edges of the elements. Accepted type and value depend
-          on the element type of the Mesh. Currently implemented:
-
-          - 'tri3': ndiv is a single int value specifying the number of
-            divisions (of equal size) for each edge.
-
-          - 'quad4': ndiv is a sequence of two int values nx,ny, specifying
-            the number of divisions along the first, resp. second
-            parametric direction of the element
-
-          - 'hex8': ndiv is a sequence of three int values nx,ny,nz specifying
-            the number of divisions along the first, resp. second and the third
-            parametric direction of the element
-
-        - `fuse`: bool, if True (default), the resulting Mesh is completely
-          fused. If False, the Mesh is only fused over each individual
-          element of the original Mesh.
-
-        Returns a Mesh where each element is replaced by a number of
-        smaller elements of the same type.
-
-        .. note:: This is currently only implemented for Meshes of type 'tri3'
-          and 'quad4' and 'hex8' and for the derived class 'TriSurface'.
-
-
+        This is currently only implemented for Meshes of type 'tri3'
+        and 'quad4' and 'hex8' and for the derived class 'TriSurface'.
         """
         elname = self.elName()
         try:
@@ -2721,13 +2721,11 @@ class Mesh(Geometry):
     def connect(self, coordslist, div=1, degree=1, loop=False, eltype=None):
         """Connect a sequence of topologically congruent Meshes into a hypermesh.
 
-        Parameters:
-
-        - `coordslist`: either a list of Coords objects, or a list of
-          Mesh objects or a single Mesh object.
-
+        Parameters
+        ----------
+        coordslist: list of Coords | list of Mesh | Mesh
           If Mesh objects are given, they should (all) have the same element
-          type as `self`. Their connectivity tables will not be used though.
+          type as `self`. Their connectivity tables will not be used.
           They will only serve to construct a list of Coords objects by
           taking the `coords` attribute of each of the Meshes. If only a single
           Mesh was specified, `self.coords` will be added as the first Coords
@@ -2740,57 +2738,71 @@ class Mesh(Geometry):
 
           Each of the Coords in the final coordslist is combined with the
           connectivity table, element type and property numbers of `self` to
-          produce a list of toplogically congruent meshes.
+          produce a list of toplogically congruent Meshes.
           The return value is the hypermesh obtained by connecting
-          each consecutive slice of (degree+1) of these meshes. The hypermesh
-          has a dimensionality that is one higher than the original Mesh (i.e.
-          points become lines, lines become surfaces, surfaces become volumes).
-          The resulting elements will be of the given `degree` in the
-          direction of the connection.
+          each consecutive slice of (degree+1) of these Meshes.
 
-          Notice that unless a single Mesh was specified as coordslist, the
-          coords of `self` are not used. In many cases however `self` or
-          `self.coords` will be one of the items in the specified `coordslist`.
+          Note that unless a single Mesh was specified as `coordslist`
+          parameter, the coords of `self` are not used. In many cases
+          however `self` or `self.coords` will be one of the items in
+          the specified `coordslist`.
 
-        - `degree`: degree of the connection. Currently only degree 1 and 2
-          are supported.
+        degree: int
+            The degree of the connection. Currently only degree 1 and 2
+            are supported:
 
-          - If degree is 1, every Coords from the `coordslist`
-            is connected with hyperelements of a linear degree in the
-            connection direction.
+            - If degree is 1, every Coords from the `coordslist`
+              is connected with hyperelements of a linear degree in the
+              connection direction.
 
-          - If degree is 2, quadratic hyperelements are
-            created from one Coords item and the next two in the list.
-            Note that all Coords items should contain the same number of nodes,
-            even for higher order elements where the intermediate planes
-            contain less nodes.
+            - If degree is 2, quadratic hyperelements are
+              created from one Coords item and the next two in the list.
+              Note that all Coords items should contain the same number of nodes,
+              even for higher order elements where the intermediate planes
+              contain less nodes.
 
-            Currently, degree=2 is not allowed when `coordslist` is specified
-            as a single Mesh.
+              Currently, degree=2 is not allowed when `coordslist` is specified
+              as a single Mesh.
 
-        - `loop`: if True, the connections with loop around the list and
-          connect back to the first. This is accomplished by adding the first
-          Coords item back at the end of the list.
+        loop: bool, optional
+            If True, the connections with loop around the list and
+            connect back to the first. This is accomplished by adding the first
+            Coords item back at the end of the list.
 
-        - `div`: This should only be used for degree==1.
+        div: :term:`seed`
+            This parameter can only be used for degree==1.
 
-          With this parameter the generated connections can be further
-          subdivided along the connection direction. `div` is either a
-          single input for :func:`~arraytools.smartSeed`,
-          or a list thereof.
-          In the latter case, the length of the list should be one less
-          than the length of the `coordslist`. Each pair of consecutive
-          items from the coordinate list will be connected using the
-          seeds generated by the corresponding value from `div`, passed to
-          :func:`~arraytools.smartSeed`.
-          Notice that if seed
-          values are specified directly as a list of floats, the list
-          should start with a value 0.0 and end with 1.0.
+            With this parameter the generated connections can be further
+            subdivided along the connection direction. `div` can be any of the
+            values accepted by :func:`~arraytools.smartSeed`, or a list thereof.
+            In the latter case, the length of the list should be one less
+            than the length of the `coordslist`. Each pair of consecutive
+            items from the coordinate list will be connected using the
+            seeds generated by the corresponding value from `div`, passed to
+            :func:`~arraytools.smartSeed`.
 
-        - `eltype`: the element type of the constructed hypermesh. Normally,
-          this is set automatically from the base element type and the
-          connection degree. If a different element type is specified,
-          a final conversion to the requested element type is attempted.
+            If seed values are specified directly as a list of floats, the list
+            should start with a value 0.0 and end with 1.0.
+
+        eltype: str or :class:`ElementType`, optional
+            The element type of the constructed hypermesh. Normally,
+            this is set automatically from the base element type and the
+            connection degree. If a different element type is specified,
+            a final conversion to the requested element type is attempted
+            (using :meth:`convert`).
+
+
+        Returns
+        -------
+        Mesh
+            The hypermesh obtained by connecting each consecutive slice of
+            (degree+1) of the Meshes created as explained above under the
+            parameters. The hypermesh has a dimensionality that is one higher
+            than the original Mesh (i.e. points become lines, lines become
+            surfaces, surfaces become volumes).
+            The resulting elements are of the given `degree` in the
+            direction of the connection.
+
         """
         if isinstance(coordslist, list):
             if isinstance(coordslist[0], Mesh):
@@ -2886,6 +2898,10 @@ class Mesh(Geometry):
             length according to the seeds generated
             by ``smartSeed(div)``.
 
+        See Also
+        --------
+        sweep: extrusion along a general path
+
         Examples
         --------
         >>> M = Mesh(Formex(origin())).extrude(3,0,3)
@@ -2913,11 +2929,41 @@ class Mesh(Geometry):
     def revolve(self, n, axis=0, angle=360., around=None, loop=False, eltype=None):
         """Revolve a Mesh around an axis.
 
-        Returns a new Mesh obtained by revolving the given Mesh
-        over an angle around an axis in n steps, while extruding
-        the mesh from one step to the next.
-        This extrudes points into lines, lines into surfaces and surfaces
-        into volumes.
+        Revolving a Mesh extrudes the Mesh along a circular path.
+
+        Parameters
+        ----------
+        n: int
+            Number of circumferential steps
+        axis: int (0,1,2) or float :term:`array_like` (3,)
+            The direction of the rotation axis:
+            either one of 0,1,2 for a global axis, or a vector with
+            3 components for a general direction.
+        angle: float
+            The total angle (in degrees) of the revolve operation.
+        around: float :term:`array_like` (3,)
+            If provided, it specifies a point on the rotation axis. If not,
+            the rotation axis goes through the origin of the global axes.
+        loop: bool
+            If True, the end of the revolution will be connected back to the
+            start.
+        eltype: str of :class:`ElementType`, optional.
+            The final element type. If specified, and it does not match the
+            natural extruded element type, a final conversion to this target
+            type will be attempted.
+
+        Returns
+        -------
+        Mesh
+            A Mesh obtained by revolving the given Mesh
+            over an angle around an axis in n steps, while extruding
+            the mesh from one step to the next.
+            This extrudes points into lines, lines into surfaces and surfaces
+            into volumes.
+
+        See Also
+        --------
+        sweep: extrusion along a general path
         """
         angles = arange(n+1) * angle / n
         seq = [self.coords.rotate(angle=a, axis=axis, around=around) for a in angles]
@@ -2925,11 +2971,11 @@ class Mesh(Geometry):
 
 
     def sweep(self, path, eltype=None, **kargs):
-        """Sweep a mesh along a path, creating an extrusion
+        """Sweep a mesh along a path, creating an extrusion.
 
-        Parameters:
-
-        - `path`: Curve object. The path over which to sweep the Mesh.
+        Parameters
+        ----------
+        path: Curve object. The path over which to sweep the Mesh.
         - `eltype`: string. Name of the element type on the
           returned Meshes.
         - `**kargs`: keyword arguments that are passed to
@@ -2942,38 +2988,61 @@ class Mesh(Geometry):
 
         This operation is similar to the extrude() method, but the path
         can be any 3D curve.
+
+        See Also
+        --------
+        extrude: extrusion along a straight path
+        revolve: extrusion along a circular path
+        connect: general connection of Meshes into a hypermesh
         """
         loop = path.closed
         seq = path.sweep2(self.coords, **kargs)
         return self.connect(seq, eltype=eltype, loop=loop)
 
 
-    def smooth(self, iterations=1, lamb=0.5, k=0.1, edg=True, exclnod=[], exclelem=[], weight=None):
-        """Return a smoothed mesh.
+    def smooth(self, iterations=1, lamb=0.5, k=0.1, edg=True,
+               exclnod=[], exclelem=[], weight=None):
+        """Smooth a Mesh.
 
-        Smoothing algorithm based on lowpass filters.
+        Smoothing tries to reduce sudden changes in geometry.
+        The algorithm is based on a lowpass filter. The more iterations
+        through the filter, the smoother the result, at the cost of
+        increasing shrinkage.
 
-        If edg is True, the algorithm tries to smooth the
-        outer border of the mesh seperately to reduce mesh shrinkage.
+        Parameters
+        ----------
+        iterations: int
+            The number of iterations of the smoothing algorithm to perform.
+        lamb: float
+            Lambda value for the lowpass filter.
+        k: float
+            k-value for the lowpass filter.
+            Values of k higher than the default can reduce shrinkage
+            (up to a point where the mesh expands again), but will result
+            in less smoothing per iteration.
+        edg: bool
+            If True, the algorithm tries to smooth the outer border of the
+            mesh seperately to reduce mesh shrinkage.
+        exclnod: list of int | 'border' | 'inner'
+            A list of node indices to exclude from the smoothing and thus
+            retaining their position.
+            If set to 'border', all nodes on the border of the mesh will
+            be unchanged, and the smoothing will only act inside.
+            If set to 'inner', only the nodes on the border of the mesh will
+            take part to the smoothing.
+        exclelem: list of int
+            A list of elements to exclude from the smoothing.
+            The nodes of these elements will not take part to the smoothing.
+        weight : 'inversedistance' | 'distance'
+            Specifies the weight of the adjacent points depending on their
+            to their distance to the point. If not provided, all points have
+            weight 1.
 
-        Higher values of k can reduce shrinkage even more
-        (up to a point where the mesh expands),
-        but will result in less smoothing per iteration.
+        Notes
+        -----
+        If both `exclnod` and `exclelem` are used the union of all specified
+        nodes will be exluded from smoothing.
 
-        - `exclnod`: It contains a list of node indices to exclude from the smoothing.
-          If exclnod is 'border', all nodes on the border of the mesh will
-          be unchanged, and the smoothing will only act inside.
-          If exclnod is 'inner', only the nodes on the border of the mesh will
-          take part to the smoothing.
-
-        - `exclelem`: It contains a list of elements to exclude from the smoothing.
-          The nodes of these elements will not take part to the smoothing.
-          If exclnod and exclelem are used at the same time the union of them
-          will be exluded from smoothing.
-
-        -`weight` : it is a string  that can assume 2 values `inversedistance` and
-          `distance`. It allows to specify the weight of the adjancent points according
-          to their distance to the point
         """
         if self.elType().ndim == 1:
             if edg == True:
@@ -3045,15 +3114,21 @@ class Mesh(Geometry):
 
     @classmethod
     def concatenate(clas, meshes, fuse=True, **kargs):
-        """Concatenate a list of meshes of the same plexitude and eltype
+        """Concatenate a list of meshes of the same plexitude and eltype.
 
-        All Meshes in the list should have the same plexitude.
-        Meshes with plexitude are ignored though, to allow empty
-        Meshes to be added in.
+        Parameters
+        ----------
+        meshes: list of Mesh
+            A list of Meshes all having the same plexitude.
+            Meshes without plexitude are silently ignored: this allow empty
+            Meshes to be appear in the list.
+        fuse: bool
+            If True, the resulting concatenation will be fused.
+        *kargs:
+            Optional extra parameters for the :meth:`fuse` operation.
 
-        Merging of the nodes can be tuned by specifying extra arguments
-        that will be passed to :meth:`coords.Coords:fuse`.
-
+        Notes
+        -----
         If any of the meshes has property numbers, the resulting mesh will
         inherit the properties. In that case, any meshes without properties
         will be assigned property 0.
@@ -3097,32 +3172,103 @@ class Mesh(Geometry):
     def test(self, nodes='all', dir=0, min=None, max=None, atol=0.):
         """Flag elements having nodal coordinates between min and max.
 
-        This function is very convenient in clipping a Mesh in a specified
-        direction. It returns a 1D integer array flagging (with a value 1 or
-        True) the elements having nodal coordinates in the required range.
-        Use where(result) to get a list of element numbers passing the test.
-        Or directly use clip() or cclip() to create the clipped Mesh
+        This is comparable with :meth:`coords.Coords.test` but operates
+        at the Mesh element level. It tests the position of one or more
+        nodes of the elements of the :class:`Mesh` with respect to
+        one or two parallel planes. This is very useful in clipping
+        a mesh in a specified direction. In most cases the clipping
+        direction is one of the global coordinate axes, but a general
+        direction may be used as well.
 
-        The test plane can be defined in two ways, depending on the value of dir.
-        If dir == 0, 1 or 2, it specifies a global axis and min and max are
-        the minimum and maximum values for the coordinates along that axis.
-        Default is the 0 (or x) direction.
+        Testing along global axis directions is highly efficient. It tests
+        whether the corresponding coordinate is above or equal to the `min`
+        value and/or below or equal to the `max` value. Testing in a general
+        direction tests whether the distance to the `min` plane is positive
+        or zero and/or the distance to the `max` plane is negative or zero.
 
-        Else, dir should be compaitble with a (3,) shaped array and specifies
-        the direction of the normal on the planes. In this case, min and max
-        are points and should also evaluate to (3,) shaped arrays.
+        Parameters
+        ----------
+        nodes: int, list of ints or string
+            Specifies which points of the elements are taken into account
+            in the tests. It should be one of the following:
 
-        nodes specifies which nodes are taken into account in the comparisons.
-        It should be one of the following:
+            - a single node index (smaller than self.nplex()),
+            - a list of node indices (all smaller than self.nplex()),
+            - one of the special strings: 'all', 'any', 'none'.
 
-        - a single (integer) point number (< the number of points in the Formex)
-        - a list of point numbers
-        - one of the special strings: 'all', 'any', 'none'
+            The default ('all') will flag the elements that have all their
+            nodes between the planes x=min and x=max, i.e. the elements that
+            fall completely between these planes.
+        dir: a single int or a float :term:`array_like` (3,)
+            The direction in which to measure distances. If an int, it is
+            one of the global axes (0,1,2). Else it is a vector with 3
+            components. The default direction is the global x-axis.
+        min: float or point-like, optional
+            Position of the minimal clipping plane.
+            If `dir` is an int, this is a single float giving the coordinate
+            along the specified global axis. If `dir` is a vector, this must
+            be a point and the minimal clipping plane is defined by this point
+            and the normal vector `dir`. If not provided, there is no clipping
+            at the minimal side.
+        max: float or point-like.
+            Position of the maximal clipping plane.
+            If `dir` is an int, this is a single float giving the coordinate
+            along the specified global axis. If `dir` is a vector, this must
+            be a point and the maximal clipping plane is defined by this point
+            and the normal vector `dir`. If not provided, there is no clipping
+            at the maximal side.
+        atol: float
+            Tolerance value added to the tests to account for accuracy
+            and rounding errors.
+            A `min` test will be ok if the point's distance from the
+            `min` clipping plane is `> -atol` and/or the distance from the
+            `max` clipping plane is `< atol`. Thus a positive atol widens the
+            clipping planes.
 
-        The default ('all') will flag all the elements that have all their
-        nodes between the planes x=min and x=max, i.e. the elements that
-        fall completely between these planes. One of the two clipping planes
-        may be left unspecified.
+        Returns
+        -------
+        : 1-dim bool array
+            Array with length ``self.nelems()`` flagging the elements that
+            pass the test(s). The return value can directly be used as an
+            index in :meth:`select` or `cselect` to obtain a :class:`Mesh`
+            with the elements satisfying the test or not. Or you can use
+            ``where(result)[0]`` to get the indices of the elements passing
+            the test.
+
+        Raises
+        ------
+        ValueError: At least one of min or max have to be specified
+            If neither `min` nor `max` are provided.
+
+        See Also
+        --------
+        :meth:`coords.Coords.test`: testing individual points
+        select: return only the selected elements
+        cselect: return all but the selected elements
+
+        Examples
+        --------
+        >>> M = Mesh(eltype='tri3').subdivide(2)
+        >>> M.coords
+        Coords([[ 0. ,  0. ,  0. ],
+                [ 0.5,  0. ,  0. ],
+                [ 1. ,  0. ,  0. ],
+                [ 0. ,  0.5,  0. ],
+                [ 0.5,  0.5,  0. ],
+                [ 0. ,  1. ,  0. ]])
+        >>> M.elems
+        Elems([[0, 1, 3],
+               [1, 2, 4],
+               [3, 4, 5],
+               [1, 4, 3]], eltype=Tri3)
+        >>> M.test(min=0.0,max=0.5)
+        array([ True, False,  True,  True])
+        >>> M.test(nodes=[0],min=0.0,max=0.2)
+        array([ True, False,  True, False])
+        >>> M.test(dir=[1.,1.,0.],min=[0.25,0.25,0.],atol=0.01)
+        array([False,  True,  True,  True])
+        >>> M.test(nodes='any',dir=[1.,-1.,0.],min=[1.,1.,0.])
+        array([ True,  True, False,  True])
         """
         if min is None and max is None:
             raise ValueError("At least one of min or max have to be specified.")
@@ -3380,28 +3526,53 @@ class Mesh(Geometry):
 
 
 def mergeNodes(nodes, fuse=True, **kargs):
-    """Merge all the nodes of a list of node sets.
+    """Merge a list of Coords into a single one.
 
-    Merging the nodes creates a single Coords object containing all nodes,
-    and the indices to find the points of the original node sets in the
+    Merging the Coords creates a single Coords object containing all points,
+    and the indices to find the points of the original Coords in the
     merged set.
 
-    Parameters:
+    Parameters
+    ----------
+    nodes: list of Coords
+        A list of Coords objects, all having the same shape, except
+        possibly for their first dimension.
+    fuse: bool, optional
+        If True (default), coincident (or very close) points are fused
+        into a single point. If False, a simple concatenation will result.
+    **kargs:
+        Keyword arguments that are passed to the fuse operation.
 
-    - `nodes`: a list of Coords objects, all having the same shape, except
-      possibly for their first dimension
-    - `fuse`: if True (default), coincident (or very close) points will
-      be fused to a single point
-    - `**kargs`: keyword arguments that are passed to the fuse operation
+    Returns
+    -------
+    coords: Coords
+        A single Coords with the coordinates of all (unique) points.
+    index: list of int arrays
+        A list of indices giving for each Coords in the input list the position
+        of its nodes in the merged output Coords.
 
-    Returns:
-
-    - a Coords with the coordinates of all (unique) nodes,
-    - a list of indices translating the old node numbers to the new. These
-      numbers refer to the serialized Coords.
-
-    The merging operation can be tuned by specifying extra arguments
-    that will be passed to :meth:`coords.Coords.fuse`.
+    Examples
+    --------
+    >>> M1 = Mesh(eltype='quad4')
+    >>> M1.coords
+    Coords([[ 0.,  0.,  0.],
+            [ 1.,  0.,  0.],
+            [ 1.,  1.,  0.],
+            [ 0.,  1.,  0.]])
+    >>> M2 = Mesh(eltype='tri3').rot(90)
+    >>> M2.coords
+    Coords([[ 0.,  0.,  0.],
+            [ 0.,  1.,  0.],
+            [-1.,  0.,  0.]])
+    >>> coords, index = mergeNodes([M1.coords, M2.coords])
+    >>> print(coords)
+    [[-1.  0.  0.]
+     [ 0.  0.  0.]
+     [ 0.  1.  0.]
+     [ 1.  0.  0.]
+     [ 1.  1.  0.]]
+    >>> print(index)
+    [array([1, 3, 4, 2]), array([1, 2, 0])]
     """
     coords = Coords(concatenate([x for x in nodes], axis=0))
     if fuse:
@@ -3441,7 +3612,11 @@ def mergeMeshes(meshes, fuse=True, **kargs):
 
 
 def line2_wts(seed0):
-    """Create weights for line2 subdivision.
+    """Weights for line2 subdivision.
+
+    Note
+    ----
+    This is a helper function for the :meth:`subdivide` method.
 
     Parameters
     ----------
@@ -3463,12 +3638,23 @@ def line2_wts(seed0):
 
 
 def line2_els(nx):
-    #n = nx+1
+    """Connectivity table for line2 subdivision.
+
+    Note
+    ----
+    This is a helper function for the :meth:`subdivide` method.
+    """
     els = [array([0, 1]) + i for i in range(nx)]
     return row_stack(els)
 
 
 def tri3_wts(ndiv):
+    """Weights for tri3 subdivision.
+
+    Note
+    ----
+    This is a helper function for the :meth:`subdivide` method.
+    """
     n = ndiv+1
     seeds = arange(n)
     pts = concatenate([
@@ -3479,6 +3665,12 @@ def tri3_wts(ndiv):
 
 
 def tri3_els(ndiv):
+    """Connectivity table for tri3 subdivision.
+
+    Note
+    ----
+    This is a helper function for the :meth:`subdivide` method.
+    """
     n = ndiv+1
     els1 = [row_stack([array([0, 1, n-j]) + i for i in range(ndiv-j)]) + j * n - j*(j-1)//2 for j in range(ndiv)]
     els2 = [row_stack([array([1, 1+n-j, n-j]) + i for i in range(ndiv-j-1)]) + j * n - j*(j-1)//2 for j in range(ndiv-1)]
@@ -3488,18 +3680,20 @@ def tri3_els(ndiv):
 
 
 def quad4_wts(seed0, seed1):
-    """ Create weights for quad4 subdivision.
+    """Weights for quad4 subdivision.
 
-    Parameters:
+    Note
+    ----
+    This is a helper function for the :meth:`subdivide` method.
 
-    - 'seed0' : int or list of floats . It specifies divisions along the
-      first parametric direction of the element
-
-    - 'seed1' : int or list of floats . It specifies divisions along
-      the second parametric direction of the element
-
-    If these parameters are integer values the divisions will be equally
-    spaced between  0 and 1
+    Parameters
+    ----------
+    seed0: int or list of floats
+        Subdivisions along the first parametric direction of the element.
+        If an int, the subdivisions are equally spaced between  0 and 1.
+    seed1: int or list of floats
+        Subdivisions along the second parametric direction of the element.
+        If an int, the subdivisions are equally spaced between  0 and 1.
 
     This is equivalent with `~arraytools.gridpoints(seed0, seed1)`.
     """
@@ -3507,7 +3701,11 @@ def quad4_wts(seed0, seed1):
 
 
 def quad4_els(nx, ny):
-    """Quad4 element connectivity for a regular stack of nx,ny elements.
+    """Connectivity table for quad4 subdivision.
+
+    Note
+    ----
+    This is a helper function for the :meth:`subdivide` method.
 
     The node numbers vary first in the x, then in the y direction.
     """
@@ -3516,28 +3714,59 @@ def quad4_els(nx, ny):
     return row_stack(els)
 
 
-# TODO: remove or document in subdivide
-quad9_wts=quad4_wts
-quad9_els=quad4_els
+def hex8_wts(seed0, seed1, seed2):
+    """Weights for hex8 subdivision.
+
+    Note
+    ----
+    This is a helper function for the :meth:`subdivide` method.
+
+    Parameters
+    ----------
+    seed0: :term:`seed`
+        Seed for the elements along the parametric direction 0.
+    seed1: :term:`seed`
+        Seed for the elements along the parametric direction 1.
+    seed2: :term:`seed`
+        Seed for the elements along the parametric direction 2.
+    """
+    return at.gridpoints(seed0, seed1, seed2)
+
+
+def hex8_els(nx, ny, nz):
+    """Connectivity table for hex8 subdivision.
+
+    Note
+    ----
+    This is a helper function for the :meth:`subdivide` method.
+    """
+    n = nz+1
+    els = [row_stack([row_stack([asarray([array([0, 1, n+1, n]) + k for k in range(nz)])+i * n for i  in range(nx)])]) +j * (n*(nx+1)) for j in range(ny+1)]
+    els = concatenate([row_stack(els[:-1]), row_stack(els[1:])], axis=1)
+    return els
 
 
 def quadgrid(seed0, seed1, roll=0):
     """Create a quadrilateral mesh of unit size with the specified seeds.
 
-    Parameters:
+    Parameters
+    ----------
+    seed0: :term:`seed`
+        Seed for the elements along the parametric direction 0.
+    seed1: :term:`seed`
+        Seed for the elements along the parametric direction 1.
+    roll: int, optional
+        If provided, the set of axis direction are rolled this number of
+        positions, allowing the quadgrid to be created in the (x,y), (y,z)
+        or (z,x) plane.
 
-    - `seed0`,`seed1`: seeds for the elements along the parametric directions
-      0 and 1. Each can be one of the following:
-
-      - an integer number, specifying the number of equally sized elements
-        along that direction,
-      - a tuple (n,) or (n,e0) or (n,e0,e1), to be used as parameters in the
-        :func:`mesh.seed` function,
-      - a list of monotonously increasing float values in the range 0.0 to 1.0,
-        specifying the relative positions of the nodes. Normally, the first and
-        last values of the seeds are 0. and 1., leading to a unit square grid.
-
-    The node and element numbers vary first in the x, then in the y direction.
+    Returns
+    -------
+    Mesh
+        A Mesh of Quad4 elements filling a unit square between the values
+        0 and 1 in the two parametric directions (default x,y).
+        The node and element numbers vary first in the direction0, then in the
+        direction 1.
     """
     from pyformex.elements import Quad4
     seed0 = at.smartSeed(seed0)
@@ -3556,63 +3785,56 @@ def quadgrid(seed0, seed1, roll=0):
     return M.fuse()
 
 
-def hex8_wts(seed0, seed1, seed2):
-    """ Create weights for hex8 subdivision.
-
-    Parameters:
-
-    - 'seed0' : int or list of floats . It specifies divisions along the
-      first parametric direction of the element
-
-    - 'seed1' : int or list of floats . It specifies divisions along
-      the second parametric direction of the element
-
-    - 'seed2' : int or list of floats . It specifies divisions along
-      the t parametric direction of the element
-
-
-    If these parametes are integer values the divisions will be equally
-    spaced between  0 and 1
-    """
-    return at.gridpoints(seed0, seed1, seed2)
-
-
-
-def hex8_els(nx, ny, nz):
-    """ Create connectivity table for hex8 subdivision.
-
-    """
-    n = nz+1
-    els = [row_stack([row_stack([asarray([array([0, 1, n+1, n]) + k for k in range(nz)])+i * n for i  in range(nx)])]) +j * (n*(nx+1)) for j in range(ny+1)]
-    els = concatenate([row_stack(els[:-1]), row_stack(els[1:])], axis=1)
-    return els
-
-
 def rectangle(L=1., W=1., nl=1, nw=1):
     """Create a plane rectangular mesh of quad4 elements.
 
-    Parameters:
-    - `L`,`W`: length,width of the rectangle.
+    Parameters
+    ----------
+    L: float
+        The length of the rectangle.
+    W: float
+        The width of the rectangle.
+    nl: int
+        The number of elements along the length.
+    nw: int
+        The number of elements along the width.
 
+    Returns
+    -------
+    Mesh
+        A Mesh of eltype Quad4 representing a rectangular domain.
     """
     return quadgrid(nl, nw).resized([L, W, 1.0])
 
 
-def rectangleWithHole(L, W, r, nr, nl, nw=None, e0=0.0, eltype='quad4'):
-    """Create a quarter of rectangle with a central circular hole.
+def rectangleWithHole(L, W, r, nr, nl, nw=None, e0=0.0):
+    """Create a Mesh of quarter of a rectangle with a central circular hole.
 
-    Parameters:
+    Parameters
+    ----------
+    L: float
+        Length of the (quarter) rectangle.
+    W: float
+        Width of the (quarter) rectangle.
+    r: float
+        Radius of the hole.
+    nr: int
+        Number of elements in radial direction.
+    nl: int
+        Number of elements in tangential direction along L.
+    nw: int, optional
+        Number of elements in tangential direction along W.
+        If None (default), it is set equal to `nl`.
+    e0: float
+        Concentration factor for elements in the radial direction,
+        for use in :meth:`~arraytools.smartSeed`.
 
-    - `L`: float. Length of the (quarter) rectangle
-    - `W`: float. Width of the (quarter) rectangle
-    - `r`: float. Radius of the hole
-    - `nr`: integer. Number of elements over radial direction
-    - `nl`: integer. Number of elements over tangential direction along L
-    - `nw`: integer. Number of elements over tangential direction along W.
-        If None (default), it will be set equal to nl.
-    -  `e0`: float. Concentration factor for elements in the radial direction
 
-    Returns a Mesh
+    Returns
+    -------
+    Mesh
+        A Mesh of eltype Quad4 representing a quarter of a rectangular
+        domain with a central hole.
     """
  #   L = W
     from pyformex import elements
@@ -3639,16 +3861,22 @@ def rectangleWithHole(L, W, r, nr, nl, nw=None, e0=0.0, eltype='quad4'):
 
 
 def quadrilateral(x, n1, n2):
-    """Create a quadrilateral mesh
+    """Create a quadrilateral mesh.
 
-    Parameters:
+    Parameters
+    ----------
+    x: Coords(4,3)
+        The four corners of the mesh, in anti-clockwise order.
+    n1: int
+        The number of elements along the sides x0-x1 and x2-x3.
+    n2: int
+        The number of elements along the sides x1-x2 and x3-x4.
 
-    - `x`: Coords(4,3): Four corners of the mesh, in anti-clockwise order.
-    - `n1`: number of elements along sides x0-x1 and x2-x3
-    - `n2`: number of elements along sides x1-x2 and x3-x4
-
-    Returns a Mesh of quads filling the quadrilateral defined  by the four
-    points `x`.
+    Returns
+    -------
+    Mesh
+        A Mesh of quads filling the quadrilateral defined  by the four
+        points `x`.
     """
     from pyformex.elements import Quad4
     x = checkArray(x, (4, 3), 'f')
@@ -3657,30 +3885,52 @@ def quadrilateral(x, n1, n2):
 
 
 def continuousCurves(c0, c1):
-    """Make sure the two curves are continuous.
+    """Make two curves continuous.
 
     Ensures that the end point of curve c0 and the start point of curve c1
     are coincident.
+
+    Parameters
+    ----------
+    c0: :class:`Curve`
+        First Curve.
+    c1: :class:`Curve`
+        Second Curve.
+
+    Note
+    ----
     This is done by replacing these two points with their mean value.
+    If the points are originally far apart, the curves may change shape
+    considerably.
+
+    The curves are changed inplace! There is no return value.
     """
     c0.coords[-1] = c1.coords[0] = 0.5 * (c0.coords[-1] + c1.coords[0])
 
 
 def triangleQuadMesh(P0, C0, n, P0wgt=1.0):
-    """Create a quad Mesh over a triangular region
+    """Create a quad Mesh over a triangular region.
 
     The triangle can have a single non-straight edge. The domain is
-    described by a curve and a point. The straight lines between the
-    curve ends and the point are the other two sides.
+    described by a curve and a point. The curve and the two straight
+    lines between the curve ends and the point are the three lines
+    bounding the domain. For example, a circular sector is defined by
+    a circular arc and the center of the circle.
 
-    Parameters:
-
-    - `P0`: a point
-    - `C`: a curve
-    - `ndiv`: a tuple of 3 int's. The quad kernel near the point will
-      have n0*n1 elements (n0 to the start of the curve, n1 to the end.
-      The zone near the curve has n0+n1 elements along the curve, and
-      n2 elements perpendicular to the curve.
+    Parameters
+    ----------
+    P0: tuple of 3 floats
+        The coordinates of a point.
+    C: :class:`Curve`
+        A Curve defining one side of the domain. The other two sides
+        are the lines connecting the point with the curve endpoints.
+    ndiv: tuple of 3 ints
+        Specifies the number of elements along the subdomain edges.
+        Near the point is a quad kernel with n0*n1 elements (n0 along the
+        straight line to the startpoint of the curve, n1 along the straight
+        line to the endpoint of the curve.
+        The boundary zone near the curve has n0+n1 elements along the curve,
+        and n2 elements perpendicular to the curve.
     """
     from pyformex.plugins.curve import PolyLine
     # Make sure we have PolyLines
@@ -3778,10 +4028,16 @@ def wedge6_roll(elems):
 def wedge6_tet4(M):
     """Convert a Mesh from wedge6 to tet4
 
-    This converts a 'wedge6' Mesh to 'tet4', by replacing each wedge
-    element with three tets. The conversion ensures that the subdivision
+    Converts a 'wedge6' Mesh to 'tet4', by replacing each wedge
+    element with three tets. The conversion ensures that the subdivisions
     of the wedge elements are compatible in the common quad faces of
     any two wedge elements.
+
+    Note
+    ----
+    This is a helper function for the :meth:`convert` method. It is
+    better to use Mesh.convert('tet4') instead of calling this function
+    directly.
 
     Parameters
     ----------

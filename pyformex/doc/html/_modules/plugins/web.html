@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>plugins.web &#8212; pyFormex 1.0.7 documentation</title>
+    <title>plugins.web &#8212; pyFormex 1.2.0-r1 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -125,7 +125,6 @@
 <span class="sd">unzipping the files, and displaying the .3ds models included.</span>
 
 <span class="sd">&quot;&quot;&quot;</span>
-<span class="kn">from</span> <span class="nn">__future__</span> <span class="k">import</span> <span class="n">absolute_import</span><span class="p">,</span> <span class="n">division</span><span class="p">,</span> <span class="n">print_function</span>
 
 <span class="kn">import</span> <span class="nn">pyformex</span> <span class="k">as</span> <span class="nn">pf</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
@@ -133,24 +132,13 @@
 <span class="kn">from</span> <span class="nn">pyformex.gui.draw</span> <span class="k">import</span> <span class="n">busyCursor</span>
 
 
-<span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">PY2</span><span class="p">:</span>
-    <span class="k">def</span> <span class="nf">download</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">tgt</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Download a file with a known url to tgt.</span>
+<div class="viewcode-block" id="download"><a class="viewcode-back" href="../../ref/plugins.web.html#plugins.web.download">[docs]</a><span class="k">def</span> <span class="nf">download</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">tgt</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Download a file with a known url to tgt.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="kn">import</span> <span class="nn">urllib</span>
-        <span class="n">urllib</span><span class="o">.</span><span class="n">urlretrieve</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">tgt</span><span class="p">)</span>
-        <span class="n">fn</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">tgt</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;File downloaded to </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">fn</span><span class="p">)</span>
-
-<span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">PY3</span><span class="p">:</span>
-<div class="viewcode-block" id="download"><a class="viewcode-back" href="../../ref/plugins.web.html#plugins.web.download">[docs]</a>    <span class="k">def</span> <span class="nf">download</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">tgt</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Download a file with a known url to tgt.</span>
-
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="kn">import</span> <span class="nn">requests</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">tgt</span><span class="p">,</span> <span class="s1">&#39;wb&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
-            <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">)</span><span class="o">.</span><span class="n">content</span><span class="p">)</span></div>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="kn">import</span> <span class="nn">requests</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">tgt</span><span class="p">,</span> <span class="s1">&#39;wb&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">)</span><span class="o">.</span><span class="n">content</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="find3ds"><a class="viewcode-back" href="../../ref/plugins.web.html#plugins.web.find3ds">[docs]</a><span class="k">def</span> <span class="nf">find3ds</span><span class="p">(</span><span class="n">fn</span><span class="p">):</span>
@@ -223,7 +211,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -231,7 +219,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jun 17, 2019.
+      Last updated on Jun 27, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

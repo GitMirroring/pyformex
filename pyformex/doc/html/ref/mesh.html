@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>7. mesh — &#8212; pyFormex 1.0.7 documentation</title>
+    <title>7. mesh — &#8212; pyFormex 1.2.0-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="opengl.colors.html" title="6. opengl.colors — Playing with colors."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1231,7 +1231,7 @@ The default will only remove the elements returned by
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>entities</strong> (int or int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>.) – The indices of the lower entities to which connection should
+<li><strong>entities</strong> (int or int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – The indices of the lower entities to which connection should
 exist.</li>
 <li><strong>level</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – The <a class="reference internal" href="../glossary.html#term-level"><span class="xref std std-term">level</span></a> of the entities to which connection should
 exist. If negative, it is a value relative to the level of the
@@ -1363,7 +1363,8 @@ maximum.</li>
 </td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>int array</em> – An array of ints specifying for each element in which step
-the element was reached by the walker.</p>
+the element was reached by the walker. Unwalked elements have
+a value -1.</p>
 </td>
 </tr>
 </tbody>
@@ -1376,6 +1377,8 @@ the element was reached by the walker.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">M</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;quad4&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">subdivide</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">frontWalk</span><span class="p">())</span>
 <span class="go">[0 1 2 3 4 1 1 2 3 4]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">frontWalk</span><span class="p">(</span><span class="n">maxval</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">[ 0  1  2 -1 -1  1  1  2 -1 -1]</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1384,16 +1387,23 @@ the element was reached by the walker.</p>
 <dt id="mesh.Mesh.maskedEdgeFrontWalk">
 <code class="descname">maskedEdgeFrontWalk</code><span class="sig-paren">(</span><em>mask=None</em>, <em>startat=0</em>, <em>frontinc=1</em>, <em>partinc=1</em>, <em>maxval=-1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.maskedEdgeFrontWalk"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.maskedEdgeFrontWalk" title="Permalink to this definition">¶</a></dt>
 <dd><p>Perform a front walk over masked edge connections.</p>
-<p>This is like frontWalk(level=1), but allows to specify a mask to
-select the edges that are used as connectors between elements.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>mask</cite>: Either None or a boolean array or index flagging the nodes
-which are to be considered connectors between elements. If None,
-all nodes are considered connections.</li>
-</ul>
-<p>The remainder of the parameters are like in
-<a class="reference internal" href="adjacency.html#adjacency.Adjacency.frontWalk" title="adjacency.Adjacency.frontWalk"><code class="xref py py-meth docutils literal notranslate"><span class="pre">adjacency.Adjacency.frontWalk()</span></code></a>.</p>
+<p>This is like <cite>frontWalk(level=1)</cite>, but has an extra parameter <cite>mask</cite>
+to select the edges that are used as connectors between elements.
+The remainder of the parameters are like in <a class="reference internal" href="#mesh.Mesh.frontWalk" title="mesh.Mesh.frontWalk"><code class="xref py py-meth docutils literal notranslate"><span class="pre">frontWalk()</span></code></a>.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>mask</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, bool or int) – A boolean array or index flagging the nodes  which are to be
+considered as connectors between elements. If None, all nodes
+are connections.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<p class="last"><a class="reference internal" href="#mesh.Mesh.frontWalk" title="mesh.Mesh.frontWalk"><code class="xref py py-meth docutils literal notranslate"><span class="pre">frontWalk()</span></code></a></p>
+</div>
 </dd></dl>
 
 <dl class="method">
@@ -1404,43 +1414,67 @@ all nodes are considered connections.</li>
 connected. Two elements are connected if it is possible to draw a
 continuous line from a point in one element to a point in
 the other element without leaving the Mesh.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>sort</cite>: str. Weighted sorting method. It can assume values
-‘number’ (default), ‘length’, ‘area’, ‘volume’.</li>
-<li><cite>nparts</cite>: is the equivalent of parameter <cite>maxval</cite> in
-<a class="reference internal" href="#mesh.Mesh.frontWalk" title="mesh.Mesh.frontWalk"><code class="xref py py-meth docutils literal notranslate"><span class="pre">frontWalk()</span></code></a>.
-Maximum frontal value. If negative (default) the walk will
-continue until all elements have been reached. If non-negative,
-walking will stop as soon as the frontal value reaches this
-maximum.</li>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>sort</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a><em>, </em><em>optional</em>) – One of ‘number’ (default), ‘length’, ‘area’, ‘volume’. Defines
+the weights to be used in sorting the parts. Specifying another
+string will leave the parts unsorted.</li>
+<li><strong>level</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em>, </em><em>optional</em>) – Hierarchy of the geometric items connecting two elements:
+0 = node, 1 = edge, 2 = face. Only values of a lower hierarchy than
+the elements of the Mesh itself make sense. There are no
+connections on the upper level.</li>
+<li><strong>startat</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> or </em><em>list of ints</em><em>, </em><em>optional</em>) – Initial element number(s) in the front. Beware: if you specify
+unconnected elements, their parts will be returned as a single
+part.</li>
+<li><strong>nparts</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em>, </em><em>optional</em>) – Maximum number of parts to detect. If negative, the procedure
+continues until all elements have been attributed to some part.</li>
 </ul>
-<p>The remainder of the parameters are like in
-<a class="reference internal" href="#mesh.Mesh.frontWalk" title="mesh.Mesh.frontWalk"><code class="xref py py-meth docutils literal notranslate"><span class="pre">frontWalk()</span></code></a>.</p>
-<p>The partitioning is returned as a integer array having a value
-for each element corresponding to the part number it belongs to.</p>
-<p>By default the parts are sorted in decreasing order of the number
-of elements. If you specify nparts, you may wish to switch off the
-sorting by specifying sort=’‘.</p>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>int array</em> – An int array specifyin for each element the part number to which
+it belongs. By default the parts are sorted in decreasing order
+of the number of elements.</p>
+</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="method">
 <dt id="mesh.Mesh.splitByConnection">
-<code class="descname">splitByConnection</code><span class="sig-paren">(</span><em>level=0</em>, <em>startat=0</em>, <em>sort='number'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.splitByConnection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.splitByConnection" title="Permalink to this definition">¶</a></dt>
-<dd><p>Split the Mesh into connected parts.</p>
-<p>The parameters <cite>level</cite> and <cite>startat</cite> are like in
-<a class="reference internal" href="#mesh.Mesh.frontWalk" title="mesh.Mesh.frontWalk"><code class="xref py py-meth docutils literal notranslate"><span class="pre">frontWalk()</span></code></a>.
-The parameter <cite>sort</cite> is like in
-<a class="reference internal" href="#mesh.Mesh.partitionByConnection" title="mesh.Mesh.partitionByConnection"><code class="xref py py-meth docutils literal notranslate"><span class="pre">partitionByConnection()</span></code></a>.</p>
-<p>Returns a list of Meshes that each form a connected part.
+<code class="descname">splitByConnection</code><span class="sig-paren">(</span><em>level=0</em>, <em>startat=0</em>, <em>sort='number'</em>, <em>nparts=-1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.splitByConnection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.splitByConnection" title="Permalink to this definition">¶</a></dt>
+<dd><p>Split a Mesh into connected parts.</p>
+<p>This is like <a class="reference internal" href="#mesh.Mesh.partitionByConnection" title="mesh.Mesh.partitionByConnection"><code class="xref py py-meth docutils literal notranslate"><span class="pre">partitionByConnection()</span></code></a> but returns a list
+of partial Meshes.
+The parameters are like in <a class="reference internal" href="#mesh.Mesh.partitionByConnection" title="mesh.Mesh.partitionByConnection"><code class="xref py py-meth docutils literal notranslate"><span class="pre">partitionByConnection()</span></code></a></p>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<p class="last"><a class="reference internal" href="#mesh.Mesh.largestByConnection" title="mesh.Mesh.largestByConnection"><code class="xref py py-meth docutils literal notranslate"><span class="pre">largestByConnection()</span></code></a></p>
+</div>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><em>list of Mesh</em> – A list of Meshes that each form a connected part.
 By default the parts are sorted in decreasing order of the number
-of elements.</p>
+of elements.</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="method">
 <dt id="mesh.Mesh.largestByConnection">
 <code class="descname">largestByConnection</code><span class="sig-paren">(</span><em>level=0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.largestByConnection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.largestByConnection" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the largest connected part of the Mesh.</p>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<p class="last"><a class="reference internal" href="#mesh.Mesh.splitByConnection" title="mesh.Mesh.splitByConnection"><code class="xref py py-meth docutils literal notranslate"><span class="pre">splitByConnection()</span></code></a></p>
+</div>
+<p class="rubric">Notes</p>
 <p>This is equivalent with, but more efficient than</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">splitByConnection</span><span class="p">(</span><span class="n">level</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
 </pre></div>
@@ -1450,15 +1484,72 @@ of elements.</p>
 <dl class="method">
 <dt id="mesh.Mesh.growSelection">
 <code class="descname">growSelection</code><span class="sig-paren">(</span><em>sel</em>, <em>mode='node'</em>, <em>nsteps=1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.growSelection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.growSelection" title="Permalink to this definition">¶</a></dt>
-<dd><p>Grow a selection of a surface.</p>
-<p><cite>p</cite> is a single element number or a list of numbers.
-The return value is a list of element numbers obtained by
-growing the front <cite>nsteps</cite> times.
-The <cite>mode</cite> argument specifies how a single frontal step is done:</p>
-<ul class="simple">
-<li>‘node’ : include all elements that have a node in common,</li>
-<li>‘edge’ : include all elements that have an edge in common.</li>
+<dd><p>Grow a selection of a Mesh by frontal steps.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>sel</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> or </em><em>list of ints</em>) – Initial element number(s) in the selection.</li>
+<li><strong>mode</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – <p>Specifies how a single frontal step is done:</p>
+<ul>
+<li>’node’ : add all elements that have a node in common,</li>
+<li>’edge’ : add all elements that have an edge in common.</li>
 </ul>
+</li>
+<li><strong>nsteps</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Number of frontal steps to undertake.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>int array</em> – The list of element numbers obtained by growing the front
+<cite>nsteps</cite> times.</p>
+</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="method">
+<dt id="mesh.Mesh.partitionByCurve">
+<code class="descname">partitionByCurve</code><span class="sig-paren">(</span><em>edges</em>, <em>sort='number'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.partitionByCurve"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.partitionByCurve" title="Permalink to this definition">¶</a></dt>
+<dd><p>Partition a level-2 Mesh by closed curve(s) along the edges.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>edges</strong> (bool or int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> | level-1 Mesh) – <p>If a bool type array, it flags for every edge with a True value
+whether the edge is part of the partitioning curve(s).
+The ordering of the edges is that as obtained from <a class="reference internal" href="#mesh.Mesh.getEdges" title="mesh.Mesh.getEdges"><code class="xref py py-meth docutils literal notranslate"><span class="pre">getEdges()</span></code></a>.</p>
+<p>If an int type array, it is a list of edge nummers that constitute
+the curve(s). Numbers refer to the <a class="reference internal" href="#mesh.Mesh.getEdges" title="mesh.Mesh.getEdges"><code class="xref py py-meth docutils literal notranslate"><span class="pre">getEdges()</span></code></a> order of edges.
+The order in which the edge numbers are given is irrelevant though.</p>
+<p>If a level-1 Mesh, it is a Mesh containing the edges that constitute
+the partitioning curve(s). In this case the edge numbers will be
+determined by matching the edges centroids on the level-2 Mesh.</p>
+</li>
+<li><strong>sort</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – <p>Defines how the resulting parts are sorted (by assigning them
+increasing part numbers). The following sort criteria are currently
+defined (any other value will return the parts unsorted):</p>
+<ul>
+<li>’number’: sort in decreasing order of the number of triangles
+in the part. This is the default.</li>
+<li>’area’: sort according to decreasing surface area of the part.</li>
+</ul>
+</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>int array</em> – An int array specifying for each triangle to which part it belongs.
+Values are in the range 0..nparts.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Notes</p>
+<p>In order for the operation to be non-trivial, the specified edges,
+possibly together with (parts of) the border, should form one or
+more closed loops.</p>
 </dd></dl>
 
 <dl class="method">
@@ -1566,19 +1657,26 @@ is lower than 3).</p>
 <dd><p>Fuse the nodes of a Meshes.</p>
 <p>Nodes that are within the tolerance limits of each other
 are merged into a single node.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>parts</cite>: int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> with length equal to number of elements.
-If specified, it will be used to split the Mesh into parts (see
-<code class="xref py py-func docutils literal notranslate"><span class="pre">splitProp()</span></code>) and do the fuse operation per part.
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>parts</strong> (int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, optional) – If provided, it is an int array with length equal to the number
+of elements that will be used to split the Mesh into parts (see
+<code class="xref py py-func docutils literal notranslate"><span class="pre">splitProp()</span></code>) and the fuse operation will be executed per part.
 Elements for which the value of <cite>nparts</cite> is negative will not
 be involved in the fuse operations.</li>
-<li><cite>nodes</cite>: int :term:: a list of node numbers. If specified,
-only these nodes will be involved in the fuse operation. This
-option can not be used together with the <cite>parts</cite> option.</li>
-<li>Extra arguments for tuning the fuse operation are passed to the
+<li><strong>nodes</strong> (int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, optional) – A list of node numbers. If provided, only these nodes will be
+involved in the fuse operation. This option can not be used
+together with the <cite>parts</cite> option.</li>
+<li><strong>**kargs</strong> – Extra arguments for tuning the fuse operation are passed to the
 <code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords:fuse()</span></code> method.</li>
 </ul>
+</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="method">
@@ -1652,15 +1750,69 @@ index of the new nodes in the old node scheme.</p>
 </dd></dl>
 
 <dl class="method">
+<dt id="mesh.Mesh.selectNodes">
+<code class="descname">selectNodes</code><span class="sig-paren">(</span><em>nodsel</em>, <em>eltype=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.selectNodes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.selectNodes" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return a Mesh with subsets of the original nodes.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>nodsel</strong> (1-dim or 2-dim int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – An object that can be converted to a 1-dim or 2-dim array.
+Each row of <cite>nodsel</cite> holds a list of local node numbers that
+should be retained in the new connectivity table. See also
+<a class="reference internal" href="connectivity.html#connectivity.Connectivity.selectNodes" title="connectivity.Connectivity.selectNodes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">connectivity.Connectivity.selectNodes()</span></code></a>.</li>
+<li><strong>eltype</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">ElementType</span></code> or str, optional) – The element type or name for the new Mesh. It should be specified
+if the default for the plexitude would not be correct.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>Mesh</em> – A Mesh with the same node set as the input but other element
+connectivity and eltype</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<p>From a Mesh of triangles, create a Mesh with the edges.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">M</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;3:.12.34&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">toMesh</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">M</span><span class="o">.</span><span class="n">elems</span>
+<span class="go">Elems([[0, 1, 3],</span>
+<span class="go">       [3, 2, 0]], eltype=Tri3)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">M1</span> <span class="o">=</span> <span class="n">M</span><span class="o">.</span><span class="n">selectNodes</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">)])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">M1</span><span class="o">.</span><span class="n">elems</span>
+<span class="go">Elems([[0, 1],</span>
+<span class="go">       [1, 3],</span>
+<span class="go">       [3, 0],</span>
+<span class="go">       [3, 2],</span>
+<span class="go">       [2, 0],</span>
+<span class="go">       [0, 3]], eltype=Line2)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
 <dt id="mesh.Mesh.avgNodes">
 <code class="descname">avgNodes</code><span class="sig-paren">(</span><em>nodsel</em>, <em>wts=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.avgNodes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.avgNodes" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create average nodes from the existing nodes of a mesh.</p>
-<p><cite>nodsel</cite> is a local node selector as in <a class="reference internal" href="#mesh.Mesh.selectNodes" title="mesh.Mesh.selectNodes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">selectNodes()</span></code></a>
-Returns the (weighted) average coordinates of the points in the
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>nodsel</strong> – is a local node selector as in <a class="reference internal" href="#mesh.Mesh.selectNodes" title="mesh.Mesh.selectNodes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">selectNodes()</span></code></a></li>
+<li><strong>wts</strong> – is a 1-D array of weights to be attributed to the points.
+Its length should be equal to that of nodsel.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>array</em> – the (weighted) average coordinates of the points in the
 selector as <cite>(nelems*nnod,3)</cite> array of coordinates, where
-nnod is the length of the node selector.
-<cite>wts</cite> is a 1-D array of weights to be attributed to the points.
-Its length should be equal to that of nodsel.</p>
+nnod is the length of the node selector.</p>
+</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="method">
@@ -1694,17 +1846,6 @@ The new element type should be set to correct value.</p>
 </dd></dl>
 
 <dl class="method">
-<dt id="mesh.Mesh.selectNodes">
-<code class="descname">selectNodes</code><span class="sig-paren">(</span><em>nodsel</em>, <em>eltype=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.selectNodes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.selectNodes" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return a mesh with subsets of the original nodes.</p>
-<p><cite>nodsel</cite> is an object that can be converted to a 1-dim or 2-dim
-array. Examples are a tuple of local node numbers, or a list
-of such tuples all having the same length.
-Each row of <cite>nodsel</cite> holds a list of local node numbers that
-should be retained in the new connectivity table.</p>
-</dd></dl>
-
-<dl class="method">
 <dt id="mesh.Mesh.hits">
 <code class="descname">hits</code><span class="sig-paren">(</span><em>entities</em>, <em>level</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.hits"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.hits" title="Permalink to this definition">¶</a></dt>
 <dd><p>Count the lower entities from a list connected to the elements.</p>
@@ -1733,59 +1874,113 @@ off for efficiency reasons.</p>
 <dl class="method">
 <dt id="mesh.Mesh.reverse">
 <code class="descname">reverse</code><span class="sig-paren">(</span><em>sel=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.reverse"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.reverse" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return a Mesh where the elements have been reversed.</p>
+<dd><p>Reverse some or all elements of a Mesh.</p>
 <p>Reversing an element has the following meaning:</p>
 <ul class="simple">
 <li>for 1D elements: reverse the traversal direction,</li>
 <li>for 2D elements: reverse the direction of the positive normal,</li>
 <li>for 3D elements: reverse inside and outside directions of the
 element’s border surface. This also changes the sign of the
-elementt’s volume.</li>
+element’s volume.</li>
 </ul>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>sel</strong> (int or boolean <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, optional) – The selected elements to be reversed. Default is to reverse all
+elements.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>Mesh</em> – A Mesh like the input but with the specified elements reversed.</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Notes</p>
 <p>The <a class="reference internal" href="#mesh.Mesh.reflect" title="mesh.Mesh.reflect"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reflect()</span></code></a> method by default calls this method to undo
 the element reversal caused by the reflection operation.</p>
-<p>Parameters:</p>
-<p>-<cite>sel</cite>: a selector (index or True/False array)</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="mesh.Mesh.reflect">
 <code class="descname">reflect</code><span class="sig-paren">(</span><em>dir=0</em>, <em>pos=0.0</em>, <em>reverse=True</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.reflect"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.reflect" title="Permalink to this definition">¶</a></dt>
 <dd><p>Reflect the coordinates in one of the coordinate directions.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>dir</cite>: int: direction of the reflection (default 0)</li>
-<li><cite>pos</cite>: float: offset of the mirror plane from origin (default 0.0)</li>
-<li><cite>reverse</cite>: boolean: if True, the <a class="reference internal" href="#mesh.Mesh.reverse" title="mesh.Mesh.reverse"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reverse()</span></code></a> method is
-called after the reflection to undo the element reversal caused
-by the reflection of its coordinates. This will in most cases have
-the desired effect. If not however, the user can set this to False
+<p>This applies the <a class="reference internal" href="coords.html#coords.Coords.reflect" title="coords.Coords.reflect"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reflect()</span></code></a> transformation
+on the coords of the Mesh, and then by default does a reversal
+of the elements.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>dir</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>)</em>) – Global axis direction of the reflection (default 0 or x-axis).</li>
+<li><strong>pos</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Offset of the mirror plane from origin (default 0.0)</li>
+<li><strong>reverse</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a><em>,</em><em>optional</em>) – If True (default), the <a class="reference internal" href="#mesh.Mesh.reverse" title="mesh.Mesh.reverse"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reverse()</span></code></a> method is called after
+the reflection to undo the element reversal caused by the
+reflection of its coordinates. This has in most cases
+the desired effect. If not, the user can set this to False
 to skip the element reversal.</li>
 </ul>
+</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="method">
 <dt id="mesh.Mesh.convert">
-<code class="descname">convert</code><span class="sig-paren">(</span><em>totype</em>, <em>fuse=False</em>, <em>verbose=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.convert"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.convert" title="Permalink to this definition">¶</a></dt>
+<code class="descname">convert</code><span class="sig-paren">(</span><em>totype</em>, <em>fuse=None</em>, <em>verbose=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.convert"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.convert" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert a Mesh to another element type.</p>
 <p>Converting a Mesh from one element type to another can only be
 done if both element types are of the same dimensionality.
 Thus, 3D elements can only be converted to 3D elements.</p>
-<p>The conversion is done by splitting the elements in smaller parts
-and/or by adding new nodes to the elements.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>totype</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a><em> or </em><a class="reference internal" href="elements.html#elements.ElementType" title="elements.ElementType"><em>ElementType</em></a>) – The name or type of the target element to which to convert.</li>
+<li><strong>fuse</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, the resulting Mesh will be run through <a class="reference internal" href="#mesh.Mesh.fuse" title="mesh.Mesh.fuse"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fuse()</span></code></a>
+before returning. If False, no fuse will be done.
+The default (None) will is a smart mode: a fuse will be
+applied if new nodes were added during the conversion.</li>
+<li><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, intermediate steps during the conversion will
+be reported.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first"><em>Mesh</em> – A Mesh of the requested element type, representing
+the same geometry (possibly approximatively) as the original Mesh.</p>
+</td>
+</tr>
+<tr class="field-odd field"><th class="field-name">Raises:</th><td class="field-body"><p class="first last"><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.7)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a> – If the Mesh can not be transformed to the specified eltype.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Notes</p>
+<p>The conversion uses two basic methods for converting the element
+type: split the elements in smaller parts and add new nodes to the
+elements. Adding new nodes may produce duplicate nodes at the common
+border of elements. Not using a final fuse operation will then
+likely produce unwanted results.</p>
+<p>In many cases a conversion is done over one (or more) intermediary
+element types. The fuse operation is only done once, after all
+transformation steps have occurred.</p>
+<p>If the user wants/needs to apply multiple conversions in sequence,
+he may opt to switch off the fusing for all but the last conversion.</p>
 <p>Not all conversions between elements of the same dimensionality
 are possible. The possible conversion strategies are implemented
-in a table. New strategies may be added however.</p>
-<p>The return value is a Mesh of the requested element type, representing
-the same geometry (possibly approximatively) as the original mesh.</p>
-<p>If the requested conversion is not implemented, an error is raised.</p>
-<div class="admonition warning">
-<p class="first admonition-title">Warning</p>
-<p class="last">Conversion strategies that add new nodes may produce
-double nodes at the common border of elements. The <a class="reference internal" href="#mesh.Mesh.fuse" title="mesh.Mesh.fuse"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fuse()</span></code></a>
-method can be used to merge such coincident nodes. Specifying
-fuse=True will also enforce the fusing. This option become the
-default in future.</p>
+in a table in <a class="reference internal" href="elements.html#module-elements" title="elements: Definition of elements for the :class:`~mesh.Mesh` model"><code class="xref py py-mod docutils literal notranslate"><span class="pre">elements</span></code></a>. New strategies may be added however.</p>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">M</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;quad4&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s1">&#39;tri3&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">M</span><span class="o">.</span><span class="n">coords</span>
+<span class="go">Coords([[ 0.,  0.,  0.],</span>
+<span class="go">        [ 1.,  0.,  0.],</span>
+<span class="go">        [ 1.,  1.,  0.],</span>
+<span class="go">        [ 0.,  1.,  0.]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">M</span><span class="o">.</span><span class="n">elems</span>
+<span class="go">Elems([[0, 1, 2],</span>
+<span class="go">       [2, 3, 0]], eltype=Tri3)</span>
+</pre></div>
 </div>
 </dd></dl>
 
@@ -1802,36 +1997,41 @@ for the current element type.</p>
 <dt id="mesh.Mesh.subdivide">
 <code class="descname">subdivide</code><span class="sig-paren">(</span><em>*ndiv</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.subdivide"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.subdivide" title="Permalink to this definition">¶</a></dt>
 <dd><p>Subdivide the elements of a Mesh.</p>
-<div class="admonition note">
-<p class="first admonition-title">Note</p>
-<p>This only works for some element types: ‘line2’, ‘tri3’, ‘quad4’,
-‘hex8’.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>ndiv</cite>: specifies the number (and place) of divisions (seeds)
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>ndiv</strong> – <p>Specifies the number (and place) of divisions (seeds)
 along the edges of the elements. Accepted type and value depend
-on the element type of the Mesh. Currently implemented:<ul>
-<li>‘tri3’: ndiv is a single int value specifying the number of
+on the element type of the Mesh. Currently implemented:</p>
+<ul>
+<li>’tri3’: ndiv is a single int value specifying the number of
 divisions (of equal size) for each edge.</li>
-<li>‘quad4’: ndiv is a sequence of two int values nx,ny, specifying
+<li>’quad4’: ndiv is a sequence of two int values nx,ny, specifying
 the number of divisions along the first, resp. second
 parametric direction of the element</li>
-<li>‘hex8’: ndiv is a sequence of three int values nx,ny,nz specifying
+<li>’hex8’: ndiv is a sequence of three int values nx,ny,nz specifying
 the number of divisions along the first, resp. second and the third
 parametric direction of the element</li>
 </ul>
 </li>
-<li><cite>fuse</cite>: bool, if True (default), the resulting Mesh is completely
-fused. If False, the Mesh is only fused over each individual
+<li><strong>fuse</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a><em>, </em><em>optional</em>) – If True (default), the resulting Mesh is completely fused.
+If False, the Mesh is only fused over each individual
 element of the original Mesh.</li>
 </ul>
-<p>Returns a Mesh where each element is replaced by a number of
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>Mesh</em> – A Mesh where each element is replaced by a number of
 smaller elements of the same type.</p>
-<div class="last admonition note">
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
 <p class="first admonition-title">Note</p>
 <p class="last">This is currently only implemented for Meshes of type ‘tri3’
 and ‘quad4’ and ‘hex8’ and for the derived class ‘TriSurface’.</p>
-</div>
 </div>
 </dd></dl>
 
@@ -2016,7 +2216,7 @@ or faces, as specified in level.</p>
 <li><strong>startat</strong> (int or <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, int.) – The starting element number(s).</li>
 <li><strong>level</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Specifies how elements can be reached: via node (0), edge (1)
 or face (2).</li>
-<li><strong>mask</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, bool or int.) – Flags the elements that are considered walkable. It is an int array
+<li><strong>mask</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, bool or int) – Flags the elements that are considered walkable. It is an int array
 with the walkable element numbers, or a bool array flagging the
 these elements with a value True.</li>
 </ul>
@@ -2030,12 +2230,13 @@ these elements with a value True.</li>
 <dt id="mesh.Mesh.connect">
 <code class="descname">connect</code><span class="sig-paren">(</span><em>coordslist</em>, <em>div=1</em>, <em>degree=1</em>, <em>loop=False</em>, <em>eltype=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.connect"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.connect" title="Permalink to this definition">¶</a></dt>
 <dd><p>Connect a sequence of topologically congruent Meshes into a hypermesh.</p>
-<p>Parameters:</p>
-<ul>
-<li><p class="first"><cite>coordslist</cite>: either a list of Coords objects, or a list of
-Mesh objects or a single Mesh object.</p>
-<p>If Mesh objects are given, they should (all) have the same element
-type as <cite>self</cite>. Their connectivity tables will not be used though.
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>coordslist</strong> (<em>list of Coords | list of Mesh | Mesh</em>) – <p>If Mesh objects are given, they should (all) have the same element
+type as <cite>self</cite>. Their connectivity tables will not be used.
 They will only serve to construct a list of Coords objects by
 taking the <cite>coords</cite> attribute of each of the Meshes. If only a single
 Mesh was specified, <cite>self.coords</cite> will be added as the first Coords
@@ -2046,58 +2247,63 @@ shape as <cite>self.coords</cite>. The number of Coords items in the list should
 be a multiple of <cite>degree</cite>, plus 1.</p>
 <p>Each of the Coords in the final coordslist is combined with the
 connectivity table, element type and property numbers of <cite>self</cite> to
-produce a list of toplogically congruent meshes.
+produce a list of toplogically congruent Meshes.
 The return value is the hypermesh obtained by connecting
-each consecutive slice of (degree+1) of these meshes. The hypermesh
-has a dimensionality that is one higher than the original Mesh (i.e.
-points become lines, lines become surfaces, surfaces become volumes).
-The resulting elements will be of the given <cite>degree</cite> in the
-direction of the connection.</p>
-<p>Notice that unless a single Mesh was specified as coordslist, the
-coords of <cite>self</cite> are not used. In many cases however <cite>self</cite> or
-<cite>self.coords</cite> will be one of the items in the specified <cite>coordslist</cite>.</p>
+each consecutive slice of (degree+1) of these Meshes.</p>
+<p>Note that unless a single Mesh was specified as <cite>coordslist</cite>
+parameter, the coords of <cite>self</cite> are not used. In many cases
+however <cite>self</cite> or <cite>self.coords</cite> will be one of the items in
+the specified <cite>coordslist</cite>.</p>
 </li>
-<li><p class="first"><cite>degree</cite>: degree of the connection. Currently only degree 1 and 2
-are supported.</p>
+<li><strong>degree</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – <p>The degree of the connection. Currently only degree 1 and 2
+are supported:</p>
 <ul>
-<li><p class="first">If degree is 1, every Coords from the <cite>coordslist</cite>
+<li>If degree is 1, every Coords from the <cite>coordslist</cite>
 is connected with hyperelements of a linear degree in the
-connection direction.</p>
-</li>
-<li><p class="first">If degree is 2, quadratic hyperelements are
+connection direction.</li>
+<li>If degree is 2, quadratic hyperelements are
 created from one Coords item and the next two in the list.
 Note that all Coords items should contain the same number of nodes,
 even for higher order elements where the intermediate planes
-contain less nodes.</p>
-<p>Currently, degree=2 is not allowed when <cite>coordslist</cite> is specified
+contain less nodes.<p>Currently, degree=2 is not allowed when <cite>coordslist</cite> is specified
 as a single Mesh.</p>
 </li>
 </ul>
 </li>
-<li><p class="first"><cite>loop</cite>: if True, the connections with loop around the list and
+<li><strong>loop</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, the connections with loop around the list and
 connect back to the first. This is accomplished by adding the first
-Coords item back at the end of the list.</p>
-</li>
-<li><p class="first"><cite>div</cite>: This should only be used for degree==1.</p>
+Coords item back at the end of the list.</li>
+<li><strong>div</strong> (<a class="reference internal" href="../glossary.html#term-seed"><span class="xref std std-term">seed</span></a>) – <p>This parameter can only be used for degree==1.</p>
 <p>With this parameter the generated connections can be further
-subdivided along the connection direction. <cite>div</cite> is either a
-single input for <a class="reference internal" href="arraytools.html#arraytools.smartSeed" title="arraytools.smartSeed"><code class="xref py py-func docutils literal notranslate"><span class="pre">smartSeed()</span></code></a>,
-or a list thereof.
+subdivided along the connection direction. <cite>div</cite> can be any of the
+values accepted by <a class="reference internal" href="arraytools.html#arraytools.smartSeed" title="arraytools.smartSeed"><code class="xref py py-func docutils literal notranslate"><span class="pre">smartSeed()</span></code></a>, or a list thereof.
 In the latter case, the length of the list should be one less
 than the length of the <cite>coordslist</cite>. Each pair of consecutive
 items from the coordinate list will be connected using the
 seeds generated by the corresponding value from <cite>div</cite>, passed to
-<a class="reference internal" href="arraytools.html#arraytools.smartSeed" title="arraytools.smartSeed"><code class="xref py py-func docutils literal notranslate"><span class="pre">smartSeed()</span></code></a>.
-Notice that if seed
-values are specified directly as a list of floats, the list
+<a class="reference internal" href="arraytools.html#arraytools.smartSeed" title="arraytools.smartSeed"><code class="xref py py-func docutils literal notranslate"><span class="pre">smartSeed()</span></code></a>.</p>
+<p>If seed values are specified directly as a list of floats, the list
 should start with a value 0.0 and end with 1.0.</p>
 </li>
-<li><p class="first"><cite>eltype</cite>: the element type of the constructed hypermesh. Normally,
+<li><strong>eltype</strong> (str or <code class="xref py py-class docutils literal notranslate"><span class="pre">ElementType</span></code>, optional) – The element type of the constructed hypermesh. Normally,
 this is set automatically from the base element type and the
 connection degree. If a different element type is specified,
-a final conversion to the requested element type is attempted.</p>
-</li>
+a final conversion to the requested element type is attempted
+(using <a class="reference internal" href="#mesh.Mesh.convert" title="mesh.Mesh.convert"><code class="xref py py-meth docutils literal notranslate"><span class="pre">convert()</span></code></a>).</li>
 </ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>Mesh</em> – The hypermesh obtained by connecting each consecutive slice of
+(degree+1) of the Meshes created as explained above under the
+parameters. The hypermesh has a dimensionality that is one higher
+than the original Mesh (i.e. points become lines, lines become
+surfaces, surfaces become volumes).
+The resulting elements are of the given <cite>degree</cite> in the
+direction of the connection.</p>
+</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="method">
@@ -2127,6 +2333,13 @@ by <code class="docutils literal notranslate"><span class="pre">smartSeed(div)</
 </tr>
 </tbody>
 </table>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><a class="reference internal" href="#mesh.Mesh.sweep" title="mesh.Mesh.sweep"><code class="xref py py-meth docutils literal notranslate"><span class="pre">sweep()</span></code></a></dt>
+<dd>extrusion along a general path</dd>
+</dl>
+</div>
 <p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">M</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">Formex</span><span class="p">(</span><span class="n">origin</span><span class="p">()))</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">M</span><span class="p">)</span>
@@ -2142,70 +2355,143 @@ by <code class="docutils literal notranslate"><span class="pre">smartSeed(div)</
 <dt id="mesh.Mesh.revolve">
 <code class="descname">revolve</code><span class="sig-paren">(</span><em>n</em>, <em>axis=0</em>, <em>angle=360.0</em>, <em>around=None</em>, <em>loop=False</em>, <em>eltype=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.revolve"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.revolve" title="Permalink to this definition">¶</a></dt>
 <dd><p>Revolve a Mesh around an axis.</p>
-<p>Returns a new Mesh obtained by revolving the given Mesh
+<p>Revolving a Mesh extrudes the Mesh along a circular path.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Number of circumferential steps</li>
+<li><strong>axis</strong> (int (0,1,2) or float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – The direction of the rotation axis:
+either one of 0,1,2 for a global axis, or a vector with
+3 components for a general direction.</li>
+<li><strong>angle</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – The total angle (in degrees) of the revolve operation.</li>
+<li><strong>around</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – If provided, it specifies a point on the rotation axis. If not,
+the rotation axis goes through the origin of the global axes.</li>
+<li><strong>loop</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, the end of the revolution will be connected back to the
+start.</li>
+<li><strong>eltype</strong> (str of <code class="xref py py-class docutils literal notranslate"><span class="pre">ElementType</span></code>, optional.) – The final element type. If specified, and it does not match the
+natural extruded element type, a final conversion to this target
+type will be attempted.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>Mesh</em> – A Mesh obtained by revolving the given Mesh
 over an angle around an axis in n steps, while extruding
 the mesh from one step to the next.
 This extrudes points into lines, lines into surfaces and surfaces
 into volumes.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><a class="reference internal" href="#mesh.Mesh.sweep" title="mesh.Mesh.sweep"><code class="xref py py-meth docutils literal notranslate"><span class="pre">sweep()</span></code></a></dt>
+<dd>extrusion along a general path</dd>
+</dl>
+</div>
 </dd></dl>
 
 <dl class="method">
 <dt id="mesh.Mesh.sweep">
 <code class="descname">sweep</code><span class="sig-paren">(</span><em>path</em>, <em>eltype=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.sweep"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.sweep" title="Permalink to this definition">¶</a></dt>
-<dd><p>Sweep a mesh along a path, creating an extrusion</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>path</cite>: Curve object. The path over which to sweep the Mesh.</li>
-<li><cite>eltype</cite>: string. Name of the element type on the
-returned Meshes.</li>
-<li><cite>**kargs</cite>: keyword arguments that are passed to
-<code class="xref py py-meth docutils literal notranslate"><span class="pre">curve.Curve.sweep2()</span></code>, with the same meaning.
+<dd><p>Sweep a mesh along a path, creating an extrusion.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>path</strong> (<em>Curve object. The path over which to sweep the Mesh.</em>) – </li>
+<li><strong>eltype</strong> (<em>-</em>) – returned Meshes.</li>
+<li><strong>**kargs</strong> (<em>-</em>) – <code class="xref py py-meth docutils literal notranslate"><span class="pre">curve.Curve.sweep2()</span></code>, with the same meaning.
 Usually, you will need to at least set the <cite>normal</cite> parameter.</li>
+<li><strong>a Mesh obtained by sweeping the given Mesh over a path.</strong> (<em>Returns</em>) – </li>
+<li><strong>returned Mesh has double plexitude of the original.</strong> (<em>The</em>) – </li>
+<li><strong>path is a closed Curve connect back to the first.</strong> (<em>If</em>) – </li>
+<li><strong>operation is similar to the extrude</strong><strong>(</strong><strong>) </strong><strong>method</strong><strong>, </strong><strong>but the path</strong> (<em>This</em>) – </li>
+<li><strong>be any 3D curve.</strong> (<em>can</em>) – </li>
 </ul>
-<p>Returns a Mesh obtained by sweeping the given Mesh over a path.
-The returned Mesh has double plexitude of the original.
-If <cite>path</cite> is a closed Curve connect back to the first.</p>
-<p>This operation is similar to the extrude() method, but the path
-can be any 3D curve.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><a class="reference internal" href="#mesh.Mesh.extrude" title="mesh.Mesh.extrude"><code class="xref py py-meth docutils literal notranslate"><span class="pre">extrude()</span></code></a></dt>
+<dd>extrusion along a straight path</dd>
+<dt><a class="reference internal" href="#mesh.Mesh.revolve" title="mesh.Mesh.revolve"><code class="xref py py-meth docutils literal notranslate"><span class="pre">revolve()</span></code></a></dt>
+<dd>extrusion along a circular path</dd>
+<dt><a class="reference internal" href="#mesh.Mesh.connect" title="mesh.Mesh.connect"><code class="xref py py-meth docutils literal notranslate"><span class="pre">connect()</span></code></a></dt>
+<dd>general connection of Meshes into a hypermesh</dd>
+</dl>
+</div>
 </dd></dl>
 
 <dl class="method">
 <dt id="mesh.Mesh.smooth">
 <code class="descname">smooth</code><span class="sig-paren">(</span><em>iterations=1</em>, <em>lamb=0.5</em>, <em>k=0.1</em>, <em>edg=True</em>, <em>exclnod=[]</em>, <em>exclelem=[]</em>, <em>weight=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.smooth"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.smooth" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return a smoothed mesh.</p>
-<p>Smoothing algorithm based on lowpass filters.</p>
-<p>If edg is True, the algorithm tries to smooth the
-outer border of the mesh seperately to reduce mesh shrinkage.</p>
-<p>Higher values of k can reduce shrinkage even more
-(up to a point where the mesh expands),
-but will result in less smoothing per iteration.</p>
-<ul class="simple">
-<li><cite>exclnod</cite>: It contains a list of node indices to exclude from the smoothing.
-If exclnod is ‘border’, all nodes on the border of the mesh will
+<dd><p>Smooth a Mesh.</p>
+<p>Smoothing tries to reduce sudden changes in geometry.
+The algorithm is based on a lowpass filter. The more iterations
+through the filter, the smoother the result, at the cost of
+increasing shrinkage.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>iterations</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – The number of iterations of the smoothing algorithm to perform.</li>
+<li><strong>lamb</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Lambda value for the lowpass filter.</li>
+<li><strong>k</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – k-value for the lowpass filter.
+Values of k higher than the default can reduce shrinkage
+(up to a point where the mesh expands again), but will result
+in less smoothing per iteration.</li>
+<li><strong>edg</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, the algorithm tries to smooth the outer border of the
+mesh seperately to reduce mesh shrinkage.</li>
+<li><strong>exclnod</strong> (<em>list of int | 'border' | 'inner'</em>) – A list of node indices to exclude from the smoothing and thus
+retaining their position.
+If set to ‘border’, all nodes on the border of the mesh will
 be unchanged, and the smoothing will only act inside.
-If exclnod is ‘inner’, only the nodes on the border of the mesh will
+If set to ‘inner’, only the nodes on the border of the mesh will
 take part to the smoothing.</li>
-<li><cite>exclelem</cite>: It contains a list of elements to exclude from the smoothing.
-The nodes of these elements will not take part to the smoothing.
-If exclnod and exclelem are used at the same time the union of them
-will be exluded from smoothing.</li>
+<li><strong>exclelem</strong> (<em>list of int</em>) – A list of elements to exclude from the smoothing.
+The nodes of these elements will not take part to the smoothing.</li>
+<li><strong>weight</strong> (<em>'inversedistance' | 'distance'</em>) – Specifies the weight of the adjacent points depending on their
+to their distance to the point. If not provided, all points have
+weight 1.</li>
 </ul>
-<dl class="docutils">
-<dt>-<cite>weight</cite> <span class="classifier-delimiter">:</span> <span class="classifier">it is a string  that can assume 2 values <cite>inversedistance</cite> and</span></dt>
-<dd><cite>distance</cite>. It allows to specify the weight of the adjancent points according
-to their distance to the point</dd>
-</dl>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Notes</p>
+<p>If both <cite>exclnod</cite> and <cite>exclelem</cite> are used the union of all specified
+nodes will be exluded from smoothing.</p>
 </dd></dl>
 
 <dl class="classmethod">
 <dt id="mesh.Mesh.concatenate">
 <em class="property">classmethod </em><code class="descname">concatenate</code><span class="sig-paren">(</span><em>meshes</em>, <em>fuse=True</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.concatenate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.concatenate" title="Permalink to this definition">¶</a></dt>
-<dd><p>Concatenate a list of meshes of the same plexitude and eltype</p>
-<p>All Meshes in the list should have the same plexitude.
-Meshes with plexitude are ignored though, to allow empty
-Meshes to be added in.</p>
-<p>Merging of the nodes can be tuned by specifying extra arguments
-that will be passed to <code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords:fuse()</span></code>.</p>
+<dd><p>Concatenate a list of meshes of the same plexitude and eltype.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>meshes</strong> (<em>list of Mesh</em>) – A list of Meshes all having the same plexitude.
+Meshes without plexitude are silently ignored: this allow empty
+Meshes to be appear in the list.</li>
+<li><strong>fuse</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, the resulting concatenation will be fused.</li>
+<li><strong>*kargs</strong> – Optional extra parameters for the <a class="reference internal" href="#mesh.Mesh.fuse" title="mesh.Mesh.fuse"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fuse()</span></code></a> operation.</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Notes</p>
 <p>If any of the meshes has property numbers, the resulting mesh will
 inherit the properties. In that case, any meshes without properties
 will be assigned property 0.
@@ -2220,29 +2506,106 @@ If all meshes are without properties, so will be the result.</p>
 <dt id="mesh.Mesh.test">
 <code class="descname">test</code><span class="sig-paren">(</span><em>nodes='all'</em>, <em>dir=0</em>, <em>min=None</em>, <em>max=None</em>, <em>atol=0.0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.test"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.test" title="Permalink to this definition">¶</a></dt>
 <dd><p>Flag elements having nodal coordinates between min and max.</p>
-<p>This function is very convenient in clipping a Mesh in a specified
-direction. It returns a 1D integer array flagging (with a value 1 or
-True) the elements having nodal coordinates in the required range.
-Use where(result) to get a list of element numbers passing the test.
-Or directly use clip() or cclip() to create the clipped Mesh</p>
-<p>The test plane can be defined in two ways, depending on the value of dir.
-If dir == 0, 1 or 2, it specifies a global axis and min and max are
-the minimum and maximum values for the coordinates along that axis.
-Default is the 0 (or x) direction.</p>
-<p>Else, dir should be compaitble with a (3,) shaped array and specifies
-the direction of the normal on the planes. In this case, min and max
-are points and should also evaluate to (3,) shaped arrays.</p>
-<p>nodes specifies which nodes are taken into account in the comparisons.
-It should be one of the following:</p>
-<ul class="simple">
-<li>a single (integer) point number (&lt; the number of points in the Formex)</li>
-<li>a list of point numbers</li>
-<li>one of the special strings: ‘all’, ‘any’, ‘none’</li>
+<p>This is comparable with <a class="reference internal" href="coords.html#coords.Coords.test" title="coords.Coords.test"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.test()</span></code></a> but operates
+at the Mesh element level. It tests the position of one or more
+nodes of the elements of the <a class="reference internal" href="#mesh.Mesh" title="mesh.Mesh"><code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code></a> with respect to
+one or two parallel planes. This is very useful in clipping
+a mesh in a specified direction. In most cases the clipping
+direction is one of the global coordinate axes, but a general
+direction may be used as well.</p>
+<p>Testing along global axis directions is highly efficient. It tests
+whether the corresponding coordinate is above or equal to the <cite>min</cite>
+value and/or below or equal to the <cite>max</cite> value. Testing in a general
+direction tests whether the distance to the <cite>min</cite> plane is positive
+or zero and/or the distance to the <cite>max</cite> plane is negative or zero.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>nodes</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em>, </em><em>list of ints</em><em> or </em><em>string</em>) – <p>Specifies which points of the elements are taken into account
+in the tests. It should be one of the following:</p>
+<ul>
+<li>a single node index (smaller than self.nplex()),</li>
+<li>a list of node indices (all smaller than self.nplex()),</li>
+<li>one of the special strings: ‘all’, ‘any’, ‘none’.</li>
 </ul>
-<p>The default (‘all’) will flag all the elements that have all their
+<p>The default (‘all’) will flag the elements that have all their
 nodes between the planes x=min and x=max, i.e. the elements that
-fall completely between these planes. One of the two clipping planes
-may be left unspecified.</p>
+fall completely between these planes.</p>
+</li>
+<li><strong>dir</strong> (a single int or a float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – The direction in which to measure distances. If an int, it is
+one of the global axes (0,1,2). Else it is a vector with 3
+components. The default direction is the global x-axis.</li>
+<li><strong>min</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a><em> or </em><em>point-like</em><em>, </em><em>optional</em>) – Position of the minimal clipping plane.
+If <cite>dir</cite> is an int, this is a single float giving the coordinate
+along the specified global axis. If <cite>dir</cite> is a vector, this must
+be a point and the minimal clipping plane is defined by this point
+and the normal vector <cite>dir</cite>. If not provided, there is no clipping
+at the minimal side.</li>
+<li><strong>max</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a><em> or </em><em>point-like.</em>) – Position of the maximal clipping plane.
+If <cite>dir</cite> is an int, this is a single float giving the coordinate
+along the specified global axis. If <cite>dir</cite> is a vector, this must
+be a point and the maximal clipping plane is defined by this point
+and the normal vector <cite>dir</cite>. If not provided, there is no clipping
+at the maximal side.</li>
+<li><strong>atol</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Tolerance value added to the tests to account for accuracy
+and rounding errors.
+A <cite>min</cite> test will be ok if the point’s distance from the
+<cite>min</cite> clipping plane is <cite>&gt; -atol</cite> and/or the distance from the
+<cite>max</cite> clipping plane is <cite>&lt; atol</cite>. Thus a positive atol widens the
+clipping planes.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first"><em>1-dim bool array</em> – Array with length <code class="docutils literal notranslate"><span class="pre">self.nelems()</span></code> flagging the elements that
+pass the test(s). The return value can directly be used as an
+index in <code class="xref py py-meth docutils literal notranslate"><span class="pre">select()</span></code> or <cite>cselect</cite> to obtain a <a class="reference internal" href="#mesh.Mesh" title="mesh.Mesh"><code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code></a>
+with the elements satisfying the test or not. Or you can use
+<code class="docutils literal notranslate"><span class="pre">where(result)[0]</span></code> to get the indices of the elements passing
+the test.</p>
+</td>
+</tr>
+<tr class="field-odd field"><th class="field-name">Raises:</th><td class="field-body"><p class="first last"><em>ValueError: At least one of min or max have to be specified</em> – If neither <cite>min</cite> nor <cite>max</cite> are provided.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><a class="reference internal" href="coords.html#coords.Coords.test" title="coords.Coords.test"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.test()</span></code></a></dt>
+<dd>testing individual points</dd>
+<dt><code class="xref py py-meth docutils literal notranslate"><span class="pre">select()</span></code></dt>
+<dd>return only the selected elements</dd>
+<dt><code class="xref py py-meth docutils literal notranslate"><span class="pre">cselect()</span></code></dt>
+<dd>return all but the selected elements</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">M</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;tri3&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">subdivide</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">M</span><span class="o">.</span><span class="n">coords</span>
+<span class="go">Coords([[ 0. ,  0. ,  0. ],</span>
+<span class="go">        [ 0.5,  0. ,  0. ],</span>
+<span class="go">        [ 1. ,  0. ,  0. ],</span>
+<span class="go">        [ 0. ,  0.5,  0. ],</span>
+<span class="go">        [ 0.5,  0.5,  0. ],</span>
+<span class="go">        [ 0. ,  1. ,  0. ]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">M</span><span class="o">.</span><span class="n">elems</span>
+<span class="go">Elems([[0, 1, 3],</span>
+<span class="go">       [1, 2, 4],</span>
+<span class="go">       [3, 4, 5],</span>
+<span class="go">       [1, 4, 3]], eltype=Tri3)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">M</span><span class="o">.</span><span class="n">test</span><span class="p">(</span><span class="nb">min</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span><span class="nb">max</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="go">array([ True, False,  True,  True])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">M</span><span class="o">.</span><span class="n">test</span><span class="p">(</span><span class="n">nodes</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="nb">min</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span><span class="nb">max</span><span class="o">=</span><span class="mf">0.2</span><span class="p">)</span>
+<span class="go">array([ True, False,  True, False])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">M</span><span class="o">.</span><span class="n">test</span><span class="p">(</span><span class="nb">dir</span><span class="o">=</span><span class="p">[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],</span><span class="nb">min</span><span class="o">=</span><span class="p">[</span><span class="mf">0.25</span><span class="p">,</span><span class="mf">0.25</span><span class="p">,</span><span class="mf">0.</span><span class="p">],</span><span class="n">atol</span><span class="o">=</span><span class="mf">0.01</span><span class="p">)</span>
+<span class="go">array([False,  True,  True,  True])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">M</span><span class="o">.</span><span class="n">test</span><span class="p">(</span><span class="n">nodes</span><span class="o">=</span><span class="s1">&#39;any&#39;</span><span class="p">,</span><span class="nb">dir</span><span class="o">=</span><span class="p">[</span><span class="mf">1.</span><span class="p">,</span><span class="o">-</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],</span><span class="nb">min</span><span class="o">=</span><span class="p">[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">])</span>
+<span class="go">array([ True,  True, False,  True])</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="method">
@@ -2379,49 +2742,94 @@ elements can be computed.</p>
 <dl class="function">
 <dt id="mesh.mergeNodes">
 <code class="descclassname">mesh.</code><code class="descname">mergeNodes</code><span class="sig-paren">(</span><em>nodes</em>, <em>fuse=True</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#mergeNodes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.mergeNodes" title="Permalink to this definition">¶</a></dt>
-<dd><p>Merge all the nodes of a list of node sets.</p>
-<p>Merging the nodes creates a single Coords object containing all nodes,
-and the indices to find the points of the original node sets in the
+<dd><p>Merge a list of Coords into a single one.</p>
+<p>Merging the Coords creates a single Coords object containing all points,
+and the indices to find the points of the original Coords in the
 merged set.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>nodes</cite>: a list of Coords objects, all having the same shape, except
-possibly for their first dimension</li>
-<li><cite>fuse</cite>: if True (default), coincident (or very close) points will
-be fused to a single point</li>
-<li><cite>**kargs</cite>: keyword arguments that are passed to the fuse operation</li>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>nodes</strong> (<em>list of Coords</em>) – A list of Coords objects, all having the same shape, except
+possibly for their first dimension.</li>
+<li><strong>fuse</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a><em>, </em><em>optional</em>) – If True (default), coincident (or very close) points are fused
+into a single point. If False, a simple concatenation will result.</li>
+<li><strong>**kargs</strong> – Keyword arguments that are passed to the fuse operation.</li>
 </ul>
-<p>Returns:</p>
-<ul class="simple">
-<li>a Coords with the coordinates of all (unique) nodes,</li>
-<li>a list of indices translating the old node numbers to the new. These
-numbers refer to the serialized Coords.</li>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><ul class="simple">
+<li><strong>coords</strong> (<em>Coords</em>) – A single Coords with the coordinates of all (unique) points.</li>
+<li><strong>index</strong> (<em>list of int arrays</em>) – A list of indices giving for each Coords in the input list the position
+of its nodes in the merged output Coords.</li>
 </ul>
-<p>The merging operation can be tuned by specifying extra arguments
-that will be passed to <a class="reference internal" href="coords.html#coords.Coords.fuse" title="coords.Coords.fuse"><code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords.fuse()</span></code></a>.</p>
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">M1</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;quad4&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">M1</span><span class="o">.</span><span class="n">coords</span>
+<span class="go">Coords([[ 0.,  0.,  0.],</span>
+<span class="go">        [ 1.,  0.,  0.],</span>
+<span class="go">        [ 1.,  1.,  0.],</span>
+<span class="go">        [ 0.,  1.,  0.]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">M2</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;tri3&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">rot</span><span class="p">(</span><span class="mi">90</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">M2</span><span class="o">.</span><span class="n">coords</span>
+<span class="go">Coords([[ 0.,  0.,  0.],</span>
+<span class="go">        [ 0.,  1.,  0.],</span>
+<span class="go">        [-1.,  0.,  0.]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">coords</span><span class="p">,</span> <span class="n">index</span> <span class="o">=</span> <span class="n">mergeNodes</span><span class="p">([</span><span class="n">M1</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span> <span class="n">M2</span><span class="o">.</span><span class="n">coords</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">coords</span><span class="p">)</span>
+<span class="go">[[-1.  0.  0.]</span>
+<span class="go"> [ 0.  0.  0.]</span>
+<span class="go"> [ 0.  1.  0.]</span>
+<span class="go"> [ 1.  0.  0.]</span>
+<span class="go"> [ 1.  1.  0.]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">index</span><span class="p">)</span>
+<span class="go">[array([1, 3, 4, 2]), array([1, 2, 0])]</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="function">
 <dt id="mesh.mergeMeshes">
 <code class="descclassname">mesh.</code><code class="descname">mergeMeshes</code><span class="sig-paren">(</span><em>meshes</em>, <em>fuse=True</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#mergeMeshes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.mergeMeshes" title="Permalink to this definition">¶</a></dt>
-<dd><p>Merge all the nodes of a list of Meshes.</p>
-<p>Each item in meshes is a Mesh instance.
-The return value is a tuple with:</p>
-<ul class="simple">
-<li>the coordinates of all unique nodes,</li>
-<li>a list of elems corresponding to the input list,
-but with numbers referring to the new coordinates.</li>
+<dd><p>Merge a list of Meshes to a single list of nodes.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>meshes</strong> (<em>list of Mesh instances</em>) – The Meshes to be merged.</li>
+<li><strong>fuse</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True (default), coinciding nodes will be fused to single nodes.
+If set False, all original nodes are retained, only renumbered.</li>
+<li><strong>**kargs</strong> (other parameters to pass to the <a class="reference internal" href="#mesh.mergeNodes" title="mesh.mergeNodes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">mergeNodes()</span></code></a> method.) – </li>
 </ul>
-<p>The merging operation can be tuned by specifying extra arguments
-that will be passed to <code class="xref py py-meth docutils literal notranslate"><span class="pre">coords.Coords:fuse()</span></code>.
-Setting fuse=False will merely concatenate all the mesh.coords, but
-not fuse them.</p>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><ul class="simple">
+<li><strong>coords</strong> (<em>Coords</em>) – The single list of nodal coordinates obtained from merging the Meshes.</li>
+<li><strong>elems</strong> (<em>list of Elems</em>) – A list of Elems instances corresponding to those of the input Meshes,
+but with numbers referring to the new (single) coords array.</li>
+</ul>
+</p>
+</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="function">
 <dt id="mesh.line2_wts">
 <code class="descclassname">mesh.</code><code class="descname">line2_wts</code><span class="sig-paren">(</span><em>seed0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#line2_wts"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.line2_wts" title="Permalink to this definition">¶</a></dt>
-<dd><p>Create weights for line2 subdivision.</p>
+<dd><p>Weights for line2 subdivision.</p>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">This is a helper function for the <code class="xref py py-meth docutils literal notranslate"><span class="pre">subdivide()</span></code> method.</p>
+</div>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
 <col class="field-body" />
@@ -2443,163 +2851,261 @@ If an int, the subdivisions will be equally spaced between 0 and 1</td>
 </dd></dl>
 
 <dl class="function">
+<dt id="mesh.line2_els">
+<code class="descclassname">mesh.</code><code class="descname">line2_els</code><span class="sig-paren">(</span><em>nx</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#line2_els"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.line2_els" title="Permalink to this definition">¶</a></dt>
+<dd><p>Connectivity table for line2 subdivision.</p>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">This is a helper function for the <code class="xref py py-meth docutils literal notranslate"><span class="pre">subdivide()</span></code> method.</p>
+</div>
+</dd></dl>
+
+<dl class="function">
+<dt id="mesh.tri3_wts">
+<code class="descclassname">mesh.</code><code class="descname">tri3_wts</code><span class="sig-paren">(</span><em>ndiv</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#tri3_wts"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.tri3_wts" title="Permalink to this definition">¶</a></dt>
+<dd><p>Weights for tri3 subdivision.</p>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">This is a helper function for the <code class="xref py py-meth docutils literal notranslate"><span class="pre">subdivide()</span></code> method.</p>
+</div>
+</dd></dl>
+
+<dl class="function">
+<dt id="mesh.tri3_els">
+<code class="descclassname">mesh.</code><code class="descname">tri3_els</code><span class="sig-paren">(</span><em>ndiv</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#tri3_els"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.tri3_els" title="Permalink to this definition">¶</a></dt>
+<dd><p>Connectivity table for tri3 subdivision.</p>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">This is a helper function for the <code class="xref py py-meth docutils literal notranslate"><span class="pre">subdivide()</span></code> method.</p>
+</div>
+</dd></dl>
+
+<dl class="function">
 <dt id="mesh.quad4_wts">
 <code class="descclassname">mesh.</code><code class="descname">quad4_wts</code><span class="sig-paren">(</span><em>seed0</em>, <em>seed1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#quad4_wts"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.quad4_wts" title="Permalink to this definition">¶</a></dt>
-<dd><p>Create weights for quad4 subdivision.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li>‘seed0’ : int or list of floats . It specifies divisions along the
-first parametric direction of the element</li>
-<li>‘seed1’ : int or list of floats . It specifies divisions along
-the second parametric direction of the element</li>
+<dd><p>Weights for quad4 subdivision.</p>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">This is a helper function for the <code class="xref py py-meth docutils literal notranslate"><span class="pre">subdivide()</span></code> method.</p>
+</div>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>seed0</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> or </em><em>list of floats</em>) – Subdivisions along the first parametric direction of the element.
+If an int, the subdivisions are equally spaced between  0 and 1.</li>
+<li><strong>seed1</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> or </em><em>list of floats</em>) – Subdivisions along the second parametric direction of the element.
+If an int, the subdivisions are equally spaced between  0 and 1.</li>
+<li><strong>is equivalent with ~arraytools.gridpoints</strong><strong>(</strong><strong>seed0</strong><strong>, </strong><strong>seed1</strong><strong>)</strong><strong></strong> (<em>This</em>) – </li>
 </ul>
-<p>If these parameters are integer values the divisions will be equally
-spaced between  0 and 1</p>
-<p>This is equivalent with <cite>~arraytools.gridpoints(seed0, seed1)</cite>.</p>
+</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="function">
 <dt id="mesh.quad4_els">
 <code class="descclassname">mesh.</code><code class="descname">quad4_els</code><span class="sig-paren">(</span><em>nx</em>, <em>ny</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#quad4_els"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.quad4_els" title="Permalink to this definition">¶</a></dt>
-<dd><p>Quad4 element connectivity for a regular stack of nx,ny elements.</p>
-<p>The node numbers vary first in the x, then in the y direction.</p>
+<dd><p>Connectivity table for quad4 subdivision.</p>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p>This is a helper function for the <code class="xref py py-meth docutils literal notranslate"><span class="pre">subdivide()</span></code> method.</p>
+<p class="last">The node numbers vary first in the x, then in the y direction.</p>
+</div>
 </dd></dl>
 
 <dl class="function">
-<dt id="mesh.quad9_wts">
-<code class="descclassname">mesh.</code><code class="descname">quad9_wts</code><span class="sig-paren">(</span><em>seed0</em>, <em>seed1</em><span class="sig-paren">)</span><a class="headerlink" href="#mesh.quad9_wts" title="Permalink to this definition">¶</a></dt>
-<dd><p>Create weights for quad4 subdivision.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li>‘seed0’ : int or list of floats . It specifies divisions along the
-first parametric direction of the element</li>
-<li>‘seed1’ : int or list of floats . It specifies divisions along
-the second parametric direction of the element</li>
+<dt id="mesh.hex8_wts">
+<code class="descclassname">mesh.</code><code class="descname">hex8_wts</code><span class="sig-paren">(</span><em>seed0</em>, <em>seed1</em>, <em>seed2</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#hex8_wts"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.hex8_wts" title="Permalink to this definition">¶</a></dt>
+<dd><p>Weights for hex8 subdivision.</p>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">This is a helper function for the <code class="xref py py-meth docutils literal notranslate"><span class="pre">subdivide()</span></code> method.</p>
+</div>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>seed0</strong> (<a class="reference internal" href="../glossary.html#term-seed"><span class="xref std std-term">seed</span></a>) – Seed for the elements along the parametric direction 0.</li>
+<li><strong>seed1</strong> (<a class="reference internal" href="../glossary.html#term-seed"><span class="xref std std-term">seed</span></a>) – Seed for the elements along the parametric direction 1.</li>
+<li><strong>seed2</strong> (<a class="reference internal" href="../glossary.html#term-seed"><span class="xref std std-term">seed</span></a>) – Seed for the elements along the parametric direction 2.</li>
 </ul>
-<p>If these parameters are integer values the divisions will be equally
-spaced between  0 and 1</p>
-<p>This is equivalent with <cite>~arraytools.gridpoints(seed0, seed1)</cite>.</p>
+</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="function">
-<dt id="mesh.quad9_els">
-<code class="descclassname">mesh.</code><code class="descname">quad9_els</code><span class="sig-paren">(</span><em>nx</em>, <em>ny</em><span class="sig-paren">)</span><a class="headerlink" href="#mesh.quad9_els" title="Permalink to this definition">¶</a></dt>
-<dd><p>Quad4 element connectivity for a regular stack of nx,ny elements.</p>
-<p>The node numbers vary first in the x, then in the y direction.</p>
+<dt id="mesh.hex8_els">
+<code class="descclassname">mesh.</code><code class="descname">hex8_els</code><span class="sig-paren">(</span><em>nx</em>, <em>ny</em>, <em>nz</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#hex8_els"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.hex8_els" title="Permalink to this definition">¶</a></dt>
+<dd><p>Connectivity table for hex8 subdivision.</p>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">This is a helper function for the <code class="xref py py-meth docutils literal notranslate"><span class="pre">subdivide()</span></code> method.</p>
+</div>
 </dd></dl>
 
 <dl class="function">
 <dt id="mesh.quadgrid">
 <code class="descclassname">mesh.</code><code class="descname">quadgrid</code><span class="sig-paren">(</span><em>seed0</em>, <em>seed1</em>, <em>roll=0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#quadgrid"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.quadgrid" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create a quadrilateral mesh of unit size with the specified seeds.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>seed0</cite>,`seed1`: seeds for the elements along the parametric directions
-0 and 1. Each can be one of the following:<ul>
-<li>an integer number, specifying the number of equally sized elements
-along that direction,</li>
-<li>a tuple (n,) or (n,e0) or (n,e0,e1), to be used as parameters in the
-<code class="xref py py-func docutils literal notranslate"><span class="pre">mesh.seed()</span></code> function,</li>
-<li>a list of monotonously increasing float values in the range 0.0 to 1.0,
-specifying the relative positions of the nodes. Normally, the first and
-last values of the seeds are 0. and 1., leading to a unit square grid.</li>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>seed0</strong> (<a class="reference internal" href="../glossary.html#term-seed"><span class="xref std std-term">seed</span></a>) – Seed for the elements along the parametric direction 0.</li>
+<li><strong>seed1</strong> (<a class="reference internal" href="../glossary.html#term-seed"><span class="xref std std-term">seed</span></a>) – Seed for the elements along the parametric direction 1.</li>
+<li><strong>roll</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em>, </em><em>optional</em>) – If provided, the set of axis direction are rolled this number of
+positions, allowing the quadgrid to be created in the (x,y), (y,z)
+or (z,x) plane.</li>
 </ul>
-</li>
-</ul>
-<p>The node and element numbers vary first in the x, then in the y direction.</p>
-</dd></dl>
-
-<dl class="function">
-<dt id="mesh.hex8_wts">
-<code class="descclassname">mesh.</code><code class="descname">hex8_wts</code><span class="sig-paren">(</span><em>seed0</em>, <em>seed1</em>, <em>seed2</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#hex8_wts"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.hex8_wts" title="Permalink to this definition">¶</a></dt>
-<dd><p>Create weights for hex8 subdivision.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li>‘seed0’ : int or list of floats . It specifies divisions along the
-first parametric direction of the element</li>
-<li>‘seed1’ : int or list of floats . It specifies divisions along
-the second parametric direction of the element</li>
-<li>‘seed2’ : int or list of floats . It specifies divisions along
-the t parametric direction of the element</li>
-</ul>
-<p>If these parametes are integer values the divisions will be equally
-spaced between  0 and 1</p>
-</dd></dl>
-
-<dl class="function">
-<dt id="mesh.hex8_els">
-<code class="descclassname">mesh.</code><code class="descname">hex8_els</code><span class="sig-paren">(</span><em>nx</em>, <em>ny</em>, <em>nz</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#hex8_els"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.hex8_els" title="Permalink to this definition">¶</a></dt>
-<dd><p>Create connectivity table for hex8 subdivision.</p>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>Mesh</em> – A Mesh of Quad4 elements filling a unit square between the values
+0 and 1 in the two parametric directions (default x,y).
+The node and element numbers vary first in the direction0, then in the
+direction 1.</p>
+</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="function">
 <dt id="mesh.rectangle">
 <code class="descclassname">mesh.</code><code class="descname">rectangle</code><span class="sig-paren">(</span><em>L=1.0</em>, <em>W=1.0</em>, <em>nl=1</em>, <em>nw=1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#rectangle"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.rectangle" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create a plane rectangular mesh of quad4 elements.</p>
-<p>Parameters:
-- <cite>L</cite>,`W`: length,width of the rectangle.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>L</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – The length of the rectangle.</li>
+<li><strong>W</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – The width of the rectangle.</li>
+<li><strong>nl</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – The number of elements along the length.</li>
+<li><strong>nw</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – The number of elements along the width.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>Mesh</em> – A Mesh of eltype Quad4 representing a rectangular domain.</p>
+</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="function">
 <dt id="mesh.rectangleWithHole">
-<code class="descclassname">mesh.</code><code class="descname">rectangleWithHole</code><span class="sig-paren">(</span><em>L</em>, <em>W</em>, <em>r</em>, <em>nr</em>, <em>nl</em>, <em>nw=None</em>, <em>e0=0.0</em>, <em>eltype='quad4'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#rectangleWithHole"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.rectangleWithHole" title="Permalink to this definition">¶</a></dt>
-<dd><p>Create a quarter of rectangle with a central circular hole.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>L</cite>: float. Length of the (quarter) rectangle</li>
-<li><cite>W</cite>: float. Width of the (quarter) rectangle</li>
-<li><cite>r</cite>: float. Radius of the hole</li>
-<li><cite>nr</cite>: integer. Number of elements over radial direction</li>
-<li><cite>nl</cite>: integer. Number of elements over tangential direction along L</li>
-<li><dl class="first docutils">
-<dt><cite>nw</cite>: integer. Number of elements over tangential direction along W.</dt>
-<dd>If None (default), it will be set equal to nl.</dd>
-</dl>
-</li>
-<li><cite>e0</cite>: float. Concentration factor for elements in the radial direction</li>
+<code class="descclassname">mesh.</code><code class="descname">rectangleWithHole</code><span class="sig-paren">(</span><em>L</em>, <em>W</em>, <em>r</em>, <em>nr</em>, <em>nl</em>, <em>nw=None</em>, <em>e0=0.0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#rectangleWithHole"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.rectangleWithHole" title="Permalink to this definition">¶</a></dt>
+<dd><p>Create a Mesh of quarter of a rectangle with a central circular hole.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>L</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Length of the (quarter) rectangle.</li>
+<li><strong>W</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Width of the (quarter) rectangle.</li>
+<li><strong>r</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Radius of the hole.</li>
+<li><strong>nr</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Number of elements in radial direction.</li>
+<li><strong>nl</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Number of elements in tangential direction along L.</li>
+<li><strong>nw</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em>, </em><em>optional</em>) – Number of elements in tangential direction along W.
+If None (default), it is set equal to <cite>nl</cite>.</li>
+<li><strong>e0</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Concentration factor for elements in the radial direction,
+for use in <a class="reference internal" href="arraytools.html#arraytools.smartSeed" title="arraytools.smartSeed"><code class="xref py py-meth docutils literal notranslate"><span class="pre">smartSeed()</span></code></a>.</li>
 </ul>
-<p>Returns a Mesh</p>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>Mesh</em> – A Mesh of eltype Quad4 representing a quarter of a rectangular
+domain with a central hole.</p>
+</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="function">
 <dt id="mesh.quadrilateral">
 <code class="descclassname">mesh.</code><code class="descname">quadrilateral</code><span class="sig-paren">(</span><em>x</em>, <em>n1</em>, <em>n2</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#quadrilateral"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.quadrilateral" title="Permalink to this definition">¶</a></dt>
-<dd><p>Create a quadrilateral mesh</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>x</cite>: Coords(4,3): Four corners of the mesh, in anti-clockwise order.</li>
-<li><cite>n1</cite>: number of elements along sides x0-x1 and x2-x3</li>
-<li><cite>n2</cite>: number of elements along sides x1-x2 and x3-x4</li>
+<dd><p>Create a quadrilateral mesh.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>x</strong> (<a class="reference internal" href="coords.html#coords.Coords" title="coords.Coords"><em>Coords</em></a><em>(</em><em>4</em><em>,</em><em>3</em><em>)</em>) – The four corners of the mesh, in anti-clockwise order.</li>
+<li><strong>n1</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – The number of elements along the sides x0-x1 and x2-x3.</li>
+<li><strong>n2</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – The number of elements along the sides x1-x2 and x3-x4.</li>
 </ul>
-<p>Returns a Mesh of quads filling the quadrilateral defined  by the four
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>Mesh</em> – A Mesh of quads filling the quadrilateral defined  by the four
 points <cite>x</cite>.</p>
+</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="function">
 <dt id="mesh.continuousCurves">
 <code class="descclassname">mesh.</code><code class="descname">continuousCurves</code><span class="sig-paren">(</span><em>c0</em>, <em>c1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#continuousCurves"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.continuousCurves" title="Permalink to this definition">¶</a></dt>
-<dd><p>Make sure the two curves are continuous.</p>
+<dd><p>Make two curves continuous.</p>
 <p>Ensures that the end point of curve c0 and the start point of curve c1
-are coincident.
-This is done by replacing these two points with their mean value.</p>
+are coincident.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>c0</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">Curve</span></code>) – First Curve.</li>
+<li><strong>c1</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">Curve</span></code>) – Second Curve.</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p>This is done by replacing these two points with their mean value.
+If the points are originally far apart, the curves may change shape
+considerably.</p>
+<p class="last">The curves are changed inplace! There is no return value.</p>
+</div>
 </dd></dl>
 
 <dl class="function">
 <dt id="mesh.triangleQuadMesh">
 <code class="descclassname">mesh.</code><code class="descname">triangleQuadMesh</code><span class="sig-paren">(</span><em>P0</em>, <em>C0</em>, <em>n</em>, <em>P0wgt=1.0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#triangleQuadMesh"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.triangleQuadMesh" title="Permalink to this definition">¶</a></dt>
-<dd><p>Create a quad Mesh over a triangular region</p>
+<dd><p>Create a quad Mesh over a triangular region.</p>
 <p>The triangle can have a single non-straight edge. The domain is
-described by a curve and a point. The straight lines between the
-curve ends and the point are the other two sides.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>P0</cite>: a point</li>
-<li><cite>C</cite>: a curve</li>
-<li><cite>ndiv</cite>: a tuple of 3 int’s. The quad kernel near the point will
-have n0*n1 elements (n0 to the start of the curve, n1 to the end.
-The zone near the curve has n0+n1 elements along the curve, and
-n2 elements perpendicular to the curve.</li>
+described by a curve and a point. The curve and the two straight
+lines between the curve ends and the point are the three lines
+bounding the domain. For example, a circular sector is defined by
+a circular arc and the center of the circle.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>P0</strong> (<em>tuple of 3 floats</em>) – The coordinates of a point.</li>
+<li><strong>C</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">Curve</span></code>) – A Curve defining one side of the domain. The other two sides
+are the lines connecting the point with the curve endpoints.</li>
+<li><strong>ndiv</strong> (<em>tuple of 3 ints</em>) – Specifies the number of elements along the subdomain edges.
+Near the point is a quad kernel with n0*n1 elements (n0 along the
+straight line to the startpoint of the curve, n1 along the straight
+line to the endpoint of the curve.
+The boundary zone near the curve has n0+n1 elements along the curve,
+and n2 elements perpendicular to the curve.</li>
 </ul>
+</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="function">
@@ -2640,10 +3146,16 @@ border mesh).</p>
 <dt id="mesh.wedge6_tet4">
 <code class="descclassname">mesh.</code><code class="descname">wedge6_tet4</code><span class="sig-paren">(</span><em>M</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#wedge6_tet4"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.wedge6_tet4" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert a Mesh from wedge6 to tet4</p>
-<p>This converts a ‘wedge6’ Mesh to ‘tet4’, by replacing each wedge
-element with three tets. The conversion ensures that the subdivision
+<p>Converts a ‘wedge6’ Mesh to ‘tet4’, by replacing each wedge
+element with three tets. The conversion ensures that the subdivisions
 of the wedge elements are compatible in the common quad faces of
 any two wedge elements.</p>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">This is a helper function for the <code class="xref py py-meth docutils literal notranslate"><span class="pre">convert()</span></code> method. It is
+better to use Mesh.convert(‘tet4’) instead of calling this function
+directly.</p>
+</div>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
 <col class="field-body" />
@@ -2685,7 +3197,7 @@ conversion algorithm.</td>
         <li class="right" >
           <a href="opengl.colors.html" title="6. opengl.colors — Playing with colors."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -2693,7 +3205,7 @@ conversion algorithm.</td>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jun 17, 2019.
+      Last updated on Jun 27, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

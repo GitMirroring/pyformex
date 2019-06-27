@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>plugins.pyformex_gts &#8212; pyFormex 1.0.7 documentation</title>
+    <title>plugins.pyformex_gts &#8212; pyFormex 1.2.0-r1 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -122,7 +122,6 @@
 
 <span class="sd">This module provides access to GTS from insisde pyFormex.</span>
 <span class="sd">&quot;&quot;&quot;</span>
-<span class="kn">from</span> <span class="nn">__future__</span> <span class="k">import</span> <span class="n">absolute_import</span><span class="p">,</span> <span class="n">division</span><span class="p">,</span> <span class="n">print_function</span>
 
 <span class="kn">import</span> <span class="nn">pyformex</span> <span class="k">as</span> <span class="nn">pf</span>
 <span class="kn">from</span> <span class="nn">pyformex.coords</span> <span class="k">import</span> <span class="o">*</span>
@@ -144,7 +143,15 @@
 <span class="c1">#</span>
 
 
-<span class="k">def</span> <span class="nf">read_gts_intersectioncurve</span><span class="p">(</span><span class="n">fn</span><span class="p">):</span>
+<div class="viewcode-block" id="read_gts_intersectioncurve"><a class="viewcode-back" href="../../ref/plugins.pyformex_gts.html#plugins.pyformex_gts.read_gts_intersectioncurve">[docs]</a><span class="k">def</span> <span class="nf">read_gts_intersectioncurve</span><span class="p">(</span><span class="n">fn</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Read the intersection curve of a boolean operation</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Mesh</span>
+<span class="sd">        A Mesh of eltype Line2 containing the line segments on the</span>
+<span class="sd">        intersection curve.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
     <span class="kn">import</span> <span class="nn">re</span>
     <span class="kn">from</span> <span class="nn">pyformex.formex</span> <span class="k">import</span> <span class="n">Formex</span>
     <span class="n">RE</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="s2">&quot;^VECT 1 2 0 2 0 (?P&lt;data&gt;.*)$&quot;</span><span class="p">)</span>
@@ -155,8 +162,7 @@
             <span class="n">r</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s1">&#39;data&#39;</span><span class="p">))</span>
     <span class="n">nelems</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
     <span class="n">x</span> <span class="o">=</span> <span class="n">fromstring</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">r</span><span class="p">),</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
-    <span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">F</span>
+    <span class="k">return</span> <span class="n">Formex</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">toMesh</span><span class="p">()</span></div>
 
 
 <div class="viewcode-block" id="boolean"><a class="viewcode-back" href="../../ref/plugins.pyformex_gts.html#plugins.pyformex_gts.boolean">[docs]</a><span class="k">def</span> <span class="nf">boolean</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">surf</span><span class="p">,</span> <span class="n">op</span><span class="p">,</span> <span class="n">check</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
@@ -195,26 +201,33 @@
 <span class="sd">    This method uses the external command &#39;gtsset&#39; and will not run if</span>
 <span class="sd">    it is not installed (available from pyformex/extras).</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtsset</span><span class="p">(</span><span class="n">surf</span><span class="p">,</span> <span class="n">op</span><span class="p">,</span> <span class="n">filt</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="s1">&#39;.gts&#39;</span><span class="p">,</span> <span class="n">check</span><span class="o">=</span><span class="n">check</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="n">verbose</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtsset</span><span class="p">(</span><span class="n">surf</span><span class="p">,</span> <span class="n">op</span><span class="p">,</span> <span class="n">filt</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="s1">&#39;.gts&#39;</span><span class="p">,</span> <span class="n">check</span><span class="o">=</span><span class="n">check</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="n">verbose</span><span class="p">)</span><span class="o">.</span><span class="n">fuse</span><span class="p">()</span><span class="o">.</span><span class="n">compact</span><span class="p">()</span></div>
 
 
 <div class="viewcode-block" id="intersection"><a class="viewcode-back" href="../../ref/plugins.pyformex_gts.html#plugins.pyformex_gts.intersection">[docs]</a><span class="k">def</span> <span class="nf">intersection</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">surf</span><span class="p">,</span> <span class="n">check</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Return the intersection curve of two surfaces.</span>
+    <span class="sd">&quot;&quot;&quot;Return the intersection curve(s) of two surfaces.</span>
 
 <span class="sd">    Boolean operations between surfaces are a basic operation in</span>
 <span class="sd">    free surface modeling. Both surfaces should be closed orientable</span>
 <span class="sd">    non-intersecting manifolds.</span>
 <span class="sd">    Use the :meth:`check` method to find out.</span>
 
-<span class="sd">    Parameters:</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    surf: TriSurface</span>
+<span class="sd">        A closed manifold surface.</span>
+<span class="sd">    check: bool, optional</span>
+<span class="sd">        If True, a check is made that the surfaces are not self-intersecting;</span>
+<span class="sd">        if one of them is, the set of self-intersecting faces is written</span>
+<span class="sd">        (as a GtsSurface) on standard output</span>
+<span class="sd">    verbose: bool, optional</span>
+<span class="sd">        If True, statistics about the surface are printed on stdout.</span>
 
-<span class="sd">    - `surf`: a closed manifold surface</span>
-<span class="sd">    - `check`: boolean: check that the surfaces are not self-intersecting;</span>
-<span class="sd">      if one of them is, the set of self-intersecting faces is written</span>
-<span class="sd">      (as a GtsSurface) on standard output</span>
-<span class="sd">    - `verbose`: boolean: print statistics about the surface</span>
-
-<span class="sd">    Returns: a list of intersection curves.</span>
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Mesh</span>
+<span class="sd">        A Mesh with eltype Line2 holding all the line segments of the</span>
+<span class="sd">        intersection curve(s).</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">gtsset</span><span class="p">(</span><span class="n">surf</span><span class="p">,</span> <span class="n">op</span><span class="o">=</span><span class="s1">&#39;*&#39;</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="s1">&#39;.list&#39;</span><span class="p">,</span> <span class="n">curve</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">check</span><span class="o">=</span><span class="n">check</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="n">verbose</span><span class="p">)</span></div>
 
@@ -229,18 +242,23 @@
 <span class="sd">    - `ext`: extension of the result file</span>
 <span class="sd">    - curve: if True, an intersection curve is computed, else the surface.</span>
 
-<span class="sd">    Returns the resulting TriSurface (curve=False), or a plex-2 Formex</span>
-<span class="sd">    (curve=True), or None if the input surfaces do not intersect.</span>
+<span class="sd">    Returns the resulting TriSurface (curve=False), or Mesh with eltype</span>
+<span class="sd">    Line2 (curve=True), or None if the input surfaces do not intersect.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="c1"># import here to avoid circular import</span>
     <span class="kn">from</span> <span class="nn">pyformex.trisurface</span> <span class="k">import</span> <span class="n">TriSurface</span>
-    <span class="n">op</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;+&#39;</span><span class="p">:</span> <span class="s1">&#39;union&#39;</span><span class="p">,</span> <span class="s1">&#39;-&#39;</span><span class="p">:</span> <span class="s1">&#39;diff&#39;</span><span class="p">,</span> <span class="s1">&#39;*&#39;</span><span class="p">:</span> <span class="s1">&#39;inter&#39;</span><span class="p">}[</span><span class="n">op</span><span class="p">]</span>
+    <span class="n">op</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s1">&#39;+&#39;</span><span class="p">:</span> <span class="s1">&#39;union&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;-&#39;</span><span class="p">:</span> <span class="s1">&#39;diff&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;*&#39;</span><span class="p">:</span> <span class="s1">&#39;inter&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;a&#39;</span><span class="p">:</span> <span class="s1">&#39;all&#39;</span><span class="p">,</span>
+    <span class="p">}[</span><span class="n">op</span><span class="p">]</span>
     <span class="n">options</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span>
     <span class="k">if</span> <span class="n">curve</span><span class="p">:</span>
         <span class="n">options</span> <span class="o">+=</span> <span class="s1">&#39;-i&#39;</span>
     <span class="k">if</span> <span class="n">check</span><span class="p">:</span>
         <span class="n">options</span> <span class="o">+=</span> <span class="s1">&#39; -s&#39;</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">verbose</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
         <span class="n">options</span> <span class="o">+=</span> <span class="s1">&#39; -v&#39;</span>
     <span class="k">with</span> <span class="n">utils</span><span class="o">.</span><span class="n">TempDir</span><span class="p">()</span> <span class="k">as</span> <span class="n">tmpdir</span><span class="p">:</span>
         <span class="n">tmp</span> <span class="o">=</span> <span class="n">tmpdir</span> <span class="o">/</span> <span class="s1">&#39;surface1.gts&#39;</span>
@@ -251,16 +269,19 @@
         <span class="c1">#print(&quot;Writing temp file %s&quot; % tmp1)</span>
         <span class="n">surf</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">tmp1</span><span class="p">,</span> <span class="s1">&#39;gts&#39;</span><span class="p">)</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Performing boolean operation&quot;</span><span class="p">)</span>
-        <span class="n">cmd</span> <span class="o">=</span> <span class="s2">&quot;gtsset </span><span class="si">%s</span><span class="s2"> </span><span class="si">%s</span><span class="s2"> </span><span class="si">%s</span><span class="s2"> </span><span class="si">%s</span><span class="s2"> </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">options</span><span class="p">,</span> <span class="n">op</span><span class="p">,</span> <span class="n">tmp</span><span class="p">,</span> <span class="n">tmp1</span><span class="p">,</span> <span class="n">filt</span><span class="p">)</span>
-        <span class="n">P</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">system</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">stdout</span><span class="o">=</span><span class="nb">open</span><span class="p">(</span><span class="n">tmp2</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">))</span>
+        <span class="n">cmd</span> <span class="o">=</span> <span class="n">f</span><span class="s2">&quot;cd </span><span class="si">{tmpdir}</span><span class="s2"> &amp;&amp; gtsset </span><span class="si">{options}</span><span class="s2"> </span><span class="si">{op}</span><span class="s2"> </span><span class="si">{tmp}</span><span class="s2"> </span><span class="si">{tmp1}</span><span class="s2"> </span><span class="si">{filt}</span><span class="s2">&quot;</span>
+        <span class="n">P</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">system</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">stdout</span><span class="o">=</span><span class="nb">open</span><span class="p">(</span><span class="n">tmp2</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">),</span> <span class="n">shell</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="n">verbose</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span> <span class="ow">or</span> <span class="n">verbose</span><span class="p">:</span>
             <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">out</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span><span class="p">:</span>
             <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">err</span><span class="p">)</span>
             <span class="k">return</span> <span class="kc">None</span>
-        <span class="c1">#print(&quot;Reading result from %s&quot; % tmp2)</span>
         <span class="k">if</span> <span class="n">curve</span><span class="p">:</span>
             <span class="n">res</span> <span class="o">=</span> <span class="n">read_gts_intersectioncurve</span><span class="p">(</span><span class="n">tmp2</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">op</span><span class="o">==</span><span class="s1">&#39;all&#39;</span><span class="p">:</span>
+            <span class="n">res</span> <span class="o">=</span> <span class="p">{}</span>
+            <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;s1in2&#39;</span><span class="p">,</span> <span class="s1">&#39;s1out2&#39;</span><span class="p">,</span> <span class="s1">&#39;s2in1&#39;</span><span class="p">,</span> <span class="s1">&#39;s2out1&#39;</span><span class="p">]:</span>
+                <span class="n">res</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">TriSurface</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">tmpdir</span> <span class="o">/</span> <span class="p">(</span><span class="n">k</span><span class="o">+</span><span class="s1">&#39;.gts&#39;</span><span class="p">))</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">res</span> <span class="o">=</span> <span class="n">TriSurface</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">tmp2</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">res</span>
@@ -369,7 +390,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -377,7 +398,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jun 17, 2019.
+      Last updated on Jun 27, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

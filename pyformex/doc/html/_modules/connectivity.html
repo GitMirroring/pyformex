@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>connectivity &#8212; pyFormex 1.0.7 documentation</title>
+    <title>connectivity &#8212; pyFormex 1.2.0-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -128,7 +128,6 @@
 <span class="sd">In a mesh model, points common to adjacent elements are unique, and</span>
 <span class="sd">adjacency of elements can easily be detected from common node numbers.</span>
 <span class="sd">&quot;&quot;&quot;</span>
-<span class="kn">from</span> <span class="nn">__future__</span> <span class="k">import</span> <span class="n">absolute_import</span><span class="p">,</span> <span class="n">division</span><span class="p">,</span> <span class="n">print_function</span>
 
 <span class="kn">from</span> <span class="nn">itertools</span> <span class="k">import</span> <span class="n">combinations</span>
 <span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
@@ -179,7 +178,7 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    data: int :term:</span>
+<span class="sd">    data: int :term:`array_like`</span>
 <span class="sd">        Data to initialize the Connectivity. The data should be 2-dim with</span>
 <span class="sd">        shape ``(nelems,nplex)``, where ``nelems`` is the number of elements and</span>
 <span class="sd">        ``nplex`` is the plexitude of the elements.</span>
@@ -803,7 +802,7 @@
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        nodes: int or int :term:</span>
+<span class="sd">        nodes: int or int :term:`array_like`</span>
 <span class="sd">            One or more node numbers to check for connections in the table.</span>
 <span class="sd">        return_ncon: bool, optional</span>
 <span class="sd">            If True, also return the number of connections for each element.</span>
@@ -1230,7 +1229,7 @@
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        selector: int :term:</span>
+<span class="sd">        selector: int :term:`array_like`</span>
 <span class="sd">            An object that can be converted to a 1-dim or 2-dim</span>
 <span class="sd">            int array. Examples are a tuple of local node numbers, or a list</span>
 <span class="sd">            of such tuples all having the same length.</span>
@@ -1280,7 +1279,7 @@
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        selector: int :term:</span>
+<span class="sd">        selector: int :term:`array_like`</span>
 <span class="sd">            An object that can be converted to a 1-dim or 2-dim</span>
 <span class="sd">            int array. Examples are a tuple of local node numbers, or a list</span>
 <span class="sd">            of such tuples all having the same length.</span>
@@ -1493,7 +1492,7 @@
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        elist: int :term:</span>
+<span class="sd">        elist: int :term:`array_like`</span>
 <span class="sd">            List of element numbers. If not specified,</span>
 <span class="sd">            all elements are considered.</span>
 
@@ -1877,7 +1876,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -1885,7 +1884,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jun 17, 2019.
+      Last updated on Jun 27, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

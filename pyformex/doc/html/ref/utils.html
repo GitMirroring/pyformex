@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>14. utils — A collection of miscellaneous utility functions. &#8212; pyFormex 1.0.7 documentation</title>
+    <title>14. utils — A collection of miscellaneous utility functions. &#8212; pyFormex 1.2.0-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="field.html" title="13. field — Field data in pyFormex."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -945,6 +945,18 @@ Python module syntax.</p>
 </dd></dl>
 
 <dl class="function">
+<dt id="utils.findModuleSource">
+<code class="descclassname">utils.</code><code class="descname">findModuleSource</code><span class="sig-paren">(</span><em>module</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#findModuleSource"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.findModuleSource" title="Permalink to this definition">¶</a></dt>
+<dd><p>Find the path of the source file of a module</p>
+<p>module is either an imported module (pkg.mod) or a string with the module
+name (‘pkg.mod’), imported or not.
+Returns the source file from which the module was/would be loaded when
+imported.
+Raises an error if the module can not be imported or
+does not have a source file.</p>
+</dd></dl>
+
+<dl class="function">
 <dt id="utils.diskSpace">
 <code class="descclassname">utils.</code><code class="descname">diskSpace</code><span class="sig-paren">(</span><em>path</em>, <em>units=None</em>, <em>ndigits=2</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#diskSpace"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.diskSpace" title="Permalink to this definition">¶</a></dt>
 <dd><p>Returns the amount of diskspace of a file system.</p>
@@ -1058,6 +1070,13 @@ LC_NUMERIC setting different from the standard.</p>
 <p>Because we do not want to help you shoot yourself in the foot, this
 function always sets <code class="docutils literal notranslate"><span class="pre">LC_NUMERIC</span></code> back to a sane ‘C’ value and we
 call this function when pyFormex is starting up.</p>
+</dd></dl>
+
+<dl class="function">
+<dt id="utils.to_str">
+<code class="descclassname">utils.</code><code class="descname">to_str</code><span class="sig-paren">(</span><em>s</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#to_str"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.to_str" title="Permalink to this definition">¶</a></dt>
+<dd><p>Silently convert bytes to str.</p>
+<p>The input is either str or bytes. The output is always str.</p>
 </dd></dl>
 
 <dl class="function">
@@ -1248,6 +1267,18 @@ microlevel execution time.</p>
 <dt id="utils.userName">
 <code class="descclassname">utils.</code><code class="descname">userName</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#userName"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.userName" title="Permalink to this definition">¶</a></dt>
 <dd><p>Find the name of the user.</p>
+</dd></dl>
+
+<dl class="function">
+<dt id="utils.isString">
+<code class="descclassname">utils.</code><code class="descname">isString</code><span class="sig-paren">(</span><em>o</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#isString"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.isString" title="Permalink to this definition">¶</a></dt>
+<dd><p>Test if an object is a string (ascii or unicode)</p>
+</dd></dl>
+
+<dl class="function">
+<dt id="utils.isFile">
+<code class="descclassname">utils.</code><code class="descname">isFile</code><span class="sig-paren">(</span><em>o</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#isFile"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.isFile" title="Permalink to this definition">¶</a></dt>
+<dd><p>Test if an object is a file</p>
 </dd></dl>
 
 <dl class="function">
@@ -1678,7 +1709,7 @@ To search other containers, add handlers to iterate over their contents:</p>
         <li class="right" >
           <a href="field.html" title="13. field — Field data in pyFormex."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1686,7 +1717,7 @@ To search other containers, add handlers to iterate over their contents:</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jun 17, 2019.
+      Last updated on Jun 26, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>5. gui.draw — Create 3D graphical representations. &#8212; pyFormex 1.0.7 documentation</title>
+    <title>5. gui.draw — Create 3D graphical representations. &#8212; pyFormex 1.2.0-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="script.html" title="4. script — Basic pyFormex script functions"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -181,7 +181,7 @@ The return value is the button text.</p>
 <code class="descclassname">gui.draw.</code><code class="descname">ask</code><span class="sig-paren">(</span><em>question</em>, <em>choices=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#ask"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.ask" title="Permalink to this definition">¶</a></dt>
 <dd><p>Ask a question and present possible answers.</p>
 <p>Return answer if accepted or default if rejected.
-The remaining arguments are passed to the InputDialog getResult method.</p>
+The remaining arguments are passed to <a class="reference internal" href="#gui.draw.showMessage" title="gui.draw.showMessage"><code class="xref py py-func docutils literal notranslate"><span class="pre">showMessage()</span></code></a>.</p>
 </dd></dl>
 
 <dl class="function">
@@ -498,10 +498,23 @@ about the pause</li>
 
 <dl class="function">
 <dt id="gui.draw.sleep">
-<code class="descclassname">gui.draw.</code><code class="descname">sleep</code><span class="sig-paren">(</span><em>duration</em>, <em>granularity=0.01</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#sleep"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.sleep" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">sleep</code><span class="sig-paren">(</span><em>duration</em>, <em>granularity=0.01</em>, <em>func=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#sleep"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.sleep" title="Permalink to this definition">¶</a></dt>
 <dd><p>Hold execution for some duration</p>
 <p>This holds the execution of the thread where the function is
 called for the specified time (in seconds).</p>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<p class="last"><cite>delay</cite></p>
+</div>
+<p class="rubric">Notes</p>
+<p>Because of the setup of the operation, in case of very small duration
+times the actual duration may be considerably longer than the specified
+value.
+If the sleep is intended to slow down drawing instructions, you may
+consider the use of <a class="reference internal" href="#gui.draw.delay" title="gui.draw.delay"><code class="xref py py-func docutils literal notranslate"><span class="pre">delay()</span></code></a>. Even if you do not have a draw function
+in the block you want to delay, a <a class="reference internal" href="#gui.draw.view" title="gui.draw.view"><code class="xref py py-func docutils literal notranslate"><span class="pre">view()</span></code></a> function could be added
+to apply the delay.
+Normally you should set granularity &lt; duration.</p>
 </dd></dl>
 
 <dl class="function">
@@ -1613,7 +1626,7 @@ not reset it.</p>
         <li class="right" >
           <a href="script.html" title="4. script — Basic pyFormex script functions"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1621,7 +1634,7 @@ not reset it.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jun 17, 2019.
+      Last updated on Jun 26, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

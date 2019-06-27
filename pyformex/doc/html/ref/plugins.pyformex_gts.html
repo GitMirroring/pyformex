@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>59. plugins.pyformex_gts — Operations on triangulated surfaces using GTS functions. &#8212; pyFormex 1.0.7 documentation</title>
+    <title>59. plugins.pyformex_gts — Operations on triangulated surfaces using GTS functions. &#8212; pyFormex 1.2.0-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="plugins.properties.html" title="58. plugins.properties — General framework for attributing properties to geometrical elements."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -122,6 +122,21 @@
 <div class="section" id="functions-defined-in-module-plugins-pyformex-gts">
 <h2>59.1. Functions defined in module plugins.pyformex_gts<a class="headerlink" href="#functions-defined-in-module-plugins-pyformex-gts" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
+<dt id="plugins.pyformex_gts.read_gts_intersectioncurve">
+<code class="descclassname">plugins.pyformex_gts.</code><code class="descname">read_gts_intersectioncurve</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/pyformex_gts.html#read_gts_intersectioncurve"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.pyformex_gts.read_gts_intersectioncurve" title="Permalink to this definition">¶</a></dt>
+<dd><p>Read the intersection curve of a boolean operation</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><em>Mesh</em> – A Mesh of eltype Line2 containing the line segments on the
+intersection curve.</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="function">
 <dt id="plugins.pyformex_gts.boolean">
 <code class="descclassname">plugins.pyformex_gts.</code><code class="descname">boolean</code><span class="sig-paren">(</span><em>self</em>, <em>surf</em>, <em>op</em>, <em>check=False</em>, <em>verbose=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/pyformex_gts.html#boolean"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.pyformex_gts.boolean" title="Permalink to this definition">¶</a></dt>
 <dd><p>Perform a boolean operation with another surface.</p>
@@ -162,20 +177,30 @@ it is not installed (available from pyformex/extras).</p>
 <dl class="function">
 <dt id="plugins.pyformex_gts.intersection">
 <code class="descclassname">plugins.pyformex_gts.</code><code class="descname">intersection</code><span class="sig-paren">(</span><em>self</em>, <em>surf</em>, <em>check=False</em>, <em>verbose=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/pyformex_gts.html#intersection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.pyformex_gts.intersection" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the intersection curve of two surfaces.</p>
+<dd><p>Return the intersection curve(s) of two surfaces.</p>
 <p>Boolean operations between surfaces are a basic operation in
 free surface modeling. Both surfaces should be closed orientable
 non-intersecting manifolds.
 Use the <code class="xref py py-meth docutils literal notranslate"><span class="pre">check()</span></code> method to find out.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>surf</cite>: a closed manifold surface</li>
-<li><cite>check</cite>: boolean: check that the surfaces are not self-intersecting;
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>surf</strong> (<a class="reference internal" href="trisurface.html#trisurface.TriSurface" title="trisurface.TriSurface"><em>TriSurface</em></a>) – A closed manifold surface.</li>
+<li><strong>check</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, a check is made that the surfaces are not self-intersecting;
 if one of them is, the set of self-intersecting faces is written
 (as a GtsSurface) on standard output</li>
-<li><cite>verbose</cite>: boolean: print statistics about the surface</li>
+<li><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, statistics about the surface are printed on stdout.</li>
 </ul>
-<p>Returns: a list of intersection curves.</p>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>Mesh</em> – A Mesh with eltype Line2 holding all the line segments of the
+intersection curve(s).</p>
+</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="function">
@@ -217,7 +242,7 @@ of points as obtained from pts.points().</p>
         <li class="right" >
           <a href="plugins.properties.html" title="58. plugins.properties — General framework for attributing properties to geometrical elements."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -225,7 +250,7 @@ of points as obtained from pts.points().</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jun 17, 2019.
+      Last updated on Jun 26, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

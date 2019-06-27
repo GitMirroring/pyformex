@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>arraytools &#8212; pyFormex 1.0.7 documentation</title>
+    <title>arraytools &#8212; pyFormex 1.2.0-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -140,7 +140,6 @@
 <span class="sd">**linalg.norm**</span>
 
 <span class="sd">&quot;&quot;&quot;</span>
-<span class="kn">from</span> <span class="nn">__future__</span> <span class="k">import</span> <span class="n">absolute_import</span><span class="p">,</span> <span class="n">division</span><span class="p">,</span> <span class="n">print_function</span>
 
 <span class="kn">import</span> <span class="nn">warnings</span>
 <span class="kn">from</span> <span class="nn">itertools</span> <span class="k">import</span> <span class="n">combinations</span><span class="p">,</span> <span class="n">permutations</span>
@@ -390,7 +389,7 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    a: :term:</span>
+<span class="sd">    a: :term:`array_like`</span>
 <span class="sd">        Anything that can be converted into a numpy array.</span>
 <span class="sd">    shape: tuple of ints, optional</span>
 <span class="sd">        If provided, the shape of the array should match this value</span>
@@ -568,7 +567,7 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    a : :term:</span>
+<span class="sd">    a: :term:`array_like`</span>
 <span class="sd">        The array in wich to add an extra axis.</span>
 <span class="sd">    axis: int</span>
 <span class="sd">        Position in the expanded array where the new axis is created.</span>
@@ -576,7 +575,7 @@
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
-<span class="sd">    :term:</span>
+<span class="sd">    array</span>
 <span class="sd">        Same type and data as `a`, but shape has one extra axis with length 1</span>
 <span class="sd">        in the specified position.</span>
 
@@ -615,7 +614,7 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    a : :term:</span>
+<span class="sd">    a: :term:`array_like`</span>
 <span class="sd">        The array in which to extend n axis.</span>
 <span class="sd">    add: int</span>
 <span class="sd">        The length over which the specified axis should grow.</span>
@@ -627,7 +626,7 @@
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
-<span class="sd">    :term:</span>
+<span class="sd">    array</span>
 <span class="sd">        Same type and data as `a`, but length of specified axis has been</span>
 <span class="sd">        increased with a value `add` and the new elements are filled with</span>
 <span class="sd">        the value `fill`.</span>
@@ -666,7 +665,7 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    a : :term:</span>
+<span class="sd">    a: :term:`array_like`</span>
 <span class="sd">        The array in which to reorder the elements.</span>
 <span class="sd">    order: int :term:`array_like` | str</span>
 <span class="sd">        Specifies how to reorder the elements. It can be an integer index</span>
@@ -686,7 +685,7 @@
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
-<span class="sd">    :term:</span>
+<span class="sd">    array</span>
 <span class="sd">        Same type and data as `a`, but the element planes are along `axis`</span>
 <span class="sd">        have been reordered.</span>
 
@@ -713,7 +712,7 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    a : :term:</span>
+<span class="sd">    a: :term:`array_like`</span>
 <span class="sd">        The array in which to reorder the elements.</span>
 <span class="sd">    axis: int</span>
 <span class="sd">        The axis of the array along which the elements are to be reordered.</span>
@@ -721,7 +720,7 @@
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
-<span class="sd">    :term:</span>
+<span class="sd">    array</span>
 <span class="sd">        Same type and data as `a`, but the elements along `axis` are now</span>
 <span class="sd">        in reversed order.</span>
 
@@ -751,16 +750,16 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    a: :term:</span>
+<span class="sd">    a: :term:`array_like`</span>
 <span class="sd">        First array</span>
-<span class="sd">    b: :term:</span>
+<span class="sd">    b: :term:`array_like`</span>
 <span class="sd">        Second array, with same type and shape as `a`, except that the first</span>
 <span class="sd">        dimension may be one less than that of `a`, and if data type of `b`</span>
 <span class="sd">        can be one that is convertible to that of `a`.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
-<span class="sd">    :term:</span>
+<span class="sd">    array</span>
 <span class="sd">        An array with interleaved rows from `a` and `b`. The array has the</span>
 <span class="sd">        datatype of `a` and its first axis has the combined length of that</span>
 <span class="sd">        of `a` and `b`.</span>
@@ -795,7 +794,7 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    a: :term:</span>
+<span class="sd">    a: :term:`array_like`</span>
 <span class="sd">        The input array.</span>
 <span class="sd">    n: int</span>
 <span class="sd">        Number of times to repeat the data in direction of `axis`.</span>
@@ -956,7 +955,7 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    a: :term:</span>
+<span class="sd">    a: :term:`array_like`</span>
 <span class="sd">        Array to be divided in subarrays.</span>
 <span class="sd">    nblk: int</span>
 <span class="sd">        Number of subarrays to obtain. The subarrays will be</span>
@@ -1009,7 +1008,7 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    a: :term:</span>
+<span class="sd">    a: :term:`array_like`</span>
 <span class="sd">        The data array for which to compute the minimum and maximum.</span>
 <span class="sd">    axis: int</span>
 <span class="sd">        The array axis along which to compute the minimum and maximum.</span>
@@ -1226,7 +1225,7 @@
 <span class="sd">    ----------</span>
 <span class="sd">    fil: file or str</span>
 <span class="sd">        Open file object or filename.</span>
-<span class="sd">    array: :term:</span>
+<span class="sd">    array: :term:`array_like`</span>
 <span class="sd">        The array to write to the file.</span>
 <span class="sd">    sep: str</span>
 <span class="sd">        If empty, the array is written in binary mode.</span>
@@ -1705,9 +1704,9 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    A: float :term:</span>
+<span class="sd">    A: float :term:`array_like`</span>
 <span class="sd">        Array containing vectors in the direction of axis.</span>
-<span class="sd">    B: float :term:</span>
+<span class="sd">    B: float :term:`array_like`</span>
 <span class="sd">        Array containing vectors in the direction of axis. Same shape</span>
 <span class="sd">        as A, or broadcast-compatible.</span>
 <span class="sd">    axis: int</span>
@@ -1717,7 +1716,7 @@
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
-<span class="sd">    : float :term:`array_like`, shape as A and B with axis direction removed.</span>
+<span class="sd">    float array, shape as A and B with axis direction removed.</span>
 <span class="sd">        The elements contain the dot product of the vectors of A and B at</span>
 <span class="sd">        that position.</span>
 
@@ -1746,7 +1745,7 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    A: float :term:</span>
+<span class="sd">    A: float :term:`array_like`</span>
 <span class="sd">        Array containing vectors in the direction of axis.</span>
 <span class="sd">    axis: int</span>
 <span class="sd">        Axis of A in which direction the vectors are layed out.</span>
@@ -1755,7 +1754,7 @@
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
-<span class="sd">    : float :term:`array_like`, shape of A with axis direction removed.</span>
+<span class="sd">    : float array, shape of A with axis direction removed.</span>
 <span class="sd">        The elements contain the length of the vector in A at that position.</span>
 
 <span class="sd">    Note</span>
@@ -1780,7 +1779,7 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    A: float :term:</span>
+<span class="sd">    A: float :term:`array_like`</span>
 <span class="sd">        Array containing vectors in the direction of axis.</span>
 <span class="sd">    axis: int</span>
 <span class="sd">        Axis of A in which direction the vectors are layed out.</span>
@@ -1860,9 +1859,9 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    A: float :term:</span>
+<span class="sd">    A: float :term:`array_like`</span>
 <span class="sd">        Array containing vectors in the direction of axis.</span>
-<span class="sd">    B: float :term:</span>
+<span class="sd">    B: float :term:`array_like`</span>
 <span class="sd">        Array containing vectors in the direction of axis. Same shape</span>
 <span class="sd">        as A, or broadcast-compatible.</span>
 <span class="sd">    axis: int</span>
@@ -1872,7 +1871,7 @@
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
-<span class="sd">    : float :term:`array_like`, shape as A and B with axis direction removed.</span>
+<span class="sd">    : float array, shape as A and B with axis direction removed.</span>
 <span class="sd">        The elements contain the length of the projections of vectors of A</span>
 <span class="sd">        on the directions of the corresponding vectors of B.</span>
 
@@ -1904,7 +1903,7 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    A, B: float :term:</span>
+<span class="sd">    A, B: float :term:`array_like`</span>
 <span class="sd">        Broadcast compatible arrays containing vectors in the direction of</span>
 <span class="sd">        axis.</span>
 <span class="sd">    axis: int</span>
@@ -1914,7 +1913,7 @@
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
-<span class="sd">    : float :term:`array_like`, same shape as A and B.</span>
+<span class="sd">    : float array, same shape as A and B.</span>
 <span class="sd">        The vectors in the axis direction are the vectors of A projected</span>
 <span class="sd">        on the direction of the corresponding vectors of B.</span>
 
@@ -1949,9 +1948,9 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    A: float :term:</span>
+<span class="sd">    A: float :term:`array_like`</span>
 <span class="sd">        Array containing vectors in the direction of axis.</span>
-<span class="sd">    B: float :term:</span>
+<span class="sd">    B: float :term:`array_like`</span>
 <span class="sd">        Array containing vectors in the direction of axis. Same shape</span>
 <span class="sd">        as A, or broadcast-compatible.</span>
 <span class="sd">    axis: int</span>
@@ -1961,7 +1960,7 @@
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
-<span class="sd">    : float :term:`array_like`, same shape as A and B.</span>
+<span class="sd">    : float array, same shape as A and B.</span>
 <span class="sd">        The vectors in the axis direction are the components of the vectors</span>
 <span class="sd">        of A orthogonal to the direction of the corresponding vectors of B.</span>
 
@@ -2023,7 +2022,7 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    v: a single integer or a (3,) shaped float :term:.</span>
+<span class="sd">    v: a single integer or a (3,) shaped float :term:`array_like`</span>
 <span class="sd">        If an int, it specifies one of the global axes (0,1,2).</span>
 <span class="sd">        Else, it is a vector in 3D space.</span>
 
@@ -2376,10 +2375,10 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    u: (3,) :term:</span>
+<span class="sd">    u: (3,) :term:`array_like`</span>
 <span class="sd">        Vector specifying the direction to which the global axis 0 should</span>
 <span class="sd">        be rotated by the returned rotation matrix.</span>
-<span class="sd">    w: (3,) :term:</span>
+<span class="sd">    w: (3,) :term:`array_like`</span>
 <span class="sd">        Vector that is not parallel to u. This vector is used to uniquely</span>
 <span class="sd">        define the resulting rotation. It will be equivalen to rotating</span>
 <span class="sd">        first around ``w``, until the target ``u`` lies in the plane</span>
@@ -2455,9 +2454,9 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    vec1: (3,) :term:</span>
+<span class="sd">    vec1: (3,) :term:`array_like`</span>
 <span class="sd">        Original vector.</span>
-<span class="sd">    vec2: (3,) :term:</span>
+<span class="sd">    vec2: (3,) :term:`array_like`</span>
 <span class="sd">        Direction of ``vec1`` after rotation.</span>
 <span class="sd">    upvec: (3,) :term:`array_like`, optional</span>
 <span class="sd">        If provided, the rotation matrix will be such that the plane of</span>
@@ -3082,7 +3081,7 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    a: 1-dim int :term:</span>
+<span class="sd">    a: 1-dim int :term:`array_like`</span>
 <span class="sd">        Input array containing non-negative integer sets to be sorted.</span>
 <span class="sd">    w: 1-dim int or float :term:`array_like`, optional</span>
 <span class="sd">        If provided, it should have the same length as a. Each element of a</span>
@@ -3173,7 +3172,7 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    index: 1-dim :term:`array_like`, of type int or bool.</span>
+<span class="sd">    index: 1-dim int or bool :term:`array_like`</span>
 <span class="sd">        If integer, the array contains non-negative numbers in the range(0,n)</span>
 <span class="sd">        and the return value will be the numbers in range(0,n) not included</span>
 <span class="sd">        in index.</span>
@@ -3358,7 +3357,7 @@
 <span class="sd">    -----</span>
 <span class="sd">    This function provides the functionality for detecting equal rows,</span>
 <span class="sd">    but is seldomly used directly. There are wrapper functions providing more</span>
-<span class="sd">    paractical return values. See below.</span>
+<span class="sd">    practical return values. See below.</span>
 
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
@@ -3693,6 +3692,34 @@
     <span class="k">return</span> <span class="n">array</span><span class="p">([</span><span class="n">inv</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">inv</span><span class="o">.</span><span class="n">nrows</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">inv</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="o">-</span><span class="mi">1</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">values</span><span class="p">])</span></div>
 
 
+<div class="viewcode-block" id="matchLine2"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.matchLine2">[docs]</a><span class="k">def</span> <span class="nf">matchLine2</span><span class="p">(</span><span class="n">edges</span><span class="p">,</span><span class="n">edges1</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Match Line elems in a given Connectivity.</span>
+
+<span class="sd">    Find the rows in edges that have the same nodes as the rows of edges1.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    edges: int :term:`array_like`</span>
+<span class="sd">        An int array (nedges,2), e.g. a Line2 :class:`Connectivity`.</span>
+<span class="sd">    edges1: int :term:`array_like`</span>
+<span class="sd">        An int array (nedges1,2), e.g. a Line2 :class:`Connectivity`.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    int array</span>
+<span class="sd">        An int array (nedges1,) specifying for each row of edges1 which row</span>
+<span class="sd">        of edges contains the same two nodes (in any order). Rows that do</span>
+<span class="sd">        not occur in edges get a value -1. If multiple rows are matching,</span>
+<span class="sd">        the first one is returned.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">e</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">edges</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">e1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">edges1</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">maxv</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="n">e1</span><span class="o">.</span><span class="n">max</span><span class="p">())</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="n">e</span> <span class="o">=</span> <span class="n">maxv</span><span class="o">*</span><span class="n">e</span><span class="p">[:,</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">e</span><span class="p">[:,</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">e1</span> <span class="o">=</span> <span class="n">maxv</span><span class="o">*</span><span class="n">e1</span><span class="p">[:,</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">e1</span><span class="p">[:,</span><span class="mi">1</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">findFirst</span><span class="p">(</span><span class="n">e</span><span class="p">,</span><span class="n">e1</span><span class="p">)</span></div>
+
+
 <div class="viewcode-block" id="findAll"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.findAll">[docs]</a><span class="k">def</span> <span class="nf">findAll</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">values</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Find all locations of values in target.</span>
 
@@ -3738,7 +3765,7 @@
 <span class="sd">    ----------</span>
 <span class="sd">    val: 1-dim array</span>
 <span class="sd">        Data values</span>
-<span class="sd">    gid: 1-dim int :term:</span>
+<span class="sd">    gid: 1-dim int :term:`array_like`</span>
 <span class="sd">        Array with same length as val, containing the group identifiers.</span>
 
 <span class="sd">    Returns</span>
@@ -3765,6 +3792,47 @@
     <span class="k">return</span> <span class="n">ugid</span><span class="p">,</span> <span class="n">minpos</span></div>
 
 
+<div class="viewcode-block" id="collectRowsByColumnValue"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.collectRowsByColumnValue">[docs]</a><span class="k">def</span> <span class="nf">collectRowsByColumnValue</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">col</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Collects rows of a 2D array by common value in a specified column.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    a: 2-dim :term:`array_like`</span>
+<span class="sd">        Any 2-dim array.</span>
+<span class="sd">    col: int</span>
+<span class="sd">        Column number on which values to collect the rows.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    dict</span>
+<span class="sd">        A dict where the keys are the unique values of the specified</span>
+<span class="sd">        column of the array `a`. The values are int arrays with the</span>
+<span class="sd">        indices of the rows that have the key value in their `col`</span>
+<span class="sd">        column.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; a = np.array([[0,0], [1,1], [1,0], [0,1], [4,0]])</span>
+<span class="sd">    &gt;&gt;&gt; print(a)</span>
+<span class="sd">    [[0 0]</span>
+<span class="sd">     [1 1]</span>
+<span class="sd">     [1 0]</span>
+<span class="sd">     [0 1]</span>
+<span class="sd">     [4 0]]</span>
+<span class="sd">    &gt;&gt;&gt; d = collectRowsByColumnValue(a,0)</span>
+<span class="sd">    &gt;&gt;&gt; print(d)</span>
+<span class="sd">    {0: array([0, 3]), 1: array([1, 2]), 4: array([4])}</span>
+<span class="sd">    &gt;&gt;&gt; d = collectRowsByColumnValue(a,1)</span>
+<span class="sd">    &gt;&gt;&gt; print(d)</span>
+<span class="sd">    {0: array([0, 2, 4]), 1: array([1, 3])}</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">edgset</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">a</span><span class="p">[:,</span> <span class="n">col</span><span class="p">])</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">edgset</span><span class="p">:</span>
+        <span class="n">d</span><span class="p">[</span><span class="n">e</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">a</span><span class="p">[:,</span> <span class="n">col</span><span class="p">]</span><span class="o">==</span><span class="n">e</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">d</span></div>
+
+
 <span class="c1">###########################################################</span>
 <span class="c1"># Working with sets of vectors</span>
 <span class="c1">###########################</span>
@@ -3774,9 +3842,9 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    vec1: (3,) or (n,3) shaped float :term:</span>
+<span class="sd">    vec1: (3,) or (n,3) shaped float :term:`array_like`</span>
 <span class="sd">        Array with 1 or n vectors in 3D space.</span>
-<span class="sd">    vec2: (3,) or (n,3) shaped float :term:.</span>
+<span class="sd">    vec2: (3,) or (n,3) shaped float :term:`array_like`</span>
 <span class="sd">        Array with 1 or n vectors in 3D space.</span>
 
 <span class="sd">    Returns</span>
@@ -3823,9 +3891,9 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    vec1: (3,) or (n,3) shaped float :term:</span>
+<span class="sd">    vec1: (3,) or (n,3) shaped float :term:`array_like`</span>
 <span class="sd">        Array with 1 or n vectors in 3D space.</span>
-<span class="sd">    vec2: (3,) or (n,3) shaped float :term:.</span>
+<span class="sd">    vec2: (3,) or (n,3) shaped float :term:`array_like`</span>
 <span class="sd">        Array with 1 or n vectors in 3D space.</span>
 
 <span class="sd">    Returns</span>
@@ -3856,9 +3924,9 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    vec1: (3,) or (n,3) shaped float :term:</span>
+<span class="sd">    vec1: (3,) or (n,3) shaped float :term:`array_like`</span>
 <span class="sd">        Array with 1 or n vectors in 3D space.</span>
-<span class="sd">    vec2: (3,) or (n,3) shaped float :term:.</span>
+<span class="sd">    vec2: (3,) or (n,3) shaped float :term:`array_like`</span>
 <span class="sd">        Array with 1 or n vectors in 3D space.</span>
 
 <span class="sd">    Returns</span>
@@ -3890,7 +3958,7 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    (vec1, vec2, vec3): three (3,) or (n,3) shaped float :term:</span>
+<span class="sd">    (vec1, vec2, vec3): three (3,) or (n,3) shaped float :term:`array_like`</span>
 <span class="sd">        Three arrays with same shape holding 1 or n vectors in 3D space.</span>
 
 <span class="sd">    Returns</span>
@@ -3968,7 +4036,7 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    a: int or float :term:(...,2,2)</span>
+<span class="sd">    a: int or float :term:`array_like` (...,2,2)</span>
 <span class="sd">        Array containing one or more (2,2) square matrices.</span>
 
 <span class="sd">    Returns</span>
@@ -4008,7 +4076,7 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    a: int or float :term:(...,3,3)</span>
+<span class="sd">    a: int or float :term:`array_like` (...,3,3)</span>
 <span class="sd">        Array containing one or more (3,3) square matrices.</span>
 
 <span class="sd">    Returns</span>
@@ -4044,7 +4112,7 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    a: int or float :term:(...,4,4)</span>
+<span class="sd">    a: int or float :term:`array_like` (...,4,4)</span>
 <span class="sd">        Array containing one or more (4,4) square matrices.</span>
 
 <span class="sd">    Returns</span>
@@ -4089,9 +4157,9 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    values: 1-dim int or float :term:</span>
+<span class="sd">    values: 1-dim int or float :term:`array_like`</span>
 <span class="sd">        The set of values for which to compute the percentiles.</span>
-<span class="sd">    perc: 1-dim int or float :term:</span>
+<span class="sd">    perc: 1-dim int or float :term:`array_like`</span>
 <span class="sd">        One or multiple percentile values to compute. All values should be</span>
 <span class="sd">        in the range [0,100]. By default, the quartiles are computed.</span>
 <span class="sd">    wts: 1-dim array</span>
@@ -4140,7 +4208,7 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    a: :term:`array_like`.</span>
+<span class="sd">    a: :term:`array_like`</span>
 <span class="sd">        Input data. The histogram is computed over the flattened array.</span>
 <span class="sd">    bins: int or sequence of scalars.</span>
 <span class="sd">        If `bins` is an int, it defines the number of equal-width bins</span>
@@ -4237,7 +4305,7 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    a : :term:`array_like`</span>
+<span class="sd">    a: :term:`array_like`</span>
 <span class="sd">        Array for which to create a moving view.</span>
 <span class="sd">    size : int</span>
 <span class="sd">        Size of the moving view: this is the number of rows to include</span>
@@ -4507,7 +4575,7 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    x: float :term:</span>
+<span class="sd">    x: float :term:`array_like`</span>
 <span class="sd">        Values in the range 0.0 to 1.0, to be pulled to/pushed from ends.</span>
 <span class="sd">    e0: float</span>
 <span class="sd">        Attractor force to the start of the interval (0.0). A negative</span>
@@ -4606,25 +4674,32 @@
 <span class="sd">    length, the `nuni` and `e0` can be used to create unevenly spaced</span>
 <span class="sd">    seed values.</span>
 
-<span class="sd">    Parameters:</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    n: int</span>
+<span class="sd">        The number of intervals in which to divide the range. This will</span>
+<span class="sd">        yield `n+1` parameter values.</span>
+<span class="sd">    nuni: 0..n-1</span>
+<span class="sd">        The number of intervals at the end of the range that</span>
+<span class="sd">        will have equal length. If n &lt; 2, this function is equivalent</span>
+<span class="sd">        with `seed(n,e0,0.0)`.</span>
+<span class="sd">    e0: float</span>
+<span class="sd">        Attractor for the start of the range.</span>
+<span class="sd">        A value larger than zero will attract the points closer to the</span>
+<span class="sd">        startpoint, while a negative value will repulse them.</span>
 
-<span class="sd">    - `n`: positive integer: the number of elements (yielding `n+1`</span>
-<span class="sd">      parameter values).</span>
-<span class="sd">    - `nuni`: 0..n-1: number of intervals at the end of the range that</span>
-<span class="sd">      will have equal length. If n &lt; 2, this funnction is equivalent</span>
-<span class="sd">      with seed(n,e0,0.0).</span>
-<span class="sd">    - `e0` : float: attractor for the start of the range.</span>
-<span class="sd">      A value larger than zero will attract the points closer to the</span>
-<span class="sd">      startpoint, while a negative value will repulse them.</span>
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    float array</span>
+<span class="sd">        A list of `n+1` float values in the range 0.0 to 1.0.</span>
+<span class="sd">        The values are in ascending order, starting with 0.0 and ending with 1.0.</span>
 
-<span class="sd">    Returns a list of `n+1` float values in the range 0.0 to 1.0.</span>
-<span class="sd">    The values are in ascending order, starting with 0.0 and ending with 1.0.</span>
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    `seed`: an analogue function with attractors at both ends of the range.</span>
 
-<span class="sd">    See also :func: `seed` for an analogue function with attractors at</span>
-<span class="sd">    both ends of the range.</span>
-
-<span class="sd">    Example:</span>
-
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; set_printoptions(precision=4)</span>
 <span class="sd">    &gt;&gt;&gt; S = seed1(5,0,1.)</span>
 <span class="sd">    &gt;&gt;&gt; print(S)</span>
@@ -4772,6 +4847,7 @@
 <span class="sd">        ``elems.max() + 1``.</span>
 
 <span class="sd">    Returns</span>
+<span class="sd">    -------</span>
 <span class="sd">    sum: float array (nnod, nval)</span>
 <span class="sd">        The sum of all the values at the same node.</span>
 <span class="sd">    cnt: int array (nnod)</span>
@@ -4807,6 +4883,7 @@
 <span class="sd">        ``elems.max() + 1``.</span>
 
 <span class="sd">    Returns</span>
+<span class="sd">    -------</span>
 <span class="sd">    avg: float array (nnod, nval)</span>
 <span class="sd">        The average of all the values at the same node.</span>
 
@@ -4917,7 +4994,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -4925,7 +5002,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jun 17, 2019.
+      Last updated on Jun 27, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

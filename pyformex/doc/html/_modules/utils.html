@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>utils &#8212; pyFormex 1.0.7 documentation</title>
+    <title>utils &#8212; pyFormex 1.2.0-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -127,7 +127,6 @@
 <span class="sd">importing the module.</span>
 
 <span class="sd">&quot;&quot;&quot;</span>
-<span class="kn">from</span> <span class="nn">__future__</span> <span class="k">import</span> <span class="n">absolute_import</span><span class="p">,</span> <span class="n">division</span><span class="p">,</span> <span class="n">print_function</span>
 
 <span class="kn">import</span> <span class="nn">os</span>
 <span class="kn">import</span> <span class="nn">re</span>
@@ -141,7 +140,6 @@
 <span class="kn">from</span> <span class="nn">pyformex.process</span> <span class="k">import</span> <span class="n">Process</span>
 
 <span class="c1"># These are here to re-export them as utils functions</span>
-<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="p">(</span><span class="nb">round</span><span class="p">,</span> <span class="n">isFile</span><span class="p">,</span> <span class="n">isString</span><span class="p">)</span>
 <span class="kn">from</span> <span class="nn">pyformex.software</span> <span class="k">import</span> <span class="p">(</span><span class="n">hasModule</span><span class="p">,</span> <span class="n">checkModule</span><span class="p">,</span> <span class="n">requireModule</span><span class="p">,</span>
                                <span class="n">hasExternal</span><span class="p">,</span> <span class="n">checkExternal</span><span class="p">,</span> <span class="n">requireExternal</span><span class="p">,</span>
                                <span class="n">checkVersion</span><span class="p">)</span>
@@ -639,8 +637,6 @@
 <span class="sd">    &gt;&gt;&gt; splitFileDescription(file_description[&#39;pgf&#39;],compr=True)</span>
 <span class="sd">    (&#39;pyFormex geometry files &#39;, [&#39;.pgf&#39;, &#39;.pgf.gz&#39;, &#39;.pgf.bz2&#39;])</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">PY2</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">fdesc</span><span class="p">,</span> <span class="n">unicode</span><span class="p">):</span>
-        <span class="n">fdesc</span> <span class="o">=</span> <span class="n">fdesc</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s1">&#39;utf-8&#39;</span><span class="p">)</span>
     <span class="n">desc</span><span class="p">,</span> <span class="n">ext</span><span class="p">,</span> <span class="n">dummy</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="s1">&#39;[()]&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">fdesc</span><span class="p">)</span>
     <span class="n">ext</span> <span class="o">=</span> <span class="p">[</span><span class="n">e</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="s1">&#39;*&#39;</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">ext</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39; &#39;</span><span class="p">)]</span>
     <span class="k">if</span> <span class="n">compr</span><span class="p">:</span>
@@ -880,6 +876,10 @@
     <span class="n">files</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">listTree</span><span class="p">(</span><span class="n">listdirs</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="nb">sorted</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
                      <span class="n">includedirs</span><span class="o">=</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;sourcedirs&#39;</span><span class="p">],</span>
                      <span class="n">includefiles</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;.*\.py$&#39;</span><span class="p">,</span> <span class="s1">&#39;pyformexrc&#39;</span><span class="p">],</span> <span class="n">symlinks</span><span class="o">=</span><span class="n">symlinks</span><span class="p">)</span>
+    <span class="c1"># Add the one file from vtk_light that is really pyFormex source</span>
+    <span class="n">onemore</span> <span class="o">=</span> <span class="n">path</span> <span class="o">/</span> <span class="s2">&quot;vtk_light&quot;</span> <span class="o">/</span> <span class="s2">&quot;__init__.py&quot;</span>
+    <span class="k">if</span> <span class="n">onemore</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="n">files</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">onemore</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()))</span>
     <span class="k">if</span> <span class="n">extended</span><span class="p">:</span>
         <span class="n">searchdirs</span> <span class="o">=</span> <span class="p">[</span><span class="n">Path</span><span class="p">(</span><span class="n">i</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;appdirs&#39;</span><span class="p">]</span> <span class="o">+</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;scriptdirs&#39;</span><span class="p">]]</span>
         <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="nb">set</span><span class="p">(</span><span class="n">searchdirs</span><span class="p">):</span>
@@ -923,12 +923,6 @@
     <span class="n">dirname</span> <span class="o">=</span> <span class="n">files</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">parent</span>
     <span class="n">dirlen</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">dirname</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
     <span class="n">modules</span> <span class="o">=</span> <span class="p">[</span><span class="n">fn</span><span class="p">[</span><span class="n">dirlen</span><span class="p">:]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;.py&#39;</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;/&#39;</span><span class="p">,</span> <span class="s1">&#39;.&#39;</span><span class="p">)</span> <span class="k">for</span> <span class="n">fn</span> <span class="ow">in</span> <span class="n">files</span><span class="p">]</span>
-    <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">PY3</span><span class="p">:</span>
-        <span class="k">if</span> <span class="s1">&#39;compat_2k&#39;</span> <span class="ow">in</span> <span class="n">modules</span><span class="p">:</span>
-            <span class="n">modules</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="s1">&#39;compat_2k&#39;</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">PY2</span><span class="p">:</span>
-        <span class="k">if</span> <span class="s1">&#39;compat_3k&#39;</span> <span class="ow">in</span> <span class="n">modules</span><span class="p">:</span>
-            <span class="n">modules</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="s1">&#39;compat_3k&#39;</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">package</span> <span class="o">==</span> <span class="s1">&#39;core&#39;</span><span class="p">:</span>
         <span class="c1"># only core</span>
         <span class="n">modules</span> <span class="o">=</span> <span class="p">[</span><span class="n">m</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">modules</span> <span class="k">if</span> <span class="ow">not</span> <span class="s1">&#39;.&#39;</span> <span class="ow">in</span> <span class="n">m</span><span class="p">]</span>
@@ -942,6 +936,26 @@
         <span class="n">modules</span> <span class="o">=</span> <span class="p">[</span><span class="n">m</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">modules</span> <span class="k">if</span> <span class="n">m</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">package</span><span class="o">+</span><span class="s1">&#39;.&#39;</span><span class="p">)]</span>
 
     <span class="k">return</span> <span class="n">modules</span></div>
+
+
+<div class="viewcode-block" id="findModuleSource"><a class="viewcode-back" href="../ref/utils.html#utils.findModuleSource">[docs]</a><span class="k">def</span> <span class="nf">findModuleSource</span><span class="p">(</span><span class="n">module</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Find the path of the source file of a module</span>
+
+<span class="sd">    module is either an imported module (pkg.mod) or a string with the module</span>
+<span class="sd">    name (&#39;pkg.mod&#39;), imported or not.</span>
+<span class="sd">    Returns the source file from which the module was/would be loaded when</span>
+<span class="sd">    imported.</span>
+<span class="sd">    Raises an error if the module can not be imported or</span>
+<span class="sd">    does not have a source file.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="kn">import</span> <span class="nn">importlib.util</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="n">spec</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">util</span><span class="o">.</span><span class="n">find_spec</span><span class="p">(</span><span class="n">module</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">spec</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span><span class="s2">&quot;Can&#39;t find module </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">module</span><span class="p">))</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">spec</span> <span class="o">=</span> <span class="n">module</span><span class="o">.</span><span class="n">__spec__</span>
+    <span class="k">return</span> <span class="n">spec</span><span class="o">.</span><span class="n">origin</span></div>
 
 
 <div class="viewcode-block" id="diskSpace"><a class="viewcode-back" href="../ref/utils.html#utils.diskSpace">[docs]</a><span class="k">def</span> <span class="nf">diskSpace</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ndigits</span><span class="o">=</span><span class="mi">2</span><span class="p">):</span>
@@ -1037,51 +1051,25 @@
 <span class="c1">## Temporary Files ##</span>
 <span class="c1">#####################</span>
 
-<span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">PY2</span><span class="p">:</span>
+<div class="viewcode-block" id="TempDir"><a class="viewcode-back" href="../ref/utils.html#utils.TempDir">[docs]</a><span class="k">class</span> <span class="nc">TempDir</span><span class="p">(</span><span class="n">tempfile</span><span class="o">.</span><span class="n">TemporaryDirectory</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;A temporary directory that can be used as a context manager.</span>
 
-    <span class="k">class</span> <span class="nc">TempDir</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;A temporary directory that can be used as a context manager.&quot;&quot;&quot;</span>
+<span class="sd">    This is a wrapper around Python&#39;s tempfile.TemporaryDirectory.</span>
+<span class="sd">    The difference is that it has an extra .path attribute returning</span>
+<span class="sd">    the directory name as a Path, and the context manager also returns</span>
+<span class="sd">    a Path instead of a str.</span>
 
-        <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s1">&#39;tmp&#39;</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">(</span><span class="n">suffix</span><span class="p">,</span> <span class="n">prefix</span><span class="p">,</span> <span class="nb">dir</span><span class="p">))</span>
+<span class="sd">    &quot;&quot;&quot;</span>
 
-        <span class="nd">@property</span>
-        <span class="k">def</span> <span class="nf">name</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-            <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">)</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">suffix</span><span class="p">,</span> <span class="n">prefix</span><span class="p">,</span> <span class="nb">dir</span><span class="p">)</span>
 
-        <span class="k">def</span> <span class="nf">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-            <span class="k">return</span> <span class="s2">&quot;&lt;</span><span class="si">{}</span><span class="s2"> </span><span class="si">{!r}</span><span class="s2">&gt;&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+    <span class="nd">@property</span>
+    <span class="k">def</span> <span class="nf">path</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">Path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
 
-        <span class="k">def</span> <span class="nf">__enter__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">path</span>
-
-        <span class="k">def</span> <span class="nf">__exit__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">exc</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">tb</span><span class="p">):</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">cleanup</span><span class="p">()</span>
-
-        <span class="k">def</span> <span class="nf">cleanup</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">removeTree</span><span class="p">()</span>
-
-<span class="k">else</span><span class="p">:</span>
-
-<div class="viewcode-block" id="TempDir"><a class="viewcode-back" href="../ref/utils.html#utils.TempDir">[docs]</a>    <span class="k">class</span> <span class="nc">TempDir</span><span class="p">(</span><span class="n">tempfile</span><span class="o">.</span><span class="n">TemporaryDirectory</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;A temporary directory that can be used as a context manager.</span>
-
-<span class="sd">        This is a wrapper around Python&#39;s tempfile.TemporaryDirectory.</span>
-<span class="sd">        The difference is that it has an extra .path attribute returning</span>
-<span class="sd">        the directory name as a Path, and the context manager also returns</span>
-<span class="sd">        a Path instead of a str.</span>
-
-<span class="sd">        &quot;&quot;&quot;</span>
-
-        <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-            <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">suffix</span><span class="p">,</span> <span class="n">prefix</span><span class="p">,</span> <span class="nb">dir</span><span class="p">)</span>
-
-        <span class="nd">@property</span>
-        <span class="k">def</span> <span class="nf">path</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-            <span class="k">return</span> <span class="n">Path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
-
-        <span class="k">def</span> <span class="nf">__enter__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">path</span></div>
+    <span class="k">def</span> <span class="nf">__enter__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">path</span></div>
 
 
 <div class="viewcode-block" id="TempFile"><a class="viewcode-back" href="../ref/utils.html#utils.TempFile">[docs]</a><span class="k">def</span> <span class="nf">TempFile</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
@@ -1120,7 +1108,7 @@
     <span class="n">zfil</span> <span class="o">=</span> <span class="n">ZipFile</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">members</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">zfil</span><span class="o">.</span><span class="n">extractAll</span><span class="p">()</span>
-    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">members</span><span class="p">,</span> <span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">unicode</span><span class="p">)):</span>
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">members</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
         <span class="n">zfil</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="n">members</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">zfil</span><span class="o">.</span><span class="n">extractAll</span><span class="p">(</span><span class="n">members</span><span class="o">=</span><span class="n">members</span><span class="p">)</span></div>
@@ -1158,6 +1146,19 @@
 <span class="c1">## Text conversion  tools ##</span>
 <span class="c1">############################</span>
 
+<div class="viewcode-block" id="to_str"><a class="viewcode-back" href="../ref/utils.html#utils.to_str">[docs]</a><span class="k">def</span> <span class="nf">to_str</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Silently convert bytes to str.</span>
+
+<span class="sd">    The input is either str or bytes. The output is always str.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">s</span>
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">bytes</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">valueError</span><span class="p">(</span><span class="s2">&quot;Input should be str or bytes&quot;</span><span class="p">)</span></div>
+
+
 <div class="viewcode-block" id="strNorm"><a class="viewcode-back" href="../ref/utils.html#utils.strNorm">[docs]</a><span class="k">def</span> <span class="nf">strNorm</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Normalize a string.</span>
 
@@ -1183,12 +1184,12 @@
 
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="kn">import</span> <span class="nn">unicodedata</span>
-    <span class="n">text</span> <span class="o">=</span> <span class="n">unicode</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
     <span class="n">result</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">_punct_re</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">lower</span><span class="p">()):</span>
         <span class="n">word</span> <span class="o">=</span> <span class="n">unicodedata</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s1">&#39;NFKD&#39;</span><span class="p">,</span> <span class="n">word</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s1">&#39;ascii&#39;</span><span class="p">,</span> <span class="s1">&#39;ignore&#39;</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">word</span><span class="p">:</span>
-            <span class="n">word</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">to_str</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
+            <span class="n">word</span> <span class="o">=</span> <span class="n">to_str</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
             <span class="n">result</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">delim</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">result</span><span class="p">)</span></div>
 
@@ -1662,6 +1663,17 @@
     <span class="sd">&quot;&quot;&quot;Find the name of the user.&quot;&quot;&quot;</span>
     <span class="kn">import</span> <span class="nn">getpass</span>
     <span class="k">return</span> <span class="n">getpass</span><span class="o">.</span><span class="n">getuser</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="isString"><a class="viewcode-back" href="../ref/utils.html#utils.isString">[docs]</a><span class="k">def</span> <span class="nf">isString</span><span class="p">(</span><span class="n">o</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Test if an object is a string (ascii or unicode)&quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="isFile"><a class="viewcode-back" href="../ref/utils.html#utils.isFile">[docs]</a><span class="k">def</span> <span class="nf">isFile</span><span class="p">(</span><span class="n">o</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Test if an object is a file&quot;&quot;&quot;</span>
+    <span class="kn">import</span> <span class="nn">io</span>
+    <span class="k">return</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="n">io</span><span class="o">.</span><span class="n">IOBase</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="is_script"><a class="viewcode-back" href="../ref/utils.html#utils.is_script">[docs]</a><span class="k">def</span> <span class="nf">is_script</span><span class="p">(</span><span class="n">appname</span><span class="p">):</span>
@@ -2505,7 +2517,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -2513,7 +2525,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jun 17, 2019.
+      Last updated on Jun 27, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

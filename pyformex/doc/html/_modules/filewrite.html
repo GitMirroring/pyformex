@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>filewrite &#8212; pyFormex 1.0.7 documentation</title>
+    <title>filewrite &#8212; pyFormex 1.2.0-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -129,7 +129,6 @@
 <span class="sd">in the pyFormex C-library) and allow to easily create new exporters for</span>
 <span class="sd">other formats.</span>
 <span class="sd">&quot;&quot;&quot;</span>
-<span class="kn">from</span> <span class="nn">__future__</span> <span class="k">import</span> <span class="n">absolute_import</span><span class="p">,</span> <span class="n">division</span><span class="p">,</span> <span class="n">print_function</span>
 
 <span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 
@@ -139,13 +138,8 @@
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
 
 
-<span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">PY3</span><span class="p">:</span>
-    <span class="c1"># We can not use the accelerated functions</span>
-    <span class="kn">from</span> <span class="nn">pyformex.lib.misc_e</span> <span class="k">import</span> <span class="n">tofile_int32</span><span class="p">,</span> <span class="n">tofile_float32</span>
-<span class="k">else</span><span class="p">:</span>
-    <span class="kn">from</span> <span class="nn">pyformex.lib</span> <span class="k">import</span> <span class="n">misc</span>
-    <span class="n">tofile_int32</span> <span class="o">=</span> <span class="n">misc</span><span class="o">.</span><span class="n">tofile_int32</span>
-    <span class="n">tofile_float32</span> <span class="o">=</span> <span class="n">misc</span><span class="o">.</span><span class="n">tofile_float32</span>
+<span class="c1"># We can not use the accelerated functions</span>
+<span class="kn">from</span> <span class="nn">pyformex.lib.misc_e</span> <span class="k">import</span> <span class="n">tofile_int32</span><span class="p">,</span> <span class="n">tofile_float32</span>
 
 <span class="c1">#</span>
 <span class="c1"># DEVS: Do not use Int and Float here, but np.int32 and np.float32</span>
@@ -430,7 +424,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -438,7 +432,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jun 17, 2019.
+      Last updated on Jun 27, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

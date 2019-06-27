@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>plugins.fe &#8212; pyFormex 1.0.7 documentation</title>
+    <title>plugins.fe &#8212; pyFormex 1.2.0-r1 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -123,63 +123,76 @@
 <span class="sd">Finite element models are geometrical models that consist of a unique</span>
 <span class="sd">set of nodal coordinates and one of more sets of elements.</span>
 <span class="sd">&quot;&quot;&quot;</span>
-<span class="kn">from</span> <span class="nn">__future__</span> <span class="k">import</span> <span class="n">absolute_import</span><span class="p">,</span> <span class="n">division</span><span class="p">,</span> <span class="n">print_function</span>
 
 <span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 
 <span class="kn">import</span> <span class="nn">pyformex</span> <span class="k">as</span> <span class="nn">pf</span>
-<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="nb">zip</span>
+<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">arraytools</span> <span class="k">as</span> <span class="n">at</span>
 <span class="kn">from</span> <span class="nn">pyformex.coords</span> <span class="k">import</span> <span class="n">Coords</span>
 <span class="kn">from</span> <span class="nn">pyformex.connectivity</span> <span class="k">import</span> <span class="n">Connectivity</span>
-<span class="kn">from</span> <span class="nn">pyformex.geometry</span> <span class="k">import</span> <span class="n">Geometry</span>
 <span class="kn">from</span> <span class="nn">pyformex.mesh</span> <span class="k">import</span> <span class="n">Mesh</span><span class="p">,</span> <span class="n">mergeMeshes</span>
 
 
 <span class="c1">######################## Finite Element Model ##########################</span>
 
-<div class="viewcode-block" id="Model"><a class="viewcode-back" href="../../ref/plugins.fe.html#plugins.fe.Model">[docs]</a><span class="k">class</span> <span class="nc">Model</span><span class="p">(</span><span class="n">Geometry</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Contains all FE model data.&quot;&quot;&quot;</span>
 
-    <span class="n">_set_coords</span> <span class="o">=</span> <span class="n">Geometry</span><span class="o">.</span><span class="n">_set_coords_inplace</span>
+<div class="viewcode-block" id="FEModel"><a class="viewcode-back" href="../../ref/plugins.fe.html#plugins.fe.FEModel">[docs]</a><span class="k">class</span> <span class="nc">FEModel</span><span class="p">():</span>
+    <span class="sd">&quot;&quot;&quot;A base class for a Finite Element Model.</span>
 
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">coords</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">elems</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">meshes</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">fuse</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Create new model data.</span>
+<span class="sd">    An FEModel is a collection of :class:`Mesh` instances which share a</span>
+<span class="sd">    single group of nodes.</span>
 
-<span class="sd">        coords is an array with nodal coordinates</span>
-<span class="sd">        elems is either a single element connectivity array, or a list of such.</span>
-<span class="sd">        In a simple case, coords and elems can be the arrays obtained by</span>
-<span class="sd">        ``coords, elems = F.feModel()``.</span>
-<span class="sd">        This is however limited to a model where all elements have the same</span>
-<span class="sd">        number of nodes. Then you can use the list of elems arrays. The &#39;fe&#39;</span>
-<span class="sd">        plugin has a helper function to create this list. E.g., if ``FL`` is a</span>
-<span class="sd">        list of Formices (possibly with different plexitude), then</span>
-<span class="sd">        ``fe.mergeModels([Fi.feModel() for Fi in FL])``</span>
-<span class="sd">        will return the (coords,elems) tuple to create the Model.</span>
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from ..formex import Formex</span>
+<span class="sd">    &gt;&gt;&gt; M0 = Formex(&#39;4:01234412&#39;).toMesh().setProp(1)</span>
+<span class="sd">    &gt;&gt;&gt; M1 = Formex(&#39;3:027138&#39;).toMesh().setProp(2)</span>
+<span class="sd">    &gt;&gt;&gt; FEM = FEModel([M0,M1])</span>
+<span class="sd">    Finite Element Model</span>
+<span class="sd">    Number of nodes: 7</span>
+<span class="sd">    Number of elements: 4</span>
+<span class="sd">    Number of element groups: 2</span>
+<span class="sd">    Number of elements per group: [2, 2]</span>
+<span class="sd">    Plexitude of each group: [4, 3]</span>
+<span class="sd">    &gt;&gt;&gt; print(FEM.celems)</span>
+<span class="sd">    [0 2 4]</span>
+<span class="sd">    &gt;&gt;&gt; for p in FEM.props: print(p)</span>
+<span class="sd">    [1 1]</span>
+<span class="sd">    [2 2]</span>
+<span class="sd">    &gt;&gt;&gt; for M in FEM.meshes: print(M)</span>
+<span class="sd">    Mesh: nnodes: 7, nelems: 2, nplex: 4, level: 2, eltype: quad4</span>
+<span class="sd">      BBox: [-1. -1.  0.], [ 1.  1.  0.]</span>
+<span class="sd">      Size: [ 2.  2.  0.]</span>
+<span class="sd">      Area: 2.0</span>
+<span class="sd">    Mesh: nnodes: 7, nelems: 2, nplex: 3, level: 2, eltype: tri3</span>
+<span class="sd">      BBox: [-1. -1.  0.], [ 1.  1.  0.]</span>
+<span class="sd">      Size: [ 2.  2.  0.]</span>
+<span class="sd">      Area: 1.0</span>
+<span class="sd">    &quot;&quot;&quot;</span>
 
-<span class="sd">        The model can have node and element property numbers.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">Geometry</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">meshes</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">coords</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">elems</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;You can not use nodes/elems together with meshes&quot;</span><span class="p">)</span>
-            <span class="k">for</span> <span class="n">M</span> <span class="ow">in</span> <span class="n">meshes</span><span class="p">:</span>
-                <span class="k">if</span> <span class="n">M</span><span class="o">.</span><span class="n">prop</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-                    <span class="n">M</span><span class="o">.</span><span class="n">setProp</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span> <span class="o">=</span> <span class="n">mergeMeshes</span><span class="p">(</span><span class="n">meshes</span><span class="p">,</span> <span class="n">fuse</span><span class="o">=</span><span class="n">fuse</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">prop</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">M</span><span class="o">.</span><span class="n">prop</span> <span class="k">for</span> <span class="n">M</span> <span class="ow">in</span> <span class="n">meshes</span><span class="p">])</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">elems</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
-                <span class="n">elems</span> <span class="o">=</span> <span class="p">[</span><span class="n">elems</span><span class="p">]</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">coords</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">coords</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">elems</span> <span class="o">=</span> <span class="p">[</span><span class="n">Connectivity</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">elems</span><span class="p">]</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">prop</span> <span class="o">=</span> <span class="kc">None</span>
-            <span class="n">meshes</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">meshes</span><span class="p">()</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">meshes</span><span class="p">,</span> <span class="n">fuse</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Create a new FEModel.&quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">meshes</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+            <span class="n">meshes</span> <span class="o">=</span> <span class="p">[</span><span class="n">meshes</span><span class="p">]</span>
+
+        <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">meshes</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">Mesh</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Expected a Mesh or a list thereof.&quot;</span><span class="p">)</span>
+
         <span class="n">nnodes</span> <span class="o">=</span> <span class="p">[</span><span class="n">m</span><span class="o">.</span><span class="n">nnodes</span><span class="p">()</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">meshes</span><span class="p">]</span>
         <span class="n">nelems</span> <span class="o">=</span> <span class="p">[</span><span class="n">m</span><span class="o">.</span><span class="n">nelems</span><span class="p">()</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">meshes</span><span class="p">]</span>
         <span class="n">nplex</span> <span class="o">=</span> <span class="p">[</span><span class="n">m</span><span class="o">.</span><span class="n">nplex</span><span class="p">()</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">meshes</span><span class="p">]</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">cnodes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">([</span><span class="mi">0</span><span class="p">]</span><span class="o">+</span><span class="n">nnodes</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">celems</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">([</span><span class="mi">0</span><span class="p">]</span><span class="o">+</span><span class="n">nelems</span><span class="p">)</span>
+        <span class="n">coords</span><span class="p">,</span> <span class="n">elems</span> <span class="o">=</span> <span class="n">mergeMeshes</span><span class="p">(</span><span class="n">meshes</span><span class="p">,</span> <span class="n">fuse</span><span class="o">=</span><span class="n">fuse</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+        <span class="n">prop</span> <span class="o">=</span> <span class="p">[</span><span class="n">m</span><span class="o">.</span><span class="n">prop</span> <span class="k">if</span> <span class="n">m</span><span class="o">.</span><span class="n">prop</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">m</span><span class="o">.</span><span class="n">toProp</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">meshes</span><span class="p">]</span>
+        <span class="c1"># Store the info</span>
+        <span class="c1"># We do not store the Meshes, to keep coords/elems info mutable</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">coords</span> <span class="o">=</span> <span class="n">coords</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">elems</span> <span class="o">=</span> <span class="n">elems</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">prop</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">prop</span><span class="p">)</span>
+        <span class="c1"># Store info to translate node/element numbers from Mesh to FEModel</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cnodes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">([</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">nnodes</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">celems</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">([</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">nelems</span><span class="p">)</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Finite Element Model&quot;</span><span class="p">)</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Number of nodes: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Number of elements: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">celems</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
@@ -188,33 +201,36 @@
         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Number of elements per group: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">nelems</span><span class="p">)</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Plexitude of each group: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">nplex</span><span class="p">)</span>
 
-    <span class="k">def</span> <span class="nf">_select</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sel</span><span class="p">,</span> <span class="n">compact</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span>
-
-<div class="viewcode-block" id="Model.meshes"><a class="viewcode-back" href="../../ref/plugins.fe.html#plugins.fe.Model.meshes">[docs]</a>    <span class="k">def</span> <span class="nf">meshes</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Return the parts as a list of meshes&quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="p">[</span><span class="n">Mesh</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">]</span></div>
-
-<div class="viewcode-block" id="Model.nnodes"><a class="viewcode-back" href="../../ref/plugins.fe.html#plugins.fe.Model.nnodes">[docs]</a>    <span class="k">def</span> <span class="nf">nnodes</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Return the number of nodes in the model.&quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span></div>
-
-<div class="viewcode-block" id="Model.nelems"><a class="viewcode-back" href="../../ref/plugins.fe.html#plugins.fe.Model.nelems">[docs]</a>    <span class="k">def</span> <span class="nf">nelems</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Return the number of elements in the model.&quot;&quot;&quot;</span>
+<div class="viewcode-block" id="FEModel.nelems"><a class="viewcode-back" href="../../ref/plugins.fe.html#plugins.fe.FEModel.nelems">[docs]</a>    <span class="k">def</span> <span class="nf">nelems</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Return the total number of elements in the model.&quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">celems</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span></div>
 
-<div class="viewcode-block" id="Model.ngroups"><a class="viewcode-back" href="../../ref/plugins.fe.html#plugins.fe.Model.ngroups">[docs]</a>    <span class="k">def</span> <span class="nf">ngroups</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<div class="viewcode-block" id="FEModel.nnodes"><a class="viewcode-back" href="../../ref/plugins.fe.html#plugins.fe.FEModel.nnodes">[docs]</a>    <span class="k">def</span> <span class="nf">nnodes</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Return the total number of nodes in the model.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span></div>
+
+<div class="viewcode-block" id="FEModel.ngroups"><a class="viewcode-back" href="../../ref/plugins.fe.html#plugins.fe.FEModel.ngroups">[docs]</a>    <span class="k">def</span> <span class="nf">ngroups</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the number of element groups in the model.&quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">)</span></div>
 
-<div class="viewcode-block" id="Model.mplex"><a class="viewcode-back" href="../../ref/plugins.fe.html#plugins.fe.Model.mplex">[docs]</a>    <span class="k">def</span> <span class="nf">mplex</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<div class="viewcode-block" id="FEModel.mplex"><a class="viewcode-back" href="../../ref/plugins.fe.html#plugins.fe.FEModel.mplex">[docs]</a>    <span class="k">def</span> <span class="nf">mplex</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the plexitude of all the element groups in the model.</span>
 
 <span class="sd">        Returns a list of integers.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="p">[</span><span class="n">e</span><span class="o">.</span><span class="n">nplex</span><span class="p">()</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">]</span></div>
+        <span class="k">return</span> <span class="p">[</span><span class="n">m</span><span class="o">.</span><span class="n">nplex</span><span class="p">()</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">]</span></div>
 
-<div class="viewcode-block" id="Model.splitElems"><a class="viewcode-back" href="../../ref/plugins.fe.html#plugins.fe.Model.splitElems">[docs]</a>    <span class="k">def</span> <span class="nf">splitElems</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">elems</span><span class="p">):</span>
+    <span class="nd">@property</span>
+    <span class="k">def</span> <span class="nf">props</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Return the individual prop for all meshes&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">prop</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">j</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span><span class="n">j</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">celems</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span><span class="bp">self</span><span class="o">.</span><span class="n">celems</span><span class="p">[</span><span class="mi">1</span><span class="p">:])]</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span> <span class="nf">meshes</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Return the parts as a list of meshes&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">Mesh</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">prop</span><span class="o">=</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span><span class="p">,</span><span class="n">p</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">props</span><span class="p">)]</span>
+
+<div class="viewcode-block" id="FEModel.splitElems"><a class="viewcode-back" href="../../ref/plugins.fe.html#plugins.fe.FEModel.splitElems">[docs]</a>    <span class="k">def</span> <span class="nf">splitElems</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">elems</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Splits a set of element numbers over the element groups.</span>
 
 <span class="sd">        Parameters:</span>
@@ -237,7 +253,7 @@
         <span class="k">return</span> <span class="n">split</span><span class="p">,</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="o">-</span> <span class="n">ofs</span> <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">ofs</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">split</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">celems</span><span class="p">)]</span></div>
 
 
-<div class="viewcode-block" id="Model.elemNrs"><a class="viewcode-back" href="../../ref/plugins.fe.html#plugins.fe.Model.elemNrs">[docs]</a>    <span class="k">def</span> <span class="nf">elemNrs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">group</span><span class="p">,</span> <span class="n">elems</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="FEModel.elemNrs"><a class="viewcode-back" href="../../ref/plugins.fe.html#plugins.fe.FEModel.elemNrs">[docs]</a>    <span class="k">def</span> <span class="nf">elemNrs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">group</span><span class="p">,</span> <span class="n">elems</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the global element numbers for elements in group</span>
 
 <span class="sd">        Parameters:</span>
@@ -253,7 +269,7 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">celems</span><span class="p">[</span><span class="n">group</span><span class="p">]</span> <span class="o">+</span> <span class="n">elems</span></div>
 
 
-<div class="viewcode-block" id="Model.getElems"><a class="viewcode-back" href="../../ref/plugins.fe.html#plugins.fe.Model.getElems">[docs]</a>    <span class="k">def</span> <span class="nf">getElems</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sets</span><span class="p">):</span>
+<div class="viewcode-block" id="FEModel.getElems"><a class="viewcode-back" href="../../ref/plugins.fe.html#plugins.fe.FEModel.getElems">[docs]</a>    <span class="k">def</span> <span class="nf">getElems</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sets</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the definitions of the elements in sets.</span>
 
 <span class="sd">        sets should be a list of element sets with length equal to the</span>
@@ -268,7 +284,7 @@
         <span class="k">return</span> <span class="p">[</span><span class="n">e</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="k">for</span> <span class="n">e</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">,</span> <span class="n">sets</span><span class="p">)]</span></div>
 
 
-<div class="viewcode-block" id="Model.renumber"><a class="viewcode-back" href="../../ref/plugins.fe.html#plugins.fe.Model.renumber">[docs]</a>    <span class="k">def</span> <span class="nf">renumber</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">old</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">new</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="FEModel.renumber"><a class="viewcode-back" href="../../ref/plugins.fe.html#plugins.fe.FEModel.renumber">[docs]</a>    <span class="k">def</span> <span class="nf">renumber</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">old</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">new</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Renumber a set of nodes.</span>
 
 <span class="sd">        old and new are equally sized lists with unique node numbers, all</span>
@@ -311,91 +327,32 @@
         <span class="k">return</span> <span class="n">oldnew</span><span class="p">,</span> <span class="n">newold</span></div></div>
 
 
-<div class="viewcode-block" id="FEModel"><a class="viewcode-back" href="../../ref/plugins.fe.html#plugins.fe.FEModel">[docs]</a><span class="k">class</span> <span class="nc">FEModel</span><span class="p">(</span><span class="n">Geometry</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;A Finite Element Model.</span>
-
-<span class="sd">    This class is intended to collect all data concerning a Finite Element</span>
-<span class="sd">    Model. In due time it may replace the Model class. Currently it only</span>
-<span class="sd">    holds geometrical data, but will probably be expanded later to include</span>
-<span class="sd">    a property database holding material data, boundary conditions, loading</span>
-<span class="sd">    conditions and simulation step data.</span>
-
-<span class="sd">    While the Model class stores the geometry  in a single coords block</span>
-<span class="sd">    and multiple elems blocks, the new FEModel class uses a list of Meshes.</span>
-<span class="sd">    The Meshes do not have to be compact though, and thus all Meshes in the</span>
-<span class="sd">    FEModel could used the same coords block, resulting in an equivalent</span>
-<span class="sd">    model as the old Model class. But the Meshes may also use different</span>
-<span class="sd">    coords blocks, allowing to accomodate better to versatile applications.</span>
-
-
-<span class="sd">    &quot;&quot;&quot;</span>
-
-    <span class="n">_set_coords</span> <span class="o">=</span> <span class="n">Geometry</span><span class="o">.</span><span class="n">_set_coords_inplace</span>
-
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">meshes</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Create a new FEModel.&quot;&quot;&quot;</span>
-        <span class="n">Geometry</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">meshes</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
-            <span class="n">meshes</span> <span class="o">=</span> <span class="p">[</span><span class="n">meshes</span><span class="p">]</span>
-
-        <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">meshes</span><span class="p">:</span>
-            <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">Mesh</span><span class="p">):</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Expected a Mesh or a list thereof.&quot;</span><span class="p">)</span>
-
-        <span class="n">nnodes</span> <span class="o">=</span> <span class="p">[</span><span class="n">m</span><span class="o">.</span><span class="n">nnodes</span><span class="p">()</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">meshes</span><span class="p">]</span>
-        <span class="n">nelems</span> <span class="o">=</span> <span class="p">[</span><span class="n">m</span><span class="o">.</span><span class="n">nelems</span><span class="p">()</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">meshes</span><span class="p">]</span>
-        <span class="n">nplex</span> <span class="o">=</span> <span class="p">[</span><span class="n">m</span><span class="o">.</span><span class="n">nplex</span><span class="p">()</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">meshes</span><span class="p">]</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">meshes</span> <span class="o">=</span> <span class="n">meshes</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">cnodes</span> <span class="o">=</span> <span class="n">cumsum</span><span class="p">([</span><span class="mi">0</span><span class="p">]</span><span class="o">+</span><span class="n">nnodes</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">celems</span> <span class="o">=</span> <span class="n">cumsum</span><span class="p">([</span><span class="mi">0</span><span class="p">]</span><span class="o">+</span><span class="n">nelems</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Finite Element Model&quot;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Number of nodes: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Number of elements: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">celems</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Number of element groups: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="nb">len</span><span class="p">(</span><span class="n">nelems</span><span class="p">))</span>
-        <span class="c1">#print(&quot;Number of nodes per group: %s&quot; % nnodes)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Number of elements per group: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">nelems</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Plexitude of each group: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">nplex</span><span class="p">)</span>
-
-    <span class="c1"># implement abstractmethods</span>
-
-<div class="viewcode-block" id="FEModel.nelems"><a class="viewcode-back" href="../../ref/plugins.fe.html#plugins.fe.FEModel.nelems">[docs]</a>    <span class="k">def</span> <span class="nf">nelems</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Return the number of elements in the model.&quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">celems</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span></div>
-    <span class="k">def</span> <span class="nf">_select</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sel</span><span class="p">,</span> <span class="n">compact</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span></div>
-
-
-<div class="viewcode-block" id="mergedModel"><a class="viewcode-back" href="../../ref/plugins.fe.html#plugins.fe.mergedModel">[docs]</a><span class="k">def</span> <span class="nf">mergedModel</span><span class="p">(</span><span class="n">meshes</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+<div class="viewcode-block" id="mergedModel"><a class="viewcode-back" href="../../ref/plugins.fe.html#plugins.fe.mergedModel">[docs]</a><span class="nd">@utils</span><span class="o">.</span><span class="n">deprecated_by</span><span class="p">(</span><span class="s1">&#39;fe.mergedModel&#39;</span><span class="p">,</span><span class="s1">&#39;fe.FEModel&#39;</span><span class="p">)</span>
+<span class="k">def</span> <span class="nf">mergedModel</span><span class="p">(</span><span class="n">meshes</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Returns the fe Model obtained from merging individual meshes.</span>
 
 <span class="sd">    The input arguments are (coords,elems) tuples.</span>
 <span class="sd">    The return value is a merged fe Model.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="n">Model</span><span class="p">(</span><span class="o">*</span><span class="n">mergeMeshes</span><span class="p">(</span><span class="n">meshes</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">))</span></div>
+    <span class="k">return</span> <span class="n">FEModel</span><span class="p">(</span><span class="n">meshes</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span></div>
 
 
-<span class="c1"># TODO: rename to &#39;collectRowsByColumnValue&#39; and move to arraytools</span>
-<div class="viewcode-block" id="sortElemsByLoadedFace"><a class="viewcode-back" href="../../ref/plugins.fe.html#plugins.fe.sortElemsByLoadedFace">[docs]</a><span class="k">def</span> <span class="nf">sortElemsByLoadedFace</span><span class="p">(</span><span class="n">ind</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Sort a set of face loaded elements by the loaded face local number</span>
+<span class="k">class</span> <span class="nc">Model</span><span class="p">(</span><span class="n">FEModel</span><span class="p">):</span>
 
-<span class="sd">    ind is a (nelems,2) array, where ind[:,0] are element numbers and</span>
-<span class="sd">    ind[:,1] are the local numbers of the loaded faces</span>
-
-<span class="sd">    Returns a dict with the loaded face number as key and a list of</span>
-<span class="sd">    element numbers as value.</span>
-
-<span class="sd">    For a typical use case, see the FePlast example.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">edgset</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">ind</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">])</span>
-    <span class="n">d</span> <span class="o">=</span> <span class="p">{}</span>
-    <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">edgset</span><span class="p">:</span>
-        <span class="n">d</span><span class="p">[</span><span class="n">e</span><span class="p">]</span> <span class="o">=</span> <span class="n">ind</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">ind</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span><span class="o">==</span><span class="n">e</span><span class="p">)[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">0</span><span class="p">]</span>
-    <span class="k">return</span> <span class="n">d</span></div>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">coords</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">elems</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">meshes</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">fuse</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+        <span class="n">utils</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">&quot;depr_fe_Model&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">meshes</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">coords</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">elems</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;You can not use nodes/elems together with meshes&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">elems</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+                <span class="n">elems</span> <span class="o">=</span> <span class="p">[</span><span class="n">elems</span><span class="p">]</span>
+            <span class="n">coords</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">coords</span><span class="p">)</span>
+            <span class="n">elems</span> <span class="o">=</span> <span class="p">[</span><span class="n">Connectivity</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">elems</span><span class="p">]</span>
+            <span class="n">meshes</span> <span class="o">=</span> <span class="p">[</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span><span class="n">e</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">elems</span> <span class="p">]</span>
+        <span class="n">FEModel</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">meshes</span><span class="p">)</span>
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
-
-    <span class="nb">print</span><span class="p">(</span><span class="vm">__doc__</span><span class="p">)</span>
 
 <span class="c1"># End</span>
 </pre></div>
@@ -415,7 +372,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -423,7 +380,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jun 17, 2019.
+      Last updated on Jun 27, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

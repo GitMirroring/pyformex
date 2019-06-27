@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>43. plugins.fe_abq — Export finite element models in Abaqus™ input file format. &#8212; pyFormex 1.0.7 documentation</title>
+    <title>43. plugins.fe_abq — Export finite element models in Abaqus™ input file format. &#8212; pyFormex 1.2.0-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="plugins.fe.html" title="42. plugins.fe — Finite Element Models in pyFormex."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -286,24 +286,34 @@ output)(Abaqus/Standard only)</li>
 <dl class="class">
 <dt id="plugins.fe_abq.AbqData">
 <em class="property">class </em><code class="descclassname">plugins.fe_abq.</code><code class="descname">AbqData</code><span class="sig-paren">(</span><em>model</em>, <em>prop</em>, <em>nprop=None</em>, <em>eprop=None</em>, <em>steps=[]</em>, <em>res=[]</em>, <em>out=[]</em>, <em>initial=None</em>, <em>eofs=1</em>, <em>nofs=1</em>, <em>extra=''</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#AbqData"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.AbqData" title="Permalink to this definition">¶</a></dt>
-<dd><p>Contains all data required to write the Abaqus input file.</p>
-<ul class="simple">
-<li><cite>model</cite> : a <code class="xref py py-class docutils literal notranslate"><span class="pre">Model</span></code> instance.</li>
-<li><cite>prop</cite>  : the <cite>Property</cite> database.</li>
-<li><cite>nprop</cite> : the node property numbers to be used for by-prop properties.</li>
-<li><cite>eprop</cite> : the element property numbers to be used for by-prop properties.</li>
-<li><cite>steps</cite> : a list of <cite>Step</cite> instances.</li>
-<li><cite>res</cite> : a list of <cite>Result</cite> instances to be applied on all steps.</li>
-<li><cite>out</cite> : a list of <cite>Output</cite> instances to be applied on all steps.</li>
-<li><cite>initial</cite> : a tag or alist of the initial data, such as boundary
-conditions. The default is to apply ALL boundary conditions initially.
+<dd><p>A class collecting all data required to write the Abaqus input file.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>model</strong> (<a class="reference internal" href="plugins.fe.html#plugins.fe.FEModel" title="plugins.fe.FEModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">FEModel</span></code></a>) – The FEModel representing the geometry of the problem. This is a
+Finite Element discretization of the real geometry.</li>
+<li><strong>prop</strong> (<a class="reference internal" href="plugins.properties.html#plugins.properties.PropertyDB" title="plugins.properties.PropertyDB"><code class="xref py py-class docutils literal notranslate"><span class="pre">plugins.properties.PropertyDB</span></code></a>) – The database containing all physical properties (materials, loads,
+boundary conditions) pretaining to the FEModel.</li>
+<li><strong>nprop</strong> (<em>int array-like</em>) – The node property numbers to be used for by-prop properties.</li>
+<li><strong>eprop</strong> (<em>int array-like</em>) – The element property numbers to be used for by-prop properties.</li>
+<li><strong>steps</strong> (list of <cite>Step</cite>) – A list of load/boundary conditions to be applied to the model.</li>
+<li><strong>res</strong> (list of <cite>Result</cite>) – A list of result requests to be applied on all steps.</li>
+<li><strong>out</strong> (list of <cite>Output</cite>) – A list of output requests to be applied on all steps.</li>
+<li><strong>initial</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.7)"><em>list</em></a>) – A tag or a list of initial data, such as boundary conditions, that
+will be applied as initial conditions (i.e. before the first step
+is applied. The default is to apply ALL boundary conditions initially.
 Specify a (possibly non-existing) tag to override the default.</li>
-<li><cite>eofs</cite> : integer defining the element offset for the abaqus numbering.
-Default value is 1.</li>
-<li><cite>nofs</cite> : integer defining the node offset for the abaqus numbering.
-Default value is 1.</li>
-<li><cite>extra</cite> : string to be added at model level.</li>
+<li><strong>eofs</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – An offset for the element numbering. Default value is 1.</li>
+<li><strong>nofs</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – An offset for the node numbering. Default value is 1.</li>
+<li><strong>extra</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – A (multiline) string to be added as is to the .inp file at the
+model level.</li>
 </ul>
+</td>
+</tr>
+</tbody>
+</table>
 <dl class="method">
 <dt id="plugins.fe_abq.AbqData.write">
 <code class="descname">write</code><span class="sig-paren">(</span><em>jobname=None</em>, <em>group_by_eset=True</em>, <em>group_by_group=False</em>, <em>subsets=True</em>, <em>comment=None</em>, <em>header=''</em>, <em>create_part=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe_abq.html#AbqData.write"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe_abq.AbqData.write" title="Permalink to this definition">¶</a></dt>
@@ -464,7 +474,7 @@ Also note that the order in which the options appear is unspecified.</p>
 <p>The pyFormex watermark contains the version used to create the output.
 This should always be the first line of the output file.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fmtWatermark</span><span class="p">())</span>
-<span class="go">** Abaqus input file created by pyFormex 1.0.7 (http://pyformex.org)</span>
+<span class="go">** Abaqus input file created by pyFormex 1.2.0-r1 (http://pyformex.org)</span>
 <span class="go">**</span>
 <span class="go">&lt;BLANKLINE&gt;</span>
 </pre></div>
@@ -1573,7 +1583,7 @@ This should be used to set a correct Abaqus element type matching the mesh.</p>
         <li class="right" >
           <a href="plugins.fe.html" title="42. plugins.fe — Finite Element Models in pyFormex."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1581,7 +1591,7 @@ This should be used to set a correct Abaqus element type matching the mesh.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jun 17, 2019.
+      Last updated on Jun 26, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

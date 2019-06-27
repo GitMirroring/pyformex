@@ -1708,7 +1708,7 @@ class Coords(ndarray):
             3 components for a general direction. The default (axis 2)
             is convenient for working with 2D-structures in the x-y plane.
         around: float :term:`array_like` (3,)
-            If provided, it species a point on the rotation axis. If not,
+            If provided, it specifies a point on the rotation axis. If not,
             the rotation axis goes through the origin of the global axes.
         angle_spec: float, DEG or RAD, optional
             Only used if `angle` is a float.

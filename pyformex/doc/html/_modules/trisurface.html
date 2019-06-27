@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>trisurface &#8212; pyFormex 1.0.7 documentation</title>
+    <title>trisurface &#8212; pyFormex 1.2.0-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -124,7 +124,6 @@
 <span class="sd">Any surface in space, no matter how complex, can be approximated with</span>
 <span class="sd">a triangulated surface.</span>
 <span class="sd">&quot;&quot;&quot;</span>
-<span class="kn">from</span> <span class="nn">__future__</span> <span class="k">import</span> <span class="n">absolute_import</span><span class="p">,</span> <span class="n">division</span><span class="p">,</span> <span class="n">print_function</span>
 
 <span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 
@@ -1490,20 +1489,25 @@
 <span class="sd">        adjacent triangles differ more than a given angle.</span>
 <span class="sd">        The non feature edges then represent edges on a rather smooth surface.</span>
 
-<span class="sd">        Parameters:</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        angle: float</span>
+<span class="sd">            The minimum value of the angle (in degrees) between the normals on</span>
+<span class="sd">            two adjacent triangles in order for the edge to be considered a</span>
+<span class="sd">            feature edge.</span>
 
-<span class="sd">        - `angle`: The angle by which the normals on adjacent triangles</span>
-<span class="sd">          should differ in order for the edge to be marked as a feature.</span>
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        bool array</span>
+<span class="sd">            An array with shape (nedg,) where the feature angles</span>
+<span class="sd">            are marked True.</span>
 
-<span class="sd">        Returns a boolean array with shape (nedg,) where the feature angles</span>
-<span class="sd">        are marked with True.</span>
-
-<span class="sd">        .. note::</span>
-
-<span class="sd">           As a side effect, this also sets the `elem_edges` and `edges`</span>
-<span class="sd">           attributes, which can be used to get the edge data with the same</span>
-<span class="sd">           numbering as used in the returned mask. Thus, the following</span>
-<span class="sd">           constructs a Mesh with the feature edges of a surface S::</span>
+<span class="sd">        Notes</span>
+<span class="sd">        -----</span>
+<span class="sd">        As a side effect, this also sets the `elem_edges` and `edges`</span>
+<span class="sd">        attributes, which can be used to get the edge data with the same</span>
+<span class="sd">        numbering as used in the returned mask. Thus, the following</span>
+<span class="sd">        constructs a Mesh with the feature edges of a surface S::</span>
 
 <span class="sd">             p = S.featureEdges()</span>
 <span class="sd">             Mesh(S.coords,S.edges[p])</span>
@@ -1521,32 +1525,45 @@
         <span class="sd">&quot;&quot;&quot;Partition the surface by splitting it at sharp edges.</span>
 
 <span class="sd">        The surface is partitioned in parts in which all elements can be</span>
-<span class="sd">        reach without ever crossing a sharp edge angle. More precisely,</span>
-<span class="sd">        any two elements that can be connected by a line not crossing an</span>
-<span class="sd">        edge between two elements having their normals differ more than</span>
-<span class="sd">        angle (in degrees), will belong to the same part.</span>
+<span class="sd">        reached without ever crossing a sharp edge angle. More precisely,</span>
+<span class="sd">        any two triangles will belong to the same part if the can be connected</span>
+<span class="sd">        by a line in the surface that does not cross an edge between</span>
+<span class="sd">        two elements having their normals differ more than the specified</span>
+<span class="sd">        angle.</span>
 
-<span class="sd">        The partitioning is returned as an integer array specifying the part</span>
-<span class="sd">        number for eacht triangle.</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        angle: float</span>
+<span class="sd">            The minimum value of the angle (in degrees) between the normals on</span>
+<span class="sd">            two adjacent triangles in order for the edge to be considered a</span>
+<span class="sd">            sharp edge.</span>
+<span class="sd">        sort: str</span>
+<span class="sd">            Defines how the resulting parts are sorted (by assigning them</span>
+<span class="sd">            increasing part numbers). The following sort criteria are currently</span>
+<span class="sd">            defined (any other value will return the parts unsorted):</span>
 
-<span class="sd">        By default the parts are assigned property numbers in decreasing</span>
-<span class="sd">        order of the number of triangles in the part. Setting the sort</span>
-<span class="sd">        argument to &#39;area&#39; will sort the parts according to decreasing</span>
-<span class="sd">        area. Any other value will return the parts unsorted.</span>
+<span class="sd">            - &#39;number&#39;: sort in decreasing order of the number of triangles</span>
+<span class="sd">              in the part. This is the default.</span>
+<span class="sd">            - &#39;area&#39;: sort according to decreasing surface area of the part.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        int array</span>
+<span class="sd">            An int array specifying for each triangle to which part it belongs.</span>
+<span class="sd">            Values are in the range 0..nparts.</span>
+
+<span class="sd">        Notes</span>
+<span class="sd">        -----</span>
+<span class="sd">        In order for the operation to be non-trivial, the specified edges,</span>
+<span class="sd">        possibly together with (parts of) the border, should form one or</span>
+<span class="sd">        more closed loops.</span>
 
 <span class="sd">        Beware that the existence of degenerate elements may cause</span>
 <span class="sd">        unexpected results. If unsure, use the :meth:`removeDegenerate`</span>
 <span class="sd">        method first to remove those elements.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">feat</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">featureEdges</span><span class="p">(</span><span class="n">angle</span><span class="o">=</span><span class="n">angle</span><span class="p">)</span>
-        <span class="n">p</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">maskedEdgeFrontWalk</span><span class="p">(</span><span class="n">mask</span><span class="o">=~</span><span class="n">feat</span><span class="p">,</span> <span class="n">frontinc</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-
-        <span class="k">if</span> <span class="n">sort</span> <span class="o">==</span> <span class="s1">&#39;number&#39;</span><span class="p">:</span>
-            <span class="n">p</span> <span class="o">=</span> <span class="n">sortSubsets</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
-        <span class="k">elif</span> <span class="n">sort</span> <span class="o">==</span> <span class="s1">&#39;area&#39;</span><span class="p">:</span>
-            <span class="n">p</span> <span class="o">=</span> <span class="n">sortSubsets</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">areaNormals</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
-
-        <span class="k">return</span> <span class="n">p</span></div>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">partitionByCurve</span><span class="p">(</span><span class="n">feat</span><span class="p">,</span> <span class="n">sort</span><span class="p">)</span></div>
 
 
     <span class="c1"># This may replace CutWithPlane after it has been proved stable</span>
@@ -2514,6 +2531,77 @@
             <span class="k">return</span> <span class="n">S</span></div>
 
 
+<div class="viewcode-block" id="TriSurface.boolean"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.boolean">[docs]</a>    <span class="k">def</span> <span class="nf">boolean</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">surf</span><span class="p">,</span> <span class="n">op</span><span class="p">,</span> <span class="n">check</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Perform a boolean operation with another surface.</span>
+
+<span class="sd">        Boolean operations between surfaces are a basic operation in</span>
+<span class="sd">        free surface modeling. Both surfaces should be closed orientable</span>
+<span class="sd">        non-intersecting manifolds.</span>
+<span class="sd">        Use the :meth:`check` method to find out.</span>
+
+<span class="sd">        The boolean operations are set operations on the enclosed volumes:</span>
+<span class="sd">        union(&#39;+&#39;), difference(&#39;-&#39;) or intersection(&#39;*&#39;).</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        surf: TriSurface</span>
+<span class="sd">            Another TriSurface that is a closed manifold surface.</span>
+<span class="sd">        op: &#39;+&#39;, &#39;-&#39; or &#39;*&#39;</span>
+<span class="sd">            The boolean operation to perform: union(&#39;+&#39;), difference(&#39;-&#39;)</span>
+<span class="sd">            or intersection(&#39;*&#39;).</span>
+<span class="sd">        check: bool</span>
+<span class="sd">            If True, a check is done that the surfaces are not self-intersecting;</span>
+<span class="sd">            if one of them is, the set of self-intersecting faces is written</span>
+<span class="sd">            (as a GtsSurface) on standard output</span>
+<span class="sd">        verbose: bool</span>
+<span class="sd">             If True, print statistics about the surface.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        TriSurface</span>
+<span class="sd">            A closed manifold TriSurface that is the volume union, difference or</span>
+<span class="sd">            intersection of self with surf.</span>
+
+<span class="sd">        Note</span>
+<span class="sd">        ----</span>
+<span class="sd">        This method uses the external command &#39;gtsset&#39; and will not run if</span>
+<span class="sd">        it is not installed (available from pyformex/extras).</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="kn">from</span> <span class="nn">pyformex.plugins.pyformex_gts</span> <span class="k">import</span> <span class="n">gtsset</span>
+        <span class="k">return</span> <span class="n">gtsset</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">surf</span><span class="p">,</span> <span class="n">op</span><span class="p">,</span> <span class="n">filt</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="s1">&#39;.gts&#39;</span><span class="p">,</span>
+                      <span class="n">check</span><span class="o">=</span><span class="n">check</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="n">verbose</span><span class="p">)</span><span class="o">.</span><span class="n">fuse</span><span class="p">()</span><span class="o">.</span><span class="n">compact</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="TriSurface.intersection"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.intersection">[docs]</a>    <span class="k">def</span> <span class="nf">intersection</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">surf</span><span class="p">,</span> <span class="n">check</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Return the intersection curve(s) of two surfaces.</span>
+
+<span class="sd">        Boolean operations between surfaces are a basic operation in</span>
+<span class="sd">        free surface modeling. Both surfaces should be closed orientable</span>
+<span class="sd">        non-intersecting manifolds.</span>
+<span class="sd">        Use the :meth:`check` method to find out.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        surf: TriSurface</span>
+<span class="sd">            A closed manifold surface.</span>
+<span class="sd">        check: bool, optional</span>
+<span class="sd">            If True, a check is made that the surfaces are not self-intersecting;</span>
+<span class="sd">            if one of them is, the set of self-intersecting faces is written</span>
+<span class="sd">            (as a GtsSurface) on standard output</span>
+<span class="sd">        verbose: bool, optional</span>
+<span class="sd">            If True, statistics about the surface are printed on stdout.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Mesh</span>
+<span class="sd">            A Mesh with eltype Line2 holding all the line segments of the</span>
+<span class="sd">            intersection curve(s).</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="kn">from</span> <span class="nn">pyformex.plugins.pyformex_gts</span> <span class="k">import</span> <span class="n">gtsset</span>
+        <span class="k">return</span> <span class="n">gtsset</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">surf</span><span class="p">,</span> <span class="n">op</span><span class="o">=</span><span class="s1">&#39;*&#39;</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="s1">&#39;.list&#39;</span><span class="p">,</span> <span class="n">curve</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                           <span class="n">check</span><span class="o">=</span><span class="n">check</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="n">verbose</span><span class="p">)</span></div>
+
+
 <div class="viewcode-block" id="TriSurface.inside"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.inside">[docs]</a>    <span class="k">def</span> <span class="nf">inside</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pts</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">&#39;gts&#39;</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="s1">&#39;auto&#39;</span><span class="p">,</span> <span class="n">multi</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Test which of the points pts are inside the surface.</span>
 
@@ -2703,11 +2791,6 @@
 
 <span class="c1"># Set TriSurface methods defined elsewhere</span>
 
-<span class="kn">from</span> <span class="nn">pyformex.plugins</span> <span class="k">import</span> <span class="n">pyformex_gts</span>
-<span class="n">TriSurface</span><span class="o">.</span><span class="n">boolean</span> <span class="o">=</span> <span class="n">pyformex_gts</span><span class="o">.</span><span class="n">boolean</span>
-<span class="n">TriSurface</span><span class="o">.</span><span class="n">intersection</span> <span class="o">=</span> <span class="n">pyformex_gts</span><span class="o">.</span><span class="n">intersection</span>
-<span class="n">TriSurface</span><span class="o">.</span><span class="n">gtsset</span> <span class="o">=</span> <span class="n">pyformex_gts</span><span class="o">.</span><span class="n">gtsset</span>
-
 <span class="kn">from</span> <span class="nn">pyformex.plugins</span> <span class="k">import</span> <span class="n">webgl</span>
 <span class="n">TriSurface</span><span class="o">.</span><span class="n">webgl</span> <span class="o">=</span> <span class="n">webgl</span><span class="o">.</span><span class="n">surface2webgl</span>
 
@@ -2740,7 +2823,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -2748,7 +2831,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jun 17, 2019.
+      Last updated on Jun 27, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

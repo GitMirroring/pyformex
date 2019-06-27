@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>plugins.fe_abq &#8212; pyFormex 1.0.7 documentation</title>
+    <title>plugins.fe_abq &#8212; pyFormex 1.2.0-r1 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -142,7 +142,6 @@
 <span class="sd">and write them to the Abaqus input file and some data classes to organize all</span>
 <span class="sd">the data involved with the finite element model.</span>
 <span class="sd">&quot;&quot;&quot;</span>
-<span class="kn">from</span> <span class="nn">__future__</span> <span class="k">import</span> <span class="n">absolute_import</span><span class="p">,</span> <span class="n">division</span><span class="p">,</span> <span class="n">print_function</span>
 
 <span class="kn">import</span> <span class="nn">sys</span>
 <span class="kn">from</span> <span class="nn">datetime</span> <span class="k">import</span> <span class="n">datetime</span>
@@ -150,7 +149,7 @@
 <span class="kn">import</span> <span class="nn">pyformex</span> <span class="k">as</span> <span class="nn">pf</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">Path</span>
 <span class="kn">from</span> <span class="nn">pyformex.plugins.properties</span> <span class="k">import</span> <span class="o">*</span>
-<span class="kn">from</span> <span class="nn">pyformex.plugins.fe</span> <span class="k">import</span> <span class="n">Model</span>
+<span class="kn">from</span> <span class="nn">pyformex.plugins.fe</span> <span class="k">import</span> <span class="n">Model</span><span class="p">,</span> <span class="n">FEModel</span>
 <span class="kn">from</span> <span class="nn">pyformex.mydict</span> <span class="k">import</span> <span class="n">Dict</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
 <span class="kn">from</span> <span class="nn">pyformex.arraytools</span> <span class="k">import</span> <span class="n">isInt</span><span class="p">,</span> <span class="n">fmtData1d</span><span class="p">,</span> <span class="n">isqrt</span>
@@ -460,7 +459,7 @@
 <span class="sd">    This should always be the first line of the output file.</span>
 
 <span class="sd">    &gt;&gt;&gt; print(fmtWatermark())</span>
-<span class="sd">    ** Abaqus input file created by pyFormex 1.0.7 (http://pyformex.org)</span>
+<span class="sd">    ** Abaqus input file created by pyFormex 1.2.0-r1 (http://pyformex.org)</span>
 <span class="sd">    **</span>
 <span class="sd">    &lt;BLANKLINE&gt;</span>
 
@@ -2772,29 +2771,45 @@
 
 
 <div class="viewcode-block" id="AbqData"><a class="viewcode-back" href="../../ref/plugins.fe_abq.html#plugins.fe_abq.AbqData">[docs]</a><span class="k">class</span> <span class="nc">AbqData</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Contains all data required to write the Abaqus input file.</span>
+    <span class="sd">&quot;&quot;&quot;A class collecting all data required to write the Abaqus input file.</span>
 
-<span class="sd">    - `model` : a :class:`Model` instance.</span>
-<span class="sd">    - `prop`  : the `Property` database.</span>
-<span class="sd">    - `nprop` : the node property numbers to be used for by-prop properties.</span>
-<span class="sd">    - `eprop` : the element property numbers to be used for by-prop properties.</span>
-<span class="sd">    - `steps` : a list of `Step` instances.</span>
-<span class="sd">    - `res` : a list of `Result` instances to be applied on all steps.</span>
-<span class="sd">    - `out` : a list of `Output` instances to be applied on all steps.</span>
-<span class="sd">    - `initial` : a tag or alist of the initial data, such as boundary</span>
-<span class="sd">      conditions. The default is to apply ALL boundary conditions initially.</span>
-<span class="sd">      Specify a (possibly non-existing) tag to override the default.</span>
-<span class="sd">    - `eofs` : integer defining the element offset for the abaqus numbering.</span>
-<span class="sd">      Default value is 1.</span>
-<span class="sd">    - `nofs` : integer defining the node offset for the abaqus numbering.</span>
-<span class="sd">      Default value is 1.</span>
-<span class="sd">    - `extra` : string to be added at model level.</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    model: :class:`~plugins.fe.FEModel`</span>
+<span class="sd">        The FEModel representing the geometry of the problem. This is a</span>
+<span class="sd">        Finite Element discretization of the real geometry.</span>
+<span class="sd">    prop: :class:`plugins.properties.PropertyDB`</span>
+<span class="sd">        The database containing all physical properties (materials, loads,</span>
+<span class="sd">        boundary conditions) pretaining to the FEModel.</span>
+<span class="sd">    nprop: int array-like</span>
+<span class="sd">        The node property numbers to be used for by-prop properties.</span>
+<span class="sd">    eprop: int array-like</span>
+<span class="sd">        The element property numbers to be used for by-prop properties.</span>
+<span class="sd">    steps: list of `Step`</span>
+<span class="sd">        A list of load/boundary conditions to be applied to the model.</span>
+<span class="sd">    res: list of `Result`</span>
+<span class="sd">        A list of result requests to be applied on all steps.</span>
+<span class="sd">    out: list of `Output`</span>
+<span class="sd">        A list of output requests to be applied on all steps.</span>
+<span class="sd">    initial: str or list</span>
+<span class="sd">        A tag or a list of initial data, such as boundary conditions, that</span>
+<span class="sd">        will be applied as initial conditions (i.e. before the first step</span>
+<span class="sd">        is applied. The default is to apply ALL boundary conditions initially.</span>
+<span class="sd">        Specify a (possibly non-existing) tag to override the default.</span>
+<span class="sd">    eofs: int</span>
+<span class="sd">        An offset for the element numbering. Default value is 1.</span>
+<span class="sd">    nofs: int</span>
+<span class="sd">        An offset for the node numbering. Default value is 1.</span>
+<span class="sd">    extra: str</span>
+<span class="sd">        A (multiline) string to be added as is to the .inp file at the</span>
+<span class="sd">        model level.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">prop</span><span class="p">,</span> <span class="n">nprop</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">eprop</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">steps</span><span class="o">=</span><span class="p">[],</span> <span class="n">res</span><span class="o">=</span><span class="p">[],</span> <span class="n">out</span><span class="o">=</span><span class="p">[],</span> <span class="n">initial</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">eofs</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">nofs</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">extra</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">prop</span><span class="p">,</span> <span class="n">nprop</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">eprop</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">steps</span><span class="o">=</span><span class="p">[],</span>
+                 <span class="n">res</span><span class="o">=</span><span class="p">[],</span> <span class="n">out</span><span class="o">=</span><span class="p">[],</span> <span class="n">initial</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">eofs</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">nofs</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">extra</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Create new AbqData.&quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">Model</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">prop</span><span class="p">,</span> <span class="n">PropertyDB</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Invalid arguments: expected Model and PropertyDB, got </span><span class="si">%s</span><span class="s2"> and </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">model</span><span class="p">),</span> <span class="nb">type</span><span class="p">(</span><span class="n">prop</span><span class="p">)))</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="p">(</span><span class="n">Model</span><span class="p">,</span> <span class="n">FEModel</span><span class="p">))</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">prop</span><span class="p">,</span> <span class="n">PropertyDB</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Invalid arguments: expected Model/FEModel and PropertyDB, got </span><span class="si">%s</span><span class="s2"> and </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">model</span><span class="p">),</span> <span class="nb">type</span><span class="p">(</span><span class="n">prop</span><span class="p">)))</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">model</span> <span class="o">=</span> <span class="n">model</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">prop</span> <span class="o">=</span> <span class="n">prop</span>
@@ -2809,7 +2824,8 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">extra</span> <span class="o">=</span> <span class="n">extra</span>
 
 
-<div class="viewcode-block" id="AbqData.write"><a class="viewcode-back" href="../../ref/plugins.fe_abq.html#plugins.fe_abq.AbqData.write">[docs]</a>    <span class="k">def</span> <span class="nf">write</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">jobname</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">group_by_eset</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">group_by_group</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">subsets</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">comment</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">create_part</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="AbqData.write"><a class="viewcode-back" href="../../ref/plugins.fe_abq.html#plugins.fe_abq.AbqData.write">[docs]</a>    <span class="k">def</span> <span class="nf">write</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">jobname</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">group_by_eset</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">group_by_group</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+              <span class="n">subsets</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">comment</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">create_part</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Write an Abaqus input (INP) file.</span>
 
 <span class="sd">        - `jobname`: relative or absolute path name of the exported Abaqus INP</span>
@@ -2842,7 +2858,7 @@
         <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">fmtWatermark</span><span class="p">())</span>
         <span class="k">if</span> <span class="n">comment</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">fmtComment</span><span class="p">(</span><span class="n">comment</span><span class="p">))</span>
-        <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">fmtHeading</span><span class="p">(</span><span class="s2">&quot;&quot;&quot;Model: </span><span class="si">%s</span><span class="s2">     Date: </span><span class="si">%s</span><span class="s2">      Created by pyFormex</span>
+        <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">fmtHeading</span><span class="p">(</span><span class="s2">&quot;&quot;&quot;FEModel: </span><span class="si">%s</span><span class="s2">     Date: </span><span class="si">%s</span><span class="s2">      Created by pyFormex</span>
 <span class="s2">Script: </span><span class="si">%s</span><span class="s2"></span>
 <span class="si">%s</span><span class="s2">&quot;&quot;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">jobname</span><span class="p">,</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">(),</span> <span class="n">pf</span><span class="o">.</span><span class="n">scriptName</span><span class="p">,</span> <span class="n">header</span><span class="p">)))</span>
 
@@ -3095,7 +3111,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -3103,7 +3119,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jun 17, 2019.
+      Last updated on Jun 27, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

@@ -4577,25 +4577,32 @@ def seed1(n, nuni=0, e0=0.):
     length, the `nuni` and `e0` can be used to create unevenly spaced
     seed values.
 
-    Parameters:
+    Parameters
+    ----------
+    n: int
+        The number of intervals in which to divide the range. This will
+        yield `n+1` parameter values.
+    nuni: 0..n-1
+        The number of intervals at the end of the range that
+        will have equal length. If n < 2, this function is equivalent
+        with `seed(n,e0,0.0)`.
+    e0: float
+        Attractor for the start of the range.
+        A value larger than zero will attract the points closer to the
+        startpoint, while a negative value will repulse them.
 
-    - `n`: positive integer: the number of elements (yielding `n+1`
-      parameter values).
-    - `nuni`: 0..n-1: number of intervals at the end of the range that
-      will have equal length. If n < 2, this funnction is equivalent
-      with seed(n,e0,0.0).
-    - `e0` : float: attractor for the start of the range.
-      A value larger than zero will attract the points closer to the
-      startpoint, while a negative value will repulse them.
+    Returns
+    -------
+    float array
+        A list of `n+1` float values in the range 0.0 to 1.0.
+        The values are in ascending order, starting with 0.0 and ending with 1.0.
 
-    Returns a list of `n+1` float values in the range 0.0 to 1.0.
-    The values are in ascending order, starting with 0.0 and ending with 1.0.
+    See Also
+    --------
+    `seed`: an analogue function with attractors at both ends of the range.
 
-    See also :func: `seed` for an analogue function with attractors at
-    both ends of the range.
-
-    Example:
-
+    Examples
+    --------
     >>> set_printoptions(precision=4)
     >>> S = seed1(5,0,1.)
     >>> print(S)
@@ -4631,7 +4638,7 @@ def smartSeed(n):
 
     Parameters
     ----------
-    n: int, tuple or float :term:`array_like`seed`
+    n: int, tuple or float :term:`seed`
         Action depends on the argument:
 
         - if an int, returns ``seed(n)``,
@@ -4743,6 +4750,7 @@ def nodalSum(val, elems, nnod=-1):
         ``elems.max() + 1``.
 
     Returns
+    -------
     sum: float array (nnod, nval)
         The sum of all the values at the same node.
     cnt: int array (nnod)
@@ -4778,6 +4786,7 @@ def nodalAvg(val, elems, nnod=-1):
         ``elems.max() + 1``.
 
     Returns
+    -------
     avg: float array (nnod, nval)
         The average of all the values at the same node.
 

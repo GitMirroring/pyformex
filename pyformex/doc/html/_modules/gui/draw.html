@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>gui.draw &#8212; pyFormex 1.0.7 documentation</title>
+    <title>gui.draw &#8212; pyFormex 1.2.0-r1 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -125,7 +125,6 @@
 <span class="sd">is available to scripts running in the pyFormex GUI without the need</span>
 <span class="sd">to import it.</span>
 <span class="sd">&quot;&quot;&quot;</span>
-<span class="kn">from</span> <span class="nn">__future__</span> <span class="k">import</span> <span class="n">absolute_import</span><span class="p">,</span> <span class="n">division</span><span class="p">,</span> <span class="n">print_function</span>
 
 <span class="kn">import</span> <span class="nn">logging</span>
 <span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
@@ -141,6 +140,7 @@
 <span class="kn">from</span> <span class="nn">pyformex.gui</span> <span class="k">import</span> <span class="n">widgets</span><span class="p">,</span> <span class="n">QtCore</span>
 <span class="kn">from</span> <span class="nn">pyformex.gui</span> <span class="k">import</span> <span class="n">toolbar</span>
 <span class="kn">from</span> <span class="nn">pyformex.gui</span> <span class="k">import</span> <span class="n">image</span>
+<span class="kn">from</span> <span class="nn">pyformex.gui</span> <span class="k">import</span> <span class="n">drawlock</span>
 <span class="kn">from</span> <span class="nn">pyformex.opengl</span> <span class="k">import</span> <span class="n">colors</span><span class="p">,</span> <span class="n">actors</span><span class="p">,</span> <span class="n">decors</span>
 
 <span class="c1"># Extra things that we want in the scripting language</span>
@@ -212,10 +212,16 @@
     <span class="k">if</span> <span class="n">align</span> <span class="o">==</span> <span class="s1">&#39;--&#39;</span><span class="p">:</span>
         <span class="n">w</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">modal</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">w</span><span class="o">.</span><span class="n">getResults</span><span class="p">()</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">w</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-        <span class="k">return</span> <span class="kc">None</span></div>
+        <span class="k">return</span> <span class="n">w</span><span class="o">.</span><span class="n">getResults</span><span class="p">()</span></div>
+    <span class="c1"># else:</span>
+    <span class="c1">#     w.show()</span>
+    <span class="c1">#     while not w.result() == 3:</span>
+    <span class="c1">#         print(w.result())</span>
+    <span class="c1">#         pf.app.processEvents()</span>
+    <span class="c1">#         sleep(1)</span>
+    <span class="c1">#     print(w.result())</span>
+    <span class="c1">#     w.accept()</span>
+    <span class="c1">#     return &#39;exit&#39;</span>
 
 
 <div class="viewcode-block" id="showInfo"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.showInfo">[docs]</a><span class="k">def</span> <span class="nf">showInfo</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">actions</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;OK&#39;</span><span class="p">],</span> <span class="n">modal</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
@@ -235,7 +241,7 @@
     <span class="sd">&quot;&quot;&quot;Ask a question and present possible answers.</span>
 
 <span class="sd">    Return answer if accepted or default if rejected.</span>
-<span class="sd">    The remaining arguments are passed to the InputDialog getResult method.</span>
+<span class="sd">    The remaining arguments are passed to :func:`showMessage`.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">return</span> <span class="n">showMessage</span><span class="p">(</span><span class="n">question</span><span class="p">,</span> <span class="n">choices</span><span class="p">,</span> <span class="s1">&#39;question&#39;</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span></div>
 
@@ -744,7 +750,6 @@
 <span class="sd">    - `msg`: string: a message to write to the board to explain the user</span>
 <span class="sd">      about the pause</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="kn">from</span> <span class="nn">pyformex.gui.drawlock</span> <span class="k">import</span> <span class="n">Repeater</span>
     <span class="k">def</span> <span class="nf">_continue_</span><span class="p">():</span>
         <span class="k">return</span> <span class="ow">not</span> <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">drawlock</span><span class="o">.</span><span class="n">locked</span>
 
@@ -761,19 +766,35 @@
         <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">drawlock</span><span class="o">.</span><span class="n">locked</span> <span class="o">=</span> <span class="kc">True</span>
     <span class="k">if</span> <span class="n">timeout</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">timeout</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">input_timeout</span>
-    <span class="n">R</span> <span class="o">=</span> <span class="n">Repeater</span><span class="p">(</span><span class="n">_continue_</span><span class="p">,</span> <span class="n">timeout</span><span class="p">,</span> <span class="n">sleep</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+    <span class="n">R</span> <span class="o">=</span> <span class="n">drawlock</span><span class="o">.</span><span class="n">Repeater</span><span class="p">(</span><span class="n">_continue_</span><span class="p">,</span> <span class="n">timeout</span><span class="p">,</span> <span class="n">sleep</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
     <span class="n">R</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">drawlock</span><span class="o">.</span><span class="n">release</span><span class="p">()</span></div>
 
 
-<div class="viewcode-block" id="sleep"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.sleep">[docs]</a><span class="k">def</span> <span class="nf">sleep</span><span class="p">(</span><span class="n">duration</span><span class="p">,</span> <span class="n">granularity</span><span class="o">=</span><span class="mf">0.01</span><span class="p">):</span>
+<div class="viewcode-block" id="sleep"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.sleep">[docs]</a><span class="k">def</span> <span class="nf">sleep</span><span class="p">(</span><span class="n">duration</span><span class="p">,</span> <span class="n">granularity</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">func</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Hold execution for some duration</span>
 
 <span class="sd">    This holds the execution of the thread where the function is</span>
 <span class="sd">    called for the specified time (in seconds).</span>
+
+<span class="sd">    See also</span>
+<span class="sd">    --------</span>
+<span class="sd">    `delay`</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    Because of the setup of the operation, in case of very small duration</span>
+<span class="sd">    times the actual duration may be considerably longer than the specified</span>
+<span class="sd">    value.</span>
+<span class="sd">    If the sleep is intended to slow down drawing instructions, you may</span>
+<span class="sd">    consider the use of :func:`delay`. Even if you do not have a draw function</span>
+<span class="sd">    in the block you want to delay, a :func:`view` function could be added</span>
+<span class="sd">    to apply the delay.</span>
+<span class="sd">    Normally you should set granularity &lt; duration.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="kn">from</span> <span class="nn">pyformex.gui.drawlock</span> <span class="k">import</span> <span class="n">Repeater</span>
-    <span class="n">R</span> <span class="o">=</span> <span class="n">Repeater</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">duration</span><span class="p">,</span> <span class="n">sleep</span><span class="o">=</span><span class="n">granularity</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">duration</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">granularity</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">granularity</span><span class="p">,</span><span class="n">duration</span><span class="p">)</span>
+    <span class="n">R</span> <span class="o">=</span> <span class="n">drawlock</span><span class="o">.</span><span class="n">Repeater</span><span class="p">(</span><span class="n">func</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="n">duration</span><span class="p">,</span> <span class="n">sleep</span><span class="o">=</span><span class="n">granularity</span><span class="p">)</span>
     <span class="n">R</span><span class="o">.</span><span class="n">start</span><span class="p">()</span></div>
 
 
@@ -2832,7 +2853,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.0.7 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -2840,7 +2861,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jun 17, 2019.
+      Last updated on Jun 27, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
