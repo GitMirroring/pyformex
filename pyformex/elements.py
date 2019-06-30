@@ -335,7 +335,6 @@ class ElementType(object):
         Line3.degenerate[Point] = [(((0, 2), ), (0, ))]
 
 
-
     Attributes
     ----------
     register: dict

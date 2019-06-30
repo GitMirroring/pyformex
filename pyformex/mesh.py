@@ -31,8 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 
-"""
-Finite element meshes in pyFormex.
+"""Finite element meshes in pyFormex.
 
 This module defines the Mesh class, which can be used to describe discrete
 geometrical models like those used in Finite Element models.
