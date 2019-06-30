@@ -41,11 +41,6 @@ from pyformex.gui.menus import Settings, Actions
 catname = 'apps.cat'
 
 
-
-def execFile(f, *args, **kargs):
-    return exec(compile(open(f, 'r').read(), f, 'exec'), *args, **kargs)
-
-
 def sortSets(d):
     """Turn the set values in d into sorted lists.
 
@@ -68,7 +63,7 @@ def classify(appdir, pkg, nmax=0):
         _status = 'failed'
 
     all_apps = sorted(apps.detect(appdir))
-    kat = ['all', 'status', 'level', 'topics', 'techniques']
+    kat = ['byname', 'status', 'level', 'topics', 'techniques']
     cat = dict([(k, set()) for k in kat])
     cat['status'] = ['failed', 'checked', 'unchecked']
     cat['level'] = ['beginner', 'normal', 'advanced']
@@ -78,9 +73,9 @@ def classify(appdir, pkg, nmax=0):
     if nmax > 9:  # Do not exagerate!
         # split the full collection in alphabetical groups of length nmax
         lbl, grp = splitAlpha(all_apps, nmax)
-        cat['all'] = lbl
+        cat['byname'] = lbl
         for l, g in zip(lbl, grp):
-            col['all/'+l] = g
+            col['byname/'+l] = g
 
     for i, appname in enumerate(all_apps):
 
@@ -314,7 +309,7 @@ class AppMenu(menu.Menu):
     def loadCatalog(self):
         catfile = self.dir / catname
         if catfile.exists():
-            execFile(str(catfile), globals())
+            utils.execFile(str(catfile), globals())
             for k in kat:
                 if k == 'all_apps' and self.mode != 'app':
                     files = col[k]

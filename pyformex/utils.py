@@ -2183,6 +2183,10 @@ def defaultMonoFont():
 ###########################################################################
 
 
+def execFile(f, *args, **kargs):
+    return exec(compile(open(f, 'r').read(), f, 'exec'), *args, **kargs)
+
+
 def procInfo():
     print('module name: %s' %  __name__)
     print('parent process: %s' % os.getppid())
