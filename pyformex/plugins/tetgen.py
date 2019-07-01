@@ -30,15 +30,14 @@ tetgen is a quality tetrahedral mesh generator and a 3D Delaunay triangulator.
 See http://tetgen.org
 """
 
-from pyformex import software
-software.requireExternal('tetgen')
+from pyformex import utils
+utils.External.require('tetgen')
 
 from pyformex import Path
 from pyformex.coords import *
 from pyformex.connectivity import Connectivity
 from pyformex.mesh import Mesh
 from pyformex.filewrite import *
-from pyformex import utils
 
 
 def readNodeFile(fn):
@@ -420,7 +419,7 @@ def runTetgen(fn, options=''):
     tetgen will generate a volume tetraeder mesh inside the surface,
     and create a new approximation of the surface as a by-product.
     """
-    if not utils.hasExternal('tetgen'):
+    if not utils.External.has('tetgen'):
         pf.warning("""..
 
 I could not find the 'tetgen' command.

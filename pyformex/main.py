@@ -333,9 +333,9 @@ def run(args=[]):
     utils.setSaneLocale()
 
     ## Check required modules ##
-    software.checkModule('numpy', fatal=True)
+    software.Module.has('numpy', fatal=True)
     # minimal supported numpy version
-    software.requireModule('numpy', '1.10')
+    software.Module.require('numpy', '>= 1.10')
 
     # Initialize the libraries
     if pf.options.uselib is None:

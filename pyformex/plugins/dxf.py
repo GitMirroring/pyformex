@@ -78,7 +78,7 @@ def readDXF(filename):
     type 'Arc', 'Line', 'Polyline', 'Vertex'.
     """
     print(filename)
-    if utils.hasExternal('dxfparser'):
+    if utils.External.has('dxfparser'):
         cmd = 'pyformex-dxfparser %s 2>/dev/null' % filename
         print(cmd)
         P = utils.command(cmd, shell=True)

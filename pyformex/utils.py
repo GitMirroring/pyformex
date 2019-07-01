@@ -43,9 +43,7 @@ from pyformex import Path
 from pyformex.process import Process
 
 # These are here to re-export them as utils functions
-from pyformex.software import (hasModule, checkModule, requireModule,
-                               hasExternal, checkExternal, requireExternal,
-                               checkVersion)
+from pyformex.software import Module, External
 from pyformex.config import formatDict
 
 _exclude_members_ = ['runCommand']
@@ -1100,7 +1098,7 @@ def slugify(text, delim='-'):
 
 #try:
 # be quiet, because the import is done early
-if checkModule('docutils', quiet=True):
+if Module.has('docutils', quiet=True):
     from docutils.core import publish_string
     def rst2html(text, writer='html'):
         return publish_string(text, writer_name=writer)

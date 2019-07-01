@@ -174,13 +174,13 @@ def stlConvert(stlname, outname=None, binary=False, options='-d'):
         ftype = 'stlb'
 
     if ftype == 'off':
-        utils.hasExternal('admesh')
+        utils.External.has('admesh')
         cmd = "admesh %s --write-off '%s' '%s'" % (options, outname, stlname)
     elif ftype in ['stl', 'stla']:
-        utils.hasExternal('admesh')
+        utils.External.has('admesh')
         cmd = "admesh %s -a '%s' '%s'" % (options, outname, stlname)
     elif ftype == 'stlb':
-        utils.hasExternal('admesh')
+        utils.External.has('admesh')
         cmd = "admesh %s -b '%s' '%s'" % (options, outname, stlname)
     elif ftype == 'gts':
         cmd = "stl2gts < '%s' > '%s'" % (stlname, outname)

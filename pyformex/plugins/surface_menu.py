@@ -30,6 +30,7 @@ Surface operations plugin menu for pyFormex.
 from collections import OrderedDict
 
 import pyformex as pf
+from pyformex import timer
 from pyformex.gui import widgets, menu
 from pyformex.plugins import plot2d, fe_abq
 

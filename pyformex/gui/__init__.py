@@ -44,13 +44,13 @@ BINDINGS = ('pyside', 'pyside2', 'pyqt4', 'pyqt5')
 bindings = pf.cfg['gui/bindings'].lower()
 
 if bindings in BINDINGS:
-    utils.requireModule(bindings)
+    utils.Module.require(bindings)
 
 else:
     # Try using any existing bindings
     bindings = ''
     for b in BINDINGS:
-        if utils.hasModule(b):
+        if utils.Module.has(b):
             bindings = b
             break
 
@@ -81,6 +81,24 @@ elif bindings == 'pyqt4':
     from PyQt4.QtCore import pyqtSignal as Signal
     from PyQt4.QtCore import pyqtSlot as Slot
 
+elif bindings == 'pyqt5':
+    import sip
+    try:
+        sip.setapi('QDate', 2)
+        sip.setapi('QDateTime', 2)
+        sip.setapi('QString', 2)
+        sip.setapi('QTextStream', 2)
+        sip.setapi('QTime', 2)
+        sip.setapi('QUrl', 2)
+        sip.setapi('QVariant', 2)
+    except ValueError as e:
+        raise RuntimeError('Could not set PyQt5 API version (%s)' % e)
+
+    from PyQt5 import QtCore, QtGui, QtOpenGL
+    import PyQt5.QtGui as QtWidgets
+    from PyQt5.QtCore import pyqtSignal as Signal
+    from PyQt5.QtCore import pyqtSlot as Slot
+
 else:
     bindings = ''
 
@@ -93,7 +111,10 @@ if bindings.startswith('pyside'):
         """Convert a QByteArray to a Python3 str"""
         return str(self)[2:-1]
 else:
-    raise RuntimeError("Fatal error: currently only pyside/pyside2 bindings are supported, not pyqt4")
+    def QByteArrayToStr(self):
+        """Convert a QByteArray to a Python3 str"""
+        return str(self)[2:-1]
+    # raise RuntimeError("Fatal error: currently only pyside/pyside2 bindings are supported, not pyqt4/pyqt5")
 
 QtCore.QByteArray.toStr = QByteArrayToStr
 

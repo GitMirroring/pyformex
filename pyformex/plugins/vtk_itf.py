@@ -39,7 +39,7 @@ from numpy import *
 
 import pyformex as pf
 from pyformex import Path
-from pyformex import software, utils, warning
+from pyformex import utils, warning
 from pyformex import arraytools as at
 # TODO: CoordinateSystem is deprecated! Remove/replace it
 from pyformex.coordsys import CoordinateSystem
@@ -59,8 +59,8 @@ def delete_modules(modules):
 
 
 # Try to import stock vtk
-software.requireModule('vtk')
-VTK_VERSION = software.hasModule('vtk')
+utils.Module.require('vtk')
+VTK_VERSION = utils.Module.has('vtk')
 
 if int(VTK_VERSION.split('.')[0]) == 6 and pf.options.vtk != 'standard':
 

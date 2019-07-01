@@ -140,4 +140,7 @@ class Attributes(Dict):
     __setattr__ = __setitem__
 
 
+    def __repr__(self):
+        return f"{self.__class__} @{id(self)}"
+
 # End

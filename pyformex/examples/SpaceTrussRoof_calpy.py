@@ -41,13 +41,17 @@ def run():
         ############################
         # Load the needed calpy modules
         from pyformex.plugins import calpy_itf
+        print("Loading calpy")
         import calpy
         calpy.options.optimize = False
+        print("Loading calpy.fe_util")
         from calpy import fe_util
+        print("Loading calpy.truss3d")
         from calpy import truss3d
 
         ############################
     except:
+        pf.warning("Calpy could not be loaded")
         return
 
     if not checkWorkdir():

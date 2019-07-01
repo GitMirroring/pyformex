@@ -125,7 +125,7 @@ def testInside(S, P, method, nproc, atol):
 
     t = timer.Timer()
 
-    if method == 'vtk' and not utils.hasModule('vtk'):
+    if method == 'vtk' and not utils.Module.has('vtk'):
         warning("You need to install python-vtk!")
         return
 

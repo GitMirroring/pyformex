@@ -456,7 +456,7 @@ def saveGreyImage(a, f, flip=True):
 
 
 
-if utils.checkModule('pydicom') or pf.sphinx:
+if utils.Module.has('pydicom') or pf.sphinx:
 
     class DicomStack(object):
         """

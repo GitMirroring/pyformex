@@ -229,8 +229,8 @@ class Scene(object):
 
         Returns a list with the actors that point to the specifief object.
         """
-        print(id(obj))
-        print([id(a.object) for a in self.actors])
+        #print(id(obj))
+        #print([id(a.object) for a in self.actors])
         return [a for a in self.actors if a.object is obj]
 
 

@@ -631,7 +631,7 @@ def recordSession(stop=0):
 
     print("RECORDING with dri=%s" % pf.options.dri)
 
-    ok = utils.checkExternal('recordmydesktop')
+    ok = utils.External.has('recordmydesktop')
     if not ok:
         return
     if hasDRI():

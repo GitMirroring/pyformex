@@ -896,6 +896,9 @@ def doOnSelectedMeshes(method):
 def removeDegenerate():
     doOnSelectedMeshes(Mesh.removeDegenerate)
 
+def removeDuplicate():
+    doOnSelectedMeshes(Mesh.removeDuplicate)
+
 
 def compactMesh():
     """Compact the Mesh"""
@@ -1300,6 +1303,7 @@ def create_menu():
             ("&Compact", compactMesh),
             ("&Fuse nodes", fuseMesh),
             ("&Remove degenerate", removeDegenerate),
+            ("&Remove duplicate", removeDuplicate),
             ("&Renumber nodes", [
                 ("In element order", renumberMesh),
                 ("In random order", renumberMeshRandom),
@@ -1315,7 +1319,7 @@ def create_menu():
         ("&Close", close_menu),
         ]
     M = menu.Menu(_menu, items=MenuData, parent=pf.GUI.menu, before='help')
-    ## if not utils.hasExternal('dxfparser'):
+    ## if not utils.External.has('dxfparser'):
     ##     I = M.item("&Import ").item("AutoCAD .dxf")
     ##     I.setEnabled(False)
     return M

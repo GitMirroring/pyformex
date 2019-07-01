@@ -243,7 +243,7 @@ def run():
         cmd = None
         if res['run']:
             cmd = {'CalculiX': 'ccx', 'Abaqus': 'abaqus'}[res['format']]
-            if not utils.hasExternal(res['format'].lower()):
+            if not utils.External.has(res['format'].lower()):
                 ans = pf.warning("I did not find the command '%s' on your system.\nIf you continue, I can prepare the model and write the input file,but not run the simulation" % cmd, actions=['Cancel', 'Continue'])
                 if ans == 'Continue':
                     cmd = None
