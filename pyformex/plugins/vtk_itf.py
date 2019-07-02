@@ -41,8 +41,6 @@ import pyformex as pf
 from pyformex import Path
 from pyformex import utils, warning
 from pyformex import arraytools as at
-# TODO: CoordinateSystem is deprecated! Remove/replace it
-from pyformex.coordsys import CoordinateSystem
 from pyformex.formex import Formex
 from pyformex.mesh import Mesh
 from pyformex.coords import Coords
@@ -1045,7 +1043,9 @@ def _vtkSphere(c, r):
     sphere.SetRadius(r)
     return sphere
 
-# TODO: Remove/replace the CoordinateSystem
+
+# TODO: this is broken because of the non-existent CoordinateSystem
+# Either someone fixes it, or it will get removed.
 ##trf2CS is needed by setVTKbox
 def trf2CS(CS, angle_spec=at.DEG):
     """Return the transformations to change coordinate system.

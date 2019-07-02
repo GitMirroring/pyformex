@@ -363,11 +363,4 @@ class CoordSys(object):
 
 
 
-class CoordinateSystem(CoordSys):
-    @utils.deprecated_by('CoordinateSystem', 'CoordSys')
-    def __init__(coords):
-        """Initialize the CoordinateSystem"""
-        CoordSys.init(self, points=coords)
-
-
 ### End

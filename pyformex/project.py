@@ -52,8 +52,6 @@ module_relocations = {
 class_relocations = {
     'coords.Coords': 'pyformex.coords.Coords',
     'coords.BoundVectors': 'pyformex.plugins.alt.BoundVectors',
-    'coords.CoordinateSystem': 'pyformex.coordsys.CoordinateSystem',
-    'coordsys.CoordinateSystem': 'pyformex.coordsys.CoordinateSystem',
     'elements.Element': 'pyformex.elements.ElementType',
     'elements.Line2': 'pyformex.elements.Line2',
     'elements.Tri3': 'pyformex.elements.Tri3',
