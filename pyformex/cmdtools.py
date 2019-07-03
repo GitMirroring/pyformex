@@ -25,10 +25,13 @@
 # This is the only pyFormex module that is imported by the main script,
 # so this is the place to put startup code
 
-"""pyFormex main module
+"""pyFormex command line tools
 
-This module contains the main function of pyFormex, which is run by the
-startup script.
+This module contains some command line tools that are run through the
+pyformex command, but do not start a full pyFormex program: just execute
+some small task and exit.
+
+Furthermore it contains some functions for handling the user preferences.
 """
 
 import sys, os
@@ -38,21 +41,30 @@ from pyformex import Path
 from pyformex import utils
 from pyformex import software
 
-# Note: none of the above import numpy
+# Note: none of the above should import numpy
 
 ###########################  main  ################################
 
 
-def printcfg(key):
-    try:
-        print("!! refcfg[%s] = %s" % (key, pf.refcfg[key]))
-    except KeyError:
-        pass
-    print("!! cfg[%s] = %s" % (key, pf.cfg[key]))
-
-
 def remove_pyFormex(pyformexdir, executable):
-    """Remove the pyFormex installation."""
+    """Remove the pyFormex installation.
+
+    This will remove a pyFormex installation that was done using
+    the 'python setup.py install' command from a source distribution
+    in 'tar'gz' format.
+    The procedure is interactive and will ask for confirmation.
+
+    Parameters
+    ----------
+    pyformexdir: Path
+        Absolute Path to the pyFormex installation directory.
+    executable: Path
+        Path to the pyformex executable.
+
+    Notes
+    -----
+    This implements the `pyformex --remove` functionality.
+    """
     if not executable.stem == 'pyformex':
         print(
             """
@@ -189,53 +201,154 @@ unless you re-install it.
     sys.exit()
 
 
-def savePreferences():
-    """Save the preferences.
+def list_modules(pkgs=['all']):
+    """Return the list of pure Python modules in a pyFormex subpackage.
 
-    The name of the preferences file is determined at startup from
-    the configuration files, and saved in ``pyformex.preffile``.
-    If a local preferences file was read, it will be saved there.
-    Otherwise, it will be saved as the user preferences, possibly
-    creating that file.
-    If ``pyformex.preffile`` is None, preferences are not saved.
+    Parameters
+    ----------
+    pkgs: list of str
+        A list of pyFormex subpackage names. The subpackage name is a
+        subdirectory of the main pyformex package directory.
+        Two special package names are recognized:
+
+        - 'core': returns the modules in the top level pyformex package
+        - 'all': returns all pyFormex modules
+
+        An empty list is interpreted as ['all'].
+
+    Returns
+    -------
+    list of str
+        A list of all modules in the specified packages.
+
+    Notes
+    -----
+    This implements the `pyformex --list_modules` functionality.
+
     """
-    pf.debug("savePreferences to: %s" % pf.preffile, pf.DEBUG.CONFIG)
-    if pf.preffile is None:
-        return
+    modules = []
+    if pkgs == []:
+        pkgs = ['all']
+    for subpkg in pkgs:
+        modules.extend(utils.moduleList(subpkg))
+    return modules
 
-    # Create the user conf dir
-    #try:
-    pf.preffile.parent.mkdir(parents=True, exist_ok=True)
-    #except:
-    #    print("The path where your user preferences should be stored can not be created!\nPreferences are not saved!")
-    #    return
 
-    #     print("""
-    # ############################
-    # ## Currently I can not save the preferences in the new format!
-    # ## After all, this is a development version ;)
-    # ###############################################################
-    # """)
-    #     return
+def run_pytest(modules):
+    """Run the pytests for the specified pyFormex modules.
 
-    # Currently erroroneously processed, therefore not saved
-    del pf.prefcfg['render/light0']
-    del pf.prefcfg['render/light1']
-    del pf.prefcfg['render/light2']
-    del pf.prefcfg['render/light3']
+    Parameters
+    ----------
+    modules: list of str
+        A list of pyFormex modules in dotted Python notation,
+        relative to the pyFormex package. If an empty list is supplied,
+        all available pytests will be run.
 
-    pf.debug("=" * 60, pf.DEBUG.CONFIG)
-    pf.debug("!!!Saving config:\n%s" % pf.prefcfg, pf.DEBUG.CONFIG)
+    Notes
+    -----
+    Test modules are stored under the path `pf.cfg['testdir']`, with the
+    same hierarchy as the pyFormex source modules, and are named
+    `test_MODULE.py`, where MODULE is the corresponding source module.
 
+    This implements the `pyformex --pytest` functionality.
+    """
     try:
-        pf.debug("Saving preferences to file %s" % pf.preffile, pf.DEBUG.CONFIG)
-        pf.prefcfg.write(pf.preffile)
-        res = "Saved"
+        import pytest
     except:
-        res = "Could not save"
-        raise
-    pf.debug("%s preferences to file %s" % (res, pf.preffile), pf.DEBUG.CONFIG)
-    return res == "Saved"
+        print("Can not import pytest")
+        pass
+    testpath = pf.cfg['testdir']
+    print("TESTPATH={}".format(testpath))
+    args = ['--maxfail', '10']
+    if not modules:
+        pytest.main(args + [testpath])
+    else:
+        print("Running pytests for modules %s" % modules)
+        for m in modules:
+            path = Path(*m.split('.'))
+            path = testpath / path.with_name("test_{}.py".format(path.name))
+            if path.exists():
+                pytest.main(args + [path])
+            else:
+                print("No such test module: %s" % path)
+
+
+def run_doctest(modules):
+    """Run the doctests for the specified pyFormex modules.
+
+    Parameters
+    ----------
+    modules: list of str
+        A list of pyFormex modules in dotted Python notation,
+        relative to the pyFormex package. If an empty list is supplied,
+        all doctests in all pyFormex modules will be run.
+
+    Notes
+    -----
+    Doctests are tests embedded in the docstrings of the Python source.
+
+    To allow consistent output of floats independent of machine precision,
+    numpy's floating point print precision is set to two decimals.
+
+    This implements the `pyformex --doctest` functionality.
+    """
+    import numpy
+    if utils.Module.check('numpy', '< 1.14'):
+        # does not have the legacy argument
+        numpy.set_printoptions(precision=2, suppress=True)
+    else:
+        numpy.set_printoptions(precision=2, suppress=True, legacy='1.13')
+    from pyformex import arraytools
+    numpy.set_string_function(arraytools.array2str)
+    if not modules:
+        modules = ['all']
+    for mod in modules:
+        if mod in ['core', 'all'] or mod.endswith('.'):
+            todo = utils.moduleList(mod.replace('.', ''))
+        else:
+            todo = [mod]
+        for m in todo:
+            try:
+                result = doctest_module(m)
+            except Exception as e:
+                result = "FAIL"
+                pf.debug(e, pf.DEBUG.DOCTEST)
+
+            print("Module {}: {}".format(m, result))
+
+
+def doctest_module(module):
+    """Run the doctests in a single module's docstrings.
+
+    All the doctests in the docstrings of the specified module will be run.
+
+    Parameters
+    ----------
+    module: str
+        A pyFormex module in dotted path notation. The leading 'pyformex.'
+        can be omitted.
+    """
+    import doctest
+    import warnings
+    # Note that a non-empty fromlist is needed to make the
+    # __import__ function always return the imported module
+    # even if a dotted path is specified
+    if not module.startswith('pyformex.'):
+        module = 'pyformex.' + module
+    mod = __import__(module, fromlist=[None])
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        return doctest.testmod(mod, optionflags=doctest.NORMALIZE_WHITESPACE)
+
+
+def migrateUserConfig():
+    """Migrate the user preferences in $HOME/.config
+
+    Conversion of old style has been abandoned.
+    Currently this does nothing.
+    """
+    pass
 
 
 def apply_config_changes(cfg):
@@ -304,129 +417,61 @@ def apply_config_changes(cfg):
             del cfg[key]
 
 
-def run_pytest(modules):
-    """Run the pytests for the specified pyFormex modules.
-
-    Parameters:
-
-    - `modules`: a list of pyFormex modules in Python notation,
-      relative to the pyFormex package. If an empty list is supplied,
-      all available pytests will be run.
-
-    Test modules are stored under the path `pf.cfg['testdir']`, with the
-    same hierarchy as the pyFormex source modules, and are named
-    `test_MODULE.py`, where MODULE is the corresponding source module.
-
-    """
+def printcfg(key):
     try:
-        import pytest
-    except:
-        print("Can not import pytest")
+        print("!! refcfg[%s] = %s" % (key, pf.refcfg[key]))
+    except KeyError:
         pass
-    testpath = pf.cfg['testdir']
-    print("TESTPATH={}".format(testpath))
-    args = ['--maxfail', '10']
-    if not modules:
-        pytest.main(args + [testpath])
-    else:
-        print("Running pytests for modules %s" % modules)
-        for m in modules:
-            path = Path(*m.split('.'))
-            path = testpath / path.with_name("test_{}.py".format(path.name))
-            if path.exists():
-                pytest.main(args + [path])
-            else:
-                print("No such test module: %s" % path)
+    print("!! cfg[%s] = %s" % (key, pf.cfg[key]))
 
 
-def list_modules(pkgs=['all']):
-    """Return the list of pure Python modules in a pyFormex subpackage.
+def savePreferences():
+    """Save the preferences.
 
-    Parameters:
-
-    - `pkgs`: a list of pyFormex subpackage names. The subpackage name is a
-      subdirectory of the main pyformex package directory.
-      Two special package names are recognized:
-
-      - 'core': returns the modules in the top level pyFormex package
-      - 'all': returns all pyFormex modules
-
-      An empty list is interpreted as ['all'].
+    The name of the preferences file is determined at startup from
+    the configuration files, and saved in ``pyformex.preffile``.
+    If a local preferences file was read, it will be saved there.
+    Otherwise, it will be saved as the user preferences, possibly
+    creating that file.
+    If ``pyformex.preffile`` is None, preferences are not saved.
     """
-    modules = []
-    if pkgs == []:
-        pkgs = ['all']
-    for subpkg in pkgs:
-        modules.extend(utils.moduleList(subpkg))
-    return modules
+    pf.debug("savePreferences to: %s" % pf.preffile, pf.DEBUG.CONFIG)
+    if pf.preffile is None:
+        return
 
+    # Create the user conf dir
+    #try:
+    pf.preffile.parent.mkdir(parents=True, exist_ok=True)
+    #except:
+    #    print("The path where your user preferences should be stored can not be created!\nPreferences are not saved!")
+    #    return
 
-def doctest_module(module):
-    """Run the doctests in a module's docstrings.
+    #     print("""
+    # ############################
+    # ## Currently I can not save the preferences in the new format!
+    # ## After all, this is a development version ;)
+    # ###############################################################
+    # """)
+    #     return
 
-    module is a pyFormex module dotted path. The leading 'pyformex.'
-    may be omitted.
-    """
-    import doctest
-    import warnings
-    # Note that a non-empty fromlist is needed to make the
-    # __import__ function always return the imported module
-    # even if a dotted path is specified
-    if not module.startswith('pyformex.'):
-        module = 'pyformex.' + module
-    mod = __import__(module, fromlist=[None])
+    # Currently erroroneously processed, therefore not saved
+    del pf.prefcfg['render/light0']
+    del pf.prefcfg['render/light1']
+    del pf.prefcfg['render/light2']
+    del pf.prefcfg['render/light3']
 
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore")
-        return doctest.testmod(mod, optionflags=doctest.NORMALIZE_WHITESPACE)
+    pf.debug("=" * 60, pf.DEBUG.CONFIG)
+    pf.debug("!!!Saving config:\n%s" % pf.prefcfg, pf.DEBUG.CONFIG)
 
-
-def run_doctest(modules):
-    """Run the doctests for the specified pyFormex modules.
-
-    Doctests are tests embedded in the docstrings of the Python source.
-
-    Parameters:
-
-    - `modules`: a list of pyFormex modules in Python notation,
-      relative to the pyFormex package. If an empty list is supplied,
-      all doctests in all pyFormex modules will be run.
-
-    To allow consistent output of floats independent of machine precision,
-    numpy's floating point print precision is set to two decimals.
-    """
-    import numpy
-    if utils.Module.check('numpy', '< 1.14'):
-        # does not have the legacy argument
-        numpy.set_printoptions(precision=2, suppress=True)
-    else:
-        numpy.set_printoptions(precision=2, suppress=True, legacy='1.13')
-    from pyformex import arraytools
-    numpy.set_string_function(arraytools.array2str)
-    if not modules:
-        modules = ['all']
-    for mod in modules:
-        if mod in ['core', 'all'] or mod.endswith('.'):
-            todo = utils.moduleList(mod.replace('.', ''))
-        else:
-            todo = [mod]
-        for m in todo:
-            try:
-                result = doctest_module(m)
-            except Exception as e:
-                result = "FAIL"
-                pf.debug(e, pf.DEBUG.DOCTEST)
-
-            print("Module {}: {}".format(m, result))
-
-
-def migrateUserConfig():
-    """Migrate the user preferences in $HOME/.config
-
-    Conversion of old style has been abandoned.
-    Currently this doesn't do anything.
-    """
-    pass
+    try:
+        pf.debug("Saving preferences to file %s" % pf.preffile, pf.DEBUG.CONFIG)
+        pf.prefcfg.write(pf.preffile)
+        res = "Saved"
+    except:
+        res = "Could not save"
+        raise
+    pf.debug("%s preferences to file %s" % (res, pf.preffile), pf.DEBUG.CONFIG)
+    return res == "Saved"
 
 
 def filterWarnings():

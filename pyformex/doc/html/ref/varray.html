@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>15. varray — Working with variable width tables. &#8212; pyFormex 1.2.0-r1 documentation</title>
+    <title>29. varray — Working with variable width tables. &#8212; pyFormex 1.2.0-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -43,8 +43,8 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="16. adjacency — A class for storing and handling adjacency tables." href="adjacency.html" />
-    <link rel="prev" title="14. utils — A collection of miscellaneous utility functions." href="utils.html" />
+    <link rel="next" title="30. attributes — Attributes" href="attributes.html" />
+    <link rel="prev" title="28. utils — A collection of miscellaneous utility functions." href="utils.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -66,10 +66,10 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="adjacency.html" title="16. adjacency — A class for storing and handling adjacency tables."
+          <a href="attributes.html" title="30. attributes — Attributes"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="utils.html" title="14. utils — A collection of miscellaneous utility functions."
+          <a href="utils.html" title="28. utils — A collection of miscellaneous utility functions."
              accesskey="P">previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
@@ -83,19 +83,19 @@
 
   <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">15. <code class="docutils literal notranslate"><span class="pre">varray</span></code> — Working with variable width tables.</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-varray">15.1. Classes defined in module varray</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-varray">15.2. Functions defined in module varray</a></li>
+<li><a class="reference internal" href="#">29. <code class="docutils literal notranslate"><span class="pre">varray</span></code> — Working with variable width tables.</a><ul>
+<li><a class="reference internal" href="#classes-defined-in-module-varray">29.1. Classes defined in module varray</a></li>
+<li><a class="reference internal" href="#functions-defined-in-module-varray">29.2. Functions defined in module varray</a></li>
 </ul>
 </li>
 </ul>
 
   <h4>Previous topic</h4>
   <p class="topless"><a href="utils.html"
-                        title="previous chapter">14. <code class="docutils literal notranslate"><span class="pre">utils</span></code> — A collection of miscellaneous utility functions.</a></p>
+                        title="previous chapter">28. <code class="docutils literal notranslate"><span class="pre">utils</span></code> — A collection of miscellaneous utility functions.</a></p>
   <h4>Next topic</h4>
-  <p class="topless"><a href="adjacency.html"
-                        title="next chapter">16. <code class="docutils literal notranslate"><span class="pre">adjacency</span></code> — A class for storing and handling adjacency tables.</a></p>
+  <p class="topless"><a href="attributes.html"
+                        title="next chapter">30. <code class="docutils literal notranslate"><span class="pre">attributes</span></code> — Attributes</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -118,7 +118,7 @@
           <div class="body" role="main">
             
   <div class="section" id="module-varray">
-<span id="varray-working-with-variable-width-tables"></span><span id="sec-ref-varray"></span><h1>15. <a class="reference internal" href="#module-varray" title="varray: Working with variable width tables."><code class="xref py py-mod docutils literal notranslate"><span class="pre">varray</span></code></a> — Working with variable width tables.<a class="headerlink" href="#module-varray" title="Permalink to this headline">¶</a></h1>
+<span id="varray-working-with-variable-width-tables"></span><span id="sec-ref-varray"></span><h1>29. <a class="reference internal" href="#module-varray" title="varray: Working with variable width tables."><code class="xref py py-mod docutils literal notranslate"><span class="pre">varray</span></code></a> — Working with variable width tables.<a class="headerlink" href="#module-varray" title="Permalink to this headline">¶</a></h1>
 <p>Mesh type geometries use tables of integer data to store the connectivity
 between different geometric entities. The basic connectivity table in a
 Mesh with elements of the same type is a table of constant width: the
@@ -189,7 +189,7 @@ Not sorting the entries in the Varray provides a further gain.
 The Varray class defined below therefore does not sort the rows
 by default, but provides methods to sort them when needed.</p>
 <div class="section" id="classes-defined-in-module-varray">
-<h2>15.1. Classes defined in module varray<a class="headerlink" href="#classes-defined-in-module-varray" title="Permalink to this headline">¶</a></h2>
+<h2>29.1. Classes defined in module varray<a class="headerlink" href="#classes-defined-in-module-varray" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="varray.Varray">
 <em class="property">class </em><code class="descclassname">varray.</code><code class="descname">Varray</code><span class="sig-paren">(</span><em>data=[]</em>, <em>ind=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/varray.html#Varray"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#varray.Varray" title="Permalink to this definition">¶</a></dt>
@@ -667,7 +667,7 @@ same numbers, independent of their order.</p>
 
 </div>
 <div class="section" id="functions-defined-in-module-varray">
-<h2>15.2. Functions defined in module varray<a class="headerlink" href="#functions-defined-in-module-varray" title="Permalink to this headline">¶</a></h2>
+<h2>29.2. Functions defined in module varray<a class="headerlink" href="#functions-defined-in-module-varray" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="varray.inverseIndex">
 <code class="descclassname">varray.</code><code class="descname">inverseIndex</code><span class="sig-paren">(</span><em>ind</em>, <em>sort=False</em>, <em>expand=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/varray.html#inverseIndex"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#varray.inverseIndex" title="Permalink to this definition">¶</a></dt>
@@ -718,10 +718,10 @@ expand is True). If sort is True, rows are sorted.</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="adjacency.html" title="16. adjacency — A class for storing and handling adjacency tables."
+          <a href="attributes.html" title="30. attributes — Attributes"
              >next</a> |</li>
         <li class="right" >
-          <a href="utils.html" title="14. utils — A collection of miscellaneous utility functions."
+          <a href="utils.html" title="28. utils — A collection of miscellaneous utility functions."
              >previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
@@ -731,7 +731,7 @@ expand is True). If sort is True, rows are sorted.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jun 26, 2019.
+      Last updated on Jul 03, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

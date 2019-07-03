@@ -31,11 +31,11 @@
 # of Sphinx are not yet powerful enough.
 #
 
-COREMODULES= adjacency arraytools attributes \
-  collection config connectivity coords coordsys \
+COREMODULES= adjacency apps arraytools attributes \
+  candy cmdtools collection config connectivity coords coordsys \
   elements field fileread filewrite flatkeydb formex \
   geometry geomfile geomtools inertia \
-  mesh multi mydict olist path project \
+  mesh multi mydict olist options path process project \
   script simple software timer track trisurface utils varray
 # sendmail currently fails
 GUIMODULES= $(addprefix gui., \

@@ -140,9 +140,7 @@
 <span class="kn">from</span> <span class="nn">pyformex.process</span> <span class="k">import</span> <span class="n">Process</span>
 
 <span class="c1"># These are here to re-export them as utils functions</span>
-<span class="kn">from</span> <span class="nn">pyformex.software</span> <span class="k">import</span> <span class="p">(</span><span class="n">hasModule</span><span class="p">,</span> <span class="n">checkModule</span><span class="p">,</span> <span class="n">requireModule</span><span class="p">,</span>
-                               <span class="n">hasExternal</span><span class="p">,</span> <span class="n">checkExternal</span><span class="p">,</span> <span class="n">requireExternal</span><span class="p">,</span>
-                               <span class="n">checkVersion</span><span class="p">)</span>
+<span class="kn">from</span> <span class="nn">pyformex.software</span> <span class="k">import</span> <span class="n">Module</span><span class="p">,</span> <span class="n">External</span>
 <span class="kn">from</span> <span class="nn">pyformex.config</span> <span class="k">import</span> <span class="n">formatDict</span>
 
 <span class="n">_exclude_members_</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;runCommand&#39;</span><span class="p">]</span>
@@ -1197,7 +1195,7 @@
 
 <span class="c1">#try:</span>
 <span class="c1"># be quiet, because the import is done early</span>
-<span class="k">if</span> <span class="n">checkModule</span><span class="p">(</span><span class="s1">&#39;docutils&#39;</span><span class="p">,</span> <span class="n">quiet</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<span class="k">if</span> <span class="n">Module</span><span class="o">.</span><span class="n">has</span><span class="p">(</span><span class="s1">&#39;docutils&#39;</span><span class="p">,</span> <span class="n">quiet</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
     <span class="kn">from</span> <span class="nn">docutils.core</span> <span class="k">import</span> <span class="n">publish_string</span>
     <span class="k">def</span> <span class="nf">rst2html</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">writer</span><span class="o">=</span><span class="s1">&#39;html&#39;</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">publish_string</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">writer_name</span><span class="o">=</span><span class="n">writer</span><span class="p">)</span>
@@ -2280,6 +2278,10 @@
 <span class="c1">###########################################################################</span>
 
 
+<span class="k">def</span> <span class="nf">execFile</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">exec</span><span class="p">(</span><span class="nb">compile</span><span class="p">(</span><span class="nb">open</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">read</span><span class="p">(),</span> <span class="n">f</span><span class="p">,</span> <span class="s1">&#39;exec&#39;</span><span class="p">),</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+
+
 <span class="k">def</span> <span class="nf">procInfo</span><span class="p">():</span>
     <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;module name: </span><span class="si">%s</span><span class="s1">&#39;</span> <span class="o">%</span>  <span class="vm">__name__</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;parent process: </span><span class="si">%s</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="n">os</span><span class="o">.</span><span class="n">getppid</span><span class="p">())</span>
@@ -2525,7 +2527,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jun 27, 2019.
+      Last updated on Jul 03, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

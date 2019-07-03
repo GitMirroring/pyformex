@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>13. field — Field data in pyFormex. &#8212; pyFormex 1.2.0-r1 documentation</title>
+    <title>15. field — Field data defined over a geometry. &#8212; pyFormex 1.2.0-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -43,8 +43,8 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="14. utils — A collection of miscellaneous utility functions." href="utils.html" />
-    <link rel="prev" title="12. elements — Definition of elements for the Mesh model" href="elements.html" />
+    <link rel="next" title="16. fileread — Read geometry from file in a whole number of formats." href="fileread.html" />
+    <link rel="prev" title="14. elements — Definition of elements for the Mesh model" href="elements.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -66,10 +66,10 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="utils.html" title="14. utils — A collection of miscellaneous utility functions."
+          <a href="fileread.html" title="16. fileread — Read geometry from file in a whole number of formats."
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="elements.html" title="12. elements — Definition of elements for the Mesh model"
+          <a href="elements.html" title="14. elements — Definition of elements for the Mesh model"
              accesskey="P">previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
@@ -83,10 +83,10 @@
 
   <h4>Previous topic</h4>
   <p class="topless"><a href="elements.html"
-                        title="previous chapter">12. <code class="docutils literal notranslate"><span class="pre">elements</span></code> — Definition of elements for the <code class="docutils literal notranslate"><span class="pre">Mesh</span></code> model</a></p>
+                        title="previous chapter">14. <code class="docutils literal notranslate"><span class="pre">elements</span></code> — Definition of elements for the <code class="docutils literal notranslate"><span class="pre">Mesh</span></code> model</a></p>
   <h4>Next topic</h4>
-  <p class="topless"><a href="utils.html"
-                        title="next chapter">14. <code class="docutils literal notranslate"><span class="pre">utils</span></code> — A collection of miscellaneous utility functions.</a></p>
+  <p class="topless"><a href="fileread.html"
+                        title="next chapter">16. <code class="docutils literal notranslate"><span class="pre">fileread</span></code> — Read geometry from file in a whole number of formats.</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -109,7 +109,7 @@
           <div class="body" role="main">
             
   <div class="section" id="module-field">
-<span id="field-field-data-in-pyformex"></span><span id="sec-ref-field"></span><h1>13. <a class="reference internal" href="#module-field" title="field: Field data in pyFormex."><code class="xref py py-mod docutils literal notranslate"><span class="pre">field</span></code></a> — Field data in pyFormex.<a class="headerlink" href="#module-field" title="Permalink to this headline">¶</a></h1>
+<span id="field-field-data-defined-over-a-geometry"></span><span id="sec-ref-field"></span><h1>15. <a class="reference internal" href="#module-field" title="field: Field data defined over a geometry."><code class="xref py py-mod docutils literal notranslate"><span class="pre">field</span></code></a> — Field data defined over a geometry.<a class="headerlink" href="#module-field" title="Permalink to this headline">¶</a></h1>
 <p>This module defines the Field class, which can be used to describe
 scalar and vectorial field data over a geometrical domain.</p>
 <dl class="class">
@@ -141,40 +141,45 @@ it is possible to create Field
 instances yourself and manage the objects like you want. The Fields
 stored inside Geometry objects have some special features though,
 like being exported to a PGF file together with the geometry.</p>
-<p>A Field is defined by the following parameters:</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>geometry</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">Formex</span></code> | <code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code>) – Describes the geometrical domain over which the field is defined.
+Currently this has to be an instance of <code class="xref py py-class docutils literal notranslate"><span class="pre">Formex</span></code> or
+<code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code> (or a subclass thereof).</li>
+<li><strong>fldtype</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – <p>The field type, one of the following predefined strings:</p>
 <ul>
-<li><p class="first"><cite>geometry</cite>: Geometry instance: describes the geometrical domain
-over which the field is defined. Currently this has to be a
-<code class="xref py py-class docutils literal notranslate"><span class="pre">Formex</span></code> or a <code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code>.</p>
-</li>
-<li><p class="first"><cite>fldtype</cite>: string: one of the following predefined field types:</p>
-<ul class="simple">
-<li>‘node’: the field data are specified at the nodes of the geometry;</li>
-<li>‘elemc’: the field data are constant per element;</li>
-<li>‘elemn’: the field data vary over the element and are specified at
+<li>’node’: the field data are specified at the nodes of the geometry;</li>
+<li>’elemc’: the field data are constant per element;</li>
+<li>’elemn’: the field data vary over the element and are specified at
 the nodes of the elements;</li>
-<li>‘elemg’: the field data are specified at a number of points of
+<li>’elemg’: the field data are specified at a number of points of
 the elements, from which they can be inter- or extrapolated;</li>
 </ul>
 <p>The actually available field types depend on the type of the
 <cite>geometry</cite> object. <code class="xref py py-class docutils literal notranslate"><span class="pre">Formex</span></code> type has only ‘elemc’ and ‘elemn’.
 <cite>Mesh</cite> currently has ‘node’, ‘elemc’ and ‘elemn’.</p>
 </li>
-<li><p class="first"><cite>data</cite>: an array with the field values defined at the specified
+<li><strong>data`</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – <p>An array with the field values defined at the specified
 points. The required shape of the array depends on <cite>fldtype</cite>:</p>
-<ul class="simple">
-<li>‘node’:  ( nnodes, ) or ( nnodes, nval )</li>
-<li>‘elemc’: ( nelems, ) or ( nelems, nval )</li>
-<li>‘elemn’: ( nelems, nplex ) or  (nelems, nplex, nval )</li>
-<li>‘elemg’: ( nelems, ngp ) or  (nelems, ngp, nval )</li>
+<ul>
+<li>’node’:  ( nnodes, ) or ( nnodes, nval )</li>
+<li>’elemc’: ( nelems, ) or ( nelems, nval )</li>
+<li>’elemn’: ( nelems, nplex ) or  (nelems, nplex, nval )</li>
+<li>’elemg’: ( nelems, ngp ) or  (nelems, ngp, nval )</li>
 </ul>
 </li>
-<li><p class="first"><cite>fldname</cite>: string: the name used to identify the field. Fields
-stored in a Geometry object can be retrieved using this name. See
-<code class="xref py py-func docutils literal notranslate"><span class="pre">Geometry.getField()</span></code>. If no name is specified, one is generated.</p>
-</li>
+<li><strong>fldname</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a><em>, </em><em>optional</em>) – The name used to identify the field. Fields stored in a Geometry
+object can be retrieved using this name. See <code class="xref py py-func docutils literal notranslate"><span class="pre">Geometry.getField()</span></code>.
+If no name is specified, an automatic name is generated.</li>
 </ul>
-<p>Example:</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">pyformex.formex</span> <span class="k">import</span> <span class="n">Formex</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">M</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;4:0123&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">replic</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">toMesh</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">coords</span><span class="p">)</span>
@@ -265,29 +270,42 @@ stored in a Geometry object can be retrieved using this name. See
 <dt id="field.Field.comp">
 <code class="descname">comp</code><span class="sig-paren">(</span><em>i</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/field.html#Field.comp"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#field.Field.comp" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the data component i of a vectorial Field.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>i</cite>: int: component number of a vectorial Field. If the Field is a
-scalar one, any value will return the full scalar data.</li>
-</ul>
-<p>Returns an array representing the scalar data over the
-Geometry.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>i</strong> (<em>int:</em>) – Component index of a vectorial Field. If the Field is a
+scalar one, any value will return the full scalar data.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>array</em> – An array with scalar data over the Geometry.</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="method">
 <dt id="field.Field.convert">
 <code class="descname">convert</code><span class="sig-paren">(</span><em>totype</em>, <em>toname=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/field.html#Field.convert"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#field.Field.convert" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert a Field to another type.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>totype</cite>: string: target field type. Can be any of the available
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>totype</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – The target field type. Can be any of the available
 field types. See <a class="reference internal" href="#field.Field" title="field.Field"><code class="xref py py-class docutils literal notranslate"><span class="pre">Field</span></code></a> class. If the target type is equal
 to the source type, a copy of the original Field will result.
 This may or may not be a shallow copy.</li>
-<li><cite>toname</cite>: string: the name of the target field. If not specified,
+<li><strong>toname</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – The name of the target field. If not specified,
 a autoname is generated.</li>
 </ul>
-<p>Returns a Field of type <cite>totype</cite>.</p>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>Field</em> – A Field of type <cite>totype</cite> with data converted from the input Field.</p>
+</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 </dd></dl>
@@ -311,10 +329,10 @@ a autoname is generated.</li>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="utils.html" title="14. utils — A collection of miscellaneous utility functions."
+          <a href="fileread.html" title="16. fileread — Read geometry from file in a whole number of formats."
              >next</a> |</li>
         <li class="right" >
-          <a href="elements.html" title="12. elements — Definition of elements for the Mesh model"
+          <a href="elements.html" title="14. elements — Definition of elements for the Mesh model"
              >previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
@@ -324,7 +342,7 @@ a autoname is generated.</li>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jun 26, 2019.
+      Last updated on Jul 03, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

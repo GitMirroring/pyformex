@@ -269,9 +269,18 @@ class CoordSys(object):
     def _translate(self, trl):
         """Translate the CoordSys.
 
-        Translates the origin of the CoordSys, keeping its axes directions.
-
+        Note
+        ----
         This changes the CoordSys in place!
+
+        Parameters
+        ----------
+        trl: term:`array_like` (3,)
+            A translation vector to transform the current CoordSys.
+
+        Returns
+        -------
+            The rotated CoordSys.
         """
         trl = checkArray(rot, shape=(3,), kind='f', allow='i')
         self.trl += trl
@@ -281,9 +290,20 @@ class CoordSys(object):
     def _rotate(self, rot):
         """Rotate the CoordSys.
 
-        Parameters: (3,3) rotation matrix
+        Rotates the CoordSys axes, keeping its origin.
 
+        Note
+        ----
         This changes the CoordSys in place!
+
+        Parameters
+        ----------
+        rot: :term:`array_like` (3,3)
+            A rotation matrix to transform the current CoordSys.
+
+        Returns
+        -------
+            The rotated CoordSys.
         """
         rot = checkArray(rot, shape=(3, 3), kind='f', allow='i')
         self.rot = np.dot(self.rot, rot)

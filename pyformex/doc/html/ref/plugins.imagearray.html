@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>46. plugins.imagearray — Convert bitmap images into numpy arrays. &#8212; pyFormex 1.2.0-r1 documentation</title>
+    <title>60. plugins.imagearray — Convert bitmap images into numpy arrays. &#8212; pyFormex 1.2.0-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -43,8 +43,8 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="47. plugins.isopar — Isoparametric transformations" href="plugins.isopar.html" />
-    <link rel="prev" title="45. plugins.flavia —" href="plugins.flavia.html" />
+    <link rel="next" title="61. plugins.isopar — Isoparametric transformations" href="plugins.isopar.html" />
+    <link rel="prev" title="59. plugins.flavia —" href="plugins.flavia.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -66,10 +66,10 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="plugins.isopar.html" title="47. plugins.isopar — Isoparametric transformations"
+          <a href="plugins.isopar.html" title="61. plugins.isopar — Isoparametric transformations"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="plugins.flavia.html" title="45. plugins.flavia —"
+          <a href="plugins.flavia.html" title="59. plugins.flavia —"
              accesskey="P">previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
@@ -83,19 +83,19 @@
 
   <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">46. <code class="docutils literal notranslate"><span class="pre">plugins.imagearray</span></code> — Convert bitmap images into numpy arrays.</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-plugins-imagearray">46.1. Classes defined in module plugins.imagearray</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-plugins-imagearray">46.2. Functions defined in module plugins.imagearray</a></li>
+<li><a class="reference internal" href="#">60. <code class="docutils literal notranslate"><span class="pre">plugins.imagearray</span></code> — Convert bitmap images into numpy arrays.</a><ul>
+<li><a class="reference internal" href="#classes-defined-in-module-plugins-imagearray">60.1. Classes defined in module plugins.imagearray</a></li>
+<li><a class="reference internal" href="#functions-defined-in-module-plugins-imagearray">60.2. Functions defined in module plugins.imagearray</a></li>
 </ul>
 </li>
 </ul>
 
   <h4>Previous topic</h4>
   <p class="topless"><a href="plugins.flavia.html"
-                        title="previous chapter">45. <code class="docutils literal notranslate"><span class="pre">plugins.flavia</span></code> —</a></p>
+                        title="previous chapter">59. <code class="docutils literal notranslate"><span class="pre">plugins.flavia</span></code> —</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="plugins.isopar.html"
-                        title="next chapter">47. <code class="docutils literal notranslate"><span class="pre">plugins.isopar</span></code> — Isoparametric transformations</a></p>
+                        title="next chapter">61. <code class="docutils literal notranslate"><span class="pre">plugins.isopar</span></code> — Isoparametric transformations</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -118,14 +118,14 @@
           <div class="body" role="main">
             
   <div class="section" id="module-plugins.imagearray">
-<span id="plugins-imagearray-convert-bitmap-images-into-numpy-arrays"></span><span id="sec-ref-plugins-imagearray"></span><h1>46. <a class="reference internal" href="#module-plugins.imagearray" title="plugins.imagearray: Convert bitmap images into numpy arrays."><code class="xref py py-mod docutils literal notranslate"><span class="pre">plugins.imagearray</span></code></a> — Convert bitmap images into numpy arrays.<a class="headerlink" href="#module-plugins.imagearray" title="Permalink to this headline">¶</a></h1>
+<span id="plugins-imagearray-convert-bitmap-images-into-numpy-arrays"></span><span id="sec-ref-plugins-imagearray"></span><h1>60. <a class="reference internal" href="#module-plugins.imagearray" title="plugins.imagearray: Convert bitmap images into numpy arrays."><code class="xref py py-mod docutils literal notranslate"><span class="pre">plugins.imagearray</span></code></a> — Convert bitmap images into numpy arrays.<a class="headerlink" href="#module-plugins.imagearray" title="Permalink to this headline">¶</a></h1>
 <p>This module contains functions to convert bitmap images into numpy
 arrays and vice versa. There are functions to read image from file
 into arrays, and to save image arrays to files. There is even a class
 that reads a full stack of Dicom images into a 3D numpy array.</p>
 <p>Some of this code was based on ideas found on the PyQwt mailing list.</p>
 <div class="section" id="classes-defined-in-module-plugins-imagearray">
-<h2>46.1. Classes defined in module plugins.imagearray<a class="headerlink" href="#classes-defined-in-module-plugins-imagearray" title="Permalink to this headline">¶</a></h2>
+<h2>60.1. Classes defined in module plugins.imagearray<a class="headerlink" href="#classes-defined-in-module-plugins-imagearray" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="plugins.imagearray.DicomStack">
 <em class="property">class </em><code class="descclassname">plugins.imagearray.</code><code class="descname">DicomStack</code><span class="sig-paren">(</span><em>files</em>, <em>zsort=True</em>, <em>reverse=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#DicomStack"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.DicomStack" title="Permalink to this definition">¶</a></dt>
@@ -235,7 +235,7 @@ if all accepted images have the same size.</p>
 
 </div>
 <div class="section" id="functions-defined-in-module-plugins-imagearray">
-<h2>46.2. Functions defined in module plugins.imagearray<a class="headerlink" href="#functions-defined-in-module-plugins-imagearray" title="Permalink to this headline">¶</a></h2>
+<h2>60.2. Functions defined in module plugins.imagearray<a class="headerlink" href="#functions-defined-in-module-plugins-imagearray" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="plugins.imagearray.image2array">
 <code class="descclassname">plugins.imagearray.</code><code class="descname">image2array</code><span class="sig-paren">(</span><em>filename</em>, <em>mode=None</em>, <em>flip=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#image2array"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.image2array" title="Permalink to this definition">¶</a></dt>
@@ -569,10 +569,10 @@ The file names should be in the correct order.</td>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="plugins.isopar.html" title="47. plugins.isopar — Isoparametric transformations"
+          <a href="plugins.isopar.html" title="61. plugins.isopar — Isoparametric transformations"
              >next</a> |</li>
         <li class="right" >
-          <a href="plugins.flavia.html" title="45. plugins.flavia —"
+          <a href="plugins.flavia.html" title="59. plugins.flavia —"
              >previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
@@ -582,7 +582,7 @@ The file names should be in the correct order.</td>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jun 26, 2019.
+      Last updated on Jul 03, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

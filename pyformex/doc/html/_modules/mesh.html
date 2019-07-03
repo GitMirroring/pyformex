@@ -128,8 +128,7 @@
 <span class="c1">##  along with this program.  If not, see http://www.gnu.org/licenses/.</span>
 <span class="c1">##</span>
 
-<span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">Finite element meshes in pyFormex.</span>
+<span class="sd">&quot;&quot;&quot;Finite element meshes in pyFormex.</span>
 
 <span class="sd">This module defines the Mesh class, which can be used to describe discrete</span>
 <span class="sd">geometrical models like those used in Finite Element models.</span>
@@ -148,6 +147,10 @@
 <span class="kn">from</span> <span class="nn">pyformex.elements</span> <span class="k">import</span> <span class="n">ElementType</span><span class="p">,</span> <span class="n">Elems</span>
 <span class="kn">from</span> <span class="nn">pyformex.geometry</span> <span class="k">import</span> <span class="n">Geometry</span>
 
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span> <span class="s1">&#39;Mesh&#39;</span><span class="p">,</span> <span class="s1">&#39;mergeNodes&#39;</span><span class="p">,</span> <span class="s1">&#39;mergeMeshes&#39;</span><span class="p">,</span> <span class="s1">&#39;quadgrid&#39;</span><span class="p">,</span> <span class="s1">&#39;rectangle&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;rectangleWithHole&#39;</span><span class="p">,</span> <span class="s1">&#39;quadrilateral&#39;</span><span class="p">,</span> <span class="s1">&#39;continuousCurves&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;triangleQuadMesh&#39;</span><span class="p">,</span> <span class="s1">&#39;quarterCircle&#39;</span> <span class="p">]</span>
 
 <span class="c1">##############################################################</span>
 
@@ -3865,13 +3868,12 @@
 <span class="sd">        The node and element numbers vary first in the direction0, then in the</span>
 <span class="sd">        direction 1.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="kn">from</span> <span class="nn">pyformex.elements</span> <span class="k">import</span> <span class="n">Quad4</span>
     <span class="n">seed0</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">smartSeed</span><span class="p">(</span><span class="n">seed0</span><span class="p">)</span>
     <span class="n">seed1</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">smartSeed</span><span class="p">(</span><span class="n">seed1</span><span class="p">)</span>
     <span class="n">wts</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">gridpoints</span><span class="p">(</span><span class="n">seed0</span><span class="p">,</span> <span class="n">seed1</span><span class="p">)</span>
     <span class="n">n0</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">seed0</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span>
     <span class="n">n1</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">seed1</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span>
-    <span class="n">E</span> <span class="o">=</span> <span class="n">Quad4</span><span class="o">.</span><span class="n">toMesh</span><span class="p">()</span>
+    <span class="n">E</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;quad4&#39;</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">roll</span><span class="p">:</span>
         <span class="n">E</span> <span class="o">=</span> <span class="n">E</span><span class="o">.</span><span class="n">rollAxes</span><span class="p">(</span><span class="n">roll</span><span class="p">)</span>
     <span class="n">X</span> <span class="o">=</span> <span class="n">E</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
@@ -3891,20 +3893,26 @@
 <span class="sd">        The length of the rectangle.</span>
 <span class="sd">    W: float</span>
 <span class="sd">        The width of the rectangle.</span>
-<span class="sd">    nl: int</span>
-<span class="sd">        The number of elements along the length.</span>
-<span class="sd">    nw: int</span>
-<span class="sd">        The number of elements along the width.</span>
+<span class="sd">    nl: :term:`seed`</span>
+<span class="sd">        The element seed along the length.</span>
+<span class="sd">    nw: :term:`seed`</span>
+<span class="sd">        The element seed along the width.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    Mesh</span>
 <span class="sd">        A Mesh of eltype Quad4 representing a rectangular domain.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">        This is syntactical sugar for::</span>
+
+<span class="sd">            quadgrid(nl, nw).resized([L, W, 1.0])</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">return</span> <span class="n">quadgrid</span><span class="p">(</span><span class="n">nl</span><span class="p">,</span> <span class="n">nw</span><span class="p">)</span><span class="o">.</span><span class="n">resized</span><span class="p">([</span><span class="n">L</span><span class="p">,</span> <span class="n">W</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">])</span></div>
 
 
-<div class="viewcode-block" id="rectangleWithHole"><a class="viewcode-back" href="../ref/mesh.html#mesh.rectangleWithHole">[docs]</a><span class="k">def</span> <span class="nf">rectangleWithHole</span><span class="p">(</span><span class="n">L</span><span class="p">,</span> <span class="n">W</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">nr</span><span class="p">,</span> <span class="n">nl</span><span class="p">,</span> <span class="n">nw</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">e0</span><span class="o">=</span><span class="mf">0.0</span><span class="p">):</span>
+<div class="viewcode-block" id="rectangleWithHole"><a class="viewcode-back" href="../ref/mesh.html#mesh.rectangleWithHole">[docs]</a><span class="k">def</span> <span class="nf">rectangleWithHole</span><span class="p">(</span><span class="n">L</span><span class="p">,</span> <span class="n">W</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">nr</span><span class="p">,</span> <span class="n">nl</span><span class="p">,</span> <span class="n">nw</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Create a Mesh of quarter of a rectangle with a central circular hole.</span>
 
 <span class="sd">    Parameters</span>
@@ -3915,17 +3923,13 @@
 <span class="sd">        Width of the (quarter) rectangle.</span>
 <span class="sd">    r: float</span>
 <span class="sd">        Radius of the hole.</span>
-<span class="sd">    nr: int</span>
-<span class="sd">        Number of elements in radial direction.</span>
-<span class="sd">    nl: int</span>
-<span class="sd">        Number of elements in tangential direction along L.</span>
-<span class="sd">    nw: int, optional</span>
-<span class="sd">        Number of elements in tangential direction along W.</span>
-<span class="sd">        If None (default), it is set equal to `nl`.</span>
-<span class="sd">    e0: float</span>
-<span class="sd">        Concentration factor for elements in the radial direction,</span>
-<span class="sd">        for use in :meth:`~arraytools.smartSeed`.</span>
-
+<span class="sd">    nr: :term:`seed`</span>
+<span class="sd">        The element seed in radial direction.</span>
+<span class="sd">    nl: :term:`seed`</span>
+<span class="sd">        The element seed in tangential direction along L.</span>
+<span class="sd">    nw: :term:`seed`, optional</span>
+<span class="sd">        The element seed in tangential direction along W.</span>
+<span class="sd">        If not provided, it is set equal to `nl`.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -3933,7 +3937,6 @@
 <span class="sd">        A Mesh of eltype Quad4 representing a quarter of a rectangular</span>
 <span class="sd">        domain with a central hole.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
- <span class="c1">#   L = W</span>
     <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">elements</span>
     <span class="k">if</span> <span class="n">nw</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">nw</span> <span class="o">=</span> <span class="n">nl</span>
@@ -3946,7 +3949,7 @@
     <span class="n">trf0</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([</span><span class="n">X0</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">X2</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">X2</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">X0</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">X1</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">X2</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">X1</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">X0</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">X1</span><span class="p">[</span><span class="mi">1</span><span class="p">]])</span>
     <span class="n">trf1</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([</span><span class="n">X0</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">X2</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">X2</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span> <span class="n">X0</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span> <span class="n">X1</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">X2</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">X1</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span> <span class="n">X0</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">X1</span><span class="p">[</span><span class="mi">3</span><span class="p">]])</span>
 
-    <span class="n">seedr</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">smartSeed</span><span class="p">((</span><span class="n">nr</span><span class="p">,</span> <span class="n">e0</span><span class="p">))</span>
+    <span class="n">seedr</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">smartSeed</span><span class="p">(</span><span class="n">nr</span><span class="p">)</span>
     <span class="n">seedl</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">smartSeed</span><span class="p">(</span><span class="n">nl</span><span class="p">)</span>
     <span class="n">seedw</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">smartSeed</span><span class="p">(</span><span class="n">nw</span><span class="p">)</span>
     <span class="n">gridl</span> <span class="o">=</span> <span class="n">quadgrid</span><span class="p">(</span><span class="n">seedr</span><span class="p">,</span> <span class="n">seedl</span><span class="p">)</span><span class="o">.</span><span class="n">resized</span><span class="p">([</span><span class="n">L</span><span class="p">,</span> <span class="n">W</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">])</span>
@@ -3977,7 +3980,7 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="kn">from</span> <span class="nn">pyformex.elements</span> <span class="k">import</span> <span class="n">Quad4</span>
     <span class="n">x</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s1">&#39;f&#39;</span><span class="p">)</span>
-    <span class="n">M</span> <span class="o">=</span> <span class="n">rectangle</span><span class="p">(</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="n">nl</span><span class="p">,</span> <span class="n">nw</span><span class="p">)</span><span class="o">.</span><span class="n">isopar</span><span class="p">(</span><span class="s1">&#39;quad4&#39;</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">Quad4</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span>
+    <span class="n">M</span> <span class="o">=</span> <span class="n">rectangle</span><span class="p">(</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="n">n1</span><span class="p">,</span> <span class="n">n2</span><span class="p">)</span><span class="o">.</span><span class="n">isopar</span><span class="p">(</span><span class="s1">&#39;quad4&#39;</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">Quad4</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">M</span></div>
 
 
@@ -4021,7 +4024,7 @@
 <span class="sd">    C: :class:`Curve`</span>
 <span class="sd">        A Curve defining one side of the domain. The other two sides</span>
 <span class="sd">        are the lines connecting the point with the curve endpoints.</span>
-<span class="sd">    ndiv: tuple of 3 ints</span>
+<span class="sd">    n: tuple of 3 ints</span>
 <span class="sd">        Specifies the number of elements along the subdomain edges.</span>
 <span class="sd">        Near the point is a quad kernel with n0*n1 elements (n0 along the</span>
 <span class="sd">        straight line to the startpoint of the curve, n1 along the straight</span>
@@ -4031,6 +4034,7 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="kn">from</span> <span class="nn">pyformex.plugins.curve</span> <span class="k">import</span> <span class="n">PolyLine</span>
     <span class="c1"># Make sure we have PolyLines</span>
+    <span class="n">P0</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">P0</span><span class="p">)</span>
     <span class="n">C</span> <span class="o">=</span> <span class="p">[</span>
         <span class="n">PolyLine</span><span class="p">([</span><span class="n">P0</span><span class="p">,</span> <span class="n">C0</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="mi">0</span><span class="p">]]),</span>
         <span class="n">C0</span><span class="o">.</span><span class="n">approx</span><span class="p">(),</span>
@@ -4192,7 +4196,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jun 27, 2019.
+      Last updated on Jul 03, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

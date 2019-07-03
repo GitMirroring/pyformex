@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>84. olist — Some convenient shortcuts for common list operations. &#8212; pyFormex 1.2.0-r1 documentation</title>
+    <title>35. olist — Some convenient shortcuts for common list operations. &#8212; pyFormex 1.2.0-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -43,8 +43,8 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="85. path — Object oriented filesystem paths." href="path.html" />
-    <link rel="prev" title="83. collection — Tools for handling collections of elements belonging to multiple parts." href="collection.html" />
+    <link rel="next" title="36. process — A class for executing external commands." href="process.html" />
+    <link rel="prev" title="34. mydict — Extensions to Python’s built-in dict class." href="mydict.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -66,10 +66,10 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="path.html" title="85. path — Object oriented filesystem paths."
+          <a href="process.html" title="36. process — A class for executing external commands."
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="collection.html" title="83. collection — Tools for handling collections of elements belonging to multiple parts."
+          <a href="mydict.html" title="34. mydict — Extensions to Python’s built-in dict class."
              accesskey="P">previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
@@ -83,19 +83,19 @@
 
   <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">84. <code class="docutils literal notranslate"><span class="pre">olist</span></code> — Some convenient shortcuts for common list operations.</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-olist">84.1. Classes defined in module olist</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-olist">84.2. Functions defined in module olist</a></li>
+<li><a class="reference internal" href="#">35. <code class="docutils literal notranslate"><span class="pre">olist</span></code> — Some convenient shortcuts for common list operations.</a><ul>
+<li><a class="reference internal" href="#classes-defined-in-module-olist">35.1. Classes defined in module olist</a></li>
+<li><a class="reference internal" href="#functions-defined-in-module-olist">35.2. Functions defined in module olist</a></li>
 </ul>
 </li>
 </ul>
 
   <h4>Previous topic</h4>
-  <p class="topless"><a href="collection.html"
-                        title="previous chapter">83. <code class="docutils literal notranslate"><span class="pre">collection</span></code> — Tools for handling collections of elements belonging to multiple parts.</a></p>
+  <p class="topless"><a href="mydict.html"
+                        title="previous chapter">34. <code class="docutils literal notranslate"><span class="pre">mydict</span></code> — Extensions to Python’s built-in dict class.</a></p>
   <h4>Next topic</h4>
-  <p class="topless"><a href="path.html"
-                        title="next chapter">85. <code class="docutils literal notranslate"><span class="pre">path</span></code> — Object oriented filesystem paths.</a></p>
+  <p class="topless"><a href="process.html"
+                        title="next chapter">36. <code class="docutils literal notranslate"><span class="pre">process</span></code> — A class for executing external commands.</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -118,12 +118,12 @@
           <div class="body" role="main">
             
   <div class="section" id="module-olist">
-<span id="olist-some-convenient-shortcuts-for-common-list-operations"></span><span id="sec-ref-olist"></span><h1>84. <a class="reference internal" href="#module-olist" title="olist: Some convenient shortcuts for common list operations."><code class="xref py py-mod docutils literal notranslate"><span class="pre">olist</span></code></a> — Some convenient shortcuts for common list operations.<a class="headerlink" href="#module-olist" title="Permalink to this headline">¶</a></h1>
+<span id="olist-some-convenient-shortcuts-for-common-list-operations"></span><span id="sec-ref-olist"></span><h1>35. <a class="reference internal" href="#module-olist" title="olist: Some convenient shortcuts for common list operations."><code class="xref py py-mod docutils literal notranslate"><span class="pre">olist</span></code></a> — Some convenient shortcuts for common list operations.<a class="headerlink" href="#module-olist" title="Permalink to this headline">¶</a></h1>
 <p>While most of these functions look (and work) like set operations, their
 result differs from using Python builtin Sets in that they preserve the
 order of the items in the lists.</p>
 <div class="section" id="classes-defined-in-module-olist">
-<h2>84.1. Classes defined in module olist<a class="headerlink" href="#classes-defined-in-module-olist" title="Permalink to this headline">¶</a></h2>
+<h2>35.1. Classes defined in module olist<a class="headerlink" href="#classes-defined-in-module-olist" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="olist.List">
 <em class="property">class </em><code class="descclassname">olist.</code><code class="descname">List</code><span class="sig-paren">(</span><em>*args</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/olist.html#List"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#olist.List" title="Permalink to this definition">¶</a></dt>
@@ -144,7 +144,7 @@ with the method applied to each of the items, using the same arguments.</p>
 
 </div>
 <div class="section" id="functions-defined-in-module-olist">
-<h2>84.2. Functions defined in module olist<a class="headerlink" href="#functions-defined-in-module-olist" title="Permalink to this headline">¶</a></h2>
+<h2>35.2. Functions defined in module olist<a class="headerlink" href="#functions-defined-in-module-olist" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="olist.lrange">
 <code class="descclassname">olist.</code><code class="descname">lrange</code><span class="sig-paren">(</span><em>*args</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/olist.html#lrange"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#olist.lrange" title="Permalink to this definition">¶</a></dt>
@@ -304,10 +304,10 @@ Else i is added at the front of the list.</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="path.html" title="85. path — Object oriented filesystem paths."
+          <a href="process.html" title="36. process — A class for executing external commands."
              >next</a> |</li>
         <li class="right" >
-          <a href="collection.html" title="83. collection — Tools for handling collections of elements belonging to multiple parts."
+          <a href="mydict.html" title="34. mydict — Extensions to Python’s built-in dict class."
              >previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
@@ -317,7 +317,7 @@ Else i is added at the front of the list.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jun 26, 2019.
+      Last updated on Jul 03, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

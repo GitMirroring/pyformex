@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>69. opengl.canvas — This implements an OpenGL drawing widget for painting 3D scenes. &#8212; pyFormex 1.2.0-r1 documentation</title>
+    <title>83. opengl.canvas — This implements an OpenGL drawing widget for painting 3D scenes. &#8212; pyFormex 1.2.0-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -43,8 +43,8 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="70. opengl.decors — Decorations for the OpenGL canvas." href="opengl.decors.html" />
-    <link rel="prev" title="68. opengl.camera — OpenGL camera handling" href="opengl.camera.html" />
+    <link rel="next" title="84. opengl.decors — Decorations for the OpenGL canvas." href="opengl.decors.html" />
+    <link rel="prev" title="82. opengl.camera — OpenGL camera handling" href="opengl.camera.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -66,10 +66,10 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="opengl.decors.html" title="70. opengl.decors — Decorations for the OpenGL canvas."
+          <a href="opengl.decors.html" title="84. opengl.decors — Decorations for the OpenGL canvas."
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="opengl.camera.html" title="68. opengl.camera — OpenGL camera handling"
+          <a href="opengl.camera.html" title="82. opengl.camera — OpenGL camera handling"
              accesskey="P">previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
@@ -83,19 +83,19 @@
 
   <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">69. <code class="docutils literal notranslate"><span class="pre">opengl.canvas</span></code> — This implements an OpenGL drawing widget for painting 3D scenes.</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-opengl-canvas">69.1. Classes defined in module opengl.canvas</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-opengl-canvas">69.2. Functions defined in module opengl.canvas</a></li>
+<li><a class="reference internal" href="#">83. <code class="docutils literal notranslate"><span class="pre">opengl.canvas</span></code> — This implements an OpenGL drawing widget for painting 3D scenes.</a><ul>
+<li><a class="reference internal" href="#classes-defined-in-module-opengl-canvas">83.1. Classes defined in module opengl.canvas</a></li>
+<li><a class="reference internal" href="#functions-defined-in-module-opengl-canvas">83.2. Functions defined in module opengl.canvas</a></li>
 </ul>
 </li>
 </ul>
 
   <h4>Previous topic</h4>
   <p class="topless"><a href="opengl.camera.html"
-                        title="previous chapter">68. <code class="docutils literal notranslate"><span class="pre">opengl.camera</span></code> — OpenGL camera handling</a></p>
+                        title="previous chapter">82. <code class="docutils literal notranslate"><span class="pre">opengl.camera</span></code> — OpenGL camera handling</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="opengl.decors.html"
-                        title="next chapter">70. <code class="docutils literal notranslate"><span class="pre">opengl.decors</span></code> — Decorations for the OpenGL canvas.</a></p>
+                        title="next chapter">84. <code class="docutils literal notranslate"><span class="pre">opengl.decors</span></code> — Decorations for the OpenGL canvas.</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -118,9 +118,9 @@
           <div class="body" role="main">
             
   <div class="section" id="module-opengl.canvas">
-<span id="opengl-canvas-this-implements-an-opengl-drawing-widget-for-painting-3d-scenes"></span><span id="sec-ref-opengl-canvas"></span><h1>69. <a class="reference internal" href="#module-opengl.canvas" title="opengl.canvas: This implements an OpenGL drawing widget for painting 3D scenes."><code class="xref py py-mod docutils literal notranslate"><span class="pre">opengl.canvas</span></code></a> — This implements an OpenGL drawing widget for painting 3D scenes.<a class="headerlink" href="#module-opengl.canvas" title="Permalink to this headline">¶</a></h1>
+<span id="opengl-canvas-this-implements-an-opengl-drawing-widget-for-painting-3d-scenes"></span><span id="sec-ref-opengl-canvas"></span><h1>83. <a class="reference internal" href="#module-opengl.canvas" title="opengl.canvas: This implements an OpenGL drawing widget for painting 3D scenes."><code class="xref py py-mod docutils literal notranslate"><span class="pre">opengl.canvas</span></code></a> — This implements an OpenGL drawing widget for painting 3D scenes.<a class="headerlink" href="#module-opengl.canvas" title="Permalink to this headline">¶</a></h1>
 <div class="section" id="classes-defined-in-module-opengl-canvas">
-<h2>69.1. Classes defined in module opengl.canvas<a class="headerlink" href="#classes-defined-in-module-opengl-canvas" title="Permalink to this headline">¶</a></h2>
+<h2>83.1. Classes defined in module opengl.canvas<a class="headerlink" href="#classes-defined-in-module-opengl-canvas" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="opengl.canvas.Light">
 <em class="property">class </em><code class="descclassname">opengl.canvas.</code><code class="descname">Light</code><span class="sig-paren">(</span><em>ambient=0.0, diffuse=0.0, specular=0.0, position=[0.0, 0.0, 1.0], enabled=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/canvas.html#Light"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.canvas.Light" title="Permalink to this definition">¶</a></dt>
@@ -706,7 +706,7 @@ the Collection K.</p>
 
 </div>
 <div class="section" id="functions-defined-in-module-opengl-canvas">
-<h2>69.2. Functions defined in module opengl.canvas<a class="headerlink" href="#functions-defined-in-module-opengl-canvas" title="Permalink to this headline">¶</a></h2>
+<h2>83.2. Functions defined in module opengl.canvas<a class="headerlink" href="#functions-defined-in-module-opengl-canvas" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="opengl.canvas.gl_pickbuffer">
 <code class="descclassname">opengl.canvas.</code><code class="descname">gl_pickbuffer</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/canvas.html#gl_pickbuffer"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.canvas.gl_pickbuffer" title="Permalink to this definition">¶</a></dt>
@@ -786,10 +786,10 @@ that are canvas settings, the second one the rest.</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="opengl.decors.html" title="70. opengl.decors — Decorations for the OpenGL canvas."
+          <a href="opengl.decors.html" title="84. opengl.decors — Decorations for the OpenGL canvas."
              >next</a> |</li>
         <li class="right" >
-          <a href="opengl.camera.html" title="68. opengl.camera — OpenGL camera handling"
+          <a href="opengl.camera.html" title="82. opengl.camera — OpenGL camera handling"
              >previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
@@ -799,7 +799,7 @@ that are canvas settings, the second one the rest.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jun 26, 2019.
+      Last updated on Jul 03, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

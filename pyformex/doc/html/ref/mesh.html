@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>7. mesh — &#8212; pyFormex 1.2.0-r1 documentation</title>
+    <title>3. mesh — Finite element meshes in pyFormex. &#8212; pyFormex 1.2.0-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -43,8 +43,8 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="8. trisurface — Operations on triangulated surfaces." href="trisurface.html" />
-    <link rel="prev" title="6. opengl.colors — Playing with colors." href="opengl.colors.html" />
+    <link rel="next" title="4. arraytools — A collection of numerical utilities." href="arraytools.html" />
+    <link rel="prev" title="2. formex — Formex algebra in Python" href="formex.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -66,10 +66,10 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="trisurface.html" title="8. trisurface — Operations on triangulated surfaces."
+          <a href="arraytools.html" title="4. arraytools — A collection of numerical utilities."
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="opengl.colors.html" title="6. opengl.colors — Playing with colors."
+          <a href="formex.html" title="2. formex — Formex algebra in Python"
              accesskey="P">previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
@@ -83,19 +83,19 @@
 
   <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">7. <code class="docutils literal notranslate"><span class="pre">mesh</span></code> —</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-mesh">7.1. Classes defined in module mesh</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-mesh">7.2. Functions defined in module mesh</a></li>
+<li><a class="reference internal" href="#">3. <code class="docutils literal notranslate"><span class="pre">mesh</span></code> — Finite element meshes in pyFormex.</a><ul>
+<li><a class="reference internal" href="#classes-defined-in-module-mesh">3.1. Classes defined in module mesh</a></li>
+<li><a class="reference internal" href="#functions-defined-in-module-mesh">3.2. Functions defined in module mesh</a></li>
 </ul>
 </li>
 </ul>
 
   <h4>Previous topic</h4>
-  <p class="topless"><a href="opengl.colors.html"
-                        title="previous chapter">6. <code class="docutils literal notranslate"><span class="pre">opengl.colors</span></code> — Playing with colors.</a></p>
+  <p class="topless"><a href="formex.html"
+                        title="previous chapter">2. <code class="docutils literal notranslate"><span class="pre">formex</span></code> — Formex algebra in Python</a></p>
   <h4>Next topic</h4>
-  <p class="topless"><a href="trisurface.html"
-                        title="next chapter">8. <code class="docutils literal notranslate"><span class="pre">trisurface</span></code> — Operations on triangulated surfaces.</a></p>
+  <p class="topless"><a href="arraytools.html"
+                        title="next chapter">4. <code class="docutils literal notranslate"><span class="pre">arraytools</span></code> — A collection of numerical utilities.</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -118,12 +118,12 @@
           <div class="body" role="main">
             
   <div class="section" id="module-mesh">
-<span id="mesh"></span><span id="sec-ref-mesh"></span><h1>7. <a class="reference internal" href="#module-mesh" title="mesh"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mesh</span></code></a> —<a class="headerlink" href="#module-mesh" title="Permalink to this headline">¶</a></h1>
+<span id="mesh-finite-element-meshes-in-pyformex"></span><span id="sec-ref-mesh"></span><h1>3. <a class="reference internal" href="#module-mesh" title="mesh: Finite element meshes in pyFormex."><code class="xref py py-mod docutils literal notranslate"><span class="pre">mesh</span></code></a> — Finite element meshes in pyFormex.<a class="headerlink" href="#module-mesh" title="Permalink to this headline">¶</a></h1>
 <p>This module defines the Mesh class, which can be used to describe discrete
 geometrical models like those used in Finite Element models.
 It also contains some useful functions to create such models.</p>
 <div class="section" id="classes-defined-in-module-mesh">
-<h2>7.1. Classes defined in module mesh<a class="headerlink" href="#classes-defined-in-module-mesh" title="Permalink to this headline">¶</a></h2>
+<h2>3.1. Classes defined in module mesh<a class="headerlink" href="#classes-defined-in-module-mesh" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="mesh.Mesh">
 <em class="property">class </em><code class="descclassname">mesh.</code><code class="descname">Mesh</code><span class="sig-paren">(</span><em>coords=None</em>, <em>elems=None</em>, <em>prop=None</em>, <em>eltype=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh" title="Permalink to this definition">¶</a></dt>
@@ -2738,7 +2738,7 @@ elements can be computed.</p>
 
 </div>
 <div class="section" id="functions-defined-in-module-mesh">
-<h2>7.2. Functions defined in module mesh<a class="headerlink" href="#functions-defined-in-module-mesh" title="Permalink to this headline">¶</a></h2>
+<h2>3.2. Functions defined in module mesh<a class="headerlink" href="#functions-defined-in-module-mesh" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="mesh.mergeNodes">
 <code class="descclassname">mesh.</code><code class="descname">mergeNodes</code><span class="sig-paren">(</span><em>nodes</em>, <em>fuse=True</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#mergeNodes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.mergeNodes" title="Permalink to this definition">¶</a></dt>
@@ -2987,8 +2987,8 @@ direction 1.</p>
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>L</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – The length of the rectangle.</li>
 <li><strong>W</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – The width of the rectangle.</li>
-<li><strong>nl</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – The number of elements along the length.</li>
-<li><strong>nw</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – The number of elements along the width.</li>
+<li><strong>nl</strong> (<a class="reference internal" href="../glossary.html#term-seed"><span class="xref std std-term">seed</span></a>) – The element seed along the length.</li>
+<li><strong>nw</strong> (<a class="reference internal" href="../glossary.html#term-seed"><span class="xref std std-term">seed</span></a>) – The element seed along the width.</li>
 </ul>
 </td>
 </tr>
@@ -2997,11 +2997,16 @@ direction 1.</p>
 </tr>
 </tbody>
 </table>
+<p class="rubric">Notes</p>
+<p>This is syntactical sugar for:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">quadgrid</span><span class="p">(</span><span class="n">nl</span><span class="p">,</span> <span class="n">nw</span><span class="p">)</span><span class="o">.</span><span class="n">resized</span><span class="p">([</span><span class="n">L</span><span class="p">,</span> <span class="n">W</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">])</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="function">
 <dt id="mesh.rectangleWithHole">
-<code class="descclassname">mesh.</code><code class="descname">rectangleWithHole</code><span class="sig-paren">(</span><em>L</em>, <em>W</em>, <em>r</em>, <em>nr</em>, <em>nl</em>, <em>nw=None</em>, <em>e0=0.0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#rectangleWithHole"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.rectangleWithHole" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">mesh.</code><code class="descname">rectangleWithHole</code><span class="sig-paren">(</span><em>L</em>, <em>W</em>, <em>r</em>, <em>nr</em>, <em>nl</em>, <em>nw=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#rectangleWithHole"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.rectangleWithHole" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create a Mesh of quarter of a rectangle with a central circular hole.</p>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
@@ -3011,12 +3016,10 @@ direction 1.</p>
 <li><strong>L</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Length of the (quarter) rectangle.</li>
 <li><strong>W</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Width of the (quarter) rectangle.</li>
 <li><strong>r</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Radius of the hole.</li>
-<li><strong>nr</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Number of elements in radial direction.</li>
-<li><strong>nl</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Number of elements in tangential direction along L.</li>
-<li><strong>nw</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em>, </em><em>optional</em>) – Number of elements in tangential direction along W.
-If None (default), it is set equal to <cite>nl</cite>.</li>
-<li><strong>e0</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Concentration factor for elements in the radial direction,
-for use in <a class="reference internal" href="arraytools.html#arraytools.smartSeed" title="arraytools.smartSeed"><code class="xref py py-meth docutils literal notranslate"><span class="pre">smartSeed()</span></code></a>.</li>
+<li><strong>nr</strong> (<a class="reference internal" href="../glossary.html#term-seed"><span class="xref std std-term">seed</span></a>) – The element seed in radial direction.</li>
+<li><strong>nl</strong> (<a class="reference internal" href="../glossary.html#term-seed"><span class="xref std std-term">seed</span></a>) – The element seed in tangential direction along L.</li>
+<li><strong>nw</strong> (<a class="reference internal" href="../glossary.html#term-seed"><span class="xref std std-term">seed</span></a>, optional) – The element seed in tangential direction along W.
+If not provided, it is set equal to <cite>nl</cite>.</li>
 </ul>
 </td>
 </tr>
@@ -3095,7 +3098,7 @@ a circular arc and the center of the circle.</p>
 <li><strong>P0</strong> (<em>tuple of 3 floats</em>) – The coordinates of a point.</li>
 <li><strong>C</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">Curve</span></code>) – A Curve defining one side of the domain. The other two sides
 are the lines connecting the point with the curve endpoints.</li>
-<li><strong>ndiv</strong> (<em>tuple of 3 ints</em>) – Specifies the number of elements along the subdomain edges.
+<li><strong>n</strong> (<em>tuple of 3 ints</em>) – Specifies the number of elements along the subdomain edges.
 Near the point is a quad kernel with n0*n1 elements (n0 along the
 straight line to the startpoint of the curve, n1 along the straight
 line to the endpoint of the curve.
@@ -3192,10 +3195,10 @@ conversion algorithm.</td>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="trisurface.html" title="8. trisurface — Operations on triangulated surfaces."
+          <a href="arraytools.html" title="4. arraytools — A collection of numerical utilities."
              >next</a> |</li>
         <li class="right" >
-          <a href="opengl.colors.html" title="6. opengl.colors — Playing with colors."
+          <a href="formex.html" title="2. formex — Formex algebra in Python"
              >previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
@@ -3205,7 +3208,7 @@ conversion algorithm.</td>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jun 27, 2019.
+      Last updated on Jul 03, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

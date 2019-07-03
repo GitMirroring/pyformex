@@ -234,8 +234,11 @@
         <span class="k">else</span><span class="p">:</span>
             <span class="n">Dict</span><span class="o">.</span><span class="fm">__setitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
 
-    <span class="fm">__setattr__</span> <span class="o">=</span> <span class="fm">__setitem__</span></div>
+    <span class="fm">__setattr__</span> <span class="o">=</span> <span class="fm">__setitem__</span>
 
+
+    <span class="k">def</span> <span class="nf">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">f</span><span class="s2">&quot;</span><span class="si">{self.__class__}</span><span class="s2"> @{id(self)}&quot;</span></div>
 
 <span class="c1"># End</span>
 </pre></div>
@@ -263,7 +266,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jun 27, 2019.
+      Last updated on Jul 03, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

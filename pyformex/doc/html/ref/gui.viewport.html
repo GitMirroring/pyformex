@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>29. gui.viewport — Interactive OpenGL Canvas embedded in a Qt4 widget. &#8212; pyFormex 1.2.0-r1 documentation</title>
+    <title>43. gui.viewport — Interactive OpenGL Canvas embedded in a Qt4 widget. &#8212; pyFormex 1.2.0-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -43,8 +43,8 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="30. gui.image — Saving OpenGL renderings to image files." href="gui.image.html" />
-    <link rel="prev" title="28. gui.colorscale — Mapping numerical values into colors." href="gui.colorscale.html" />
+    <link rel="next" title="44. gui.image — Saving OpenGL renderings to image files." href="gui.image.html" />
+    <link rel="prev" title="42. gui.colorscale — Mapping numerical values into colors." href="gui.colorscale.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -66,10 +66,10 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="gui.image.html" title="30. gui.image — Saving OpenGL renderings to image files."
+          <a href="gui.image.html" title="44. gui.image — Saving OpenGL renderings to image files."
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="gui.colorscale.html" title="28. gui.colorscale — Mapping numerical values into colors."
+          <a href="gui.colorscale.html" title="42. gui.colorscale — Mapping numerical values into colors."
              accesskey="P">previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
@@ -83,19 +83,19 @@
 
   <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">29. <code class="docutils literal notranslate"><span class="pre">gui.viewport</span></code> — Interactive OpenGL Canvas embedded in a Qt4 widget.</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-gui-viewport">29.1. Classes defined in module gui.viewport</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-gui-viewport">29.2. Functions defined in module gui.viewport</a></li>
+<li><a class="reference internal" href="#">43. <code class="docutils literal notranslate"><span class="pre">gui.viewport</span></code> — Interactive OpenGL Canvas embedded in a Qt4 widget.</a><ul>
+<li><a class="reference internal" href="#classes-defined-in-module-gui-viewport">43.1. Classes defined in module gui.viewport</a></li>
+<li><a class="reference internal" href="#functions-defined-in-module-gui-viewport">43.2. Functions defined in module gui.viewport</a></li>
 </ul>
 </li>
 </ul>
 
   <h4>Previous topic</h4>
   <p class="topless"><a href="gui.colorscale.html"
-                        title="previous chapter">28. <code class="docutils literal notranslate"><span class="pre">gui.colorscale</span></code> — Mapping numerical values into colors.</a></p>
+                        title="previous chapter">42. <code class="docutils literal notranslate"><span class="pre">gui.colorscale</span></code> — Mapping numerical values into colors.</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="gui.image.html"
-                        title="next chapter">30. <code class="docutils literal notranslate"><span class="pre">gui.image</span></code> — Saving OpenGL renderings to image files.</a></p>
+                        title="next chapter">44. <code class="docutils literal notranslate"><span class="pre">gui.image</span></code> — Saving OpenGL renderings to image files.</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -118,13 +118,13 @@
           <div class="body" role="main">
             
   <div class="section" id="module-gui.viewport">
-<span id="gui-viewport-interactive-opengl-canvas-embedded-in-a-qt4-widget"></span><span id="sec-ref-gui-viewport"></span><h1>29. <a class="reference internal" href="#module-gui.viewport" title="gui.viewport: Interactive OpenGL Canvas embedded in a Qt4 widget."><code class="xref py py-mod docutils literal notranslate"><span class="pre">gui.viewport</span></code></a> — Interactive OpenGL Canvas embedded in a Qt4 widget.<a class="headerlink" href="#module-gui.viewport" title="Permalink to this headline">¶</a></h1>
+<span id="gui-viewport-interactive-opengl-canvas-embedded-in-a-qt4-widget"></span><span id="sec-ref-gui-viewport"></span><h1>43. <a class="reference internal" href="#module-gui.viewport" title="gui.viewport: Interactive OpenGL Canvas embedded in a Qt4 widget."><code class="xref py py-mod docutils literal notranslate"><span class="pre">gui.viewport</span></code></a> — Interactive OpenGL Canvas embedded in a Qt4 widget.<a class="headerlink" href="#module-gui.viewport" title="Permalink to this headline">¶</a></h1>
 <p>This module implements user interaction with the OpenGL canvas defined in
 module <code class="xref py py-mod docutils literal notranslate"><span class="pre">canvas</span></code>.
 <cite>QtCanvas</cite> is a single interactive OpenGL canvas, while <cite>MultiCanvas</cite>
 implements a dynamic array of multiple canvases.</p>
 <div class="section" id="classes-defined-in-module-gui-viewport">
-<h2>29.1. Classes defined in module gui.viewport<a class="headerlink" href="#classes-defined-in-module-gui-viewport" title="Permalink to this headline">¶</a></h2>
+<h2>43.1. Classes defined in module gui.viewport<a class="headerlink" href="#classes-defined-in-module-gui-viewport" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="gui.viewport.CursorShapeHandler">
 <em class="property">class </em><code class="descclassname">gui.viewport.</code><code class="descname">CursorShapeHandler</code><span class="sig-paren">(</span><em>widget</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#CursorShapeHandler"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.CursorShapeHandler" title="Permalink to this definition">¶</a></dt>
@@ -795,7 +795,7 @@ Default is to copy settings of the current viewport.</p>
 
 </div>
 <div class="section" id="functions-defined-in-module-gui-viewport">
-<h2>29.2. Functions defined in module gui.viewport<a class="headerlink" href="#functions-defined-in-module-gui-viewport" title="Permalink to this headline">¶</a></h2>
+<h2>43.2. Functions defined in module gui.viewport<a class="headerlink" href="#functions-defined-in-module-gui-viewport" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="gui.viewport.dotpr">
 <code class="descclassname">gui.viewport.</code><code class="descname">dotpr</code><span class="sig-paren">(</span><em>v</em>, <em>w</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#dotpr"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.dotpr" title="Permalink to this definition">¶</a></dt>
@@ -898,10 +898,10 @@ ny=0 draws 1 horizontal line (at y1). ny=-1 draws no horizontal lines.</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="gui.image.html" title="30. gui.image — Saving OpenGL renderings to image files."
+          <a href="gui.image.html" title="44. gui.image — Saving OpenGL renderings to image files."
              >next</a> |</li>
         <li class="right" >
-          <a href="gui.colorscale.html" title="28. gui.colorscale — Mapping numerical values into colors."
+          <a href="gui.colorscale.html" title="42. gui.colorscale — Mapping numerical values into colors."
              >previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
@@ -911,7 +911,7 @@ ny=0 draws 1 horizontal line (at y1). ny=-1 draws no horizontal lines.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jun 26, 2019.
+      Last updated on Jul 03, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

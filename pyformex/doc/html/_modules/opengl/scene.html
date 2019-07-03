@@ -326,8 +326,8 @@
 
 <span class="sd">        Returns a list with the actors that point to the specifief object.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="nb">print</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="n">obj</span><span class="p">))</span>
-        <span class="nb">print</span><span class="p">([</span><span class="nb">id</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">object</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">actors</span><span class="p">])</span>
+        <span class="c1">#print(id(obj))</span>
+        <span class="c1">#print([id(a.object) for a in self.actors])</span>
         <span class="k">return</span> <span class="p">[</span><span class="n">a</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">actors</span> <span class="k">if</span> <span class="n">a</span><span class="o">.</span><span class="n">object</span> <span class="ow">is</span> <span class="n">obj</span><span class="p">]</span></div>
 
 
@@ -433,7 +433,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jun 27, 2019.
+      Last updated on Jul 03, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

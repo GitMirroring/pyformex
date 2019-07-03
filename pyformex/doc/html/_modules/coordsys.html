@@ -366,9 +366,18 @@
     <span class="k">def</span> <span class="nf">_translate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">trl</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Translate the CoordSys.</span>
 
-<span class="sd">        Translates the origin of the CoordSys, keeping its axes directions.</span>
-
+<span class="sd">        Note</span>
+<span class="sd">        ----</span>
 <span class="sd">        This changes the CoordSys in place!</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        trl: term:`array_like` (3,)</span>
+<span class="sd">            A translation vector to transform the current CoordSys.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">            The rotated CoordSys.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">trl</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">rot</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="mi">3</span><span class="p">,),</span> <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;f&#39;</span><span class="p">,</span> <span class="n">allow</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">trl</span> <span class="o">+=</span> <span class="n">trl</span>
@@ -378,9 +387,20 @@
     <span class="k">def</span> <span class="nf">_rotate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rot</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Rotate the CoordSys.</span>
 
-<span class="sd">        Parameters: (3,3) rotation matrix</span>
+<span class="sd">        Rotates the CoordSys axes, keeping its origin.</span>
 
+<span class="sd">        Note</span>
+<span class="sd">        ----</span>
 <span class="sd">        This changes the CoordSys in place!</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        rot: :term:`array_like` (3,3)</span>
+<span class="sd">            A rotation matrix to transform the current CoordSys.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">            The rotated CoordSys.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">rot</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">rot</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;f&#39;</span><span class="p">,</span> <span class="n">allow</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">rot</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rot</span><span class="p">,</span> <span class="n">rot</span><span class="p">)</span>
@@ -460,13 +480,6 @@
 
 
 
-<span class="k">class</span> <span class="nc">CoordinateSystem</span><span class="p">(</span><span class="n">CoordSys</span><span class="p">):</span>
-    <span class="nd">@utils</span><span class="o">.</span><span class="n">deprecated_by</span><span class="p">(</span><span class="s1">&#39;CoordinateSystem&#39;</span><span class="p">,</span> <span class="s1">&#39;CoordSys&#39;</span><span class="p">)</span>
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="n">coords</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Initialize the CoordinateSystem&quot;&quot;&quot;</span>
-        <span class="n">CoordSys</span><span class="o">.</span><span class="n">init</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">points</span><span class="o">=</span><span class="n">coords</span><span class="p">)</span>
-
-
 <span class="c1">### End</span>
 </pre></div>
 
@@ -493,7 +506,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jun 27, 2019.
+      Last updated on Jul 03, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
