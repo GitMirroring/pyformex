@@ -700,7 +700,7 @@ class GeometryFile(object):
     def readGeometry(self, objtype='Formex', name=None, nelems=None, ncoords=None, nplex=None, props=None, eltype=None, normals=None, color=None, colormap=None, closed=None, degree=None, nknots=None, sep=None, **kargs):
         """Read a geometry record of a pyFormex geometry file.
 
-        If an object was succesfully read, it is set in self.geometry
+        If an object was successfully read, it is set in self.geometry
         """
         pf.debug("Reading object of type %s" % objtype, pf.DEBUG.INFO)
         self.geometry = None
@@ -1015,7 +1015,7 @@ class GeometryFile(object):
         """Convert the geometry file to the latest format.
 
         The conversion is done by reading all objects from the geometry file
-        and writing them back. Parts that could not be succesfully read will
+        and writing them back. Parts that could not be successfully read will
         be skipped.
         """
         self.reopen('r')

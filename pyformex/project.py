@@ -313,9 +313,9 @@ class Project(TrackedDict):
 
         f is the file opened for reading.
         Tries to read the header from different legacy formats,
-        and if succesfull, adjusts the project attributes according
+        and if successful, adjusts the project attributes according
         to the values in the header.
-        Returns the open file if succesfull.
+        Returns the open file if successful.
         """
         self.format = -1
         fpos = f.tell()
@@ -389,7 +389,7 @@ class Project(TrackedDict):
     def convert(self, filename=None):
         """Convert an old format project file.
 
-        The project file is read, and if successfull, is immediately
+        The project file is read, and if successful, is immediately
         saved. By default, this will overwrite the original file.
         If a filename is specified, the converted data are saved to
         that file.
@@ -408,7 +408,7 @@ class Project(TrackedDict):
     def uncompress(self, verbose=True):
         """Uncompress a compressed project file.
 
-        The project file is read, and if successfull, is written
+        The project file is read, and if successful, is written
         back in uncompressed format. This allows to make conversions
         of the data inside.
         """

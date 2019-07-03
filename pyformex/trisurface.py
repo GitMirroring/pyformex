@@ -142,7 +142,7 @@ def stlConvert(stlname, outname=None, binary=False, options='-d'):
     outname: Path
         The name of the output file.
     status: int
-        The exit status (0 if succesfull) of the conversion program.
+        The exit status (0 if successful) of the conversion program.
     stdout: str
         The output of running the conversion program or a
         'file is already up to date' message.
@@ -2642,7 +2642,7 @@ Quality: %s .. %s
         Mesh
             A tetrahedral Mesh (eltype='tet4') filling the input surface,
             provided the :func:`~plugins.tetgen.tetMesh` function finished
-            succesfully.
+            successfully.
 
         """
         from pyformex.plugins import tetgen

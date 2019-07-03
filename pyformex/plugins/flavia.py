@@ -57,7 +57,7 @@ element_results_count = {
 def readMesh(fn):
     """Read a flavia mesh file.
 
-    Returns a list of Meshes if succesful.
+    Returns a list of Meshes if successful.
     """
     fil = open(fn, 'r')
 

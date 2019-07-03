@@ -607,7 +607,7 @@ if utils.Module.has('pydicom') or pf.sphinx:
         def pixar(self, raw=False):
             """Return the DicomStack as an array
 
-            Returns all images in a single array. This is only succesful
+            Returns all images in a single array. This is only successful
             if all accepted images have the same size.
             """
             if raw:

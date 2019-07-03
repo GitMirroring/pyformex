@@ -838,7 +838,7 @@ def mkdir(path, clear=False, new=False):
     T/F      T     raise                 newly created
     ======   ====  ====================  =============
 
-    If succesful, returns the tilde-expanded path of the directory.
+    If successful, returns the tilde-expanded path of the directory.
     Raises an exception in the following cases:
 
     - the directory could not be created,

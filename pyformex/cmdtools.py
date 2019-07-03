@@ -165,7 +165,7 @@ This procedure will:
 You should only use this on a pyFormex installed from a source .tar.gz release
 with the command 'python3 setup.py install'.
 You need proper permissions to actually delete the files.
-After succesful removal, you will not be able to run this pyFormex again,
+After successful removal, you will not be able to run this pyFormex again,
 unless you re-install it.
 """ % (
             'REMOVE', this, pyformexdir, do_other, ', '.join(

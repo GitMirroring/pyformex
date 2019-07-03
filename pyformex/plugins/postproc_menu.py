@@ -565,7 +565,7 @@ def selectDB(db=None):
     If db is an FeResult instance, it is set as the current database.
     If None is given, a dialog is popped up to select one.
 
-    If a database is succesfully selected, the screen is cleared and the
+    If a database is successfully selected, the screen is cleared and the
     geometry of the model is displayed.
 
     Returns the database or None.

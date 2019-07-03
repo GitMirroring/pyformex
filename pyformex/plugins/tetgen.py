@@ -574,7 +574,7 @@ def tetMesh(surfacefile, quality=2.0, volume=None, outputdir=None):
     -------
     Mesh
         A tetrahedral Mesh (eltype='tet4') filling the input surface,
-        provided the tetgen program finished succesfully.
+        provided the tetgen program finished successfully.
     """
     options = ''
     if quality is True:

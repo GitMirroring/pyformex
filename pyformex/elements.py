@@ -53,7 +53,7 @@ class ElementType(object):
     ElementType instances store all data that define a particular geometrical
     entity type and that can not be derived from the plexitude.
     The class is mostly a storage of provided (and sanitized) data.
-    All succesfully created elements are stored in the class-owned
+    All successfully created elements are stored in the class-owned
     :attr:`register`, from where they can be looked up by their name.
 
 

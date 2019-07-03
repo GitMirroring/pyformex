@@ -1247,28 +1247,58 @@ def unix2dos(infile, outfile=None):
 
 
 def gzip(filename, gzipped=None, remove=True, level=5, compr='gz'):
-    """Compress a file in gzip/bzip2 format.
+    r"""Compress a file in gzip/bzip2 format.
 
-    Parameters:
+    Parameters
+    ----------
+    filename: :term:`path_like`
+        The input file name.
+    gzipped: :term:`path_like`, optional
+        The output file name. If not specified, it will be set to
+        the input file name + '.' + `compr`. An existing output file will be
+        overwritten.
+    remove: bool
+        If True (default), the input file is removed after
+        successful compression.
+    level: int 1..9
+        The gzip/bzip2 compression level.
+        Higher values result in smaller files, but require longer compression
+        times. The default of 5 gives already a fairly good compression ratio.
+    compr: 'gz' | 'bz2'
+        The compression algorithm to be used.
+        The default is 'gz' for gzip compression. Setting to 'bz2' will use
+        bzip2 compression.
+    Returns
+    -------
+    :class:`Path`
+        The path of the compressed file.
 
-    - `filename`: input file name
-    - `gzipped`: output file name. If not specified, it will be set to
-      the input file name + '.' + `compr`. An existing output file will be
-      overwritten.
-    - `remove`: if True (default), the input file is removed after
-      succesful compression
-    - `level`: an integer from 1..9: gzip/bzip2 compression level.
-      Higher values result in smaller files, but require longer compression
-      times. The default of 5 gives already a fairly good compression ratio.
-    - `compr`: 'gz' or 'bz2': the compression algorithm to be used.
-      The default is 'gz' for gzip compression. Setting to 'bz2' will use
-      bzip2 compression.
+    Examples
+    --------
+    >>> f = Path('./test_gzip.out')
+    >>> f.write_text('This is a test\n'*100)
+    1500
+    >>> print(f.size())
+    1500
+    >>> g = gzip(f)
+    >>> print(g)
+    test_gzip.out.gz
+    >>> print(g.size())
+    60
+    >>> f.exists()
+    False
+    >>> f = gunzip(g)
+    >>> f.exists()
+    True
+    >>> print(f.read_text().split('\n')[50])
+    This is a test
+    >>> g.exists()
+    False
 
-    Returns the name of the compressed file.
     """
-    filename = str(filename)
+    filename = Path(filename)
     if gzipped is None:
-        gzipped = filename+'.'+compr
+        gzipped = filename + '.' + compr
     if compr == 'gz':
         import gzip
         gz = gzip.GzipFile(gzipped, 'wb', compresslevel=level)
@@ -1281,39 +1311,50 @@ def gzip(filename, gzipped=None, remove=True, level=5, compr='gz'):
         gz.write(fil.read())
     gz.close()
     if remove:
-        Path(filename).remove()
+        filename.remove()
     return gzipped
 
 
 def gunzip(filename, unzipped=None, remove=True, compr='gz'):
     """Uncompress a file in gzip/bzip2 format.
 
-    Parameters:
+    Parameters
+    ----------
+    filename: :term:`path_like`
+        The compressed input file name (usually ending in '.gz' or
+        '.bz2').
+    unzipped: :term:`path_like`, optional
+        The output file name. If not provided and `filename` ends with
+        '.gz' or '.bz2', it will be set to the `filename` with the '.gz' or
+        '.bz2' removed.
+        If not provided and `filename` does not end in '.gz' or '.bz2',
+        or if an empty string is provided, the name of a temporary file is
+        generated. Since you will normally want to read something from the
+        decompressed file, this temporary file is not deleted after closing.
+        It is up to the user to delete it (using the returned file name) when
+        the file has been dealt with.
+    remove: bool
+        If True (default), the input file is removed after successful
+        decompression. You probably want to set this to False when
+        decompressing to a temporary file.
+    compr: 'gz' | 'bz2'
+        The compression algorithm used in the input file.
+        If not provided, it is automatically set from the extension of the
+        `filename` if that is either '.gz' or '.bz2', or else the default 'gz'
+        is used.
 
-    - `filename`: compressed input file name (usually ending in '.gz' or
-      '.bz2')
-    - `unzipped`: output file name. If not specified and `filename` ends with
-      '.gz' or '.bz2', it will be set to the `filename` with the '.gz' or
-      '.bz2' removed.
-      If an empty string is specified or it is not specified and `filename`
-      does not end in '.gz' or '.bz2', the name of a temporary file is
-      generated. Since you will normally want to read something from the
-      decompressed file, this temporary file is not deleted after closing.
-      It is up to the user to delete it (using the returned file name) when
-      he is ready with it.
-    - `remove`: if True (default), the input file is removed after
-      succesful decompression. You probably want to set this to False when
-      decompressing to a temporary file.
-    - `compr`: 'gz' or 'bz2': the compression algorithm used in the input
-      file. If `filename` ends with either '.gz' or '.bz2', it is automatically
-      set from the extension. Else, the default 'gz' is used.
+    Returns
+    -------
+    :class:`Path`
+        The name of the uncompressed file.
 
-    Returns the name of the decompressed file.
+    Examples
+    --------
+    See `gzip`.
     """
     filename = Path(filename)
     if filename.suffix in ['.gz', '.bz2']:
         compr = filename.suffix[1:]
-    filename = str(filename)
     if compr == 'gz':
         import gzip
         gz = gzip.GzipFile(filename, 'rb')
@@ -1323,7 +1364,7 @@ def gunzip(filename, unzipped=None, remove=True, compr='gz'):
     else:
         raise ValueError("`compr` should be 'gz' or 'bz2'")
     if unzipped is None and filename.endswith('.'+compr):
-        unzipped = filename[:-(len(compr)+1)]
+        unzipped = filename.without_suffix
     if unzipped:
         fil = open(unzipped, 'wb')
     else:
@@ -1333,7 +1374,7 @@ def gunzip(filename, unzipped=None, remove=True, compr='gz'):
     gz.close()
     fil.close()
     if remove:
-        Path(filename).remove
+        filename.remove()
     return unzipped
 
 
@@ -1361,22 +1402,27 @@ class File(object):
     compressed (on writing) or decompressed (on reading) automatically.
     The code can just stay the same as above.
 
-    Parameters:
-
-    - `filename`: string: name of the file to open.
-      If the filename ends with '.gz' or '.bz2', transparent (de)compression
-      will be used, with gzip or bzip2 compression algorithms respectively.
-    - `mode`: string: file open mode: 'r' for read, 'w' for write or 'a' for
-      append mode. See also the documentation for Python's open function.
-      For compressed files, append mode is not yet available.
-    - `compr`: string, one of 'gz' or 'bz2': identifies the compression
-      algorithm to be used: gzip or bzip2. If the file name is ending with
-      '.gz' or '.bz2', `compr` is set automatically from the extension.
-    - `level`: an integer from 1..9: gzip/bzip2 compression level.
-      Higher values result in smaller files, but require longer compression
-      times. The default of 5 gives already a fairly good compression ratio.
-    - `delete_temp`: bool: if True (default), the temporary files needed to
-      do the (de)compression are deleted when the File instance is closed.
+    Parameters
+    ----------
+    filename: :term:`path_like`
+        Path of the file to open.
+        If the filename ends with '.gz' or '.bz2', transparent (de)compression
+        will be used, with gzip or bzip2 compression algorithms respectively.
+    mode: str
+        File open mode: 'r' for read, 'w' for write or 'a' for
+        append mode. See also the documentation for Python's open function.
+        For compressed files, append mode is not yet available.
+    compr: 'gz' | 'bz2'
+        The compression algorithm to be used: gzip or bzip2.
+        If not provided and the file name ends with '.gz' or '.bz2',
+        `compr` is set automatically from the extension.
+    level: int (1..9)
+        Compression level for gzip/bzip2.
+        Higher values result in smaller files, but require longer compression
+        times. The default of 5 gives already a fairly good compression ratio.
+    delete_temp: bool
+        If True (default), the temporary files needed to
+        do the (de)compression are deleted when the File instance is closed.
 
     The File class can also be used outside a `with` statement. In that case
     the user has to open and close the File himself. The following are more
@@ -1584,8 +1630,6 @@ def is_script(appname):
 
 def is_app(appname):
     return not is_script(appname)
-
-is_pyFormex = is_script
 
 
 def getDocString(scriptfile):
@@ -2065,13 +2109,13 @@ def dictStr(d, skipkeys=[]):
     return '{' + ', '.join(sorted(s)) + '}'
 
 
-class DictDiff(object):
+class DictDiff():
     """A class to compute the difference between two dictionaries
 
-    Parameters:
-
-    - `current_dict`: dict
-    - `past_dict`: dict
+    Parameters
+    ----------
+    current_dict: dict
+    past_dict: dict
 
     The differences are reported as sets of keys:
     - items added
@@ -2111,13 +2155,12 @@ class DictDiff(object):
 
 
     def report(self):
-        return """Dict difference report:
-    (1) items added : %s
-    (2) items removed : %s
-    (3) keys same in both but changed values : %s
-    (4) keys same in both and unchanged values : %s
-""" % (', '.join(self.added()), ', '.join(self.removed()), ', '.join(self.changed()), ', '.join(self.unchanged()))
-
+        return(f"Dict difference report:"
+               f"    (1) items added : {', '.join(self.added())}"
+               f"    (2) items removed : {', '.join(self.removed())}"
+               f"    (3) keys same in both but changed values : {', '.join(self.changed())}"
+               f"    (4) keys same in both and unchanged values : {', '.join(self.unchanged())}"
+               )
 
 def listAllFonts():
     """List all fonts known to the system.
@@ -2328,6 +2371,8 @@ def memory_used():
 
 ###########################################################################
 ####  Deprecated  #####
+
+is_pyFormex = is_script
 
 @deprecated_by('utils.runCommand', 'utils.command')
 def runCommand(cmd, timeout=None, shell=True, **kargs):

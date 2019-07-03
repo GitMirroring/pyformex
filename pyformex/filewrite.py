@@ -24,7 +24,7 @@
 
 """Write geometry to file in a whole number of formats.
 
-This module defines bothe the basic routines to write geometrical data
+This module defines both the basic routines to write geometrical data
 to a file and the specialized exporters to write files in a number of
 well known standardized formats.
 
@@ -52,7 +52,8 @@ from pyformex.lib.misc_e import tofile_int32, tofile_float32
 def writeData(fil, data, sep='', fmt=None, end=''):
     """Write an array of numerical data to an open file.
 
-    Parameters:
+    Parameters
+    ----------
 
     - `fil`: an open file object
     - `data`: a numerical array of int or float type

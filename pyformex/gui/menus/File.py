@@ -92,7 +92,7 @@ def openProject(fn=None, exist=False, access=['wr', 'rw', 'w', 'r'], default=Non
 def readProjectFile(fn):
     """Read a project from file fn
 
-    Returns the loaded Project if succesful, else None.
+    Returns the loaded Project if successful, else None.
     """
     if fn.exists():
         try:

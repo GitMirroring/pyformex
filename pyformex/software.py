@@ -188,7 +188,7 @@ class Software():
 
     @classmethod
     def detected(clas, all=False):
-        """Return the succesfully detected softwares and their version
+        """Return the successfully detected softwares and their version
 
         Returns
         -------
