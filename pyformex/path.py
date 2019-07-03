@@ -402,6 +402,39 @@ class Path(str):
         return self.suffix.lower().lstrip('.')
 
 
+    @property
+    def without_suffix(self):
+        """
+        Return the Path without the suffix.
+
+        The file suffix is the last substring of the final component
+        starting at a dot that is neither the start nor the end
+        of the component.
+
+        Returns
+        -------
+        Path
+            The Path without the suffix.
+
+        Notes
+        -----
+        This is equivalent to::
+
+            self.parent / self.stem
+
+        If the path has no suffix, the output is identical to the input.
+
+        Examples
+        --------
+        >>> f = Path('/dD/aA.bB')
+        >>> f.without_suffix
+        Path('/dD/aA')
+        >>> f.parent / f.stem
+        Path('/dD/aA')
+        """
+        return Path(os.path.splitext(self)[0])
+
+
     def exists(self):
         """
         Return True if the Path exists
@@ -818,7 +851,7 @@ class Path(str):
         Parameters
         ----------
         dst: :term:`path_like`
-            Path of the symlink, which will point to self if succesfully
+            Path of the symlink, which will point to self if successfully
             created.
         """
         os.symlink(self, dst)
