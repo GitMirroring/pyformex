@@ -65,15 +65,15 @@ def cube_tri(color=None):
 
 def cube_quad(color=None):
     """Create a cube with quadrilaterals."""
-    v = Hex8.vertices
-    f = Hex8.faces
-    faces = Formex(v[f], eltype=f.eltype)
+    coords = Hex8.vertices
+    elems = Hex8.faces
+    faces = Mesh(coords,elems)
     if color == 'Single':
         color = 'red'
     elif color == 'Face':
         color = [4, 1, 5, 2, 6, 3]
     elif color == 'Full':
-        color = array([7, 6, 4, 5, 3, 2, 0, 1])[f]
+        color = array([7, 6, 4, 5, 3, 2, 0, 1])[elems]
     faces.attrib(color=color)
     return faces
 
