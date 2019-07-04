@@ -34,7 +34,7 @@ from OpenGL.arrays import vbo
 
 class Manipulator:
 
-    def __init__(self, actor, canvas=None, app=None, selection_width=20, select_closest=True, **kwargs):
+    def __init__(self, actor, canvas=None, app=None, selection_width=20, select_closest=True, extra=None, **kwargs):
         """Manipulate actor
 
         :param actor: drawable actor
@@ -62,6 +62,8 @@ class Manipulator:
         self.select_closest = select_closest
         self.highlight = dict()
         self.highlight.update(**kwargs)
+
+        self.extra = extra
 
     def start(self):
         """Start manipulation
@@ -101,6 +103,9 @@ class Manipulator:
         :param action:
         :return:
         """
+
+        if self.extra is not None:
+            self.extra(self.canvas, self.actor)
 
         # Node dragging
         if action == 1:
