@@ -580,8 +580,7 @@ def detectedSoftware(all=True):
     External.detect_all()
 
     system, host, release, version, arch = os.uname()
-    soft = {
-        'System': OrderedDict([
+    System = OrderedDict([
             ('pyFormex_version',  pf.__version__.split()[0]),
             ('pyFormex_installtype', pf.installtype),
             ('pyFormex_fullversion', pf.fullVersion()),
@@ -594,7 +593,11 @@ def detectedSoftware(all=True):
             ('Release', release),
             ('Version', version),
             ('Arch', arch),
-            ]),
+            ])
+    if pf.GUI:
+        System['Qt bindings'] = pf.gui.bindings
+    soft = {
+        'System': System,
         'Modules': Module.detected(all),
         'Externals': External.detected(all),
         }
