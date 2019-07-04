@@ -62,8 +62,25 @@ if [ "$PYVER" = "2" ]; then
 fi
 PYVER=3
 
-python="python$PYVER"
-$ECHO "Python interpreter: $python"
+PYTHON="python$PYVER"
+PYVER=$($PYTHON -V | sed 's/.* //')
+$ECHO "Python interpreter: $PYTHON"
+$ECHO "Python version: $PYVER"
+
+# Lowest Python version accepting syntax
+REQVER='3.6.0'
+# Find the lowest of two version strings in dotted format
+LOWEST=$(printf "$PYVER\n$REQVER\n" | sort -V | head -n 1)
+$ECHO $LOWEST
+if [ "$LOWEST" = "$PYVER" ]; then
+    # Python3 version too old
+    echo "Alas, your version of Python is $PYVER."
+    echo "However, pyFormex requires Python $REQVER or higher."
+    echo "Please install a newer Python version to continue."
+    exit
+fi
+
+
 
 if [ -f "$scriptdir/startup.py" ]; then
     # If we are executing the pyformex script from a pyFormex source tree,
@@ -71,10 +88,10 @@ if [ -f "$scriptdir/startup.py" ]; then
     #MYPYTHONPATH="$(dirname $scriptdir)"
     #[ -n "$PYTHONPATH" ] && MYPYTHONPATH="$MYPYTHONPATH:$PYTHONPATH"
     #$ECHO "MYPYTHONPATH=$MYPYTHONPATH"
-    set exec $python $scriptdir/startup.py "$script" "$@"
+    set exec $PYTHON $scriptdir/startup.py "$script" "$@"
 else
     # We are executing the script from an installed bin directory
-    set exec $python -s -m pyformex.startup "$script" "$@"
+    set exec $PYTHON -s -m pyformex.startup "$script" "$@"
 fi
 if [ "$ECHO" = "echo" ]; then
     printf 'Executing command:\n'
