@@ -104,24 +104,58 @@ main pyformex path are considered to belong to the pyformex core functionality.
    :numbered:
    :numberedfrom: -1
 
-   ref/trisurface
-   ref/coordsys
-   ref/geometry
+   ref/adjacency
+   ref/apps
+   ref/candy
+   ref/cmdtools
    ref/connectivity
+   ref/coordsys
    ref/elements
    ref/field
-   ref/utils
-   ref/varray
-   ref/adjacency
-   ref/simple
-   ref/project
+   ref/fileread
+   ref/filewrite
+   ref/geometry
    ref/geomfile
    ref/geomtools
    ref/inertia
-   ref/fileread
-   ref/filewrite
    ref/multi
+   ref/options
+   ref/project
+   ref/simple
    ref/software
+   ref/trisurface
+   ref/utils
+   ref/varray
+
+.. _sec:tools-modules:
+
+pyFormex tools
+==============
+
+The main pyformex path contains a number of modules that are not
+considered to be part of the pyFormex core, but are rather tools that
+were used in the implementation of other modules, but can also be useful
+elsewhere.
+
+.. mytoctree::
+   :maxdepth: 1
+   :numbered:
+   :numberedfrom: -1
+
+   ref/attributes
+   ref/collection
+   ref/config
+   ref/flatkeydb
+   ref/mydict
+   ref/olist
+   ref/process
+   ref/path
+   ref/timer
+   ref/track
+
+..   ref/sendmail  currently fails to be imported
+
+.. ref/track    errors on py2rst
 
 
 .. _sec:gui-modules:
@@ -258,34 +292,5 @@ Currently avaliable:
 - bifmesh_menu
 
 .. - fe_menu     used?
-
-.. _sec:tools-modules:
-
-pyFormex tools
-==============
-
-The main pyformex path contains a number of modules that are not
-considered to be part of the pyFormex core, but are rather tools that
-were used in the implementation of other modules, but can also be useful
-elsewhere.
-
-.. mytoctree::
-   :maxdepth: 1
-   :numbered:
-   :numberedfrom: -1
-
-   ref/mydict
-   ref/attributes
-   ref/config
-   ref/collection
-   ref/olist
-   ref/path
-   ref/flatkeydb
-   ref/timer
-   ref/track
-
-..   ref/sendmail  currently fails to be imported
-
-.. ref/track    errors on py2rst
 
 .. End

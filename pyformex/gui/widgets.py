@@ -42,7 +42,6 @@ from pyformex.gui import QtCore, QtGui, QtWidgets, QPixmap, QImage
 from pyformex.opengl import colors
 from collections import OrderedDict
 
-
 # timeout value for all widgets providing timeout feature
 #  (currently: InputDialog, MessageBox)
 
@@ -2989,8 +2988,9 @@ def selectFont():
     Returns None if the user clicked :guilabel:`CANCEL`.
     """
     font = pf.GUI.font()
+    # This if ok for pyside2! Don't kn ow for pyqt5
     ok, font = QtWidgets.QFontDialog.getFont(font, parent=None, title="", options=QtWidgets.QFontDialog.DontUseNativeDialog)
-    if pf.gui.bindings == "pyside":
+    if pf.gui.bindings in ['pyside', 'pyqt4']:
         ok, font = font, ok      # values were in other order
     if ok:
         return font
@@ -3339,7 +3339,7 @@ def addActionButtons(layout, actions=[('Cancel',), ('OK',)], default=None,
 
     Returns a list of QPushButtons.
     """
-    if gui.bindings == 'pyqt4':
+    if pf.gui.bindings == 'pyqt4':
         # In pyqt4, the clicked signal always sends a bool
         # We therefore provide a stripper function
         # We make the fist argument optional in case we get a case
@@ -3376,7 +3376,7 @@ def addActionButtons(layout, actions=[('Cancel',), ('OK',)], default=None,
                     slot = parent.reject
                 else:
                     slot = parent.reject
-            if gui.bindings == 'pyqt4':
+            if pf.gui.bindings == 'pyqt4':
                 # strip off the bool arg
                 slot = stripFirstArg(slot)
             b.clicked.connect(slot)

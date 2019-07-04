@@ -127,15 +127,14 @@
 <span class="sd">See http://tetgen.org</span>
 <span class="sd">&quot;&quot;&quot;</span>
 
-<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">software</span>
-<span class="n">software</span><span class="o">.</span><span class="n">requireExternal</span><span class="p">(</span><span class="s1">&#39;tetgen&#39;</span><span class="p">)</span>
+<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
+<span class="n">utils</span><span class="o">.</span><span class="n">External</span><span class="o">.</span><span class="n">require</span><span class="p">(</span><span class="s1">&#39;tetgen&#39;</span><span class="p">)</span>
 
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">Path</span>
 <span class="kn">from</span> <span class="nn">pyformex.coords</span> <span class="k">import</span> <span class="o">*</span>
 <span class="kn">from</span> <span class="nn">pyformex.connectivity</span> <span class="k">import</span> <span class="n">Connectivity</span>
 <span class="kn">from</span> <span class="nn">pyformex.mesh</span> <span class="k">import</span> <span class="n">Mesh</span>
 <span class="kn">from</span> <span class="nn">pyformex.filewrite</span> <span class="k">import</span> <span class="o">*</span>
-<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
 
 
 <div class="viewcode-block" id="readNodeFile"><a class="viewcode-back" href="../../ref/plugins.tetgen.html#plugins.tetgen.readNodeFile">[docs]</a><span class="k">def</span> <span class="nf">readNodeFile</span><span class="p">(</span><span class="n">fn</span><span class="p">):</span>
@@ -517,7 +516,7 @@
 <span class="sd">    tetgen will generate a volume tetraeder mesh inside the surface,</span>
 <span class="sd">    and create a new approximation of the surface as a by-product.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">utils</span><span class="o">.</span><span class="n">hasExternal</span><span class="p">(</span><span class="s1">&#39;tetgen&#39;</span><span class="p">):</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">utils</span><span class="o">.</span><span class="n">External</span><span class="o">.</span><span class="n">has</span><span class="p">(</span><span class="s1">&#39;tetgen&#39;</span><span class="p">):</span>
         <span class="n">pf</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;&quot;&quot;..</span>
 
 <span class="s2">I could not find the &#39;tetgen&#39; command.</span>
@@ -731,7 +730,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jun 27, 2019.
+      Last updated on Jul 03, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

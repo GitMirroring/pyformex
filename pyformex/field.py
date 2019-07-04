@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 
-"""Field data in pyFormex.
+"""Field data defined over a geometry.
 
 This module defines the Field class, which can be used to describe
 scalar and vectorial field data over a geometrical domain.
@@ -76,39 +76,40 @@ class Field(object):
     stored inside Geometry objects have some special features though,
     like being exported to a PGF file together with the geometry.
 
-    A Field is defined by the following parameters:
+    Parameters
+    ----------
+    geometry: :class:`Formex` | :class:`Mesh`
+        Describes the geometrical domain over which the field is defined.
+        Currently this has to be an instance of :class:`Formex` or
+        :class:`Mesh` (or a subclass thereof).
+    fldtype: str
+        The field type, one of the following predefined strings:
 
-    - `geometry`: Geometry instance: describes the geometrical domain
-      over which the field is defined. Currently this has to be a
-      :class:`Formex` or a :class:`Mesh`.
+        - 'node': the field data are specified at the nodes of the geometry;
+        - 'elemc': the field data are constant per element;
+        - 'elemn': the field data vary over the element and are specified at
+          the nodes of the elements;
+        - 'elemg': the field data are specified at a number of points of
+          the elements, from which they can be inter- or extrapolated;
 
-    - `fldtype`: string: one of the following predefined field types:
+        The actually available field types depend on the type of the
+        `geometry` object. :class:`Formex` type has only 'elemc' and 'elemn'.
+        `Mesh` currently has 'node', 'elemc' and 'elemn'.
+    data`: :term:`array_like`
+        An array with the field values defined at the specified
+        points. The required shape of the array depends on `fldtype`:
 
-      - 'node': the field data are specified at the nodes of the geometry;
-      - 'elemc': the field data are constant per element;
-      - 'elemn': the field data vary over the element and are specified at
-        the nodes of the elements;
-      - 'elemg': the field data are specified at a number of points of
-        the elements, from which they can be inter- or extrapolated;
+        - 'node':  ( nnodes, ) or ( nnodes, nval )
+        - 'elemc': ( nelems, ) or ( nelems, nval )
+        - 'elemn': ( nelems, nplex ) or  (nelems, nplex, nval )
+        - 'elemg': ( nelems, ngp ) or  (nelems, ngp, nval )
+    fldname: str, optional
+        The name used to identify the field. Fields stored in a Geometry
+        object can be retrieved using this name. See :func:`Geometry.getField`.
+        If no name is specified, an automatic name is generated.
 
-      The actually available field types depend on the type of the
-      `geometry` object. :class:`Formex` type has only 'elemc' and 'elemn'.
-      `Mesh` currently has 'node', 'elemc' and 'elemn'.
-
-    - `data`: an array with the field values defined at the specified
-      points. The required shape of the array depends on `fldtype`:
-
-      - 'node':  ( nnodes, ) or ( nnodes, nval )
-      - 'elemc': ( nelems, ) or ( nelems, nval )
-      - 'elemn': ( nelems, nplex ) or  (nelems, nplex, nval )
-      - 'elemg': ( nelems, ngp ) or  (nelems, ngp, nval )
-
-    - `fldname`: string: the name used to identify the field. Fields
-      stored in a Geometry object can be retrieved using this name. See
-      :func:`Geometry.getField`. If no name is specified, one is generated.
-
-    Example:
-
+    Examples
+    --------
     >>> from pyformex.formex import Formex
     >>> M = Formex('4:0123').replic(2).toMesh()
     >>> print(M.coords)
@@ -198,9 +199,7 @@ class Field(object):
     _autoname = utils.autoName('Field')
 
     def __init__(self, geometry, fldtype, data, fldname=None):
-        """Initialize a Field.
-
-        """
+        """Initialize a Field."""
         if not hasattr(
             geometry, 'fieldtypes'
         ) or fldtype not in geometry.fieldtypes:
@@ -233,36 +232,47 @@ class Field(object):
         self.data = data
         self.scalar = scalar
 
+
     def comp(self, i):
         """Return the data component i of a vectorial Field.
 
-        Parameters:
+        Parameters
+        ----------
+        i: int:
+            Component index of a vectorial Field. If the Field is a
+            scalar one, any value will return the full scalar data.
 
-        - `i`: int: component number of a vectorial Field. If the Field is a
-          scalar one, any value will return the full scalar data.
-
-        Returns an array representing the scalar data over the
-        Geometry.
+        Returns
+        -------
+        array
+            An array with scalar data over the Geometry.
         """
         if self.scalar:
             return self.data
         else:
             return self.data[:, i]
 
+
     def convert(self, totype, toname=None):
         """Convert a Field to another type.
 
-        Parameters:
+        Parameters
+        ----------
+        totype: str
+            The target field type. Can be any of the available
+            field types. See :class:`Field` class. If the target type is equal
+            to the source type, a copy of the original Field will result.
+            This may or may not be a shallow copy.
 
-        - `totype`: string: target field type. Can be any of the available
-          field types. See :class:`Field` class. If the target type is equal
-          to the source type, a copy of the original Field will result.
-          This may or may not be a shallow copy.
+        toname: str
+            The name of the target field. If not specified,
+            a autoname is generated.
 
-        - `toname`: string: the name of the target field. If not specified,
-          a autoname is generated.
+        Returns
+        -------
+        Field
+            A Field of type `totype` with data converted from the input Field.
 
-        Returns a Field of type `totype`.
         """
         data = None
         if totype == self.fldtype:

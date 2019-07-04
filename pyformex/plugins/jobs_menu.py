@@ -427,7 +427,7 @@ def getResultsFromServer(jobname=None, targetdir=None, ext=['.fil']):
         with busyCursor():
             if transferFiles(host, userdir, files, targetdir) == 0:
                 the_jobname = jobname
-                print("Files succesfully transfered")
+                print("Files successfully transfered")
 
 
 

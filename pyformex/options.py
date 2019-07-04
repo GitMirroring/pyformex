@@ -43,23 +43,18 @@ import pyformex as pf
 ###############################
 
 
-def createParser(prog, description, version):
-    """Add command line arguments to the parser
+def createParser():
+    """Create a parser for the pyFormex command line.
 
-    Parameters
-   ----------
-    parser: argparse.Argumentparser
-
-    The arguments of the pyFormex command line can be splitted in
-    options and remaining arguments. This function will split the
-    options from the other arguments and store them in the variable
-    pf.options for access throughout pyFormex. The remaining arguments
-    are stored in pf.options.args
+    Returns
+    -------
+    :class:`argparse.ArgumentParser`
+        A parser for the pyFormex command line.
     """
     parser = argparse.ArgumentParser(
-        prog=prog,
+        prog=pf.__prog__,
         # usage = "%(prog)s [<options>] [ [ scriptname [scriptargs] ] ...]",
-        description=description,
+        description=pf.Description,
         epilog="More info on http://pyformex.org",
         # formatter = optparse.TitledHelpFormatter(),
         add_help=False,  # Because we do not want to exit here on help!
@@ -76,7 +71,7 @@ def createParser(prog, description, version):
     MO(
         "--version",
         action='version',
-        version=version,
+        version=pf.fullVersion(),
         help="Show program's version number and exit",
     )
     MO(
@@ -270,7 +265,7 @@ def createParser(prog, description, version):
         dest="bindings",
         default=None,
         help=
-        "Override the configuration setting for the Qt bindings to be used. Available bindings are 'pyside', 'pyside2', 'pyqt4', 'pyqt5'. A value 'any' may be given to let pyFormex find out which are available and use one of these.",
+        "Override the configuration setting for the Qt bindings to be used. Available bindings are 'pyside2', 'pyside', 'pyqt5', 'pyqt4'. A value 'any' may be given to let pyFormex find out which are available and use one of these.",
     )
     MO(
         "--experimental",
@@ -380,8 +375,25 @@ def createParser(prog, description, version):
 
 
 def parseOptions(args):
+    """Parse command line arguments
 
-    pf.parser = createParser(pf.__prog__, pf.Description, pf.fullVersion())
+    The arguments of the pyFormex command line can be splitted in
+    options and remaining arguments. This function will split the
+    options from the other arguments and store them in the variable
+    pf.options for access throughout pyFormex. The remaining arguments
+    are stored in pf.options.args
+
+    Parameters
+    ----------
+    args: list of str
+        A list of command line arguments for the pyformex command
+
+    Returns
+    -------
+    bool
+        True if the parsing was successful.
+    """
+    pf.parser = createParser()
 
     # Store the function to print the help
     pf.print_help = pf.parser.print_help

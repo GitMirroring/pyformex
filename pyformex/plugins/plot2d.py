@@ -44,7 +44,7 @@ def init_plot2d_system(plot2d=None):
     else:
         # need initialisation
         plot2d = pf.cfg['plot2d']
-        if utils.hasModule(plot2d):
+        if utils.Module.has(plot2d):
             if plot2d == 'gnuplot':
                 import Gnuplot as plt
             elif plot2d == 'qwt':

@@ -27,16 +27,16 @@ This module provides access to VMTK functionality from inside pyFormex.
 Documentation for VMTK can be found on http://www.vmtk.org/Main/Tutorials/
 and http://www.vmtk.org/VmtkScripts/vmtkscripts/
 """
+import os
 
-from pyformex import software, utils
-software.requireExternal('vmtk')
+from pyformex import utils
+utils.External.require('vmtk')
 
 import pyformex as pf
 from pyformex.coords import *
 from pyformex.mesh import Mesh
 from pyformex.trisurface import TriSurface
 from pyformex import multi
-import os
 
 def readVmtkCenterlineDat(fn):
    """Read a .dat file containing the centerlines generated with vmtk.
@@ -201,8 +201,9 @@ def distance2centerlines(S):
     return cdist
 
 
-def remesh(self, elementsizemode='edgelength', edgelength=None,
-           area=None, areaarray=None, aspectratio=None, excludeprop=None, includeprop=None, preserveboundary=False, conformal='border', options=''):
+def remesh(self, elementsizemode='edgelength', edgelength=None, area=None,
+           areaarray=None, aspectratio=None, excludeprop=None, includeprop=None,
+           preserveboundary=False, conformal='border', options=''):
     """Remesh a TriSurface.
 
     Returns the remeshed TriSurface. If the TriSurface has property numbers
@@ -426,7 +427,7 @@ def install_trisurface_methods():
     """
     TriSurface.centerline = centerline
     TriSurface.remesh = remesh
-    TriSurface.vmtkDistanceOfPoints = vmtkDistanceOfPoints
+    #TriSurface.vmtkDistanceOfPoints = vmtkDistanceOfPoints
 
 install_trisurface_methods()
 

@@ -35,7 +35,7 @@ include it in this distribution.
 
 
 from pyformex import utils
-utils.hasExternal('units')
+utils.External.has('units')
 
 
 def convertUnits(From, To):

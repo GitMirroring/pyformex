@@ -29,8 +29,7 @@ import sys
 from gettext import gettext as _
 
 import pyformex as pf
-from pyformex import utils
-from pyformex import software
+from pyformex import utils, software
 from pyformex.gui import draw
 from pyformex.gui import viewport
 
@@ -69,7 +68,7 @@ def catchAndDisplay(expression):
 
 ## def qappargs():
 ##     """Display informeation on the Qt application arguments."""
-##     qtversion = utils.hasModule('pyqt4')
+##     qtversion = utils.Module.has('pyqt4')
 ##     qtversion = '.'.join(qtversion.split('.')[:2])
 ##     link = "http://doc.trolltech.com/%s/qapplication.html#QApplication" % qtversion
 ##     help(link)
@@ -279,7 +278,7 @@ def install_external(pkgdir, prgname):
     if P.sta:
         info = P.out
     else:
-        if utils.hasExternal(prgname, force=True):
+        if utils.External.has(prgname, force=True):
             info = "Succesfully installed %s" % pkgdir
         else:
             info ="You should now restart pyFormex!"

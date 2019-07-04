@@ -3349,10 +3349,10 @@ class Mesh(Geometry):
         the level volumes. Conversion may result in approximation of the
         results. If conversion can not be performed, None is returned.
 
-        If succesful, returns an (nelems,) float array with the level
+        If successful, returns an (nelems,) float array with the level
         volumes of the elements.
         Returns None if the Mesh level is 0, or the conversion to the
-        level's base element was unsuccesful.
+        level's base element was unsuccessful.
 
         Note that for level-3 Meshes, negative volumes will be returned
         for elements having a reversed node ordering.
@@ -3393,7 +3393,7 @@ class Mesh(Geometry):
         This may produce an exact result, an approximated result or no result
         (if the conversion fails).
 
-        If succesful, returns an (nelems,) float array with the lengths.
+        If successful, returns an (nelems,) float array with the lengths.
         Returns None if the Mesh level is not 1, or the conversion to 'line2'
         does not succeed.
         """
@@ -3411,7 +3411,7 @@ class Mesh(Geometry):
         This may produce an exact result, an approximate result or no result
         (if the conversion fails).
 
-        If succesful, returns an (nelems,) float array with the areas.
+        If successful, returns an (nelems,) float array with the areas.
         Returns None if the Mesh level is not 2, or the conversion to 'tri3'
         does not succeed.
         """

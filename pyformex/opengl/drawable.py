@@ -450,9 +450,9 @@ class Drawable(Attributes):
 
     def __str__(self):
         keys = sorted(set(self.keys()) - set(('_default_dict_',)))
-        print("Keys %s" % keys)
+        #print("Keys %s" % keys)
         out = utils.formatDict(utils.selectDict(self, keys))
-        print(out)
+        #print(out)
         return out
 
 ########################################################################

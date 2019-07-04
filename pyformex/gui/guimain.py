@@ -38,8 +38,8 @@ from pyformex import software
 
 # If we get here, either PyQt4 or PySide are imported
 # Check for OpenGL
-software.checkModule('pyopengl', fatal=True)
-software.checkModule('pil', fatal=True)
+software.Module.has('pyopengl', fatal=True)
+software.Module.has('pil', fatal=True)
 
 from pyformex.gui import (
     signals, QtCore, QtGui, QtWidgets, QPixmap,

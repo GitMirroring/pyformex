@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>40. plugins.dxf — Read/write geometry in DXF format. &#8212; pyFormex 1.2.0-r1 documentation</title>
+    <title>54. plugins.dxf — Read/write geometry in DXF format. &#8212; pyFormex 1.2.0-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -43,8 +43,8 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="41. plugins.export — Classes and functions for exporting geometry in various formats." href="plugins.export.html" />
-    <link rel="prev" title="39. plugins.datareader — Numerical data reader" href="plugins.datareader.html" />
+    <link rel="next" title="55. plugins.export — Classes and functions for exporting geometry in various formats." href="plugins.export.html" />
+    <link rel="prev" title="53. plugins.datareader — Numerical data reader" href="plugins.datareader.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -66,10 +66,10 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="plugins.export.html" title="41. plugins.export — Classes and functions for exporting geometry in various formats."
+          <a href="plugins.export.html" title="55. plugins.export — Classes and functions for exporting geometry in various formats."
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="plugins.datareader.html" title="39. plugins.datareader — Numerical data reader"
+          <a href="plugins.datareader.html" title="53. plugins.datareader — Numerical data reader"
              accesskey="P">previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
@@ -83,19 +83,19 @@
 
   <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">40. <code class="docutils literal notranslate"><span class="pre">plugins.dxf</span></code> — Read/write geometry in DXF format.</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-plugins-dxf">40.1. Classes defined in module plugins.dxf</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-plugins-dxf">40.2. Functions defined in module plugins.dxf</a></li>
+<li><a class="reference internal" href="#">54. <code class="docutils literal notranslate"><span class="pre">plugins.dxf</span></code> — Read/write geometry in DXF format.</a><ul>
+<li><a class="reference internal" href="#classes-defined-in-module-plugins-dxf">54.1. Classes defined in module plugins.dxf</a></li>
+<li><a class="reference internal" href="#functions-defined-in-module-plugins-dxf">54.2. Functions defined in module plugins.dxf</a></li>
 </ul>
 </li>
 </ul>
 
   <h4>Previous topic</h4>
   <p class="topless"><a href="plugins.datareader.html"
-                        title="previous chapter">39. <code class="docutils literal notranslate"><span class="pre">plugins.datareader</span></code> — Numerical data reader</a></p>
+                        title="previous chapter">53. <code class="docutils literal notranslate"><span class="pre">plugins.datareader</span></code> — Numerical data reader</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="plugins.export.html"
-                        title="next chapter">41. <code class="docutils literal notranslate"><span class="pre">plugins.export</span></code> — Classes and functions for exporting geometry in various formats.</a></p>
+                        title="next chapter">55. <code class="docutils literal notranslate"><span class="pre">plugins.export</span></code> — Classes and functions for exporting geometry in various formats.</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -118,11 +118,11 @@
           <div class="body" role="main">
             
   <div class="section" id="module-plugins.dxf">
-<span id="plugins-dxf-read-write-geometry-in-dxf-format"></span><span id="sec-ref-plugins-dxf"></span><h1>40. <a class="reference internal" href="#module-plugins.dxf" title="plugins.dxf: Read/write geometry in DXF format."><code class="xref py py-mod docutils literal notranslate"><span class="pre">plugins.dxf</span></code></a> — Read/write geometry in DXF format.<a class="headerlink" href="#module-plugins.dxf" title="Permalink to this headline">¶</a></h1>
+<span id="plugins-dxf-read-write-geometry-in-dxf-format"></span><span id="sec-ref-plugins-dxf"></span><h1>54. <a class="reference internal" href="#module-plugins.dxf" title="plugins.dxf: Read/write geometry in DXF format."><code class="xref py py-mod docutils literal notranslate"><span class="pre">plugins.dxf</span></code></a> — Read/write geometry in DXF format.<a class="headerlink" href="#module-plugins.dxf" title="Permalink to this headline">¶</a></h1>
 <p>This module allows to import and export some simple geometrical items
 in DXF format.</p>
 <div class="section" id="classes-defined-in-module-plugins-dxf">
-<h2>40.1. Classes defined in module plugins.dxf<a class="headerlink" href="#classes-defined-in-module-plugins-dxf" title="Permalink to this headline">¶</a></h2>
+<h2>54.1. Classes defined in module plugins.dxf<a class="headerlink" href="#classes-defined-in-module-plugins-dxf" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="plugins.dxf.DxfExporter">
 <em class="property">class </em><code class="descclassname">plugins.dxf.</code><code class="descname">DxfExporter</code><span class="sig-paren">(</span><em>filename</em>, <em>terminator='n'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/dxf.html#DxfExporter"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.dxf.DxfExporter" title="Permalink to this definition">¶</a></dt>
@@ -207,7 +207,7 @@ data holds the data</p>
 
 </div>
 <div class="section" id="functions-defined-in-module-plugins-dxf">
-<h2>40.2. Functions defined in module plugins.dxf<a class="headerlink" href="#functions-defined-in-module-plugins-dxf" title="Permalink to this headline">¶</a></h2>
+<h2>54.2. Functions defined in module plugins.dxf<a class="headerlink" href="#functions-defined-in-module-plugins-dxf" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="plugins.dxf.importDXF">
 <code class="descclassname">plugins.dxf.</code><code class="descname">importDXF</code><span class="sig-paren">(</span><em>filename</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/dxf.html#importDXF"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.dxf.importDXF" title="Permalink to this definition">¶</a></dt>
@@ -353,10 +353,10 @@ the accuracy for the approximation of the Arc by line segments.</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="plugins.export.html" title="41. plugins.export — Classes and functions for exporting geometry in various formats."
+          <a href="plugins.export.html" title="55. plugins.export — Classes and functions for exporting geometry in various formats."
              >next</a> |</li>
         <li class="right" >
-          <a href="plugins.datareader.html" title="39. plugins.datareader — Numerical data reader"
+          <a href="plugins.datareader.html" title="53. plugins.datareader — Numerical data reader"
              >previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
@@ -366,7 +366,7 @@ the accuracy for the approximation of the Arc by line segments.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jun 26, 2019.
+      Last updated on Jul 03, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

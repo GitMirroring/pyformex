@@ -41,8 +41,9 @@ from pyformex import geomfile
 def run():
 
     clear()
+    view('front')
     smoothwire()
-    layout(3)
+    layout(3,2)
 
     F = simple.rectangle(4, 3)
     M = F.toMesh()

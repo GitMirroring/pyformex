@@ -35,7 +35,6 @@ import sys
 
 import pyformex as pf
 from pyformex import utils
-from pyformex import software
 
 calpy_path = None  # never tried to detect
 
@@ -44,14 +43,14 @@ def detect(trypaths=None):
 
     global calpy_path
 
-    calpy = software.checkExternal('calpy')
+    calpy = utils.External.has('calpy')
     if not calpy:
         return
 
     print("You have calpy version %s" % calpy)
     path = ''
     calpy = calpy.split('-')[0]  # trim the version trailer
-    if software.checkVersion('calpy', '0.3.4-rev3', external=True) >= 0:
+    if utils.External.check('calpy', '0.3.4-rev3') >= 0:
         P = utils.command('calpy3 --whereami')
         if not P.sta:
             path = P.out.splitlines()[0]
@@ -85,7 +84,7 @@ def check(trypaths=None):
     except ImportError:
         pass
 
-    if software.hasModule('calpy', check=True):
+    if utils.Module.has('calpy', check=True):
         return True
     else:
         pf.warning("Sorry, I can not run this example, because you do not have calpy installed (at least not in a place where I can find it).")

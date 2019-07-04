@@ -51,22 +51,32 @@ class Axes(List):
     The triangles extend from the origin to half the length of the
     unit vectors. Default colors for the axes is red, green, blue.
 
-    Parameters:
+    Parameters
+    ----------
+    cs: :class:`coordsys.CoordSys`
+        If provided, the Axes will represent the specified CoordSys. Else,
+        The axes are aligned along the global axes.
+    size: float
+        A scale factor for the unit vectors.
+    psize: float
+        Relative scale factor for the coordinate plane triangles.
+        If 0, no triangles will be drawn.
+    reverse: bool
+        If True, also the negative unit axes are included, with
+        colors 4..6.
+    color: 3 or 6 colors
+        A set of three or six colors to use for x,y,z axes.
+        If `reverse` is True or psize > 0.0, the color set should have 6 colors,
+        else 3 will suffice.
+    **kargs: keyword arguments
+        Any extra keyword arguments will be added as attributes
+        to the geometry.
 
-    - `cs`: a :class:`coordsys.CoordSys`.
-      If not specified, the global coordinate system is used.
-    - `size`: scale factor for the unit vectors.
-    - `psize`: relative scale factor for the coordinate plane triangles.
-      If 0, no triangles will be drawn.
-    - `reverse`: if True, also the negative unit axes are included, with
-      colors 4..6.
-    - `color`: a set of three or six colors to use for x,y,z axes.
-      If `reverse` is True or psize > 0.0, the color set should have 6 colors,
-      else 3 will suffice.
-    - `kargs`: any other keyword arguments will be added as attributes
-      to the geometry.
-
-    Returns a List with two Meshes: lines and triangles.
+    Returns
+    -------
+    List
+        A List with two Meshes: the lines along the axes and triangles
+        in the coordinate planes.
     """
 
     def __init__(
@@ -116,6 +126,13 @@ class Axes(List):
 
 
 def Horse():
+    """A surface model of a horse.
+
+    Returns
+    -------
+    TriSurface
+        A surface model of a horse.
+    """
     return TriSurface.read(getcfg('datadir') / 'horse.off')
 
 

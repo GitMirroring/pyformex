@@ -1130,7 +1130,7 @@ def levelVolumes(x):
     tetraeders having reversed vertex order.
 
     For any other value of nplex, raises an error.
-    If succesful, returns an (nelems,) shaped float array.
+    If successful, returns an (nelems,) shaped float array.
     """
     nplex = x.shape[1]
     if nplex == 2:

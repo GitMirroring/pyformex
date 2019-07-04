@@ -170,7 +170,7 @@
     <span class="k">global</span> <span class="n">image_formats_qt</span><span class="p">,</span> <span class="n">image_formats_qtr</span><span class="p">,</span> <span class="n">image_formats_gl2ps</span><span class="p">,</span> <span class="n">image_formats_fromeps</span><span class="p">,</span> <span class="n">gl2ps</span><span class="p">,</span> <span class="n">_producer</span><span class="p">,</span> <span class="n">_gl2ps_types</span>
 
     <span class="c1"># Find interesting supporting software</span>
-    <span class="n">utils</span><span class="o">.</span><span class="n">hasExternal</span><span class="p">(</span><span class="s1">&#39;imagemagick&#39;</span><span class="p">)</span>
+    <span class="n">utils</span><span class="o">.</span><span class="n">External</span><span class="o">.</span><span class="n">has</span><span class="p">(</span><span class="s1">&#39;imagemagick&#39;</span><span class="p">)</span>
     <span class="c1"># Set some globals</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Loading Image Formats&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">IMAGE</span><span class="p">)</span>
     <span class="n">image_formats_qt</span> <span class="o">=</span> <span class="p">[</span><span class="n">f</span><span class="o">.</span><span class="n">toStr</span><span class="p">()</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QImageWriter</span><span class="o">.</span><span class="n">supportedImageFormats</span><span class="p">()]</span>
@@ -178,7 +178,7 @@
     <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;gui/imagesfromeps&#39;</span><span class="p">]:</span>
         <span class="n">pf</span><span class="o">.</span><span class="n">image_formats_qt</span> <span class="o">=</span> <span class="p">[]</span>
 
-    <span class="k">if</span> <span class="n">utils</span><span class="o">.</span><span class="n">hasModule</span><span class="p">(</span><span class="s1">&#39;gl2ps&#39;</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">utils</span><span class="o">.</span><span class="n">Module</span><span class="o">.</span><span class="n">has</span><span class="p">(</span><span class="s1">&#39;gl2ps&#39;</span><span class="p">):</span>
 
         <span class="kn">import</span> <span class="nn">gl2ps</span>
 
@@ -189,7 +189,7 @@
             <span class="s1">&#39;tex&#39;</span><span class="p">:</span> <span class="n">gl2ps</span><span class="o">.</span><span class="n">GL2PS_TEX</span><span class="p">,</span>
             <span class="s1">&#39;pdf&#39;</span><span class="p">:</span> <span class="n">gl2ps</span><span class="o">.</span><span class="n">GL2PS_PDF</span><span class="p">,</span>
             <span class="p">}</span>
-        <span class="k">if</span> <span class="n">utils</span><span class="o">.</span><span class="n">checkVersion</span><span class="p">(</span><span class="s1">&#39;gl2ps&#39;</span><span class="p">,</span> <span class="s1">&#39;1.03&#39;</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">utils</span><span class="o">.</span><span class="n">Module</span><span class="o">.</span><span class="n">check</span><span class="p">(</span><span class="s1">&#39;gl2ps&#39;</span><span class="p">,</span> <span class="s1">&#39;&gt;=1.03&#39;</span><span class="p">):</span>
             <span class="n">_gl2ps_types</span><span class="o">.</span><span class="n">update</span><span class="p">({</span>
                 <span class="s1">&#39;svg&#39;</span><span class="p">:</span> <span class="n">gl2ps</span><span class="o">.</span><span class="n">GL2PS_SVG</span><span class="p">,</span>
                 <span class="s1">&#39;pgf&#39;</span><span class="p">:</span> <span class="n">gl2ps</span><span class="o">.</span><span class="n">GL2PS_PGF</span><span class="p">,</span>
@@ -688,7 +688,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jun 27, 2019.
+      Last updated on Jul 03, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

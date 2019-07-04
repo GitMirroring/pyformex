@@ -37,14 +37,249 @@ from importlib import import_module
 import pyformex as pf
 from pyformex import Path
 
-class PythonModule():
-    """Register Python module version detection rules.
+
+class Software():
+    """Register for software versions.
+
+    This class holds a register of the version of installed software.
+    The class is not intended to be used directly, but rather through the
+    derived classes Module and External.
+
+    Parameters
+    ----------
+    name: str
+        The software name as known in pyFormex: this is often the same as
+        the real software name, but can be different if the real software
+        name is complex. We try to use simple lower case names in pyFormex.
+
+
+    The default software object only has two attributes:
+
+    Attributes
+    ----------
+    name: str
+        The registered name of the software.
+    version: str
+        The version of the software. This is set to None when the name is
+        registered, and becomes a (possibly empty) string after calling
+        the :meth:`detect` method.
+
+    Examples
+    --------
+    >>> np = Software('numpy')
+    >>> Software.print_all()
+      numpy (** Not Found **)
+    >>> Software.has('numpy')
+    ''
+    >>> np.detect('detected')
+    'detected'
+    >>> Software.has('numpy')
+    'detected'
+    >>> Software.require('numpy')
+    >>> Software.has('foo')
+    Traceback (most recent call last):
+    ValueError: foo is not a registered Software
+    >>> foo = Software('foo')
+    >>> Software.require('foo')
+    Traceback (most recent call last):
+    ValueError: Required Software 'foo' (foo) not found
+    >>> Software.print_all()
+      numpy (detected)
+      foo (** Not Found **)
+    >>> Software('foo')
+    Traceback (most recent call last):
+    ValueError: A Software with name 'foo' is already registered
+    """
+
+    register = OrderedDict()
+
+    def __init__(self, name):
+        """Create a registered software name"""
+        if name in Software.register:
+            raise ValueError(f"A {self.__class__.__name__} "
+                             f"with name '{name}' is already registered")
+        self.name = name
+        self.version = None
+        self.__class__.register[name] = self
+
+
+    def version(self):
+        """Return the version of the software, if installed.
+
+        If the software has already been detected, just returns the
+        stored version string. Else, runs the software :meth:`detect`
+        method and stores and returns the version string.
+
+        Returns
+        -------
+        str
+            The version of the software, or an empty string if the software
+            can not be detected.
+        """
+        if self.version is None:
+            self.detect()
+        return self.version
+
+
+    def detect(self, version='', fatal=False, quiet=False):
+        """Detect the version of the software.
+
+        Parameters
+        ----------
+        version: str
+            The version string to be stored for a detected software.
+            The default empty string means the software was not detected.
+            Derived classes should call this method fromt their detect
+            method and pass a non-empty string for detected softwares.
+        fatal: bool, optional
+            If True and the software can not be loaded, a fatal exception
+            is raised. Default is to silently ignore the problem and return
+            an empty version string.
+        quiet: bool, optional
+            If True, the whole operation is done silently. The only
+            information about failure will be the returned empty version string.
+
+        Returns
+        -------
+        str
+            The version string of the software, empty if the software can not
+            be loaded.
+
+        Notes
+        -----
+        As a side effect, the detected version string is stored for later
+        reuse. Thus subsequent tests will not try to re-detect.
+        """
+        if version:
+            pf.debug(f"Congratulations! You have {self.name} ({version})",
+                     pf.DEBUG.DETECT)
+        else:
+            if not fatal:
+                pf.debug(f"ALAS! I could not find {self.__class__.__name__} "
+                         f"'{self.name}' on your system", pf.DEBUG.DETECT)
+            if fatal:
+                pf.error("Sorry, I'm getting out of here....")
+                sys.exit()
+        self.version = version
+        return self.version
+
+
+    @classmethod
+    def detect_all(clas):
+        """Detect all registered softwares.
+
+        Usually, the detection is only performed when needed.
+        Calling this method will perform the detection for all
+        registered softwares.
+        """
+        for name in clas.register:
+            clas.register[name].detect()
+
+
+    @classmethod
+    def print_all(clas):
+        """Print the list of registered softwares"""
+        for name in clas.register:
+            version = clas.register[name].version
+            if not version:
+                version = '** Not Found **'
+            print(f"  {name} ({version})")
+
+
+    @classmethod
+    def detected(clas, all=False):
+        """Return the successfully detected softwares and their version
+
+        Returns
+        -------
+        OrderedDict
+            A dict with the software name as key and the detected version
+            as value.
+        """
+        return OrderedDict([(k,clas.register[k].version) for k in
+                            clas.register if all or clas.register[k].version])
+
+
+    @classmethod
+    def has(clas, name, check=False, fatal=False, quiet=False):
+        """Test if we have the named software available.
+
+        Returns a nonzero (version) string if the software is available,
+        or an empty string if it is not.
+
+        By default, the software is only checked on the first call.
+        The optional argument check==True forces a new detection.
+        """
+        if name not in clas.register:
+            raise ValueError(f"{name} is not a registered {clas.__name__}")
+        if check or clas.register[name].version is None:
+            clas.register[name].detect(fatal=fatal, quiet=quiet)
+        return clas.register[name].version
+
+
+    @classmethod
+    def check(clas, name, version):
+        """Check that we have a required  version of a software.
+
+        """
+        ver = clas.has(name)
+        return compareVersion(ver, version)
+
+
+    @classmethod
+    def require(clas, name, version=None):
+        """Ensure that the named Python software/version is available.
+
+        Checks that the specified software is available, and that its version
+        number is not lower than the specified version.
+        If no version is specified, any version is ok.
+
+        Returns if the required software/version could be loaded, else an
+        error is raised.
+
+        """
+        if pf.sphinx:
+            # Do not check when building docs
+            return
+
+        ver = clas.has(name)
+        if not ver:
+            realname = clas.register[name].name
+            errmsg = f"""..
+
+    **{clas.__name__} {name} not found!**
+
+    You activated some functionality requiring the {clas.__name__} '{realname}'.
+    However, the {clas.__name__} '{realname}' could not be found.
+    Probably it is not installed on your system.
+    """
+            pf.error(errmsg)
+            raise ValueError(f"Required {clas.__name__} '{name}' ({realname}) not found")
+
+        else:
+            if version is not None:
+                if not compareVersion(ver, version):
+                    realname = clas.register[name].name
+                    errmsg = f"""..
+
+    **{clas.__name__} version {name} ({version}) does not meet requirements ({version})!**
+
+    You activated some functionality requiring {clas.__name__} '{realname}'.
+    However, the required version for that software could not be found.
+    """
+                    pf.error(errmsg)
+                    raise ValueError(f"Required version of {clas.__name__} '{name}' ({realname}) not found")
+
+
+
+class Module(Software):
+    """Register for Python module version detection rules.
 
     This class holds a register of version detection rules for installed
     Python modules. Each instance holds the rule for one module, and
     it is automatically registered at instantiation. The modules used
-    by pyFormex are declared in this module, but uses can add their own
-    just by creating a PythonModule instance.
+    by pyFormex are declared in this module, but users can add their own
+    just by creating a Module instance.
 
     Parameters
     ----------
@@ -70,42 +305,58 @@ class PythonModule():
         version. The result is always converted to str before being stored
         as the version.
 
+    Examples
+    --------
+    >>> Module.register.clear()
+    >>> Module.detect_all()
+    >>> Module.print_all()
+    >>> np = Module('numpy')
+    >>> pil = Module('pil', modname='PIL', attr='VERSION')
+    >>> Module.print_all()
+      numpy (** Not Found **)
+      pil (** Not Found **)
+    >>> Module.has('numpy')
+    '1.16.2'
+    >>> Module.print_all()
+      numpy (1.16.2)
+      pil (** Not Found **)
+    >>> Module.has('foo')
+    Traceback (most recent call last):
+    ValueError: foo is not a registered Module
+    >>> Module.require('foo')
+    Traceback (most recent call last):
+    ValueError: foo is not a registered Module
+    >>> foo = Module('foo','FooBar')
+    >>> Module.has('foo')
+    ''
+    >>> Module.require('foo')
+    Traceback (most recent call last):
+    ValueError: Required Module 'foo' (FooBar) not found
+
+    Now fake a detection of Module 'foo'
+
+    >>> Module.register['foo'].version = '1.2.3'
+    >>> Module.has('foo')
+    '1.2.3'
+    >>> Module.require('foo')
+    >>> Module.require('foo','>= 1.1.7')
+    >>> Module.require('foo','>= 1.3.0')
+    Traceback (most recent call last):
+    ValueError: Required version of Module 'foo' (FooBar) not found
+
     """
 
     register = OrderedDict()
 
     def __init__(self, name, modname=None, attr=None):
         """Create a registered Python module detection rule"""
-        if name in PythonModule.register:
-            raise ValueError(
-                f"A module with name '{name}' is already registerered")
+        super().__init__(name)
         if modname is None:
             modname = name   # default: name == modname
         if attr is None:
             attr = '__version__'   # many packages use this
-        self.name = name
-        self.modname = modname
+        self.name = modname
         self.attr = attr
-        self.version = None
-        PythonModule.register[name] = self
-
-
-    def version(self):
-        """Return the version of the module, if installed.
-
-        If the module has already been detected, just returns the
-        stored version string. Else, runs the module :meth:`detect`
-        method and stores and returns the version string.
-
-        Returns
-        -------
-        str
-            The version of the module, or an empty string if the module
-            can not be loaded (presumably because it was not installed).
-        """
-        if self.version is None:
-            self.detect()
-        return self.version
 
 
     def detect(self,fatal=False, quiet=False):
@@ -134,7 +385,7 @@ class PythonModule():
         """
         try:
             pf.debug(self.name, pf.DEBUG.DETECT)
-            m = import_module(self.modname)
+            m = import_module(self.name)
             pf.debug(m, pf.DEBUG.DETECT)
             if isinstance(self.attr, str):
                 # simple attribute in loaded module
@@ -150,7 +401,7 @@ class PythonModule():
                 pf.debug(m, pf.DEBUG.DETECT)
         except:
             # failure: unexisting or unregistered modules
-            if fatal or self.name == 'vtk':
+            if fatal:
                 raise
             m = ''
             # If the attribute is a callable, call it
@@ -160,338 +411,142 @@ class PythonModule():
             if isinstance(m, tuple):
                 m = '.'.join(map(str, m))
         # make sure version is a string (e.g. gl2ps uses a float!)
-        m = str(m)
-        _congratulations(self.name, m, 'module', fatal, quiet)
-        # register the version
-        self.version = m
-        return m
+        version = str(m)
+        super().detect(version,fatal)
+        return self.version
 
 
-    def __str__(self):
-        """Format the module name and version in a string"""
-        s = f"{self.name} ({self.version if self.version else '** Not Found **'})"
-        return s
+Module('calpy')
+Module('docutils')
+Module('gl2ps',attr='GL2PS_VERSION')
+Module('gnuplot',modname='Gnuplot')
+# Module('ipython', modname='IPython',)
+# Module('ipython-qt', modname='IPython.frontend.qt',)
+Module('matplotlib')
+Module('numpy')
+Module('pil', modname='PIL', attr='VERSION')
+Module('pydicom')
+Module('pyformex')
+Module('pyopengl', modname='OpenGL')
+Module('pyqt4', modname='PyQt4.QtCore', attr='QT_VERSION_STR')
+Module('pyqt4gl', modname='PyQt4.QtOpenGL', attr=('PyQt4.QtCore', 'QT_VERSION_STR'))
+Module('pyqt5', modname='PyQt5.QtCore', attr='PYQT_VERSION_STR')
+Module('pyqt5gl', modname='PyQt5.QtOpenGL', attr=('PyQt5.QtCore', 'PYQT_VERSION_STR'))
+Module('pyside', modname='PySide')
+Module('pyside2', modname='PySide2')
+Module('scipy')
+Module('vtk', modname='pyformex.vtk_light', attr='VTK_VERSION')
 
 
-    @classmethod
-    def detect_all(clas):
-        """Detect all registered modules.
+class External(Software):
+    """Register for external application version detection rules.
 
-        Usually, the detection is only performed when needed.
-        Upon request however
-        """
-        for m in clas.register:
-            clas.register[m].detect()
+    This class holds a register of version detection rules for installed
+    external applications. Each instance holds the rule for one application,
+    and it is automatically registered at instantiation. The applications used
+    by pyFormex are declared in this module, but users can add their own
+    just by creating an External instance.
+
+    Parameters
+    ----------
+    name: str
+        The application name as known in pyFormex: this is often the same as
+        the executable name, but can be different if the executable
+        name is complex. We try to use simple lower case names in pyFormex.
+    command: str
+        The command to run the application. Usually this includes an option
+        to make the application just report its version and then exit.
+        The command should be directly executable as-is, without invoking
+        a new shell. If a shell is required, it should be made part of the
+        command (see e.g. tetgen). Do not use commands that take a long
+        time to load and run.
+    regex: r-string
+        A regular expression that extracts the version from the output of
+        the command. If the application does not have or report a version,
+        any non-empty string is accepted as a positive detection (for
+        example the executable's name in a bin path). The regex string
+        should contain one set of grouping parentheses, delimiting the
+        part of the output that will be stored as version. If the output
+        of the command does not match, an empty string is stored.
+
+    Examples
+    --------
+    >>> External.register.clear()
+    >>> External.detect_all()
+    >>> External.print_all()
+    """
+
+    register = OrderedDict()
+
+    def __init__(self, name, command, regex):
+        """Create a registered external executable detection rule"""
+        super().__init__(name)
+        self.command = command
+        self.regex = regex
 
 
-    @classmethod
-    def print_all(clas):
-        """Print the list of registered modules"""
-        for m in clas.register:
-            print(f"  {clas.register[m]}")
+    def detect(self, fatal=False, quiet=False):
+        """Detect the version of the external.
 
-    @classmethod
-    def detected(clas, all=False):
-        """Return the succesfully detected modules and their version
+        Parameters
+        ----------
+        fatal: bool, optional
+            If True and the external can not be run, a fatal exception
+            is raised. Default is to silently ignore the problem and return
+            an empty version string.
+        quiet: bool, optional
+            If True, the whole operation is done silently. The only
+            information about failure will be the returned empty version string.
 
         Returns
         -------
-        OrderedDict
-            A dict with the module name as key and the detected version
-            as value.
+        str
+            The version string of the external, empty if the external can not
+            be run.
+
+        Notes
+        -----
+        As a side effect, the detected version string is stored for later
+        reuse. Thus subsequent tests will not try to re-detect.
         """
-        return OrderedDict([(k,clas.register[k].version) for k in
-                            clas.register if all or clas.register[k].version])
+        from pyformex import utils
+
+        pf.debug(f"Check {self.name}\n{self.command}", pf.DEBUG.DETECT)
+        P = utils.system(self.command)
+        pf.debug(f"Status:\n{P.sta}\nStdout:\n{P.out}\nStderr:\n{P.err}",
+                 pf.DEBUG.DETECT)
+        version = ''
+        # Some programs write their version to stderr, others to stdout
+        # So we have to try both
+        m = None
+        if P.out:
+            m = re.match(self.regex, P.out)
+        if m is None and P.err:
+            m = re.match(self.regex, P.err)
+        if m:
+            version = str(m.group(1))
+
+        super().detect(version,fatal)
+        return self.version
 
 
-
-PythonModule('calpy')
-PythonModule('docutils')
-PythonModule('gl2ps',attr='GL2PS_VERSION')
-PythonModule('gnuplot',modname='Gnuplot')
-# PythonModule('ipython', modname='IPython',)
-# PythonModule('ipython-qt', modname='IPython.frontend.qt',)
-PythonModule('matplotlib')
-PythonModule('numpy')
-PythonModule('pil', modname='PIL', attr='VERSION')
-PythonModule('pydicom')
-PythonModule('pyformex')
-PythonModule('pyopengl', modname='OpenGL')
-PythonModule('pyqt4', modname='PyQt4.QtCore', attr='QT_VERSION_STR')
-PythonModule('pyqt4gl', modname='PyQt4.QtOpenGL', attr=('PyQt4.QtCore', 'QT_VERSION_STR'))
-PythonModule('pyqt5', modname='PyQt5.QtCore', attr='PYQT_VERSION_STR')
-PythonModule('pyqt5gl', modname='PyQt5.QtOpenGL', attr=('PyQt5.QtCore', 'PYQT_VERSION_STR'))
-PythonModule('pyside', modname='PySide')
-PythonModule('pyside2', modname='PySide2')
-PythonModule('scipy')
-PythonModule('vtk', modname='pyformex.vtk_light', attr='VTK_VERSION')
-
-known_externals = {
-# BEWARE ! Because utils.system now does not use a new shell by default,
-# commands that require a shell should spawn the shell with the command
-# as a -c parameter (see e.g. tetgen)
-
-# Some detect commands are commented out because they fail on Python3 and
-# abaqus because command may hang longtime on checking the license server
-#    'abaqus': ('abaqus info=sys|head -n2|tail -n1', 'Abaqus (\S+)'),
-    'admesh': ('admesh --version', r'ADMesh - version (\S+)'),
-    'calculix': ("ccx -v|tr '\n' ' '", r'[\n]*.*ersion (\S+)'),
-    'calix': ('calix --version', r'CALIX-(\S+)'),
-    'calpy': ('calpy3 --version', r'calpy (\S+)'),
-    'dxfparser': ('pyformex-dxfparser --version', r'dxfparser (\S+)'),
-    'ffmpeg': ('ffmpeg -version', r'[fF][fF]mpeg version (\S+)'),
-    'freetype': ('freetype-config --ftversion', r'(\S+)'),
-    'gts': ('gtsset -h', r'Usage(:) '),
-    'gts-bin': ('gts2stl -h', r'Usage(:) '),
-    'gts-extra': ('gtsinside -h', r'Usage(:) '),
-    'imagemagick': ('import -version', r'Version: ImageMagick (\S+)'),
-    'postabq': ('pyformex-postabq -V', r'postabq (\S+).*'),
-    'python': ('python3 --version', r'Python (\S+)'),
-    'recordmydesktop': ('recordmydesktop --version', r'recordMyDesktop v(\S+)'),
-    'tetgen': ("bash -c 'type -p tetgen'", r'(\S+)'),
-    'units': ('units --version', r'GNU Units version (\S+)'),
-    'vmtk': ("bash -c 'type -p vmtk'", r'(\S+)'),
-    }
-
-
-# versions of detected modules
-the_version = {
-    'pyformex': pf.__version__.split()[0],
-    'python': sys.version.split()[0],
-    }
-# versions of detected external commands
-the_external = {}
-
-def checkVersion(name, version, external=False):
-    """Checks a version of a program/module.
-
-    name is either a module or an external program whose availability has
-    been registered.
-    Default is to treat name as a module. Add external=True for a program.
-
-    Return value is -1, 0 or 1, depending on a version found that is
-    <, == or > than the requested values.
-    This should normally understand version numbers in the format 2.10.1
-    Returns -2 if no version found.
-    """
-    if external:
-        ver = hasExternal(name)
-    else:
-        ver = hasModule(name)
-    if not ver:
-        return -2
-    if SaneVersion(ver) > SaneVersion(version):
-        return 1
-    elif SaneVersion(ver) == SaneVersion(version):
-        return 0
-    else:
-        return -1
-
-
-# TODO: this should be a PythonModule method and hasModule only
-# a wrapper function
-def hasModule(name, check=False, fatal=False, quiet=False):
-    """Test if we have the named module available.
-
-    Returns a nonzero (version) string if the module is available,
-    or an empty string if it is not.
-
-    By default, the module is only checked on the first call.
-    The result is remembered in the the_version dict.
-    The optional argument check==True forces a new detection.
-
-    >>> hasModule('numpy')[:2]
-    '1.'
-    """
-    if name not in PythonModule.register:
-        raise ValueError(f"{name} is not a registered Python module")
-    if check or PythonModule.register[name].version is None:
-        PythonModule.register[name].detect(fatal=fatal, quiet=quiet)
-    return PythonModule.register[name].version
-
-
-def checkModule(name, fatal=False, quiet=False):
-    """Check if the named Python module is available, and record its version.
-
-    This is like :func:`hasModule` with a forced check.
-    """
-    return hasModule(name, check=True, fatal=fatal, quiet=quiet)
-
-
-def requireModule(name, version=None, comp='ge'):
-    """Ensure that the named Python module/version is available.
-
-    Checks that the specified module is available, and that its version
-    number is not lower than the specified version.
-    If no version is specified, any version is ok.
-
-    The default comparison operator 'ge' can be replaced with one of:
-    'eq', 'ge', 'gt', 'le', 'lt', 'ne'.
-
-    Returns if the required module/version could be loaded, else an
-    error is raised.
-    """
-    if pf.sphinx:
-        # Do not check when building docs
-        return
-
-    import operator
-    ver = hasModule(name)
-    if not ver:
-        if name in known_modules:
-            # Get the correct name, if different from our alias
-            try:
-                realname = known_modules[name][0]
-                if realname:
-                    name = realname
-            except:
-                pass
-            attr = 'required'
-        else:
-            attr = 'unknown'
-        errmsg = f"""..
-
-**Module {name} not found!**
-
-You activated some functionality requiring
-the Python module '{name}'.
-However, the module '{name}' could not be loaded.
-Probably it is not installed on your system.
-"""
-        pf.error(errmsg)
-        raise ValueError(errmsg)
-
-    else:
-        if version is not None:
-            op = getattr(operator, comp)
-            if not op(checkVersion(name, version), 0):
-                errmsg = f"""..
-
-**Module version {name} ({version}) does not meet requirements ({comp} {version})!**
-
-You activated some functionality using the Python module '{name}'.
-However, the required version for that module could not be loaded.
-"""
-                pf.error(errmsg)
-                raise ValueError(errmsg)
-
-
-def hasExternal(name, force=False):
-    """Test if we have the external command 'name' available.
-
-    Returns a nonzero string if the command is available,
-    or an empty string if it is not.
-
-    The external command is only checked on the first call.
-    The result is remembered in the the_external dict.
-    """
-    if name in the_external and not force:
-        return the_external[name]
-    else:
-        return checkExternal(name)
-
-
-def requireExternal(name):
-    """Ensure that the named external program is available.
-
-    If the module is not available, an error is raised.
-    """
-    if pf.sphinx:
-        # Do not require externals when building docs
-        return
-
-    if not hasExternal(name):
-        if name in known_externals:
-            # Get the correct name, if different from our alias
-            try:
-                realname = known_externals[name][0]
-                if realname:
-                    name = realname
-            except:
-                pass
-            attr = 'required'
-        else:
-            attr = 'unknown'
-        errmsg = f"""..
-
-**Program {name} not found!**
-
-You activated some functionality requiring
-the external program '{name}'.
-However, '{name}' was not found on your system.
-"""
-        pf.error(errmsg)
-        raise ValueError(errmsg)
-
-
-def checkAllExternals():
-    """Check the existence of all known externals.
-
-    Returns a dict with all the known externals, detected or not.
-    The detected ones have a non-zero value, usually the version number.
-    """
-    [checkExternal(n, quiet=True) for n in known_externals]
-    return the_external
-
-
-def checkExternal(name, command=None, answer=None, quiet=False):
-    """Check if the named external command is available on the system.
-
-    name is the generic command name,
-    command is the command as it will be executed to check its operation,
-    answer is a regular expression to match positive answers from the command.
-    answer should contain at least one group. In case of a match, the
-    contents of the match will be stored in the the_external dict
-    with name as the key. If the result does not match the specified answer,
-    an empty value is inserted.
-
-    Usually, command will contain an option to display the version, and
-    the answer re contains a group to select the version string from
-    the result.
-
-    As a convenience, we provide a list of predeclared external commands,
-    that can be checked by their name alone.
-    """
-    from pyformex import utils
-
-    if command is None or answer is None:
-        cmd, ans = known_externals.get(name, (name, r'(.+)\n'))
-        if command is None:
-            command = cmd
-        if answer is None:
-            answer = ans
-
-    pf.debug(f"Check {name}\n{command}", pf.DEBUG.DETECT)
-    P = utils.system(command)
-    pf.debug(f"Status:\n{P.sta}\nStdout:\n{P.out}\nStderr:\n{P.err}",
-             pf.DEBUG.DETECT)
-    version = ''
-    # Beware: some programs write their version to stderr, others to stdout
-    m = None
-    if P.out:
-        m = re.match(answer, P.out)
-    if m is None and P.err:
-        m = re.match(answer, P.err)
-    if m:
-        version = str(m.group(1))
-    _congratulations(name, version, 'program', quiet=quiet)
-    the_external[name] = version
-    return str(version)
-
-
-def _congratulations(name, version, typ='module', fatal=False, quiet=False, severity=2):
-    """Report a detected module/program."""
-    if version:
-        if not quiet:
-            pf.debug(f"Congratulations! You have {name} ({version})",
-                     pf.DEBUG.DETECT)
-    else:
-        if not quiet or fatal:
-            pf.debug(f"ALAS! I could not find {typ} '{name}' on your system",
-                     pf.DEBUG.DETECT)
-        if fatal:
-            pf.error("Sorry, I'm getting out of here....")
-            sys.exit()
+External('admesh', 'admesh --version', r'ADMesh - version (\S+)')
+External('calculix', "ccx -v|tr '\n' ' '", r'[\n]*.*ersion (\S+)')
+External('calix', 'calix --version', r'CALIX-(\S+)')
+External('calpy', 'calpy3 --version', r'calpy (\S+)')
+External('dxfparser', 'pyformex-dxfparser --version', r'dxfparser (\S+)')
+External('ffmpeg', 'ffmpeg -version', r'[fF][fF]mpeg version (\S+)')
+External('freetype', 'freetype-config --ftversion', r'(\S+)')
+External('gts', 'gtsset -h', r'Usage(:) ')
+External('gts-bin', 'gts2stl -h', r'Usage(:) ')
+External('gts-extra', 'gtsinside -h', r'Usage(:) ')
+External('imagemagick', 'import -version', r'Version: ImageMagick (\S+)')
+External('postabq', 'pyformex-postabq -V', r'postabq (\S+).*')
+External('python', 'python3 --version', r'Python (\S+)')
+External('recordmydesktop', 'recordmydesktop --version', r'recordMyDesktop v(\S+)')
+External('tetgen', "bash -c 'type -p tetgen'", r'(\S+)')
+External('units', 'units --version', r'GNU Units version (\S+)')
+External('vmtk', "bash -c 'type -p vmtk'", r'(\S+)')
 
 
 def Libraries():
@@ -521,27 +576,30 @@ def Shaders():
 
 def detectedSoftware(all=True):
     """Return a dict with all detected helper software"""
-    PythonModule.detect_all()
-    checkAllExternals()
+    Module.detect_all()
+    External.detect_all()
 
     system, host, release, version, arch = os.uname()
-    soft = {
-        'System': OrderedDict([
-            ('pyFormex_version', the_version['pyformex']),
+    System = OrderedDict([
+            ('pyFormex_version',  pf.__version__.split()[0]),
             ('pyFormex_installtype', pf.installtype),
             ('pyFormex_fullversion', pf.fullVersion()),
             ('pyFormex_libraries', ', '.join(Libraries())),
             ('pyFormex_shaders', ', '.join(Shaders())),
-            ('Python_version', the_version['python']),
+            ('Python_version', sys.version.split()[0]),
             ('Python_fullversion', sys.version.replace('\n', ' ')),
             ('System', system),
             ('Host', host),
             ('Release', release),
             ('Version', version),
             ('Arch', arch),
-            ]),
-        'Modules': PythonModule.detected(all),
-        'Externals': the_external,
+            ])
+    if pf.GUI:
+        System['Qt bindings'] = pf.gui.bindings
+    soft = {
+        'System': System,
+        'Modules': Module.detected(all),
+        'Externals': External.detected(all),
         }
     return soft
 
@@ -569,24 +627,6 @@ def reportSoftware(soft=None, header=None):
         s += format_dict(soft[key], sort=sort)
         s += '\n'
     return s
-
-
-def fmtDict(d, name=None):
-    s = str(d)
-    out = ''
-    if name:
-        out += name
-        out += ' = '
-    i = j = ind = 0
-    while j < len(s):
-        print(i, j, s[i:j+1])
-        if s[j] == '{':
-            out += s[i:j+1]
-            ind += 4
-            out += '\n' + ' '*ind
-            i = j+1
-        j = j + 1
-    return out
 
 
 def formatDict(d, indent=4):
@@ -670,24 +710,6 @@ def compareVersion(has, want):
 
 
 def checkItem(has, want):
-    if has == want:
-        return 'Matching'
-    if not has:
-        return 'Missing'
-    if has and not want:
-        return 'Unwanted'
-    has = SaneVersion(has)
-    want = SaneVersion(want)
-    print((f"HAS {has}; WANT {want}"))
-    if has == want:
-        return 'Matching'
-    if has < want:
-        return 'Too Old'
-    if has > want:
-        return 'Too Recent'
-
-
-def checkItem2(has, want):
     if compareVersion(has, want):
         return 'OK'
     else:
@@ -696,7 +718,7 @@ def checkItem2(has, want):
 
 def checkDict(has, want):
     """Check that software dict has has the versions required in want"""
-    return [(k, has[k], want[k], checkItem2(has[k], want[k])) for k in want]
+    return [(k, has[k], want[k], checkItem(has[k], want[k])) for k in want]
 
 
 def checkSoftware(req, report=False):

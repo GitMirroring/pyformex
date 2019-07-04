@@ -22,10 +22,10 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 
-"""Handling pyFormex Geometry Files
+"""Export/import of files in pyFormex's native PGF format
 
 This module defines a class to work with files in the native
-pyFormex Geometry File Format.
+pyFormex Geometry File (PGF) format.
 """
 
 import re
@@ -127,14 +127,15 @@ class GeometryFile(object):
     # Changes in 2.1:
     # Always read/write in binary mode
 
-    def __init__(self, filename, mode=None, compr=None, level=5, delete_temp=True,
-                 sep=' ', ifmt='', ffmt='', version=None):
+    def __init__(self, filename, mode=None, compr=None, level=5,
+                 delete_temp=True, sep=' ', ifmt=None, ffmt=None, version=None):
         """Create the GeometryFile object."""
         filename = Path(filename)
         if version is None:
             version = GeometryFile._version_
         if not version in ['1.9', '2.0', '2.1']:
-            raise ValueError("Can not read/write GeometryFile of version %s" % version)
+            raise ValueError(f"Can not read/write GeometryFile "
+                             f"of version {version}")
         self.version = version
 
         if mode is None:
@@ -150,7 +151,7 @@ class GeometryFile(object):
         if mode not in ['rb', 'wb', 'ab']:
             raise ValueError("Invalid file  open mode %s " % mode)
 
-        pf.debug("Opening PGF file %s in %s mode" % (filename, mode), pf.DEBUG.PGF)
+        pf.debug(f"Opening PGF file {filename} in {mode} mode", pf.DEBUG.PGF)
         self.file = utils.File(filename, mode, compr, level, delete_temp)
         self._autoname = None
 
@@ -232,7 +233,8 @@ class GeometryFile(object):
         - `sep`: the default separator to be used when not specified in
           the data block
         """
-        self.writeline("# pyFormex Geometry File (http://pyformex.org) version='%s'; sep='%s'" % (self.version, self.sep))
+        self.writeline(f"# pyFormex Geometry File (http://pyformex.org) "
+                       f"version='{self.version}'; sep='{self.sep}'")
         self.header_done = True
 
 
@@ -246,22 +248,26 @@ class GeometryFile(object):
         """
         if not self.writing:
             raise RuntimeError("File is not opened for writing")
-        filewrite.writeData(self.fil, data, sep, fmt=self.fmt)
+        filewrite.writeData(self.fil, data, sep=sep, fmt=self.fmt[data.dtype.kind])
         self.writeline('')  # Add a '\n'
 
 
     def write(self, geom, name=None, sep=None):
         """Write a collection of Geometry objects to the Geometry File.
 
-        Parameters:
+        Parameters
+        ----------
+        geom: object
+            An object of one the supported Geometry data types
+            or a list or dict of such objects, or a WebGL objdict.
+            Currently exported geometry objects are
+            :class:`Coords`, :class:`Formex`, :class:`Mesh`,
+            :class:`PolyLine`, :class:`BezierSpline`.
 
-        - `geom`: an object of one the supported Geometry data types
-          or a list or dict of such objects, or a WebGL objdict.
-          Currently exported geometry objects are
-          :class:`Coords`, :class:`Formex`, :class:`Mesh`,
-          :class:`PolyLine`, :class:`BezierSpline`.
-
-        Returns the number of objects written.
+        Returns
+        -------
+        int
+            The number of objects written.
         """
         self.checkWritable()
         nobj = 0
@@ -282,41 +288,44 @@ class GeometryFile(object):
 
 
     def writeGeometry(self, geom, name=None, sep=None):
-        """Write a single Geometry object to the Geometry File.
+        """Write a single Geometry object.
 
         Writes a single Geometry object to the Geometry File, using the
         specified name and separator.
 
-        Parameters:
-
-        - `geom`: a supported Geometry type object.
-          Currently supported Geometry objects are
-          :class:`Coords`,
-          :class:`Formex`,
-          :class:`Mesh`,
-          :class:`PolyLine`,
-          :class:`BezierSpline`.
-          Other types are skipped, and a message is written, but processing
-          continues.
-        - `name`: string: the name of the object to be stored in the file.
-          If not specified, and the object has an `attrib` dict containing
-          a name, that value is used. Else an object name is generated
-          from the file name.
-          On readback, the object names are used as keys to store the objects
-          in a dict.
-        - `sep`: string: defines the separator to be used for writing this
-          object. If not specified, the value given in the constructor will
-          be used. This argument allows to override it on a per object base.
+        Parameters
+        ----------
+        geom: a supported Geometry type object
+            Currently supported Geometry objects are
+            :class:`Coords`, :class:`Formex`, :class:`Mesh`,
+            :class:`TriSurface`, :class:`PolyLine`, :class:`BezierSpline`.
+            Other types are skipped, and a message is written, but processing
+            continues.
+        name: str, optional
+            The name of the object to be stored in the file.
+            If not specified, and the object has an `attrib` dict containing
+            a name, that value is used. Else an object name is generated
+            from the file name.
+            On readback, the object names are used as keys to store the objects
+            in a dict.
+        sep: str
+            The separator to be used for writing this
+            object. If not specified, the value given in the constructor will
+            be used. This argument allows to override it on a per object base.
 
         Returns 1 if the object has been written, 0 otherwise.
         """
         self.checkWritable()
 
-        try:
-            writefunc = getattr(self, 'write'+geom.__class__.__name__)
-        except:
-            pf.warning("Can not (yet) write objects of type %s to geometry file: skipping" % type(geom))
-            return 0
+        if isinstance(geom, (Formex, Mesh, TriSurface)):
+            writefunc = self.writeFMT
+        else:
+            try:
+                writefunc = getattr(self, 'write'+geom.__class__.__name__)
+            except:
+                pf.warning(f"Can not (yet) write objects of type "
+                           f"{type(geom)} to geometry file: skipping")
+                return 0
 
         if name is None:
             name = geom.attrib.name
@@ -326,64 +335,35 @@ class GeometryFile(object):
         try:
             writefunc(geom, name, sep)
         except:
-            pf.warning("Error while writing objects of type %s to geometry file: skipping" % type(geom))
+            pf.warning(f"Error while writing objects of type "
+                       f"{type(geom)} to geometry file: skipping")
             return 0
 
         if geom.attrib and Version(self.version) >= Version('2.0'):
             try:
                 self.writeAttrib(geom.attrib)
             except:
-                pf.warning("Error while writing objects of type %s to geometry file: skipping" % type(geom))
+                pf.warning(f"Error while writing objects of "
+                           f"type {type(geom)} to geometry file: skipping")
                 return 0
 
         return 1
 
 
-    def writeAttrib(self, attrib):
-        """Write the Attributes block of the Geometry
+    def writeFMT(self, F, name=None, sep=None):
+        """Write a Formex, Mesh or TriSurface.
 
-        attrib: the Attributes dict of a Geometry object
+        Parameters
+        ----------
+        F: :class:`Formex`, :class:`Mesh` or :class:`TriSurface`
+            The object to be written.
+        name: str
+            See :meth:`writeGeometry`
+        sep: str
+            See :meth:`writeGeometry`
 
-        Beware: this is work in progress. Not all Attributes can currently
-        be stored in the PGF format.
-        """
-        def filter_attrib(attrib):
-            """Filter the storable attributes.
-
-            Currently, only bool, int, float and str types are stored.
-            """
-            okkeys = [k for k in attrib
-                           if k is not 'color' and (
-                               isinstance(attrib[k], (bool, int, float, str))
-                               or isInt(attrib[k]) or isFloat(attrib[k]))]
-            return utils.selectDict(attrib, okkeys)
-
-        # We rely on Attributes __repr__ method, but multiple line
-        # representations are coerced to a single line to allow readback
-
-        # Select the exportable attributes
-        okattr = filter_attrib(attrib)
-        if okattr:
-            # In case we would allow array attributes, We need to set
-            # numpy printoptions to display the full array, not a truncated one
-            opt = np.get_printoptions()
-            np.set_printoptions(threshold=np.inf)
-            # Get a reversible representation of the attrib dict
-            s = repr(filter_attrib(okattr))
-            # Restore the numpy printoptions
-            np.set_printoptions(**opt)
-            # Remove the newlines, so everything can be read as a single line
-            s = re.sub('\n *', '', s)
-            # In case arrays are stored, remove the dtype (only int and float
-            # dtypes are supported, and type is obvious from the stored values)
-            s = re.sub(', *dtype=[^)]*\)', ')', s)
-            # Write the result to the file
-            self.writeline("# attrib = %s" % s)
-
-
-    def writeMesh(self, F, name=None, sep=None, objtype='Mesh'):
-        """Write a Mesh to a pyFormex geometry file.
-
+        Notes
+        -----
         This writes a header line with these attributes and arguments:
         objtype, ncoords, nelems, nplex, props(True/False),
         eltype, normals(True/False), color, sep, name.
@@ -392,12 +372,15 @@ class GeometryFile(object):
 
         The objtype can/should be overridden for subclasses.
         """
-        if objtype is None:
-            objtype = 'Mesh'
+        objtype = F.__class__.__name__
+        if objtype not in ['Mesh', 'Formex', 'TriSurface']:
+            raise ValueError(f"Invalid object type {objtype}")
         if sep is None:
             sep = self.sep
         hasprop = F.prop is not None
-        hasnorm = hasattr(F, 'normals') and isinstance(F.normals, np.ndarray) and F.normals.shape == (F.nelems(), F.nplex(), 3)
+        hasnorm = hasattr(F, 'normals') and \
+            isinstance(F.normals, np.ndarray) and \
+            F.normals.shape == (F.nelems(), F.nplex(), 3)
         color = None
         colormap = None
         Fc = F.attrib['color']
@@ -420,16 +403,20 @@ class GeometryFile(object):
                 elif colorshape == (F.nelems(), F.nplex(), 3):
                     color = 'vertex'
                 else:
-                    raise ValueError("Incorrect color shape: %s" % str(colorshape))
+                    raise ValueError(f"Incorrect color shape: {str(colorshape)}")
 
-        head = "# objtype='%s'; ncoords=%s; nelems=%s; nplex=%s; props=%s; normals=%s; color=%r; sep='%s'" % (objtype, F.npoints(), F.nelems(), F.nplex(), hasprop, hasnorm, color, sep)
+        head = (    # use parentheses to allow string continuation
+            f"# objtype='{objtype}'; "
+            f"ncoords={F.npoints()}; nelems={F.nelems()}; nplex={F.nplex()}; "
+            f"props={hasprop}; normals={hasnorm}; "
+            f"color={repr(color)}; sep='{sep}'"
+        )
         if name:
-            head += "; name='%s'" % name
+            head += f"; name='{name}'"
         if F.elName():
-            head += "; eltype='%s'" % F.elName()
+            head += f"; eltype='{F.elName()}'"
         if colormap:
-            head += "; colormap='%s'" % colormap
-
+            head += f"; colormap='{colormap}'"
         self.writeline(head)
 
         # Apply a fix to avoid a fewgl bug
@@ -457,29 +444,13 @@ class GeometryFile(object):
         if hasnorm:
             self.writeData(F.normals, sep)
         if color == 'element' or color == 'vertex':
-            print("COLOR IS TYPE %s" % Fc.dtype)
+            #print("COLOR IS TYPE %s" % Fc.dtype)
             self.writeData(Fc, sep)
         for field in F.fields:
             fld = F.fields[field]
-            head = "# field='%s'; fldtype='%s'; shape=%r; sep='%s'" % (fld.fldname, fld.fldtype, fld.data.shape, sep)
-            self.writeline(head)
+            self.writeline(f"# field='{fld.fldname}'; fldtype='{fld.fldtype}'; "
+                           f"shape={repr(fld.data.shape)}; sep='{sep}'")
             self.writeData(fld.data, sep)
-
-
-    def writeFormex(self, F, name=None, sep=None):
-        """Write a Formex to the geometry file.
-
-        This is equivalent to writeMesh(F,name,sep,objtype='Formex')
-        """
-        self.writeMesh(F, name=name, sep=sep, objtype='Formex')
-
-
-    def writeTriSurface(self, F, name=None, sep=None):
-        """Write a TriSurface to a pyFormex geometry file.
-
-        This is equivalent to writeMesh(F,name,sep,objtype='TriSurface')
-        """
-        self.writeMesh(F, name=name, sep=sep, objtype='TriSurface')
 
 
     def writeCurve(self, F, name=None, sep=None, objtype=None, extra=None):
@@ -560,6 +531,53 @@ class GeometryFile(object):
         self.writeData(F.coords, sep)
         self.writeData(F.uknots, sep)
         self.writeData(F.vknots, sep)
+
+
+    def writeAttrib(self, attrib):
+        """Write the Attributes block of the Geometry
+
+        Parameters
+        ----------
+        attrib: :class:`Attributes`
+            The Attributes dict of a Geometry object.
+
+        Warning
+        -------
+        This is work in progress. Not all Attributes can currently
+        be stored in the PGF format.
+        """
+        def filter_attrib(attrib):
+            """Filter the storable attributes.
+
+            Currently, only bool, int, float and str types are stored.
+            """
+            okkeys = [k for k in attrib
+                           if k is not 'color' and (
+                               isinstance(attrib[k], (bool, int, float, str))
+                               or isInt(attrib[k]) or isFloat(attrib[k]))]
+            return utils.selectDict(attrib, okkeys)
+
+        # We rely on Attributes __repr__ method, but multiple line
+        # representations are coerced to a single line to allow readback
+
+        # Select the exportable attributes
+        okattr = filter_attrib(attrib)
+        if okattr:
+            # In case we would allow array attributes, We need to set
+            # numpy printoptions to display the full array, not a truncated one
+            opt = np.get_printoptions()
+            np.set_printoptions(threshold=np.inf)
+            # Get a reversible representation of the attrib dict
+            s = repr(filter_attrib(okattr))
+            # Restore the numpy printoptions
+            np.set_printoptions(**opt)
+            # Remove the newlines, so everything can be read as a single line
+            s = re.sub('\n *', '', s)
+            # In case arrays are stored, remove the dtype (only int and float
+            # dtypes are supported, and type is obvious from the stored values)
+            s = re.sub(', *dtype=[^)]*\)', ')', s)
+            # Write the result to the file
+            self.writeline("# attrib = %s" % s)
 
 
 ###########################################################################
@@ -682,7 +700,7 @@ class GeometryFile(object):
     def readGeometry(self, objtype='Formex', name=None, nelems=None, ncoords=None, nplex=None, props=None, eltype=None, normals=None, color=None, colormap=None, closed=None, degree=None, nknots=None, sep=None, **kargs):
         """Read a geometry record of a pyFormex geometry file.
 
-        If an object was succesfully read, it is set in self.geometry
+        If an object was successfully read, it is set in self.geometry
         """
         pf.debug("Reading object of type %s" % objtype, pf.DEBUG.INFO)
         self.geometry = None
@@ -997,7 +1015,7 @@ class GeometryFile(object):
         """Convert the geometry file to the latest format.
 
         The conversion is done by reading all objects from the geometry file
-        and writing them back. Parts that could not be succesfully read will
+        and writing them back. Parts that could not be successfully read will
         be skipped.
         """
         self.reopen('r')

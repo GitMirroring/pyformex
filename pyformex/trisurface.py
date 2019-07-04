@@ -142,7 +142,7 @@ def stlConvert(stlname, outname=None, binary=False, options='-d'):
     outname: Path
         The name of the output file.
     status: int
-        The exit status (0 if succesfull) of the conversion program.
+        The exit status (0 if successful) of the conversion program.
     stdout: str
         The output of running the conversion program or a
         'file is already up to date' message.
@@ -174,13 +174,13 @@ def stlConvert(stlname, outname=None, binary=False, options='-d'):
         ftype = 'stlb'
 
     if ftype == 'off':
-        utils.hasExternal('admesh')
+        utils.External.has('admesh')
         cmd = "admesh %s --write-off '%s' '%s'" % (options, outname, stlname)
     elif ftype in ['stl', 'stla']:
-        utils.hasExternal('admesh')
+        utils.External.has('admesh')
         cmd = "admesh %s -a '%s' '%s'" % (options, outname, stlname)
     elif ftype == 'stlb':
-        utils.hasExternal('admesh')
+        utils.External.has('admesh')
         cmd = "admesh %s -b '%s' '%s'" % (options, outname, stlname)
     elif ftype == 'gts':
         cmd = "stl2gts < '%s' > '%s'" % (stlname, outname)
@@ -2642,7 +2642,7 @@ Quality: %s .. %s
         Mesh
             A tetrahedral Mesh (eltype='tet4') filling the input surface,
             provided the :func:`~plugins.tetgen.tetMesh` function finished
-            succesfully.
+            successfully.
 
         """
         from pyformex.plugins import tetgen

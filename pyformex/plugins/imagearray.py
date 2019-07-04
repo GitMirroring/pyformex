@@ -42,7 +42,7 @@ from pyformex.gui import QtGui, QImage
 
 QColor = QtGui.QColor
 
-if gui.bindings == 'pyside2':
+if pf.gui.bindings == 'pyside2':
     QImage.numBytes = QImage.byteCount
 
 ####################################################################
@@ -238,7 +238,7 @@ def qimage2numpy(image, resize=(0, 0), order='RGBA', flip=True, indexed=None):
                           QImage.Format_ARGB32,
                           QImage.Format_RGB32):
         buf = image.bits()
-        if gui.bindings == 'pyqt4':
+        if pf.gui.bindings == 'pyqt4':
             buf = buf.asstring(image.numBytes())
         ar = np.frombuffer(buf, dtype='ubyte', count=image.numBytes()).reshape(h, w, 4)
         idx = ['BGRA'.index(c) for c in order]
@@ -252,7 +252,7 @@ def qimage2numpy(image, resize=(0, 0), order='RGBA', flip=True, indexed=None):
         idx = ['BGRA'.index(c) for c in order]
         ct = ct[..., idx]
         buf = image.bits()
-        if gui.bindings == 'pyqt4':
+        if pf.gui.bindings == 'pyqt4':
             buf = buf.asstring(image.numBytes())
         ar = np.frombuffer(buf, dtype=np.uint8)
         if ar.size % h == 0:
@@ -456,7 +456,7 @@ def saveGreyImage(a, f, flip=True):
 
 
 
-if utils.checkModule('pydicom') or pf.sphinx:
+if utils.Module.has('pydicom') or pf.sphinx:
 
     class DicomStack(object):
         """
@@ -607,7 +607,7 @@ if utils.checkModule('pydicom') or pf.sphinx:
         def pixar(self, raw=False):
             """Return the DicomStack as an array
 
-            Returns all images in a single array. This is only succesful
+            Returns all images in a single array. This is only successful
             if all accepted images have the same size.
             """
             if raw:

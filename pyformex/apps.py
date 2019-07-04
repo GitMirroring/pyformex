@@ -21,10 +21,16 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-"""pyFormex apps initialization.
+"""pyFormex application loading.
 
-This module contains the functions to detect and load the pyFormex
-applications.
+This module contains the functions used to detect and load the pyFormex
+applications. pyFormex applications ('apps') are loaded as a Python
+module. They contain a dedicated function 'run' that is executed when
+the application is started. The application stays in memory, unless it
+is explicitely unloaded.
+
+This module contains functions to find, handle, list and (un)load
+applications and manage application directories.
 """
 
 import os, sys
@@ -40,7 +46,7 @@ from pyformex import Path
 #
 guessDir = lambda n, s: Path(s) if s else pf.cfg['%sdir' % n.lower()]
 
-# global variable used of tracing application load errors
+# global variable used for tracing application load errors
 _traceback = ''
 
 class AppDir(object):
@@ -199,23 +205,46 @@ def unload(appname):
         print("Module %s is not loaded" % name)
 
 
-def listLoaded():
-    return sorted([m for m in sys.modules if m.startswith('apps.')])
+def listLoaded(appsdir='appsdir'):
+    """List the currently loaded apps
+
+    Parameters
+    ----------
+    appsdir: str
+        The base name of a directory registered as an application
+        directory.
+
+    Returns
+    -------
+    list of str
+        A list with the currently loaded applications from the specified
+        application directory.
+
+    >>> listLoaded()
+    """
+    return sorted([m for m in sys.modules if m.startswith(f"{appsdir}.")])
 
 
 def detect(appdir):
     """Detect the apps present in the specified appdir.
 
-    Parameters:
+    Parameters
+    ----------
+    appdir: :term:`path_like`
+        Path to an appdir (i.e. a directory containing a file '__init__.py').
 
-    - `appdir`: path to an appdir (i.e. a directory containing a file
-      '__init__.py'
+    Returns
+    -------
+    list of str
+        A list with all the pyFormex apps in the specified appdir.
+        If a file '.apps.dir' exists in the appdir, the returned list is the
+        contents of that file. Otherwise the list contains all '.py' files
+        in the directory, without the '.py' extension and sorted.
 
-    Return a list with all the pyFormex apps in that appdir.
-
-    If a file '.apps.dir' exists in the appdir, the returned list is the
-    contents of that file. Otherwise the list contains all '.py' files
-    in the directory, without the '.py' extension and sorted.
+    Examples
+    --------
+    >>> detect(pf.cfg.appsdir)
+    ['FeEx', 'Hesperia', 'RunAll']
     """
     pf.debug("Detect apps in %s" % appdir, pf.DEBUG.APPS)
     # Detect, but do not load!!!!

@@ -61,7 +61,7 @@ def run():
     print("A sphere with radius = 1.0")
     # Increase the quality to better approximate the sphere
     quality = 4
-    if not utils.hasExternal('tetgen'):
+    if not utils.External.has('tetgen'):
         warning("Skipping the remainder because 'tetgen' is missing")
         return
 

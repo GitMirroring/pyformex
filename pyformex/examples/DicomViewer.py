@@ -38,7 +38,7 @@ _topics = ['image', 'field']
 _techniques = ['color', 'filename', 'dialog']
 
 from pyformex import utils
-utils.requireModule('pydicom')
+utils.Module.require('pydicom')
 from pyformex.gui.draw import *
 from pyformex.plugins.imagearray import DicomStack
 

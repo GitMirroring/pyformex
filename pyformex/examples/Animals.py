@@ -70,7 +70,7 @@ def run():
     smooth()
     from pyformex import utils
     #try:
-    #utils.requireModule('vtk')
+    #utils.Module.require('vtk')
     #except:
     #    return
     if not checkWorkdir():

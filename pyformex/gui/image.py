@@ -73,7 +73,7 @@ def initialize():
     global image_formats_qt, image_formats_qtr, image_formats_gl2ps, image_formats_fromeps, gl2ps, _producer, _gl2ps_types
 
     # Find interesting supporting software
-    utils.hasExternal('imagemagick')
+    utils.External.has('imagemagick')
     # Set some globals
     pf.debug("Loading Image Formats", pf.DEBUG.IMAGE)
     image_formats_qt = [f.toStr() for f in QtGui.QImageWriter.supportedImageFormats()]
@@ -81,7 +81,7 @@ def initialize():
     if pf.cfg['gui/imagesfromeps']:
         pf.image_formats_qt = []
 
-    if utils.hasModule('gl2ps'):
+    if utils.Module.has('gl2ps'):
 
         import gl2ps
 
@@ -92,7 +92,7 @@ def initialize():
             'tex': gl2ps.GL2PS_TEX,
             'pdf': gl2ps.GL2PS_PDF,
             }
-        if utils.checkVersion('gl2ps', '1.03') >= 0:
+        if utils.Module.check('gl2ps', '>=1.03'):
             _gl2ps_types.update({
                 'svg': gl2ps.GL2PS_SVG,
                 'pgf': gl2ps.GL2PS_PGF,

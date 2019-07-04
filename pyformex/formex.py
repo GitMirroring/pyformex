@@ -805,7 +805,7 @@ class Formex(Geometry):
         Returns
         -------
         TriSurface
-            A TriSurface if the conversion is succesful, else an error is raised.
+            A TriSurface if the conversion is successful, else an error is raised.
 
         Notes
         -----

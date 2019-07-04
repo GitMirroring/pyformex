@@ -128,7 +128,7 @@
 <span class="c1">##  along with this program.  If not, see http://www.gnu.org/licenses/.</span>
 <span class="c1">##</span>
 
-<span class="sd">&quot;&quot;&quot;Field data in pyFormex.</span>
+<span class="sd">&quot;&quot;&quot;Field data defined over a geometry.</span>
 
 <span class="sd">This module defines the Field class, which can be used to describe</span>
 <span class="sd">scalar and vectorial field data over a geometrical domain.</span>
@@ -173,39 +173,40 @@
 <span class="sd">    stored inside Geometry objects have some special features though,</span>
 <span class="sd">    like being exported to a PGF file together with the geometry.</span>
 
-<span class="sd">    A Field is defined by the following parameters:</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    geometry: :class:`Formex` | :class:`Mesh`</span>
+<span class="sd">        Describes the geometrical domain over which the field is defined.</span>
+<span class="sd">        Currently this has to be an instance of :class:`Formex` or</span>
+<span class="sd">        :class:`Mesh` (or a subclass thereof).</span>
+<span class="sd">    fldtype: str</span>
+<span class="sd">        The field type, one of the following predefined strings:</span>
 
-<span class="sd">    - `geometry`: Geometry instance: describes the geometrical domain</span>
-<span class="sd">      over which the field is defined. Currently this has to be a</span>
-<span class="sd">      :class:`Formex` or a :class:`Mesh`.</span>
+<span class="sd">        - &#39;node&#39;: the field data are specified at the nodes of the geometry;</span>
+<span class="sd">        - &#39;elemc&#39;: the field data are constant per element;</span>
+<span class="sd">        - &#39;elemn&#39;: the field data vary over the element and are specified at</span>
+<span class="sd">          the nodes of the elements;</span>
+<span class="sd">        - &#39;elemg&#39;: the field data are specified at a number of points of</span>
+<span class="sd">          the elements, from which they can be inter- or extrapolated;</span>
 
-<span class="sd">    - `fldtype`: string: one of the following predefined field types:</span>
+<span class="sd">        The actually available field types depend on the type of the</span>
+<span class="sd">        `geometry` object. :class:`Formex` type has only &#39;elemc&#39; and &#39;elemn&#39;.</span>
+<span class="sd">        `Mesh` currently has &#39;node&#39;, &#39;elemc&#39; and &#39;elemn&#39;.</span>
+<span class="sd">    data`: :term:`array_like`</span>
+<span class="sd">        An array with the field values defined at the specified</span>
+<span class="sd">        points. The required shape of the array depends on `fldtype`:</span>
 
-<span class="sd">      - &#39;node&#39;: the field data are specified at the nodes of the geometry;</span>
-<span class="sd">      - &#39;elemc&#39;: the field data are constant per element;</span>
-<span class="sd">      - &#39;elemn&#39;: the field data vary over the element and are specified at</span>
-<span class="sd">        the nodes of the elements;</span>
-<span class="sd">      - &#39;elemg&#39;: the field data are specified at a number of points of</span>
-<span class="sd">        the elements, from which they can be inter- or extrapolated;</span>
+<span class="sd">        - &#39;node&#39;:  ( nnodes, ) or ( nnodes, nval )</span>
+<span class="sd">        - &#39;elemc&#39;: ( nelems, ) or ( nelems, nval )</span>
+<span class="sd">        - &#39;elemn&#39;: ( nelems, nplex ) or  (nelems, nplex, nval )</span>
+<span class="sd">        - &#39;elemg&#39;: ( nelems, ngp ) or  (nelems, ngp, nval )</span>
+<span class="sd">    fldname: str, optional</span>
+<span class="sd">        The name used to identify the field. Fields stored in a Geometry</span>
+<span class="sd">        object can be retrieved using this name. See :func:`Geometry.getField`.</span>
+<span class="sd">        If no name is specified, an automatic name is generated.</span>
 
-<span class="sd">      The actually available field types depend on the type of the</span>
-<span class="sd">      `geometry` object. :class:`Formex` type has only &#39;elemc&#39; and &#39;elemn&#39;.</span>
-<span class="sd">      `Mesh` currently has &#39;node&#39;, &#39;elemc&#39; and &#39;elemn&#39;.</span>
-
-<span class="sd">    - `data`: an array with the field values defined at the specified</span>
-<span class="sd">      points. The required shape of the array depends on `fldtype`:</span>
-
-<span class="sd">      - &#39;node&#39;:  ( nnodes, ) or ( nnodes, nval )</span>
-<span class="sd">      - &#39;elemc&#39;: ( nelems, ) or ( nelems, nval )</span>
-<span class="sd">      - &#39;elemn&#39;: ( nelems, nplex ) or  (nelems, nplex, nval )</span>
-<span class="sd">      - &#39;elemg&#39;: ( nelems, ngp ) or  (nelems, ngp, nval )</span>
-
-<span class="sd">    - `fldname`: string: the name used to identify the field. Fields</span>
-<span class="sd">      stored in a Geometry object can be retrieved using this name. See</span>
-<span class="sd">      :func:`Geometry.getField`. If no name is specified, one is generated.</span>
-
-<span class="sd">    Example:</span>
-
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; from pyformex.formex import Formex</span>
 <span class="sd">    &gt;&gt;&gt; M = Formex(&#39;4:0123&#39;).replic(2).toMesh()</span>
 <span class="sd">    &gt;&gt;&gt; print(M.coords)</span>
@@ -295,9 +296,7 @@
     <span class="n">_autoname</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">autoName</span><span class="p">(</span><span class="s1">&#39;Field&#39;</span><span class="p">)</span>
 
     <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">geometry</span><span class="p">,</span> <span class="n">fldtype</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">fldname</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Initialize a Field.</span>
-
-<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="sd">&quot;&quot;&quot;Initialize a Field.&quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span>
             <span class="n">geometry</span><span class="p">,</span> <span class="s1">&#39;fieldtypes&#39;</span>
         <span class="p">)</span> <span class="ow">or</span> <span class="n">fldtype</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">geometry</span><span class="o">.</span><span class="n">fieldtypes</span><span class="p">:</span>
@@ -330,36 +329,47 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">data</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">scalar</span> <span class="o">=</span> <span class="n">scalar</span>
 
+
 <div class="viewcode-block" id="Field.comp"><a class="viewcode-back" href="../ref/field.html#field.Field.comp">[docs]</a>    <span class="k">def</span> <span class="nf">comp</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">i</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the data component i of a vectorial Field.</span>
 
-<span class="sd">        Parameters:</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        i: int:</span>
+<span class="sd">            Component index of a vectorial Field. If the Field is a</span>
+<span class="sd">            scalar one, any value will return the full scalar data.</span>
 
-<span class="sd">        - `i`: int: component number of a vectorial Field. If the Field is a</span>
-<span class="sd">          scalar one, any value will return the full scalar data.</span>
-
-<span class="sd">        Returns an array representing the scalar data over the</span>
-<span class="sd">        Geometry.</span>
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        array</span>
+<span class="sd">            An array with scalar data over the Geometry.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">scalar</span><span class="p">:</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">[:,</span> <span class="n">i</span><span class="p">]</span></div>
 
+
 <div class="viewcode-block" id="Field.convert"><a class="viewcode-back" href="../ref/field.html#field.Field.convert">[docs]</a>    <span class="k">def</span> <span class="nf">convert</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">totype</span><span class="p">,</span> <span class="n">toname</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Convert a Field to another type.</span>
 
-<span class="sd">        Parameters:</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        totype: str</span>
+<span class="sd">            The target field type. Can be any of the available</span>
+<span class="sd">            field types. See :class:`Field` class. If the target type is equal</span>
+<span class="sd">            to the source type, a copy of the original Field will result.</span>
+<span class="sd">            This may or may not be a shallow copy.</span>
 
-<span class="sd">        - `totype`: string: target field type. Can be any of the available</span>
-<span class="sd">          field types. See :class:`Field` class. If the target type is equal</span>
-<span class="sd">          to the source type, a copy of the original Field will result.</span>
-<span class="sd">          This may or may not be a shallow copy.</span>
+<span class="sd">        toname: str</span>
+<span class="sd">            The name of the target field. If not specified,</span>
+<span class="sd">            a autoname is generated.</span>
 
-<span class="sd">        - `toname`: string: the name of the target field. If not specified,</span>
-<span class="sd">          a autoname is generated.</span>
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Field</span>
+<span class="sd">            A Field of type `totype` with data converted from the input Field.</span>
 
-<span class="sd">        Returns a Field of type `totype`.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">data</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">if</span> <span class="n">totype</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">fldtype</span><span class="p">:</span>
@@ -426,7 +436,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jun 27, 2019.
+      Last updated on Jul 03, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
