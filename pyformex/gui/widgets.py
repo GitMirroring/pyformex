@@ -2988,8 +2988,9 @@ def selectFont():
     Returns None if the user clicked :guilabel:`CANCEL`.
     """
     font = pf.GUI.font()
+    # This if ok for pyside2! Don't kn ow for pyqt5
     ok, font = QtWidgets.QFontDialog.getFont(font, parent=None, title="", options=QtWidgets.QFontDialog.DontUseNativeDialog)
-    if pf.gui.bindings == "pyside":
+    if pf.gui.bindings in ['pyside', 'pyqt4']:
         ok, font = font, ok      # values were in other order
     if ok:
         return font

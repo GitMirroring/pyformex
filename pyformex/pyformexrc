@@ -112,7 +112,8 @@ ignore = ['NotoColorEmoji.ttf']
 
 [gui]
 bindings = 'any'   # allows any binding
-# other options are 'pyside' 'pyside2' or 'pyqt4' to force one
+# Available bindings (in order of preference)
+# 'pyside2', 'pyside', 'pyqt5', 'pyqt4'
 
 imagesfromeps = False
 fortune = False  # show a fortune cookie on startup
