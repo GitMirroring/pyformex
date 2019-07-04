@@ -339,7 +339,7 @@ def writeNodes(fn, coords, offset=0):
     coords = asarray(coords).reshape((-1, 3))
     with open(fn, 'w') as fil:
         fil.write("%d %d 0 0\n" % coords.shape)
-        writeIData(coords, fil, "%f ", ind=offset)
+        writeIData(fil, coords, fmt="%f ", ind=offset)
 
 
 def writeSmesh(fn, facets, coords=None, holes=None, regions=None):

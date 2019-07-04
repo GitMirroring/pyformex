@@ -128,7 +128,7 @@ class GeometryFile(object):
     # Always read/write in binary mode
 
     def __init__(self, filename, mode=None, compr=None, level=5,
-                 delete_temp=True, sep=' ', ifmt='', ffmt='', version=None):
+                 delete_temp=True, sep=' ', ifmt=None, ffmt=None, version=None):
         """Create the GeometryFile object."""
         filename = Path(filename)
         if version is None:
@@ -248,7 +248,7 @@ class GeometryFile(object):
         """
         if not self.writing:
             raise RuntimeError("File is not opened for writing")
-        filewrite.writeData(self.fil, data, sep, fmt=self.fmt)
+        filewrite.writeData(self.fil, data, sep=sep, fmt=self.fmt[data.dtype.kind])
         self.writeline('')  # Add a '\n'
 
 

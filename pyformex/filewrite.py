@@ -41,71 +41,120 @@ from pyformex.arraytools import checkArray
 from pyformex import utils
 
 
-# We can not use the accelerated functions
-from pyformex.lib.misc_e import tofile_int32, tofile_float32
-
-#
-# DEVS: Do not use Int and Float here, but np.int32 and np.float32
-#
-
-
-def writeData(fil, data, sep='', fmt=None, end=''):
+def writeData(fil, data, fmt=None, sep='', end='\n'):
     """Write an array of numerical data to an open file.
 
     Parameters
     ----------
+    fil: :term:`file_like`
+        An object supporting the write(bytes) method, like an file opened
+        in binary write mode.
+    data: :term:`array_like`
+        A numerical array of int or float type. For output, the array
+        will be reshaped to a 2D array, keeping the length of the last axis.
+    fmt: str, optional
+        A format string compatible with the array data type.
+        If not provided, the data are written using :func:`numpy.tofile`.
+        If provided, the data are written in text mode using
+        :func:`numpy.savetxt` with the specified `fmt`. The `sep` string
+        is inserted as delimiter between individual items and the `end`
+        string is inserted at the end of each row.
+        The format string should contain a valid format converter for a
+        a single data item. It may also contain the necessary spacing or
+        separator. Examples are '%5i ' for int data and '%f,' or '%10.3e'
+        for float data.
+    sep: str, optional
+        A string to be used as separator between single items.
+        If an empty string and no `fmt` is provided, the data are written
+        in binary mode. This is the default.
+        For any other string, the data are written in ascii mode with
+        the specified string inserted as separator between any two items.
+    end: str, optional
+        A string to be written at the end of the data block (if no `fmt`)
+        or at the end of each row (with `fmt`). The default value is a newline
+        character.
 
-    - `fil`: an open file object
-    - `data`: a numerical array of int or float type
-    - `sep`: a string to be used as separator in case no `fmt` is specified.
-      If an empty string, the data are written in binary mode. This is the
-      default. For any other string, the data are written in ascii mode with
-      the specified string inserted as separator between any two items, and a
-      newline appended at the end.
-      In both cases, the data are written using the `numpy.tofile`
-      function.
-    - `fmt`: a format string compatible with the array data type.
-      If specified, the `sep` argument is ignored and the data are written
-      according to the specified format. This uses the pyFormex functions
-      `misc.tofile_int32` or `misc.tofile_float32`, which have accelerated
-      versions in the pyFormex C library. This also means that the data arrays
-      will be forced to type `float32` or `int32` before writing.
-
-      The format string should contain a valid format converter for a
-      a single data item in both Python and C. They should also contain
-      the necessary spacing or separator. Examples are '%5i ' for int data
-      and '%f,' or '%10.3e' for float data. The array will be converted
-      to a 2D array, keeping the length of the last axis. Then all elements
-      will be written row by row using the specified format string, and the
-      `end` string will be added after each row.
-    - `end`: a string to be written at the end of the data block (if no `fmt`)
-      or at the end of each row (with `fmt`). The default
-      value is a newline character.
+    Examples
+    --------
+    >>> i = np.eye(3)
+    >>> f = Path('test_filewrite.out')
+    >>> with f.open('w') as fil:
+    ...     writeData(fil,i,sep=' ')
+    >>> f.size()
+    36
+    >>> print(f.read_text())
+    1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0
+    >>> with f.open('w') as fil:
+    ...     writeData(fil,i,fmt='%.4f',sep=' ')
+    >>> f.size()
+    64
+    >>> print(f.read_text())
+    1.0000 0.0000 0.0000
+    0.0000 1.0000 0.0000
+    0.0000 0.0000 1.0000
+    <BLANKLINE>
+    >>> f.remove()
     """
-    kind = data.dtype.kind
-    if isinstance(fmt, dict):
-        fmt = fmt.get(kind, None)
-    if not fmt or  '%' not in fmt:
+    if fmt is None:
         data.tofile(fil, sep)
     else:
         val = data.reshape(-1, data.shape[-1])
-        if kind == 'i':
-            tofile_int32(val.astype(np.int32), fil, fmt)
-        elif kind == 'f':
-            tofile_float32(val.astype(np.float32), fil, fmt)
-        else:
-            raise ValueError("Can not write data fo type %s" % data.dtype)
-    if end:
-        fil.write(end)
+        np.savetxt(fil, data, fmt=fmt, delimiter=sep, newline=end, header='',
+                   footer='', comments='# ', encoding=None)
 
 
-def writeIData(data, fil, fmt, ind=1):
+def writeIData(fil, data, fmt, ind=1, sep=' ', end='\n'):
     """Write an indexed array of numerical data to an open file.
 
-    ind = i: autoindex from i
-          array: use these indices
+    Parameters
+    ----------
+    fil: :term:`file_like`
+        An object supporting the write(bytes) method, like an file opened
+        in binary write mode.
+    data: :term:`array_like`
+        A numerical array of int or float type. For output, the array
+        will be reshaped to a 2D array, keeping the length of the last axis.
+    fmt: str
+        A format string compatible with the array data type.
+        The data are written in text mode using
+        :func:`numpy.savetxt` with the specified `fmt`. The `sep` string
+        is inserted as delimiter between individual items and the `end`
+        string is inserted at the end of each row.
+        The format string should contain a valid format converter for a
+        a single data item. It may also contain the necessary spacing or
+        separator. Examples are '%5i ' for int data and '%f,' or '%10.3e'
+        for float data.
+    ind: int or int :term:`array_like`
+        The row indices to write with the data. If an array, its length
+        should be equal to the numbe of rows in the (2D-reshaped) `data`
+        array. If a single int, it specifies the index for the first row,
+        and the value will be automatically incremented for the other rows.
+    sep: str, optional
+        A string to be used as separator between single items.
+        If an empty string and no `fmt` is provided, the data are written
+        in binary mode. This is the default.
+        For any other string, the data are written in ascii mode with
+        the specified string inserted as separator between any two items.
+    end: str, optional
+        A string to be written at the end of the data block (if no `fmt`)
+        or at the end of each row (with `fmt`). The default value is a newline
+        character.
+
+    Examples
+    --------
+    >>> i = np.eye(3)
+    >>> f = Path('test_filewrite.out')
+    >>> with f.open('w') as fil:
+    ...     writeIData(fil,i,fmt='%.4f',sep=' ')
+    >>> f.size()
+    72
+    >>> print(f.read_text())
+    1  1.0000 0.0000 0.0000
+    2  0.0000 1.0000 0.0000
+    3  0.0000 0.0000 1.0000
+    <BLANKLINE>
+    >>> f.remove()
     """
-    kind = data.dtype.kind
     val = data.reshape(-1, data.shape[-1])
     nrows = val.shape[0]
     if isinstance(ind, int):
@@ -114,14 +163,10 @@ def writeIData(data, fil, fmt, ind=1):
         ind = ind.reshape(-1)
         if ind.shape[0] != nrows:
             raise ValueError("Index should have same length as data")
-
-    if kind == 'i':
-        raise RuntimeError("This is not implemented yet")
-        misc.tofile_iint32(val.astype(np.int32), fil, fmt)
-    elif kind == 'f':
-        misc.tofile_ifloat32(ind.astype(np.int32), val.astype(np.float32), fil, fmt)
-    else:
-        raise ValueError("Can not write data fo type %s" % data.dtype)
+    # We need to write row by row
+    for i in range(nrows):
+        fil.write("%d  " % ind[i])
+        np.savetxt(fil, val[i].reshape(1,-1), fmt=fmt, delimiter=sep, newline=end)
 
 
 # Output of mesh file formats
@@ -198,9 +243,9 @@ def writeGTS(fn, coords, edges, faces):
 
     fil = open(fn, 'w')
     fil.write("%d %d %d\n" % (coords.shape[0], edges.shape[0], faces.shape[0]))
-    writeData(fil, coords, fmt='%f ')
-    writeData(fil, edges+1, fmt='%i ')
-    writeData(fil, faces+1, fmt='%i ')
+    writeData(fil, coords, fmt='%f', sep=' ')
+    writeData(fil, edges+1, fmt='%i', sep=' ')
+    writeData(fil, faces+1, fmt='%i', sep=' ')
     fil.write("#GTS file written by %s\n" % pf.Version())
     fil.close()
 
