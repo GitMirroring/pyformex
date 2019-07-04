@@ -106,16 +106,16 @@ if not bindings:
     raise ValueError("\n"+"*"*40+"\nThe pyFormex GUI requires Python bindings for the Qt libraries.\n These are available as PySide2, PySide, PyQt5 or PyQt4.\nI could not find neither of them, so I can not continue.\nInstall one of these bindings for Python3 (including its OpenGL component)\nand then retry."+"\n"+"*"*40)
 
 
-if bindings.startswith('pyside'):
+if bindings == 'pyside2':
     def QByteArrayToStr(self):
         """Convert a QByteArray to a Python3 str"""
         return str(self)[2:-1]
+elif bindings == 'pyside':
+    def QByteArrayToStr(self):
+        """Convert a QByteArray to a Python3 str"""
+        return str(self)
 else:
-    # UNTESTED!
-    def QByteArrayToStr(self):
-        """Convert a QByteArray to a Python3 str"""
-        return str(self)[2:-1]
-    # raise RuntimeError("Fatal error: currently only pyside/pyside2 bindings are supported, not pyqt4/pyqt5")
+    raise RuntimeError("Fatal error: currently only pyside2/pyside bindings are supported, not pyqt4/pyqt5")
 
 QtCore.QByteArray.toStr = QByteArrayToStr
 
