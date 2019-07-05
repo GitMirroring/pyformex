@@ -54,6 +54,10 @@ Glossary
     coords_like
         Either a Coords or data that can be used to initialize a Coords.
 
+    file_like
+        An object supporting the write(bytes) method, like a file opened
+        in binary write mode.
+
     index
         An object that can be used as an index in a numpy ndarray.
         This includes Python style slicing and numpy advanced indexing.

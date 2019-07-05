@@ -339,7 +339,8 @@ def doctest_module(module):
 
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
-        return doctest.testmod(mod, optionflags=doctest.NORMALIZE_WHITESPACE)
+        return doctest.testmod(mod, optionflags=doctest.NORMALIZE_WHITESPACE |
+                               doctest.ELLIPSIS)
 
 
 def migrateUserConfig():

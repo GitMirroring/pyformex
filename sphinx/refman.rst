@@ -201,7 +201,6 @@ path, these modules are in no way different from other pyFormex modules.
    ref/plugins.curve
    ref/plugins.datareader
    ref/plugins.dxf
-   ref/plugins.export
    ref/plugins.fe
    ref/plugins.fe_abq
    ref/plugins.fe_post

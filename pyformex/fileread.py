@@ -253,7 +253,7 @@ def read_stl_bin(fn):
     head = fil.read(80)
     if head[:5] == 'solid':
         raise ValueError("%s looks like an ASCII STL file!" % fn)
-    i = head.find('COLOR=')
+    i = head.find(b'COLOR=')
     if i >= 0 and i <= 70:
         print("HAS COLOR")
         color = np.fromstring(head[i + 6:i + 10], dtype=np.uint8, count=4)
