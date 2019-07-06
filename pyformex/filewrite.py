@@ -28,9 +28,8 @@ This module defines both the basic routines to write geometrical data
 to a file and the specialized exporters to write files in a number of
 well known standardized formats.
 
-The basic routines are very versatile as well as optimized (using the version
-in the pyFormex C-library) and allow to easily create new exporters for
-other formats.
+The basic routines are very versatile as well as optimizedand allow to
+easily create new exporters for other formats.
 """
 
 import sys
@@ -529,23 +528,25 @@ def write_stl_bin(fn, x, color=None):
     --------
     >>> f = Path('test_filewrite.stl')
     >>> M = Mesh(eltype='quad4').convert('tri3-u')
-    >>> writeSTL(f, M.toFormex().coords, binary=True)
+    >>> writeSTL(f, M.toFormex().coords, binary=True, color=[255,0,0,128])
         The ...
-    >>> from .fileread import read_stl_bin
-    >>> x, c = read_stl_bin(f)
-    Reading binary .STL test_filewrite.stl
-    Number of triangles: 2
-    Finished reading binary stl
+    >>> from .fileread import readSTL
+    >>> x, n, c = readSTL(f)
+    Reading binary STL file test_filewrite.stl
+    Triangles read: 2
     >>> print(x)
-    [[[ 0.  0.  1.]
-      [ 0.  0.  0.]
+    [[[ 0.  0.  0.]
       [ 1.  0.  0.]
       [ 1.  1.  0.]]
     <BLANKLINE>
-     [[ 0.  0.  1.]
-      [ 1.  1.  0.]
+     [[ 1.  1.  0.]
       [ 0.  1.  0.]
       [ 0.  0.  0.]]]
+    >>> print(n)
+    [[ 0.  0.  1.]
+     [ 0.  0.  1.]]
+    >>> print(c)
+    (1.0, 0.0, 0.0)
     >>> f.remove()
 
     """

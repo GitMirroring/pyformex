@@ -22,17 +22,14 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 
-"""Read geometry from file in a whole number of formats.
+"""Read geometry from files in a number of formats.
 
 This module defines basic routines to read geometrical data
 from a file and the specialized importers to read files in a number of
 well known standardized formats.
-
-The basic routines are very versatile as well as optimized (using the version
-in the pyFormex C-library) and allow to easily create new exporters for
-other formats.
 """
 
+import re
 import numpy as np
 
 import pyformex as pf
@@ -42,6 +39,455 @@ from pyformex.connectivity import Connectivity
 from pyformex.coords import Coords
 from pyformex.mesh import Mesh
 from pyformex import utils
+
+
+def readOFF(fn):
+    """Read a surface mesh from an OFF file.
+
+    Note
+    ----
+    All the faces in the file should have 3 vertices.
+
+    Parameters
+    ----------
+    fn: :term:`path_like`
+        The name of a file in OFF format, commonly having a suffix '.off'.
+        If the name ends with '.off.gz' or '.off.bz2', then the file will
+        transparently be uncompressed during reading.
+
+    Returns
+    -------
+    coords: float array (ncoords, 3)
+        The coordinates of all vertices.
+    elems: int array (nelems,3)
+        The element connectivity table.
+
+    Examples
+    --------
+    >>> from .filewrite import writeOFF
+    >>> f = Path('test_filewrite.off')
+    >>> M = Mesh(eltype='quad4').convert('tri3-u')
+    >>> writeOFF(f, M)
+    >>> coords, elems = readOFF(f)
+    Read OFF file test_filewrite.off
+    Read 4 nodes and 2 elems
+    >>> print(coords)
+    [[ 0.  0.  0.]
+     [ 1.  0.  0.]
+     [ 1.  1.  0.]
+     [ 0.  1.  0.]]
+    >>> print(elems)
+    [[0 1 2]
+     [2 3 0]]
+    """
+    print("Read OFF file %s" % fn)
+    with utils.File(fn, 'r') as fil:
+        head = fil.readline().strip()
+        if head != "OFF":
+            print("%s is not an OFF file!" % fn)
+            return None, None
+        nnodes, nelems, nedges = [int(i) for i in fil.readline().split()]
+        nodes = np.fromfile(file=fil, dtype=at.Float, count=3 * nnodes, sep=' ')
+        # elems have number of vertices + 3 vertex numbers
+        elems = np.fromfile(file=fil, dtype=np.int32, count=4 * nelems, sep=' ')
+    print("Read %d nodes and %d elems" % (nnodes, nelems))
+    return nodes.reshape((-1, 3)), elems.reshape((-1, 4))[:, 1:]
+
+
+def readGTS(fn):
+    """Read a surface mesh from a GTS file.
+
+    Parameters
+    ----------
+    fn: :term:`path_like`
+        The name of a file in GTS format, commonly having a suffix '.gts'.
+        If the name ends with '.gts.gz' or '.gts.bz2', then the file will
+        transparently be uncompressed during reading.
+
+    Returns
+    -------
+    coords: float array (ncoords, 3)
+        The coordinates of all vertices.
+    edges: int array (nedges,2)
+        The edges to nodes connectivity table.
+    faces: int array (nfaces,2)
+        The faces to edges connectivity table.
+
+    Examples
+    --------
+    >>> from .filewrite import writeGTS
+    >>> f = Path('test_filewrite.gts')
+    >>> M = Mesh(eltype='quad4').convert('tri3-u')
+    >>> writeGTS(f, M.toSurface())
+    >>> coords, edges, faces = readGTS(f)
+    Read GTS file test_filewrite.gts
+    Read 4 coords, 5 edges, 2 faces
+    >>> print(coords)
+    [[ 0.  0.  0.]
+     [ 1.  0.  0.]
+     [ 1.  1.  0.]
+     [ 0.  1.  0.]]
+    >>> print(edges)
+    [[0 1]
+     [1 2]
+     [2 0]
+     [2 3]
+     [3 0]]
+    >>> print(faces)
+    [[0 1 2]
+     [3 4 2]]
+    """
+    print("Read GTS file %s" % fn)
+    with utils.File(fn, 'r') as fil:
+        header = fil.readline().split()
+        ncoords, nedges, nfaces = [int(i) for i in header[:3]]
+        if len(header) >= 7 and header[6].endswith('Binary'):
+            raise RuntimeError(
+                "We can not read binary GTS format yet. See https://savannah.nongnu.org/bugs/index.php?38608. Maybe you should recompile the extra/gts commands."
+            )
+            sep = ''
+        else:
+            sep = ' '
+        coords = np.fromfile(
+            fil, dtype=at.Float, count=3 * ncoords, sep=sep
+        ).reshape(-1, 3)
+        edges = np.fromfile(
+            fil, dtype=np.int32, count=2 * nedges, sep=' '
+        ).reshape(-1, 2) - 1
+        faces = np.fromfile(
+            fil, dtype=np.int32, count=3 * nfaces, sep=' '
+        ).reshape(-1, 3) - 1
+    print("Read %d coords, %d edges, %d faces" % (ncoords, nedges, nfaces))
+    if coords.shape[0] != ncoords or \
+       edges.shape[0] != nedges or \
+       faces.shape[0] != nfaces:
+        print("Error while reading GTS file: the file is probably incorrect!")
+    return coords, edges, faces
+
+
+def readSTL(fn):
+    """Read a surface mesh from an STL file.
+
+    Parameters
+    ----------
+    fn: :term:`path_like`
+        The name of a file in STL format, commonly having a suffix '.stl'.
+        If the name ends with '.gz' or '.bz2', then the file will
+        transparently be uncompressed during reading.
+
+    Returns
+    -------
+    coords: float array (ncoords, 3)
+        The coordinates of all vertices.
+    edges: int array (nedges,2)
+        The edges to nodes connectivity table.
+    faces: int array (nfaces,2)
+        The faces to edges connectivity table.
+
+    Notes
+    -----
+    STL files come in ascii and binary formats. As there is no simple
+    way to detect the format, a binary read is tried first, and if
+    unsuccessful, the ascii read is tried next.
+
+    Examples
+    --------
+    >>> from .filewrite import writeSTL
+    >>> f = Path('test_filewrite.stl')
+    >>> M = Mesh(eltype='quad4').convert('tri3-u')
+    >>> writeSTL(f, M.toFormex().coords, binary=True, color=[255,0,0,128])
+    The ...
+    >>> coords, normals, color = readSTL(f)
+    Reading ...
+    >>> print(coords)
+    [[[ 0.  0.  0.]
+      [ 1.  0.  0.]
+      [ 1.  1.  0.]]
+    <BLANKLINE>
+     [[ 1.  1.  0.]
+      [ 0.  1.  0.]
+      [ 0.  0.  0.]]]
+    >>> print(normals)
+    [[ 0.  0.  1.]
+     [ 0.  0.  1.]]
+    >>> print(color)
+    (1.0, 0.0, 0.0)
+    >>> writeSTL(f, M.toFormex().coords, binary=False)
+    The ...
+    >>> coords, normals, color = readSTL(f)
+    Reading ascii STL file test_filewrite.stl
+    Triangles read: 2
+    >>> print(coords)
+    [[[ 0.  0.  0.]
+      [ 1.  0.  0.]
+      [ 1.  1.  0.]]
+    <BLANKLINE>
+     [[ 1.  1.  0.]
+      [ 0.  1.  0.]
+      [ 0.  0.  0.]]]
+    >>> print(normals)
+    [[ 0.  0.  1.]
+     [ 0.  0.  1.]]
+    """
+    with utils.File(fn, 'rb') as fil:
+        head = fil.read(5)
+        asc = head[:5] == b'solid'
+        fil.seek(0)
+        print(f"Reading {'ascii' if asc else 'binary'} STL file %s" % fn)
+        if asc:
+            coords, normals = read_stl_asc(fil)
+            color = None
+        else:
+            coords, normals, color = read_stl_bin(fil)
+    print(f"Triangles read: {coords.shape[0]}")
+    return coords, normals, color
+
+
+def read_stl_bin(fil):
+    """Read a binary STL file.
+
+    Note
+    ----
+    This is a low level routine for use in readSTL. It is not intended
+    to be used directly.
+
+    Parameters
+    ----------
+    fil: open file
+        File opened in binary read mode, holding binary STL data.
+
+    Returns
+    -------
+    coords: Coords (ntri,3,3)
+        A Coords with ntri triangles. Each triangle consists of 3 vertices.
+    normals: Coords (ntri,3)
+        A Coords with ntri vectors: the outer normals on the triangles.
+    color: None | float array (3,)
+        If the STL file header contained a color in Materialise (TM) format,
+        the RGB color components are returned as OpenGL color components.
+        The alpha value is currently not returned.
+    """
+
+    def addTriangle(i):
+        x[i] = np.fromfile(file=fil, dtype=at.Float, count=12).reshape(4, 3)
+        fil.read(2)
+
+    head = fil.read(80)
+    i = head.find(b'COLOR=')
+    if i >= 0 and i <= 70:
+        color = np.fromstring(head[i + 6:i + 10], dtype=np.uint8, count=4)
+    else:
+        color = None
+
+    ntri = np.fromfile(file=fil, dtype=at.Int, count=1)[0]
+    x = np.zeros((ntri, 4, 3), dtype=at.Float)
+    #nbytes = 12*4 + 2
+    [addTriangle(it) for it in range(ntri)]
+    normals = Coords(x[:,0])
+    coords = Coords(x[:,1:])
+    if color is not None:
+        from pyformex.opengl.colors import GLcolor
+        color = GLcolor(color[:3])
+    return coords, normals, color
+
+
+def read_stl_asc(fil):
+    """Read an ascii STL file.
+
+    Note
+    ----
+    This is a low level routine for use in readSTL. It is not intended
+    to be used directly.
+
+    Parameters
+    ----------
+    fil: open file
+        File opened in binary read mode, holding ascii STL data.
+
+    Returns
+    -------
+    coords: Coords (ntri,3,3)
+        A Coords with ntri triangles. Each triangle consists of 3 vertices.
+    normals: Coords (ntri,3)
+        A Coords with ntri vectors: the outer normals on the triangles.
+
+    """
+    # different line modes and the corresponding re's
+    solid, facet, outer, vertex, endloop, endfacet, endsolid = range(7)
+    re_solid = re.compile(b"\s*solid\s+.*")
+    re_facet = re.compile(b"\s*facet\s+normal\s+(?P<data>.*)")
+    re_outer = re.compile(b"\s*outer\s+loop\s*")
+    re_vertex = re.compile(b"\s*vertex\s+(?P<data>.*)")
+    re_endloop = re.compile(b"\s*endloop\s*")
+    re_endfacet = re.compile(b"\s*endfacet\s*")
+    re_endsolid = re.compile(b"\s*endsolid\s*")
+    re_expect = {
+        solid: re_solid,
+        facet: re_facet,
+        outer: re_outer,
+        vertex: re_vertex,
+        endloop: re_endloop,
+        endfacet: re_endfacet,
+        }
+
+    # place to store the results
+    normals = []
+    coords = []
+
+    def getdata(s):
+        """Get 3 floats from a string"""
+        data = [ float(i) for i in s.split() ]
+        if len(data) != 3:
+            raise ValueError("Expected 3 float values")
+        return data
+
+    mode = solid
+    facets = 0
+    ncoords = 0
+    count = 0
+    for line in fil:
+        count += 1
+        m = re_expect[mode].match(line)
+        if m is None:
+            if mode == facet and re_endsolid.match(line):
+                # We reached the end
+                break
+            else:
+                raise ValueError(f"Invalid input on line {count}:\n{line}")
+        if mode == vertex:
+            try:
+                data = getdata(m.group(1))
+            except:
+                raise ValueError("Data error in line {count}: \n{line}")
+            nverts += 1
+            coords.append(data)
+            if nverts == 3:
+                mode = endloop
+        elif mode == facet:
+            try:
+                data = getdata(m.group(1))
+            except:
+                raise ValueError("Data error in line {count}: \n{line}")
+            normals.append(data)
+            mode = outer
+        elif mode == outer:
+            nverts = 0
+            mode = vertex
+        elif mode == endloop:
+            mode = endfacet
+        elif mode == endfacet:
+            facets += 1
+            mode = facet
+        elif mode == solid:
+            if count != 1:
+                raise ValueError(f"'solid' found on line {count}")
+            mode = facet
+        else:
+            raise ValueError(f"Invalid input on line {count}")
+
+    coords = Coords(coords).reshape(-1,3,3)
+    normals = Coords(normals)
+    return coords, normals
+
+
+def read_stl_cvt(fn, intermediate=None):
+    """Read a surface from .stl file.
+
+    This is done by first coverting the .stl to .gts or .off format.
+    The name of the intermediate file may be specified. If not, it will be
+    generated by changing the extension of fn to '.gts' or '.off' depending
+    on the setting of the 'surface/stlread' config setting.
+
+    Return a coords,edges,faces or a coords,elems tuple, depending on the
+    intermediate format.
+    """
+    ofn, sta, out = stlConvert(fn, intermediate)
+    if sta:
+        pf.debug("Error during conversion of file '%s' to '%s'" % (fn, ofn))
+        pf.debug(out)
+        return ()
+
+    ftype, compr = ofn.ftype_compr()
+    if ftype == 'off':
+        return readOFF(ofn)
+    elif ftype == 'gts':
+        return readGTS(ofn)
+
+#
+# TODO: this should unzip compressed input files and zip compressed output
+#
+def stlConvert(stlname, outname=None, binary=False, options='-d'):
+    """Convert an .stl file to .off or .gts or binary .stl format.
+
+    Parameters
+    ----------
+    stlname: :term:`path_like`
+        Name of an existing .stl file (either ascii or binary).
+    outname: str or Path
+        Name or suffix of the output file. The suffix defines the format
+        and should be one of '.off', '.gts', '.stl', '.stla', or .stlb'.
+        If a suffix only is given (other than '.stl'), then the outname
+        will be constructed by changing the suffix of the input ``stlname``.
+        If not specified, the suffix of the configuration variable
+        'surface/stlread' is used.
+    binary: bool
+        Only used if the extension of ``outname`` is '.stl'. Defines whether
+        the output format is a binary or ascii STL format.
+    options: str
+
+    Returns
+    -------
+    outname: Path
+        The name of the output file.
+    status: int
+        The exit status (0 if successful) of the conversion program.
+    stdout: str
+        The output of running the conversion program or a
+        'file is already up to date' message.
+
+    Notes
+    -----
+    If the outname file exists and its mtime is more recent than the stlname,
+    the outname file is considered up to date and the conversion program will
+    not be run.
+
+    The conversion program will be choosen depending on the extension.
+    This uses the external commands 'admesh' or 'stl2gts'.
+
+    """
+    stlname = Path(stlname)
+    if outname is None:
+        outname = pf.cfg['surface/stlread']
+    outname = Path(outname)
+    if outname.suffix == '' and outname.name.startswith('.'):
+        # It is considered as a suffix only
+        outname = stlname.with_suffix(outname)
+        if outname.resolve() == stlname.resolve():
+            raise ValueError("stlname and outname resolve to the same file")
+    if outname.exists() and stlname.mtime() < outname.mtime():
+        return outname, 0, "File '%s' seems to be up to date" % outname
+
+    ftype = outname.ftype
+    if ftype == 'stl' and binary:
+        ftype = 'stlb'
+
+    if ftype == 'off':
+        utils.External.has('admesh')
+        cmd = "admesh %s --write-off '%s' '%s'" % (options, outname, stlname)
+    elif ftype in ['stl', 'stla']:
+        utils.External.has('admesh')
+        cmd = "admesh %s -a '%s' '%s'" % (options, outname, stlname)
+    elif ftype == 'stlb':
+        utils.External.has('admesh')
+        cmd = "admesh %s -b '%s' '%s'" % (options, outname, stlname)
+    elif ftype == 'gts':
+        cmd = "stl2gts < '%s' > '%s'" % (stlname, outname)
+    else:
+        return outname, 1, "Can not convert file '%s' to '%s'" % (stlname, outname)
+
+    P = utils.command(cmd, shell=True)
+    return outname, P.sta, P.out
+
 
 # Global variables used by some funnctions
 filename = None
@@ -172,105 +618,6 @@ def readInpFile(filename):
         except:
             print("Skipping part %s" % part['name'])
     return fem
-
-
-def read_off(fn):
-    """Read an OFF surface mesh.
-
-    The mesh should consist of only triangles!
-    Returns a nodes,elems tuple.
-    """
-    print("Reading .OFF %s" % fn)
-    with utils.File(fn, 'r') as fil:
-        head = fil.readline().strip()
-        if head != "OFF":
-            print("%s is not an OFF file!" % fn)
-            return None, None
-        nnodes, nelems, nedges = [int(i) for i in fil.readline().split()]
-        nodes = np.fromfile(file=fil, dtype=at.Float, count=3 * nnodes, sep=' ')
-        # elems have number of vertices + 3 vertex numbers
-        elems = np.fromfile(file=fil, dtype=np.int32, count=4 * nelems, sep=' ')
-    print("Read %d nodes and %d elems" % (nnodes, nelems))
-    return nodes.reshape((-1, 3)), elems.reshape((-1, 4))[:, 1:]
-
-
-def read_gts(fn):
-    """Read a GTS surface mesh.
-
-    Return a coords,edges,faces tuple.
-    """
-    print("Reading GTS file %s" % fn)
-    with utils.File(fn, 'r') as fil:
-        header = fil.readline().split()
-        ncoords, nedges, nfaces = [int(i) for i in header[:3]]
-        if len(header) >= 7 and header[6].endswith('Binary'):
-            raise RuntimeError(
-                "We can not read binary GTS format yet. See https://savannah.nongnu.org/bugs/index.php?38608. Maybe you should recompile the extra/gts commands."
-            )
-            sep = ''
-        else:
-            sep = ' '
-        coords = np.fromfile(
-            fil, dtype=at.Float, count=3 * ncoords, sep=sep
-        ).reshape(-1, 3)
-        edges = np.fromfile(
-            fil, dtype=np.int32, count=2 * nedges, sep=' '
-        ).reshape(-1, 2) - 1
-        faces = np.fromfile(
-            fil, dtype=np.int32, count=3 * nfaces, sep=' '
-        ).reshape(-1, 3) - 1
-    print("Read %d coords, %d edges, %d faces" % (ncoords, nedges, nfaces))
-    if coords.shape[0] != ncoords or \
-       edges.shape[0] != nedges or \
-       faces.shape[0] != nfaces:
-        print("Error while reading GTS file: the file is probably incorrect!")
-    return coords, edges, faces
-
-
-def read_stl_bin(fn):
-    """Read a binary stl.
-
-    Parameters
-    ----------
-    fn: str
-        Name of the file to read, holding binary STL data.
-
-    Returns
-    -------
-    Coords (ntri,4,3)
-        A Coords with ntri triangles. Each triangle consists of 4
-        items: the first one is the normal, the other three are the
-        coordinates of the vertices.
-
-    """
-
-    def addTriangle(i):
-        x[i] = np.fromfile(file=fil, dtype=at.Float, count=12).reshape(4, 3)
-        fil.read(2)
-
-    print("Reading binary .STL %s" % fn)
-    fil = open(fn, 'rb')
-    head = fil.read(80)
-    if head[:5] == 'solid':
-        raise ValueError("%s looks like an ASCII STL file!" % fn)
-    i = head.find(b'COLOR=')
-    if i >= 0 and i <= 70:
-        print("HAS COLOR")
-        color = np.fromstring(head[i + 6:i + 10], dtype=np.uint8, count=4)
-    else:
-        color = None
-
-    ntri = np.fromfile(file=fil, dtype=at.Int, count=1)[0]
-    print("Number of triangles: %s" % ntri)
-    x = np.zeros((ntri, 4, 3), dtype=at.Float)
-    #nbytes = 12*4 + 2
-    [addTriangle(it) for it in range(ntri)]
-    print("Finished reading binary stl")
-    x = Coords(x)
-    if color is not None:
-        from pyformex.opengl.colors import GLcolor
-        color = GLcolor(color[:3])
-    return x, color
 
 
 def read_gambit_neutral(fn, eltype='tri'):
