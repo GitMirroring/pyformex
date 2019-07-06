@@ -220,7 +220,6 @@ def listLoaded(appsdir='appsdir'):
         A list with the currently loaded applications from the specified
         application directory.
 
-    >>> listLoaded()
     """
     return sorted([m for m in sys.modules if m.startswith(f"{appsdir}.")])
 

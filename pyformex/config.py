@@ -180,7 +180,7 @@ class Config(Dict):
     ...     rng = list(range(_n))
     ...     ''')
     >>> C
-    Dict({'aa': 'bb', 'bb': 'bb', 'cc': Dict({'aa': 'aa', 'rng': [0, 1, 2]})})
+    Config({'aa': 'bb', 'bb': 'bb', 'cc': Dict({'aa': 'aa', 'rng': [0, 1, 2]})})
     >>> C['aa']
     'bb'
     >>> C['cc']
@@ -192,7 +192,7 @@ class Config(Dict):
 
     >>> D = Config(default=C)
     >>> D
-    Dict({})
+    Config({})
     >>> D['aa']       # Get from C
     'bb'
     >>> D['cc']       # Get from C
@@ -208,9 +208,9 @@ class Config(Dict):
     >>> D['dd'] = 'hoe'
     >>> D['cc/aa'] = 'ziedewel'
     >>> D
-    Dict({'aa': 'wel', 'dd': 'hoe', 'cc': Dict({'aa': 'ziedewel'})})
+    Config({'aa': 'wel', 'dd': 'hoe', 'cc': Dict({'aa': 'ziedewel'})})
     >>> C
-    Dict({'aa': 'bb', 'bb': 'bb', 'cc': Dict({'aa': 'aa', 'rng': [0, 1, 2]})})
+    Config({'aa': 'bb', 'bb': 'bb', 'cc': Dict({'aa': 'aa', 'rng': [0, 1, 2]})})
     >>> D['cc/aa']
     'ziedewel'
     >>> D['cc']
