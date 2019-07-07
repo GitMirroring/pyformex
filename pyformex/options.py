@@ -75,6 +75,14 @@ def createParser():
         help="Show program's version number and exit",
     )
     MO(
+        '-v',
+        "--verbose",
+        action='store',
+        type=int,
+        default=2,
+        help="Set the verbosity level (0..5)",
+    )
+    MO(
         "--gui",
         action="store_true",
         dest="gui",
@@ -401,9 +409,9 @@ def parseOptions(args):
     # Parse the arguments: set options; options.args contains remaining arguments
     pf.options = pf.parser.parse_args(args)
 
-    #print(pf.options)
-
     # Set debug level
+    if pf.options.verbose >= 5:
+        pf.options.debuglevel = -1
     if pf.options.debug and not pf.options.debuglevel:
         pf.options.debuglevel = pf.debugLevel(pf.options.debug.split(','))
 

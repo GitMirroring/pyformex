@@ -374,6 +374,12 @@ def debugt(s, level):
     debug(f"{time.time()}: {s}")
 
 
+def verbose(verbose, *args, **kargs):
+    """Print a message if the verbosity is high enough"""
+    if options.verbose >= verbose:
+        print(*args, **kargs)
+
+
 def run(args=[]):
     from pyformex import main
     main.run(args)
