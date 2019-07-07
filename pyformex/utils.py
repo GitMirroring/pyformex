@@ -1494,7 +1494,7 @@ class File(object):
         else:
             # Open a compressed file in write mode
             # - open a temporary file (to be compressed after closing)
-            self.tmpfile = TempFile(prefix='File-', delete=False)
+            self.tmpfile = TempFile(prefix='File-', mode=self.mode, delete=False)
             self.tmpname = self.tmpfile.name
             self.file = self.tmpfile.file
 
