@@ -71,6 +71,12 @@ def image2array(filename, mode=None, flip=True):
         when using images as fonts in :class:`FontTexture`, because the
         FontTexture engine itself takes account of the top-down image
         storage.
+
+    Examples
+    --------
+    >>> im = image2array(pf.cfg['datadir'] / 'butterfly.png')
+    >>> im.shape
+    (419, 420, 3)
     """
     im = PIL.Image.open(filename)
     if mode and im.mode != mode:

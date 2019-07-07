@@ -66,6 +66,7 @@ from pyformex.elements import Elems
 from pyformex.trisurface import TriSurface
 from pyformex.coordsys import CoordSys
 from pyformex.plugins.curve import PolyLine, BezierSpline
+from pyformex.plugins.saveload import savePZF, loadPZF
 from pyformex import simple
 
 
@@ -893,7 +894,7 @@ def writeGeomFile(filename, objects, sep=' ', mode='w', shortlines=False, **karg
     """Save geometric objects to a pyFormex Geometry File.
 
     A pyFormex Geometry File can store multiple geometrical objects in a
-    native format that can be efficiently read back into pyformex.
+    native format that can be efficiently read back into pyFormex.
     The format is portable over different pyFormex versions and
     even to other software.
 
@@ -911,9 +912,10 @@ def writeGeomFile(filename, objects, sep=' ', mode='w', shortlines=False, **karg
 
     Returns the number of objects written to the file.
     """
+    pf.debug("WriteGeomFile %s; sep='%s'; shortlines=%s; kargs=%s" % (
+        filename, sep, shortlines, kargs), pf.DEBUG.PGF)
     filename = Path(filename)
-    pf.debug("WriteGeomFile %s; sep='%s'; shortlines=%s; kargs=%s" % (filename, sep, shortlines, kargs), pf.DEBUG.PGF)
-    print("Writing PGF file '%s'" % filename.resolve())
+    pf.verbose(1, f"Write PGF file {filename.absolute()}")
     f = geomfile.GeometryFile(filename, mode, sep=sep, **kargs)
     # TODO: shis option could goto into GeometryFile
     if shortlines:
@@ -940,9 +942,10 @@ def readGeomFile(filename, count=-1):
     Else, default names will be provided.
     """
     filename = Path(filename)
-    print("Reading PGF file '%s'" % filename.resolve())
+    pf.verbose(1, f"Read PGF file {filename.absolute()}")
     f = geomfile.GeometryFile(filename, 'r')
     objects = f.read(count)
+    pf.verbose(2, f"Got {len(objects)} objects")
     return objects
 
 

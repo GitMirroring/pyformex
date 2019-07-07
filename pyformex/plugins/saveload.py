@@ -145,6 +145,7 @@ import numpy as np
 
 import pyformex as pf
 from pyformex import utils
+from pyformex.path import Path
 from pyformex.coords import Coords
 from pyformex.geometry import Geometry
 from pyformex.formex import Formex
@@ -354,7 +355,7 @@ def savePZF(filename, **kargs):
 
     Parameters
     ----------
-    filename: str
+    filename: :term:`path_like`
         Name of the file on which to save the objects. It is recommended
         to use an extension '.pzf'.
     kargs: keyword arguments
@@ -376,10 +377,12 @@ def savePZF(filename, **kargs):
     See also example SaveLoad.
 
     """
+    filename = Path(filename)
+    pf.verbose(1, f"Write PZF file {filename.absolute()}")
     save_dict = {}
     for k in kargs:
         if k.endswith('_') or '__' in k or k=='':
-            raise ValueError("Invalid keyword argument '%s' for savePZF" % k)
+            raise ValueError(f"Invalid keyword argument '{k}' for savePZF")
         if k.startswith('_'):
             if k == '_camera':
                 kargs[k] = Config(pf.canvas.camera.settings)
@@ -391,14 +394,15 @@ def savePZF(filename, **kargs):
             d = utils.prefixDict(o.pzf_dict(), '%s__%s__' % (k, clas))
             save_dict.update(d)
         else:
-            print("Object %s of type %s can not (yet) be written to PZF file: skipping." % (k, type(o)))
+            pf.verbose(2, f"Object {k} of type {type(o)} can not (yet) "
+                       f"be written to PZF file: skipping.")
 
     # Do not store camera if we store canvas
     if '_canvas' in kargs and '_camera' in kargs:
         del kargs['_camera']
-    print("Saving %s objects to PZF file %s" % (len(save_dict), filename))
-    print("Contents: %s" % sorted(save_dict.keys()))
-    save_dict['__FORMAT'] = "PZF %s (created by %s)\n" % (_pzf_version, pf.fullVersion())
+    pf.verbose(2, f"Saving {len(save_dict)} objects to PZF file")
+    pf.verbose(2, f"Contents: {sorted(save_dict.keys())}")
+    save_dict['__FORMAT'] = f"PZF {_pzf_version} (created by {pf.fullVersion()})\n"
     with zipfile.ZipFile(filename, 'w') as zip:
         save2zip(zip, save_dict)
 
@@ -474,12 +478,12 @@ def loadAttrib(obj, attrib):
     obj.attrib(**d)
 
 
-def loadPZF(fil):
+def loadPZF(filename):
     """Load pyFormex objects from a file in PGF format.
 
     Parameters
     ----------
-    fil: str
+    filename: :term:`path_like`
         Name of the file from which to load the objects.
         It is normally a file with extension '.pzf'.
 
@@ -520,14 +524,15 @@ def loadPZF(fil):
     See also example SaveLoad.
 
     """
-    print("Reading PZF file %s" % fil)
-    D = np.load(fil)
+    filename = Path(filename)
+    pf.verbose(1, f"Read PZF file {filename.absolute()}")
+    D = np.load(filename)
     d = split_PZF_keys(D)
     for k in d:
         O = None
         dk = d[k]
         clas = dk.pop('class')
-        print("Loading %s '%s'" % (clas, k))
+        pf.verbose(2, f"Loading {clas} '{k}'")
         fields = dk.pop('fields', None)
         attrib = dk.pop('attrib', None)
         if clas == 'Config':

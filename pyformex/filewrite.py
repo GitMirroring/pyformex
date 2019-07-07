@@ -43,6 +43,456 @@ from pyformex.arraytools import checkArray
 from pyformex import utils
 
 
+__all__ = [ 'writeOFF', 'writeOBJ', 'writePLY', 'writeGTS', 'writeSTL',
+            'writeData', 'writeIData' ]
+
+###############################
+## Output of mesh file formats
+
+def writeOFF(fn, mesh):
+    """Write a mesh of polygons to a file in OFF format.
+
+    Parameters
+    ----------
+    fn: :term:`path_like`
+        The output file name, commonly having a suffix '.off'.
+    mesh: Mesh
+        The Mesh to write to the file.
+
+    Notes
+    -----
+    See https://en.wikipedia.org/wiki/OFF_(file_format).
+
+    Examples
+    --------
+    >>> f = Path('test_filewrite.off')
+    >>> M = Mesh(eltype='quad4').convert('tri3-u')
+    >>> writeOFF(f, M)
+    >>> print(f.read_text())
+    OFF
+    4 2 0
+    0.0 0.0 0.0
+    1.0 0.0 0.0
+    1.0 1.0 0.0
+    0.0 1.0 0.0
+    3 0 1 2
+    3 2 3 0
+    <BLANKLINE>
+    >>> f.remove()
+    """
+    fn = Path(fn)
+    pf.verbose(1, f"Write OFF file {fn}")
+    coords = mesh.coords
+    elems = mesh.elems
+    with utils.File(fn,'wb') as fil:
+        fil.write(b"OFF\n")
+        fil.write(b"%d %d 0\n" % (coords.shape[0], elems.shape[0]))
+        writeData(fil, coords, fmt='%s', sep=' ')
+        nelems = np.full_like(elems[:, :1], elems.shape[1])
+        elemdata = np.column_stack([nelems, elems])
+        writeData(fil, elemdata, fmt='%i', sep=' ')
+    pf.verbose(2, f"File size: {fn.size()} bytes")
+
+
+def writeOBJ(fn, mesh, name=None):
+    """Write a mesh of polygons to a file in OBJ format.
+
+    Parameters
+    ----------
+    fn: :term:`path_like`
+        The output file name, commonly having a suffix '.obj'.
+    mesh: Mesh
+        The Mesh to write to the file.
+    name: str, optional
+        Name of the Mesh to be written into the file. If not provided None
+        and the Mesh has an .attrib.name, that name will be used.
+
+    Notes
+    -----
+    See https://en.wikipedia.org/wiki/OBJ_(file_format).
+
+    Examples
+    --------
+    >>> f = Path('test_filewrite.obj')
+    >>> M = Mesh(eltype='quad4').convert('tri3-u')
+    >>> writeOBJ(f, M, name='test')
+    >>> print(f.read_text())
+    # .obj file written by pyFormex 1.2.0-r1
+    o test
+    v 0.0 0.0 0.0
+    v 1.0 0.0 0.0
+    v 1.0 1.0 0.0
+    v 0.0 1.0 0.0
+    f 1 2 3
+    f 3 4 1
+    # End
+    <BLANKLINE>
+    >>> f.remove()
+    """
+    fn = Path(fn)
+    pf.verbose(1, f"Write OBJ file {fn.absolute()}")
+    coords = mesh.coords
+    elems = mesh.elems
+    if name is None and hasattr(mesh, 'attrib'):
+        name = mesh.attrib.name
+    with utils.File(fn,'w') as fil:
+        fil.write("# .obj file written by %s\n" % pf.Version())
+        if name is not None:
+            fil.write("o %s\n" % str(name))
+        for v in coords:
+            fil.write("v %s %s %s\n" % tuple(v))
+        # element code: p(oint), l(ine) or f(ace)
+        nplex = mesh.nplex()
+        code = {1: 'p', 2: 'l'}.get(nplex, 'f')
+        s = code+(' %s'*nplex)+'\n'
+        for e in elems+1:   # .obj format starts at 1
+            fil.write(s % tuple(e))
+        fil.write('# End\n')
+    pf.verbose(2, f"File size: {fn.size()} bytes")
+
+
+def writePLY(fn, mesh, comment=None, color_table=None, binary=False):
+    """Write a mesh to a file in PLY format.
+
+    Parameters
+    ----------
+    fn: :term:`path_like`
+        The output file name, commonly having a suffix '.ply'.
+    mesh: Mesh
+        The Mesh to write to the file.
+    comment: str, optional
+        An extra comment to add in the file header.
+
+    Notes
+    -----
+    See `<https://en.wikipedia.org/wiki/PLY_(file_format)>`_).
+
+    Examples
+    --------
+    >>> f = Path('test_filewrite.ply')
+    >>> M = Mesh(eltype='quad4').convert('tri3-u')
+    >>> writePLY(f, M, comment='This is a test')
+    >>> print(f.read_text())
+    ply
+    format ascii 1.0
+    comment .ply file written by pyFormex 1.2.0-r1
+    comment This is a test
+    element vertex 4
+    property float x
+    property float y
+    property float z
+    element face 2
+    property list uchar int vertex_indices
+    end_header
+    0.0 0.0 0.0
+    1.0 0.0 0.0
+    1.0 1.0 0.0
+    0.0 1.0 0.0
+    3 0 1 2
+    3 2 3 0
+    <BLANKLINE>
+    >>> f.remove()
+    """
+    fn = Path(fn)
+    pf.verbose(1, f"Write PLY file {fn.absolute()}")
+    binary = False    # currently only ascii
+    color_table = None   # broken anyway
+    coords = mesh.coords
+    elems = mesh.elems
+    with utils.File(fn,'w') as fil:
+        if binary:
+            fmt = 'binary_' + sys.byteorder + '_endian 1.0'
+        else:
+            fmt = 'ascii 1.0'
+
+        fil.write(f"""ply
+format {fmt}
+comment .ply file written by {pf.Version()}
+""")
+        if comment is not None:
+            fil.write("comment %s\n" % str(comment))
+        nplex = mesh.nplex()
+        el_type = {2: 'edge'}.get(nplex, 'face')
+        vcol_type = ecol_type = ''
+        if el_type == 'edge':
+            eprop_type = "property int vertex1\nproperty int vertex2"
+        else:
+            eprop_type = "property list uchar int vertex_indices"
+        if color_table is not None:
+            # color_table currently is a list of 2 elements. The first entry
+            # is a string that can assume 2 values 'v' or 'e', to indicate
+            # whether the color table represents nodal or element
+            # values. The second entry is an array of shape (ncoords,3) or
+            # (nelems,3) of interger RGB values between 0 and 255. If RGB
+            # values are passed as float between 0 and 1, they will be
+            # converted to RGB integers.
+            color_location, color_table = color_table
+            if not(np.issubclass_(color_table.dtype.type, np.integer)):
+                color_table = (255*color_table.clip(0., 1.)).astype(np.integer)
+            # float can be added but they are implemented yet
+            cprop_type = {}.get(color_table.dtype, 'uchar')
+            cprop_types = f"""\
+property {cprop_type} red
+property {cprop_type} green
+property {cprop_type} blue
+"""
+            if color_location == 'v':
+                vcol_type = cprop_types
+                coords = np.hstack([coords, color_table])
+            if color_location == 'e':
+                ecol_type = cprop_types
+                els = np.hstack([els, color_table])
+        fil.write(f"""\
+element vertex {mesh.ncoords()}
+property float x
+property float y
+property float z
+{vcol_type}element {el_type} {mesh.nelems()}
+{eprop_type}{ecol_type}
+end_header
+""")
+        writeData(fil, coords, fmt='%s', sep=' ')
+        nelems = np.full_like(elems[:, :1], mesh.elems.shape[1])
+        elemdata = np.column_stack([nelems, elems])
+        writeData(fil, elemdata, fmt='%i', sep=' ')
+    pf.verbose(2, f"File size: {fn.size()} bytes")
+
+
+# Output of surface file formats
+
+def writeGTS(fn, surf):
+    """Write a TriSurface to a file in GTS format.
+
+    Parameters
+    ----------
+    fn: :term:`path_like`
+        The output file name, commonly having a suffix '.gts'.
+    surf: TriSurface
+        The TriSurface to write to the file.
+
+    Examples
+    --------
+    >>> f = Path('test_filewrite.gts')
+    >>> M = Mesh(eltype='quad4').convert('tri3-u')
+    >>> writeGTS(f, M.toSurface())
+    >>> print(f.read_text())
+    4 5 2
+    0.000000 0.000000 0.000000
+    1.000000 0.000000 0.000000
+    1.000000 1.000000 0.000000
+    0.000000 1.000000 0.000000
+    1 2
+    2 3
+    3 1
+    3 4
+    4 1
+    1 2 3
+    4 5 3
+    #GTS file written by pyFormex 1.2.0-r1
+    <BLANKLINE>
+    >>> f.remove()
+    """
+    fn = Path(fn)
+    from .trisurface import TriSurface
+    if not isinstance(surf, TriSurface):
+        raise ValueError("Expected TriSurface as second argument'")
+    pf.verbose(1, f"Write GTS file {fn.absolute()}")
+    coords = surf.coords
+    edges = surf.getEdges()
+    faces = surf.getElemEdges()
+    with utils.File(fn,'wt') as fil:
+        fil.write(f"{coords.shape[0]} {edges.shape[0]} {faces.shape[0]}\n")
+        writeData(fil, coords, fmt='%f', sep=' ')
+        writeData(fil, edges+1, fmt='%i', sep=' ')
+        writeData(fil, faces+1, fmt='%i', sep=' ')
+        fil.write(f"#GTS file written by {pf.Version()}\n")
+    pf.verbose(2, f"File size: {fn.size()} bytes")
+
+
+def writeSTL(fn, x, n=None, binary=False, color=None):
+    """Write a collection of triangles to an STL file.
+
+    Parameters
+    ----------
+    fn: :term:`path_like`
+        The output file name, commonly having a suffix '.stl' or
+        '.stla' (for ascii output) or '.stlb' (for binary output).
+    x: Coords | Formex
+        A Coords or Formex with shape (ntriangles,3,3) holding the coordinates of
+        the vertices of the triangles to write to the file.
+    n: Coords, optional
+        A Coords with shape (ntriangles,3) holding the normal vectors to the
+        triangles. If not specified, they will be calculated.
+    binary: bool
+        If True, the output file format  will be a binary STL.
+        The default is an ascii STL.
+    color: (4,) int array
+        An int array with 4 values in the range 0..255. These are
+        the red, green, blue and alpha components of a single color for all
+        the triangles. It will be stored in the header of a binary
+        STL file.
+
+    Note
+    ----
+    The color can only be used with a binary STL format, and
+    is not recognized by all STL processing software.
+
+    Warning
+    -------
+    The STL format stores a loose collection of triangles and does
+    not include connectivity information between the triangles.
+    Therefore the use of this format for intermediate storage is
+    **strongly discouraged**, as many processing algorithms will need
+    to build the connectivity information over and again, which may
+    lead to different results depending on round-off errors.
+    The STL format should only be used as a **final export** to
+    e.g. visualisation methods or machining processes.
+
+    Examples
+    --------
+    >>> f = Path('test_filewrite.stl')
+    >>> M = Mesh(eltype='quad4').convert('tri3-u')
+    >>> writeSTL(f, M.toFormex())
+    >>> print(f.read_text())
+    solid  Created by pyFormex ...
+      facet normal 0.0 0.0 1.0
+        outer loop
+          vertex 0.0 0.0 0.0
+          vertex 1.0 0.0 0.0
+          vertex 1.0 1.0 0.0
+        endloop
+      endfacet
+      facet normal 0.0 0.0 1.0
+        outer loop
+          vertex 1.0 1.0 0.0
+          vertex 0.0 1.0 0.0
+          vertex 0.0 0.0 0.0
+        endloop
+      endfacet
+    endsolid
+    <BLANKLINE>
+    >>> f.remove()
+    """
+    fn = Path(fn)
+    if isinstance(x, Formex):
+        x = x.coords
+    if not x.shape[1:] == (3, 3):
+        raise ValueError("Expected an (ntri,3,3) array, got %s" % x.shape)
+
+    stltype = 'binary' if binary else 'ascii'
+    pf.verbose(1, f"Write {stltype} STL file {fn.absolute()}")
+    if n is None:
+        from pyformex import geomtools
+        a, n = geomtools.areaNormals(x)
+        ndegen = geomtools.degenerate(a, n).shape[0]
+        if ndegen > 0:
+            pf.verbose(2, f"The model contains {ndegen} degenerate triangles")
+    x = np.column_stack([n.reshape(-1, 1, 3), x])
+    x = checkArray(x, shape=(-1, 4, 3), kind='f')
+    pf.verbose(2, f"Writing {x.shape[0]} triangles")
+    mode = 'wb' if binary else 'w'
+    with utils.File(fn,mode) as fil:
+        if binary:
+            write_stl_bin(fil, x, color)
+        else:
+            write_stl_asc(fil, x)
+    pf.verbose(2, f"File size: {fn.size()} bytes")
+
+
+def write_stl_bin(fil, x, color=None):
+    """Write a binary stl.
+
+    Note
+    ----
+    This is a low level routine for use in writeSTL. It is not intended
+    to be used directly.
+
+    Parameters
+    ----------
+    fil: :term:`file_like`
+        The file to write the data to. It can be any object supporting
+        the write(bytes) method, like a file opened in binary write mode.
+    x: (ntri,4,3) float array
+        Array with 1 normal and 3 vertices and 1 normal per triangle.
+    color: (4,) int array, optional
+        Four color components in the range 0..255: red, green, blue and alpha.
+        If specified, these will be stored in the header and **may** be
+        recognized by some other software.
+
+
+    Examples
+    --------
+    >>> f = Path('test_filewrite.stl')
+    >>> M = Mesh(eltype='quad4').convert('tri3-u')
+    >>> writeSTL(f, M.toFormex().coords, binary=True, color=[255,0,0,128])
+    >>> from .fileread import readSTL
+    >>> x, n, c = readSTL(f)
+    >>> print(x)
+    [[[ 0.  0.  0.]
+      [ 1.  0.  0.]
+      [ 1.  1.  0.]]
+    <BLANKLINE>
+     [[ 1.  1.  0.]
+      [ 0.  1.  0.]
+      [ 0.  0.  0.]]]
+    >>> print(n)
+    [[ 0.  0.  1.]
+     [ 0.  0.  1.]]
+    >>> print(c)
+    (1.0, 0.0, 0.0)
+    >>> f.remove()
+
+    """
+    if color is not None:
+        color = checkArray(color, shape=(4,), kind='u', allow='i').astype(np.uint8)
+    def addTriangle(i):
+        x[i].tofile(fil)
+        fil.write(b'\x00\x00')
+
+    ver = pf.fullVersion().encode('latin1')
+    if len(ver) > 50:
+        ver = ver[:50]
+    if color is None:
+        color = b''
+    else:
+        color = b" COLOR=%c%c%c%c" % tuple(color)
+        pf.verbose(2, "Adding %s to the header" % color)
+
+    head = b"%-50s %-29s" % (ver, color)
+    fil.write(head)
+    ntri = x.shape[0]
+    np.array(ntri).astype(np.int32).tofile(fil)
+    x = x.astype(np.float32)
+    [addTriangle(i) for i in range(ntri)]
+
+
+def write_stl_asc(fil, x):
+    """Write a collection of triangles to an ascii .stl file.
+
+    Note
+    ----
+    This is a low level routine for use in writeSTL. It is not intended
+    to be used directly.
+
+    Parameters
+    ----------
+    fil: :term:`file_like`
+        The file to write the data to. It can be any object supporting
+        the write(bytes) method, like a file opened in binary write mode.
+    x: (ntri,4,3) float array
+        Array with 1 normal and 3 vertices and 1 normal per triangle.
+    """
+    fil.write("solid  Created by %s\n" % pf.fullVersion())
+    for e in x:
+        fil.write("  facet normal %s %s %s\n" % tuple(e[0]))
+        fil.write("    outer loop\n")
+        for p in e[1:]:
+            fil.write("      vertex %s %s %s\n" % tuple(p))
+        fil.write("    endloop\n")
+        fil.write("  endfacet\n")
+    fil.write("endsolid\n")
+
+
 def writeData(fil, data, fmt=None, sep='', end='\n'):
     """Write an array of numerical data to an open file.
 
@@ -170,440 +620,6 @@ def writeIData(fil, data, fmt, ind=1, sep=' ', end='\n'):
         fil.write("%d  " % ind[i])
         np.savetxt(fil, val[i].reshape(1,-1), fmt=fmt, delimiter=sep, newline=end)
 
-
-# Output of mesh file formats
-
-def writeOFF(fn, mesh):
-    """Write a mesh of polygons to a file in OFF format.
-
-    Parameters
-    ----------
-    fn: :term:`path_like`
-        The output file name, commonly having a suffix '.off'.
-    mesh: Mesh
-        The Mesh to write to the file.
-
-    Notes
-    -----
-    See https://en.wikipedia.org/wiki/OFF_(file_format).
-
-    Examples
-    --------
-    >>> f = Path('test_filewrite.off')
-    >>> M = Mesh(eltype='quad4').convert('tri3-u')
-    >>> writeOFF(f, M)
-    >>> print(f.read_text())
-    OFF
-    4 2 0
-    0.0 0.0 0.0
-    1.0 0.0 0.0
-    1.0 1.0 0.0
-    0.0 1.0 0.0
-    3 0 1 2
-    3 2 3 0
-    <BLANKLINE>
-    >>> f.remove()
-    """
-    coords = mesh.coords
-    elems = mesh.elems
-    with Path(fn).open('w') as fil:
-        fil.write("OFF\n")
-        fil.write("%d %d 0\n" % (coords.shape[0], elems.shape[0]))
-        writeData(fil, coords, fmt='%s', sep=' ')
-        nelems = np.full_like(elems[:, :1], elems.shape[1])
-        elemdata = np.column_stack([nelems, elems])
-        writeData(fil, elemdata, fmt='%i', sep=' ')
-
-
-def writeOBJ(fn, mesh, name=None):
-    """Write a mesh of polygons to a file in OBJ format.
-
-    Parameters
-    ----------
-    fn: :term:`path_like`
-        The output file name, commonly having a suffix '.obj'.
-    mesh: Mesh
-        The Mesh to write to the file.
-    name: str, optional
-        Name of the Mesh to be written into the file. If not provided None
-        and the Mesh has an .attrib.name, that name will be used.
-
-    Notes
-    -----
-    See https://en.wikipedia.org/wiki/OBJ_(file_format).
-
-    Examples
-    --------
-    >>> f = Path('test_filewrite.obj')
-    >>> M = Mesh(eltype='quad4').convert('tri3-u')
-    >>> writeOBJ(f, M, name='test')
-    >>> print(f.read_text())
-    # .obj file written by pyFormex 1.2.0-r1
-    o test
-    v 0.0 0.0 0.0
-    v 1.0 0.0 0.0
-    v 1.0 1.0 0.0
-    v 0.0 1.0 0.0
-    f 1 2 3
-    f 3 4 1
-    # End
-    <BLANKLINE>
-    >>> f.remove()
-    """
-    coords = mesh.coords
-    elems = mesh.elems
-    if name is None and hasattr(mesh, 'attrib'):
-        name = mesh.attrib.name
-    with Path(fn).open('w') as fil:
-        fil.write("# .obj file written by %s\n" % pf.Version())
-        if name is not None:
-            fil.write("o %s\n" % str(name))
-        for v in coords:
-            fil.write("v %s %s %s\n" % tuple(v))
-        # element code: p(oint), l(ine) or f(ace)
-        nplex = mesh.nplex()
-        code = {1: 'p', 2: 'l'}.get(nplex, 'f')
-        s = code+(' %s'*nplex)+'\n'
-        for e in elems+1:   # .obj format starts at 1
-            fil.write(s % tuple(e))
-        fil.write('# End\n')
-
-
-def writePLY(fn, mesh, comment=None, color_table=None, binary=False):
-    """Write a mesh to a file in PLY format.
-
-    Parameters
-    ----------
-    fn: :term:`path_like`
-        The output file name, commonly having a suffix '.ply'.
-    mesh: Mesh
-        The Mesh to write to the file.
-    comment: str, optional
-        An extra comment to add in the file header.
-
-    Notes
-    -----
-    See `<https://en.wikipedia.org/wiki/PLY_(file_format)>`_).
-
-    Examples
-    --------
-    >>> f = Path('test_filewrite.ply')
-    >>> M = Mesh(eltype='quad4').convert('tri3-u')
-    >>> writePLY(f, M, comment='This is a test')
-    >>> print(f.read_text())
-    ply
-    format ascii 1.0
-    comment .ply file written by pyFormex 1.2.0-r1
-    comment This is a test
-    element vertex 4
-    property float x
-    property float y
-    property float z
-    element face 2
-    property list uchar int vertex_indices
-    end_header
-    0.0 0.0 0.0
-    1.0 0.0 0.0
-    1.0 1.0 0.0
-    0.0 1.0 0.0
-    3 0 1 2
-    3 2 3 0
-    <BLANKLINE>
-    >>> f.remove()
-    """
-    binary = False    # currently only ascii
-    color_table = None   # broken anyway
-    coords = mesh.coords
-    elems = mesh.elems
-    with Path(fn).open('w') as fil:
-        if binary:
-            fmt = 'binary_' + sys.byteorder + '_endian 1.0'
-        else:
-            fmt = 'ascii 1.0'
-
-        fil.write(f"""ply
-format {fmt}
-comment .ply file written by {pf.Version()}
-""")
-        if comment is not None:
-            fil.write("comment %s\n" % str(comment))
-        nplex = mesh.nplex()
-        el_type = {2: 'edge'}.get(nplex, 'face')
-        vcol_type = ecol_type = ''
-        if el_type == 'edge':
-            eprop_type = "property int vertex1\nproperty int vertex2"
-        else:
-            eprop_type = "property list uchar int vertex_indices"
-        if color_table is not None:
-            # color_table currently is a list of 2 elements. The first entry
-            # is a string that can assume 2 values 'v' or 'e', to indicate
-            # whether the color table represents nodal or element
-            # values. The second entry is an array of shape (ncoords,3) or
-            # (nelems,3) of interger RGB values between 0 and 255. If RGB
-            # values are passed as float between 0 and 1, they will be
-            # converted to RGB integers.
-            color_location, color_table = color_table
-            if not(np.issubclass_(color_table.dtype.type, np.integer)):
-                color_table = (255*color_table.clip(0., 1.)).astype(np.integer)
-            # float can be added but they are implemented yet
-            cprop_type = {}.get(color_table.dtype, 'uchar')
-            cprop_types = f"""\
-property {cprop_type} red
-property {cprop_type} green
-property {cprop_type} blue
-"""
-            if color_location == 'v':
-                vcol_type = cprop_types
-                coords = np.hstack([coords, color_table])
-            if color_location == 'e':
-                ecol_type = cprop_types
-                els = np.hstack([els, color_table])
-        fil.write(f"""\
-element vertex {mesh.ncoords()}
-property float x
-property float y
-property float z
-{vcol_type}element {el_type} {mesh.nelems()}
-{eprop_type}{ecol_type}
-end_header
-""")
-        writeData(fil, coords, fmt='%s', sep=' ')
-        nelems = np.full_like(elems[:, :1], mesh.elems.shape[1])
-        elemdata = np.column_stack([nelems, elems])
-        writeData(fil, elemdata, fmt='%i', sep=' ')
-
-
-# Output of surface file formats
-
-def writeGTS(fn, surf):
-    """Write a TriSurface to a file in GTS format.
-
-    Parameters
-    ----------
-    fn: :term:`path_like`
-        The output file name, commonly having a suffix '.gts'.
-    surf: TriSurface
-        The TriSurface to write to the file.
-
-    Examples
-    --------
-    >>> f = Path('test_filewrite.gts')
-    >>> M = Mesh(eltype='quad4').convert('tri3-u')
-    >>> writeGTS(f, M.toSurface())
-    >>> print(f.read_text())
-    4 5 2
-    0.000000 0.000000 0.000000
-    1.000000 0.000000 0.000000
-    1.000000 1.000000 0.000000
-    0.000000 1.000000 0.000000
-    1 2
-    2 3
-    3 1
-    3 4
-    4 1
-    1 2 3
-    4 5 3
-    #GTS file written by pyFormex 1.2.0-r1
-    <BLANKLINE>
-    >>> f.remove()
-    """
-    from .trisurface import TriSurface
-    if not isinstance(surf, TriSurface):
-        raise ValueError("Expected TriSurface as second argument'")
-    coords = surf.coords
-    edges = surf.getEdges()
-    faces = surf.getElemEdges()
-    with Path(fn).open('w') as fil:
-        fil.write(f"{coords.shape[0]} {edges.shape[0]} {faces.shape[0]}\n")
-        writeData(fil, coords, fmt='%f', sep=' ')
-        writeData(fil, edges+1, fmt='%i', sep=' ')
-        writeData(fil, faces+1, fmt='%i', sep=' ')
-        fil.write(f"#GTS file written by {pf.Version()}\n")
-
-
-def writeSTL(f, x, n=None, binary=False, color=None):
-    """Write a collection of triangles to an STL file.
-
-    Parameters
-    ----------
-    fn: :term:`path_like`
-        The output file name, commonly having a suffix '.stl' or
-        '.stla' (for ascii output) or '.stlb' (for binary output).
-    x: Coords
-        A Coords with shape (ntriangles,3,3) holding the coordinates of
-        the vertices of the triangles to write to the file.
-    n: Coords, optional
-        A Coords with shape (ntriangles,3) holding the normal vectors to the
-        triangles. If not specified, they will be calculated.
-    binary: bool
-        If True, the output file format  will be a binary STL.
-        The default is an ascii STL.
-    color: (4,) int array
-        An int array with 4 values in the range 0..255. These are
-        the red, green, blue and alpha components of a single color for all
-        the triangles. It will be stored in the header of a binary
-        STL file.
-
-    Note
-    ----
-    The color can only be used with a binary STL format, and
-    is not recognized by all STL processing software.
-
-    Warning
-    -------
-    The STL format stores a loose collection of triangles and does
-    not include connectivity information between the triangles.
-    Therefore the use of this format for intermediate storage is
-    **strongly discouraged**, as many processing algorithms will need
-    to build the connectivity information over and again, which may
-    lead to different results depending on round-off errors.
-    The STL format should only be used as a **final export** to
-    e.g. visualisation methods or machining processes.
-
-    Examples
-    --------
-    >>> f = Path('test_filewrite.stl')
-    >>> M = Mesh(eltype='quad4').convert('tri3-u')
-    >>> writeSTL(f, M.toFormex().coords)
-        The ...
-    >>> print(f.read_text())
-    solid  Created by pyFormex ...
-      facet normal 0.0 0.0 1.0
-        outer loop
-          vertex 0.0 0.0 0.0
-          vertex 1.0 0.0 0.0
-          vertex 1.0 1.0 0.0
-        endloop
-      endfacet
-      facet normal 0.0 0.0 1.0
-        outer loop
-          vertex 1.0 1.0 0.0
-          vertex 0.0 1.0 0.0
-          vertex 0.0 0.0 0.0
-        endloop
-      endfacet
-    endsolid
-    <BLANKLINE>
-    >>> f.remove()
-    """
-    if not x.shape[1:] == (3, 3):
-        raise ValueError("Expected an (ntri,3,3) array, got %s" % x.shape)
-
-    if n is None:
-        from pyformex import geomtools
-        a, n = geomtools.areaNormals(x)
-        degen = geomtools.degenerate(a, n)
-        print("The model contains %d degenerate triangles" % degen.shape[0])
-        x = np.column_stack([n.reshape(-1, 1, 3), x])
-
-    f = Path(f)
-    x = checkArray(x, shape=(-1, 4, 3), kind='f')
-    if binary:
-        write_stl_bin(f, x, color)
-    else:
-        write_stl_asc(f, x)
-
-
-def write_stl_bin(fn, x, color=None):
-    """Write a binary stl.
-
-    Note
-    ----
-    This is a low level routine for use in writeSTL. It is not intended
-    to be used directly.
-
-    Parameters
-    ----------
-    fn: :term:`path_like`
-        The output file name, commonly having a suffix '.stl' or '.stlb'.
-    x: (ntri,4,3) float array
-        Array with 1 normal and 3 vertices and 1 normal per triangle.
-    color: (4,) int array, optional
-        Four color components in the range 0..255: red, green, blue and alpha.
-        If specified, these will be stored in the header and **may** be
-        recognized by some other software.
-
-
-    Examples
-    --------
-    >>> f = Path('test_filewrite.stl')
-    >>> M = Mesh(eltype='quad4').convert('tri3-u')
-    >>> writeSTL(f, M.toFormex().coords, binary=True, color=[255,0,0,128])
-        The ...
-    >>> from .fileread import readSTL
-    >>> x, n, c = readSTL(f)
-    Reading binary STL file test_filewrite.stl
-    Triangles read: 2
-    >>> print(x)
-    [[[ 0.  0.  0.]
-      [ 1.  0.  0.]
-      [ 1.  1.  0.]]
-    <BLANKLINE>
-     [[ 1.  1.  0.]
-      [ 0.  1.  0.]
-      [ 0.  0.  0.]]]
-    >>> print(n)
-    [[ 0.  0.  1.]
-     [ 0.  0.  1.]]
-    >>> print(c)
-    (1.0, 0.0, 0.0)
-    >>> f.remove()
-
-    """
-    if color is not None:
-        color = checkArray(color, shape=(4,), kind='u', allow='i').astype(np.uint8)
-    def addTriangle(i):
-        x[i].tofile(fil)
-        fil.write(b'\x00\x00')
-
-    print("Writing binary STL %s" % fn)
-    ver = pf.fullVersion().encode('latin1')
-    if len(ver) > 50:
-        ver = ver[:50]
-    if color is None:
-        color = b''
-    else:
-        color = b" COLOR=%c%c%c%c" % tuple(color)
-        print("Adding %s to the header" % color)
-
-    with fn.open('wb') as fil:
-        head = b"%-50s %-29s" % (ver, color)
-        fil.write(head)
-        ntri = x.shape[0]
-        print("Number of triangles: %s" % ntri)
-        np.array(ntri).astype(np.int32).tofile(fil)
-        x = x.astype(np.float32)
-        [addTriangle(i) for i in range(ntri)]
-    print("Finished writing binary STL, %s bytes" % fn.size())
-
-
-def write_stl_asc(fn, x):
-    """Write a collection of triangles to an ascii .stl file.
-
-    Note
-    ----
-    This is a low level routine for use in writeSTL. It is not intended
-    to be used directly.
-
-    Parameters
-    ----------
-    fn: :term:`path_like`
-        The output file name, commonly having a suffix '.stl' or '.stla'.
-    x: (ntri,4,3) float array
-        Array with 1 normal and 3 vertices and 1 normal per triangle.
-    """
-    print("Writing ascii STL %s" % fn)
-    with fn.open('w') as fil:
-        fil.write("solid  Created by %s\n" % pf.fullVersion())
-        for e in x:
-            fil.write("  facet normal %s %s %s\n" % tuple(e[0]))
-            fil.write("    outer loop\n")
-            for p in e[1:]:
-                fil.write("      vertex %s %s %s\n" % tuple(p))
-            fil.write("    endloop\n")
-            fil.write("  endfacet\n")
-        fil.write("endsolid\n")
-    print("Finished writing ascii STL, %s bytes" % fn.size())
 
 
 # End

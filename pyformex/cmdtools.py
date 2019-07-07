@@ -300,6 +300,8 @@ def run_doctest(modules):
         numpy.set_printoptions(precision=2, suppress=True, legacy='1.13')
     from pyformex import arraytools
     numpy.set_string_function(arraytools.array2str)
+    # set verbosity to 0
+    pf.options.verbose = 0
     if not modules:
         modules = ['all']
     for mod in modules:
@@ -307,6 +309,11 @@ def run_doctest(modules):
             todo = utils.moduleList(mod.replace('.', ''))
         else:
             todo = [mod]
+        for m in [ 'pyformexrc', ]:
+            if m in todo:
+                todo.remove(m)
+        #print(software.reportSoftware())
+        #print(todo)
         for m in todo:
             try:
                 result = doctest_module(m)
@@ -337,6 +344,7 @@ def doctest_module(module):
         module = 'pyformex.' + module
     mod = __import__(module, fromlist=[None])
 
+    pf.options.verbose = 0
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         return doctest.testmod(mod, optionflags=doctest.NORMALIZE_WHITESPACE |

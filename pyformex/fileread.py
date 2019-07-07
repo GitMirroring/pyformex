@@ -40,6 +40,7 @@ from pyformex.coords import Coords
 from pyformex.mesh import Mesh
 from pyformex import utils
 
+__all__ = [ 'readOFF', 'readGTS', 'readSTL' ]
 
 def readOFF(fn):
     """Read a surface mesh from an OFF file.
@@ -69,8 +70,6 @@ def readOFF(fn):
     >>> M = Mesh(eltype='quad4').convert('tri3-u')
     >>> writeOFF(f, M)
     >>> coords, elems = readOFF(f)
-    Read OFF file test_filewrite.off
-    Read 4 nodes and 2 elems
     >>> print(coords)
     [[ 0.  0.  0.]
      [ 1.  0.  0.]
@@ -80,17 +79,17 @@ def readOFF(fn):
     [[0 1 2]
      [2 3 0]]
     """
-    print("Read OFF file %s" % fn)
+    fn = Path(fn)
+    pf.verbose(1, f"Read OFF file {fn.absolute()}")
     with utils.File(fn, 'r') as fil:
         head = fil.readline().strip()
         if head != "OFF":
-            print("%s is not an OFF file!" % fn)
-            return None, None
+            raise ValueError(f"{fn} is not an OFF file!")
         nnodes, nelems, nedges = [int(i) for i in fil.readline().split()]
         nodes = np.fromfile(file=fil, dtype=at.Float, count=3 * nnodes, sep=' ')
         # elems have number of vertices + 3 vertex numbers
         elems = np.fromfile(file=fil, dtype=np.int32, count=4 * nelems, sep=' ')
-    print("Read %d nodes and %d elems" % (nnodes, nelems))
+    pf.verbose(2,f"Got {nnodes} nodes and {nelems} elems")
     return nodes.reshape((-1, 3)), elems.reshape((-1, 4))[:, 1:]
 
 
@@ -120,8 +119,6 @@ def readGTS(fn):
     >>> M = Mesh(eltype='quad4').convert('tri3-u')
     >>> writeGTS(f, M.toSurface())
     >>> coords, edges, faces = readGTS(f)
-    Read GTS file test_filewrite.gts
-    Read 4 coords, 5 edges, 2 faces
     >>> print(coords)
     [[ 0.  0.  0.]
      [ 1.  0.  0.]
@@ -137,7 +134,8 @@ def readGTS(fn):
     [[0 1 2]
      [3 4 2]]
     """
-    print("Read GTS file %s" % fn)
+    fn = Path(fn)
+    pf.verbose(1, f"Read GTS file {fn.absolute()}")
     with utils.File(fn, 'r') as fil:
         header = fil.readline().split()
         ncoords, nedges, nfaces = [int(i) for i in header[:3]]
@@ -157,11 +155,11 @@ def readGTS(fn):
         faces = np.fromfile(
             fil, dtype=np.int32, count=3 * nfaces, sep=' '
         ).reshape(-1, 3) - 1
-    print("Read %d coords, %d edges, %d faces" % (ncoords, nedges, nfaces))
+    pf.verbose(2, f"Got {ncoords} coords, {nedges} edges, {nfaces} faces")
     if coords.shape[0] != ncoords or \
        edges.shape[0] != nedges or \
        faces.shape[0] != nfaces:
-        print("Error while reading GTS file: the file is probably incorrect!")
+        pf.verbose(1,"Error reading GTS file! Result may be incomplete.")
     return coords, edges, faces
 
 
@@ -196,9 +194,7 @@ def readSTL(fn):
     >>> f = Path('test_filewrite.stl')
     >>> M = Mesh(eltype='quad4').convert('tri3-u')
     >>> writeSTL(f, M.toFormex().coords, binary=True, color=[255,0,0,128])
-    The ...
     >>> coords, normals, color = readSTL(f)
-    Reading ...
     >>> print(coords)
     [[[ 0.  0.  0.]
       [ 1.  0.  0.]
@@ -213,10 +209,7 @@ def readSTL(fn):
     >>> print(color)
     (1.0, 0.0, 0.0)
     >>> writeSTL(f, M.toFormex().coords, binary=False)
-    The ...
     >>> coords, normals, color = readSTL(f)
-    Reading ascii STL file test_filewrite.stl
-    Triangles read: 2
     >>> print(coords)
     [[[ 0.  0.  0.]
       [ 1.  0.  0.]
@@ -229,17 +222,19 @@ def readSTL(fn):
     [[ 0.  0.  1.]
      [ 0.  0.  1.]]
     """
+    fn = Path(fn)
+    pf.verbose(1, f"Read STL file {fn.absolute()}")
     with utils.File(fn, 'rb') as fil:
         head = fil.read(5)
         asc = head[:5] == b'solid'
         fil.seek(0)
-        print(f"Reading {'ascii' if asc else 'binary'} STL file %s" % fn)
+        pf.verbose(2, f"Reading {'ascii' if asc else 'binary'} STL file")
         if asc:
             coords, normals = read_stl_asc(fil)
             color = None
         else:
             coords, normals, color = read_stl_bin(fil)
-    print(f"Triangles read: {coords.shape[0]}")
+    pf.verbose(2, f"Got {coords.shape[0]} triangles")
     return coords, normals, color
 
 
@@ -534,9 +529,9 @@ def readMeshFile(fn):
 
     Returns a dict:
 
-    - `coords`: a Coords with all nodes
-    - `elems`: a list of Connectivities
-    - `esets`: a list of element sets
+    - 'coords': a Coords with all nodes
+    - 'elems': a list of Connectivities
+    - 'esets': a list of element sets
     """
     d = {}
     fil = open(fn, 'r')
