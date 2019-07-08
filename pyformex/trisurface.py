@@ -612,7 +612,7 @@ class TriSurface(Mesh):
         if ftype == 'pgf':
             Geometry.write(self, fname)
         elif ftype == 'gts':
-            filewrite.writeGTS(fname, self.coords, self.getEdges(), self.getElemEdges())
+            filewrite.writeGTS(fname, self)
             print("Wrote %s vertices, %s edges, %s faces" % self.shape())
         elif ftype in ['stl', 'stla', 'stlb', 'off', 'smesh', 'vtp', 'vtk']:
             if ftype in ['stl', 'stla']:
