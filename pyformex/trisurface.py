@@ -2328,6 +2328,110 @@ Quality: %s .. %s
             return S
 
 
+    def gts_set(self, surf, op, prop=[1,1,2,2], check=False, verbose=False):
+        """Perform a boolean operation with another surface.
+
+        Boolean operations between surfaces are a basic operation in
+        free surface modeling. Both surfaces should be closed orientable
+        non-intersecting manifolds. Use the :meth:`check` method to find out.
+
+        Following is a list of defined operations, where surface 1 relates to
+        `self` and surface 2 to the `surf` argument. For simplicity, the
+        operations are identified by a short string.
+
+        Basic operations:
+
+        'i' : the part of surface 1 inside surface 2
+        'o' : the part of surface 1 outside surface 2
+        '2i' : the part of surface 2 inside surface 1
+        '2o' : the part od surface 2 outside surface 1
+
+        These surface are manifolds, but may be closed or not.
+        From these basic parts, the following set operation can be constructed.
+        These are mathematical set operation on the volumes in side the
+        surfaces, and result in closed surfaces:
+
+        '+' : the union of surfaces 1 and 2
+        '*' : the intersection of surfaces 1 and 2
+        '-' : the difference of surface 1 minus surface 2
+        '2-' :  the difference of surface 2 minus surface 1
+        '^' : the symmetric difference of the surfaces (equal to '-' + '2-')
+
+        Parameters
+        ----------
+        surf: TriSurface
+            Another TriSurface that is a closed manifold surface.
+        op: str or list of str
+            The operation(s) to perform: one of the operations specified
+            above, or a list of such operations. A special value 'a' will
+            return the full list of 9 surfaces in the above order.
+        prop: list of int
+            A list of 4 integer values that will be set as props on the
+            four base surfaces, to facilitate identification of the parts
+            of the result(s). The default value will give prop values 1 or
+            2 depending on the original surface the parts belonged to.
+            Specifying None or an empty list will return surfaces without
+            props.
+        check: bool
+            If True, a check is done that the surfaces are not self-intersecting;
+            if one of them is, the set of self-intersecting faces is written
+            (as a GtsSurface) on standard output
+        verbose: bool
+             If True, print statistics about the surface.
+
+        Returns
+        -------
+        :class:`TriSurface` or list thereof
+            A single manifold surface, or a list of such surfaces, corresponding
+            to the specified oppetaion(s). The base operation may not be closed.
+            The set operations always are closed.
+
+        Note
+        ----
+        This method uses the external command 'gtsset' and will not run if
+        it is not installed (available from pyformex/extras).
+        """
+        from pyformex.plugins.pyformex_gts import gtsset
+        base = gtsset(self, surf, op='a', filt = '', ext='.gts',
+                      check=check, verbose=verbose)
+        if not base:
+            raise ValueError("Error computing the base surfaces.")
+        # Function to compute the requested surface(s)
+        if prop:
+            base['s1in2'].setProp(prop[0])
+            base['s1out2'].setProp(prop[1])
+            base['s2in1'].setProp(prop[2])
+            base['s2out1'].setProp(prop[3])
+        def getres(o):
+            if o == 'i':
+                return base['s1in2']
+            elif o == 'o':
+                return base['s1out2']
+            elif o == '2i':
+                return base['s2in1']
+            elif o == '2o':
+                return base['s2out1']
+            elif o == '+':
+                return base['s1out2'] + base['s2out1']
+            elif o == '*':
+                return base['s1in2'] + base['s2in1']
+            elif o == '-':
+                return base['s1out2'] + base['s2in1'].reverse()
+            elif o == '2-':
+                return base['s2out1'] + base['s1in2'].reverse()
+            elif o == '^':
+                return (base['s1out2'] + base['s2out1'] +
+                        (base['s1in2'] + base['s2in1']).reverse())
+
+        if op == 'a':
+            op = [ 'i', 'o', '2i', '2o', '+', '*', '-', '2-', '^' ]
+
+        if utils.isString(op):
+            return getres(op)
+        else:
+            return [ getres(o) for o in op ]
+
+
     def boolean(self, surf, op, check=False, verbose=False):
         """Perform a boolean operation with another surface.
 

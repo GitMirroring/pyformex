@@ -37,27 +37,22 @@ from pyformex.trisurface import fillBorder
 
 
 def drawResults(**res):
-    op = res['op'][0]
+    op = res['op'].split()[0]
     verbose = res['verbose']
-    split = res['split']
-    if op in '+-*':
-        # Compute result of boolen operation
-        R = F.boolean(G, op, verbose=verbose)
-        if split:
-            # Compute intersection curve
-            I = F.intersection(G, verbose=verbose)
-            # Partition the surface by the curve(s)
-            p = R.partitionByCurve(I)
-            R.setProp(p)
-    else:
+    scale = res['scale 2']
+    rot = res['rot 2']
+    trl = res['trl 2']
+    # Compute result of operation
+    G = F.scale(scale).rotate(rot, 0).trl(0, trl).setProp(1)
+
+    if op == 'I':
         R = F.intersection(G, verbose=verbose)
+    else:
+        R = F.gts_set(G, op, prop=[2,2,1,1], verbose=verbose)
     clear()
     draw(R)
 
-    if op in '+-*':
-        return
-
-    else:
+    if op == 'I':
         if ack('Create a surface inside the curve ?'):
             R = R.toMesh()
             e = R.elems.chained()
@@ -92,7 +87,8 @@ def run():
     smooth()
     view('iso')
     F = cylinder(L=8., D=2., nt=36, nl=20, diag='u').centered()
-    F = TriSurface(F).setProp(3).close(method='planar').fixNormals().fuse().compact()
+    F = TriSurface(F).close(method='planar').fixNormals().fuse().compact()
+    F = F.setProp(2)
     G = F.rotate(90., 0).trl(0, 1.).setProp(1)
     export({'F': F, 'G': G})
     draw([F, G])
@@ -100,20 +96,20 @@ def run():
     _items =\
         [_I('op', text='Operation', choices=[
             '+ (Union)',
-            '- (Difference)',
-            '* Intersection',
-            'Intersection Curve',
+            '* (Intersection)',
+            '- (Difference 1-2)',
+            '2- (Difference 2-1)',
+            '^ (Symmetric difference)',
+            'I (Intersection curve)',
             ]),
-          _I('split', False, text='Split along intersection'),
-          _I('verbose', False, text='Show stats'),
+         _I('verbose', False, text='Verbose'),
+         _I('scale 2', 1.0),
+         _I('rot 2', 90.),
+         _I('trl 2', 1.),
         ]
-    _enablers = [('op', '+ (Union)', 'split'),
-        ('op', '- (Difference)', 'split'),
-        ('op', '* Intersection', 'split'), ]
 
     dialog = Dialog(
         items=_items,
-        enablers=_enablers,
         actions=[('Close', close), ('Show', show)],
         default='Show')
 

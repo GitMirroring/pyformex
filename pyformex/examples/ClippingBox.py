@@ -46,24 +46,14 @@ def run():
     draw(S1,alpha=1)
     draw(S2)
 
-    # Create all the intersection parts
-    all_sets = gtsset(S1, S2, 'a', verbose=True)
+    # Create all the set operations
+    S = S1.gts_set(S2, 'a', prop=[1,1,6,6], verbose=True)
 
     # Collect everything in a nice dialog to present
-    result = OrderedDict()
-    result['s1 && s2'] = S1 + S2
-    result['s1'] = S1
-    result['s2'] = S2
-    if all_sets:
-        result.update(all_sets)
-        result['s1in2'].setProp(1)
-        result['s1out2'].setProp(1)
-        result['s2in1'].setProp(6)
-        result['s2out1'].setProp(6)
-        result['s1+2'] = result['s1out2'] + result['s2out1']
-        result['s1*2'] = result['s1in2'] + result['s2in1']
-        result['s1-2'] = result['s1out2'] + result['s2in1'].reverse()
-        result['s2-1'] = result['s2out1'] + result['s1in2'].reverse()
+    result = OrderedDict(zip(
+        ['s1 && s2', 's1', 's2', 's1 in s2', 's1 out s2', 's2 in s1',
+         's2 out s1', 's1 + s2', 's1 * s2', 's1 - s2', 's2 - s1', 'symdiff'],
+        [S1 + S2, S1, S2] + S))
 
     def show(item):
         key = item.value()
