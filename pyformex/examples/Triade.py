@@ -61,7 +61,7 @@ def run():
     pause()
 
     print('Set a cube as triade, left top')
-    cube = Formex(simple.Pattern['cube']).setProp([1, 2, 1, 2, 3, 3, 3, 3, 1, 2, 1, 2]).centered()
+    cube = simple.shape('cube').setProp([1, 2, 1, 2, 3, 3, 3, 3, 1, 2, 1, 2]).centered()
     setTriade(on=True, pos='lt', triade=cube)
     pause()
 

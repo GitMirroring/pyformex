@@ -150,7 +150,7 @@ def sectionize(F, segments, th=0.1, visual=True):
 def drawCircles(sections, ctr, diam):
     """Draw circles as approximation of Formices."""
     circle = simple.circle().rotate(-90, 1)
-    cross = Formex(simple.Pattern['plus']).rotate(-90, 1)
+    cross = simple.shape('plus').rotate(-90, 1)
     circles = []
     n = len(sections)
     for i in range(n):

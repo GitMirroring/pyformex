@@ -310,16 +310,26 @@ class Formex(Geometry):
             data = data.coords
         else:
             if isinstance(data, str):
-                d =  Formex._re_str_data.match(data).groupdict()
+                d = Formex._re_str_data.match(data).groupdict()
                 base, data = d['base'], d['data']
                 if base is None:
                     raise ValueError("Missing base in string data for Formex")
                 elif base == 'l':
+                    # The '/' must be handled differently in this case !!!
+                    # Remove the '/' characters, and remember their positions
+                    slashes = []
+                    while True:
+                        i = data.find('/')
+                        if i >= 0:
+                            slashes.append(i)
+                            data = data[:i] + data[i+1:]
+                        else:
+                            break
                     data = Coords.concatenate([origin(), pattern(data)])
                     data = stack([data[:-1], data[1:]], axis=1)
-                ## removed in 0.9.1
-                ## elif base == 'm':
-                ##     data = mpattern(data)
+                    if slashes:
+                        keep = at.complement(slashes,data.shape[0])
+                        data = data[keep]
                 else:
                     try:
                         nplex = int(base)

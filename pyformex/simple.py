@@ -58,14 +58,13 @@ def shape(name):
     """Return a Formex with one of the predefined named shapes.
 
     This is a convenience function returning a plex-2 Formex constructed
-    from one of the patterns defined in the simple.Pattern dictionary.
+    from one of the patterns defined in the Pattern dictionary.
     Currently, the following pattern names are defined:
     'line', 'angle', 'square', 'plus', 'cross', 'diamond', 'rtriangle', 'cube',
     'star', 'star3d'.
     See the Pattern example.
     """
     return Formex(Pattern[name])
-
 
 
 def randomPoints(n, bbox=[[0., 0., 0.], [1., 1., 1.]]):
@@ -199,7 +198,7 @@ def rectangle(nx=1, ny=1, b=None, h=None, bias=0., diag=None):
     The default b/h values are equal to nx/ny, resulting in a modular grid.
     The rectangle lies in the (x,y) plane, with one corner at [0,0,0].
     By default, the elements are quads. By setting diag='u','d' of 'x',
-    diagonals are added in /, resp. \ and both directions, to form triangles.
+    diagonals are added in /, resp. \\ and both directions, to form triangles.
     """
     if diag == 'x':
         base = Formex([[[0.0, 0.0, 0.0], [1.0, -1.0, 0.0], [1.0, 1.0, 0.0]]]).rosette(4, 90.).translate([-1.0, -1.0, 0.0]).scale(0.5)

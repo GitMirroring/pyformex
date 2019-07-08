@@ -23,7 +23,7 @@
 ##
 """Pattern
 
-This example shows the predefined geometries from simple.Pattern.
+This example shows the predefined geometries from simple.shape.
 """
 
 
@@ -45,9 +45,9 @@ def run():
     linewidth(3)
     FA = None
     setDrawOptions({'bbox': None})
-    for n, p in simple.Pattern.items():
-        print("%s = %s" % (n, p))
-        FB = draw(Formex(p), bbox=None, color='red')
+    for n in simple.Pattern:
+        print("%s = %s" % (n, simple.Pattern[n]))
+        FB = draw(simple.shape(n), bbox=None, color='red')
         if FA:
             undraw(FA)
         FA = FB

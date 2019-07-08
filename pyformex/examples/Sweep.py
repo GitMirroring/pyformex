@@ -33,12 +33,12 @@ _level = 'normal'
 _topics = ['geometry', 'curve', 'mesh']
 _techniques = ['sweep', 'spiral']
 
-from pyformex.gui.draw import *
-from pyformex.plugins import curve
+import re
 from collections import OrderedDict
 
+from pyformex.gui.draw import *
+from pyformex.plugins import curve
 from pyformex import simple
-import re
 
 linewidth(2)
 clear()
