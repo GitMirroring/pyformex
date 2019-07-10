@@ -28,10 +28,11 @@ The Mesh methods in this module are deprecated and will likely be removed in
 a future version of pyFormex. Their use is highly discouraged.
 """
 
+import numpy as np
 
 from pyformex.mesh import *
 from pyformex import utils
-
+from pyformex import arraytools
 utils.warn('The plugins.mesh_ext module is deprecated and will be removed in future. If you need any of its functionality, ask the developers to port it to some other module.')
 
 ##############################################################################
@@ -258,7 +259,7 @@ def nodalAveraging(self, val, iter=1, mask=None, includeself=False):
     # zoomAll()
     """
 
-    avgval = checkArray1D(val, kind='f', size=self.ncoords())
+    avgval = arraytools.checkArray1D(val, kind='f', size=self.ncoords())
     if iter==0:
         return avgval
     nadj = self.getEdges().adjacency(kind='n')
@@ -266,14 +267,15 @@ def nodalAveraging(self, val, iter=1, mask=None, includeself=False):
         nadj = concatenate([nadj, arange(alen(nadj)).reshape(-1, 1)], axis=1)
     inadj = nadj>=0  # False if == -1
     lnadj = inadj.sum(axis=1)  # nr of adjacent nodes
-    lnadj = lnadj.astype(Float)  # NEEDED!!!, otherwise it becomes float64 and fails if mask is not None !
-    #### Why would float64 fail and float32 not???
+    
+    lnadj = lnadj.astype(np.float32)  # NEEDED!!!, otherwise it becomes float64 and fails if mask is not None !  
+    
     if mask is None:
         for j in range(iter):
-            avgval = sum(avgval[nadj]*inadj, axis=1)/lnadj  # multiplying by inadj set to zero the values where nadj==-1
+            avgval = np.sum(avgval[nadj]*inadj, axis=1)/lnadj  # multiplying by inadj set to zero the values where nadj==-1
     else:
         for j in range(iter):
-            avgval[mask] = (sum(avgval[nadj]*inadj, axis=1)/lnadj)[mask]
+            avgval[mask] = (np.sum(avgval[nadj]*inadj, axis=1)/lnadj)[mask]
     return avgval
 
 
