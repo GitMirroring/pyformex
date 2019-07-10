@@ -253,7 +253,7 @@ class Model(FEModel):
             coords = Coords(coords)
             elems = [Connectivity(e) for e in elems]
             meshes = [ Mesh(coords,e) for e in elems ]
-        FEModel.__init__(self, meshes)
+        FEModel.__init__(self, meshes, fuse=fuse)
 
 
 
