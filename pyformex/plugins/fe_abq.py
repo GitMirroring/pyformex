@@ -1318,13 +1318,15 @@ def fmtOrientation(prop):
 def fmtSurface(prop):
     """Format the surface definitions.
 
-    Parameters:
+    Parameters
+    ----------
+    prop: a property record containing the key `surftype`.
 
-    - `prop`: a property record containing the key `surftype`.
+    Notes
+    -----
+    The following keys in the property record are recognized:
 
-    Recognized keys:
-
-    - set: string, list of strings or list of integers.
+    - set: string, list of strings or list of integers:
 
         - string : name of an existing set.
         - list of integers: list of elements/nodes of the surface.
@@ -1336,52 +1338,66 @@ def fmtSurface(prop):
         surface types  or an empty string for special cases that do not need
         a
 
-    - label (opt): string, or a list of strings storing the abaqus face or edge identifier
-        It is only required for surftype == 'ELEMENT'.
+    - label (opt): string, or a list of strings storing the abaqus face or
+      edge identifier. It is only required for surftype == 'ELEMENT'.
 
-    - options (opt): string that is added as is to the command line.
+    - options (opt): a string that is added as is to the command line.
 
-    Example::
+    Examples
+    --------
+    >>> PDB = PropertyDB()
+    >>> p = PDB.Prop(set='quad_set', name='quad_surface', surftype='element',
+    ...     label='SPOS')
+    >>> print(p)
+    >>> print(fmtSurface(p))
+    *SURFACE, NAME=QUAD_SURFACE, TYPE=ELEMENT
+    quad_set, SPOS
+    <BLANKLINE>
 
-      # This allow specifying a surface from an existing set of surface elements
-      P.Prop(set='quad_set'  ,name='quad_surface',surftype='element',label='SPOS')
+    Specifying a surface from already existing sets of brick elements
+    using different label identifiers per each set
 
-      # This allow specifying a surface from already existing sets of brick elements
-      # using different label identifiers per each set
+    >>> p = PDB.Prop(set=['hex_set1', 'hex_set2']  ,name='quad_surface',
+    ...    surftype='element',label=['S1','S2'])
+    >>> print(fmtSurface(p))
+    *SURFACE, NAME=QUAD_SURFACE, TYPE=ELEMENT
+    hex_set1, S1
+    hex_set2, S2
+    <BLANKLINE>
 
-      P.Prop(set=['hex_set1, 'hex_set2']  ,name='quad_surface',surftype='element',label=['S1','S2'])
-
-       #This allows to use different identifiers for the different elements in the surface
-       Prop(name='mysurf',set=[0,1,2,6],surftype='element',label=['S1','S2','S1','S3')
-
-       will get exported to Abaqus as::
-
-       *SURFACE, NAME=mysurf, TYPE=element
-        1, S1
-        2, S2,
-        3, S1
-        7, S3
+    Use different identifiers for the different elements in the surface
+    >>> p = PDB.Prop(name='mysurf', set=[0,1,2,6], surftype='element',
+    ... label=['S1','S2','S1','S3'])
+    >>> print(fmtSurface(p))
+    *SURFACE, NAME=MYSURF, TYPE=ELEMENT
+    1, S1
+    2, S2
+    3, S1
+    7, S3
+    <BLANKLINE>
     """
     out = ''
-    for p in prop:
-        cmd = "SURFACE, NAME=%s" % (p.name)
-        if p.surftype:
-            cmd += ", TYPE=%s" % (p.surftype)
-        out += fmtKeyword(cmd, options=p.options)
-        if isinstance(p.set, str):
-            p.set = asarray([p.set])  # handles single string for set name and convert to unicode
-        for i, e in enumerate(p.set):
-            if e.dtype.kind != 'S': # this is not the case with python3, should we keep it for compatibility with python2?
-                if e.dtype.kind != 'U': # added on 11Jul19 to make it working with python3
-                    e += 1 # can we just check if it is an integer? or an array of integers?
-            if 'label' not in p:
-                out += "%s\n" % e
-            elif isinstance(p.label, str):
-                out += "%s, %s\n" % (e, p.label)
-            elif isinstance(p.label, list):
-                out += "%s, %s\n" % (e, p.label[i])
-            else:
-                raise ValueError("Data type %s not allowed for key 'label' " % (type(p.label)))
+#    for p in prop:  # This was incorrect
+    p = prop
+    cmd = f"SURFACE, NAME={p.name}"
+    if p.surftype:
+        cmd += f", TYPE={p.surftype}"
+    out += fmtKeyword(cmd, options=p.options)
+    if isinstance(p.set, str):
+        p.set = [p.set]  # handles single string as set name
+    for i, e in enumerate(p.set):
+        if not isinstance(e,str):
+            # it is an array of element numbers ?
+            e += 1
+        if 'label' not in p:
+            out += f"{e}\n"
+        elif isinstance(p.label, str):
+            out += f"{e}, {p.label}\n"
+        elif isinstance(p.label, list):
+            out += f"{e}, {p.label[i]}\n"
+        else:
+            raise ValueError(f"Data type {type(p.label)} "
+                             f"not allowed for key 'label'")
     return out
 
 
@@ -1494,39 +1510,39 @@ def fmtContact(prop):
       master surface. They are strings with the name of defined orientations.
 
     Examples:
-      >>> PDB = PropertyDB()
-      >>> p1 = PDB.Prop(contact='pair',include=('s1','m1'),interaction='i1')
-      >>> print(fmtContact(p1))
-      *CONTACT PAIR, INTERACTION=I1
-      s1, m1
-      <BLANKLINE>
+    >>> PDB = PropertyDB()
+    >>> p1 = PDB.Prop(contact='pair',include=('s1','m1'),interaction='i1')
+    >>> print(fmtContact(p1))
+    *CONTACT PAIR, INTERACTION=I1
+    s1, m1
+    <BLANKLINE>
 
-      >>> p2 = PDB.Prop(contact='pair',include=[('s1','m1'),('s2','m2')],interaction='i1')
-      >>> print(fmtContact(p2))
-      *CONTACT PAIR, INTERACTION=I1
-      s1, m1
-      s2, m2
-      <BLANKLINE>
+    >>> p2 = PDB.Prop(contact='pair',include=[('s1','m1'),('s2','m2')],interaction='i1')
+    >>> print(fmtContact(p2))
+    *CONTACT PAIR, INTERACTION=I1
+    s1, m1
+    s2, m2
+    <BLANKLINE>
 
-      >>> g1 = PDB.Prop(contact='general',include=('s1','m1'),interaction='i1')
-      >>> print(fmtContact(g1))
-      *CONTACT
-      *CONTACT INCLUSIONS
-      s1, m1
-      *CONTACT PROPERTY ASSIGNMENT
-      s1, m1, i1
-      <BLANKLINE>
+    >>> g1 = PDB.Prop(contact='general',include=('s1','m1'),interaction='i1')
+    >>> print(fmtContact(g1))
+    *CONTACT
+    *CONTACT INCLUSIONS
+    s1, m1
+    *CONTACT PROPERTY ASSIGNMENT
+    s1, m1, i1
+    <BLANKLINE>
 
-      >>> g2 = PDB.Prop(contact='general',include=[('s1','m1'),('s2','m2')],interaction='i1')
-      >>> print(fmtContact(g2))
-      *CONTACT
-      *CONTACT INCLUSIONS
-      s1, m1
-      s2, m2
-      *CONTACT PROPERTY ASSIGNMENT
-      s1, m1, i1
-      s2, m2, i1
-      <BLANKLINE>
+    >>> g2 = PDB.Prop(contact='general',include=[('s1','m1'),('s2','m2')],interaction='i1')
+    >>> print(fmtContact(g2))
+    *CONTACT
+    *CONTACT INCLUSIONS
+    s1, m1
+    s2, m2
+    *CONTACT PROPERTY ASSIGNMENT
+    s1, m1, i1
+    s2, m2, i1
+    <BLANKLINE>
 
     """
     contact = prop.contact.upper()
