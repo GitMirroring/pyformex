@@ -1369,9 +1369,8 @@ def fmtSurface(prop):
             cmd += ", TYPE=%s" % (p.surftype)
         out += fmtKeyword(cmd, options=p.options)
         if isinstance(p.set, str):
-            p.set = asarray([p.set])  # handles single string for set name
+            p.set = asarray([p.set])  # handles single string for set name and convert to unicode
         for i, e in enumerate(p.set):
-            print (e, e.dtype, e.dtype.kind,'aaaaaaaaaaaaaaaaaaaaaaa')
             if e.dtype.kind != 'S': # this is not the case with python3, should we keep it for compatibility with python2?
                 if e.dtype.kind != 'U': # added on 11Jul19 to make it working with python3
                     e += 1 # can we just check if it is an integer? or an array of integers?
