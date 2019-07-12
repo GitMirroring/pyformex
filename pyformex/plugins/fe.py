@@ -240,20 +240,36 @@ def mergedModel(meshes, **kargs):
     return FEModel(meshes, **kargs)
 
 
-class Model(FEModel):
+def Model(coords, elems, prop=None, fuse=False, **kargs):
+    """Create an FEModel from a single Coords and multiple Elems.
 
-    def __init__(self, coords=None, elems=None, meshes=None, fuse=True):
-        utils.warn("depr_fe_Model")
-        if meshes is not None:
-            if coords is not None or elems is not None:
-                raise ValueError("You can not use nodes/elems together with meshes")
-        else:
-            if not isinstance(elems, list):
-                elems = [elems]
-            coords = Coords(coords)
-            elems = [Connectivity(e) for e in elems]
-            meshes = [ Mesh(coords,e) for e in elems ]
-        FEModel.__init__(self, meshes, fuse=fuse)
+    This is a convenience function to create an FEModel from a single
+    Coords block and a list of Elems, and avoid the fusing and renumbering
+    of the nodes.
+
+    Parameters
+    ----------
+    coords: Coords
+        A single block of nodes shared by all the meshes in the model.
+    elems: list of Elems
+        A list of element connectivity tables, that can have different
+        element types.
+    prop: list of prop
+        A list of prop arrays for the meshes. If props are specified,
+        they need to be given for all the meshes.
+    """
+    if 'meshes' in kargs:
+        raise ValueError("The use of the 'meshes' argument in fe.Model is forbidden. Use fe.FEModel instead.")
+
+    if not isinstance(elems, list):
+        elems = [elems]
+    if not isinstance(coords, Coords):
+        coords = Coords(coords)
+    elems = [Elems(e) for e in elems]
+    meshes = [Mesh(coords,e) for e in elems]
+    if prop and not None in prop:
+        meshes = [m.setProp(p) for p in prop]
+    return FEModel(meshes, fuse=fuse, **kargs)
 
 
 
