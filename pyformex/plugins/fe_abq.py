@@ -1377,7 +1377,7 @@ def fmtSurface(prop):
     <BLANKLINE>
     """
     out = ''
-#    for p in prop:  # This was incorrect
+#    for p in prop:  # This was incorrect. We will put it in the write()
     p = prop
     cmd = f"SURFACE, NAME={p.name}"
     if p.surftype:
@@ -2932,10 +2932,11 @@ Script: %s
             for prop in props:
                 fil.write(fmtEquation(prop))
 
-        prop = self.prop.getProp('', attr=['surftype'])
-        if prop:
+        props = self.prop.getProp('', attr=['surftype'])
+        if props:
             print("Writing surfaces")
-            fil.write(fmtSurface(prop))
+            for prop in props:
+                fil.write(fmtSurface(prop))
 
         prop = self.prop.getProp('', attr=['analyticalsurface'])
         if prop:
