@@ -1,7 +1,7 @@
 import numpy as np
 
 from pyformex import mesh
-from pyformex.elements import Elems, Quad4
+from pyformex.elements import Elems, Quad4, Tri3
 
 from pyformex import canvas
 
@@ -9,11 +9,12 @@ from pyformex.plugins.interaction_tools import Manipulator
 from OpenGL.arrays import vbo
 
 
-def average_by_connectivity(vertices, connectivity):
+def average_by_connectivity(vertices, connectivity, scale=True):
     """Create a average coordinates by connectivity
 
     :param vertices: vertices coordinates
     :param connectivity: vertices connectivity
+    :param scale: scale
     :return:
     """
 
@@ -21,7 +22,8 @@ def average_by_connectivity(vertices, connectivity):
     nr_connected = connected.sum(axis=-1)
 
     average = np.sum(vertices[connectivity] * connected[:, :, np.newaxis], axis=1)
-    average[nr_connected > 0] /= nr_connected[nr_connected > 0, np.newaxis]
+    if scale:
+        average[nr_connected > 0] /= nr_connected[nr_connected > 0, np.newaxis]
 
     return average
 
@@ -320,16 +322,67 @@ class CatmullClarkSubdivision(QuadSubdivision):
         return node_points + node_dsp
 
 
+class TriSubdivision(PrimalSubdivision):
+    """Triangle subdivision
+
+    Every face of the surface is subdivided into triangles.
+    """
+
+    @property
+    def faces(self):
+        """Set connectivity of subdivision
+
+        :return:
+        """
+
+        if self._faces is None:
+
+            node_offset = 0
+            edge_offset = node_offset + self.node_points.shape[0]
+
+            level = self.face_by_edges.shape[1]
+
+            faces = []
+            for i in range(level):
+                faces.append(
+                    np.ndarray(shape=(
+                        self.face_by_nodes.shape[0], 3), dtype=int))
+
+                faces[-1][:, 0] = self.face_by_edges[:, (i + 0) % level] + edge_offset
+                faces[-1][:, 1] = self.face_by_nodes[:, (i + 1) % level] + node_offset
+                faces[-1][:, 2] = self.face_by_edges[:, (i + 1) % level] + edge_offset
+
+            faces.append(
+                np.ndarray(shape=(
+                    self.face_by_nodes.shape[0], 3), dtype=int))
+
+            for i in range(3):
+                faces[-1][:, i] = self.face_by_edges[:, i] + edge_offset
+
+            faces = np.concatenate(faces, axis=0)
+
+            self._faces = Elems(faces, eltype=Tri3)
+
+        return self._faces
+
+    @property
+    def mesh(self):
+
+        return mesh.Mesh(self.coordinates, self.faces, eltype=Tri3)
+
+
 def main():
     """Main function for testing
     """
 
     # Template mesh for surface subdivision
-    template = mesh.Mesh(eltype='hex8').copy().getBorderMesh()
+    template = mesh.Mesh(eltype='quad4').getBorderMesh().extrude(4, 2, 360.).trl(0, 0.3).cylindrical([0, 2, 1])
+    template = template.cselect(1)
+    template = template.fuse()
 
     # Apply Catmull-Clark subdivision scheme
-    sub = CatmullClarkSubdivision(template.coords, template.elems).subdivide(
-        number_of_subdivisions=3)
+    sub = CatmullClarkSubdivision(template.coords, template.elems)
+    sub = sub.subdivide(number_of_subdivisions=3)
 
     if canvas is not None:
 
