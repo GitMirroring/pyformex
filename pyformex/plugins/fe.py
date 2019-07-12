@@ -35,6 +35,7 @@ from pyformex import arraytools as at
 from pyformex.coords import Coords
 from pyformex.connectivity import Connectivity
 from pyformex.mesh import Mesh, mergeMeshes
+from pyformex.elements import Elems
 
 
 ######################## Finite Element Model ##########################
@@ -265,7 +266,7 @@ def Model(coords, elems, prop=None, fuse=False, **kargs):
         elems = [elems]
     if not isinstance(coords, Coords):
         coords = Coords(coords)
-    elems = [Elems(e) for e in elems]
+    elems = [Elems(e, eltype=e.eltype) for e in elems]
     meshes = [Mesh(coords,e) for e in elems]
     if prop and not None in prop:
         meshes = [m.setProp(p) for p in prop]

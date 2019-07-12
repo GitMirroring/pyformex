@@ -2728,7 +2728,7 @@ class AbqData(object):
     def __init__(self, model, prop, nprop=None, eprop=None, steps=[],
                  res=[], out=[], initial=None, eofs=1, nofs=1, extra=''):
         """Create new AbqData."""
-        if not isinstance(model, (Model, FEModel)) or not isinstance(prop, PropertyDB):
+        if not isinstance(model, FEModel) or not isinstance(prop, PropertyDB):
             raise ValueError("Invalid arguments: expected Model/FEModel and PropertyDB, got %s and %s" % (type(model), type(prop)))
 
         self.model = model
