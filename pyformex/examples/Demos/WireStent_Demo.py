@@ -37,7 +37,7 @@ reference manual.
 
 # needed if we import this from another script
 from pyformex.formex import *
-
+pf.message = print
 class DoubleHelixStent(object):
     """Constructs a double helix wire stent.
 
@@ -84,9 +84,13 @@ class DoubleHelixStent(object):
         pf.message("Step 2: Copy the Formex nb times in the X(0)-direction\n               B = Formex(A.replic(nb,1.0),1)")
         draw(B, view='last')
         pause()
-        clear() 
-        base = Formex(B.bump1(2, [0., 0., dz], bump_z, 0), 1)
-        pf.message("Step 3: Create a bump in the Z(2)-direction\n               base = Formex(B.bump1(2,[0.,0.,dz],bump_z,0),1)")
+        clear()
+        
+        #~ base = Formex(B.bump1(2, [0., 0., dz], bump_z, 0), 1)
+        #~ pf.message("Step 3: Create a bump in the Z(2)-direction\n               base = Formex(B.bump1(2,[0.,0.,dz],bump_z,0),1)")
+        base = Formex(B.bump(2, [0., 0., dz], bump_z, 0), 1)
+        pf.message("Step 3: Create a bump in the Z(2)-direction\n               base = Formex(B.bump(2,[0.,0.,dz],bump_z,0),1)")
+        
         draw(base, view='last')
         pause()
         clear()
@@ -174,7 +178,7 @@ class DoubleHelixStent(object):
         return self.F
 
 
-if __name__ == "draw":
+if __name__ == "__draw__":
 
     wireframe()
     clear()

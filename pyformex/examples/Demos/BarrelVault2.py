@@ -80,16 +80,16 @@ draw(grid)
 # Scale the grid to the requested length and circumference of the barrel
 # The current height of the grid is 2*n
 # As the angle a is given in degrees, the circumference is
-circum = a*Deg*r
+circum = a*DEG*r
 scaled_grid = grid.scale([1., circum/(2*n), l/(2*m)])
 draw(scaled_grid)
 
 # Create barrel
 # The cylindrical transformation by default expects angles in degrees
-barrel = scaled_grid.cylindrical(scale=[1., (1./r)/Deg, 1.])
+barrel = scaled_grid.cylindrical(scale=[1., (1./r)/DEG, 1.])
 draw(barrel)
 print("Het aantal elementen is %s (plexitude %s)" % (barrel.nelems(), barrel.nplex()))
-print("De grootte van de coordinatenarray is %s" % str(barrel.shape()))
+print("De grootte van de coordinatenarray is %s" % str(barrel.shape))
 
 # Remark: if we did not want to show the scaled grid, the creation
 # of the barrel could be simplified by combining the last two transformations:
