@@ -2164,26 +2164,38 @@ def drawImage(image, w=0, h=0, x=-1, y=-1, color=colors.white, ontop=False):
     return R
 
 
-def drawField(fld, comp=0, scale='RAINBOW', symmetric_scale=False, cvalues=None, **kargs):
+def drawField(fld, comp=0, scale='RAINBOW', symmetric_scale=False,
+              cvalues=None, clageom=None, **kargs):
     """Draw intensity of a scalar field over a Mesh.
 
-    Parameters:
-
-    - `fld`: a Field, specifying some value over a Geometry.
-    - `comp`: int: if fld is a vectorial Field, specifies the component
-      that is to be drawn.
-    - `scale`: one of the color palettes defined in :mod:`colorscale`.
-      If an empty string is specified, the scale is not drawn.
-    - `symmetric_scale`: bool : if `True` the mid value of the color scale will
-      be set to the value corresponding to the middle value of the `fld` data range.
-      If `False` the mid value of the color scale will be set to 0.0 if the range
-      extends over negative and positive values.
-    - `cvalues`: None or list : specify the values between which to span the
-      color palette. If `None` the min , max and mid values are taken from
-      the field data. If `list` the values can be defined by the user as a list
-      of 2 values (min, max) or 3 values (min, mid, max).
-    - `**kargs`: any not-recognized keyword parameters are passed to the
-      draw function to draw the Geometry.
+    Parameters
+    ----------
+    fld: :class:`Field`
+        A Field, specifying some value over a Geometry.
+    comp: int, optional
+        Required if `fld` is a vectorial Field: specifies the component
+        that is to be drawn.
+    scale: str
+        One of the color palettes defined in :mod:`colorscale`.
+        If an empty string is specified, the scale is not drawn.
+    symmetric_scale: bool
+        If `True` the mid value of the color scale will be set to the value
+        corresponding to the middle value of the `fld` data range.
+        If `False` the mid value of the color scale will be set to 0.0
+        if the range extends over negative and positive values.
+    cvalues: list, optional
+        Specifies the min, max and mid values between which to span the
+        color palette. It can be a list of 2 values (min, max) or
+        3 values (min, mid, max).
+        If not provided, the values are taken from the field data.
+    clageom: list of int, optional
+        If provided, it is a list of four integers (x, y, w, h) specifying
+        the position and size (in pixels) of the colorscale. The default
+        size is a height of 200 (adjusted down if the canvas is not high
+        enough) and positioned near the lower left corner of the canvas.
+    **kargs:
+        Other keyword arguments are passed to the draw function to draw
+        the Geometry.
 
     Draws the Field's Geometry with the Field data converted to colors.
     A color legend is added to convert colors to values.
@@ -2227,7 +2239,13 @@ def drawField(fld, comp=0, scale='RAINBOW', symmetric_scale=False, cvalues=None,
     CS = ColorScale(scale, vmin, vmax, vmid, 1., 1.)
     cval = np.array([CS.color(v) for v in data.flat])
     cval = cval.reshape(data.shape+(3,))
-    CLA = ColorLegend(CS, 256, 20, 20, 30, 200, scale=multiplier)
+    if clageom:
+        CLAx, CLAy, CLAw, CLAh = clageom
+    else:
+        CLAh = min(200, pf.canvas.height()-30)
+        print(f"Scale height: {CLAh}")
+        CLAx = CLAy = CLAw = CLAh // 10
+    CLA = ColorLegend(CS, 256, CLAx, CLAy, CLAw, CLAh, scale=multiplier)
     drawActor(CLA)
     decorate(drawText("{} (1.e{})".format(fld.fldname, -multiplier), (20, 250), size=18, color='black'))
     if fld.fldtype == 'node':
