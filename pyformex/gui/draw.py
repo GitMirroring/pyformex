@@ -2243,7 +2243,6 @@ def drawField(fld, comp=0, scale='RAINBOW', symmetric_scale=False,
         CLAx, CLAy, CLAw, CLAh = clageom
     else:
         CLAh = min(200, pf.canvas.height()-30)
-        print(f"Scale height: {CLAh}")
         CLAx = CLAy = CLAw = CLAh // 10
     CLA = ColorLegend(CS, 256, CLAx, CLAy, CLAw, CLAh, scale=multiplier)
     drawActor(CLA)

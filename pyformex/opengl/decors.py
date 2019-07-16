@@ -41,10 +41,25 @@ import numpy as np
 
 
 class BboxActor(Actor):
-    """Draws a bounding bbox.
+    """Create a bounding box actor.
 
     A bounding box is a hexaeder in global axes. The hexaeder is
     drawn in wireframe mode with default color black.
+
+    Parameters
+    ----------
+    bbox: :term:`coords_like`
+        A Coords with two points: the minimal and maximal coordinates
+        of the bounding box to be drawn.
+    **kargs: keyword parameters
+        Keyword parameters like in the :func:`draw` funnction.
+        The `mode`, `lighting`, `opak` parameters are fixed and can not be
+        used.
+
+    Returns
+    -------
+    :class:`Actor`
+        An Actor representing a bounding box.
     """
     def __init__(self, bbox, **kargs):
         F = simple.cuboid(*bbox)
