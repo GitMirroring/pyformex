@@ -2184,7 +2184,10 @@ class Mesh(Geometry):
 
           self.select(self.hits(entities,level) > 0)
         """
-        hi = self.elems.insertLevel(level)[0]
+        if level == 0:
+            hi = self.elems
+        else:
+            hi = self.elems.insertLevel(level)[0]
         return hi.hits(nodes=entities)
 
 
