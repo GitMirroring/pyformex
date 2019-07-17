@@ -149,7 +149,6 @@ error_no_gts_bin = "I am missing the gts binary programs on your system.\nTheref
 error_no_gts_extra = "I am missing the gts binary programs on your system.\nTherefore, some surface operations will not be available or fail.\n\nOn Debian, you can install the missing programs with `apt-get install pyformex-extra`.\n"
 
 depr_adjacencyArrays = "adjacencyArrays is deprecated. Use Adjacency.frontWalk() instead."
-depr_fe_Model = "The use of fe.Model is deprecated. Use fe.FEModel instead. If you are using the 'meshes' parameter of Model, you can just use FEModel(meshes). If you are using the 'coords' and 'elems' parameters, you can use FEModel([Mesh(coords,e) for e in elems])"
 depr_mesh_getlowerentities_unique = "The use of the unique argument in getLowerEntities is deprecated. Use \n sel = self.elType().getEntities(level) \n lower = self.elems.insertLevel(sel)[1] "
 depr_pathextension = "patchextension is deprecated. Use border().extrude() instead."
 

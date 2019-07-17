@@ -562,7 +562,6 @@ def fmtMaterial(mat):
     6.5e-09
     <BLANKLINE>
 
-
     """
     materialswritten.append(mat.name)
     if set(mat.keys()) == {'name'}:
@@ -1348,7 +1347,6 @@ def fmtSurface(prop):
     >>> PDB = PropertyDB()
     >>> p = PDB.Prop(set='quad_set', name='quad_surface', surftype='element',
     ...     label='SPOS')
-    >>> print(p)
     >>> print(fmtSurface(p))
     *SURFACE, NAME=QUAD_SURFACE, TYPE=ELEMENT
     quad_set, SPOS
@@ -1377,30 +1375,29 @@ def fmtSurface(prop):
     <BLANKLINE>
     """
     out = ''
-#    for p in prop:  # This was incorrect
-    p = prop
-    cmd = f"SURFACE, NAME={p.name}"
-    if p.surftype:
-        cmd += f", TYPE={p.surftype}"
-    out += fmtKeyword(cmd, options=p.options)
-    if isinstance(p.set, str):
-        p.set = [p.set]  # handles single string as set name
-    for i, e in enumerate(p.set):
+    cmd = f"SURFACE, NAME={prop.name}"
+    if prop.surftype:
+        cmd += f", TYPE={prop.surftype}"
+    out += fmtKeyword(cmd, options=prop.options)
+    if isinstance(prop.set, str):
+        prop.set = [prop.set]  # handles single string as set name
+    for i, e in enumerate(prop.set):
         if not isinstance(e,str):
-            # it is an array of element numbers ?
+            # it is an array of element numbers
             e += 1
-        if 'label' not in p:
+        if 'label' not in prop:
             out += f"{e}\n"
-        elif isinstance(p.label, str):
-            out += f"{e}, {p.label}\n"
-        elif isinstance(p.label, list):
-            out += f"{e}, {p.label[i]}\n"
+        elif isinstance(prop.label, str):
+            out += f"{e}, {prop.label}\n"
+        elif isinstance(prop.label, list):
+            out += f"{e}, {prop.label[i]}\n"
         else:
-            raise ValueError(f"Data type {type(p.label)} "
+            raise ValueError(f"Data type {type(prop.label)} "
                              f"not allowed for key 'label'")
     return out
 
 
+# TODO: This should probably be merged with other rigid body commands
 def fmtAnalyticalSurface(prop):
     """Format the analytical surface rigid body.
 
@@ -1420,6 +1417,7 @@ def fmtAnalyticalSurface(prop):
     for p in prop:
         out += "*RIGID BODY, ANALYTICAL SURFACE = %s, REFNOD=%s\n" % (p.name, p.nodeset)
     return out
+
 
 # GDS: What should be in prop? Dictionary? Interaction? Before final change we should make sure that all the rest is working.
 def fmtSurfaceInteraction(prop):
@@ -1694,15 +1692,21 @@ def fmtConstraint(prop):
 def fmtInitialConditions(prop):
     """Format initial conditions
 
-    Required:
+   The following keys in the property record are required:
 
     - type
     - nodes
     - data
 
-    Example::
-
-      P.Prop(initialcondition='', nodes ='Nall', type = 'TEMPERATURE', data = 37.)
+    Examples
+    --------
+    >>> PDB = PropertyDB()
+    >>> p = PDB.Prop(initialcondition='', nodes ='Nall',
+    ...     type = 'TEMPERATURE', data = 37.)
+    >>> print(fmtInitialConditions([p]))
+    *Initial Conditions, type = TEMPERATURE
+    Nall,37.00
+    <BLANKLINE>
     """
 
     for p in prop:
@@ -1714,7 +1718,13 @@ def fmtInitialConditions(prop):
 def fmtEquation(prop):
     """Format multi-point constraint using an equation
 
-    Required:
+    Parameters
+    ----------
+    prop: a property record containing the key `equation`.
+
+    Notes
+    -----
+    The following keys in the property record are required:
 
     - equation: list of tuples (node,dof,coeff), where
 
@@ -1722,26 +1732,25 @@ def fmtEquation(prop):
       - dof: is the number of the degree of freedom (0 based)
       - coeff: is the coefficient for this variable in the equation
 
-    Example::
+    Examples
+    --------
+    >>> PDB = PropertyDB()
+    >>> eq1 = PDB.Prop(equation=[(9,1,1.),(32,2,-1.)])
+    >>> eq2 = PDB.Prop(equation=[('seta',0,1)])
 
-      >>> P = PropertyDB()
-      >>> eq1 = P.Prop(equation=[(9,1,1.),(32,2,-1.)])
-      >>> eq2 = P.Prop(equation=[('seta',0,1)])
+    The first equation forces the Z-displacement of node 32 to be equal
+    to the Y-displacement of node 9. The second forces the sum of the
+    X-displacement of all nodes in node set 'seta' to be equal to zero.
 
-      The first equation forces the Z-displacement of node 32 to be equal
-      to the Y-displacement of node 9. The second forces the sum of the
-      X-displacement of all nodes in node set 'seta' to be equal to zero.
-
-      >>> print(fmtEquation(eq1)+fmtEquation(eq2))
-      *EQUATION
-      2
-      10, 2, 1.0
-      33, 3, -1.0
-      *EQUATION
-      1
-      seta, 1, 1
-      <BLANKLINE>
-
+    >>> print(fmtEquation(eq1)+fmtEquation(eq2))
+    *EQUATION
+    2
+    10, 2, 1.0
+    33, 3, -1.0
+    *EQUATION
+    1
+    seta, 1, 1
+    <BLANKLINE>
     """
     nofs = 1
     data = [(len(prop.equation),)]
@@ -2728,7 +2737,7 @@ class AbqData(object):
     def __init__(self, model, prop, nprop=None, eprop=None, steps=[],
                  res=[], out=[], initial=None, eofs=1, nofs=1, extra=''):
         """Create new AbqData."""
-        if not isinstance(model, (Model, FEModel)) or not isinstance(prop, PropertyDB):
+        if not isinstance(model, FEModel) or not isinstance(prop, PropertyDB):
             raise ValueError("Invalid arguments: expected Model/FEModel and PropertyDB, got %s and %s" % (type(model), type(prop)))
 
         self.model = model
@@ -2874,9 +2883,11 @@ Script: %s
         ##     setname = esetName(p)
         ##     writeSet(fil,'ELSET',setname,p.set)
 
-        print("Writing distribution tables")
-        for p in self.prop.getProp('', attr=['distribution']):
-            writeDistribution(fil, p)
+        prop = self.prop.getProp('', attr=['distribution'])
+        if prop:
+            print("Writing distribution tables")
+            for p in prop:
+                writeDistribution(fil, p)
 
         print("Writing element sections")
         fil.write(fmtSectionHeading("SECTIONS"))
@@ -2926,16 +2937,17 @@ Script: %s
             print("Writing Connector Behavior")
             fil.write(fmtConnectorBehavior(prop))
 
-        props = self.prop.getProp('n', attr=['equation'])
-        if props:
+        prop = self.prop.getProp('n', attr=['equation'])
+        if prop:
             print("Writing constraint equations")
-            for prop in props:
-                fil.write(fmtEquation(prop))
+            for p in prop:
+                fil.write(fmtEquation(p))
 
         prop = self.prop.getProp('', attr=['surftype'])
         if prop:
             print("Writing surfaces")
-            fil.write(fmtSurface(prop))
+            for p in prop:
+                fil.write(fmtSurface(p))
 
         prop = self.prop.getProp('', attr=['analyticalsurface'])
         if prop:

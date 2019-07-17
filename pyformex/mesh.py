@@ -302,18 +302,18 @@ class Mesh(Geometry):
             except:
                 raise ValueError("No `elems` specified and the first argument can not be converted to a Mesh.")
 
-        try:
-            self.coords = Coords(coords)
-            if self.coords.ndim != 2:
-                raise ValueError("\nExpected 2D coordinate array, got %s" % self.coords.ndim)
-            self.elems = Connectivity(elems,eltype=eltype)
-            if self.elems.size > 0 and (
-                self.elems.max() >= self.coords.shape[0] or
-                self.elems.min() < 0):
-                raise ValueError("\nInvalid connectivity data: some node number(s) not in coords array (min=%s, max=%s, ncoords=%s)" % (self.elems.min(), self.elems.max(), self.coords.shape[0]))
-        except:
-            raise
+        if not isinstance(coords, Coords):
+            coords = Coords(coords)
+        if coords.ndim != 2:
+            raise ValueError("\nExpected 2D coordinate array, got %s" % coords.ndim)
+        elems = Connectivity(elems,eltype=eltype)
+        if elems.size > 0 and (
+            elems.max() >= coords.shape[0] or
+            elems.min() < 0):
+            raise ValueError("\nInvalid connectivity data: some node number(s) not in coords array (min=%s, max=%s, ncoords=%s)" % (elems.min(), elems.max(), coords.shape[0]))
 
+        self.coords = coords
+        self.elems = elems
         self.eltype = eltype  # This sanitizes the eltype
         self.setProp(prop)
 
@@ -2037,15 +2037,16 @@ class Mesh(Geometry):
         else:
             return ret
 
-
-    def _select(self, selected, compact=True):
+    # NB: It does not make sense putting compact=True here as default,
+    # since _select is normally used via select, which has compact=False
+    def _select(self, selected, compact=False):
         """Return a Mesh only holding the selected elements.
 
         This is the low level select method. The normal user interface
         is via the :meth:`select` method.
         """
         selected = checkArray1D(selected)
-        M = self.__class__(self.coords, self.elems[selected], eltype=self.elType())
+        M = self.__class__(self.coords, self.elems[selected])
         if self.prop is not None:
             M.setProp(self.prop[selected])
         if compact:
@@ -3047,9 +3048,8 @@ class Mesh(Geometry):
         nodes will be exluded from smoothing.
 
         """
-        if self.elType().ndim == 1:
-            if edg == True:
-                raise ValueError("Cannot use edg=True with a line mesh")
+        if self.elType().ndim == 1 and edg == True:
+            raise ValueError("Cannot use edg=True with a line mesh")
 
         if iterations < 1:
             return self
@@ -3140,6 +3140,33 @@ class Mesh(Geometry):
         This is a class method, and should be invoked as follows::
 
           Mesh.concatenate([mesh0,mesh1,mesh2])
+
+        Examples
+        --------
+        >>> M0 = Mesh(eltype='quad4')
+        >>> M1 = M0.trl(0,1.)
+        >>> M = Mesh.concatenate([M0,M1])
+        >>> print(M.coords)
+        [[ 0.  0.  0.]
+         [ 0.  1.  0.]
+         [ 1.  0.  0.]
+         [ 1.  1.  0.]
+         [ 2.  0.  0.]
+         [ 2.  1.  0.]]
+        >>> print(M.elems)
+        [[0 2 3 1]
+         [2 4 5 3]]
+
+        Concatenate Meshes using the same Coords block
+
+        >>> M0 = Mesh(M.coords, M.elems[:1])
+        >>> M1 = Mesh(M.coords, M.elems[1:])
+        >>> M2 = Mesh.concatenate([M0,M1])
+        >>> id(M.coords) == id(M2.coords)
+        False
+        >>> M2 = Mesh.concatenate([M0,M1], fuse=False)
+        >>> id(M.coords) == id(M2.coords)
+        True
         """
         def _force_prop(m):
             if m.prop is None:
@@ -3607,9 +3634,32 @@ def mergeMeshes(meshes, fuse=True, **kargs):
         A list of Elems instances corresponding to those of the input Meshes,
         but with numbers referring to the new (single) coords array.
 
+    Notes
+    -----
+    This method cleverly detects if the input Meshes use the same
+    coords block, and will not concatenate and fuse these. The fuse parameter
+    still might change the single coords. If you want to make sure that the
+    coords remains unaltered, either fuse the Meshes in advance, or use the
+    fuse=False argument. See Examples in :meth:`Mesh.concatenate`.
+
     """
-    coords = [m.coords for m in meshes]
+    # First check if Meshes are using same coords block
+    ids = [id(m.coords) for m in meshes]
+    uniq, ind = np.unique(ids,return_index=True)
     elems = [m.elems for m in meshes]
+    if len(uniq) == 1:
+        # A single coords block is used: the elems use same node numbers
+        coords = meshes[0].coords
+        if fuse:
+            # fuse the single coords block
+            coords, index = coords.fuse(**kargs)
+            return coords, [Elems(index[e], eltype=e.eltype) for e in elems]
+        else:
+            # Return coords, elems as is
+            return coords, elems
+
+    # general case: the elems use different node numbers
+    coords = [m.coords for m in meshes]
     coords, index = mergeNodes(coords, fuse, **kargs)
     return coords, [Elems(i[e], eltype=e.eltype) for i, e in zip(index, elems)]
 
