@@ -2561,9 +2561,9 @@ def renderMode(mode, light=None):
     pf.canvas.setRenderMode(mode, light)
     pf.canvas.update()
     toolbar.updateViewportButtons(pf.canvas)
-    #toolbar.updateNormalsButton()
-    #toolbar.updateTransparencyButton()
-    #toolbar.updateLightButton()
+    toolbar.updateNormalsButton()
+    toolbar.updateTransparencyButton()
+    toolbar.updateLightButton()
     pf.GUI.processEvents()
 
 

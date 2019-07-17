@@ -281,7 +281,7 @@ def addLightButton(toolbar):
     global light_button
     light_button = addButton(toolbar, 'Toggle Lights',
                              'lamp-on', toggleLight, icon0='lamp',
-                             toggle=True, checked=True)
+                             toggle=True, checked=False)
 
 def toggleLight(state=None):
     toggleButton('lighting', state)
