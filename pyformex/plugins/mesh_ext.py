@@ -161,7 +161,7 @@ def scaledJacobian(self, scaled=True, blksize=100000):
         ], dtype=int)
         nc = 4
     elif self.elName()=='hex8':
-        iacre=array([
+        iacre=np.array([
         [[0, 4], [1, 5], [2, 6], [3, 7], [4, 7], [5, 4], [6, 5], [7, 6]],
         [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4]],
         [[0, 3], [1, 0], [2, 1], [3, 2], [4, 0], [5, 1], [6, 2], [7, 3]],
@@ -169,13 +169,14 @@ def scaledJacobian(self, scaled=True, blksize=100000):
         nc = 8
     acre = self.coords[self.elems][:, iacre]
     vacre = acre[:, :, :, 1]-acre[:, :, :, 0]
-    cvacre = concatenate(vacre, axis=1)
-    J = vectorTripleProduct(*cvacre).reshape(ne, nc)
+    cvacre = np.concatenate(vacre, axis=1)
+    from pyformex import arraytools
+    J = arraytools.vectorTripleProduct(*cvacre).reshape(ne, nc)
     if not scaled:
         return J
     else:
         # volume of 3 normal edges
-        normvol = prod(length(cvacre), axis=0).reshape(ne, nc)
+        normvol = np.prod(arraytools.length(cvacre), axis=0).reshape(ne, nc)
         Jscaled = J/normvol
         return Jscaled.min(axis=1)
 
