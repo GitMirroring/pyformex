@@ -1534,6 +1534,8 @@ class Connectivity(np.ndarray):
            [1, 1]]), array([[3, 1]]), array([[2, 1]])]
         """
         elems = self[:,[0, -1]]    # this allows for plexitudes > 2
+        # Make sure we own the data and can write to it
+        elems = np.require(elems, requirements=['O', 'W'])
         elnrs = np.arange(elems.shape[0])  # original element numbers
         if disconnect == 'branch':
             disconnect = np.where(elems.nParents() > 2)[0]
