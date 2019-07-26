@@ -1758,9 +1758,9 @@ def _elem_adj_multi(inv, els, nproc=-1):
 ######################################
 # Deprecated
 
-@utils.deprecated_by("connectivity.connectedLineElems","Connectivity.chained")
-def connectedLineElems(elems, *args,**kargs):
-    return elems.chained()
+@utils.deprecated("depr_connectedLineElems")
+def connectedLineElems(elems, *args, **kargs):
+    raise ImplementationError("connectedLineElems has been removed. You should use Connectivity.chained or Connectivity.chain instead.")
 
 
 # End
