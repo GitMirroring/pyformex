@@ -24,7 +24,7 @@
 
 """Unit tests for the pyformex.varray module
 
-These unit test are based on the pytest framework.
+These unit tests are based on the pytest framework.
 
 """
 import pyformex as pf
