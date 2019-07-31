@@ -43,6 +43,7 @@ distributed under the GNU General Public License, version 3 or later.
 # can only be done here.
 
 import sys, os
+
 #print("Initial sys.path: %s" % sys.path)
 _bindir = sys.path[0]
 #print("bindir: %s" % _bindir)
@@ -58,15 +59,14 @@ if _bindir.endswith('pyformex'):
 try:
     import pyformex as pf
 except Exception as e:
+    print(e)
     print("Could not import pyformex.")
     print("This probably means that pyFormex was not properly installed.")
-    # print(e)
-    # raise e
+    sys.exit()
 
 # set the pyformex executable
 if len(sys.argv) > 1:
     pf.executable = pf.Path(sys.argv[1])
-#print(pf.executable)
 
 if __name__ == "__main__":
     from pyformex.main import run

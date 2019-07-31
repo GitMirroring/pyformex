@@ -14,5 +14,4 @@ DOCVERSION=1.2
 # Use 'make bumpversion' to increase VERSION x.x.? BEFORE creating release.
 # The development versions are numbered LAST_RELEASED_VERSION-r?
 # and get the VERSION is only upgraded on release.
-
 RELEASE=${VERSION}-r1

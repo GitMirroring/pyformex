@@ -29,8 +29,6 @@ interactive widgets to his scripts. Of course he can also use all the
 Qt widgets directly.
 """
 
-import logging
-
 import pyformex as pf
 from pyformex import Path
 from pyformex.mydict import Dict
@@ -140,7 +138,7 @@ def addTimeOut(widget, timeout=None, timeoutfunc=None):
     try:
         timeout = float(timeout)
         if timeout >= 0.0:
-            logging.info("Adding timeout %ss: %s" % (timeout, timeoutfunc))
+            pf.logger.debug("Adding timeout %ss: %s" % (timeout, timeoutfunc))
             timer = QtCore.QTimer()
             timer.timeout.connect(timeoutfunc)
             timer.setSingleShot(True)

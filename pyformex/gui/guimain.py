@@ -524,7 +524,6 @@ class Gui(QtWidgets.QMainWindow):
             }
 
 
-
     def createConsole(self, config):
         """Create the message board and console
 
@@ -540,7 +539,7 @@ class Gui(QtWidgets.QMainWindow):
                 self.splitter.addWidget(self.board)
         if 'c' in config:
             if self.console is None:
-                pf.startup_messages += "Added experimental console\n"
+                pf.logger.info("Added experimental console")
                 from pyformex.gui import pyconsole
                 self.console = pyconsole.PyConsole(pf.interpreter)
                 self.console.interpreter.globals = draw.Globals()
