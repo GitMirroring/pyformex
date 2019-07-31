@@ -293,6 +293,8 @@ class Formex(Geometry):
 
     _re_str_data = re.compile("(((?P<base>[^:]*):)?(?P<data>.*))")
 
+    fieldtypes = ['elemc', 'elemn']
+
 
     #######################################################################
     #
