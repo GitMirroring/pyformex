@@ -67,7 +67,7 @@ def run():
     # size of the grid
     nx, ny = 4, 3
     # plexitude
-    nplex = 8
+    nplex = 4
     clear()
     flatwire()
     M = Formex('4:0123').replicm((nx, ny)).toMesh().convert('quad%s'%nplex, fuse=True)
