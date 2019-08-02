@@ -26,8 +26,7 @@
 
 This module initializes the pyFormex global variables and
 defines a few essential functions.
-It is the very first thing that is executed when starting pyFormex.
-It is loaded even before main.
+It is the very first thing that is loaded when starting pyFormex.
 """
 
 import os, sys
@@ -35,7 +34,7 @@ import time, datetime
 import logging
 
 __prog__ = "pyformex"
-__version__ = "1.2.0-r1"
+__version__ = "1.1.99-r1"
 __revision__ = __version__
 Copyright = 'Copyright (C) 2004-2019 Benedict Verhegghe'
 Url = 'http://pyformex.org'
@@ -145,15 +144,43 @@ if os.path.exists(os.path.join(parentdir, '.git')):
     installtype = 'G'
 
 ########## start the logger ####################
+import logging.config
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'formatters': {
+        'default': {
+            'format': "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+        },
+        'short': {
+            'format': "%(asctime)s %(message)s",
+        },
+        'detail': {
+            'format': "%(asctime)s::%(levelname)s::%(name)s::" \
+            "%(filename)s::%(lineno)d::%(message)s",
+        },
+    },
+    'handlers': {
+        'console': {
+            'class': 'logging.StreamHandler',
+            'formatter': 'detail',
+        },
+        'memory': {
+            'class': 'logging.handlers.MemoryHandler',
+            'capacity': 100,
+            'formatter': 'default',
+        },
+    },
+    'loggers': {
+        'pyformex': {
+            'level': 'INFO',
+            'handlers': ['memory'],
+        }
+    },
+}
 
-logging.basicConfig(
-    filename='.pyformex.log',
-    filemode='a',
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
-    level=logging.INFO
-)
-#logger = logging.getLogger('pyformex')
-logger = logging
+logging.config.dictConfig(LOGGING)
+logger = logging.getLogger('pyformex')
 logger.info(f"{fullVersion()} start on Python{human_version(sys.hexversion)}")
 
 ########## acceleration libraries ##############

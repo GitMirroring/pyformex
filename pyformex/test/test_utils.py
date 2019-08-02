@@ -22,9 +22,9 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 
-"""Unittests for the pyformex.utils module
+"""Unit tests for the pyformex.utils module
 
-These unittest are based on the pytest framework.
+These unit tests are based on the pytest framework.
 
 """
 import os

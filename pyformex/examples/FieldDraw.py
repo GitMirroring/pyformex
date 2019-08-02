@@ -43,7 +43,7 @@ def run():
     clear()
     view('front')
     smoothwire()
-    layout(3,2)
+    layout(4,2)
 
     F = simple.rectangle(4, 3)
     M = F.toMesh()
@@ -63,17 +63,23 @@ def run():
     # 3. convert to field constant over elements
     M.convertField('distn', 'elemc', 'distc')
 
+    # 4. convert back to node field
+    fld = M.getField('distc').convert('node')
+
     print(M.fieldReport())
 
-    # draw two fields
+    # draw the fields
     viewport(0)
-    drawField(M.getField('distn'))
+    drawField(M.getField('dist'))
     zoomAll()
     viewport(1)
-    drawField(M.getField('distc'))
+    drawField(M.getField('distn'))
     zoomAll()
     viewport(2)
-    drawField(M.getField('dist'))
+    drawField(M.getField('distc'))
+    zoomAll()
+    viewport(3)
+    drawField(fld)
     zoomAll()
 
 

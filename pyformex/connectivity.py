@@ -1534,6 +1534,8 @@ class Connectivity(np.ndarray):
            [1, 1]]), array([[3, 1]]), array([[2, 1]])]
         """
         elems = self[:,[0, -1]]    # this allows for plexitudes > 2
+        # Make sure we own the data and can write to it
+        elems = np.require(elems, requirements=['O', 'W'])
         elnrs = np.arange(elems.shape[0])  # original element numbers
         if disconnect == 'branch':
             disconnect = np.where(elems.nParents() > 2)[0]
@@ -1756,9 +1758,9 @@ def _elem_adj_multi(inv, els, nproc=-1):
 ######################################
 # Deprecated
 
-@utils.deprecated_by("connectivity.connectedLineElems","Connectivity.chained")
-def connectedLineElems(elems, *args,**kargs):
-    return elems.chained()
+@utils.deprecated("depr_connectedLineElems")
+def connectedLineElems(elems, *args, **kargs):
+    raise ImplementationError("connectedLineElems has been removed. You should use Connectivity.chained or Connectivity.chain instead.")
 
 
 # End

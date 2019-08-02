@@ -22,9 +22,9 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 
-"""Unittests for the pyformex.plugins.fe_abq module
+"""Unit tests for the pyformex.plugins.fe_abq module
 
-These unittest are based on the pytest framework.
+These unit tests are based on the pytest framework.
 
 """
 import pyformex as pf
@@ -35,7 +35,7 @@ from pyformex.mesh import Mesh
 # Create a Mesh of 2 line elements
 A = Mesh([[0.],[1.],[2.]],[[0,1],[1,2]])
 B = Mesh([[0.,0.],[1.,0.],[2.,0.],[2.,1.]],[[0,1,3],[1,2,3]])
-M = Model(meshes=[A,B])
+M = FEModel(meshes=[A,B])
 
 
 def test_Model_init():

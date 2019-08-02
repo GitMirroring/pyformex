@@ -401,6 +401,7 @@ def parseOptions(args):
     bool
         True if the parsing was successful.
     """
+    pf.logger.info("Parse the command line options")
     pf.parser = createParser()
 
     # Store the function to print the help

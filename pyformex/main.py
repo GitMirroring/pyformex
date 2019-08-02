@@ -32,9 +32,6 @@ startup script.
 """
 
 import sys, os
-import logging
-#logger = logging.getLogger(__name__)
-logger = logging
 
 import pyformex as pf
 from pyformex.options import parseOptions
@@ -90,6 +87,7 @@ def loadUserConfig():
     when pyformex is imported in Python and not started by the
     pyFormex command.
     """
+    pf.logger.info("Loading configuration files")
     from pyformex import Path
     from pyformex.config import Config
     # Set the config files
@@ -277,6 +275,10 @@ def run(args=[]):
         ret = True
 
     if ret:
+        # Return for special options
+        #print(pf.logger)
+        #print(dir(pf.logger))
+        #print(pf.logger.handlers[1])
         return 0
 
     ## Migrate the user configuration files ##
@@ -440,7 +442,7 @@ def run(args=[]):
             print("!!! Preferences could not be saved !!!")
 
     # Exit
-    logger.info("%s exit with status %s" % (pf.fullVersion(), res))
+    pf.logger.info("%s exit with status %s" % (pf.fullVersion(), res))
 
     return res
 

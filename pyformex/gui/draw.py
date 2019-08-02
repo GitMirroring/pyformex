@@ -29,7 +29,6 @@ is available to scripts running in the pyFormex GUI without the need
 to import it.
 """
 
-import logging
 import numpy as np
 from contextlib import contextmanager
 
@@ -716,7 +715,7 @@ def do_after(sec, func):
     import threading
     t = threading.Timer(sec, func)
     t.start()
-    logging.info("Started timer for %s: %s" % (sec, func))
+    pf.logger.info("Started timer for %s: %s" % (sec, func))
 
 
 ########################## print information ################################

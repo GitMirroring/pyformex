@@ -27,14 +27,8 @@
 These unit tests are based on the pytest framework.
 
 """
-import pytest
-import numpy as np
-import pyformex as pf
+from . import *
 from pyformex.arraytools import *
-
-def eq(A,B):
-    """Compare two float arrays up to 0.01 absolute tolerance"""
-    return allclose(A,B,atol=0.01,equal_nan=True)
 
 def test_isInt():
     """Test that argument is an integer number"""

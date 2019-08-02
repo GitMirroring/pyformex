@@ -29,7 +29,6 @@ module :mod:`canvas`.
 implements a dynamic array of multiple canvases.
 """
 
-import logging
 import math
 import numpy as np
 from OpenGL import GL
@@ -809,16 +808,16 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
     def wait_selection(self):
         """Wait for the user to interactively make a selection."""
         pf.debug("WAIT SELECTION", pf.DEBUG.GUI)
-        #logging.info("wait_selection: %s" % self.events)
+        #pf.logger.debug("wait_selection: %s" % self.events)
         self.selection_timer = QtCore.QThread
         self.selection_busy = True
-        #logging.info("now entering wait")
+        #pf.logger.debug("now entering wait")
         while self.selection_busy:
             if self.events:
                 self.emit_events(self.events.pop(0))
             self.selection_timer.msleep(20)
             pf.app.processEvents()
-        #logging.info("Done waiting")
+        #pf.logger.debug("Done waiting")
         pf.debug("WAIT SELECTION DONE", pf.DEBUG.GUI)
 
 
@@ -856,7 +855,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 
 
     def emit_events(self, events):
-        logging.info("sending events %s" % events)
+        pf.logger.debug("sending events %s" % events)
         for event in events:
             pf.app.sendEvent(self, event)
 

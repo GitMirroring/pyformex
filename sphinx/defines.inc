@@ -27,4 +27,4 @@
 
 .. |pyformex| replace:: pyFormex
 .. |year| replace:: 2019
-.. |latest| replace:: 1.2.0
+.. |latest| replace:: 1.1.99
