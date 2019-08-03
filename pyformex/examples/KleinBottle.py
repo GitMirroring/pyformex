@@ -76,9 +76,11 @@ def KleinBottle(nu=128, nv=64, ru=(0.,1.), rv=(0.,1.)):
     which returns an empty list.
 
     The non-orientability and self-intersection of the surface can be
-    checked from transforming the fuse Klein bottle to a :class:`TriSurface`
-    and then using the :meth:`~TriSurface.check`. However, this currently
-    erroneously reports 'orientable'. It correctly reports 'self-intersecting'.
+    checked from transforming the Klein bottle to a :class:`TriSurface`
+    and then using the :meth:`~TriSurface.check`.
+    For the non-fused bottle, this will report
+    'orientable but self-intersecting'. For the fused bottle, the report
+    will say 'not an orientable manifold'.
 
     """
     u = np.linspace(ru[0]*pi, ru[1]*pi, nu+1)
@@ -148,6 +150,7 @@ def run():
             rv = (0.0, 1.0) if res['bottle'].startswith('full') else (0.5, 1.0),
         )
         draw(M, color=res['color'], bkcolor=res['bkcolor'])
+        export({'KleinBottle':M})
 
 
 if __name__ == '__draw__':
