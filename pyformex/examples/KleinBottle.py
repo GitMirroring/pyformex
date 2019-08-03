@@ -1,0 +1,156 @@
+#
+##
+##  This file is part of pyFormex 1.0.7  (Mon Jun 17 12:20:39 CEST 2019)
+##  pyFormex is a tool for generating, manipulating and transforming 3D
+##  geometrical models by sequences of mathematical operations.
+##  Home page: http://pyformex.org
+##  Project page:  http://savannah.nongnu.org/projects/pyformex/
+##  Copyright 2004-2019 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)
+##  Distributed under the GNU General Public License version 3 or later.
+##
+##  This program is free software: you can redistribute it and/or modify
+##  it under the terms of the GNU General Public License as published by
+##  the Free Software Foundation, either version 3 of the License, or
+##  (at your option) any later version.
+##
+##  This program is distributed in the hope that it will be useful,
+##  but WITHOUT ANY WARRANTY; without even the implied warranty of
+##  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+##  GNU General Public License for more details.
+##
+##  You should have received a copy of the GNU General Public License
+##  along with this program.  If not, see http://www.gnu.org/licenses/.
+##
+"""Klein bottle
+
+This example creates and displays a Quad4 Mesh model of a Klein bottle.
+A Klein bottle is a non-orientable (single sided) surface without bundary.
+The surface is self intersecting.
+
+The geometry is created by
+
+"""
+_status = 'checked'
+_level = 'beginner'
+_topics = ['geometry', 'surface', 'mesh']
+_techniques = ['dialog', 'bkcolor', 'transparency']
+
+from pyformex.gui.draw import *
+from pyformex.mesh import quad4_els
+
+
+def KleinBottle(nu=128, nv=64, ru=(0.,1.), rv=(0.,1.)):
+    """A Quad4 Mesh representing a Klein bottle.
+
+    A Klein bottle is a borderless non-orientable surface. In 3D the
+    surface is self-intersecting.
+
+    Parameters
+    ----------
+    nu: int
+        Number of elements along the longitudinal axis of the bottle.
+    nv: int
+        Number of elements along the circumference of the bottle.
+    ru: tuple of floats
+        The relative range of the longitudinal parameter. The default
+        covers the full range [0., pi].
+    rv: tuple of floats
+        The relative range of the circumferential parameter. The default
+        covers the full range [0., 2*pi].
+
+    Returns
+    -------
+    :class:`Mesh`
+        A Mesh of eltype Quad4 representing a Klein bottle.
+        The Mesh has nu * nv elements and (nu+1) * (nv+1) nodes.
+        The Mesh is not fused and will contain double nodes at the
+        ends of the full parameter ranges. Use :meth:`Mesh.fuse` and
+        :meth:`Mesh.compact` to remove double nodes.
+
+    Notes
+    -----
+    One can check that the surface has no border from::
+
+        KleinBottle().fuse().compact().getBorder()
+
+    which returns an empty list.
+
+    The non-orientability and self-intersection of the surface can be
+    checked from transforming the fuse Klein bottle to a :class:`TriSurface`
+    and then using the :meth:`~TriSurface.check`. However, this currently
+    erroneously reports 'orientable'. It correctly reports 'self-intersecting'.
+
+    """
+    u = np.linspace(ru[0]*pi, ru[1]*pi, nu+1)
+    v = np.linspace(rv[0]*2*pi, rv[1]*2*pi, nv+1)
+
+    x = np.sum(
+        [np.outer(a * np.cos(u) ** i * np.sin(u) ** j, np.cos(v) ** k
+        ) for a, i, j, k in zip(
+            [2 / 5, 2 / 3, -4, 12, -8],
+            [1, 2, 1, 5, 7],
+            [0, 1, 1, 1, 1],
+            [1, 1, 0, 0, 0])], axis=0)
+
+    y = np.sum(
+        [np.outer(a * np.cos(u) ** i * np.sin(u) ** j, np.cos(v) ** k
+        ) for a, i, j, k in zip(
+            [-4, 1 / 5, -1 / 5, 1 / 3, -1 / 3, -16 / 5, 16 / 5, -16 / 3, 16 / 3],
+            [0, 0, 2, 1, 3, 4, 6, 5, 7],
+            [2, 1, 1, 2, 2, 1, 1, 2, 2],
+            [0, 1, 1, 1, 1, 1, 1, 1, 1])], axis=0)
+
+    z = np.sum(
+        [np.outer(a * np.cos(u) ** i * np.sin(u) ** j, np.sin(v) ** k
+        ) for a, i, j, k in zip(
+            [2 / 5, 2 / 3],
+            [0, 1],
+            [0, 1],
+            [1, 1])], axis=0)
+
+    xyz = np.stack([x, y, z], axis=-1).reshape(-1,3)
+    elems = quad4_els(nv,nu)
+    return Mesh(xyz,elems)
+
+
+def run():
+    """Main script"""
+    _data_ = Path(__file__).stem
+    clear()
+    smooth()
+    view('front')
+    transparent()
+
+    defaults = {
+        'nu' : 128,    # number of elems in longitudinal direction
+        'nv' : 64,     # number of elems in circumferential direction
+        'bottle': 'full bottle',   # full or half bottle
+        'color': 1,    # front color index
+        'bkcolor': 3,  # back color index
+    }
+    if _data_ in pf.PF:
+        defaults.update(pf.PF[_data_])
+
+    res = askItems(caption='Klein Bottle', store=defaults, items=[
+        _I('nu', text="#elements (longitudinal)"),
+        _I('nv', text="#elements (circumferential)"),
+        _I('bottle', text="Geometry", itemtype='hradio',
+           choices=['full bottle', 'half bottle']),
+        _I('color', text="Front color index"),
+        _I('bkcolor', text="Back color index"),
+    ])
+
+    if res:
+        pf.PF[_data_] = res
+
+        M = KleinBottle(
+            nu = res['nu'], nv=res['nv'],
+            rv = (0.0, 1.0) if res['bottle'].startswith('full') else (0.5, 1.0),
+        )
+        draw(M, color=res['color'], bkcolor=res['bkcolor'])
+
+
+if __name__ == '__draw__':
+    run()
+
+# End

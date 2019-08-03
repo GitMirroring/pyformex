@@ -28,10 +28,14 @@ This module contains some predefined special purpose geometries functions.
 You need to import this module in your scripts/apps to have access to its
 contents.
 
-Contents:
+Contents
+--------
 
-:class:`Axes` : a class representing a coordinate system
-:func:`Horse`: a surface model of a horse
+:class:`Axes`
+    A geometrical representation of a coordinate system.
+
+:func:`Horse`
+    A surface model of a horse.
 
 """
 
@@ -44,6 +48,10 @@ from pyformex.olist import List
 class Axes(List):
 
     """A geometry representing the three axes of a coordinate system.
+
+    This class is a subclass of :class:`List` and contains two :class:`Mesh`
+    instances: the lines along the axes and the triangles in the coordinate
+    planes.
 
     The default geometry consists of three colored lines of unit length
     along the positive directions of the axes of the coordinate system,
@@ -71,12 +79,6 @@ class Axes(List):
     **kargs: keyword arguments
         Any extra keyword arguments will be added as attributes
         to the geometry.
-
-    Returns
-    -------
-    List
-        A List with two Meshes: the lines along the axes and triangles
-        in the coordinate planes.
     """
 
     def __init__(
@@ -131,7 +133,7 @@ def Horse():
     Returns
     -------
     TriSurface
-        A surface model of a horse.
+        A surface model of a horse. The model is loaded from a file.
     """
     return TriSurface.read(getcfg('datadir') / 'horse.off')
 
