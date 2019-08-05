@@ -1315,12 +1315,11 @@ Tet10 = ElementType(
         ]]),
     edges = Elems([(0, 4, 1), (1, 7, 2), (2, 5, 0), (0, 6, 3), (1, 9, 3),
                    (2, 8, 3)], Line3),
-    faces = Elems(np.array([(0, 2, 1, 5, 7, 4), (0, 1, 3, 4, 9, 6),
-                            (0, 3, 2, 6, 8, 5), (1, 2, 3, 7, 8, 9)])[:, [
-                                (0, 3, 5), (3, 1, 4), (4, 2, 5),
-                                (3, 4, 5)]].reshape(-1, 3), Tri3),
+    faces = Elems([(0, 2, 1, 5, 7, 4), (0, 1, 3, 4, 9, 6),
+                   (0, 3, 2, 6, 8, 5), (1, 2, 3, 7, 8, 9)], Tri6),
     reversed = (0, 1, 3, 2, 4, 6, 5, 9, 8, 7),
 )
+Tet10.drawgl2faces = Tet10.faces.selectNodes(Tri6.drawgl2faces)
 Tet10.drawgl2edges = Tet10.edges.selectNodes(Line3.drawgl2faces)
 
 Tet14 = ElementType(
@@ -1334,12 +1333,11 @@ Tet14 = ElementType(
          (e3, e3, e3),
         ]]),
     edges = Tet10.edges,
-    faces = Elems(
-        np.array([(0, 2, 1, 5, 7, 4, 10), (0, 1, 3, 4, 9, 6, 11),
-                  (0, 3, 2, 6, 8, 5, 12), (1, 2, 3, 2, 7, 8, 13)])[:, [
-                      (0, 3, 6), (3, 1, 6), (1, 4, 6), (4, 2, 6), (2, 5, 6),
-                      (5, 0, 6)]].reshape(-1, 3), Tri3),
+    faces = Tet10.faces,  # We do not have a Tri7 yet!
+    # faces = Elems([(0, 2, 1, 5, 7, 4, 10), (0, 1, 3, 4, 9, 6, 11),
+    #                (0, 3, 2, 6, 8, 5, 12), (1, 2, 3, 2, 7, 8, 13)]), Tri7)
     reversed = (0, 1, 3, 2, 4, 6, 5, 9, 8, 7, 12, 11, 10, 13),
+    drawgl2faces = Tet10.drawgl2faces,
     drawgl2edges = Tet10.drawgl2edges,
 )
 
@@ -1350,10 +1348,11 @@ Tet15 = ElementType(
         Tet14.vertices,
         [(0.25, 0.25, 0.25),
         ]]),
-    edges = Tet10.edges,
+    edges = Tet14.edges,
     faces = Tet14.faces,
     reversed = (0, 1, 3, 2, 4, 6, 5, 9, 8, 7, 12, 11, 10, 13, 14),
-    drawgl2edges = Tet10.drawgl2edges,
+    drawgl2faces = Tet14.drawgl2faces,
+    drawgl2edges = Tet14.drawgl2edges,
 )
 
 ###############
