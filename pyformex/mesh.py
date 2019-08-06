@@ -2170,25 +2170,16 @@ class Mesh(Geometry):
     def withoutProp(self, val):
         return self.cselectProp(val, compact=False)
 
-
-    def hits(self, entities, level):
+    @utils.deprecated_by('Mesh.hits', 'Mesh.elems.hits')
+    def hits(self, entities, level=0):
         """Count the lower entities from a list connected to the elements.
 
         `entities`: a single number or a list/array of entities
-        `level`: 0 or 1 or 2 if entities are nodes or edges or faces, respectively.
-
-        The numbering of the entities corresponds to self.insertLevel(level).
-        Returns an (nelems,) shaped int array with the number of the
-        entities from the list that are contained in each of the elements.
-        This method can be used in selector expressions like::
-
-          self.select(self.hits(entities,level) > 0)
         """
         if level == 0:
-            hi = self.elems
+            return self.elems.hits(nodes=entities)
         else:
-            hi = self.elems.insertLevel(level)[0]
-        return hi.hits(nodes=entities)
+            raise ValueError("The use of level != 0 in Mesh.hits has been removed. Use hi,lo = M.elems.insertLevel(level) and hi.hits() instead.")
 
 
     def splitRandom(self, n, compact=True):
