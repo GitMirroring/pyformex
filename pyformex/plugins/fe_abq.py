@@ -1566,7 +1566,7 @@ def fmtContact(prop):
         raise ValueError('Invalid value for contact parameter')
 
     if 'extra' in prop:
-        out += extra
+        out += prop.extra
 
     return out
 
@@ -2094,6 +2094,7 @@ def fmtLoad(key, prop):
 
     elif cmd == 'DSLOAD':
         if isinstance(prop.dload, ElemLoad):
+            setname = esetName(prop)
             data = [setname, prop.dsload.label, prop.dsload.value]
         else:
             data = prop.dsload
@@ -2579,7 +2580,7 @@ class Step(Dict):
 
         self.name = name
         if not self.analysis in Step.analysis_types:
-            raise ValueError('analysis should be one of %s' % analysis_types)
+            raise ValueError('analysis should be one of %s' % self.analysis_types)
         if isinstance(time, float):
             time = [0., time, 0., 0.]
         self.time = time
@@ -2915,7 +2916,7 @@ Script: %s
         prop = self.prop.getProp('', attr=['mass'])
         if prop:
             print("Writing masses")
-            fil.write(fmtMass(prop))
+            fil.write(fmtMassSection(prop))
 
         prop = self.prop.getProp('', attr=['inertia'])
         if prop:
