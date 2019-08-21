@@ -1100,6 +1100,81 @@ class Elems(Connectivity):
         return Elems(elems, eltype=eltype)
 
 
+    def getFreeEntities(self, level=-1, return_indices=False):
+        """Return the free entities of the specified level.
+
+        Parameters
+        ----------
+        level: int
+            The :term:`level` of the entities to return. If negative,
+            it is a value relative to the level of the caller. If non-negative,
+            it specifies the absolute level.
+        return_indices: bool
+            If True, also returns an index array (nentities,2) for inverse
+            lookup of the higher entity (column 0) and its local
+            lower entity number (column 1).
+
+        Returns
+        -------
+        :class:`~elements.Elems`
+            A connectivity table with the free entities of the
+            specified level of the Mesh. Free entities are entities
+            that are only connected to a single element.
+
+        See Also
+        --------
+        getFreeEntitiesMesh: return the free entities as a Mesh
+        getBorder: return the free entities of the first lower level
+
+        Examples
+        --------
+        >>> M = Formex('3:.12.34').toMesh()
+        >>> print(M.report())
+        Mesh: nnodes: 4, nelems: 2, nplex: 3, level: 2, eltype: tri3
+          BBox: [ 0.  0.  0.], [ 1.  1.  0.]
+          Size: [ 1.  1.  0.]
+          Area: 1.0
+          Coords: [[ 0.  0.  0.]
+                   [ 1.  0.  0.]
+                   [ 0.  1.  0.]
+                   [ 1.  1.  0.]]
+          Elems: [[0 1 3]
+                  [3 2 0]]
+        >>> M.getFreeEntities(1)
+        Elems([[0, 1],
+               [1, 3],
+               [3, 2],
+               [2, 0]], eltype=Line2)
+        >>> M.getFreeEntities(1,True)[1]
+        array([[0, 0],
+               [0, 1],
+               [1, 0],
+               [1, 1]])
+
+        """
+        hi, lo = self.insertLevel(level)
+        if hi.size == 0:
+            if return_indices:
+                return Connectivity(), []
+            else:
+                return Connectivity()
+
+        hiinv = hi.inverse()
+        ncon = (hiinv>=0).sum(axis=1)
+        isbrd = (ncon<=1)   # < 1 should not occur
+        brd = lo[isbrd]
+        if not return_indices:
+            return brd
+
+        # also return indices where the border elements come from
+        binv = hiinv[isbrd]
+        enr = binv[binv >= 0]  # element number
+        a = hi[enr]
+        b = np.arange(lo.shape[0])[isbrd].reshape(-1, 1)
+        fnr = np.where(a==b)[1]   # local border part number
+        return brd, np.column_stack([enr, fnr])
+
+
 #######################################################################
 # The collection of default pyFormex elements
 #############################################

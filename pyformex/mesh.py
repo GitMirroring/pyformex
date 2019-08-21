@@ -1126,27 +1126,30 @@ class Mesh(Geometry):
                [1, 1]])
 
         """
-        hi, lo = self.elems.insertLevel(level)
-        if hi.size == 0:
-            if return_indices:
-                return Connectivity(), []
-            else:
-                return Connectivity()
 
-        hiinv = hi.inverse()
-        ncon = (hiinv>=0).sum(axis=1)
-        isbrd = (ncon<=1)   # < 1 should not occur
-        brd = lo[isbrd]
-        if not return_indices:
-            return brd
+        return self.elems.getFreeEntities(level, return_indices)
 
-        # also return indices where the border elements come from
-        binv = hiinv[isbrd]
-        enr = binv[binv >= 0]  # element number
-        a = hi[enr]
-        b = arange(lo.shape[0])[isbrd].reshape(-1, 1)
-        fnr = where(a==b)[1]   # local border part number
-        return brd, column_stack([enr, fnr])
+        # hi, lo = self.elems.insertLevel(level)
+        # if hi.size == 0:
+        #     if return_indices:
+        #         return Connectivity(), []
+        #     else:
+        #         return Connectivity()
+        #
+        # hiinv = hi.inverse()
+        # ncon = (hiinv>=0).sum(axis=1)
+        # isbrd = (ncon<=1)   # < 1 should not occur
+        # brd = lo[isbrd]
+        # if not return_indices:
+        #     return brd
+        #
+        # # also return indices where the border elements come from
+        # binv = hiinv[isbrd]
+        # enr = binv[binv >= 0]  # element number
+        # a = hi[enr]
+        # b = arange(lo.shape[0])[isbrd].reshape(-1, 1)
+        # fnr = where(a==b)[1]   # local border part number
+        # return brd, column_stack([enr, fnr])
 
 
     def getFreeEntitiesMesh(self, level=-1, compact=True):
