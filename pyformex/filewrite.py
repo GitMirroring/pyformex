@@ -552,7 +552,7 @@ def writeData(fil, data, fmt=None, sep='', end='\n'):
     else:
         val = data.reshape(-1, data.shape[-1])
         np.savetxt(fil, data, fmt=fmt, delimiter=sep, newline=end, header='',
-                   footer='', comments='# ', encoding=None)
+                   footer='', comments='# ') #, encoding=None)
 
 
 def writeIData(fil, data, fmt, ind=1, sep=' ', end='\n'):
