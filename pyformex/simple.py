@@ -263,6 +263,7 @@ def circle(a1=2., a2=0., a3=360., r=None, n=None, c=None, eltype='line2'):
     if a2 == 0.0:
         a2 = a1
     ns = round(a3/a2)
+    ns = int(ns)
     a1 *= pi/180.
     if eltype=='line2':
         F = Formex([[[1., 0., 0.], [cos(a1), sin(a1), 0.]]]).rosette(ns, a2, axis=2, around=[0., 0., 0.])
