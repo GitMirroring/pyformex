@@ -550,7 +550,16 @@ def writeData(fil, data, fmt=None, sep='', end='\n'):
     if fmt is None:
         data.tofile(fil, sep)
     else:
-        val = data.reshape(-1, data.shape[-1])
+        ## line 305 of writeGTS gives problems when writing GTS file
+        ##To test, copy in the console: 
+        ##from pyformex import simple;c=simple.sphere(8).coarsen()
+        # @BV 1) why defining val if then data is used in np.savetxt(fil, data, ..)?
+        val = data.reshape(-1, data.shape[-1]) 
+        # @BV 2) if fil is a path then it works! otherwise it does not work, why?? 
+        ## fil = '/home/gianluca/ttt.txt' #2) 
+        ##To test, uncomment previous line and copy in the console: 
+        ##from pyformex import simple;c=simple.sphere(8).coarsen()
+        
         np.savetxt(fil, data, fmt=fmt, delimiter=sep, newline=end, header='',
                    footer='', comments='# ') #, encoding=None)
 
