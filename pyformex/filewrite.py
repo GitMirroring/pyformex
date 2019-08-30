@@ -117,7 +117,7 @@ def writeOBJ(fn, mesh, name=None):
     >>> M = Mesh(eltype='quad4').convert('tri3-u')
     >>> writeOBJ(f, M, name='test')
     >>> print(f.read_text())
-    # .obj file written by pyFormex 1.2.0-r1
+    # .obj file written by pyFormex ...
     o test
     v 0.0 0.0 0.0
     v 1.0 0.0 0.0
@@ -175,7 +175,7 @@ def writePLY(fn, mesh, comment=None, color_table=None, binary=False):
     >>> print(f.read_text())
     ply
     format ascii 1.0
-    comment .ply file written by pyFormex 1.2.0-r1
+    comment .ply file written by pyFormex ...
     comment This is a test
     element vertex 4
     property float x
@@ -288,7 +288,7 @@ def writeGTS(fn, surf):
     4 1
     1 2 3
     4 5 3
-    #GTS file written by pyFormex 1.2.0-r1
+    #GTS file written by pyFormex ...
     <BLANKLINE>
     >>> f.remove()
     """
