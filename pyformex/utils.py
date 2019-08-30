@@ -390,7 +390,7 @@ file_description = OrderedDict([
     ('pgf', 'pyFormex geometry files (*.pgf)'),
     ('ply', 'Stanford Polygon File Format files (*.ply)'),
     ('png', 'PNG images (*.png)'),
-    ('postproc', 'Postproc scripts (*_post.py *.post)'),
+    ('postproc', 'Postproc scripts (*.post.py)'),
     ('pyformex', 'pyFormex scripts (*.py *.pye)'),
     ('pyf', 'pyFormex projects (*.pyf)'),
     ('pzf', 'pyFormex zip files (*.pzf)'),
@@ -470,7 +470,7 @@ def fileDescription(ftype, compr=False):
     pgf = 'pyFormex geometry files (*.pgf)'
     ply = 'Stanford Polygon File Format files (*.ply)'
     png = 'PNG images (*.png)'
-    postproc = 'Postproc scripts (*_post.py *.post)'
+    postproc = 'Postproc scripts (*.post.py)'
     pyformex = 'pyFormex scripts (*.py *.pye)'
     pyf = 'pyFormex projects (*.pyf)'
     pzf = 'pyFormex zip files (*.pzf)'

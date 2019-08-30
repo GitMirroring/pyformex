@@ -674,7 +674,7 @@ def importFlavia(fn=None):
 
 
 def importDB(fn=None):
-    """Import a _post.py database and select it as the current."""
+    """Import a .post.py database and select it as the current."""
 
     if fn is None:
         fn = askFilename(pf.cfg['workdir'], 'postproc')
