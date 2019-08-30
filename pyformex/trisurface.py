@@ -605,7 +605,7 @@ class TriSurface(Mesh):
         else:
             ftype, compr = Path('a.'+ftype).ftype_compr()
 
-        if compr:
+        if compr and ftype in [ 'smesh', 'vtp', 'vtk' ]:
             raise ValueError("Compressed surface export is not active (yet)")
 
         print("Writing surface to file %s (%s)" % (fname, ftype))

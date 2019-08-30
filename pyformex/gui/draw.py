@@ -361,7 +361,8 @@ def dialogTimedOut():
     return _dialog_result == widgets.TIMEOUT
 
 
-def askFile(cur=None, filter='all', exist=True, multi=False, compr=False, change=True, timeout=None, caption=None, sidebar=None, **kargs):
+def askFile(cur=None, filter='all', exist=True, multi=False, compr=False,
+            change=True, timeout=None, caption=None, sidebar=None, **kargs):
     """Ask for one or more files using a customized file dialog.
 
     This is like :func:`askFileName` but returns a Dict with the full
@@ -398,11 +399,13 @@ def askFile(cur=None, filter='all', exist=True, multi=False, compr=False, change
         fn = res.fn
         if not exist and not multi:
             # Check and force extension for single new file
-            okext = utils.fileExtensionsFromFilter(w.selectedNameFilter())
-            print("Selected filter: %s" % w.selectedNameFilter())
-            print("Accepted extensions: %s" % okext)
-            ok = fn.suffix in okext
+            filtr = w.selectedNameFilter()
+            okext = utils.fileTypesFromFilter(filtr)
+            print(f"Selected filter: {w.selectedNameFilter()}")
+            print(f"Accepted extensions: {okext}")
+            ok = fn.filetype() in okext
             if not ok:
+                print(f"Got filename {fn}")
                 res.fn = fn = fn.with_suffix(okext[0])
 
         if fn and change:

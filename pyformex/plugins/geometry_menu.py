@@ -293,7 +293,7 @@ def writeGeometry(obj, filename, filetype=None, compr=False, **kargs):
     nobj = 0
     filename = Path(filename)
     if filetype is None:
-        filetype = filename.filetype()
+        filetype, compr = filename.ftype_compr()
 
     if filetype in ['pzf']:
         res = ask("Include the current camera/canvas settings?", ["No", "Camera only", "Full Canvas Layout"])
@@ -340,7 +340,7 @@ def writeGeometry(obj, filename, filetype=None, compr=False, **kargs):
     return nobj
 
 
-def exportGeometry(types, selmode, compr=False, **kargs):
+def exportGeometry(types, selmode, compr=True, **kargs):
     """Write geometry to file.
 
     mode: 'multi' allows writing more than one object
@@ -356,12 +356,13 @@ def exportGeometry(types, selmode, compr=False, **kargs):
 
     cur = pf.cfg['workdir']
     res = askFile(cur=cur, filter=types, exist=False, compr=compr, **kargs)
+    print(res)
     if res:
         fn = res['fn']
         del res['fn']
-        print("Writing geometry file %s" % fn)
+        print(f"Writing geometry file {fn}")
         res = writeGeometry(db.odict(), fn, compr=compr, **res)
-        print("Contents: %s" % res)
+        print(f"Contents: {res}")
 
 
 def exportPgf():

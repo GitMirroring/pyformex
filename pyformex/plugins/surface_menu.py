@@ -344,20 +344,20 @@ def merge():
     selection.draw()
 
 
-def export_surface(types=['surface', 'gts', 'stl', 'off', 'neu', 'smesh', 'vtp', 'vtk']):
+
+def export_surface(types=['surface', 'off', 'gts', 'stl'], compr=True):
+    """Export surface to file format with transparent compression"""
     F = selection.check(single=True)
     if F:
-        if isinstance(types, str):
-            ftype = types
-            types = [types]
-        else:
-            ftype = None
-        fn = askNewFilename(pf.cfg['workdir'], types)
+        fn = askNewFilename(pf.cfg['workdir'], types, compr=compr)
         if fn:
-            ftype = fn.ftype
-            print("Exporting surface model to %s (%s)" % (fn, ftype))
+            print(f"Exporting surface model to {fn}")
             with busyCursor():
-                F.write(fn, ftype)
+                F.write(fn)
+
+def export_surface_alt(types=['neu', 'smesh', 'vtp', 'vtk']):
+    """Export surface to file format that do not support compression yet"""
+    export_surface(types, compr=False)
 
 # TODO: this should be merged with export_surface
 
@@ -1505,6 +1505,7 @@ def create_menu():
             ("&Export Surface Model", export_surface),
             ("&Export as STL", export_stl),
             ("&Export as WebGL", export_webgl),
+            ("&Export Alternate Formats", export_surface_alt),
         ]),
         ("---", None),
         ("&Create surface", [

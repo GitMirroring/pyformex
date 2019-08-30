@@ -397,9 +397,10 @@ file_description = OrderedDict([
     ('smesh', 'Tetgen surface mesh files (*.smesh)'),
     ('stl', 'STL files (*.stl)'),
     ('stlb', 'Binary STL files (*.stl)'),  # Use only for output
-    ('surface', 'Surface models (*.off *.gts *.stl *.smesh *.vtp *.vtk)'),
+    ('surface', 'Surface models (*.off *.gts *.stl)'),
+    ('tetsurf', 'Tetgen surface (*.smesh)'),
     ('tetgen', 'Tetgen files (*.poly *.smesh *.ele *.face *.edge *.node *.neigh)'),
-    ('vtk', 'All VTK types (*.vtk *.vtp)'),
+    ('vtk', 'VTK types (*.vtk *.vtp)'),
     ('vtp', 'vtkPolyData file (*.vtp)'),
 ])
 
@@ -597,6 +598,14 @@ def fileExtensions(ftype, compr=False):
     return fileExtensionsFromFilter(file_description[ftype], compr)
 
 
+def fileTypesFromExtensions(ext):
+    return [e.lower().lstrip('.') for e in ext]
+
+
+def fileTypesFromFilter(fdesc, compr=False):
+    return fileTypesFromExtensions(fileExtensionsFromFilter(fdesc, compr))
+
+
 def fileTypes(ftype, compr=False):
     """Return the list of file extension types for a given type.
 
@@ -621,7 +630,7 @@ def fileTypes(ftype, compr=False):
     >>> fileTypes('pgf',compr=True)
     ['pgf', 'pgf.gz', 'pgf.bz2']
     """
-    return [e.lower().lstrip('.') for e in fileExtensions(ftype, compr)]
+    return fileTypesFromExtensions(fileExtensions(ftype, compr))
 
 
 def addCompressedTypes(ext):
