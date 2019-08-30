@@ -285,38 +285,37 @@ def readInp(fn=None):
         return
 
 
-def writeGeometry(obj, filename, filetype=None, compr=False, **kargs):
+def writeGeometry(obj, filename, ftype=None, compr=False, **kargs):
     """Write the geometry items in objdict to the specified file.
 
     Returns the number of objects written.
     """
     nobj = 0
     filename = Path(filename)
-    if filetype is None:
-        filetype, compr = filename.ftype_compr()
+    if ftype is None:
+        ftype, compr = filename.ftype_compr()
 
-    if filetype in ['pzf']:
+    if ftype in ['pzf']:
         res = ask("Include the current camera/canvas settings?", ["No", "Camera only", "Full Canvas Layout"])
         if res.startswith("Camera"):
             obj['_camera'] = True
         elif res.startswith("Full"):
             obj['_canvas'] = True
 
-    print("Writing file of type %s" % filetype)
-    ext = '.'+filetype
+    print("Writing file of type %s" % ftype)
 
-    if ext in utils.fileExtensions('pgf', compr=compr):
+    if ftype in utils.fileTypes('pgf', compr=compr):
         sep = '' if kargs['mode']=='binary' else ' '
         shortlines = kargs['mode'].startswith('short')
         nobj = writeGeomFile(filename, obj, sep=sep, shortlines=shortlines)
 
-    elif ext in utils.fileExtensions('pzf', compr=compr):
+    elif ftype in utils.fileTypes('pzf', compr=compr):
         saveload.savePZF(filename, **obj)
         nobj = len(obj)
 
-    elif ext in utils.fileExtensions('obj', compr=compr) or \
-             ext in utils.fileExtensions('off', compr=compr) or \
-             ext in utils.fileExtensions('ply', compr=compr):
+    elif ftype in utils.fileTypes('obj', compr=compr) or \
+         ftype in utils.fileTypes('off', compr=compr) or \
+         ftype in utils.fileTypes('ply', compr=compr):
         for name in obj:
             # There is only one because of the single selection mode
             mesh = obj[name]
@@ -326,16 +325,16 @@ def writeGeometry(obj, filename, filetype=None, compr=False, **kargs):
                 except:
                     error("Object is not a Mesh and can not be converted to a Mesh.")
                     continue
-            if ext in utils.fileExtensions('obj', compr=compr):
+            if ftype in utils.fileTypes('obj', compr=compr):
                 filewrite.writeOBJ(filename, mesh)
-            elif ext in utils.fileExtensions('off', compr=compr):
+            elif ftype in utils.fileTypes('off', compr=compr):
                 filewrite.writeOFF(filename, mesh)
-            elif ext in utils.fileExtensions('ply', compr=compr):
+            elif ftype in utils.fileTypes('ply', compr=compr):
                 filewrite.writePLY(filename, mesh)
             nobj += 1
 
     else:
-        error("Don't know how to export in '%s' format" % filetype)
+        error("Don't know how to export in '%s' format" % ftype)
 
     return nobj
 
@@ -356,7 +355,6 @@ def exportGeometry(types, selmode, compr=True, **kargs):
 
     cur = pf.cfg['workdir']
     res = askFile(cur=cur, filter=types, exist=False, compr=compr, **kargs)
-    print(res)
     if res:
         fn = res['fn']
         del res['fn']
