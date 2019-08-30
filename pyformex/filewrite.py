@@ -300,12 +300,12 @@ def writeGTS(fn, surf):
     coords = surf.coords
     edges = surf.getEdges()
     faces = surf.getElemEdges()
-    with utils.File(fn,'wt') as fil:
-        fil.write(f"{coords.shape[0]} {edges.shape[0]} {faces.shape[0]}\n")
+    with utils.File(fn,'wb') as fil:
+        fil.write(f"{coords.shape[0]} {edges.shape[0]} {faces.shape[0]}\n".encode('latin1'))
         writeData(fil, coords, fmt='%f', sep=' ')
         writeData(fil, edges+1, fmt='%i', sep=' ')
         writeData(fil, faces+1, fmt='%i', sep=' ')
-        fil.write(f"#GTS file written by {pf.Version()}\n")
+        fil.write(f"#GTS file written by {pf.Version()}\n".encode('latin1'))
     pf.verbose(2, f"File size: {fn.size()} bytes")
 
 
