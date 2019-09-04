@@ -728,8 +728,8 @@ class Gui(QtWidgets.QMainWindow):
 
     def toggleCoordsTracker(self, onoff=None):
         def track(x, y, z):
-            X, Y, Z = pf.canvas.unproject(x, y, z, True)
-            print("%s --> %s" % ((x, y, z), (X, Y, Z)))
+            (X, Y, Z), = pf.canvas.unproject(x, y, z, True)
+            # print("%s --> %s" % ((x, y, z), (X, Y, Z)))
             pf.GUI.coordsbox.setValues([X, Y, Z])
 
         if onoff is None:
