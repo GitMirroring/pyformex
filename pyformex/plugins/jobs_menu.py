@@ -406,7 +406,7 @@ def getResultsFromServer(jobname=None, targetdir=None, ext=['.fil']):
         res = askItems(jobname_input + [
             _I('target dir', targetdir, itemtype='button', func=changeTargetDir),
             _I('create subdir', False, tooltip="Create subdir (with same name as remote) in target dir"),
-            ('_post.py', True),
+            ('.post.py', True),
             ('.fil', False),
             ('.odb', False),
             _I('other', [], tooltip="A list of '.ext' strings"),
@@ -419,7 +419,7 @@ def getResultsFromServer(jobname=None, targetdir=None, ext=['.fil']):
             if res['create subdir']:
                 targetdir = targetdir / jobname
                 mkdir(targetdir)
-            ext = [e for e in ['.fil', '_post.py', '.odb'] if res[e]]
+            ext = [e for e in ['.fil', '.post.py', '.odb'] if res[e]]
             res += [e for e in res['other'] if e.startswith('.')]
     if jobname and ext:
         files = ['%s%s' % (jobname, e) for e in ext]
