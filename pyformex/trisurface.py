@@ -84,7 +84,6 @@ def adjacencyArrays(elems, nsteps=1):
 
     """
     #utils.warn("depr_adjacencyArrays")
-    from pyformex import adjacency
     elems = Connectivity(elems)
     if len(elems.shape) != 2 or elems.shape[1] != 2:
         raise ValueError("""Expected a set of 2-node elements.""")
@@ -102,13 +101,13 @@ def adjacencyArrays(elems, nsteps=1):
         nodes = adj1[nodes]
         nodes[t] = -1
         nodes = nodes.reshape((m, -1))
-        nodes = adjacency._reduceAdjacency(nodes)
+        nodes = nodes.normalize()
         # Remove nodes of lower adjacency
         ladj = np.concatenate(adj[-2:], -1)
         t = [np.in1d(n, l, assume_unique=True) for n, l in zip(nodes, ladj)]
         t = np.asarray(t)
         nodes[t] = -1
-        nodes = adjacency._sortAdjacency(nodes)
+        nodes = nodes.sortRows()
         # Store current nodes
         adj.append(nodes)
         step += 1
