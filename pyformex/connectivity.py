@@ -1420,7 +1420,7 @@ class Connectivity(np.ndarray):
         else:
             elems = self[elist]
         m, u = at.multiplicity(elems.ravel())
-        return u[m==len(elems)]
+        return np.asarray(u[m==len(elems)])
 
 
     def replic(self, n, inc):
