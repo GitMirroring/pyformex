@@ -357,7 +357,7 @@ def checkArray(a, shape=None, kind=None, allow=None, size=None, ndim=None, bcast
 
     """
     try:
-        a = np.asarray(a)
+        a = np.asanyarray(a)
         if shape is not None:
             shape = np.asarray(shape)
             w = np.where(shape >= 0)[0]
