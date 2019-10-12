@@ -1118,34 +1118,23 @@ class Elems(Connectivity):
         -------
         :class:`~elements.Elems`
             A connectivity table with the free entities of the
-            specified level of the Mesh. Free entities are entities
+            specified level. Free entities are entities
             that are only connected to a single element.
 
         See Also
         --------
-        getFreeEntitiesMesh: return the free entities as a Mesh
-        getBorder: return the free entities of the first lower level
+        :meth:`Mesh.getFreeEntities`: return the free entities of a Mesh
+        :meth:`Mesh.getBorder`: return the border entities of a Mesh
 
         Examples
         --------
-        >>> M = Formex('3:.12.34').toMesh()
-        >>> print(M.report())
-        Mesh: nnodes: 4, nelems: 2, nplex: 3, level: 2, eltype: tri3
-          BBox: [ 0.  0.  0.], [ 1.  1.  0.]
-          Size: [ 1.  1.  0.]
-          Area: 1.0
-          Coords: [[ 0.  0.  0.]
-                   [ 1.  0.  0.]
-                   [ 0.  1.  0.]
-                   [ 1.  1.  0.]]
-          Elems: [[0 1 3]
-                  [3 2 0]]
-        >>> M.getFreeEntities(1)
+        >>> elems = Elems([[0, 1, 3], [3, 2, 0]], eltype='tri3')
+        >>> elems.getFreeEntities(1)
         Elems([[0, 1],
                [1, 3],
                [3, 2],
                [2, 0]], eltype=Line2)
-        >>> M.getFreeEntities(1,True)[1]
+        >>> elems.getFreeEntities(1,True)[1]
         array([[0, 0],
                [0, 1],
                [1, 0],
