@@ -3023,7 +3023,7 @@ class Mesh(Geometry):
             in less smoothing per iteration.
         edg: bool
             If True, the algorithm tries to smooth the outer border of the
-            mesh seperately to reduce mesh shrinkage.
+            mesh separately to reduce mesh shrinkage.
         exclnod: list of int | 'border' | 'inner'
             A list of node indices to exclude from the smoothing and thus
             retaining their position.

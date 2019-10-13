@@ -43,7 +43,7 @@ def readVmtkCenterlineDat(fn):
 
    The first line may contain a header.
    All other lines ('nlines') contain  'nf' floats.
-   All data are seperated by blanks.
+   All data are separated by blanks.
 
    The return value is a tuple of
 
