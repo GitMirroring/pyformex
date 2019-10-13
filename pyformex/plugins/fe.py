@@ -45,7 +45,7 @@ class FEModel():
     """A base class for a Finite Element Model.
 
     An FEModel is a collection of :class:`Mesh` instances which share a
-    single group of nodes.
+    single set of nodes.
 
     Examples
     --------
@@ -91,6 +91,11 @@ class FEModel():
     [array([0, 1]), array([2])]
     >>> print(loc)
     [array([0, 1]), array([0])]
+    >>> FEM.elemNrs(1,[0,1])
+    array([2, 3])
+    >>> FEM.getElems([[], [0,1]])
+    [Elems([], shape=(0, 4), eltype=Quad4), Elems([[3, 5, 2],
+           [3, 2, 0]], eltype=Tri3)]
     """
 
     def __init__(self, meshes, fuse=True, **kargs):
@@ -144,22 +149,23 @@ class FEModel():
 
 
     def props(self):
-        """Return the individual prop for all meshes
+        """Return the individual prop arrays for all element groups.
 
         Returns
         -------
-        list of int array
-            A list with the prop array for each of the parts of the model.
+        list of int arrays
+            A list with the prop array for each of the element groups
+            in the model.
         """
         return [self.prop[i:j] for i,j in zip(self.celems[:-1],self.celems[1:])]
 
 
     def meshes(self):
-        """Return the parts as a list of meshes
+        """Return the element groups as a list of separate Meshes.
 
         Returns
         -------
-        list of Mesh
+        list of :class:`Mesh`
             A list with the Meshes corresponding with the parts of the model.
         """
         return [Mesh(self.coords, e, prop=p) for e,p in zip(self.elems,self.props())]
@@ -177,9 +183,9 @@ class FEModel():
         -------
         global: lists of int arrays
             A list with the global element numbers from the input that
-            belong to each of the parts.
+            belong to each of the groups.
         local: list of int arrays
-            A list with the local (part) element numbers corresponding
+            A list with the local (group) element numbers corresponding
             with the returned global numbers.
         """
         elems = np.unique(elems)
@@ -194,34 +200,41 @@ class FEModel():
 
 
     def elemNrs(self, group, elems=None):
-        """Return the global element numbers for elements in group
+        """Return the global element numbers for given local group numbers.
 
-        Parameters:
+        Parameters
+        ----------
+        group: int
+            The group number
+        elems: int :term:`aaray_like`
+            A list of local element numbers from the specified group.
+            If omitted, the list of all the elements in that group is used.
 
-        - `group`: group number
-        - `elems`: list of local element numbers. If omitted, the list of all
-          the elements in that group is used.
-
-        Returns a list with corresponding global element numbers.
+        Returns
+        -------
+        int array
+            A list with global element numbers corresponding with input.
         """
         if elems is None:
             elems = np.arange(len(self.elems[group]))
         return self.celems[group] + elems
 
 
-    def getElems(self, sets):
-        """Return the definitions of the elements in sets.
+    def getElems(self, sel):
+        """Return the definitions of selected elements.
 
-        sets should be a list of element sets with length equal to the
-        number of element groups. Each set contains element numbers local
-        to that group.
+        Parameters
+        ----------
+        sel: list of int :term:`array_like`
+            A list containing for each element group the list of local element
+            numbers to be included in the output.
 
-        As the elements can be grouped according to plexitude,
-        this function returns a list of element arrays matching
-        the element groups in self.elems. Some of these arrays may
-        be empty.
+        Returns
+        -------
+        list of :class:`~elements.Elems`
+            The connectivity table of the selected elements.
         """
-        return [e[s] for e, s in zip(self.elems, sets)]
+        return [e[s] for e, s in zip(self.elems, sel)]
 
 
     def renumber(self, old=None, new=None):
