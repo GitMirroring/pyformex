@@ -97,7 +97,6 @@ class FEModel():
     [Elems([], shape=(0, 4), eltype=Quad4), Elems([[3, 5, 2],
            [3, 2, 0]], eltype=Tri3)]
     """
-
     def __init__(self, meshes, fuse=True, **kargs):
         """Create a new FEModel."""
         if not isinstance(meshes, list):
@@ -124,7 +123,6 @@ class FEModel():
         print("Number of nodes: %s" % self.coords.shape[0])
         print("Number of elements: %s" % self.celems[-1])
         print("Number of element groups: %s" % len(nelems))
-        #print("Number of nodes per group: %s" % nnodes)
         print("Number of elements per group: %s" % nelems)
         print("Plexitude of each group: %s" % nplex)
 
@@ -160,24 +158,41 @@ class FEModel():
         return [self.prop[i:j] for i,j in zip(self.celems[:-1],self.celems[1:])]
 
 
-    def meshes(self):
+    def meshes(self, sel=None):
         """Return the element groups as a list of separate Meshes.
+
+        Parameters
+        ----------
+        sel: int :term:`array_like`
+            The list of global element numbers to be included in the output.
+            The default is to include all elements.
 
         Returns
         -------
         list of :class:`Mesh`
-            A list with the Meshes corresponding with the parts of the model.
+            A list with the Meshes corresponding with the (possibly partial)
+            element groups in the model. The Meshes are not compacted and
+            may be empty.
         """
-        return [Mesh(self.coords, e, prop=p) for e,p in zip(self.elems,self.props())]
+        if sel is None:
+            elems = self.elems
+            props = self.props()
+        else:
+            elist = self.splitElems(sel)[1]
+            elems = self.getElems(elist)
+            props = self.getProps(elist)
+        return [Mesh(self.coords, e, prop=p) for e,p in zip(elems,props)]
 
 
-    def splitElems(self, elems):
+    def splitElems(self, sel=None):
         """Splits a list of element numbers over the element groups.
 
         Parameters
         ----------
-        elems: int :term:`array_like`
-            A list of element numbers in the range 0..self.nelems()
+        sel: int :term:`array_like`, optional.
+            A list of global element numbers. All values should be in the
+            range 0..self.nelems(). If not provided, the list of all elements
+            is used.
 
         Returns
         -------
@@ -188,14 +203,15 @@ class FEModel():
             A list with the local (group) element numbers corresponding
             with the returned global numbers.
         """
-        elems = np.unique(elems)
+        if sel is None:
+            sel = np.arange(self.nelems())
+        sel = np.unique(sel)
         split = []
         n = 0
         for e in self.celems[1:]:
-            i = elems.searchsorted(e)
-            split.append(elems[n:i])
+            i = sel.searchsorted(e)
+            split.append(sel[n:i])
             n = i
-
         return split, [np.asarray(s) - ofs for s, ofs in zip(split, self.celems)]
 
 
@@ -226,7 +242,7 @@ class FEModel():
         Parameters
         ----------
         sel: list of int :term:`array_like`
-            A list containing for each element group the list of local element
+            A list with for each element group the list of local element
             numbers to be included in the output.
 
         Returns
@@ -235,6 +251,23 @@ class FEModel():
             The connectivity table of the selected elements.
         """
         return [e[s] for e, s in zip(self.elems, sel)]
+
+
+    def getProps(self, sel):
+        """Return the prop values of selected elements.
+
+        Parameters
+        ----------
+        sel: list of int :term:`array_like`
+            A list with for each element group the list of local element
+            numbers to be included in the output.
+
+        Returns
+        -------
+        list of int arrays
+            The prop values of the selected elements.
+        """
+        return [p[s] for p, s in zip(self.props(), sel)]
 
 
     def renumber(self, old=None, new=None):
