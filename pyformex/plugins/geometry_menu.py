@@ -164,7 +164,7 @@ def readGeometry(filename, filetype=None):
         color_by_part = len(parts) > 1
         j = 0
         for name in parts:
-            for i, mesh in enumerate(parts[name].meshes):
+            for i, mesh in enumerate(parts[name].meshes()):
                 p = j if color_by_part else i
                 print("Color %s" % p)
                 res["%s-%s" % (name, i)] = mesh.setProp(p)

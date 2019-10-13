@@ -61,10 +61,23 @@ class FEModel():
     Plexitude of each group: [4, 3]
     >>> print(FEM.celems)
     [0 2 4]
-    >>> for p in FEM.props: print(p)
+    >>> print(FEM.coords)
+    [[ 0. -1.  0.]
+     [ 1. -1.  0.]
+     [-1.  0.  0.]
+     [ 0.  0.  0.]
+     [ 1.  0.  0.]
+     [ 0.  1.  0.]
+     [ 1.  1.  0.]]
+    >>> for e in FEM.elems: print(repr(e))
+    Elems([[3, 4, 6, 5],
+           [3, 0, 1, 4]], eltype=Quad4)
+    Elems([[3, 5, 2],
+           [3, 2, 0]], eltype=Tri3)
+    >>> for p in FEM.props(): print(p)
     [1 1]
     [2 2]
-    >>> for M in FEM.meshes: print(M)
+    >>> for M in FEM.meshes(): print(M)
     Mesh: nnodes: 7, nelems: 2, nplex: 4, level: 2, eltype: quad4
       BBox: [-1. -1.  0.], [ 1.  1.  0.]
       Size: [ 2.  2.  0.]
@@ -73,6 +86,11 @@ class FEModel():
       BBox: [-1. -1.  0.], [ 1.  1.  0.]
       Size: [ 2.  2.  0.]
       Area: 1.0
+    >>> glo, loc = FEM.splitElems([0,1,2])
+    >>> print(glo)
+    [array([0, 1]), array([2])]
+    >>> print(loc)
+    [array([0, 1]), array([0])]
     """
 
     def __init__(self, meshes, fuse=True, **kargs):
@@ -124,27 +142,45 @@ class FEModel():
         """
         return [m.nplex() for e in self.elems]
 
-    @property
+
     def props(self):
-        """Return the individual prop for all meshes"""
+        """Return the individual prop for all meshes
+
+        Returns
+        -------
+        list of int array
+            A list with the prop array for each of the parts of the model.
+        """
         return [self.prop[i:j] for i,j in zip(self.celems[:-1],self.celems[1:])]
 
-    @property
+
     def meshes(self):
-        """Return the parts as a list of meshes"""
-        return [Mesh(self.coords, e, prop=p) for e,p in zip(self.elems,self.props)]
+        """Return the parts as a list of meshes
+
+        Returns
+        -------
+        list of Mesh
+            A list with the Meshes corresponding with the parts of the model.
+        """
+        return [Mesh(self.coords, e, prop=p) for e,p in zip(self.elems,self.props())]
+
 
     def splitElems(self, elems):
-        """Splits a set of element numbers over the element groups.
+        """Splits a list of element numbers over the element groups.
 
-        Parameters:
+        Parameters
+        ----------
+        elems: int :term:`array_like`
+            A list of element numbers in the range 0..self.nelems()
 
-        - `elems`: a list of element numbers in the range 0..self.nelems()
-
-        Returns two lists of element sets, the first in global numbering,
-        the second in group numbering.
-        Each item contains the element numbers from the given set that
-        belong to the corresponding group.
+        Returns
+        -------
+        global: lists of int arrays
+            A list with the global element numbers from the input that
+            belong to each of the parts.
+        local: list of int arrays
+            A list with the local (part) element numbers corresponding
+            with the returned global numbers.
         """
         elems = np.unique(elems)
         split = []

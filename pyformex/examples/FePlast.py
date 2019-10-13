@@ -184,7 +184,7 @@ def run():
 
     # The plate is loaded by a uniform tensile stress in the x-direction
     # First we detect the border
-    brd, ind = FEM.meshes[0].getBorder(return_indices=True)
+    brd, ind = FEM.meshes()[0].getBorder(return_indices=True)
     BRD = Mesh(FEM.coords, brd).compact()
     draw(BRD, color=red, linewidth=2)
     xmax = BRD.bbox()[1][0]   # the maximum x coordinate
