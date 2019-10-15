@@ -39,7 +39,7 @@ import pyformex as pf
 from pyformex.path import Path
 from pyformex.formex import Formex
 from pyformex.mesh import Mesh
-from pyformex.arraytools import checkArray
+from pyformex import arraytools as at
 from pyformex import utils
 
 
@@ -388,7 +388,7 @@ def writeSTL(fn, x, n=None, binary=False, color=None):
         if ndegen > 0:
             pf.verbose(2, f"The model contains {ndegen} degenerate triangles")
     x = np.column_stack([n.reshape(-1, 1, 3), x])
-    x = checkArray(x, shape=(-1, 4, 3), kind='f')
+    x = at.checkArray(x, shape=(-1, 4, 3), kind='f')
     pf.verbose(2, f"Writing {x.shape[0]} triangles")
     mode = 'wb' if binary else 'w'
     with utils.File(fn,mode) as fil:
@@ -444,7 +444,7 @@ def write_stl_bin(fil, x, color=None):
 
     """
     if color is not None:
-        color = checkArray(color, shape=(4,), kind='u', allow='i').astype(np.uint8)
+        color = at.checkArray(color, shape=(4,), kind='u', allow='i').astype(np.uint8)
     def addTriangle(i):
         x[i].tofile(fil)
         fil.write(b'\x00\x00')
@@ -608,7 +608,7 @@ def writeIData(fil, data, fmt, ind=1, sep=' ', end='\n'):
     """
     val = data.reshape(-1, data.shape[-1])
     nrows = val.shape[0]
-    if isinstance(ind, int):
+    if at.isInt(ind):
         ind = ind + np.arange(nrows)
     else:
         ind = ind.reshape(-1)

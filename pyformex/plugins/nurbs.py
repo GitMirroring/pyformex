@@ -713,7 +713,7 @@ class NurbsCurve(Geometry4):
 
         Returns a float array of shape (d+1,npts,3).
         """
-        if isinstance(u, int):
+        if at.isInt(u):
             u = at.uniformParamValues(u, self.knotu.val[0], self.knotu.val[-1])
         else:
             u = at.checkArray(u, (-1,), 'f', 'i')

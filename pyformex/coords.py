@@ -3281,7 +3281,7 @@ class Coords(ndarray):
         #     else:
         #         missing = None
 
-        if isinstance(dir, int):
+        if at.isInt(dir):
             dir = unitVector(dir)
         else:
             dir = asarray(dir)

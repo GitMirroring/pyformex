@@ -2801,7 +2801,7 @@ def cut3AtPlane(F, p, n, side='', atol=None, newprops=None):
         try:
             newprops = newprops[:7]
             for prop in newprops:
-                if not (prop is None or isinstance(prop, int)):
+                if not (prop is None or at.isInt(prop)):
                     raise
         except:
             newprops = arange(7)

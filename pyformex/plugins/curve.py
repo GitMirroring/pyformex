@@ -2669,10 +2669,10 @@ def positionCoordsObj(objects, path, normal=0, upvector=2, avgdir=False, enddir=
 
     directions = normalize(directions)
 
-    if isinstance(normal, int):
+    if at.isint(normal):
         normal = Coords(unitVector(normal))
 
-    if isinstance(upvector, int):
+    if at.isint(upvector):
         upvector = Coords(unitVector(upvector))
 
     sequence = [object.rotate(rotMatrix2(normal, d, upvector)).translate(p)

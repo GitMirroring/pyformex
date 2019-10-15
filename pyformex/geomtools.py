@@ -1304,7 +1304,7 @@ def projectedArea(x, dir):
     """
     if x.shape[0] < 3:
         return 0.0
-    if isinstance(dir, int):
+    if at.isInt(dir):
         dir = at.unitVector(dir)
     else:
         dir = at.normalize(dir)

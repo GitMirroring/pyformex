@@ -1863,7 +1863,7 @@ Quality: %s .. %s
         property number.
         """
         o = self.center()
-        if isinstance(dir, int):
+        if at.isInt(dir):
             dir = unitVector(dir)
         xmin, xmax = self.coords.directionalExtremes(dir, o)
         P = Coords.interpolate(xmin, xmax, nplanes)

@@ -4711,12 +4711,12 @@ def gridpoints(seed0, seed1=None, seed2=None):
            [ 0.  ,  0.  ,  1.  ,  0.  ]])
     """
     if seed0 is not None:
-        if isinstance(seed0, int):
+        if isInt(seed0):
             seed0 = seed(seed0)
         sh = 1
         pts = asarray(seed0)
     if seed1 is not None:
-        if isinstance(seed1, int):
+        if isInt(seed1):
             seed1 = seed(seed1)
         sh = 4
         x1 = asarray(seed0)
@@ -4725,7 +4725,7 @@ def gridpoints(seed0, seed1=None, seed2=None):
         y0 = 1.-y1
         pts = dstack([outer(y0, x0), outer(y0, x1), outer(y1, x1), outer(y1, x0)])
     if seed2 is not None:
-        if isinstance(seed2, int):
+        if isInt(seed2):
             seed2 = seed(seed2)
         sh = 8
         z1 = asarray(seed2)

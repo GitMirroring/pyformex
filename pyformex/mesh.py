@@ -2449,7 +2449,16 @@ class Mesh(Geometry):
         Note
         ----
         This is currently only implemented for Meshes of type 'tri3'
-        and 'quad4' and 'hex8' and for the derived class 'TriSurface'.
+        'quad4' and 'hex8' and for the derived class 'TriSurface'.
+
+        Examples
+        --------
+        >>> M = Mesh(eltype='quad4').subdivide(5,2)
+        >>> print(M)
+        Mesh: nnodes: 18, nelems: 10, nplex: 4, level: 2, eltype: quad4
+          BBox: [ 0.  0.  0.], [ 1.  1.  0.]
+          Size: [ 1.  1.  0.]
+          Area: 1.0
         """
         elname = self.elName()
         try:
