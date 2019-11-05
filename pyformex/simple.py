@@ -35,7 +35,7 @@ from pyformex import utils
 from pyformex.formex import Formex, connect
 from pyformex import arraytools as at
 
-from pyformex.formex import *
+from pyformex.lazy import *
 
 # A collection of Formex string input patterns to construct some simple
 # geometrical shapes

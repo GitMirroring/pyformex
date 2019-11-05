@@ -67,7 +67,11 @@ supports both Python2.7 and Python3.x.
 
 """
 
-import os, sys, shutil, tempfile, re
+import os
+import shutil
+import tempfile
+import re
+
 
 class Path(str):
     """
@@ -217,7 +221,6 @@ class Path(str):
             return args[0]
         return str.__new__(self, os.path.normpath(os.path.join(*args)))
 
-
     def __truediv__(self, component):
         """
         Defines / operator for joining path components
@@ -226,20 +229,17 @@ class Path(str):
 
     # We do not define __rtruediv__: use Path('...') / instead
 
-
     def __add__(self, suffix):
         """
         Defines + operator for joining path suffixes
         """
         return Path(str(self)+suffix)
 
-
     def __repr__(self):
         """
         String representation of a path
         """
         return ''.join(["Path('", self, "')"])
-
 
     @property
     def parts(self):
@@ -278,7 +278,6 @@ class Path(str):
             p = head
         return tuple(parts)
 
-
     @property
     def parents(self):
         """
@@ -294,7 +293,6 @@ class Path(str):
             parents.append(parents[-1].parent)
         return tuple(parents)
 
-
     @property
     def parent(self):
         """
@@ -307,7 +305,6 @@ class Path(str):
         """
         return Path(os.path.dirname(self))
 
-
     @property
     def name(self):
         """Return the final path component.
@@ -318,7 +315,6 @@ class Path(str):
             The final component of the Path.
         """
         return os.path.basename(self)
-
 
     @property
     def stem(self):
@@ -339,7 +335,6 @@ class Path(str):
         if ext == '.':
             stem += ext
         return stem
-
 
     @property
     def suffix(self):
@@ -365,7 +360,6 @@ class Path(str):
             ext = ''
         return ext
 
-
     @property
     def lsuffix(self):
         """
@@ -383,7 +377,6 @@ class Path(str):
         """
         return self.suffix.lower()
 
-
     @property
     def ftype(self):
         """
@@ -400,7 +393,6 @@ class Path(str):
         'bb'
         """
         return self.suffix.lower().lstrip('.')
-
 
     @property
     def without_suffix(self):
@@ -434,13 +426,11 @@ class Path(str):
         """
         return Path(os.path.splitext(self)[0])
 
-
     def exists(self):
         """
         Return True if the Path exists
         """
         return os.path.exists(self)
-
 
     def is_dir(self):
         """
@@ -448,20 +438,17 @@ class Path(str):
         """
         return os.path.isdir(self)
 
-
     def is_file(self):
         """
         Return True if the Path exists and is a file
         """
         return os.path.isfile(self)
 
-
     def is_symlink(self):
         """
         Return True if the Path exists and is a symlink
         """
         return os.path.islink(self)
-
 
     def is_badlink(self):
         """
@@ -470,7 +457,6 @@ class Path(str):
         A bad symlink is a symlink that points to a non-existing file
         """
         return os.path.islink(self) and not os.path.exists(self.real())
-
 
     def is_absolute(self):
         """
@@ -484,7 +470,6 @@ class Path(str):
         False
         """
         return os.path.isabs(self)
-
 
     def with_name(self, name):
         """
@@ -505,8 +490,7 @@ class Path(str):
         >>> Path('data/testrun.inp').with_name('testimg.png')
         Path('data/testimg.png')
         """
-        return self.parent / name
-
+        return self.parent / name    # noqa
 
     def with_suffix(self, suffix):
         """
@@ -533,7 +517,6 @@ class Path(str):
         """
         return Path(os.path.splitext(self)[0] + suffix)
 
-
     def absolute(self):
         """
         Return an absolute version of the path.
@@ -557,7 +540,6 @@ class Path(str):
         """
         return Path(os.path.abspath(self))
 
-
     def resolve(self):
         """Return absolute path resolving all symlinks.
 
@@ -576,14 +558,18 @@ class Path(str):
         """
         return Path(os.path.realpath(self))
 
-
     def expanduser(self):
         """Expand the ~ and ~user in Path.
+
+        A leading '~' in the Path is expanded tot the home directory
+        of the user executing the code. A leading '~user' is expanded
+        to the home directory of the user named 'user'.
 
         Returns
         -------
         Path
-            The Path with ~ and ~user expanded.
+            The Path with ~ and ~user expanded, the latter only if user
+            exists.
 
         Examples
         --------
@@ -594,7 +580,6 @@ class Path(str):
         """
         return Path(os.path.expanduser(self))
 
-
     def as_uri(self):
         """
         Return the Path as an URI.
@@ -603,15 +588,15 @@ class Path(str):
         -------
         str
             A string starting with 'file://' followed by the resolved
-            absolute path of the Path. Also ~ and ~user are expanded.
+            absolute path of the Path. Also ~ and ~user are expanded
+            (if user exists).
 
         Examples
         --------
-        >>> Path('~user/some/file.html').as_uri()
-        'file:///home/user/some/file.html'
+        >>> Path('~/some/file.html').as_uri() # doctest: +ELLIPSIS
+        'file:///home/.../some/file.html'
         """
         return 'file://' + self.expanduser().resolve()
-
 
     def samefile(self, other_file):
         """
@@ -633,7 +618,6 @@ class Path(str):
         True
         """
         return os.path.samefile(self, other_file)
-
 
     def commonprefix(self, *other):
         """
@@ -662,7 +646,6 @@ class Path(str):
         """
         return Path(os.path.commonprefix([self]+list(other)))
 
-
     def commonpath(self, *other):
         """
         Return the longest common sub-path in a list of paths.
@@ -684,7 +667,6 @@ class Path(str):
         Path('/etc')
         """
         return Path(os.path.commonpath([self]+list(other)))
-
 
     def joinpath(self, *other):
         """
@@ -709,7 +691,6 @@ class Path(str):
         True
         """
         return Path(os.path.join(self, *other))
-
 
     def relative_to(self, other):
         """
@@ -741,7 +722,6 @@ class Path(str):
         """
         return Path(os.path.relpath(self, start=other))
 
-
     def mkdir(self, mode=0o775, parents=False, exist_ok=False):
         """
         Create a directory.
@@ -770,13 +750,11 @@ class Path(str):
             else:
                 os.mkdir(self, mode)
 
-
     def rmdir(self):
         """
         Remove an empty directory.
         """
         os.rmdir(self)
-
 
     def unlink(self):
         """
@@ -784,13 +762,11 @@ class Path(str):
         """
         os.unlink(self)
 
-
     def remove(self):
         """
         Remove a file, but silently ignores non-existing"""
         if self.exists():
             self.unlink()
-
 
     def removeTree(self, top=True):
         """
@@ -806,7 +782,6 @@ class Path(str):
         shutil.rmtree(self)
         if not top:
             self.mkdir(exist_ok=True)
-
 
     def move(self, dst):
         """
@@ -831,7 +806,6 @@ class Path(str):
         os.replace(self, dst)
         return Path(dst)
 
-
     def copy(self, dst):
         """
         Copy the file under another name.
@@ -842,7 +816,6 @@ class Path(str):
             Destination path.
         """
         return Path(shutil.copy(self, dst))
-
 
     def symlink(self, dst):
         """
@@ -857,7 +830,6 @@ class Path(str):
         os.symlink(self, dst)
         return Path(dst)
 
-
     def touch(self):
         """
         Create an empty file or update an existing file's timestamp.
@@ -868,7 +840,6 @@ class Path(str):
         """
         self.open('a').close()
 
-
     def truncate(self):
         """
         Create an empty file or truncate an existing file.
@@ -877,7 +848,6 @@ class Path(str):
         If the file exists, its contents is erased.
         """
         self.open('w').close()
-
 
     def chmod(self, mode):
         """
@@ -893,7 +863,6 @@ class Path(str):
             the values are 0o660 and 0o770 respectively.
         """
         return os.chmod(self, mode)
-
 
     def stat(self):
         """
@@ -912,20 +881,17 @@ class Path(str):
         """
         return os.stat(self)
 
-
     def mtime(self):
         """
         Return the (UNIX) time of last change
         """
         return self.stat().st_mtime
 
-
     def size(self):
         """
         Return the file size in bytes
         """
         return self.stat().st_size
-
 
     def owner(self):
         """
@@ -934,14 +900,12 @@ class Path(str):
         import pwd
         return pwd.getpwuid(self.stat().st_uid).pw_name
 
-
     def group(self):
         """
         Return the group name of the file gid.
         """
         import grp
         return grp.getgrgid(self.stat().st_gid).gr_name
-
 
     def open(self, mode='r', buffering=-1, encoding=None, errors=None):
         """
@@ -950,8 +914,7 @@ class Path(str):
         Parameters are like in Python's built-in :func:`python.open` function.
         """
         return open(self, mode=mode, buffering=buffering,
-        encoding=encoding, errors=errors)
-
+                    encoding=encoding, errors=errors)
 
     def read_bytes(self):
         """
@@ -960,7 +923,6 @@ class Path(str):
         with self.open(mode='rb') as f:
             return f.read()
 
-
     def write_bytes(self, data):
         """
         Open the file in bytes mode, write to it, and close the file.
@@ -968,14 +930,12 @@ class Path(str):
         with self.open('wb') as f:
             return f.write(data)
 
-
     def read_text(self, encoding=None, errors=None):
         """
         Open the file in text mode, read it, and close the file.
         """
         with self.open(mode='r', encoding=encoding, errors=errors) as f:
             return f.read()
-
 
     def write_text(self, text, encoding=None, errors=None):
         """
@@ -993,7 +953,6 @@ class Path(str):
         with self.open('w', encoding=encoding, errors=errors) as f:
             return f.write(text)
 
-
     def walk(self):
         """
         Recursively walk through a directory.
@@ -1003,13 +962,11 @@ class Path(str):
         """
         return os.walk(self)
 
-
     def scandir(self):
         """
         Returns all entries in a directory
         """
         return os.scandir(self)
-
 
     def dirs(self):
         """
@@ -1024,7 +981,6 @@ class Path(str):
         """
         return sorted([i.name for i in os.scandir(self) if i.is_dir()])
 
-
     def files(self):
         """
         List the files in a directory path.
@@ -1038,13 +994,11 @@ class Path(str):
         """
         return sorted([i.name for i in os.scandir(self) if i.is_file()])
 
-
     def symlinks(self):
         """
         Returns all symlinks in a drirectory.
         """
         return sorted([i.name for i in os.scandir(self) if i.is_symlink()])
-
 
     def glob(self, recursive=False):
         """
@@ -1093,7 +1047,6 @@ class Path(str):
         """
         import glob
         return sorted([Path(i) for i in glob.glob(self, recursive=recursive)])
-
 
     def listTree(self, listdirs=False, topdown=True, sorted=False,
                  excludedirs=[], excludefiles=[],
@@ -1151,7 +1104,10 @@ class Path(str):
         handling.
 
         """
-        force_list = lambda s: (s,) if isinstance(s, (str, bytes)) else s
+        def force_list(s):
+            """Force a parameter to be a sequence (if it is a string"""
+            return (s,) if isinstance(s, (str, bytes)) else s
+
         excludedirs = force_list(excludedirs)
         includedirs = force_list(includedirs)
         excludefiles = force_list(excludefiles)
@@ -1183,7 +1139,6 @@ class Path(str):
         if not symlinks:
             filelist = [f for f in filelist if not os.path.islink(f)]
         return filelist
-
 
     def filetype(self, compressed=['.gz', '.bz2']):
         """
@@ -1234,7 +1189,6 @@ class Path(str):
                 ext = ext1+ext
         return ext.lstrip('.')
 
-
     def ftype_compr(self, compressed=['.gz', '.bz2']):
         """
         Return the file type and compression based on suffix.
@@ -1271,14 +1225,12 @@ class Path(str):
         else:
             return ftype, ''
 
-
     @classmethod
     def cwd(clas):
         """
         Return the current working directory.
         """
         return Path(os.getcwd())
-
 
     @classmethod
     def home(clas):
@@ -1287,11 +1239,9 @@ class Path(str):
         """
         return Path(os.environ['HOME'])
 
-
     @classmethod
     def tempdir(suffix=None, prefix=None, dir=None):
         return tempfile.mkdtemp(suffix, prefix, dir)
-
 
 
 def matchAny(target, *regexps):
@@ -1312,9 +1262,9 @@ def matchAny(target, *regexps):
 
     Examples
     --------
-    >>> matchAny('test.jpg', '.*\.png', '.*\.jpg')
+    >>> matchAny('test.jpg', '.*[.]png', '.*[.]jpg')
     True
-    >>> matchAny('test.jpeg', '.*\.png', '.*\.jpg')
+    >>> matchAny('test.jpeg', '.*[.]png', '.*[.]jpg')
     False
     >>> matchAny('test.jpg')
     False
@@ -1323,7 +1273,6 @@ def matchAny(target, *regexps):
         if re.match(r, target):
             return True
     return False
-
 
 
 if __name__ == "__main__":

@@ -32,7 +32,7 @@ from pyformex import utils
 from pyformex.gui import menu
 from pyformex.plugins import objects
 
-from pyformex.formex import *
+from pyformex.lazy import *
 from pyformex.gui.draw import *
 from pyformex.plugins.tools import *
 from pyformex.trisurface import TriSurface

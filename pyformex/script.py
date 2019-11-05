@@ -57,7 +57,7 @@ from pyformex.geometry import Geometry
 ######################## more pyFormex stuff
 # Imported here only to have them available in scripts
 # Everything from utils is passed by default to scripts
-from pyformex.formex import *
+from pyformex.lazy import *
 from pyformex.mesh import *
 from pyformex.olist import List
 from pyformex.varray import Varray

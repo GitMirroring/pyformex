@@ -311,7 +311,7 @@ class Config(Dict):
         return self
 
 
-    def read(self, txt, debug=False):
+    def read(self, txt, debug=False):  # noqa: C901
         """Read a configuration from a file or text
 
         `txt` is a sequence of strings. Any type that allows a loop like
@@ -356,7 +356,7 @@ class Config(Dict):
                 continue
 
             if continuation:
-                s += ls
+                s += ls  # noqa: F821
             else:
                 s = ls
 
@@ -428,7 +428,7 @@ class Config(Dict):
 
 
     def __delitem__(self, key):
-        """Allows items to be delete with del self[section/key].
+        """Allows items to be deleted with del self[section/key].
 
         """
         i = key.rfind('/')
@@ -438,7 +438,7 @@ class Config(Dict):
         else:
             try:
                 del self[key[:i]][key[i+1:]]
-            except:
+            except Exception:
                 pass
 
 

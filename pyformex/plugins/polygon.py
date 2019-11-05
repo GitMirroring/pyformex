@@ -28,7 +28,7 @@
 
 
 import pyformex as pf
-from pyformex.formex import *
+from pyformex.lazy import *
 from pyformex.geometry import Geometry
 from pyformex.plugins.curve import PolyLine
 from pyformex.trisurface import TriSurface

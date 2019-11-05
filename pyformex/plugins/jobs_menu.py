@@ -30,7 +30,7 @@ from pyformex import utils
 from pyformex.gui import menu
 
 from numpy import *
-from pyformex.formex import *
+from pyformex.lazy import *
 from pyformex.gui.draw import *
 from pyformex.opengl.colors import *
 

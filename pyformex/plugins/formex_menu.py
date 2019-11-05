@@ -28,7 +28,7 @@ but to be loaded as a plugin.
 """
 
 import pyformex as pf
-from pyformex.formex import *
+from pyformex.lazy import *
 
 from pyformex.gui import menu
 from pyformex.gui.draw import *

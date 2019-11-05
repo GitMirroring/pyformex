@@ -32,7 +32,7 @@ from pyformex import utils
 from pyformex.gui import menu, QtGui, QtCore, QtWidgets
 
 from collections import OrderedDict
-from pyformex.formex import *
+from pyformex.lazy import *
 from pyformex.gui.colorscale import ColorScale
 from pyformex.opengl.decors import ColorLegend
 from pyformex.gui.draw import *

@@ -32,7 +32,7 @@ from pyformex import Path
 from pyformex.opengl import colors
 from pyformex.opengl import decors
 from pyformex.gui.draw import *
-from pyformex.formex import *
+from pyformex.lazy import *
 from pyformex import geomtools
 
 inverse = numpy.linalg.linalg.inv

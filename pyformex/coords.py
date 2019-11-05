@@ -3561,12 +3561,12 @@ class Coords(ndarray):
             nboxes = max(1, nnod // ppb)  # ideal total number of boxes
             vol = esz.prod()
             # avoid error message on the global sz/nx calculation
-            errh = seterr(all='ignore')
+            errh = np.seterr(all='ignore')
             # set ideal box size, but not smaller than minsize
             boxsz = max(minsize, (vol/nboxes) ** (1./esz.shape[0]))
             nx = (sz/boxsz).astype(int32)
             dx = where(nx>0, sz/nx, boxsz)
-            seterr(**errh)
+            np.seterr(**errh)
 
         # perform the origin shift and adjust nx to make sure we enclose all
         ox = lo - dx*shift

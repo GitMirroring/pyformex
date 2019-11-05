@@ -31,9 +31,11 @@ of Formex algebra with a consistent and easy to use syntax.
 """
 
 import re
+import numpy as np
 
+from pyformex import utils
 from pyformex import arraytools as at
-from pyformex.coords import *
+from pyformex.coords import Coords, origin, pattern, xpattern
 from pyformex.geometry import Geometry
 
 ###########################################################################
@@ -42,6 +44,7 @@ from pyformex.geometry import Geometry
 ##
 #########################
 #
+
 
 class Formex(Geometry):
     """A structured collection of points in 3D space.
@@ -256,7 +259,8 @@ class Formex(Geometry):
     {[0.0,0.0,0.0; 1.0,0.0,0.0], [1.0,1.0,0.0; 0.0,1.0,0.0]}
     >>> F = Formex('l:1234')
     >>> print(F)
-    {[0.0,0.0,0.0; 1.0,0.0,0.0], [1.0,0.0,0.0; 1.0,1.0,0.0], [1.0,1.0,0.0; 0.0,1.0,0.0], [0.0,1.0,0.0; 0.0,0.0,0.0]}
+    {[0.0,0.0,0.0; 1.0,0.0,0.0], [1.0,0.0,0.0; 1.0,1.0,0.0], \
+    [1.0,1.0,0.0; 0.0,1.0,0.0], [0.0,1.0,0.0; 0.0,0.0,0.0]}
     >>> print(F.info())
     shape    = (4, 2, 3)
     bbox[lo] = [ 0.  0.  0.]
@@ -295,13 +299,12 @@ class Formex(Geometry):
 
     fieldtypes = ['elemc', 'elemn']
 
-
     #######################################################################
     #
     #   Create a new Formex
     #
 
-    def __init__(self, data=[], prop=None, eltype=None):
+    def __init__(self, data=None, prop=None, eltype=None):
         """Create a new Formex."""
         Geometry.__init__(self)
         if isinstance(data, Formex):
@@ -311,7 +314,10 @@ class Formex(Geometry):
                 eltype = data.eltype
             data = data.coords
         else:
-            if isinstance(data, str):
+            if data is None:
+                # allow empty Formex
+                data = []
+            elif isinstance(data, str):
                 d = Formex._re_str_data.match(data).groupdict()
                 base, data = d['base'], d['data']
                 if base is None:
@@ -328,20 +334,20 @@ class Formex(Geometry):
                         else:
                             break
                     data = Coords.concatenate([origin(), pattern(data)])
-                    data = stack([data[:-1], data[1:]], axis=1)
+                    data = np.stack([data[:-1], data[1:]], axis=1)
                     if slashes:
-                        keep = at.complement(slashes,data.shape[0])
+                        keep = at.complement(slashes, data.shape[0])
                         data = data[keep]
                 else:
                     try:
                         nplex = int(base)
                         data = xpattern(data, nplex)
-                    except:
+                    except ValueError:
                         raise ValueError("Invalid string data for Formex")
 
-            data = asarray(data).astype(Float)
+            data = np.asarray(data).astype(at.Float)
 
-            if data.size == 0:   ### MAYBE THIS SHOULD BE CHANGED ?????
+            if data.size == 0:   # TODO: MAYBE THIS SHOULD BE CHANGED ?????
                 if len(data.shape) == 3:
                     nplex = data.shape[1]
                 elif len(data.shape) == 2:
@@ -352,31 +358,33 @@ class Formex(Geometry):
             else:
                 # check dimensions of data
                 if not len(data.shape) in [1, 2, 3]:
-                    raise RuntimeError("Formex init: needs a 1-, 2- or 3-dim. data array, got shape %s" % str(data.shape))
+                    raise RuntimeError(
+                        f"Formex init: needs a 1-, 2- or 3-dim. data array, "
+                        f"got shape {data.shape}")
                 if len(data.shape) == 1:
                     data = data.reshape(1, 1, data.shape[0])
                 elif len(data.shape) == 2:
                     data = data.reshape(data.shape[0], 1, data.shape[1])
                 if not data.shape[-1] in [1, 2, 3]:
-                    raise RuntimeError("Formex init: last axis dimension of data array should be 1, 2 or 3, got shape %s" % str(data.shape))
-                # add 3-rd dimension if data are 1-d or 2-d
-                # this will be done by Coords
-                pass
-                if data.shape[-1] == 2:
-                    z = zeros((data.shape[0], data.shape[1], 1), dtype=Float)
-                    data = concatenate([data, z], axis=-1)
+                    raise RuntimeError(
+                        f"Formex init: last axis dimension of data array "
+                        f"should be 1, 2 or 3, got shape {data.shape}")
+                # # add 3-rd dimension if data are 1-d or 2-d
+                # # this will be done by Coords
+                # if data.shape[-1] == 2:
+                #     z = np.zeros((data.shape[0], data.shape[1], 1), dtype=at.Float)
+                #     data = np.concatenate([data, z], axis=-1)
 
         # data should be OK now
         self.coords = Coords(data)    # make sure coordinates are a Coords object
         self.setProp(prop)
 
-        try:
+        if utils.isString(eltype):
             self.eltype = eltype.lower()
-        except:
+        else:
             if eltype is not None:
                 utils.warn("warn_formex_eltype")
             self.eltype = None
-
 
     def _set_coords(self, coords):
         """Replace the current coords with new ones.
@@ -389,7 +397,6 @@ class Formex(Geometry):
             return F
         else:
             raise ValueError("Invalid reinitialization of Formex coords")
-
 
     def __getitem__(self, i):
         """Return element i of the Formex.
@@ -405,21 +412,19 @@ class Formex(Geometry):
         """
         self.coords[i] = val
 
-
     def __setstate__(self, state):
         """Set the object from serialized state.
 
         This allows to read back old pyFormex Project files where the Formex
         class had 'f' and 'p' attributes.
         """
-        if "p" in state:
+        if 'p' in state:
             state['prop'] = state['p']
             del state['p']
-        if 'f'  in state:
+        if 'f' in state:
             state['coords'] = state['f']
             del state['f']
         self.__dict__.update(state)
-
 
     #######################################################################
     #
@@ -447,7 +452,6 @@ class Formex(Geometry):
         """
         return self.coords.shape
 
-
     def nelems(self):
         """Return the number of elements of the :class:`Formex`.
 
@@ -466,9 +470,7 @@ class Formex(Geometry):
         """
         return self.coords.shape[0]
 
-
     __len__ = nelems  # implements len(Formex)
-
 
     def nplex(self):
         """Return the plexitude of the :class:`Formex`.
@@ -495,7 +497,6 @@ class Formex(Geometry):
         """
         return self.coords.shape[1]
 
-
     def ndim(self):
         """Return the number of dimensions.
 
@@ -516,7 +517,6 @@ class Formex(Geometry):
         3
         """
         return self.coords.shape[2]
-
 
     def npoints(self):
         """Return the number of points in the Formex.
@@ -541,9 +541,7 @@ class Formex(Geometry):
         """
         return self.coords.shape[0]*self.coords.shape[1]
 
-
     ncoords = npoints
-
 
     def elType(self):
         """Return the element type of the Formex.
@@ -567,10 +565,9 @@ class Formex(Geometry):
         """
         from pyformex.elements import ElementType
         if self.eltype is not None:
-            return ElementType.get(self.eltype,self.nplex())
+            return ElementType.get(self.eltype, self.nplex())
         else:
             return None
-
 
     def elName(self):
         """Return the element name of the Formex.
@@ -596,7 +593,6 @@ class Formex(Geometry):
             return et.name()
         else:
             return None
-
 
     def level(self):
         """Return the level (dimensionality) of the Formex.
@@ -645,7 +641,6 @@ class Formex(Geometry):
             else:
                 return self.nplex()-1
 
-
     # TODO: This should be deprecated.
     def view(self):
         """Return the Formex coordinates as a numpy array (ndarray).
@@ -655,7 +650,6 @@ class Formex(Geometry):
         instead.
         """
         return self.coords.view()
-
 
     def element(self, i):
         """Return element i of the Formex.
@@ -681,7 +675,6 @@ class Formex(Geometry):
         """
         return self.coords[i]
 
-
     def point(self, i, j):
         """Return point j of element i.
 
@@ -703,7 +696,6 @@ class Formex(Geometry):
         Coords([ 1.,  0.,  0.])
         """
         return self.coords[i, j]
-
 
     def coord(self, i, j, k):
         """Return coordinate k of point j of element i.
@@ -729,7 +721,6 @@ class Formex(Geometry):
         """
         return self.coords[i, j, k]
 
-
     def centroids(self):
         """Return the centroids of all elements of the Formex.
 
@@ -752,7 +743,6 @@ class Formex(Geometry):
         """
         return self.coords.mean(axis=1)
 
-
     #######################################################################
     #
     #   Data conversion
@@ -762,7 +752,6 @@ class Formex(Geometry):
     # deprecated, silently kept for compatibility?
     def fuse(self, **kargs):
         return self.coords.fuse(**kargs)
-
 
     def toMesh(self, **kargs):
         """Convert a Formex to a Mesh.
@@ -806,7 +795,6 @@ class Formex(Geometry):
         x, e = self.coords.fuse(**kargs)
         return Mesh(x, e, prop=self.prop, eltype=self.eltype)
 
-
     def toSurface(self):
         """Convert a Formex to a Surface.
 
@@ -848,13 +836,11 @@ class Formex(Geometry):
        """
         return self.toMesh().toSurface()
 
-
     #######################################################################
     #
     #  String representations of a Formex
     #
     #################
-
 
     def info(self):
         """Return information about a Formex.
@@ -883,7 +869,6 @@ center   = %s
 maxprop  = %s
 """ % (self.shape, bb[0], bb[1], self.center(), self.maxProp())
 
-
     @classmethod
     def point2str(clas, point):
         """Return a string representation of a point
@@ -904,7 +889,6 @@ maxprop  = %s
         '1.0,2.0,3.0'
         """
         return ",".join([str(c) for c in point])
-
 
     @classmethod
     def element2str(clas, elem):
@@ -927,7 +911,6 @@ maxprop  = %s
         """
         return '[' + '; '.join([clas.point2str(p) for p in elem]) + ']'
 
-
     def asFormex(self):
         """Return string representation of all the coordinates in a Formex.
 
@@ -946,7 +929,6 @@ maxprop  = %s
         '{[1.0,0.0,0.0; 0.0,1.0,0.0], [0.0,1.0,0.0; 1.0,2.0,0.0]}'
         """
         return '{' + ', '.join([self.element2str(e) for e in self.coords]) + '}'
-
 
     def asFormexWithProp(self):
         """Return string representation as Formex with properties.
@@ -970,7 +952,6 @@ maxprop  = %s
             s += " with prop " + self.prop.__str__()
         return s
 
-
     def asCoords(self):
         """Return string representation as a Coords.
 
@@ -993,8 +974,7 @@ maxprop  = %s
         """
         return self.coords.__repr__().replace('Coords', 'Formex')
 
-
-    def asArray(self):
+    def asarray(self):
         """Return string representation as a numpy array.
 
         Returns
@@ -1006,7 +986,7 @@ maxprop  = %s
         Examples
         --------
         >>> F = Formex([[[1,0],[0,1]],[[0,1],[1,2]]])
-        >>> print(F.asArray())
+        >>> print(F.asarray())
          [[[ 1.  0.  0.]
           [ 0.  1.  0.]]
         <BLANKLINE>
@@ -1016,27 +996,24 @@ maxprop  = %s
         """
         return self.coords.__str__()
 
-    #default string representations
+    # default string representations
     __repr__ = asCoords
     __str__ = asFormex
-
 
     @classmethod
     def setPrintFunction(clas, func):
         """Choose the default formatting for printing formices.
 
         This sets how formices will be formatted by a print statement.
-        Currently there are two available functions: asFormex, asArray.
+        Currently there are two available methods: asFormex, asarray.
         The user may create his own formatting method.
         This is a class method. It should be used asfollows:
-        Formex.setPrintFunction(Formex.asArray).
+        Formex.setPrintFunction(Formex.asarray).
         """
         clas.__str__ = func
 
-
     def fprint(self, *args, **kargs):
         self.coords.fprint(*args, **kargs)
-
 
     #######################################################################
     #
@@ -1044,8 +1021,7 @@ maxprop  = %s
     #
     #################
 
-
-    #TODO: deprecate ?
+    # TODO: deprecate ?
     def append(self, F):
         """Append the elements of Formex F to self.
 
@@ -1089,20 +1065,19 @@ maxprop  = %s
             self.prop = F.prop
             return self
 
-        self.coords = Coords(concatenate((self.coords, F.coords)))
+        self.coords = Coords(np.concatenate((self.coords, F.coords)))
         ## What to do if one of the formices has properties, the other one not?
         ## The current policy is to use zero property values for the Formex
         ## without props
         if self.prop is not None or F.prop is not None:
             if self.prop is None:
-                self.prop = zeros(shape=self.coords.shape[:1], dtype=Int)
+                self.prop = np.zeros(shape=self.coords.shape[:1], dtype=at.Int)
             if F.prop is None:
-                p = zeros(shape=F.coords.shape[:1], dtype=Int)
+                p = np.zeros(shape=F.coords.shape[:1], dtype=at.Int)
             else:
                 p = F.prop
-            self.prop = concatenate((self.prop, p))
+            self.prop = np.concatenate((self.prop, p))
         return self
-
 
     #######################################################################
     ##
@@ -1119,13 +1094,11 @@ maxprop  = %s
     ##
     #######################################################################
 
-
     #######################################################################
     #
     #  Create copies, concatenations, subtractions, connections, ...
     #
     #################
-
 
     @classmethod
     def concatenate(clas, Flist):
@@ -1172,7 +1145,7 @@ maxprop  = %s
         """
         def _force_prop(m):
             if m.prop is None:
-                return zeros(m.nelems(), dtype=Int)
+                return np.zeros(m.nelems(), dtype=at.Int)
             else:
                 return m.prop
 
@@ -1183,12 +1156,11 @@ maxprop  = %s
         if len(prop) == 0:
             prop = None
         elif len(prop) < len(Flist):
-            prop = concatenate([_force_prop(F) for F in Flist])
+            prop = np.concatenate([_force_prop(F) for F in Flist])
         else:
-            prop = concatenate(prop)
+            prop = np.concatenate(prop)
 
         return Formex(f, prop, Flist[0].eltype)
-
 
     def __add__(self, F):
         """Concatenate two formices.
@@ -1232,7 +1204,6 @@ maxprop  = %s
         else:
             return Formex.concatenate([self, F])
 
-
     def split(self, n=1):
         """Split a Formex in Formices containing n elements.
 
@@ -1262,9 +1233,8 @@ maxprop  = %s
         if self.prop is None:
             return [Formex(self.coords[n*i:n*(i+1)], self.eltype) for i in range(m)]
         else:
-            return [Formex(self.coords[n*i:n*(i+1)], self.prop[n*i:n*(i+1)], self.eltype) for i in range(m)]
-
-
+            return [Formex(self.coords[n*i:n*(i+1)], self.prop[n*i:n*(i+1)],
+                           self.eltype) for i in range(m)]
 
     def _select(self, selected, **kargs):
         """Return a Formex only holding the selected elements.
@@ -1272,12 +1242,11 @@ maxprop  = %s
         This is the low level select method. The normal user interface
         is via the Geometry.select method.
         """
-        selected = checkArray1D(selected)
+        selected = at.checkArray1D(selected)
         if self.prop is None:
             return Formex(self.coords[selected], eltype=self.eltype)
         else:
             return Formex(self.coords[selected], self.prop[selected], self.eltype)
-
 
     def selectNodes(self, idx):
         """Extract a Formex holding only some points of the parent.
@@ -1309,7 +1278,6 @@ maxprop  = %s
         """
         return Formex(self.coords[:, idx, :], self.prop, self.eltype)
 
-
     def asPoints(self):
         """Reduce the Formex to a simple set of points.
 
@@ -1340,7 +1308,6 @@ maxprop  = %s
         else:
             prop = None
         return Formex(self.coords.reshape((-1, 1, 3)), prop=prop)
-
 
     # TODO: it would be better to create a method match()
     # then the user can do with them what he wants
@@ -1374,7 +1341,6 @@ maxprop  = %s
                 remove.append(row[row<self.nelems()])
         return self.cselect(remove)
 
-
     def removeDuplicate(self, permutations='all', rtol=1.e-5, atol=1.e-8):
         """Return a Formex which holds only the unique elements.
 
@@ -1405,14 +1371,14 @@ maxprop  = %s
         --------
         >>> F = Formex('l:111') + Formex('l:1')
         >>> print(F.removeDuplicate())
-        {[0.0,0.0,0.0; 1.0,0.0,0.0], [1.0,0.0,0.0; 2.0,0.0,0.0], [2.0,0.0,0.0; 3.0,0.0,0.0]}
+        {[0.0,0.0,0.0; 1.0,0.0,0.0], [1.0,0.0,0.0; 2.0,0.0,0.0], \
+        [2.0,0.0,0.0; 3.0,0.0,0.0]}
        """
         x, e = self.coords.fuse(rtol=rtol, atol=atol)
         return self.select(at.uniqueRows(e, permutations))
 
     # REMOVED IN 1.0.0
     ## unique = removeDuplicate
-
 
     #######################################################################
     #
@@ -1483,7 +1449,7 @@ maxprop  = %s
             pass the test(s). The return value can directly be used as an
             index in :meth:`select` or `cselect` to obtain a :class:`Formex`
             with the elements satisfying the test or not. Or you can use
-            ``where(result)[0]`` to get the indices of the elements passing
+            ``np.where(result)[0]`` to get the indices of the elements passing
             the test.
 
         Raises
@@ -1516,7 +1482,7 @@ maxprop  = %s
             raise ValueError("At least one of min or max have to be specified.")
 
         if isinstance(nodes, str):
-            nod = arange(self.nplex())
+            nod = np.arange(self.nplex())
         else:
             nod = nodes
 
@@ -1533,15 +1499,13 @@ maxprop  = %s
             else:
                 T = T.all(axis=1)
 
-        return asarray(T)
-
+        return np.asarray(T)
 
     #######################################################################
     #
     #  Transformations that preserve the topology (but change coordinates)
     #
     #################
-
 
     def shrink(self, factor):
         """Scale all elements with respect to their own center.
@@ -1577,7 +1541,6 @@ maxprop  = %s
         c = self.coords.mean(1).reshape((self.coords.shape[0], 1, self.coords.shape[2]))
         return Formex(factor*(self.coords-c)+c, self.prop, self.eltype)
 
-
     def circulize1(self):
         """Transforms the first octant of the 0-1 plane into 1/6 of a circle.
 
@@ -1587,18 +1550,18 @@ maxprop  = %s
         This function is especially suited to create circular domains where
         all bars have nearly same length. See the Diamatic example.
         """
-        errh = seterr(divide='ignore', invalid='ignore')  # ignore division errors
-        res =self.map(lambda x, y, z: [where(x>0, x-y*y/(x+x), 0), where(x>0, y*sqrt(4*x*x-y*y)/(x+x), y), 0])
-        seterr(**errh)  # reactivate division errors
+        errh = np.seterr(divide='ignore', invalid='ignore')  # ignore division errors
+        res = self.map(lambda x, y, z:
+                       [np.where(x>0, x-y*y/(x+x), 0),
+                        np.where(x>0, y*np.sqrt(4*x*x-y*y)/(x+x), y), 0])
+        np.seterr(**errh)  # reactivate division errors
         return res
-
 
     #######################################################################
     #
     #  Transformations that change the topology
     #
     #################
-
 
     def reverse(self):
         """Return a Formex where all elements have been reversed.
@@ -1613,7 +1576,7 @@ maxprop  = %s
 
         Notes
         -----
-        This is equivalent to ``self.selectNodes(arange(self.nplex()-1,-1,-1))``.
+        This is equivalent to ``self.selectNodes(np.arange(self.nplex()-1,-1,-1))``.
 
         Examples
         --------
@@ -1627,7 +1590,6 @@ maxprop  = %s
 
         """
         return Formex(self.coords[:, ::-1], self.prop, self.eltype)
-
 
     def mirror(self, dir=0, pos=0., keep_orig=True):
         """Add a reflection in one of the coordinate directions.
@@ -1680,7 +1642,6 @@ maxprop  = %s
         else:
             return self.reflect(dir, pos)
 
-
     def translatem(self, *args):
         """Multiple subsequent translations in axis directions.
 
@@ -1709,8 +1670,8 @@ maxprop  = %s
         Examples
         --------
         >>> F = Formex('l:11')
-        >>> d = random.random(3)
-        >>> allclose(F.translatem((0,d[0]),(2,d[2]),(1,d[1])).coords, \
+        >>> d = np.random.random(3)
+        >>> np.allclose(F.translatem((0,d[0]),(2,d[2]),(1,d[1])).coords, \
             F.translate(d).coords)
         True
 
@@ -1719,7 +1680,6 @@ maxprop  = %s
         for d, t in args:
             tr[d] += t
         return self.translate(tr)
-
 
     def replicate(self, n, dir=0, step=1.0):
         """Create copies at regular distances along a straight line.
@@ -1770,10 +1730,8 @@ maxprop  = %s
         ## the replication of the properties is automatic!
         return Formex(f, self.prop, self.eltype)
 
-
     # Easy to use alias
     rep = replicate
-
 
     def repm(self, n, dir=(0, 1, 2), step=(1., 1., 1.)):
         """Repeatedly replication in different directions
@@ -1835,10 +1793,9 @@ maxprop  = %s
             F = F.replicate(ni, diri, stepi)
         return F
 
-
     # TODO:  deprecate replic, but beware: it is used a lot!!!!
     # so maybe keep for compatibility reasons.
-    #@utils.deprecated_by('Formex.replic','Formex.replicate')
+    # @utils.deprecated_by('Formex.replic','Formex.replicate')
     def replic(self, n, step=1.0, dir=0):
         """Return a Formex with n replications in direction dir with step.
 
@@ -1849,7 +1806,6 @@ maxprop  = %s
         not be used in new code.
         """
         return self.replicate(n, dir=dir, step=step)
-
 
     def replic2(self, n1, n2, t1=1.0, t2=1.0, d1=0, d2=1, bias=0, taper=0):
         """Replicate in two directions with bias and taper.
@@ -1895,16 +1851,15 @@ maxprop  = %s
 
         """
         P = [self.translatem((d1, i*bias), (d2, i*t2)).replic(n1+i*taper, t1, d1)
-              for i in range(n2)]
+             for i in range(n2)]
         ## We should replace the Formex concatenation here by
         ## separate data and prop concatenations, because we are
         ## guaranteed that either none or all formices in P have props.
         return Formex.concatenate(P)
 
-
     # TODO:  deprecate replic, but beware: it is used a lot!!!!
     # so maybe keep for compatibility reasons.
-    #@utils.deprecated_by('Formex.replicm','Formex.repm')
+    # @utils.deprecated_by('Formex.replicm','Formex.repm')
     def replicm(self, n, step=(1.0, 1.0, 1.0), dir=(0, 1, 2)):
         """Replicate in multiple global axis directions.
 
@@ -1917,8 +1872,8 @@ maxprop  = %s
         """
         return self.repm(n, dir=dir, step=step)
 
-
-    def rosette(self, n, angle, axis=2, around=(0., 0., 0.), angle_spec=DEG, **kargs):
+    def rosette(self, n, angle, axis=2, around=(0., 0., 0.), angle_spec=at.DEG,
+                **kargs):
         """Create rotational replications of a Formex.
 
         Parameters
@@ -1971,20 +1926,19 @@ maxprop  = %s
         """
         if 'point' in kargs:
             utils.warn('warn_formex_rosette')
-            around = point
+            around = kargs['point']
         f = self.coords - around
-        f = array([f for i in range(n)])
+        f = np.array([f for i in range(n)])
         for i in range(1, n):
-            m = array(rotationMatrix(i*angle, axis, angle_spec))
-            f[i] = dot(f[i], m)
+            m = np.array(at.rotationMatrix(i*angle, axis, angle_spec))
+            f[i] = np.dot(f[i], m)
         f.shape = (f.shape[0]*f.shape[1], f.shape[2], f.shape[3])
         return Formex(f + around, self.prop, self.eltype)
 
-
-##############################################################################
-#
-#   Transformations that change the plexitude
-#
+    ##########################################################################
+    #
+    #   Transformations that change the plexitude
+    #
 
     def extrude(self, *args, **kargs):
         """Extrude a Formex along a straight line.
@@ -2031,7 +1985,6 @@ maxprop  = %s
         """
         return self.toMesh().extrude(*args, **kargs).toFormex()
 
-
     def interpolate(self, G, div, swap=False):
         """Create linear interpolations between two Formices.
 
@@ -2056,7 +2009,7 @@ maxprop  = %s
             If an int is provided, a list with ``(div+1)`` parameter
             values is used, obtained by dividing the interval [0..1] into
             `div` equal segments. Then, specifying ``div=n`` is equivalent
-            to specifying ``div=arange(n+1)/float(n))``.
+            to specifying ``div=np.arange(n+1)/float(n))``.
         swap: bool, optional
             If swap=True, the returned Formex will have the elements of
             the interpolation Formices interleaved. The default is to
@@ -2143,13 +2096,11 @@ maxprop  = %s
         r = r.reshape((-1,) + r.shape[-2:])
         return Formex(r, prop=prop, eltype=self.eltype)
 
-
-##############################################################################
-#
-#   Transformations that work only for some plexitudes
-#
-# !! It is not clear if they really belong here, or should go to a subclass
-
+    ###########################################################################
+    #
+    #   Transformations that work only for some plexitudes
+    #
+    # !! It is not clear if they really belong here, or should go to a subclass
 
     def subdivide(self, div):
         """Subdivide a plex-2 Formex at the parameter values in div.
@@ -2167,7 +2118,7 @@ maxprop  = %s
             If an int is provided, a list with ``(div+1)`` parameter
             values is used, obtained by dividing the interval [0..1] into
             `div` equal segments. Thus, specifying ``div=n`` is equivalent
-            to specifying ``div=arange(n+1)/float(n))``.
+            to specifying ``div=np.arange(n+1)/float(n))``.
 
         Examples
         --------
@@ -2195,13 +2146,13 @@ maxprop  = %s
 
         """
         if self.nplex() == 2:
-            div = unitDivisor(div)
-            A = self.selectNodes([0]).interpolate(self.selectNodes([1]), div[:-1], swap=True)
-            B = self.selectNodes([0]).interpolate(self.selectNodes([1]), div[1:], swap=True)
+            div = at.unitDivisor(div)
+            point0, point1 = self.selectNodes([0]), self.selectNodes([1])
+            A = point0.interpolate(point1, div[:-1], swap=True)
+            B = point0.interpolate(point1, div[1:], swap=True)
             return connect([A, B])
         else:
             raise ValueError("Can only subdivide Formex with plexitude 2")
-
 
     # TODO: returned Formex could inherit properties of parent
     # TODO: remove this and leave it to Mesh subclasses?? TriSurface, WireFrame
@@ -2261,11 +2212,10 @@ maxprop  = %s
             if m.nelems() > 0:
                 return m.toFormex()
             else:
-                return Formex(array([], dtype=Float).reshape(0, 2, 3))
+                return Formex(np.array([], dtype=at.Float).reshape(0, 2, 3))
         else:
             # OTHER PLEXITUDES NEED TO BE IMPLEMENTED
             raise ValueError("Formex should be plex-2 or plex-3")
-
 
     # TODO: The plexitude=3 case allows for multiple cutting planes.
     # However, it is not fully correct in cases where you want to
@@ -2326,8 +2276,7 @@ maxprop  = %s
             # OTHER PLEXITUDES NEED TO BE IMPLEMENTED
             raise ValueError("Formex should be plex-2 or plex-3")
 
-
-#################### Misc Operations #########################################
+    #################### Misc Operations #####################################
 
     def lengths(self):
         """Compute the length of all elements of a 2-plex Formex.
@@ -2354,7 +2303,6 @@ maxprop  = %s
             raise ValueError("Expected a 2-plex Formex, got %s" % self.nplex())
         from pyformex.geomtools import levelVolumes
         return levelVolumes(self.coords)
-
 
     def areas(self):
         """Compute the areas of all elements of a 3-plex Formex.
@@ -2383,7 +2331,6 @@ maxprop  = %s
         from pyformex.geomtools import levelVolumes
         return levelVolumes(self.coords)
 
-
     def volumes(self):
         """Compute the volume of all elements of a 4-plex Formex.
 
@@ -2411,9 +2358,7 @@ maxprop  = %s
         from pyformex.geomtools import levelVolumes
         return levelVolumes(self.coords)
 
-
-#################### Read from string/file ##################################
-
+    #################### Read from string/file ################################
     #
     # See also Geometry.read and Geometry.write
     #
@@ -2468,9 +2413,9 @@ maxprop  = %s
         """
         x = Coords.fromstring(s, sep=sep, ndim=ndim, count=count)
         if x.shape[0] % nplex != 0:
-            raise RuntimeError("Number of points read: %s, expected a multiple of %s!" % (x.shape[0], nplex))
+            raise RuntimeError(f"Number of points read: {x.shape[0]}, "
+                               f"expected a multiple of {nplex}!")
         return Formex(x.reshape(-1, nplex, 3))
-
 
     @classmethod
     def fromfile(clas, fil, nplex=1, **kargs):
@@ -2508,11 +2453,12 @@ maxprop  = %s
         numpy.fromfile: read an array to file
 
         """
-        x = Coords.fromfile(fil, sep=sep)
+        x = Coords.fromfile(fil, **kargs)
         if x.shape[0] % nplex != 0:
-            raise RuntimeError("Number of points read: %s, should be multiple of %s!" % (x.shape[0], nplex))
+            raise RuntimeError(
+                f"Number of points read: {x.shape[0]}, "
+                f"should be multiple of {nplex}!")
         return Formex(x.reshape(-1, nplex, 3))
-
 
     def actor(self, **kargs):
         """Create a drawable representation of the Formex"""
@@ -2523,8 +2469,7 @@ maxprop  = %s
 
         return GeomActor(self, **kargs)
 
-
-#########################################################################
+    #########################################################################
     #
     # Obsolete and deprecated methods
     #
@@ -2535,11 +2480,9 @@ maxprop  = %s
     def divide(self, div):
         return self.subdivide(div)
 
-
     @utils.deprecated_by('Formex.withProp', 'Formex.selectProp')
     def withProp(self, val):
         return self.selectProp(val)
-
 
     @utils.deprecated_by('Formex.elbbox', 'Formex.bboxes')
     def elbbox(self):
@@ -2650,7 +2593,7 @@ def connect(Flist, nodid=None, bias=None, loop=False, eltype=None):
         for i in range(m):
             if isinstance(Flist[i], Formex):
                 pass
-            elif isinstance(Flist[i], ndarray):
+            elif isinstance(Flist[i], np.ndarray):
                 Flist[i] = Formex(Flist[i])
             else:
                 raise TypeError
@@ -2665,12 +2608,12 @@ def connect(Flist, nodid=None, bias=None, loop=False, eltype=None):
         n = max([Flist[i].nelems() for i in range(m)])
     else:
         n = min([Flist[i].nelems() - bias[i] for i in range(m)])
-    f = zeros((n, m, 3), dtype=Float)
+    f = np.zeros((n, m, 3), dtype=at.Float)
     for i, j, k in zip(range(m), nodid, bias):
         v = Flist[i].coords[k:k+n, j, :]
         if loop and k > 0:
-            v = concatenate([v, Flist[i].coords[:k, j, :]])
-        f[:, i, :] = resize(v, (n, 3))
+            v = np.concatenate([v, Flist[i].coords[:k, j, :]])
+        f[:, i, :] = np.resize(v, (n, 3))
     return Formex(f, eltype=eltype)
 
 
@@ -2689,6 +2632,7 @@ def _sane_side(side):
         side = ''
     return side
 
+
 def _select_side(side, alist):
     """Return selected parts dependent on side_"""
     if side == '+':
@@ -2700,7 +2644,7 @@ def _select_side(side, alist):
 
 
 def cut2AtPlane(F, p, n, side='', atol=None, newprops=None):
-    """_Returns all elements of the Formex cut at plane.
+    """Returns all elements of the Formex cut at plane.
 
     F is a Formex of plexitude 2.
     p is a point specified by 3 coordinates.
@@ -2732,8 +2676,8 @@ def cut2AtPlane(F, p, n, side='', atol=None, newprops=None):
     B = F.clip(above==0)
     cutting = (above>0)*(below>0)
     if newprops:
-       A.setProp(newprops[0])
-       B.setProp(newprops[1])
+        A.setProp(newprops[0])
+        B.setProp(newprops[1])
 
     if cutting.any():
         G = F.clip(cutting)
@@ -2746,8 +2690,8 @@ def cut2AtPlane(F, p, n, side='', atol=None, newprops=None):
         G[i0, 0, :] = H[i0, 1, :] = g[i0].reshape(-1, 3)
         G[i1, 1, :] = H[i1, 0, :] = g[i1].reshape(-1, 3)
         if newprops:
-           G.setProp(newprops[2])
-           H.setProp(newprops[3])
+            G.setProp(newprops[2])
+            H.setProp(newprops[3])
         A += G
         B += H
 
@@ -2802,50 +2746,66 @@ def cut3AtPlane(F, p, n, side='', atol=None, newprops=None):
             newprops = newprops[:7]
             for prop in newprops:
                 if not (prop is None or at.isInt(prop)):
-                    raise
-        except:
-            newprops = arange(7)
+                    raise ValueError("newprops values should be int")
+        except ValueError:
+            newprops = np.arange(7)
     side = _sane_side(side)
 
-    p = asarray(p).reshape(-1, 3)
-    n = asarray(n).reshape(-1, 3)
+    p = np.asarray(p).reshape(-1, 3)
+    n = np.asarray(n).reshape(-1, 3)
     nplanes = len(p)
-    test = stack([F.test('any', n[i], p[i], atol=atol) for i in range(nplanes)]).all(axis=0)  # elements having part at positive side of all planes
-    F_pos = F.clip(test)  # save elements having part at positive side of all planes
+    # elements having part at positive side of all planes
+    test = np.stack([F.test('any', n[i], p[i], atol=atol)
+                     for i in range(nplanes)]).all(axis=0)
+    # save elements having part at positive side of all planes
+    F_pos = F.clip(test)
     if side in '-':  # Dirty trick: this also includes side='' !
-        F_neg = F.cclip(test)  # save elements completely at negative side of one of the planes
+        # save elements completely at negative side of one of the planes
+        F_neg = F.cclip(test)
     else:
         F_neg = None
     if F_pos.nelems() != 0:
-        test = stack([F_pos.test('all', n[i], p[i], atol=-atol) for i in range(nplanes)]).all(axis=0)  # elements completely at positive side of all planes
-        F_cut = F_pos.cclip(test)  # save elements that will be cut by one of the planes
-        F_pos = F_pos.clip(test)  # save elements completely at positive side of all planes
+        # elements completely at positive side of all planes
+        test = np.stack([F_pos.test('all', n[i], p[i], atol=-atol)
+                         for i in range(nplanes)]).all(axis=0)
+        # save elements that will be cut by one of the planes
+        F_cut = F_pos.cclip(test)
+        # save elements completely at positive side of all planes
+        F_pos = F_pos.clip(test)
         if F_cut.nelems() != 0:
             if nplanes == 1:
                 if side == '+':
-                    F_pos += _cutElements3AtPlane(F_cut, p[0], n[0], newprops, side, atol)
+                    F_pos += _cutElements3AtPlane(
+                        F_cut, p[0], n[0], newprops, side, atol)
                 elif side == '-':
-                    F_neg += _cutElements3AtPlane(F_cut, p[0], n[0], newprops, side, atol)
+                    F_neg += _cutElements3AtPlane(
+                        F_cut, p[0], n[0], newprops, side, atol)
                 elif side == '':
-                    cut_pos, cut_neg = _cutElements3AtPlane(F_cut, p[0], n[0], newprops, side, atol)
+                    cut_pos, cut_neg = _cutElements3AtPlane(
+                        F_cut, p[0], n[0], newprops, side, atol)
                     F_pos += cut_pos
                     F_neg += cut_neg
             elif nplanes > 1:
                 S = F_cut
                 for i in range(nplanes):
                     if i > 0:
-                        # due to the projection of vertices with |distance| < atol on plane i-1, some elements can be completely at negative side of plane i instead of cut by plane i
+                        # due to the projection of vertices with |distance| <
+                        # atol on plane i-1, some elements can be completely
+                        # at negative side of plane i instead of cut by plane i
                         t = S.test('any', n[i], p[i], atol=atol)
                         if side in '-':
-                            F_neg += S.cclip(t)  # save elements completely at negative side of plane i
-                        S = S.clip(t)  # save elements at positive side of plane i
+                            # save elements at negative side of plane i
+                            F_neg += S.cclip(t)
+                        S = S.clip(t)  # save at positive side of plane i
                     t = S.test('all', n[i], p[i], atol=-atol)
-                    R = S.clip(t)  # save elements completely at positive side of plane i
-                    S = S.cclip(t)  # save elements that will be cut by plane i
+                    R = S.clip(t)  # save elements at + side of plane i
+                    S = S.cclip(t)  # save elements cut by plane i
                     if side == '+':
-                        cut_pos = _cutElements3AtPlane(S, p[i], n[i], newprops, '+', atol)
+                        cut_pos = _cutElements3AtPlane(
+                            S, p[i], n[i], newprops, '+', atol)
                     elif side in '-':
-                        cut_pos, cut_neg = _cutElements3AtPlane(S, p[i], n[i], newprops, '', atol)
+                        cut_pos, cut_neg = _cutElements3AtPlane(
+                            S, p[i], n[i], newprops, '', atol)
                         F_neg += cut_neg
                     S = R + cut_pos
                 F_pos += S
@@ -2887,19 +2847,21 @@ def _cutElements3AtPlane(F, p, n, newprops=None, side='', atol=0.):
 
     from pyformex.geomtools import intersectionSWP
     C = [connect([F, F], nodid=ax) for ax in [[0, 1], [1, 2], [2, 0]]]
-    errh = seterr(divide='ignore', invalid='ignore')
-    res = [intersectionSWP(Ci.coords, p, n, mode='pair', return_all=True, atol=atol) for Ci in C]
-    seterr(**errh)
-    t = column_stack([r[0] for r in res])
-    P = stack([r[1] for r in res], axis=1)
+    errh = np.seterr(divide='ignore', invalid='ignore')
+    res = [intersectionSWP(Ci.coords, p, n, mode='pair',
+                           return_all=True, atol=atol) for Ci in C]
+    np.seterr(**errh)
+    t = np.column_stack([r[0] for r in res])
+    P = np.stack([r[1] for r in res], axis=1)
     del res
     T = (t >= 0.)*(t <= 1.)
     d = F.coords.distanceFromPlane(p, n)
     U = abs(d) < atol
     V = U.sum(axis=-1)  # number of vertices with |distance| < atol
-    F1_pos = F2_pos = F3_pos = F4_pos = F5_pos = F6_pos = F7_pos = F1_neg = F2_neg = F3_neg = F4_neg = F5_neg = F6_neg = F7_neg = Formex()
+    F1_pos = F2_pos = F3_pos = F4_pos = F5_pos = F6_pos = F7_pos = F1_neg = \
+        F2_neg = F3_neg = F4_neg = F5_neg = F6_neg = F7_neg = Formex()
     # No vertices with |distance| < atol => triangles with 2 intersections
-    w1 = where(V==0)[0]
+    w1 = np.where(V==0)[0]
     if w1.size > 0:
         T1 = T[w1]
         P1 = P[w1][T1].reshape(-1, 2, 3)
@@ -2910,26 +2872,34 @@ def _cutElements3AtPlane(F, p, n, newprops=None, side='', atol=0.):
         else:
             p1 = F.prop[w1]
         # split problem in two cases
-        w11 = where(d1[:, 0]*d1[:, 1]*d1[:, 2] > 0.)[0]  # case 1: triangle at positive side after cut
-        w12 = where(d1[:, 0]*d1[:, 1]*d1[:, 2] < 0.)[0]  # case 2: quadrilateral at positive side after cut
+        # case 1: triangle at positive side after cut
+        w11 = np.where(d1[:, 0]*d1[:, 1]*d1[:, 2] > 0.)[0]
+        # case 2: quadrilateral at positive side after cut
+        w12 = np.where(d1[:, 0]*d1[:, 1]*d1[:, 2] < 0.)[0]
         # case 1: triangle at positive side after cut
         if w11.size > 0:
             T11 = T1[w11]
             P11 = P1[w11]
             F11 = F1[w11]
             if side in '+':
-                v1 = where(T11[:, 0]*T11[:, 2] == 1, 0, where(T11[:, 0]*T11[:, 1] == 1, 1, 2))
-                K1 = asarray([F11[j, v1[j]] for j in range(shape(F11)[0])]).reshape(-1, 1, 3)
-                E1_pos = column_stack([P11, K1])
+                v1 = np.where(T11[:, 0]*T11[:, 2] == 1, 0,
+                              np.where(T11[:, 0]*T11[:, 1] == 1, 1, 2))
+                K1 = np.asarray([F11[j, v1[j]] for j in
+                                 range(F11.shape[0])]).reshape(-1, 1, 3)
+                E1_pos = np.column_stack([P11, K1])
                 F1_pos = Formex(E1_pos, get_new_prop(p1, w11, newprops[0]))
             if side in '-':  # quadrilateral at negative side after cut
-                v2 = where(T11[:, 0]*T11[:, 2] == 1, 2, where(T11[:, 0]*T11[:, 1] == 1, 2, 0))
-                v3 = where(T11[:, 0]*T11[:, 2] == 1, 1, where(T11[:, 0]*T11[:, 1] == 1, 0, 1))
-                K2 = asarray([F11[j, v2[j]] for j in range(shape(F11)[0])]).reshape(-1, 1, 3)
-                K3 = asarray([F11[j, v3[j]] for j in range(shape(F11)[0])]).reshape(-1, 1, 3)
-                E2_neg = column_stack([P11, K2])
+                v2 = np.where(T11[:, 0]*T11[:, 2] == 1, 2,
+                              np.where(T11[:, 0]*T11[:, 1] == 1, 2, 0))
+                v3 = np.where(T11[:, 0]*T11[:, 2] == 1, 1,
+                              np.where(T11[:, 0]*T11[:, 1] == 1, 0, 1))
+                K2 = np.asarray([F11[j, v2[j]] for j in
+                                 range(F11.shape[0])]).reshape(-1, 1, 3)
+                K3 = np.asarray([F11[j, v3[j]] for j in
+                                 range(F11.shape[0])]).reshape(-1, 1, 3)
+                E2_neg = np.column_stack([P11, K2])
                 F2_neg = Formex(E2_neg, get_new_prop(p1, w11, newprops[1]))
-                E3_neg = column_stack([P11[:, 0].reshape(-1, 1, 3), K2, K3])
+                E3_neg = np.column_stack([P11[:, 0].reshape(-1, 1, 3), K2, K3])
                 F3_neg = Formex(E3_neg, get_new_prop(p1, w11, newprops[2]))
         # case 2: quadrilateral at positive side after cut
         if w12.size > 0:
@@ -2937,21 +2907,27 @@ def _cutElements3AtPlane(F, p, n, newprops=None, side='', atol=0.):
             P12 = P1[w12]
             F12 = F1[w12]
             if side in '+':
-                v2 = where(T12[:, 0]*T12[:, 2] == 1, 2, where(T12[:, 0]*T12[:, 1] == 1, 2, 0))
-                v3 = where(T12[:, 0]*T12[:, 2] == 1, 1, where(T12[:, 0]*T12[:, 1] == 1, 0, 1))
-                K2 = asarray([F12[j, v2[j]] for j in range(shape(F12)[0])]).reshape(-1, 1, 3)
-                K3 = asarray([F12[j, v3[j]] for j in range(shape(F12)[0])]).reshape(-1, 1, 3)
-                E2_pos = column_stack([P12, K2])
+                v2 = np.where(T12[:, 0]*T12[:, 2] == 1, 2,
+                              np.where(T12[:, 0]*T12[:, 1] == 1, 2, 0))
+                v3 = np.where(T12[:, 0]*T12[:, 2] == 1, 1,
+                              np.where(T12[:, 0]*T12[:, 1] == 1, 0, 1))
+                K2 = np.asarray([F12[j, v2[j]] for j in
+                                 range(F12.shape[0])]).reshape(-1, 1, 3)
+                K3 = np.asarray([F12[j, v3[j]] for j in
+                                 range(F12.shape[0])]).reshape(-1, 1, 3)
+                E2_pos = np.column_stack([P12, K2])
                 F2_pos = Formex(E2_pos, get_new_prop(p1, w12, newprops[1]))
-                E3_pos = column_stack([P12[:, 0].reshape(-1, 1, 3), K2, K3])
+                E3_pos = np.column_stack([P12[:, 0].reshape(-1, 1, 3), K2, K3])
                 F3_pos = Formex(E3_pos, get_new_prop(p1, w12, newprops[2]))
             if side in '-':  # triangle at negative side after cut
-                v1 = where(T12[:, 0]*T12[:, 2] == 1, 0, where(T12[:, 0]*T12[:, 1] == 1, 1, 2))
-                K1 = asarray([F12[j, v1[j]] for j in range(shape(F12)[0])]).reshape(-1, 1, 3)
-                E1_neg = column_stack([P12, K1])
+                v1 = np.where(T12[:, 0]*T12[:, 2] == 1, 0,
+                              np.where(T12[:, 0]*T12[:, 1] == 1, 1, 2))
+                K1 = np.asarray([F12[j, v1[j]] for j in
+                                 range(F12.shape[0])]).reshape(-1, 1, 3)
+                E1_neg = np.column_stack([P12, K1])
                 F1_neg = Formex(E1_neg, get_new_prop(p1, w12, newprops[0]))
     # One vertex with |distance| < atol
-    w2 = where(V==1)[0]
+    w2 = np.where(V==1)[0]
     if w2.size > 0:
         F2 = F[w2]
         d2 = d[w2]
@@ -2962,80 +2938,88 @@ def _cutElements3AtPlane(F, p, n, newprops=None, side='', atol=0.):
             p2 = F.prop[w2]
         # split problem in three cases
         W = (d2 > atol).sum(axis=-1)
-        w21 = where(W == 2)[0]  # case 1: two vertices at positive side
-        w22 = where(W == 1)[0]  # case 2: one vertex at positive side
-        w23 = where(W == 0)[0]  # case 3: no vertices at positive side
+        w21 = np.where(W == 2)[0]  # case 1: two vertices at positive side
+        w22 = np.where(W == 1)[0]  # case 2: one vertex at positive side
+        w23 = np.where(W == 0)[0]  # case 3: no vertices at positive side
         # case 1: two vertices at positive side
         if w21.size > 0 and side in '+':
             F21 = F2[w21]
             U21 = U2[w21]
             K1 = F21[U21]  # vertices with |distance| < atol
-            n = normalize(n)
-            K1 = (K1 - n*d2[w21][U21].reshape(-1, 1)).reshape(-1, 1, 3)  # project vertices on plane (p,n)
-            K2 = F21[d2[w21]>atol].reshape(-1, 2, 3)  # vertices with distance > atol
-            E4_pos = column_stack([K1, K2])
+            n = at.normalize(n)
+            # project vertices on plane (p,n)
+            K1 = (K1 - n*d2[w21][U21].reshape(-1, 1)).reshape(-1, 1, 3)
+            K2 = F21[d2[w21]>atol].reshape(-1, 2, 3)  # verts with dist > atol
+            E4_pos = np.column_stack([K1, K2])
             F4_pos = Formex(E4_pos, get_new_prop(p2, w21, newprops[3]))
         # case 2: one vertex at positive side
         if w22.size > 0:
             F22 = F2[w22]
             U22 = U2[w22]
             K1 = F22[U22]  # vertices with |distance| < atol
-            K1 = (K1 - n*d2[w22][U22].reshape(-1, 1)).reshape(-1, 1, 3)  # project vertices on plane (p,n)
-            P22 = P[w2][w22][roll(U22, 1, axis=-1)].reshape(-1, 1, 3)  # intersection points
+            # project vertices on plane (p,n)
+            K1 = (K1 - n*d2[w22][U22].reshape(-1, 1)).reshape(-1, 1, 3)
+            # intersection points
+            P22 = P[w2][w22][np.roll(U22, 1, axis=-1)].reshape(-1, 1, 3)
             if side in '+':
-                K2 = F22[d2[w22]>atol].reshape(-1, 1, 3)  # vertices with distance > atol
-                E5_pos = column_stack([P22, K1, K2])
+                K2 = F22[d2[w22]>atol].reshape(-1, 1, 3)  # verts with dist > atol
+                E5_pos = np.column_stack([P22, K1, K2])
                 F5_pos = Formex(E5_pos, get_new_prop(p2, w22, newprops[4]))
             if side in '-':
-                K3 = F22[d2[w22]<-atol].reshape(-1, 1, 3)  # vertices with distance < - atol
-                E5_neg = column_stack([P22, K1, K3])
+                K3 = F22[d2[w22]<-atol].reshape(-1, 1, 3)  # verts with dist < -atol
+                E5_neg = np.column_stack([P22, K1, K3])
                 F5_neg = Formex(E5_neg, get_new_prop(p2, w22, newprops[4]))
         # case 3: no vertices at positive side
         if w23.size > 0 and side in '-':
             F23 = F2[w23]
             U23 = U2[w23]
             K1 = F23[U23]  # vertices with |distance| < atol
-            K1 = (K1 - n*d2[w23][U23].reshape(-1, 1)).reshape(-1, 1, 3)  # project vertices on plane (p,n)
-            K2 = F23[d2[w23]<-atol].reshape(-1, 2, 3)  # vertices with distance < - atol
-            E4_neg = column_stack([K1, K2])
+            # project vertices on plane (p,n)
+            K1 = (K1 - n*d2[w23][U23].reshape(-1, 1)).reshape(-1, 1, 3)
+            # vertices with distance < - atol
+            K2 = F23[d2[w23]<-atol].reshape(-1, 2, 3)
+            E4_neg = np.column_stack([K1, K2])
             F4_neg = Formex(E4_neg, get_new_prop(p2, w23, newprops[3]))
     # Two vertices with |distance| < atol
-    w3 = where(V==2)[0]
+    w3 = np.where(V==2)[0]
     if w3.size > 0:
         F3 = F[w3]
         d3 = d[w3]
         U3 = U[w3]
         # split problem in two cases
         W = (d3 > atol).sum(axis=-1)
-        w31 = where(W == 1)[0]  # case 1: one vertex at positive side
-        w32 = where(W == 0)[0]  # case 2: no vertices at positive side
+        w31 = np.where(W == 1)[0]  # case 1: one vertex at positive side
+        w32 = np.where(W == 0)[0]  # case 2: no vertices at positive side
         # case 1: one vertex at positive side
         if w31.size > 0 and side in '+':
             F31 = F3[w31]
             U31 = U3[w31]
             K1 = F31[U31]  # vertices with |distance| < atol
-            K1 = (K1 - n*d3[w31][U31].reshape(-1, 1)).reshape(-1, 2, 3)  # project vertices on plane (p,n)
-            K2 = F31[d3[w31]>atol].reshape(-1, 1, 3)  # vertices with distance > atol
-            E6_pos = column_stack([K1, K2])
+            # project vertices on plane (p,n)
+            K1 = (K1 - n*d3[w31][U31].reshape(-1, 1)).reshape(-1, 2, 3)
+            K2 = F31[d3[w31]>atol].reshape(-1, 1, 3)  # verts with dist > atol
+            E6_pos = np.column_stack([K1, K2])
             F6_pos = Formex(E6_pos, get_new_prop(F.prop, w31, newprops[5]))
         # case 2: no vertices at positive side
         if w32.size > 0 and side in '-':
             F32 = F3[w32]
             U32 = U3[w32]
             K1 = F32[U32]  # vertices with |distance| < atol
-            K1 = (K1 - n*d3[w32][U32].reshape(-1, 1)).reshape(-1, 2, 3)  # project vertices on plane (p,n)
-            K2 = F32[d3[w32]<-atol].reshape(-1, 1, 3)  # vertices with distance < - atol
-            E6_neg = column_stack([K1, K2])
+            # project vertices on plane (p,n)
+            K1 = (K1 - n*d3[w32][U32].reshape(-1, 1)).reshape(-1, 2, 3)
+            K2 = F32[d3[w32]<-atol].reshape(-1, 1, 3)  # verts with dist < -atol
+            E6_neg = np.column_stack([K1, K2])
             F6_neg = Formex(E6_neg, get_new_prop(F.prop, w32, newprops[5]))
     # Three vertices with |distance| < atol
-    w4 = where(V==3)[0]
+    w4 = np.where(V==3)[0]
     if w4.size > 0:
         F4 = F[w4]
         d4 = d[w4]
         U4 = U[w4]
         if side in '+':
             K1 = F4[U4]  # vertices with |distance| < atol
-            K1 = (K1 - n*d4[U4].reshape(-1, 1)).reshape(-1, 3, 3)  # project vertices on plane (p,n)
+            # project vertices on plane (p,n)
+            K1 = (K1 - n*d4[U4].reshape(-1, 1)).reshape(-1, 3, 3)
             E7_pos = K1
             F7_pos = Formex(E7_pos, get_new_prop(F.prop, w4, newprops[6]))
         if side in '-':

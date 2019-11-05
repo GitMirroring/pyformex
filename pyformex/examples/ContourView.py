@@ -34,8 +34,9 @@ _topics = ['geometry', 'rendering']
 _techniques = ['outline', 'contour']
 
 from pyformex.gui.draw import *
-
 import pyformex as pf
+from pyformex.candy import Horse
+
 
 def outlineBox(F, axis, dmin, dmax):
     """Construct an outlinebox from an outline curve
@@ -57,7 +58,7 @@ def run():
     resetAll()
     smooth()
     clear()
-    S = TriSurface.read(getcfg('datadir') / 'horse.off')
+    S = Horse()
     perspective(False)
     SA = draw(S)
     setDrawOptions(view='cur', bbox=None)

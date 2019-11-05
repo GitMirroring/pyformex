@@ -87,18 +87,16 @@ Planned renaming of functions::
     insideTriangle
 
 """
-
 import numpy as np
 
+from pyformex import arraytools as at
 from pyformex import utils
 from pyformex import multi
-from pyformex import arraytools as at
-from pyformex.formex import *
+from pyformex.coords import Coords
+from pyformex.formex import Formex
 
 
-#
-#  TODO : these functions need doctests!
-#
+# TODO: this needs docstrings and doctests
 
 class Line(object):
     def __init__(self, P, n=None):
@@ -107,15 +105,15 @@ class Line(object):
                 self.data = P.data
                 return
             elif not isinstance(P, tuple):
-                P = checkArray(P, shape=(-1, 2, 3))
+                P = at.checkArray(P, shape=(-1, 2, 3))
                 P[:, 1, :] -= P[:, 0, :]
                 self.data = P
                 return
             elif isinstance(P, tuple):
                 P, n = P
-        P = checkArray(P, shape=(-1, 3))
-        n = checkArray(n, shape=(P.shape[0], 3))
-        self.data = stack([P, n], axis=1)
+        P = at.checkArray(P, shape=(-1, 3))
+        n = at.checkArray(n, shape=(P.shape[0], 3))
+        self.data = np.stack([P, n], axis=1)
 
 
     @property
@@ -150,7 +148,7 @@ def pointsAtLines(q, m, t):
 
     Returns a Coords array with the points at parameter values t.
     """
-    t = t[..., newaxis]
+    t = t[..., np.newaxis]
     return Coords(q+t*m)
 
 
@@ -170,10 +168,7 @@ def pointsAtSegments(S, t):
     return pointsAtLines(q0, q1-q0, t)
 
 
-
 ################## intersection #######################
-#
-
 
 def intersectLineWithLine(q1, m1, q2, m2, mode='all', times=False):
     """Find the common perpendicular of lines (q1,m1) and lines (q2,m2)
@@ -258,28 +253,28 @@ def intersectLineWithLine(q1, m1, q2, m2, mode='all', times=False):
 
     """
     if mode == 'all':
-        q1 = asarray(q1).reshape(-1, 1, 3)
-        m1 = asarray(m1).reshape(-1, 1, 3)
-        q2 = asarray(q2).reshape(1, -1, 3)
-        m2 = asarray(m2).reshape(1, -1, 3)
+        q1 = np.asarray(q1).reshape(-1, 1, 3)
+        m1 = np.asarray(m1).reshape(-1, 1, 3)
+        q2 = np.asarray(q2).reshape(1, -1, 3)
+        m2 = np.asarray(m2).reshape(1, -1, 3)
     else:
-        q1 = asarray(q1).reshape(-1, 3)
-        m1 = asarray(m1).reshape(-1, 3)
-        q2 = asarray(q2).reshape(-1, 3)
-        m2 = asarray(m2).reshape(-1, 3)
+        q1 = np.asarray(q1).reshape(-1, 3)
+        m1 = np.asarray(m1).reshape(-1, 3)
+        q2 = np.asarray(q2).reshape(-1, 3)
+        m2 = np.asarray(m2).reshape(-1, 3)
 
-    dot11 = dotpr(m1, m1)
-    dot22 = dotpr(m2, m2)
-    dot12 = dotpr(m1, m2)
+    dot11 = at.dotpr(m1, m1)
+    dot22 = at.dotpr(m2, m2)
+    dot12 = at.dotpr(m1, m2)
     denom = (dot12**2-dot11*dot22)
     q12 = q2-q1
-    dot11 = dot11[..., newaxis]
-    dot22 = dot22[..., newaxis]
-    dot12 = dot12[..., newaxis]
-    errh = seterr(divide='ignore', invalid='ignore')
-    t1 = dotpr(q12, m2*dot12-m1*dot22) / denom
-    t2 = dotpr(q12, m2*dot11-m1*dot12) / denom
-    seterr(**errh)
+    dot11 = dot11[..., np.newaxis]
+    dot22 = dot22[..., np.newaxis]
+    dot12 = dot12[..., np.newaxis]
+    errh = np.seterr(divide='ignore', invalid='ignore')
+    t1 = at.dotpr(q12, m2*dot12-m1*dot22) / denom
+    t2 = at.dotpr(q12, m2*dot11-m1*dot12) / denom
+    np.seterr(**errh)
     if times:
         return t1, t2
     else:
@@ -333,24 +328,24 @@ def intersectLineWithPlane(q, m, p, n, mode='all', times=False):
     [[ 2. 0. 0.]
      [ 0. 3. 0.]]
     """
-    q = checkArray(q, (-1, 3), 'f', 'i')
-    m = checkArray(m, (-1, 3), 'f', 'i')
-    p = checkArray(p, (-1, 3), 'f', 'i')
-    n = checkArray(n, (-1, 3), 'f', 'i')
+    q = at.checkArray(q, (-1, 3), 'f', 'i')
+    m = at.checkArray(m, (-1, 3), 'f', 'i')
+    p = at.checkArray(p, (-1, 3), 'f', 'i')
+    n = at.checkArray(n, (-1, 3), 'f', 'i')
 
-    errh = seterr(divide='ignore', invalid='ignore')
+    errh = np.seterr(divide='ignore', invalid='ignore')
     if mode == 'all':
-        t = (dotpr(p, n) - inner(q, n)) / inner(m, n)
+        t = (at.dotpr(p, n) - np.inner(q, n)) / np.inner(m, n)
     elif mode == 'pair':
-        t = dotpr(n, p-q) / dotpr(m, n)
-    seterr(**errh)
+        t = at.dotpr(n, p-q) / at.dotpr(m, n)
+    np.seterr(**errh)
 
     if times:
         return t
     else:
         if mode == 'all':
-            q = q[:, newaxis]
-            m = m[:, newaxis]
+            q = q[:, np.newaxis]
+            m = m[:, np.newaxis]
         return pointsAtLines(q, m, t)
 
 
@@ -417,9 +412,9 @@ def intersectionSWP(S, p, n, mode='all', return_all=False, atol=0.):
     - `wl`: (n,) line indices corresponding with the returned intersections.
     - `wp`: (n,) plane indices corresponding with the returned intersections
     """
-    S = asanyarray(S).reshape(-1, 2, 3)
-    p = asanyarray(p).reshape(-1, 3)
-    n = asanyarray(n).reshape(-1, 3)
+    S = np.asanyarray(S).reshape(-1, 2, 3)
+    p = np.asanyarray(p).reshape(-1, 3)
+    n = np.asanyarray(n).reshape(-1, 3)
     # Find intersection parameters
     t = intersectionTimesSWP(S, p, n, mode)
 
@@ -428,17 +423,17 @@ def intersectionSWP(S, p, n, mode='all', return_all=False, atol=0.):
         ok = (t >= 0.0-atol) * (t <= 1.0+atol)
         t = t[ok]
         if mode == 'all':
-            wl, wt = where(ok)
+            wl, wt = np.where(ok)
         elif mode == 'pair':
             S = S[ok]
-            wl = wt = where(ok)[0]
+            wl = wt = np.where(ok)[0]
 
     if len(t) > 0:
         if mode == 'all':
-            S = S[:, newaxis]
+            S = S[:, np.newaxis]
         x = pointsAtSegments(S, t)
         if x.ndim == 1:
-            x = x.reshape(1, 3)
+            np.reshape(x, (1, 3))
         if mode == 'all' and not return_all:
             x = x[ok]
     else:
@@ -452,7 +447,7 @@ def intersectionSWP(S, p, n, mode='all', return_all=False, atol=0.):
 
 
 def intersectionPointsSWP(S, p, n, mode='all', return_all=False, atol=0.):
-    """Return the intersection points of line segments S with planes (p,n) within tolerance atol.
+    """Return the intersection points of line segments S with planes (p,n).
 
     This is like :func:`intersectionSWP` but does not return the parameter
     values. It is equivalent to::
@@ -482,7 +477,7 @@ def intersectionTimesLWT(q, m, F, mode='all'):
     Returns a (nq,nF) shaped (`mode=all`) array of parameter values t,
       such that the intersection points are given q+tm.
     """
-    Fn = cross(F[..., 1, :]-F[..., 0, :], F[..., 2, :]-F[..., 1, :])
+    Fn = np.cross(F[..., 1, :]-F[..., 0, :], F[..., 2, :]-F[..., 1, :])
     return intersectionTimesLWP(q, m, F[..., 0, :], Fn, mode)
 
 
@@ -506,9 +501,9 @@ def intersectionPointsLWT(q, m, F, mode='all', return_all=False):
       intersection points, else, a tuple of intersection points with shape (n,3)
       and line and plane indices with shape (n), where n <= nq*nF.
     """
-    q = asanyarray(q).reshape(-1, 3)
-    m = asanyarray(m).reshape(-1, 3)
-    F = asanyarray(F).reshape(-1, 3, 3)
+    q = np.asanyarray(q).reshape(-1, 3)
+    m = np.asanyarray(m).reshape(-1, 3)
+    F = np.asanyarray(F).reshape(-1, 3, 3)
     if not return_all:
         # Find lines passing through the bounding spheres of the triangles
         r, c, n = triangleBoundingCircle(F)
@@ -518,15 +513,16 @@ def intersectionPointsLWT(q, m, F, mode='all', return_all=False):
             #
             # TODO: check if/why this is slower
             # If so, we should move this into distanceFromLine
-            #
-##            d = distanceFromLine(c,(q,m),mode).transpose() # this is much slower for large arrays
-            d = row_stack([distanceFromLine(c, ([q[i]], [m[i]]), mode) for i in range(q.shape[0])])
-            wl, wt = where(d<=r)
+            # this is much slower for large arrays
+            # d = distanceFromLine(c,(q,m),mode).transpose()
+            d = np.row_stack([distanceFromLine(c, ([q[i]], [m[i]]), mode)
+                              for i in range(q.shape[0])])
+            wl, wt = np.where(d<=r)
         elif mode == 'pair':
             d = distanceFromLine(c, (q, m), mode)
-            wl = wt = where(d<=r)[0]
+            wl = wt = np.where(d<=r)[0]
         if wl.size == 0:
-            return empty((0, 3,), dtype=float), wl, wt
+            return np.empty((0, 3,), dtype=float), wl, wt
         q, m, F = q[wl], m[wl], F[wt]
     t = intersectionTimesLWT(q, m, F, mode)
     if mode == 'all':
@@ -534,12 +530,12 @@ def intersectionPointsLWT(q, m, F, mode='all', return_all=False):
         # TODO:
         ## !!!!! CAN WE EVER GET HERE? only if return_all??
         #
-        q = q[:, newaxis]
-        m = m[:, newaxis]
+        q = q[:, np.newaxis]
+        m = m[:, np.newaxis]
     x = pointsAtLines(q, m, t)
     if not return_all:
         # Find points inside the faces
-        ok = insideTriangle(F, x[newaxis]).reshape(-1)
+        ok = insideTriangle(F, x[np.newaxis]).reshape(-1)
         return x[ok], wl[ok], wt[ok]
     else:
         return x
@@ -561,7 +557,7 @@ def intersectionTimesSWT(S, F, mode='all'):
     such that the intersection points are given by
     `(1-t)*S[...,0,:] + t*S[...,1,:]`.
     """
-    Fn = cross(F[..., 1, :]-F[..., 0, :], F[..., 2, :]-F[..., 1, :])
+    Fn = np.cross(F[..., 1, :]-F[..., 0, :], F[..., 2, :]-F[..., 1, :])
     return intersectionTimesSWP(S, F[..., 0, :], Fn, mode)
 
 
@@ -587,32 +583,33 @@ def intersectionPointsSWT(S, F, mode='all', return_all=False):
       and line and plane indices with shape (n), where n <= nS*nF.
     """
 
-    S = asanyarray(S).reshape(-1, 2, 3)
-    F = asanyarray(F).reshape(-1, 3, 3)
+    S = np.asanyarray(S).reshape(-1, 2, 3)
+    F = np.asanyarray(F).reshape(-1, 3, 3)
     if not return_all:
         # Find lines passing through the bounding spheres of the triangles
         r, c, n = triangleBoundingCircle(F)
         if mode == 'all':
             #
-            # TODO: check why, if so move into distanceFromLine
-            #
-##            d = distanceFromLine(c,S,mode).transpose() # this is much slower for large arrays
+            # this is much slower for large arrays
+            # TODO: check why
+            # d = distanceFromLine(c,S,mode).transpose()
             mode = 'pair'
-            d = row_stack([distanceFromLine(c, S[i], mode) for i in range(S.shape[0])])
-            wl, wt = where(d<=r)
+            d = np.row_stack([distanceFromLine(c, S[i], mode)
+                              for i in range(S.shape[0])])
+            wl, wt = np.where(d<=r)
         elif mode == 'pair':
             d = distanceFromLine(c, S, mode)
-            wl = wt = where(d<=r)[0]
+            wl = wt = np.where(d<=r)[0]
         if wl.size == 0:
-            return empty((0, 3,), dtype=float), wl, wt
+            return np.empty((0, 3,), dtype=float), wl, wt
         S, F = S[wl], F[wt]
     t = intersectionTimesSWT(S, F, mode)
     if mode == 'all':
-        S = S[:, newaxis]
+        S = S[:, np.newaxis]
     x = pointsAtSegments(S, t)
     if not return_all:
         # Find points inside the segments and faces
-        ok = (t >= 0.0) * (t <= 1.0) * insideTriangle(F, x[newaxis]).reshape(-1)
+        ok = (t >= 0.0) * (t <= 1.0) * insideTriangle(F, x[np.newaxis]).reshape(-1)
         return x[ok], wl[ok], wt[ok]
     else:
         return x
@@ -633,19 +630,19 @@ def intersectionPointsPWP(p1, n1, p2, n2, p3, n3, mode='all'):
     Returns a (np1,np2,np3,3) shaped (`mode=all`) array of intersection points.
     """
     if mode == 'all':
-        p1 = asanyarray(p1).reshape(-1, 1, 1, 3)
-        n1 = asanyarray(n1).reshape(-1, 1, 1, 3)
-        p2 = asanyarray(p2).reshape(1, -1, 1, 3)
-        n2 = asanyarray(n2).reshape(1, -1, 1, 3)
-        p3 = asanyarray(p3).reshape(1, 1, -1, 3)
-        n3 = asanyarray(n3).reshape(1, 1, -1, 3)
-    dot1 = dotpr(p1, n1)[..., newaxis]
-    dot2 = dotpr(p2, n2)[..., newaxis]
-    dot3 = dotpr(p3, n3)[..., newaxis]
-    cross23 = cross(n2, n3)
-    cross31 = cross(n3, n1)
-    cross12 = cross(n1, n2)
-    denom = dotpr(n1, cross23)[..., newaxis]
+        p1 = np.asanyarray(p1).reshape(-1, 1, 1, 3)
+        n1 = np.asanyarray(n1).reshape(-1, 1, 1, 3)
+        p2 = np.asanyarray(p2).reshape(1, -1, 1, 3)
+        n2 = np.asanyarray(n2).reshape(1, -1, 1, 3)
+        p3 = np.asanyarray(p3).reshape(1, 1, -1, 3)
+        n3 = np.asanyarray(n3).reshape(1, 1, -1, 3)
+    dot1 = at.dotpr(p1, n1)[..., np.newaxis]
+    dot2 = at.dotpr(p2, n2)[..., np.newaxis]
+    dot3 = at.dotpr(p3, n3)[..., np.newaxis]
+    cross23 = np.cross(n2, n3)
+    cross31 = np.cross(n3, n1)
+    cross12 = np.cross(n1, n2)
+    denom = at.dotpr(n1, cross23)[..., np.newaxis]
     return (dot1*cross23+dot2*cross31+dot3*cross12)/denom
 
 
@@ -665,11 +662,11 @@ def intersectionLinesPWP(p1, n1, p2, n2, mode='all'):
     ``q+t*m``.
     """
     if mode == 'all':
-        p1 = asanyarray(p1).reshape(-1, 1, 3)
-        n1 = asanyarray(n1).reshape(-1, 1, 3)
-        p2 = asanyarray(p2).reshape(1, -1, 3)
-        n2 = asanyarray(n2).reshape(1, -1, 3)
-    m =  cross(n1, n2)
+        p1 = np.asanyarray(p1).reshape(-1, 1, 3)
+        n1 = np.asanyarray(n1).reshape(-1, 1, 3)
+        p2 = np.asanyarray(p2).reshape(1, -1, 3)
+        n2 = np.asanyarray(n2).reshape(1, -1, 3)
+    m = np.cross(n1, n2)
     q = intersectionPointsPWP(p1, n1, p2, n2, p1, m, mode='pair')
     return q, m
 
@@ -688,7 +685,7 @@ def intersectionSphereSphere(R, r, d):
     dd = R**2-r**2+d**2
     d2 = 2*d
     x = dd/d2
-    y = sqrt(d2**2*R**2 - dd**2) / d2
+    y = np.sqrt(d2**2*R**2 - dd**2) / d2
     return x, y
 
 
@@ -736,12 +733,12 @@ def projectPointOnPlane(X, p, n, mode='all'):
      [ 3. 1. 0.]]
 
     """
-    X = asarray(X).reshape(-1, 3)
-    p = asarray(p).reshape(-1, 3)
-    n = asarray(n).reshape(-1, 3)
-    t =  projectPointOnPlaneTimes(X, p, n, mode)
+    X = np.asarray(X).reshape(-1, 3)
+    p = np.asarray(p).reshape(-1, 3)
+    n = np.asarray(n).reshape(-1, 3)
+    t = projectPointOnPlaneTimes(X, p, n, mode)
     if mode == 'all':
-        X = X[:, newaxis]
+        X = X[:, np.newaxis]
     return pointsAtLines(X, n, t)
 
 
@@ -771,9 +768,9 @@ def projectPointOnPlaneTimes(X, p, n, mode='all'):
 
     """
     if mode == 'all':
-        return (dotpr(p, n) - inner(X, n)) / dotpr(n, n)
+        return (at.dotpr(p, n) - np.inner(X, n)) / at.dotpr(n, n)
     elif mode == 'pair':
-        return (dotpr(p, n) - dotpr(X, n)) / dotpr(n, n)
+        return (at.dotpr(p, n) - at.dotpr(X, n)) / at.dotpr(n, n)
 
 
 def projectPointOnLine(X, p, n, mode='all'):
@@ -812,9 +809,9 @@ def projectPointOnLine(X, p, n, mode='all'):
      [ 3. 1. 0.]]
 
     """
-    X = asarray(X).reshape(-1, 3)
-    p = asarray(p).reshape(-1, 3)
-    n = asarray(n).reshape(-1, 3)
+    X = np.asarray(X).reshape(-1, 3)
+    p = np.asarray(p).reshape(-1, 3)
+    n = np.asarray(n).reshape(-1, 3)
     t = projectPointOnLineTimes(X, p, n, mode)
     return pointsAtLines(p, n, t)
 
@@ -845,15 +842,15 @@ def projectPointOnLineTimes(X, p, n, mode='all'):
 
     """
     if mode == 'all':
-        return (inner(X, n) - dotpr(p, n)) / dotpr(n, n)
+        return (np.inner(X, n) - at.dotpr(p, n)) / at.dotpr(n, n)
     elif mode == 'pair':
-        return (dotpr(X, n) - dotpr(p, n)) / dotpr(n, n)
+        return (at.dotpr(X, n) - at.dotpr(p, n)) / at.dotpr(n, n)
 
 
 #################### distance ##############################
 
- #   distancesPFL             -> distanceFromLine
- #   distancesPFS             -> distanceFromLine
+#   distancesPFL             -> distanceFromLine
+#   distancesPFS             -> distanceFromLine
 
 # TODO: we should extend the method of Coords.distanceFromLine
 
@@ -900,7 +897,7 @@ def distanceFromLine(X, lines, mode='all'):
     """
     lines = Line(lines)
     if mode == 'all':
-        return column_stack(X.distanceFromLine(p, n) for p, n in zip(lines.p, lines.n))
+        return np.column_stack(X.distanceFromLine(p, n) for p, n in zip(lines.p, lines.n))
     else:
         Y = projectPointOnLine(X, lines.p, lines.n, mode)
         return at.length(Y-X)
@@ -928,11 +925,11 @@ def pointNearLine(X, p, n, atol, nproc=1):
     >>> print(pointNearLine(X,p,n,1.5,2))
     [array([1]), array([0, 1])]
     """
-    if isFloat(atol):
-         atol = [atol]*len(X)
-    atol = checkArray1D(atol, kind=None, allow=None, size=len(X))
+    if at.isFloat(atol):
+        atol = [atol]*len(X)
+    atol = at.checkArray1D(atol, kind=None, allow=None, size=len(X))
     if nproc == 1:
-        ip = [where(X.distanceFromLine(pi, ni) < atol)[0] for pi, ni in zip(p, n)]
+        ip = [np.where(X.distanceFromLine(pi, ni) < atol)[0] for pi, ni in zip(p, n)]
         return ip
     args = multi.splitArgs((X, p, n, atol), mask=(0, 1, 1, 0), nproc=nproc)
     tasks = [(pointNearLine, a) for a in args]
@@ -960,12 +957,12 @@ def faceDistance(X, Fp, return_points=False):
     if not Fp.shape[1] == 3:
         raise ValueError("Currently this function only works for triangular faces.")
     # Compute normals on the faces
-    Fn = cross(Fp[:, 1]-Fp[:, 0], Fp[:, 2]-Fp[:, 1])
+    Fn = np.cross(Fp[:, 1]-Fp[:, 0], Fp[:, 2]-Fp[:, 1])
     # Compute projection of points X on facets F
     Y = projectPointOnPlane(X, Fp[:, 0, :], Fn)
     # Find intersection points Y inside the facets
     inside = insideTriangle(Fp, Y)
-    pid = where(inside)[0]
+    pid = np.where(inside)[0]
     if pid.size == 0:
         if return_points:
             return [], [], []
@@ -977,7 +974,7 @@ def faceDistance(X, Fp, return_points=False):
     Y = Y[inside]
     dist = at.length(X-Y)
     # Get the shortest distances
-    OKpid, OKpos = groupArgmin(dist, pid)
+    OKpid, OKpos = at.groupArgmin(dist, pid)
     OKdist = dist[OKpos]
     if return_points:
         # Get the closest footpoints matching OKpid
@@ -1009,7 +1006,7 @@ def edgeDistance(X, Ep, return_points=False):
     Y = pointsAtLines(Ep[:, 0], En, t)
     # Find intersection points Y inside the edges
     inside = (t >= 0.) * (t <= 1.)
-    pid = where(inside)[0]
+    pid = np.where(inside)[0]
     if pid.size == 0:
         if return_points:
             return [], [], []
@@ -1021,7 +1018,7 @@ def edgeDistance(X, Ep, return_points=False):
     Y = Y[inside]
     dist = at.length(X-Y)
     # Get the shortest distances
-    OKpid, OKpos = groupArgmin(dist, pid)
+    OKpid, OKpos = at.groupArgmin(dist, pid)
     OKdist = dist[OKpos]
     if return_points:
         # Get the closest footpoints matching OKpid
@@ -1043,7 +1040,7 @@ def vertexDistance(X, Vp, return_points=False):
       and is only returned if return_points = True.
     """
     # Compute the distances
-    dist = at.length(X[:, newaxis]-Vp)
+    dist = at.length(X[:, np.newaxis]-Vp)
     # Get the shortest distances
     OKdist = dist.min(-1)
     if return_points:
@@ -1052,7 +1049,6 @@ def vertexDistance(X, Vp, return_points=False):
         OKpoints = Vp[minid]
         return OKdist, OKpoints
     return OKdist,
-
 
 
 ################ other functions #################################
@@ -1067,7 +1063,7 @@ def areaNormals(x):
     triangles. The area is always positive. The normal vectors are normalized.
     """
     x = x.reshape(-1, 3, 3)
-    area, normals = vectorPairAreaNormals(x[:, 1]-x[:, 0], x[:, 2]-x[:, 1])
+    area, normals = at.vectorPairAreaNormals(x[:, 1]-x[:, 0], x[:, 2]-x[:, 1])
     area *= 0.5
     return area, normals
 
@@ -1083,7 +1079,8 @@ def degenerate(area, normals):
 
     Returns a list of the degenerate element numbers as a sorted array.
     """
-    return unique(concatenate([where(area<=0)[0], where(isnan(normals))[0]]))
+    return np.unique(np.concatenate([np.where(area<=0)[0],
+                                     np.where(np.isnan(normals))[0]]))
 
 
 def hexVolume(x):
@@ -1106,14 +1103,16 @@ def hexVolume(x):
     [ 1.]
 
     """
-    x = checkArray(x, shape=(-1, 8, 3), kind='f')
+    x = at.checkArray(x, shape=(-1, 8, 3), kind='f')
     x71 = x[..., 6, :] - x[..., 1, :]
     x60 = x[..., 7, :] - x[..., 0, :]
     x72 = x[..., 6, :] - x[..., 3, :]
     x30 = x[..., 2, :] - x[..., 0, :]
     x50 = x[..., 5, :] - x[..., 0, :]
     x74 = x[..., 6, :] - x[..., 4, :]
-    return (vectorTripleProduct(x71+x60, x72, x30) + vectorTripleProduct(x60, x72+x50, x74) + vectorTripleProduct(x71, x50, x74+x30)) / 12
+    return (at.vectorTripleProduct(x71+x60, x72, x30)
+            + at.vectorTripleProduct(x60, x72+x50, x74)
+            + at.vectorTripleProduct(x71, x50, x74+x30)) / 12
 
 
 def levelVolumes(x):
@@ -1124,10 +1123,10 @@ def levelVolumes(x):
 
     If nplex == 2, returns the lengths of the straight line segments.
     If nplex == 3, returns the areas of the triangle elements.
-    If nplex == 4, returns the signed volumes of the tetraeder elements.
+    If nplex == 4, returns the signed volumes of the tetrahedron elements.
     Positive values result if vertex 3 is at the positive side of the plane
     defined by the vertices (0,1,2). Negative volumes are reported for
-    tetraeders having reversed vertex order.
+    tetrahedra having reversed vertex order.
 
     For any other value of nplex, raises an error.
     If successful, returns an (nelems,) shaped float array.
@@ -1136,11 +1135,13 @@ def levelVolumes(x):
     if nplex == 2:
         return at.length(x[:, 1]-x[:, 0])
     elif nplex == 3:
-        return vectorPairArea(x[:, 1]-x[:, 0], x[:, 2]-x[:, 1]) / 2
+        return at.vectorPairArea(x[:, 1]-x[:, 0], x[:, 2]-x[:, 1]) / 2
     elif nplex == 4:
-        return vectorTripleProduct(x[:, 1]-x[:, 0], x[:, 2]-x[:, 1], x[:, 3]-x[:, 0]) / 6
+        return at.vectorTripleProduct(x[:, 1]-x[:, 0], x[:, 2]-x[:, 1],
+                                      x[:, 3]-x[:, 0]) / 6
     else:
         raise ValueError("Plexitude should be one of 2, 3 or 4; got %s" % nplex)
+
 
 # TODO: move to Coords, rename to principalSizes(order=False)
 def inertialDirections(x):
@@ -1152,12 +1153,12 @@ def inertialDirections(x):
     these directions, ordered from the smallest to the largest direction.
 
     """
-    I = x.inertia()
+    I = x.inertia()  # noqa: E741
     Iprin, Iaxes = I.principal()
     C = I.ctr
     X = x.trl(-C).rot(Iaxes.T)
     sizes = X.sizes()
-    i = argsort(sizes)
+    i = np.argsort(sizes)
     return Iaxes[i], sizes[i]
 
 
@@ -1184,18 +1185,17 @@ def smallestDirection(x, method='inertia', return_size=False):
         from pyformex.trisurface import TriSurface
         n = x.shape[0]
         m = 3 * (n // 3)
-        e = arange(m)
-        random.shuffle(e)
+        e = np.arange(m)
+        np.random.shuffle(e)
         if n > m:
-            e = concatenate([e, [0, 1, n-1]])
-        #el = e[-3:]
+            e = np.concatenate([e, [0, 1, n-1]])
         S = TriSurface(x, e.reshape(-1, 3))
         A, N = S.areaNormals()
-        ok = where(isnan(N).sum(axis=1) == 0)[0]
+        ok = np.where(np.isnan(N).sum(axis=1) == 0)[0]
         N = N[ok]
         N = N*N
         N = N.mean(axis=0)
-        N = sqrt(N)
+        N = np.sqrt(N)
         N = at.normalize(N)
         return N
 
@@ -1228,9 +1228,9 @@ def distance(X, Y):
     Returns an (nX,nT) shaped array with the distances between all points of
     X and Y.
     """
-    X = asarray(X).reshape(-1, 3)
-    Y = asarray(Y).reshape(-1, 3)
-    return at.length(X[:, newaxis]-Y)
+    X = np.asarray(X).reshape(-1, 3)
+    Y = np.asarray(Y).reshape(-1, 3)
+    return at.length(X[:, np.newaxis]-Y)
 
 
 def closest(X, Y=None, return_dist=False):
@@ -1255,13 +1255,13 @@ def closest(X, Y=None, return_dist=False):
     """
     if Y is None:
         dist = distance(X, X)   # Compute all distances
-        ar = arange(X.shape[0])
+        ar = np.arange(X.shape[0])
         dist[ar, ar] = dist.max()+1.
     else:
         dist = distance(X, Y)   # Compute all distances
     ind = dist.argmin(-1)       # Locate the smallest distances
     if return_dist:
-        return ind, dist[arange(dist.shape[0]), ind]
+        return ind, dist[np.arange(dist.shape[0]), ind]
     else:
         return ind
 
@@ -1308,8 +1308,8 @@ def projectedArea(x, dir):
         dir = at.unitVector(dir)
     else:
         dir = at.normalize(dir)
-    x1 = roll(x, -1, axis=0)
-    area = vectorTripleProduct(Coords(dir), x, x1)
+    x1 = np.roll(x, -1, axis=0)
+    area = at.vectorTripleProduct(Coords(dir), x, x1)
     return 0.5 * area.sum()
 
 
@@ -1323,17 +1323,18 @@ def polygonNormals(x):
     two edges ending in each point.
     """
     if x.shape[1] < 3:
-        #raise ValueError("Cannot compute normals for plex-2 elements"
-        n = zeros_like(x)
+        # raise ValueError("Cannot compute normals for plex-2 elements"
+        n = np.zeros_like(x)
         n[:, :, 2] = -1.
         return n
 
-    ni = arange(x.shape[1])
-    nj = roll(ni, 1)
-    nk = roll(ni, -1)
+    ni = np.arange(x.shape[1])
+    nj = np.roll(ni, 1)
+    nk = np.roll(ni, -1)
     v1 = x-x[:, nj]
     v2 = x[:, nk]-x
-    n = vectorPairNormals(v1.reshape(-1, 3), v2.reshape(-1, 3)).reshape(x.shape)
+    n = at.vectorPairNormals(v1.reshape(-1, 3),
+                             v2.reshape(-1, 3)).reshape(x.shape)
     return n
 
 
@@ -1352,7 +1353,7 @@ def averageNormals(coords, elems, atNodes=False, treshold=None):
         # TODO: AVERAGE NORMALS THRESHOLD IS NOT IMPLEMENTED!
         pass
     normals = polygonNormals(coords[elems])
-    normals, cnt = nodalSum(normals, elems, coords.shape[0])
+    normals, cnt = at.nodalSum(normals, elems, coords.shape[0])
     # No need to take average, since we are going to normalize anyway
     normals = at.normalize(normals)
     if not atNodes:
@@ -1382,9 +1383,9 @@ def triangleInCircle(x):
     >>> print(center)
     [[ 0. 0. 0.]]
     """
-    checkArray(x, shape=(-1, 3, 3))
+    at.checkArray(x, shape=(-1, 3, 3))
     # Edge vectors
-    v = roll(x, -1, axis=1) - x
+    v = np.roll(x, -1, axis=1) - x
     v = at.normalize(v)
     # create bisecting lines in x0 and x1
     b0 = v[:, 0]-v[:, 2]
@@ -1394,7 +1395,7 @@ def triangleInCircle(x):
     # find distance to any side => radius
     radius = distanceFromLine(center, (x[:, 0], v[:, 0]), mode='pair')
     # normals
-    normal = cross(v[:, 0], v[:, 1])
+    normal = np.cross(v[:, 0], v[:, 1])
     normal /= at.length(normal).reshape(-1, 1)
     return radius, center, normal
 
@@ -1409,21 +1410,21 @@ def triangleCircumCircle(x, bounding=False):
 
     If bounding=True, this returns the triangle bounding circle.
     """
-    checkArray(x, shape=(-1, 3, 3))
+    at.checkArray(x, shape=(-1, 3, 3))
     # Edge vectors
-    v = x - roll(x, -1, axis=1)
-    vv = dotpr(v, v)
+    v = x - np.roll(x, -1, axis=1)
+    vv = at.dotpr(v, v)
     # Edge lengths
-    lv = sqrt(vv)
-    n = cross(v[:, 0], v[:, 1])
-    nn = dotpr(n, n)
+    lv = np.sqrt(vv)
+    n = np.cross(v[:, 0], v[:, 1])
+    nn = at.dotpr(n, n)
     # Radius
-    N = sqrt(nn)
-    r = asarray(lv.prod(axis=-1) / N / 2)
+    N = np.sqrt(nn)
+    r = np.asarray(lv.prod(axis=-1) / N / 2)
     # Center
-    w = -dotpr(roll(v, 1, axis=1), roll(v, 2, axis=1))
+    w = -at.dotpr(np.roll(v, 1, axis=1), np.roll(v, 2, axis=1))
     a = w * vv
-    C = a.reshape(-1, 3, 1) * roll(x, 1, axis=1)
+    C = a.reshape(-1, 3, 1) * np.roll(x, 1, axis=1)
     C = C.sum(axis=1) / nn.reshape(-1, 1) / 2
     # Unit normals
     n = n / N.reshape(-1, 1)
@@ -1463,11 +1464,13 @@ def triangleObtuse(x):
     Returns an (ntri) array of True/False values indicating whether the
     triangles are obtuse.
     """
-    checkArray(x, shape=(-1, 3, 3))
+    at.checkArray(x, shape=(-1, 3, 3))
     # Edge vectors
-    v = x - roll(x, -1, axis=1)
-    vv = dotpr(v, v)
-    return (vv[:, 0] > vv[:, 1]+vv[:, 2]) + (vv[:, 1] > vv[:, 2]+vv[:, 0]) + (vv[:, 2] > vv[:, 0]+vv[:, 1])
+    v = x - np.roll(x, -1, axis=1)
+    vv = at.dotpr(v, v)
+    return ((vv[:, 0] > vv[:, 1]+vv[:, 2])
+            + (vv[:, 1] > vv[:, 2]+vv[:, 0])
+            + (vv[:, 2] > vv[:, 0]+vv[:, 1]))
 
 
 @utils.deprecated_by('geomtools.lineIntersection', 'geomtools.intersectLineWithLine')
@@ -1516,16 +1519,16 @@ def segmentOrientation(vertices, vertices2=None, point=None):
     Returns an array with +1/-1 for positive/negative oriented segments.
     """
     if vertices2 is None:
-        vertices2 = roll(vertices, -1, axis=0)
+        vertices2 = np.roll(vertices, -1, axis=0)
     if point is None:
         point = vertices.center()
 
-    w = cross(vertices, vertices2)
-    orient = sign(dotpr(point, w)).astype(Int)
+    w = np.cross(vertices, vertices2)
+    orient = np.sign(at.dotpr(point, w)).astype(at.Int)
     return orient
 
 
-def rotationAngle(A, B, m=None, angle_spec=DEG):
+def rotationAngle(A, B, m=None, angle_spec=at.DEG):
     """Return rotation angles and vectors for rotations of A to B.
 
     A and B are (n,3) shaped arrays where each line represents a vector.
@@ -1540,32 +1543,32 @@ def rotationAngle(A, B, m=None, angle_spec=DEG):
     vectors.
     Specify angle_spec=RAD to get the angles in radians.
     """
-    A = asarray(A).reshape(-1, 3)
-    B = asarray(B).reshape(-1, 3)
+    A = np.asarray(A).reshape(-1, 3)
+    B = np.asarray(B).reshape(-1, 3)
     if m is None:
         A = at.normalize(A)
         B = at.normalize(B)
-        n = cross(A, B)  # vectors perpendicular to A and B
+        n = np.cross(A, B)  # vectors perpendicular to A and B
         t = at.length(n) == 0.
         if t.any():  # some vectors A and B are parallel
-            if A.shape[0] >=  B.shape[0]:
+            if A.shape[0] >= B.shape[0]:
                 temp = A[t]
             else:
                 temp = B[t]
             n[t] = anyPerpendicularVector(temp)
         n = at.normalize(n)
-        c = dotpr(A, B)
-        angle = arccosd(c.clip(min=-1., max=1.), angle_spec)
+        c = at.dotpr(A, B)
+        angle = at.arccosd(c.clip(min=-1., max=1.), angle_spec)
         return angle, n
     else:
-        m = asarray(m).reshape(-1, 3)
+        m = np.asarray(m).reshape(-1, 3)
         # project vectors on plane
         A = projectionVOP(A, m)
         B = projectionVOP(B, m)
         angle, n = rotationAngle(A, B, angle_spec=angle_spec)
         # check sign of the angles
         m = at.normalize(m)
-        inv = np.isclose(dotpr(n, m), [-1.])
+        inv = np.isclose(at.dotpr(n, m), [-1.])
         angle[inv] *= -1.
         return angle
 
@@ -1579,24 +1582,23 @@ def anyPerpendicularVector(A):
     The returned vector is always a vector in the x,y plane. If the original
     is the z-axis, the result is the x-axis.
     """
-    A = asarray(A).reshape(-1, 3)
-    x, y, z = hsplit(A, [1, 2])
-    n = zeros(x.shape, dtype=Float)
-    i = ones(x.shape, dtype=Float)
+    A = np.asarray(A).reshape(-1, 3)
+    x, y, z = np.hsplit(A, [1, 2])
+    n = np.zeros(x.shape, dtype=at.Float)
+    i = np.ones(x.shape, dtype=at.Float)
     t = (x==0.)*(y==0.)
-    B = where(t, column_stack([i, n, n]), column_stack([-y, x, n]))
-    # B = where(t,column_stack([-z,n,x]),column_stack([-y,x,n]))
+    B = np.where(t, np.column_stack([i, n, n]), np.column_stack([-y, x, n]))
     return B
 
 
 def perpendicularVector(A, B):
     """Return vectors perpendicular on both A and B."""
-    return cross(A, B)
+    return np.cross(A, B)
 
 
 def projectionVOV(A, B):
     """Return the projection of vector of A on vector of B."""
-    L = projection(A, B)
+    L = at.projection(A, B)
     B = at.normalize(B)
     shape = list(L.shape)
     shape.append(1)
@@ -1624,28 +1626,22 @@ def baryCoords(S, P):
     The return value is a (nplex,npts,nel) shaped array of barycentric coordinates.
     """
     if S.ndim != 3:
-        raise ValueError("S should be a 3-dim array, got shape %s" % str(S.shape))
+        raise ValueError(
+            f"S should be a 3-dim array, got shape {S.shape}")
     if P.ndim == 2:
         P = P.reshape(-1, 1, 3)
     elif P.shape[1] != S.shape[0] and P.shape[1] != 1:
-        raise ValueError("Second dimension of P should be first dimension of S or 1.")
+        raise ValueError(
+            "Second dimension of P should be first dimension of S or 1.")
     S = S.transpose(1, 0, 2)  # (nplex,nel,3)
     vp = P - S[0]
     vs = S[1:] - S[:1]
-    A = dotpr(vs[:, newaxis], vs[newaxis])  # (nplex-1,nplex-1,nel)
-    b = dotpr(vp[newaxis], vs[:, newaxis])  # (nplex-1,npts,nel)
-    #import timer
-    #T = timer.Timer()
-    t = solveMany(A, b)
-    #print "DIRECT SOLVER: %s" % T.seconds()
-    #T.reset()
-    #tt = solveMany(A,b,False)
-    #print "GENERAL SOLVER: %s" % T.seconds()
-    #print "RESULTS MATCH: %s" % (tt-t).sum()
-
+    A = at.dotpr(vs[:, np.newaxis], vs[np.newaxis])  # (nplex-1,nplex-1,nel)
+    b = at.dotpr(vp[np.newaxis], vs[:, np.newaxis])  # (nplex-1,npts,nel)
+    t = at.solveMany(A, b)
     t0 = (1.-t.sum(0))
-    t0 = addAxis(t0, 0)
-    t = row_stack([t0, t])
+    t0 = at.addAxis(t0, 0)
+    t = np.row_stack([t0, t])
     return t
 
 
@@ -1680,11 +1676,11 @@ def insideTriangle(x, P, method='bary'):
     else:
         # Older, slower algorithm
         # TODO: This can be removed?
-        xP = x[newaxis, ...] - P[:, :, newaxis, :]
-        xx = [cross(xP[:, :, i], xP[:, :, j]) for (i, j) in ((0, 1), (1, 2), (2, 0))]
+        xP = x[np.newaxis, ...] - P[:, :, np.newaxis, :]
+        xx = [np.cross(xP[:, :, i], xP[:, :, j]) for (i, j) in ((0, 1), (1, 2), (2, 0))]
         xy = (xx[0]*xx[1]).sum(axis=-1)
         yz = (xx[1]*xx[2]).sum(axis=-1)
-        d = dstack([xy, yz])
+        d = np.dstack([xy, yz])
         return (d > 0).all(axis=-1)
 
 

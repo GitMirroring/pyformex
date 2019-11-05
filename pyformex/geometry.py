@@ -789,7 +789,7 @@ class Geometry(ABC):
 
 
     @abstractmethod
-    def _select(self, sel, compact=False):
+    def _select(self, selected, **kargs):
         """Low level selection
 
         This is an abstract method and has to be reimplemented by the

@@ -31,7 +31,8 @@ This module contains the main function of pyFormex, which is run by the
 startup script.
 """
 
-import sys, os
+import sys
+import os
 
 import pyformex as pf
 from pyformex.options import parseOptions
@@ -75,12 +76,12 @@ def loadRefConfig():
     pf.cfg['userprefs'] = pf.cfg['userconfdir'] / 'pyformex.conf'
 
     # Set the current session configurations in pyformex module
-    pf.prefcfg = None  # the preferenced configuration
+    pf.prefcfg = None  # the preference configuration
     pf.refcfg = None  # the reference configuration
-    preffile = None  # the file where the preferenced configuration will be saved
+    pf.preffile = None  # file where the preference configuration is saved
 
 
-def loadUserConfig():
+def loadUserConfig():  # noqa: C901
     """Load the pyFormex configuration
 
     Note: this function can be called to create a proper configuration
@@ -141,10 +142,11 @@ def loadUserConfig():
         pf.debug("Creating config file %s" % pf.preffile, pf.DEBUG.CONFIG)
         try:
             Path.mkdir(pf.preffile.parent, parents=True, exist_ok=True)
-            print("Currently NOT creating the preffile!!")
-            #pf.preffile.open('r').close()
+            pf.preffile.touch()
         except:
-            pf.startup_warnings += "Could not create the user configuration file '%s'.\nUser preferences will not be saved.\n" % pf.preffile
+            pf.startup_warnings += (
+                f"Could not create the user configuration file {pf.preffile}.\n"
+                "User preferences will not be saved.\n")
             pf.preffile = None
 
     # Set this as preferences config
@@ -171,7 +173,8 @@ def processOptions():
 ###########################  main  ################################
 
 
-def run(args=[]):
+# TODO: this function is too complex. It could be split up.
+def run(args=[]):  # noqa: C901
     """The pyFormex main function.
 
     After pyFormex launcher script has correctly set up the Python import
@@ -276,14 +279,11 @@ def run(args=[]):
 
     if ret:
         # Return for special options
-        #print(pf.logger)
-        #print(dir(pf.logger))
-        #print(pf.logger.handlers[1])
         return 0
 
     ## Migrate the user configuration files ##
     # TODO: this could become a command tool??
-    #migrateUserConfig()
+    # migrateUserConfig()
 
     ## Load the user configuration ##
     loadUserConfig()
@@ -296,7 +296,7 @@ def run(args=[]):
         extended = False
         if len(args) > 0:
             opts = [a for a in args if a.startswith('-')]
-            args = [a for a in args if not a in opts]
+            args = [a for a in args if a not in opts]
             if '-a' in opts:
                 opts.remove('-a')
                 extended = True
@@ -342,7 +342,9 @@ def run(args=[]):
     # Initialize the libraries
     if pf.options.uselib is None:
         pf.options.uselib = pf.cfg['uselib']
-    from pyformex import lib
+
+    # Force initialisation of the library
+    from pyformex import lib  # noqa: F401
 
     # TODO:
     # without this, we get a crash. Maybe config related?
@@ -430,14 +432,14 @@ def run(args=[]):
         pf.debug("stdin is a tty: %s" % sys.stdin.isatty(), pf.DEBUG.INFO)
         # Play script from stdin
         # Can we check for interactive session: stdin connected to terminal?
-        #from script import playScript
-        #playScript(sys.stdin)
+        # from script import playScript
+        # playScript(sys.stdin)
 
     # after processing all args, and we have a gui, go into interactive mode
     if pf.options.gui and pf.app:
         res = guimain.runGUI()
 
-        #Save the preferences that have changed
+        # Save the preferences that have changed
         if not savePreferences():
             print("!!! Preferences could not be saved !!!")
 

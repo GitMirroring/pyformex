@@ -70,7 +70,7 @@ by default, but provides methods to sort them when needed.
 """
 
 import numpy as np
-import pyformex as pf
+
 from pyformex import arraytools as at
 
 

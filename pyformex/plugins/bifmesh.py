@@ -28,7 +28,7 @@
 
 from numpy import *
 from pyformex.trisurface import *
-from pyformex.formex import *
+from pyformex.lazy import *
 from pyformex.coords import *
 from pyformex.simple import *
 from pyformex.connectivity import *

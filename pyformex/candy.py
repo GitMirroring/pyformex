@@ -38,7 +38,7 @@ Contents
     A surface model of a horse.
 
 """
-
+import pyformex as pf
 from pyformex.mesh import Mesh
 from pyformex.trisurface import TriSurface
 from pyformex.coordsys import CoordSys
@@ -135,7 +135,7 @@ def Horse():
     TriSurface
         A surface model of a horse. The model is loaded from a file.
     """
-    return TriSurface.read(getcfg('datadir') / 'horse.off')
+    return TriSurface.read(pf.cfg['datadir'] / 'horse.off')
 
 
 # End

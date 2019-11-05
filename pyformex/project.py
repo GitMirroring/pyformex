@@ -263,7 +263,7 @@ class Project(TrackedDict):
   signature: %s
   contents: %s
 """ % (self.filename, self.access, self.mode, self.gzip, self.signature,
-        self.contents())
+       self.contents())
         return s
 
 
@@ -405,7 +405,7 @@ class Project(TrackedDict):
         self.save()
 
 
-    def uncompress(self, verbose=True):
+    def uncompress(self, verbose=True):  # noqa: C901
         """Uncompress a compressed project file.
 
         The project file is read, and if successful, is written

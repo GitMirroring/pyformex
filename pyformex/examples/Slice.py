@@ -81,7 +81,7 @@ def run():
 
     F = S.toFormex()
     G = []
-    old = seterr(all='ignore')
+    old = np.seterr(all='ignore')
     setDrawOptions({'bbox': None})
 
     clear()
@@ -98,7 +98,7 @@ def run():
             undraw(A)
         A = B
 
-    seterr(**old)
+    np.seterr(**old)
 
     x = pf.canvas.width()//2
     y = pf.canvas.height() - 40

@@ -87,32 +87,32 @@ def createParser():
         action="store_true",
         dest="gui",
         default=None,
-        help=
-        "Start the GUI (this is the default when no scriptname argument is given)",
+        help="Start the GUI "
+        "(this is the default when no scriptname argument is given)",
     )
     MO(
         "--nogui",
         action="store_false",
         dest="gui",
         default=None,
-        help=
-        "Do not start the GUI (this is the default when a scriptname argument is given)",
+        help="Do not start the GUI "
+        "(this is the default when a scriptname argument is given)",
     )
     MO(
         "--nocanvas",
         action="store_false",
         dest="canvas",
         default=True,
-        help=
-        "Do not add an OpenGL canvas to the GUI (this is for development purposes only!)",
+        help="Do not add an OpenGL canvas to the GUI "
+        "(use for development purposes only!)",
     )
     MO(
         "--interactive",
         action="store_true",
         dest="interactive",
         default=False,
-        help=
-        "Go into interactive mode after processing the command line parameters. This is implied by the --gui option.",
+        help="Go into interactive mode after processing the command line "
+        "parameters. This is implied by the --gui option.",
     )
     MO(
         "--uselib",
@@ -133,24 +133,25 @@ def createParser():
         action="store",
         dest="config",
         default=None,
-        help=
-        "Use file CONFIG for settings. This file is loaded in addition to the normal configuration files and overwrites their settings. Any changes will be saved to this file.",
+        help="Use file CONFIG for settings. This file is loaded in addition "
+        "to the normal configuration files and overwrites their settings. "
+        "Any changes will be saved to this file.",
     )
     MO(
         "--nodefaultconfig",
         action="store_true",
         dest="nodefaultconfig",
         default=False,
-        help=
-        "Skip the default site and user config files. This option can only be used in conjunction with the --config option.",
+        help="Skip the default site and user config files. This option can "
+        "only be used in conjunction with the --config option.",
     )
     MO(
         "--redirect",
         action="store_true",
         dest="redirect",
         default=None,
-        help=
-        "Redirect standard output to the message board (ignored with --nogui)",
+        help="Redirect standard output to the message board "
+        "(ignored with --nogui)",
     )
     MO(
         "--noredirect",
@@ -163,8 +164,10 @@ def createParser():
         action="store",
         dest="debug",
         default='',
-        help=
-        "Display debugging information to sys.stdout. The value is a comma-separated list of (case-insensitive) debgu items. Use option --debugitems to list  them. The special value 'all' can be used to switch on all debug info.",
+        help="Display debugging information to sys.stdout. The value is "
+        "a comma-separated list of (case-insensitive) debug items. "
+        "Use option --debugitems to list  them. The special value 'all' "
+        "can be used to switch on all debug info.",
     )
     MO(
         "--debuglevel",
@@ -172,56 +175,65 @@ def createParser():
         dest="debuglevel",
         type=int,
         default=0,
-        help=
-        "Display debugging info to sys.stdout. The value is an int with the bits of the requested debug levels set. A value of -1 switches on all debug info. If this option is used, it overrides the --debug option.",
+        help="Display debugging info to sys.stdout. "
+        "The value is an int with the bits of the requested debug levels set. "
+        "A value of -1 switches on all debug info. "
+        "If this option is used, it overrides the --debug option.",
     )
     MO(
         "--debugitems",
         action="store_true",
         dest="debugitems",
         default=False,
-        help=
-        "Show all available debug items. Each of these can be used with the -debug option.",
+        help="Show all available debug items. "
+        "Each of these can be used with the -debug option.",
     )
     MO(
         "--mesa",
         action="store_true",
         dest="mesa",
         default=False,
-        help=
-        "Force the use of software 3D rendering through the mesa libs. The default is to use hardware accelerated rendering whenever possible. This flag can be useful when running pyFormex remotely on another host. The hardware accelerated version will not work over remote X.",
+        help="Force the use of software 3D rendering through the mesa libs. "
+        "The default is to use hardware accelerated rendering whenever "
+        "possible. This flag can be useful when running pyFormex remotely "
+        "on another host. The hardware accelerated version will not work "
+        "over remote X.",
     )
     MO(
         "--dri",
         action="store_true",
         dest="dri",
         default=None,
-        help=
-        "Use Direct Rendering Infrastructure. By default, direct rendering will be used if available.",
+        help="Use Direct Rendering Infrastructure. "
+        "By default, direct rendering will be used if available.",
     )
     MO(
         "--nodri",
         action="store_false",
         dest="dri",
         default=None,
-        help=
-        "Do not use the Direct Rendering Infrastructure. This may be used to turn off the direc rendering, e.g. to allow better capturing of images and movies.",
+        help="Do not use the Direct Rendering Infrastructure. "
+        "This may be used to turn off the direc rendering, e.g. to allow "
+        "better capturing of images and movies.",
     )
     MO(
         "--opengl",
         action="store",
         dest="opengl",
         default='2.0',
-        help=
-        "Force the use of a specific OpenGL version. The version should be specified as a string 'a.b'. The default is 2.0",
+        help="Force the use of a specific OpenGL version. "
+        "The version should be specified as a string 'a.b'. The default is 2.0",
     )
     MO(
         "--shader",
         action="store",
         dest="shader",
         default='',
-        help=
-        "Force the use of an alternate GPU shader for the OpenGL rendering. If the default selected shader does not work well for your hardware, you can use this option to try one of the alternate shaders. See 'pyformex --detect' for a list of the available shaders.",
+        help="Force the use of an alternate GPU shader for the OpenGL "
+        "rendering. If the default selected shader does not work well "
+        "for your hardware, you can use this option to try one of the "
+        "alternate shaders. See 'pyformex --detect' for a list of the "
+        "available shaders.",
     )
     MO(
         "--nomultisample",
@@ -235,8 +247,10 @@ def createParser():
         action="store",
         dest="vtk",
         default='default',
-        help=
-        "Specify which version of python-vtk to use in vtk_itf plugin. The value can be one of: 'standard', 'light', or 'default'. 'standard' is the version as distributed from python-vtk. 'light' is the trimmed vtk6 version as distributed with pyFormex.",
+        help="Specify which version of python-vtk to use in vtk_itf plugin. "
+        "The value can be one of: 'standard', 'light', or 'default'. "
+        "'standard' is the version as distributed from python-vtk. "
+        "'light' is the trimmed vtk6 version as distributed with pyFormex.",
     )
     MO(
         "--testcamera",
@@ -264,24 +278,26 @@ def createParser():
         action="store_true",
         dest="pathlib",
         default=False,
-        help=
-        "In Python3 version, use pathlib library. This is only for development and testing purposes.",
+        help="Use the Python3 pathlib library. "
+        "Use only for development and testing purposes.",
     )
     MO(
         "--bindings",
         action="store",
         dest="bindings",
         default=None,
-        help=
-        "Override the configuration setting for the Qt bindings to be used. Available bindings are 'pyside2', 'pyside', 'pyqt5', 'pyqt4'. A value 'any' may be given to let pyFormex find out which are available and use one of these.",
+        help="Override the configuration setting for the Qt bindings. "
+        "Available bindings are 'pyside2', 'pyside', 'pyqt5', 'pyqt4'. "
+        "A value 'any' may be given to let pyFormex find out which "
+        "are available and use one of these.",
     )
     MO(
         "--experimental",
         action="store_true",
         dest="experimental",
         default=False,
-        help=
-        "Allow the pyformex/experimental modules to be loaded. Beware: this should only be used if you know what you are doing!",
+        help="Allow the pyformex/experimental modules to be loaded. "
+        "Beware: use only if you know what you are doing!",
     )
     MO(
         "--listfiles",
@@ -297,24 +313,34 @@ def createParser():
         default=None,
         metavar='PKG',
         nargs='*',
-        help=
-        "List the Python modules in the specified pyFormex subpackage and exit. Specify 'core' to just list the modules in the pyFormex top level. Specify 'all' to list all modules. The default is to list the modules in core, lib, plugins, gui, opengl.",
+        help="List the Python modules in the specified pyFormex subpackage "
+        "and exit. Specify 'core' to just list the modules in the pyFormex "
+        "top level. Specify 'all' to list all modules. The default is to "
+        "list the modules in core, lib, plugins, gui, opengl.",
     )
     MO(
         "--search",
         action="store_true",
         dest="search",
         default=False,
-        help=
-        "Search the pyformex source for a specified pattern and exit. This can optionally be followed by -- followed by options for the grep command and/or '-a' to search all files in the extended search path. The final argument is the pattern to search. '-e' before the pattern will interprete this as an extended regular expression. '-l' option only lists the names of the matching files.",
+        help="Search the pyformex source for a specified pattern and exit. "
+        "This can optionally be followed by -- followed by options for the "
+        "grep command and/or '-a' to search all files in the extended search "
+        "path. The final argument is the pattern to search. '-e' before the "
+        "pattern will interprete this as an extended regular expression. '-l' "
+        "option only lists the names of the matching files.",
     )
     MO(
         "--remove",
         action="store_true",
         dest="remove",
         default=False,
-        help=
-        "Remove the pyFormex installation and exit. This option only works when pyFormex was installed from a tarball release using the supplied install procedure. If you install from a distribution package (e.g. Debian), you should use your distribution's package tools to remove pyFormex. If you run pyFormex directly from SVN sources, you should just remove the whole checked out source tree.",
+        help="Remove the pyFormex installation and exit. This option only "
+        "works when pyFormex was installed from a tarball release using the "
+        "supplied install procedure. If you install from a distribution "
+        "package (e.g. Debian), you should use your distribution's package "
+        "tools to remove pyFormex. If you run pyFormex directly from the git "
+        "source, you should just remove the whole cloned source tree.",
     )
     MO(
         "--whereami",
@@ -337,8 +363,9 @@ def createParser():
         default=None,
         metavar='MODULE',
         nargs='*',
-        help=
-        "Run the docstring tests for the specified pyFormex modules and exit. MODULE name is specified in Python syntax, relative to pyformex package (e.g. coords, plugins.curve).",
+        help="Run the docstring tests for the specified pyFormex modules "
+        "and exit. MODULE name is specified in Python syntax, relative "
+        "to the pyformex package (e.g. coords, plugins.curve).",
     )
     MO(
         "--pytest",
@@ -347,8 +374,9 @@ def createParser():
         default=None,
         metavar='MODULE',
         nargs='*',
-        help=
-        "Run the pytest tests for the specified pyFormex modules and exit. MODULE name is specified in Python syntax, relative to pyformex package (e.g. coords, plugins.curve).",
+        help="Run the pytest tests for the specified pyFormex modules "
+        "and exit. MODULE name is specified in Python syntax, relative "
+        "to the pyformex package (e.g. coords, plugins.curve).",
     )
     MO(
         "--docmodule",
@@ -357,8 +385,11 @@ def createParser():
         default=None,
         metavar='MODULE',
         nargs='*',
-        help=
-        "Print the autogenerated documentation for module MODULE and exit. This is mostly useful during the generation of the pyFormex reference manual, as the produced result still needs to be run through the Sphinx documentation generator. MODULE is the name of a pyFormex module (Python syntax).",
+        help="Print the autogenerated documentation for module MODULE "
+        "and exit. This is mostly useful during the generation of the "
+        "pyFormex reference manual, as the produced result still needs "
+        "to be run through the Sphinx documentation generator. MODULE "
+        "is the name of a pyFormex module (Python syntax).",
     )
     MO(
         '-c',
@@ -367,16 +398,19 @@ def createParser():
         dest="script",
         default=None,
         metavar='SCRIPT',
-        help=
-        "A pyFormex script to be executed at startup. It is executed before any specified script files. This is mostly used in --nogui mode, when the script to execute is very short.",
+        help="A pyFormex script to be executed at startup. It is executed "
+        "before any specified script files. This is mostly used in --nogui "
+        "mode, when the script to execute is very short.",
     )
     MO(
         "args",
         action="store",
         nargs='*',
         metavar='FILE',
-        help=
-        "pyFormex script files to be executed on startup. The files should have a .py extension. Their contents will be executed as a pyFormex script. While mostly used with the --nogui option, this will also work in GUI mode.",
+        help="pyFormex script files to be executed on startup. The files "
+        "should have a .py extension. Their contents will be executed as "
+        "a pyFormex script. While mostly used with the --nogui option, "
+        "this will also work in GUI mode.",
     )
 
     return parser
@@ -418,9 +452,8 @@ def parseOptions(args):
 
     # Check for invalid options
     if pf.options.nodefaultconfig and not pf.options.config:
-        print(
-            "\nInvalid options: --nodefaultconfig but no --config option\nDo pyformex --help for help on options.\n"
-        )
+        print("\nInvalid options: --nodefaultconfig but no --config option\n"
+              "Do pyformex --help for help on options.\n")
         return False
 
     pf.debug("Options: %s" % pf.options, pf.DEBUG.ALL)
