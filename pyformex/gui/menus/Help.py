@@ -1,4 +1,4 @@
-#    -*- coding: utf-8 -*-
+#
 ##
 ##  This file is part of pyFormex 1.0.7  (Mon Jun 17 12:20:39 CEST 2019)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -29,7 +29,8 @@ import sys
 from gettext import gettext as _
 
 import pyformex as pf
-from pyformex import utils, software
+from pyformex import utils
+from pyformex import software
 from pyformex.gui import draw
 from pyformex.gui import viewport
 
@@ -255,12 +256,13 @@ def DevLinksMenuData():
     dev2to3 = devdir / "p3.rst"
     devtodo = devdir / "TODO"
     devhowto = devdir / "HOWTO-dev.rst"
+    devstyle = devdir / "HOWTO-style.rst"
     devapp = devdir / "scripts-apps.rst"
     devextra = devdir / "install-extra.rst"
     developer = [
         ('Developer HOWTO', devhowto),
-        ('Migration to Python3', dev2to3),
         ('Scripts versus Apps', devapp),
+        ('pyFormex coding style guide', devstyle),
         ('pyFormex TODO list', devtodo),
         ('Installation of extra software', devextra),
         ('Numpy documentation guidelines', 'http://github.com/numpy/numpy/blob/master/doc/HOWTO_DOCUMENT.rst.txt'),
@@ -300,7 +302,7 @@ if pf.installtype in 'SG':
 
     MenuData[1].extend([
         ('---', None),
-        (_('&Developer Guidelines'), DevLinksMenuData()),
+        (_('&Developer Guides'), DevLinksMenuData()),
         ])
 
     MenuData[1].append((_('&Install Externals'), [
