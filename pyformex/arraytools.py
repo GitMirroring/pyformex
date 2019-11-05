@@ -287,13 +287,15 @@ def checkBroadcast(shape1, shape2):
     return tuple(shape)
 
 
-def checkArray(a, shape=None, kind=None, allow=None, size=None, ndim=None, bcast=None):
+def checkArray(a, shape=None, kind=None, allow=None, size=None, ndim=None,
+               bcast=None, subok=False):
     """Check that an array a has the correct shape, type and/or size.
 
     Parameters
     ----------
     a: :term:`array_like`
-        Anything that can be converted into a numpy array.
+        An instance of a numpy.ndarray or a subclass thereof, or anything
+        that can be converted into a numpy array.
     shape: tuple of ints, optional
         If provided, the shape of the array should match this value
         along each axis for which a nonzero value is specified. The
@@ -312,6 +314,10 @@ def checkArray(a, shape=None, kind=None, allow=None, size=None, ndim=None, bcast
     bcast: tuple of ints, optional
         If provided, the array's shape should be broadcast comaptible with
         the specified shape.
+    subok: bool, optional
+        If True, the returned array is of the same class as the input array
+        ``a``, if possible. If False (default), the returned array is always
+        of the base type numpy.ndarray.
 
     Returns
     -------
@@ -319,6 +325,8 @@ def checkArray(a, shape=None, kind=None, allow=None, size=None, ndim=None, bcast
         The checked_array is equivalent to the input data. It has the same
         contents and shape. It also has the same type, unless ``kind`` is
         is provided, in which case the result is converted to this type.
+        If ``subok=True`` was provided, the returned array will be of the
+        same array subclass as the input ``a``, if possible.
 
     Raises
     ------
@@ -357,7 +365,7 @@ def checkArray(a, shape=None, kind=None, allow=None, size=None, ndim=None, bcast
 
     """
     try:
-        a = np.asanyarray(a)
+        a = np.asanyarray(a) if subok else np.asarray(a)
         if shape is not None:
             shape = np.asarray(shape)
             w = np.where(shape >= 0)[0]

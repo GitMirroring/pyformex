@@ -96,7 +96,7 @@ class Matrix4(np.matrix):
         if data is None:
             data = np.eye(4, 4)
         else:
-            data = np.asarray(at.checkArray(data, (4, 4), 'f'))
+            data = at.checkArray(data, (4, 4), 'f')
         ar = data.view(clas)
         ar._gl = None
         return ar
@@ -175,7 +175,7 @@ class Matrix4(np.matrix):
                  [ 0.,  0.,  1.,  0.],
                  [ 1.,  2.,  3.,  1.]])
         """
-        vector = np.asarray(at.checkArray(vector, (3,), 'f'))
+        vector = at.checkArray(vector, (3,), 'f')
         self.trl += vector*self.rot
         return self
 
@@ -213,10 +213,10 @@ class Matrix4(np.matrix):
         ##       0              0               0        1
 
         try:
-            rot = np.asarray(at.checkArray(angle, (4, 4), 'f'))[:3, :3]
+            rot = at.checkArray(angle, (4, 4), 'f')[:3, :3]
         except:
             try:
-                rot = np.asarray(at.checkArray(angle, (3, 3), 'f'))
+                rot = at.checkArray(angle, (3, 3), 'f')
             except:
                 angle = at.checkFloat(angle)
                 rot = np.matrix(at.rotationMatrix(angle, axis))
@@ -239,7 +239,7 @@ class Matrix4(np.matrix):
                  [ 0.,  0.,  3.,  0.],
                  [ 0.,  0.,  0.,  1.]])
         """
-        vector = np.asarray(at.checkArray(vector, (3,), 'f'))
+        vector = at.checkArray(vector, (3,), 'f')
         for i in range(3):
             self[i, i] *= vector[i]
         self._gl = None
@@ -285,10 +285,10 @@ class Matrix4(np.matrix):
         assumed to be 1, and the product is computed in an optimized way.
         """
         try:
-            x = np.asarray(at.checkArray(x, (3,), 'f'))
+            x = at.checkArray(x, (3,), 'f')
             return np.dot(x, self[:3, :3]) + self[3, :3]
         except:
-            x = np.asarray(at.checkArray(x, (4,), 'f'))
+            x = at.checkArray(x, (4,), 'f')
             return np.dot(x, self)
 
 

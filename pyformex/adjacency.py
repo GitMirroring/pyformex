@@ -32,7 +32,6 @@ the adjacent elements.
 import numpy as np
 
 from pyformex import arraytools as at
-from pyformex.varray import Varray
 
 ############### Private functions ##############
 
@@ -95,7 +94,7 @@ def _reduce_adjacency(adj, remove_self=True, remove_dup=True):
                [-1, -1, -1],
                [-1, -1,  0]])
     """
-    adj = at.checkArray(adj, ndim=2)
+    adj = at.checkArray(adj, ndim=2, subok=True)
     n = adj.shape[0]
     if n > 0:
         if remove_self:
