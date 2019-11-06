@@ -42,11 +42,12 @@ distributed under the GNU General Public License, version 3 or later.
 # This has to be done *before* importing pyformex, so it
 # can only be done here.
 
-import sys, os
+import sys
+import os
 
-#print("Initial sys.path: %s" % sys.path)
+# print("Initial sys.path: %s" % sys.path)
 _bindir = sys.path[0]
-#print("bindir: %s" % _bindir)
+# print("bindir: %s" % _bindir)
 
 # In case we execute the pyformex script from inside the
 # pyformex package dir: add the parent to the front of sys.path
@@ -54,11 +55,11 @@ _bindir = sys.path[0]
 
 if _bindir.endswith('pyformex'):
     sys.path[0] = os.path.dirname(_bindir)
-#print("Final sys.path: %s" % sys.path)
+# print("Final sys.path: %s" % sys.path)
 
 try:
     import pyformex as pf
-except Exception as e:
+except ImportError as e:
     print(e)
     print("Could not import pyformex.")
     print("This probably means that pyFormex was not properly installed.")

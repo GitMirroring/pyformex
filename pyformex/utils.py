@@ -799,6 +799,7 @@ def sourceFiles(relative=False, symlinks=True, extended=False):
     path = pf.cfg['pyformexdir']
     if relative:
         path = path.relative_to(Path.cwd())
+    #print(f"PATH {path}")
     files = path.listTree(listdirs=False, sorted=True,
                      includedirs=pf.cfg['sourcedirs'],
                      includefiles=['.*\.py$', 'pyformexrc'], symlinks=symlinks)
@@ -847,7 +848,10 @@ def moduleList(package='all'):
     """
     files = sourceFiles(relative=True)
     dirname = files[0].parent
-    dirlen = len(dirname) + 1
+    directory = os.path.split(files[0])[0]
+    dirlen = len(directory)
+    if dirlen > 0:
+        dirlen += 1
     modules = [fn[dirlen:].replace('.py', '').replace('/', '.') for fn in files]
     if package == 'core':
         # only core

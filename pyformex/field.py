@@ -307,9 +307,13 @@ class Field(object):
         return Field(self.geometry, totype, data, toname)
 
     def __str__(self):
-        s = "Field '%s', type '%s', shape %s, nnodes=%s, nelems=%s, nplex=%s\n" % \
-            (self.fldname, self.fldtype, self.data.shape, self.geometry.nnodes(),
-              self.geometry.nelems(), self.geometry.nplex(),)
+        s = ", ".join([
+            f"Field '{self.fldname}'",
+            f"type '{self.fldtype}'",
+            f"shape {self.data.shape}",
+            f"nnodes={self.geometry.nnodes()}",
+            f"nelems={self.geometry.nelems()}",
+            f"nplex={self.geometry.nplex()}\n"])
         return s + str(self.data)
 
 

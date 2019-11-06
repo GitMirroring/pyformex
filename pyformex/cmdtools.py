@@ -34,7 +34,8 @@ some small task and exit.
 Furthermore it contains some functions for handling the user preferences.
 """
 
-import sys, os
+import sys
+import os
 
 import pyformex as pf
 from pyformex import Path
@@ -302,6 +303,7 @@ def run_doctest(modules):
     numpy.set_string_function(arraytools.array2str)
     # set verbosity to 0
     pf.options.verbose = 0
+    os.chdir(pf.pyformexdir.parent)
     if not modules:
         modules = ['all']
     for mod in modules:

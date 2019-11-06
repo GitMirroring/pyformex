@@ -27,7 +27,6 @@
 
 import numpy as np
 
-from pyformex import utils
 from pyformex import arraytools as at
 from pyformex.coords import Coords
 
@@ -149,6 +148,13 @@ class CoordSys(object):
                                       [-0.  1.  0.]
                                       [ 0.  0.  1.]]
 
+    >>> C = CoordSys(trl=[0., 0., 5.],
+    ...     rot=[[-0.87,-0.5,-0.], [0.5,-0.87,-0.], [0., -0., 1.]])
+    >>> print(C)
+    CoordSys: trl=[ 0.  0.  5.]; rot=[[-0.87 -0.5  -0.  ]
+                                      [ 0.5  -0.87 -0.  ]
+                                      [ 0.   -0.    1.  ]]
+
     """
     def __init__(self, oab=None, points=None, rot=None, trl=None):
         """Initialize the CoordSys"""
@@ -163,8 +169,16 @@ class CoordSys(object):
         else:
             if rot is None:
                 rot = np.eye(3, 3)
+            else:
+                rot = at.checkArray(rot,(3,3),'f')
+                # perform a check
+                # I = np.dot(rot, rot.T)
+                # print(I)
+                # print(at.length(rot))
             if trl is None:
                 trl = np.zeros((3,))
+            else:
+                trl = at.checkArray(trl,(3,),'f')
 
         self.rot = rot
         self.trl = trl
@@ -178,7 +192,7 @@ class CoordSys(object):
     @trl.setter
     def trl(self, value):
         """Set the origin to (3,) value"""
-        self._trl =  at.checkArray(value, shape=(3,), kind='f')
+        self._trl = at.checkArray(value, shape=(3,), kind='f')
 
     @property
     def rot(self):
@@ -282,7 +296,7 @@ class CoordSys(object):
         -------
             The rotated CoordSys.
         """
-        trl = checkArray(rot, shape=(3,), kind='f', allow='i')
+        trl = at.checkArray(trl, shape=(3,), kind='f', allow='i')
         self.trl += trl
         return self
 
@@ -305,7 +319,7 @@ class CoordSys(object):
         -------
             The rotated CoordSys.
         """
-        rot = checkArray(rot, shape=(3, 3), kind='f', allow='i')
+        rot = at.checkArray(rot, shape=(3, 3), kind='f', allow='i')
         self.rot = np.dot(self.rot, rot)
         return self
 

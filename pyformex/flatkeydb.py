@@ -381,17 +381,15 @@ class FlatDB(dict):
         The header is written at the start of the database. Make sure to start
         each line with a comment marker if you want to read it back!
         """
-        outfile = open(filename, mode)
-        if isinstance(header, str):
-            outfile.writelines(header)
-        for record in self.values():
-            s = self.beginrec + '\n'
-            for (k, v) in record.items():
-                s += "  %s%s%s\n" % (k, self.key_sep, v)
-            s += self.endrec + '\n'
-            outfile.writelines(s)
-        if isinstance(outfile, file):
-            outfile.close()
+        with open(filename, mode) as fil:
+            if isinstance(header, str):
+                fil.writelines(header)
+            for record in self.values():
+                s = self.beginrec + '\n'
+                for (k, v) in record.items():
+                    s += "  %s%s%s\n" % (k, self.key_sep, v)
+                s += self.endrec + '\n'
+                fil.writelines(s)
 
     def match(self, key, value):
         """Return a list of records matching key=value.

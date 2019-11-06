@@ -29,7 +29,6 @@ other objects without cluttering the name space.
 """
 
 from pyformex.mydict import Dict
-from pyformex import utils
 
 
 class Attributes(Dict):

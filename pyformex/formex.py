@@ -358,7 +358,7 @@ class Formex(Geometry):
             else:
                 # check dimensions of data
                 if not len(data.shape) in [1, 2, 3]:
-                    raise RuntimeError(
+                    raise ValueError(
                         f"Formex init: needs a 1-, 2- or 3-dim. data array, "
                         f"got shape {data.shape}")
                 if len(data.shape) == 1:
@@ -366,7 +366,7 @@ class Formex(Geometry):
                 elif len(data.shape) == 2:
                     data = data.reshape(data.shape[0], 1, data.shape[1])
                 if not data.shape[-1] in [1, 2, 3]:
-                    raise RuntimeError(
+                    raise ValueError(
                         f"Formex init: last axis dimension of data array "
                         f"should be 1, 2 or 3, got shape {data.shape}")
                 # # add 3-rd dimension if data are 1-d or 2-d

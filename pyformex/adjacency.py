@@ -35,8 +35,8 @@ from pyformex import arraytools as at
 
 ############### Private functions ##############
 
-# Not to be used outside this module
 
+# Not to be used outside this module
 def _reduce_adjacency(adj, remove_self=True, remove_dup=True):
     """Reduce an adjacency table.
 
@@ -255,7 +255,8 @@ class Adjacency(np.ndarray):
         return self.shape[1]
 
 
-    ### normalize ###
+    ### normalization ###
+
 
     def sortRows(self):
         """Sort an adjacency table.
@@ -297,12 +298,6 @@ class Adjacency(np.ndarray):
                    [-1, -1, -1]])
         """
         return _reduce_adjacency(self, remove_self=False, remove_dup=False)
-        # if self.shape[1] > 0:
-        #     self.sort(axis=-1)      # sort rows
-        #     maxc = self.max(axis=0)  # find maximum per column
-        #     return self[:, maxc>=0]   # retain columns with non-negative maximum
-        # else:
-        #     return self
 
 
     def normalize(self):
@@ -359,6 +354,7 @@ class Adjacency(np.ndarray):
 
     ### operations ###
 
+
     def pairs(self):
         """Return all pairs of adjacent element.
 
@@ -376,7 +372,8 @@ class Adjacency(np.ndarray):
                [1, 2]])
 
         """
-        p = [[[i, j] for j in k if j >= 0] for i, k in enumerate(self[:-1]) if max(k) >= 0]
+        p = [[[i, j] for j in k if j >= 0]
+             for i, k in enumerate(self[:-1]) if max(k) >= 0]
         p = np.row_stack(p)
         return p[p[:, 1] > p[:, 0]]
 
@@ -430,6 +427,7 @@ class Adjacency(np.ndarray):
 
 
     ### frontal methods ###
+
 
     def frontGenerator(self, startat=0, frontinc=1, partinc=1):
         """Generator function returning the frontal elements.
