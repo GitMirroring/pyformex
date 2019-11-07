@@ -382,7 +382,7 @@ def fmtComment(text=None):
     <BLANKLINE>
 
     """
-    out = utils.prefixText(utils.versaText(text), "**")
+    out = utils.prefixText(str(text), "**")
     if not out.endswith('\n'):
         out += '\n'
     return out
@@ -400,11 +400,11 @@ def fmtHeading(text=''):
     <BLANKLINE>
 
     """
-    return """\
+    return f"""\
 **
 *HEADING
-%s
-""" % utils.versaText(text)
+{text}
+"""
 
 
 def fmtSectionHeading(text=''):

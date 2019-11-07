@@ -143,7 +143,7 @@ def loadUserConfig():  # noqa: C901
         try:
             Path.mkdir(pf.preffile.parent, parents=True, exist_ok=True)
             pf.preffile.touch()
-        except:
+        except Exception:
             pf.startup_warnings += (
                 f"Could not create the user configuration file {pf.preffile}.\n"
                 "User preferences will not be saved.\n")

@@ -71,14 +71,16 @@ def randomPoints(n, bbox=[[0., 0., 0.], [1., 1., 1.]]):
 
     Examples
     --------
-    >>> randomPoints(3)  # doctest: +ELLIPSIS
-    Coords([[ 0...,  0...,  0...],
-            [ 0...,  0...,  0...],
-            [ 0...,  0...,  0...]])
-    >>> randomPoints(3, bbox=[[1.,1.,1.],[2.,2.,2.]])
-    Coords([[ 1...,  1...,  1...],
-            [ 1...,  1...,  1...],
-            [ 1...,  1...,  1...]])
+    >>> X = randomPoints(10)
+    >>> X.shape
+    (10, 3)
+    >>> np.asarray(X >= 0.).all(), np.asarray(X <= 1.).all()
+    (True, True)
+    >>> X = randomPoints(15, bbox=[[1.,1.,1.],[2.,2.,2.]])
+    >>> X.shape
+    (15, 3)
+    >>> np.asarray(X >= 1.).all(), np.asarray(X <= 2.).all()
+    (True, True)
     """
     bbox = at.checkArray(bbox,(2,3),'f')
     return Coords(at.randomNoise((n, 3))).scale(bbox[1]-bbox[0]).trl(bbox[0])

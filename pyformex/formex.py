@@ -497,27 +497,6 @@ class Formex(Geometry):
         """
         return self.coords.shape[1]
 
-    def ndim(self):
-        """Return the number of dimensions.
-
-        This is the number of coordinates for each point. In the
-        current implementation this is always 3, though you can
-        define 2D Formices by given only two coordinates: the third
-        will automatically be set to zero.
-
-        Returns
-        -------
-        int
-            The number of coordinates per point: currently, this is
-            always 3.
-
-        Examples
-        --------
-        >>> Formex('l:1234').ndim()
-        3
-        """
-        return self.coords.shape[2]
-
     def npoints(self):
         """Return the number of points in the Formex.
 

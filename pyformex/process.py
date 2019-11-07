@@ -32,6 +32,7 @@ import threading
 import shlex
 import os
 
+
 class Process(subprocess.Popen):
     """A subprocess for running an external command.
 
@@ -84,6 +85,15 @@ class Process(subprocess.Popen):
       to grab the output of the command. Set them to an open file object to
       redirect output to that file.
 
+
+    Examples
+    --------
+    >>> P = Process("pwd",0,True)
+    >>> P.out.strip('\\n') == os.getcwd()
+    True
+    >>> P = Process("echo 'This is stderr' > /dev/stderr",0,True,shell=True)
+    >>> P.err
+    'This is stderr\\n'
     """
 
     gracetime = 2
@@ -114,7 +124,7 @@ class Process(subprocess.Popen):
         try:
             self.failed = False
             subprocess.Popen.__init__(self, cmd, **kargs)
-        except:
+        except Exception:
             self.failed = True
             # Set a return code to mark the process finished
             self.returncode = 127
@@ -122,8 +132,9 @@ class Process(subprocess.Popen):
 
         self.out = self.err = None
         self.timeout = self.timedout = False
-        # Should we provide non-run mode??
-        self.run(timeout, wait)
+
+        # Finally, run the process
+        self._run(timeout, wait)
 
 
     @property
@@ -131,7 +142,7 @@ class Process(subprocess.Popen):
         return self.returncode
 
 
-    def run(self, timeout=None, wait=True):
+    def _run(self, timeout=None, wait=True):
         """Run a Process, optionally with timeout.
 
         Parameters:
@@ -164,18 +175,12 @@ class Process(subprocess.Popen):
         if wait:
             # Wait for the process to finish and retrieve its stdout/stdin
             out, err = self.communicate()
-            if out is not None:
-                try:
-                    out = out.decode(encoding='UTF-8')
-                except:
-                    pass
-            if err is not None:
-                try:
-                    err = err.decode(encoding='UTF-8')
-                except:
-                    pass
+            # Ensure we always get strings
+            if isinstance(out, bytes):
+                out = out.decode(encoding='UTF-8')
+            if isinstance(err, bytes):
+                err = err.decode(encoding='UTF-8')
             self.out, self.err = out, err
-            #pf.debug("Command output %s %s" % (type(out),type(err)),pf.DEBUG.UNICODE)
 
         if t:
             # Cancel the timer if one was started

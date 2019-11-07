@@ -40,25 +40,24 @@ It also contains some useful functions to create such models.
 
 import numpy as np
 
-import pyformex as pf
 from pyformex import utils
 from pyformex import arraytools as at
 
-from pyformex.coords import *
+from pyformex.coords import Coords
 from pyformex.formex import Formex
 from pyformex.connectivity import Connectivity
 from pyformex.elements import ElementType, Elems
 from pyformex.geometry import Geometry
 
 
-__all__ = [ 'Mesh', 'mergeNodes', 'mergeMeshes', 'quadgrid', 'rectangle',
-            'rectangleWithHole', 'quadrilateral', 'continuousCurves',
-            'triangleQuadMesh', 'quarterCircle' ]
+__all__ = ['Mesh', 'mergeNodes', 'mergeMeshes', 'quadgrid', 'rectangle',
+           'rectangleWithHole', 'quadrilateral', 'continuousCurves',
+           'triangleQuadMesh', 'quarterCircle']
 
 ##############################################################
 
-# TODO: replace Connectivity with Elems wherever needed
 
+# TODO: replace Connectivity with Elems wherever needed
 class Mesh(Geometry):
     """
     A Mesh is a discrete geometrical model defined by nodes and elements.
@@ -265,14 +264,12 @@ class Mesh(Geometry):
 
     fieldtypes = ['node', 'elemc', 'elemn']
 
-
     def __init__(self, coords=None, elems=None, prop=None, eltype=None):
         """
         Initialize a new Mesh.
         """
         Geometry.__init__(self)
         self.coords = self.elems = self.prop = None
-        self.ndim = -1
         self.nodes = self.edges = self.faces = self.cells = None
         self.elem_edges = self.eadj = None
         self.conn = self.econn = self.fconn = None
@@ -293,24 +290,29 @@ class Mesh(Geometry):
             try:
                 # initialize from a single object
                 if isinstance(coords, Coords):
-                    M = Mesh(coords, arange(coords.ncoords()))
+                    M = Mesh(coords, np.arange(coords.ncoords()))
                 elif isinstance(coords, Mesh):
                     M = coords
                 else:
                     M = coords.toMesh()
                 coords, elems = M.coords, M.elems
-            except:
-                raise ValueError("No `elems` specified and the first argument can not be converted to a Mesh.")
+            except Exception:
+                raise ValueError(
+                    "No `elems` specified and the first argument can not "
+                    "be converted to a Mesh.")
 
         if not isinstance(coords, Coords):
             coords = Coords(coords)
         if coords.ndim != 2:
-            raise ValueError("\nExpected 2D coordinate array, got %s" % coords.ndim)
-        elems = Connectivity(elems,eltype=eltype)
+            raise ValueError(f"\nExpected 2D coordinate array, got {coords.ndim}")
+        elems = Connectivity(elems, eltype=eltype)
         if elems.size > 0 and (
-            elems.max() >= coords.shape[0] or
-            elems.min() < 0):
-            raise ValueError("\nInvalid connectivity data: some node number(s) not in coords array (min=%s, max=%s, ncoords=%s)" % (elems.min(), elems.max(), coords.shape[0]))
+                elems.max() >= coords.shape[0] or elems.min() < 0):
+            raise ValueError(
+                "\nInvalid connectivity data: "
+                "some node number(s) not in coords array "
+                f"(min={elems.min()}, max={elems.max()}, "
+                f"ncoords={coords.shape[0]}")
 
         self.coords = coords
         self.elems = elems
@@ -335,11 +337,13 @@ class Mesh(Geometry):
            coordinates of the nodes.
         """
         if isinstance(coords, Coords) and coords.shape == self.coords.shape:
-            M = self.__class__(coords, self.elems, prop=self.prop, eltype=self.elType())
+            M = self.__class__(coords, self.elems, prop=self.prop,
+                               eltype=self.elType())
             M.attrib(**self.attrib)
             return M
         else:
-            raise ValueError("Invalid reinitialization of %s coords" % self.__class__)
+            raise ValueError(
+                f"Invalid reinitialization of {self.__class__} coords")
 
 
     @property
@@ -377,7 +381,7 @@ class Mesh(Geometry):
 
 
     @eltype.setter
-    def eltype(self,eltype):
+    def eltype(self, eltype):
         """
         Set the eltype from a character string.
 
@@ -398,8 +402,8 @@ class Mesh(Geometry):
         if eltype is None and hasattr(self.elems, 'eltype'):
             eltype = self.elems.eltype
         try:
-            self.elems = Elems(self.elems,eltype)
-        except:
+            self.elems = Elems(self.elems, eltype)
+        except Exception:
             # We need this in intermediary states of a Mesh.convert,
             # where element types are used that are not (yet) defined.
             self.elems.eltype = 'plex%d' % self.nplex()
@@ -453,8 +457,8 @@ class Mesh(Geometry):
         return self.elems.eltype
 
 
-    # TODO: deprecate this in favor of self.eltype.name
     def elName(self):
+        # TODO: deprecate this in favor of self.eltype.name?
         """
         Return the element name of the Mesh.
 
@@ -497,14 +501,14 @@ class Mesh(Geometry):
             elif normals == 'avg':
                 normals = gt.averageNormals(self.coords, self.elems)
         else:
-            normals = checkArray(normals, (self.nelems(), self.nplex(), 3), 'f')
+            normals = at.checkArray(normals, (self.nelems(), self.nplex(), 3), 'f')
         self.normals = normals
 
 
-    # This docstring is shown in the refman because __getitem__
-    # is in _special_members_; it might be better to add this docstring
-    # to the Mesh docstring.
     def __getitem__(self, i):
+        # This docstring is shown in the refman because __getitem__
+        # is in _special_members_; it might be better to add this docstring
+        # to the Mesh docstring.
         """
         Return element i of the Mesh.
 
@@ -557,17 +561,9 @@ class Mesh(Geometry):
                 # Try to set elems eltype from plexitude
                 try:
                     elems.eltype = ElementType.get(nplex=elems.nplex())
-                except:
+                except Exception:
                     raise ValueError("I can not restore a Mesh without eltype")
         self.__dict__.update(state)
-
-
-    def ndim(self):
-        """
-        Returns the dimensionality of the global coordinate space.
-        Currently, this always returns 3.
-        """
-        return 3
 
 
     def level(self):
@@ -634,7 +630,7 @@ class Mesh(Geometry):
         """
         try:
             return self.nelems() * self.elType().nedges()
-        except:
+        except Exception:
             return 0
 
 
@@ -651,8 +647,8 @@ class Mesh(Geometry):
         return "coords" + str(self.coords.shape) + "; elems" + str(self.elems.shape)
 
 
-    #TODO: We need an option here to let numpy print the full tables.
     def report(self, full=True):
+        # TODO: We need an option here to let numpy print the full tables.
         """
         Create a report on the Mesh shape and size.
 
@@ -668,9 +664,11 @@ class Mesh(Geometry):
         numpy settings to actually print the full arrays.
         """
         bb = self.bbox()
-        s = """Mesh: nnodes: %s, nelems: %s, nplex: %s, level: %s, eltype: %s
-  BBox: %s, %s
-  Size: %s""" % (self.ncoords(), self.nelems(), self.nplex(), self.level(), self.elName(), bb[0], bb[1], bb[1]-bb[0])
+        s = (f"Mesh: nnodes: {self.ncoords()}, nelems: {self.nelems()}, "
+             f"nplex: {self.nplex()}, level: {self.level()}, "
+             f"eltype: {self.elName()}"
+             f"\n  BBox: {bb[0]}, {bb[1]}"
+             f"\n  Size: {bb[1]-bb[0]}")
         if self.level() == 1:
             s += "\n  Length: %s" % self.length()
         elif self.level() == 2:
@@ -782,7 +780,8 @@ class Mesh(Geometry):
         elif self.level() == 2:
             obj = self
         else:
-            raise ValueError("Can not convert a Mesh of level %s to a Surface" % self.level())
+            raise ValueError(
+                "Can not convert a Mesh of level {self.level()} to a Surface")
 
         obj = obj.convert('tri3')
         return TriSurface(obj)
@@ -816,7 +815,8 @@ class Mesh(Geometry):
                     elems=elems[0]
                     closed = elems[-1, -1] == elems[0, 0]
                     # BV: This should be done without conversion to Formex
-                    return Mesh(self.coords, elems, eltype=self.elType()).toFormex().toCurve(closed=closed)
+                    M = Mesh(self.coords, elems, eltype=self.elType())
+                    return M.toFormex().toCurve(closed=closed)
 
 
             else:
@@ -824,7 +824,8 @@ class Mesh(Geometry):
                 return self.toFormex().toCurve(closed=closed)
 
         else:
-            raise ValueError("Can not convert a Mesh of type '%s' to a curve" % self.elName())
+            raise ValueError(
+                f"Can not convert a Mesh of type '{self.elName()}' to a curve")
 
 
     def centroids(self):
@@ -971,9 +972,9 @@ class Mesh(Geometry):
         int array
             The sorted node numbers that are actually used in the connectivity
             table.
-            For a compacted Mesh, it is equal to ``arange(self.nelems)``.
+            For a compacted Mesh, it is equal to ``np.arange(self.nelems)``.
         """
-        return unique(self.elems)
+        return np.unique(self.elems)
 
 
     def getPoints(self):
@@ -1023,9 +1024,9 @@ class Mesh(Geometry):
         return self.faces
 
 
-    # TODO: Can this anyhow be different from self.elems or None?
-    # Is there any purpose then on storing it?
     def getCells(self):
+        # TODO: Can this anyhow be different from self.elems or None?
+        # Is there any purpose then on storing the cells?
         """Return the cells of the elements.
 
         This is a convenient function to create a table with the element
@@ -1147,9 +1148,9 @@ class Mesh(Geometry):
         # binv = hiinv[isbrd]
         # enr = binv[binv >= 0]  # element number
         # a = hi[enr]
-        # b = arange(lo.shape[0])[isbrd].reshape(-1, 1)
+        # b = np.arange(lo.shape[0])[isbrd].reshape(-1, 1)
         # fnr = where(a==b)[1]   # local border part number
-        # return brd, column_stack([enr, fnr])
+        # return brd, np.column_stack([enr, fnr])
 
 
     def getFreeEntitiesMesh(self, level=-1, compact=True):
@@ -1292,7 +1293,7 @@ class Mesh(Geometry):
             by a vertex or an edge are not considered border elements.
         """
         brd, ind = self.getBorder(True)
-        return unique(ind[:, 0])
+        return np.unique(ind[:, 0])
 
 
     def getBorderNodes(self):
@@ -1305,7 +1306,7 @@ class Mesh(Geometry):
             border of the Mesh.
         """
         brd = self.getBorder()
-        return unique(brd)
+        return np.unique(brd)
 
 
     def peel(self, nodal=False):
@@ -1331,10 +1332,10 @@ class Mesh(Geometry):
         return self.cselect(brd)
 
 
-    # TODO: the level parameter here seems useless: how does one know
-    # the indices of the lower level entities??
     @utils.warning("mesh_connectedTo")
     def connectedTo(self, entities, level=0):
+        # TODO: the level parameter here seems useless: how does one know
+        # the indices of the lower level entities??
         """Find the elements connected to specific lower entities.
 
         Parameters
@@ -1419,12 +1420,14 @@ class Mesh(Geometry):
             from any of the specified elements by walking over entities of the
             specified level. The list will include the original set of elements.
         """
-        return where(self.frontWalk(startat=elements, level=level,
-                                    frontinc=0, partinc=1, maxval=1) == 0)[0]
+        return np.where(self.frontWalk(
+            startat=elements, level=level,
+            frontinc=0, partinc=1, maxval=1) == 0)[0]
 
 
-#############################################################################
+    #########################################################################
     # Adjacency #
+
 
     def adjacency(self, level=0, diflevel=-1):
         """Create an element adjacency table.
@@ -1509,8 +1512,8 @@ class Mesh(Geometry):
         >>> print(M.frontWalk(maxval=2))
         [ 0  1  2 -1 -1  1  1  2 -1 -1]
         """
-        return self.adjacency(level).frontWalk(startat=startat,
-            frontinc=frontinc, partinc=partinc, maxval=maxval)
+        return self.adjacency(level).frontWalk(
+            startat=startat, frontinc=frontinc, partinc=partinc, maxval=maxval)
 
 
     def maskedEdgeFrontWalk(self, mask=None, startat=0, frontinc=1,
@@ -1578,13 +1581,13 @@ class Mesh(Geometry):
         p = self.frontWalk(level=level, startat=startat, frontinc=0, partinc=1,
                            maxval=nparts)
         if sort=='number':
-            p = sortSubsets(p)
+            p = at.sortSubsets(p)
         if sort=='length':
-            p = sortSubsets(p, self.lengths())
+            p = at.sortSubsets(p, self.lengths())
         if sort=='area':
-            p = sortSubsets(p, self.areas())
+            p = at.sortSubsets(p, self.areas())
         if sort=='volume':
-            p = sortSubsets(p, self.volumes())
+            p = at.sortSubsets(p, self.volumes())
         return p
 
 
@@ -1650,7 +1653,7 @@ class Mesh(Geometry):
         """
         level = {'node': 0, 'edge': 1}[mode]
         p = self.frontWalk(level=level, startat=sel, maxval=nsteps)
-        return where(p>=0)[0]
+        return np.where(p>=0)[0]
 
 
     def partitionByCurve(self, edges, sort='number'):
@@ -1702,13 +1705,13 @@ class Mesh(Geometry):
             edges = self.edgeMesh().matchCentroids(edges)
 
         nedges = self.getEdges().shape[0]
-        mask = at.complement(edges,nedges)
+        mask = at.complement(edges, nedges)
         p = self.maskedEdgeFrontWalk(mask=mask, frontinc=0)
 
         if sort == 'number':
-            p = sortSubsets(p)
+            p = at.sortSubsets(p)
         elif sort == 'area':
-            p = sortSubsets(p, self.areas())
+            p = at.sortSubsets(p, self.areas())
 
         return p
 
@@ -1726,20 +1729,20 @@ class Mesh(Geometry):
         if self.elName() == 'tri3':
             p = self.toSurface().partitionByAngle(**kargs)
         else:
-            S = self.copy().setProp(arange(self.nelems())).toSurface()
+            S = self.copy().setProp(np.arange(self.nelems())).toSurface()
             p = S.partitionByAngle(**kargs)
-            j = unique(S.prop, return_index=True)[1]
+            j = np.unique(S.prop, return_index=True)[1]
             p = p[j]
         return p
 
 
-###########################################################################
+    #######################################################################
+    #
+    # TODO: Should we move these up to Connectivity ?
+    #       That would also avoid some possible problems
+    #       with storing conn and econn
+    #
 
-    #
-    #  IDEA: Should we move these up to Connectivity ?
-    #        That would also avoid some possible problems
-    #        with storing conn and econn
-    #
 
     def nodeConnections(self):
         """Find and store the elems connected to nodes."""
@@ -1765,10 +1768,10 @@ class Mesh(Geometry):
         return (self.edgeConnections() >=0).sum(axis=-1)
 
 
-    #
+    # TODO:
     # Are these really needed? better use adjacency(level)
-    #
-    #
+
+
     def nodeAdjacency(self):
         """Find the elems adjacent to each elem via one or more nodes."""
         return self.elems.adjacency()
@@ -1803,12 +1806,13 @@ class Mesh(Geometry):
             return []
 
         ML = self.splitByConnection(1, sort='')
-        nm = [intersect1d(Mi.elems, Mj.elems) for Mi, Mj in combinations(ML, 2)]
-        return unique(concat(nm))
+        nm = [np.intersect1d(Mi.elems, Mj.elems)
+              for Mi, Mj in at.combinations(ML, 2)]
+        return np.unique(at.concat(nm))
 
 
-    # TODO: Explain how this is sorted
     def nonManifoldEdges(self):
+        # TODO: Explain how this is sorted
         """Return the non-manifold edges of a Mesh.
 
         Non-manifold edges are edges where subparts of a mesh of level 3
@@ -1829,9 +1833,9 @@ class Mesh(Geometry):
 
         elems = self.getElemEdges()
         p = self.partitionByConnection(2, sort='')
-        eL = [elems[p==i] for i in unique(p)]
-        nm = [intersect1d(ei, ej) for ei, ej in combinations(eL, 2)]
-        return unique(concat(nm))
+        eL = [elems[p==i] for i in np.unique(p)]
+        nm = [np.intersect1d(ei, ej) for ei, ej in at.combinations(eL, 2)]
+        return np.unique(at.concat(nm))
 
 
     def nonManifoldEdgeNodes(self):
@@ -1849,8 +1853,9 @@ class Mesh(Geometry):
             return []
 
         ML = self.splitByConnection(2, sort='')
-        nm = [intersect1d(Mi.elems, Mj.elems) for Mi, Mj in combinations(ML, 2)]
-        return unique(concat(nm))
+        nm = [np.intersect1d(Mi.elems, Mj.elems)
+              for Mi, Mj in at.combinations(ML, 2)]
+        return np.unique(at.concat(nm))
 
 
     def fuse(self, parts=None, nodes=None, **kargs):
@@ -1883,15 +1888,16 @@ class Mesh(Geometry):
                 keep = at.complement(nodes, self.nnodes())
                 coords, fusindex = self.coords[nodes].fuse(**kargs)
                 coords = Coords.concatenate([self.coords[keep], coords])
-                index = -ones(self.nnodes(), dtype=Int)
-                index[keep] = arange(len(keep), dtype=Int)
+                index = -np.ones(self.nnodes(), dtype=at.Int)
+                index[keep] = np.arange(len(keep), dtype=at.Int)
                 index[nodes] = len(keep) + fusindex
-            return self.__class__(coords, index[self.elems], prop=self.prop, eltype=self.elType())
+            return self.__class__(coords, index[self.elems], prop=self.prop,
+                                  eltype=self.elType())
         else:
-            parts = checkArray(parts, (self.nelems(),), 'i')
+            parts = at.checkArray(parts, (self.nelems(),), 'i')
             ML = self.splitProp(parts)
             if parts.min() >= 0:
-                n = (unique(parts) < 0).sum()
+                n = (np.unique(parts) < 0).sum()
             else:
                 n = 0
             ML = ML[:n] + [M.fuse(**kargs) for M in ML[n:]]
@@ -1925,15 +1931,15 @@ class Mesh(Geometry):
 
         Elems are matched by their centroids.
         """
-        c = Mesh(self.centroids(), arange(self.nelems()))
-        mc = Mesh(mesh.centroids(), arange(mesh.nelems()))
+        c = Mesh(self.centroids(), np.arange(self.nelems()))
+        mc = Mesh(mesh.centroids(), np.arange(mesh.nelems()))
         return c.matchCoords(mc, **kargs)
 
 
-    # BV: I'm not sure that we need this. Looks like it can or should
-    # be replaced with a method applied on the BorderMesh
-    #~ FI It has been tested on quad4-quad4, hex8-quad4, tet4-tri3
     def matchLowerEntitiesMesh(self, mesh, level=-1):
+        # BV: I'm not sure that we need this. Looks like it can or should
+        # be replaced with a method applied on the BorderMesh
+        # FI It has been tested on quad4-quad4, hex8-quad4, tet4-tri3
         """_Match lower entity of mesh with the lower entity of self.
 
         self and Mesh can be same eltype meshes or different eltype but of the
@@ -1944,7 +1950,9 @@ class Mesh(Geometry):
         the lower entity of mesh, and the matched lower entity number
         """
         if level < 0:
-            level = m1.elType().ndim + level
+            raise NotImplementedError
+            # m1 is undefined!
+            # level = m1.elType().ndim + level
 
         sel = self.elType().getEntities(level)
         hi, lo = self.elems.insertLevel(sel)
@@ -1954,10 +1962,11 @@ class Mesh(Geometry):
         mesh = Mesh(mesh.coords, mesh.elems.insertLevel(sel1)[1])
         c = fm.matchCentroids(mesh)
         hiinv = hiinv[c]
-        hpos = findFirst(c, hi).reshape(hi.shape)
-        enr =  unique(hiinv[hiinv >= 0])  # element number
-        fnr=column_stack(where(hpos!=-1))  # face number
+        hpos = at.findFirst(c, hi).reshape(hi.shape)
+        enr = np.unique(hiinv[hiinv >= 0])  # element number
+        fnr=np.column_stack(np.where(hpos!=-1))  # face number
         return enr, fnr
+
 
     def matchFaces(self, mesh):
         """_Match faces of mesh with faces of self.
@@ -1985,7 +1994,7 @@ class Mesh(Geometry):
 
         Examples
         --------
-        >>> x = Coords([[i] for i in arange(5)])
+        >>> x = Coords([[i] for i in np.arange(5)])
         >>> M = Mesh(x,[[0,2],[1,4],[4,2]])
         >>> M,ind = M.compact(True)
         >>> print(M.coords)
@@ -2020,7 +2029,7 @@ class Mesh(Geometry):
         """
         if self.nelems() == 0:
             ret = self.__class__(Coords(), self.elems)
-            nodes = array([], dtype=Int)
+            nodes = np.array([], dtype=at.Int)
         else:
             elems, nodes = self.elems.renumber()
             if elems is self.elems:
@@ -2033,7 +2042,8 @@ class Mesh(Geometry):
             else:
                 # numbering has been changed, return new object
                 coords = self.coords[nodes]
-                ret = self.__class__(coords, elems, prop=self.prop, eltype=self.elType())
+                ret = self.__class__(coords, elems, prop=self.prop,
+                                     eltype=self.elType())
 
         if return_index:
             return ret, nodes
@@ -2048,7 +2058,7 @@ class Mesh(Geometry):
         This is the low level select method. The normal user interface
         is via the :meth:`select` method.
         """
-        selected = checkArray1D(selected)
+        selected = at.checkArray1D(selected)
         M = self.__class__(self.coords, self.elems[selected])
         if self.prop is not None:
             M.setProp(self.prop[selected])
@@ -2097,7 +2107,7 @@ class Mesh(Geometry):
         elems = self.elems.selectNodes(nodsel)
         prop = self.prop
         if prop is not None:
-            prop = column_stack([prop]*len(nodsel)).reshape(-1)
+            prop = np.column_stack([prop]*len(nodsel)).reshape(-1)
         return Mesh(self.coords, elems, prop=prop, eltype=eltype)
 
 
@@ -2123,9 +2133,9 @@ class Mesh(Geometry):
         return self.coords[elems].average(wts=wts, axis=1)
 
 
-    # The following is equivalent to avgNodes(self,nodsel,wts=None)
-    # But is probably more efficient
     def meanNodes(self, nodsel):
+        # This is equivalent to avgNodes(self,nodsel,wts=None)
+        # but is probably more efficient
         """Create nodes from the existing nodes of a mesh.
 
         `nodsel` is a local node selector as in :meth:`selectNodes`
@@ -2145,8 +2155,9 @@ class Mesh(Geometry):
         array. The result is a Mesh with plexitude `self.nplex() + nnod`.
         """
         newcoords = newcoords.reshape(-1, 3)
-        newnodes = arange(newcoords.shape[0]).reshape(self.elems.shape[0], -1) + self.coords.shape[0]
-        elems = Connectivity(concatenate([self.elems, newnodes], axis=-1))
+        newnodes = np.arange(newcoords.shape[0]).reshape(
+            self.elems.shape[0], -1) + self.coords.shape[0]
+        elems = Connectivity(np.concatenate([self.elems, newnodes], axis=-1))
         coords = Coords.concatenate([self.coords, newcoords])
         return Mesh(coords, elems, self.prop, eltype)
 
@@ -2168,7 +2179,6 @@ class Mesh(Geometry):
     def withProp(self, val):
         return self.selectProp(val, compact=False)
 
-
     @utils.deprecated_by('Mesh.withoutProp', 'Mesh.cselectProp')
     def withoutProp(self, val):
         return self.cselectProp(val, compact=False)
@@ -2182,7 +2192,9 @@ class Mesh(Geometry):
         if level == 0:
             return self.elems.hits(nodes=entities)
         else:
-            raise ValueError("The use of level != 0 in Mesh.hits has been removed. Use hi,lo = M.elems.insertLevel(level) and hi.hits() instead.")
+            raise ValueError(
+                "The use of level != 0 in Mesh.hits has been removed. "
+                "Use hi,lo = M.elems.insertLevel(level) and hi.hits() instead.")
 
 
     def splitRandom(self, n, compact=True):
@@ -2195,12 +2207,13 @@ class Mesh(Geometry):
         By default, the Meshes are compacted. Compaction may be switched
         off for efficiency reasons.
         """
-        sel = random.randint(0, n, (self.nelems()))
+        sel = np.random.randint(0, n, (self.nelems()))
         return [self.select(sel==i, compact=compact) for i in range(n) if i in sel]
 
 
-###########################################################################
+    #######################################################################
     ## simple mesh transformations ##
+
 
     def reverse(self, sel=None):
         """Reverse some or all elements of a Mesh.
@@ -2244,7 +2257,8 @@ class Mesh(Geometry):
             else:
                 elsel = elsel[:, ::-1]
             elems[sel] = elsel
-        return self.__class__(self.coords, elems, prop=self.prop, eltype=self.elType())
+        return self.__class__(self.coords, elems, prop=self.prop,
+                              eltype=self.elType())
 
 
     def reflect(self, dir=0, pos=0.0, reverse=True, **kargs):
@@ -2340,7 +2354,7 @@ class Mesh(Geometry):
                [2, 3, 0]], eltype=Tri3)
         """
 
-        if not isinstance(totype,str):
+        if not isinstance(totype, str):
             totype = totype.name()
 
         if totype == self.elName():
@@ -2353,7 +2367,8 @@ class Mesh(Geometry):
             strategy = self.elType().conversions.get(strategy, None)
 
             if strategy is None:
-                raise ValueError("Don't know how to convert %s -> %s" % (self.elName(), totype))
+                raise ValueError(
+                    f"Don't know how to convert {self.elName()} -> {totype}")
 
         # 'r' and 'v' steps can only be the first and only step
         steptype, stepdata = strategy[0]
@@ -2361,8 +2376,8 @@ class Mesh(Geometry):
             # Randomly convert elements to one of the types in list
             return self.convertRandom(stepdata)
         elif steptype == 'v':
-            return self.convert(stepdata,fuse=fuse,verbose=verbose).convert(
-                totype,fuse=fuse,verbose=verbose)
+            return self.convert(stepdata, fuse=fuse, verbose=verbose).convert(
+                totype, fuse=fuse, verbose=verbose)
 
         # Execute a strategy
         if verbose:
@@ -2403,8 +2418,8 @@ class Mesh(Geometry):
         ml = [m.convert(c) for m, c in zip(ml, choices)]
         prop = self.prop
         if prop is not None:
-            prop = concatenate([m.prop for m in ml])
-        elems = concatenate([m.elems for m in ml], axis=0)
+            prop = np.concatenate([m.prop for m in ml])
+        elems = np.concatenate([m.elems for m in ml], axis=0)
         eltype = {m.elName() for m in ml}
         if len(eltype) > 1:
             raise RuntimeError("Invalid choices for random conversions")
@@ -2412,9 +2427,9 @@ class Mesh(Geometry):
         return Mesh(self.coords, elems, prop, eltype)
 
 
-    ## TODO:
-    ## - mesh_wts and mesh_els functions should be moved to elements.py
     def subdivide(self, *ndiv, **kargs):
+        ## TODO:
+        ## - mesh_wts and mesh_els functions should be moved to elements.py
         """Subdivide the elements of a Mesh.
 
         Parameters
@@ -2464,18 +2479,18 @@ class Mesh(Geometry):
         try:
             mesh_wts = globals()[elname+'_wts']
             mesh_els = globals()[elname+'_els']
-        except:
+        except Exception:
             raise ValueError("Can not subdivide element of type '%s'" % elname)
 
         wts = mesh_wts(*ndiv)
         lndiv = [nd if at.isInt(nd) else len(nd)-1 for nd in ndiv]
         els = mesh_els(*lndiv)
         X = self.coords[self.elems]
-        U = dot(wts, X).transpose([1, 0, 2]).reshape(-1, 3)
-        e = concatenate([els+i*wts.shape[0] for i in range(self.nelems())])
+        U = np.dot(wts, X).transpose([1, 0, 2]).reshape(-1, 3)
+        e = np.concatenate([els+i*wts.shape[0] for i in range(self.nelems())])
         M = self.__class__(U, e, eltype=self.elType())
         if self.prop is not None:
-            M.setProp(at.repeatValues(self.prop, prod(lndiv)))
+            M.setProp(at.repeatValues(self.prop, np.prod(lndiv)))
         if kargs.get('fuse', True):
             M = M.fuse()
         return M
@@ -2554,7 +2569,7 @@ class Mesh(Geometry):
         if reduce is False:
             deg = self.elems.testDegenerate()
             ML = [self.select(~deg, compact=False),
-                   self.select(deg, compact=False)]
+                  self.select(deg, compact=False)]
             if return_indices:
                 ind = [np.where(~deg)[0], np.where(deg)[0]]
 
@@ -2617,7 +2632,7 @@ class Mesh(Geometry):
         ----------
         order: int :term:`array_like` or str
             If an array, it is an index with length equal to the number of
-            nodes. It should be a permutation of ``arange(self.nnodes())``.
+            nodes. It should be a permutation of ``np.arange(self.nnodes())``.
             The index specifies the node number that should come at this
             position. Thus, the order values are the old node numbers on
             the new node number positions.
@@ -2638,16 +2653,17 @@ class Mesh(Geometry):
 
         """
         if order == 'elems':
-            order = renumberIndex(self.elems)
+            order = at.renumberIndex(self.elems)
         elif order == 'random':
-            order = arange(self.nnodes())
-            random.shuffle(order)
+            order = np.arange(self.nnodes())
+            np.random.shuffle(order)
         elif order == 'front':
             adj = self.elems.adjacency('n')
             p = adj.frontWalk()
             order = p.argsort()
-        newnrs = inverseUniqueIndex(order)
-        return self.__class__(self.coords[order], newnrs[self.elems], prop=self.prop, eltype=self.elType())
+        newnrs = at.inverseUniqueIndex(order)
+        return self.__class__(self.coords[order], newnrs[self.elems],
+                              prop=self.prop, eltype=self.elType())
 
 
     def reorder(self, order='nodes'):
@@ -2657,7 +2673,7 @@ class Mesh(Geometry):
         ----------
         order: :term:`array_like` or str
             If an array, it is a permutation of the numbers in
-            ``arange(self.nelems())``, specifying the requested order of
+            ``np.arange(self.nelems())``, specifying the requested order of
             the elements.
 
             ``order`` can also be one of the following predefined strings:
@@ -2678,12 +2694,12 @@ class Mesh(Geometry):
             prop = None
         else:
             prop = self.prop[order]
-        return self.__class__(self.coords, self.elems[order], prop=prop, eltype=self.elType())
+        return self.__class__(self.coords, self.elems[order],
+                              prop=prop, eltype=self.elType())
 
-    #
-    # Should we create some general 'masked mesh' class?
-    #
+
     def connectedElements(self, startat, mask, level=0):
+        # TODO: Should we create some general 'masked mesh' class?
         """Return the elements reachable from startat.
 
         Finds the elements which can be reached from startat by walking along
@@ -2703,30 +2719,35 @@ class Mesh(Geometry):
             these elements with a value True.
 
         """
-        startat = asarray(startat).reshape(-1)
-        if len(intersect1d(startat, arange(self.nelems()))) < len(startat):
-            raise ValueError("wrong elem index found in startat, outside range 0 - %d" % self.nelems())
+        startat = np.asarray(startat).reshape(-1)
+        if len(np.intersect1d(startat, np.arange(self.nelems()))) < len(startat):
+            raise ValueError("Wrong elem index found in startat, "
+                             f"outside range 0 - {self.nelems()}")
 
-        mask = asarray(mask)
+        mask = np.asarray(mask)
         if mask.dtype == bool:
             if len(mask)!=self.nelems():
-                raise ValueError("if it is an array of boolean mask should have all elements %d, got %d" % (self.nelems(), len(mask)))
-            mask = where(mask)[0]
-        if len(intersect1d(mask, arange(self.nelems()))) < len(mask):
-            raise ValueError("wrong elem index found in mask, outside range 0 - %d" % self.nelems())
+                raise ValueError(
+                    "If mask is an array of boolean, it should have all "
+                    f"{self.nelems()} elements , got {len(mask)}")
+            mask = np.where(mask)[0]
+        if len(np.intersect1d(mask, np.arange(self.nelems()))) < len(mask):
+            raise ValueError("Wrong elem index found in mask, "
+                             f"outside range 0 - {self.nelems()}")
 
-        startat = intersect1d(startat, mask)
+        startat = np.intersect1d(startat, mask)
         if len(startat) == 0:
             return []
 
-        startat = findFirst(mask, startat)
+        startat = at.findFirst(mask, startat)
         return mask[self.select(mask).reachableFrom(startat, level=level)]
 
 
-##############################################################
+    ##############################################################
     #
     # Connection, Extrusion, Sweep, Revolution
     #
+
 
     def connect(self, coordslist, div=1, degree=1, loop=False, eltype=None):
         """Connect a sequence of topologically congruent Meshes into a hypermesh.
@@ -2817,7 +2838,8 @@ class Mesh(Geometry):
         if isinstance(coordslist, list):
             if isinstance(coordslist[0], Mesh):
                 if sum([c.elType() != self.elType() for c in coordslist]):
-                    raise ValueError("All Meshes in the list should have same element type")
+                    raise ValueError(
+                        "All Meshes in the list should have same element type")
                 clist = [c.coords for c in coordslist]
             else:
                 clist = coordslist
@@ -2839,12 +2861,13 @@ class Mesh(Geometry):
             clist.append(clist[0])
 
         if (len(clist)-1) % degree != 0:
-            raise ValueError("Invalid length of coordslist (%s) for degree %s." % (len(clist), degree))
+            raise ValueError("Invalid length of coordslist "
+                             f"({len(clist)}) for degree {degree}.")
 
         # set divisions
         if degree > 1:
             div = 1
-        if not isinstance(div, list) or isFloat(div[0]):
+        if not isinstance(div, list) or at.isFloat(div[0]):
             div=[div]
 
         # now we should have list of: ints, tuples or floatlists
@@ -2854,7 +2877,8 @@ class Mesh(Geometry):
         if len(div) == 1:
             div = div * nsteps
         elif len(div)!=nsteps:
-            raise ValueError("A list of div seeds must have a length equal to (len(clist)-1)//degree) = %s" % nsteps)
+            raise ValueError("A list of div seeds must have a length equal "
+                             f"to (len(clist)-1)//degree) = {nsteps}")
 
         # For higher order non-lagrangian elements the procedure could be
         # optimized by first compacting the coords and elems.
@@ -2865,7 +2889,8 @@ class Mesh(Geometry):
         # Concatenate the coordinates
         if degree == 1:
             # We do not have a 2nd degree interpolation yet
-            x = [Coords.interpolate(xi, xj, d).reshape(-1, 3) for xi, xj, d in zip(clist[:-1], clist[1:], div)]
+            x = [Coords.interpolate(xi, xj, d).reshape(-1, 3)
+                 for xi, xj, d in zip(clist[:-1], clist[1:], div)]
             clist = clist[:1] + x
         x = Coords.concatenate(clist)
 
@@ -2914,7 +2939,7 @@ class Mesh(Geometry):
 
         Examples
         --------
-        >>> M = Mesh(Formex(origin())).extrude(3,0,3)
+        >>> M = Mesh(Formex([0])).extrude(3,0,3)
         >>> print(M)
         Mesh: nnodes: 4, nelems: 3, nplex: 2, level: 1, eltype: line2
           BBox: [ 0.  0.  0.], [ 3.  0.  0.]
@@ -2922,13 +2947,13 @@ class Mesh(Geometry):
           Length: 3.0
 
         """
-        if isFloat(dir):
+        if at.isFloat(dir):
             # Probably old style extrude parameters?
             utils.warn("warn_mesh_extrude")
         t = at.smartSeed(div)
         if degree > 1:
             t2 = 0.5 * (t[:-1] + t[1:])
-            t = concatenate([t[:1], column_stack([t2, t[1:]]).ravel()])
+            t = np.concatenate([t[:1], np.column_stack([t2, t[1:]]).ravel()])
         x0 = self.coords
         x1 = x0.trl(dir, length)
         dx = x1-x0
@@ -2975,7 +3000,7 @@ class Mesh(Geometry):
         --------
         sweep: extrusion along a general path
         """
-        angles = arange(n+1) * angle / n
+        angles = np.arange(n+1) * angle / n
         seq = [self.coords.rotate(angle=a, axis=axis, around=around) for a in angles]
         return self.connect(seq, loop=loop, eltype=eltype)
 
@@ -3054,58 +3079,63 @@ class Mesh(Geometry):
         nodes will be exluded from smoothing.
 
         """
-        if self.elType().ndim == 1 and edg == True:
+        if self.elType().ndim == 1 and edg is True:
             raise ValueError("Cannot use edg=True with a line mesh")
 
         if iterations < 1:
             return self
 
         if lamb*k == 1:
-            raise ValueError("Cannot assign values of lamb and k which result in lamb*k==1")
+            raise ValueError(
+                "Cannot assign values of lamb and k which result in lamb*k==1")
 
         mu = -lamb/(1-k*lamb)
         adj = self.getEdges().adjacency(kind='n')
-        incl = resize(True, self.ncoords())
+        incl = np.resize(True, self.ncoords())
 
         if exclnod == 'border':
-            exclnod = unique(self.getBorder())
+            exclnod = np.unique(self.getBorder())
             k = 0.  # k can be zero because it cannot shrink
             edg = False  # there is no border edge
         if exclnod == 'inner':
-            exclnod = delete(arange(self.ncoords()), unique(self.getBorder()))
-        exclelemnod = unique(self.elems[exclelem])
-        exclude=array(unique(concatenate([exclnod, exclelemnod])), dtype = int)
+            exclnod = np.delete(np.arange(self.ncoords()),
+                                np.unique(self.getBorder()))
+        exclelemnod = np.unique(self.elems[exclelem])
+        exclude = np.array(np.unique(np.concatenate([exclnod, exclelemnod])),
+                           dtype=at.Int)
 
         incl[exclude] = False
 
         if edg:
-            externals = resize(False, self.ncoords())
-            expoints = unique(self.getFreeEntities())
+            externals = np.resize(False, self.ncoords())
+            expoints = np.unique(self.getFreeEntities())
             if len(expoints) not in [0, self.ncoords()]:
                 externals[expoints] = True
                 a = adj[externals].ravel()
-                inpoints = delete(arange(self.ncoords()), expoints)
-                a[findFirst(inpoints, a) != -1] = -2
+                inpoints = np.delete(np.arange(self.ncoords()), expoints)
+                a[at.findFirst(inpoints, a) != -1] = -2
                 adj[externals] = a.reshape(adj[externals].shape)
             else:
-                print('Failed to recognize external points.\nShrinkage may be considerable.')
-        w = ones(adj.shape, dtype=float)
+                print("Failed to recognize external points.\n"
+                      "Shrinkage may be considerable.")
+        w = np.ones(adj.shape, dtype=float)
 
         if weight == 'inversedistance':
-            dist = length(self.coords[adj]-self.coords.reshape(-1, 1, 3))
+            dist = at.length(self.coords[adj]-self.coords.reshape(-1, 1, 3))
             w[dist!=0] /= dist[dist!=0]
 
         if weight == 'distance':
-            w = length(self.coords[adj]-self.coords.reshape(-1, 1, 3))
+            w = at.length(self.coords[adj]-self.coords.reshape(-1, 1, 3))
 
         w[adj<0] = 0.
         w /= w.sum(-1).reshape(-1, 1)
         w = w.reshape(adj.shape[0], adj.shape[1], 1)
         c = self.coords.copy()
         for i in range(iterations):
-            c[incl] = (1.-lamb)*c[incl]  + lamb*(w[incl] *c[adj][incl]).sum(1)
-            c[incl] = (1.-mu)*c[incl]  + mu*(w[incl] *c[adj][incl]).sum(1)
-        return self.__class__(c, self.elems, prop=self.prop, eltype=self.elType())
+            c[incl] = (1.-lamb)*c[incl] + lamb*(w[incl] *c[adj][incl]).sum(1)
+            c[incl] = (1.-mu)*c[incl] + mu*(w[incl] *c[adj][incl]).sum(1)
+        return self.__class__(c, self.elems, prop=self.prop,
+                              eltype=self.elType())
 
 
     def __add__(self, other):
@@ -3176,29 +3206,31 @@ class Mesh(Geometry):
         """
         def _force_prop(m):
             if m.prop is None:
-                return zeros(m.nelems(), dtype=Int)
+                return np.zeros(m.nelems(), dtype=at.Int)
             else:
                 return m.prop
 
         meshes = [m for m in meshes if m.nplex() > 0]
         nplex = {m.nplex() for m in meshes}
         if len(nplex) > 1:
-            raise ValueError("Cannot concatenate meshes with different plexitude: %s" % str(nplex))
+            raise ValueError("Cannot concatenate meshes with different "
+                             f"plexitude: {nplex}")
         eltype = {m.elType() for m in meshes}
         if len(eltype) > 1:
-            raise ValueError("Cannot concatenate meshes with different eltype: %s" % [m.elName() for m in meshes])
+            raise ValueError("Cannot concatenate meshes with different"
+                             f"eltype: {[m.elName() for m in meshes]}")
 
         # Keep the available props
         prop = [m.prop for m in meshes if m.prop is not None]
         if len(prop) == 0:
             prop = None
         elif len(prop) < len(meshes):
-            prop = concatenate([_force_prop(m) for m in meshes])
+            prop = np.concatenate([_force_prop(m) for m in meshes])
         else:
-            prop = concatenate(prop)
+            prop = np.concatenate(prop)
 
         coords, elems = mergeMeshes(meshes, fuse=fuse, **kargs)
-        elems = concatenate(elems, axis=0)
+        elems = np.concatenate(elems, axis=0)
         return clas(coords, Elems(elems, eltype=eltype.pop()), prop=prop)
 
 
@@ -3268,7 +3300,7 @@ class Mesh(Geometry):
             pass the test(s). The return value can directly be used as an
             index in :meth:`select` or `cselect` to obtain a :class:`Mesh`
             with the elements satisfying the test or not. Or you can use
-            ``where(result)[0]`` to get the indices of the elements passing
+            ``np.where(result)[0]`` to get the indices of the elements passing
             the test.
 
         Raises
@@ -3310,7 +3342,7 @@ class Mesh(Geometry):
             raise ValueError("At least one of min or max have to be specified.")
 
         if utils.isString(nodes):
-            nod = arange(self.nplex())
+            nod = np.arange(self.nplex())
         else:
             nod = nodes
 
@@ -3327,7 +3359,7 @@ class Mesh(Geometry):
             else:
                 T = T.all(axis=1)
 
-        return asarray(T)
+        return np.asarray(T)
 
 
     def clipAtPlane(self, p, n, nodes='any', side='+'):
@@ -3363,7 +3395,8 @@ class Mesh(Geometry):
                 p, i = S.intersectionWithLines(**kargs)
                 i[:, 2] = S.prop[i[:, 2]]
             else:
-                raise ValueError('Exact intersectionWithLines not implemented for %s mesh'%self.elName())
+                raise ValueError("Exact intersectionWithLines not implemented "
+                                 f"for {self.elName()} mesh")
         return p, i
 
 
@@ -3396,25 +3429,26 @@ class Mesh(Geometry):
             1: 'line2',
             2: 'tri3',
             3: 'tet4'
-            }
+        }
 
         try:
             base = base_elem[self.level()]
-        except:
+        except Exception:
             return None
 
         if self.elName() == base:
-             M = self
+            M = self
         else:
             try:
-                M = self.shallowCopy(prop=arange(self.nelems())).convert(base)
-            except:
+                M = self.shallowCopy(prop=np.arange(self.nelems())).convert(base)
+            except Exception:
                 print("CONVERSION TO %s FAILED!" % base)
                 return None
 
         V = levelVolumes(M.coords[M.elems])
         if V is not None and M != self:
-            V = array([V[where(M.prop==i)[0]].sum() for i in range(self.nelems())])
+            V = np.array([V[np.where(M.prop==i)[0]].sum()
+                          for i in range(self.nelems())])
         return V
 
 
@@ -3482,7 +3516,7 @@ class Mesh(Geometry):
         """
         try:
             return self.lengths().sum()
-        except:
+        except Exception:
             return 0.0
 
 
@@ -3494,7 +3528,7 @@ class Mesh(Geometry):
         """
         try:
             return self.areas().sum()
-        except:
+        except Exception:
             return 0.0
 
 
@@ -3527,8 +3561,9 @@ class Mesh(Geometry):
         return self.reverse(self.volumes() < 0.)
 
 
-##########################################
+    ##########################################
     ## Deprecated ##
+
 
     @utils.deprecated_by('Mesh.nodalToElement', 'Field.convert')
     def nodalToElement(self, val):
@@ -3540,14 +3575,15 @@ class Mesh(Geometry):
         return self.elType().getEntities(level)
 
 
-    # 20190514
-    @utils.deprecated_by('Mesh.setType','Mesh.setEltype or Mesh.eltype assignment')
-    def setType(self, eltype):
+    @utils.deprecated_by('Mesh.setType',
+                         'Mesh.setEltype or Mesh.eltype assignment')
+    def setType(self, eltype):    # 20190514
         return self.setEltype(eltype)
 
 
-##########################################
+    ##########################################
     ## Allow drawing ##
+
 
     def actor(self, **kargs):
 
@@ -3610,12 +3646,12 @@ def mergeNodes(nodes, fuse=True, **kargs):
     >>> print(index)
     [array([1, 3, 4, 2]), array([1, 2, 0])]
     """
-    coords = Coords(concatenate([x for x in nodes], axis=0))
+    coords = Coords(np.concatenate([x for x in nodes], axis=0))
     if fuse:
         coords, index = coords.fuse(**kargs)
     else:
-        index = arange(coords.shape[0])
-    n = array([0] + [x.npoints() for x in nodes]).cumsum()
+        index = np.arange(coords.shape[0])
+    n = np.array([0] + [x.npoints() for x in nodes]).cumsum()
     ind = [index[f:t] for f, t in zip(n[:-1], n[1:])]
     return coords, ind
 
@@ -3651,7 +3687,7 @@ def mergeMeshes(meshes, fuse=True, **kargs):
     """
     # First check if Meshes are using same coords block
     ids = [id(m.coords) for m in meshes]
-    uniq, ind = np.unique(ids,return_index=True)
+    uniq, ind = np.unique(ids, return_index=True)
     elems = [m.elems for m in meshes]
     if len(uniq) == 1:
         # A single coords block is used: the elems use same node numbers
@@ -3693,7 +3729,7 @@ def line2_wts(seed0):
            [ 1.  ,  0.  ]])
     """
     wts = at.gridpoints(seed0)
-    return column_stack([wts, 1-wts])
+    return np.column_stack([wts, 1-wts])
 
 
 def line2_els(nx):
@@ -3703,8 +3739,8 @@ def line2_els(nx):
     ----
     This is a helper function for the :meth:`subdivide` method.
     """
-    els = [array([0, 1]) + i for i in range(nx)]
-    return row_stack(els)
+    els = [np.array([0, 1]) + i for i in range(nx)]
+    return np.row_stack(els)
 
 
 def tri3_wts(ndiv):
@@ -3715,11 +3751,11 @@ def tri3_wts(ndiv):
     This is a helper function for the :meth:`subdivide` method.
     """
     n = ndiv+1
-    seeds = arange(n)
-    pts = concatenate([
-        column_stack([seeds[:n-i], [i]*(n-i)])
+    seeds = np.arange(n)
+    pts = np.concatenate([
+        np.column_stack([seeds[:n-i], [i]*(n-i)])
         for i in range(n)])
-    pts = column_stack([ndiv-pts.sum(axis=-1), pts])
+    pts = np.column_stack([ndiv-pts.sum(axis=-1), pts])
     return pts / float(ndiv)
 
 
@@ -3731,9 +3767,13 @@ def tri3_els(ndiv):
     This is a helper function for the :meth:`subdivide` method.
     """
     n = ndiv+1
-    els1 = [row_stack([array([0, 1, n-j]) + i for i in range(ndiv-j)]) + j * n - j*(j-1)//2 for j in range(ndiv)]
-    els2 = [row_stack([array([1, 1+n-j, n-j]) + i for i in range(ndiv-j-1)]) + j * n - j*(j-1)//2 for j in range(ndiv-1)]
-    elems = row_stack(els1+els2)
+    els1 = [np.row_stack([np.array([0, 1, n-j])
+                          + i for i in range(ndiv-j)])
+            + j * n - j*(j-1)//2 for j in range(ndiv)]
+    els2 = [np.row_stack([np.array([1, 1+n-j, n-j])
+                          + i for i in range(ndiv-j-1)])
+            + j * n - j*(j-1)//2 for j in range(ndiv-1)]
+    elems = np.row_stack(els1+els2)
 
     return elems
 
@@ -3769,8 +3809,9 @@ def quad4_els(nx, ny):
     The node numbers vary first in the x, then in the y direction.
     """
     n = nx+1
-    els = [row_stack([array([0, 1, n+1, n]) + i for i in range(nx)]) + j * n for j in range(ny)]
-    return row_stack(els)
+    els = [np.row_stack([np.array([0, 1, n+1, n]) + i for i in range(nx)])
+           + j * n for j in range(ny)]
+    return np.row_stack(els)
 
 
 def hex8_wts(seed0, seed1, seed2):
@@ -3800,8 +3841,10 @@ def hex8_els(nx, ny, nz):
     This is a helper function for the :meth:`subdivide` method.
     """
     n = nz+1
-    els = [row_stack([row_stack([asarray([array([0, 1, n+1, n]) + k for k in range(nz)])+i * n for i  in range(nx)])]) +j * (n*(nx+1)) for j in range(ny+1)]
-    els = concatenate([row_stack(els[:-1]), row_stack(els[1:])], axis=1)
+    els = [np.row_stack([np.row_stack([
+        np.asarray([np.array([0, 1, n+1, n]) + k for k in range(nz)])
+        + i * n for i in range(nx)])]) + j * (n*(nx+1)) for j in range(ny+1)]
+    els = np.concatenate([np.row_stack(els[:-1]), np.row_stack(els[1:])], axis=1)
     return els
 
 
@@ -3836,9 +3879,9 @@ def quadgrid(seed0, seed1, roll=0):
     if roll:
         E = E.rollAxes(roll)
     X = E.coords.reshape(-1, 4, 3)
-    U = dot(wts, X).transpose([1, 0, 2]).reshape(-1, 3)
+    U = np.dot(wts, X).transpose([1, 0, 2]).reshape(-1, 3)
     els = quad4_els(n0, n1)
-    e = concatenate([els+i*wts.shape[0] for i in range(E.nelems())])
+    e = np.concatenate([els+i*wts.shape[0] for i in range(E.nelems())])
     M = Mesh(U, e, eltype=E.elType())
     return M.fuse()
 
@@ -3938,7 +3981,7 @@ def quadrilateral(x, n1, n2):
         points `x`.
     """
     from pyformex.elements import Quad4
-    x = checkArray(x, (4, 3), 'f')
+    x = at.checkArray(x, (4, 3), 'f')
     M = rectangle(1., 1., n1, n2).isopar('quad4', x, Quad4.vertices)
     return M
 
@@ -3998,12 +4041,12 @@ def triangleQuadMesh(P0, C0, n, P0wgt=1.0):
         PolyLine([P0, C0.coords[0]]),
         C0.approx(),
         PolyLine([C0.coords[-1], P0]),
-        ]
+    ]
     # Make sure the end points are connected
-    (continuousCurves(C[i], C[(i+1)%3]) for i in range(3))
+    (continuousCurves(C[i], C[(i+1) % 3]) for i in range(3))
     # Number of divisions along each side
-    n = array(n)
-    nt = array([n[0]+n[2], n[1]+n[0], n[2]+n[1]])
+    n = np.array(n)
+    nt = np.array([n[0]+n[2], n[1]+n[0], n[2]+n[1]])
     # Divide the three sides
     C = [C[i].approx(nseg=nt[i], equidistant=True) for i in range(3)]
     # Split the curves in two parts
@@ -4013,13 +4056,14 @@ def triangleQuadMesh(P0, C0, n, P0wgt=1.0):
     if P0wgt > 0.0:
         P1 = (3.*P1 + P0wgt*P0) / (3.+P0wgt)
     # Create the central PolyLines
-    D = [PolyLine([C[i][1].coords[0], P1]).approx(nseg=n[(i+1)%3], equidistant=True)  for i in range(3)]
+    D = [PolyLine([C[i][1].coords[0], P1]).approx(
+        nseg=n[(i+1) % 3], equidistant=True) for i in range(3)]
     # Create the submeshes
     M = [Ci.toMesh().connect(Di.toMesh(), div=ni) for Ci, Di, ni in [
         (C[0][0], D[2], n[1]),
         (C[1][0], D[0], n[2]),
         (C[1][1], D[2].reverse(), n[2]),
-        ]]
+    ]]
     # Concatenate Meshes
     return Mesh.concatenate(M)
 
@@ -4077,9 +4121,9 @@ def wedge6_roll(elems):
     r = elems[:, 0, :].argmin(axis=-1)
     elemsout = []
     for i in range(3):
-        w = where(r==i)[0]
+        w = np.where(r==i)[0]
         if len(w) > 0:
-            els = roll(elems[w], -i, axis=-1)
+            els = np.roll(elems[w], -i, axis=-1)
             elemsout.append(els)
     elems = np.concatenate(elemsout)
     return Connectivity(elems.reshape(-1, 6), eltype='wedge6')
@@ -4122,7 +4166,7 @@ def wedge6_tet4(M):
     # Now convert to tet4
     sl, sr = [Wedge6.conversions[c][0][1] for c in ['tet4-3l', 'tet4-3r']]
     elems = M.elems.reshape(-1, 2, 3)
-    wl = where(elems[:, 0, 1] < elems[:, 0, 2])[0]
+    wl = np.where(elems[:, 0, 1] < elems[:, 0, 2])[0]
     wr = at.complement(wl, elems.shape[0])
     Ml = M.select(wl).selectNodes(sl, 'tet4')
     Mr = M.select(wr).selectNodes(sr, 'tet4')

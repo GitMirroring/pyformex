@@ -52,29 +52,31 @@ from pyformex import Path
 from pyformex.process import Process
 
 # These are here to re-export them as utils functions
-from pyformex.software import Module, External
-from pyformex.config import formatDict
+from pyformex.software import Module, External    # noqa: F401
+from pyformex.config import formatDict            # noqa: F401
 
 _exclude_members_ = ['runCommand']
 
-
 shuffle = random.shuffle
-
 
 # Some regular expressions
 RE_digits = re.compile(r'(\d+)')
 
 ######### WARNINGS ##############
 
-_warn_category = {'W': Warning, 'U': UserWarning, 'F': FutureWarning, 'D': DeprecationWarning}
+_warn_category = {'W': Warning, 'U': UserWarning, 'F': FutureWarning,
+                  'D': DeprecationWarning}
+
 
 def saveWarningFilter(message, module='', category=UserWarning):
-    pf.debug("Save {} '{}' '{}'".format(category.__name__, message, module), pf.DEBUG.WARNING)
+    pf.debug(f"Save {category.__name__} '{message}' '{module}'",
+             pf.DEBUG.WARNING)
     cat = inverseDict(_warn_category).get(category, 'U')
     oldfilters = pf.prefcfg['warnings/filters']
     newfilters = oldfilters + [(str(message), '', cat)]
     pf.prefcfg.update({'filters': newfilters}, name='warnings')
-    pf.debug("Warning filters: %s" % pf.prefcfg['warnings/filters'], pf.DEBUG.WARNING)
+    pf.debug(f"Warning filters: {pf.prefcfg['warnings/filters']}",
+             pf.DEBUG.WARNING)
 
 
 def filterWarning(message, module='', category='U', action='ignore'):
@@ -85,7 +87,8 @@ def filterWarning(message, module='', category='U', action='ignore'):
     import warnings
     if not isinstance(category, Warning):
         category = _warn_category.get(category, Warning)
-    pf.debug("Warning filter: {} {} '{}' from module '{}'".format(action, category.__name__, message, module), pf.DEBUG.WARNING)
+    pf.debug(f"Warning filter: {action} {category.__name__} '{message}' "
+             f"from module '{module}'", pf.DEBUG.WARNING)
     warnings.filterwarnings(action, message, category, module)
 
 
@@ -117,6 +120,7 @@ def warning(message, level=UserWarning, stacklevel=3):
 
     """
     import functools
+
     def decorator(func):
         def wrapper(*_args, **_kargs):
             warn(message, level=level, stacklevel=stacklevel)
@@ -125,9 +129,9 @@ def warning(message, level=UserWarning, stacklevel=3):
             # Therefore we do it here explicitely
             filterWarning(message, category=level)
             return func(*_args, **_kargs)
-        #if level==UserWarning:
         functools.update_wrapper(wrapper, func)
         return wrapper
+
     return decorator
 
 
@@ -148,7 +152,8 @@ def deprecated_by(old, new, stacklevel=4):
 
     See also: :func:`deprecated`.
     """
-    return deprecated("%s is deprecated: use %s instead" % (old, new), stacklevel=stacklevel)
+    return deprecated(f"{old} is deprecated: use {new} instead",
+                      stacklevel=stacklevel)
 
 
 def deprecated_future():
@@ -156,7 +161,9 @@ def deprecated_future():
 
     See also: :func:`deprecated`.
     """
-    return deprecated("This functionality is deprecated and will probably be removed in future, unless you explain to the developers why they should retain it.")
+    return deprecated("This functionality is deprecated and will probably "
+                      "be removed in future, unless you explain to the "
+                      "developers why they should retain it.")
 
 
 ##########################################################################
@@ -168,7 +175,9 @@ def deprecated_future():
 # The process of the last run command
 last_command = None
 
-def system(cmd, timeout=None, wait=True, verbose=False, raise_error=False, **kargs):
+
+def system(cmd, timeout=None, wait=True, verbose=False, raise_error=False,
+           **kargs):
     """Execute an external command.
 
     This and the more user oriented :func:`command` are the
@@ -232,24 +241,24 @@ def system(cmd, timeout=None, wait=True, verbose=False, raise_error=False, **kar
     """
     global last_command
     if verbose:
-        print("Running command: %s" % cmd)
+        print(f"Running command: {cmd}")
     last_command = P = Process(cmd, timeout, wait, **kargs)
-    #P.run(timeout)
     if verbose:
         if P.timedout:
-            print("Command terminated due to timeout (%ss)" % timeout)
+            print(f"Command terminated due to timeout ({timeout}s)")
 
         elif P.failed:
-            print("The subprocess failed to start, probably because the executable does not exist or is not in your current PATH.")
+            print("The subprocess failed to start, probably because the "
+                  "executable does not exist or is not in your current PATH.")
             if raise_error:
-                raise RuntimeError("Error while executing command:\n  %s" % cmd)
+                raise RuntimeError(f"Error while executing command:\n  {cmd}")
 
         elif P.sta != 0:
             print(P.out)
-            print("Command exited with an error (exitcode %s)" % P.sta)
+            print(f"Command exited with an error (exitcode {P.sta})")
             print(P.err)
             if raise_error:
-                raise RuntimeError("Error while executing command:\n  %s" % cmd)
+                raise RuntimeError(f"Error while executing command:\n  {cmd}")
     return P
 
 
@@ -259,7 +268,7 @@ def command(cmd, verbose=True, raise_error=True, **kargs):
     This is equivalent with the :func:`system` function but has
     verbose=True and raise_error=True options on by default.
     """
-    pf.debug("Command: %s" % cmd, pf.DEBUG.INFO)
+    pf.debug(f"Command: {cmd}", pf.DEBUG.INFO)
     return system(cmd, verbose=verbose, raise_error=raise_error, **kargs)
 
 
@@ -282,11 +291,11 @@ def lastCommandReport():
         return 'No external command has been run yet'
     s = "=" * 8 + " LAST COMMAND REPORT "
     s += "=" * (50-len(s)) + "\n"
-    s += "%8s: %s\n" % ('cmd', P.cmd)
+    s += f"     cmd: {P.cmd}\n"
     shell = P.kargs.get('shell', False)
     if shell:
-        s += "%8s: %s\n" % ('shell', shell)
-    s += "%8s: %s\n" % ('status', P.sta)
+        s += f"   shell: {shell}\n"
+    s += f"  status: {P.sta}\n"
     for p in ['stdin', 'stdout', 'stderr']:
         a = P.kargs.get(p, None)
         name = a.name if isFile(a) else ''
@@ -296,14 +305,14 @@ def lastCommandReport():
             if txt is None and isFile(a):
                 try:
                     txt = open(a.name, 'r').read(2000)
-                except:
+                except Exception:
                     pass
         if name or txt:
-            s += "%8s: %s\n" % (p, name)
+            s += f"{p:8}: {name}\n"
             if txt:
                 s += txt
     if P.timeout:
-        s += "%8s: %s (timedout: %s)\n" % ('timeout', P.timeout, P.timedout)
+        s += f" timeout: P.timeout ({P.timedout})\n"
     s += "=" * 50 + "\n"
     return s
 
@@ -323,8 +332,8 @@ def killProcesses(pids, signal=15):
     for pid in pids:
         try:
             os.kill(pid, signal)
-        except:
-            pf.debug("Error in killing of process '%s'" % pid, pf.DEBUG.INFO)
+        except Exception:
+            pf.debug(f"Error in killing of process {pid}", pf.DEBUG.INFO)
 
 
 def execSource(script, glob={}):
@@ -377,6 +386,7 @@ def matchAll(regexps, target):
 ################
 
 FileTypes = OrderedDict()
+
 
 class FileType:
     """A class for holding file types and the related filename patterns.
@@ -488,7 +498,6 @@ class FileType:
     __str__ = desc
 
 
-
 # The builtin file types. Only types that are relevant for pyFormex
 # should be added here. Users can of course add their own types.
 
@@ -500,7 +509,7 @@ FileType('dxf', 'AutoCAD DXF files', 'dxf')
 FileType('dxftext', 'Converted AutoCAD files', 'dxftext')
 FileType('flavia', 'flavia results', 'flavia.msh', 'flavia.res')
 FileType('gts', 'GTS files', 'gts')
-FileType('gz',  'Compressed files', 'gz', 'bz2')
+FileType('gz', 'Compressed files', 'gz', 'bz2')
 FileType('html', 'Web pages', 'html')
 FileType('icon', 'Icons', 'xpm')
 FileType('img', 'Images', 'png', 'jpg', 'jpeg', 'eps', 'gif', 'bmp')
@@ -520,7 +529,8 @@ FileType('stl', 'STL files', 'stl')
 FileType('stlb', 'Binary STL files', 'stl')  # Use only for output
 FileType('surface', 'Surface models', 'off', 'gts', 'stl')
 FileType('tetsurf', 'Tetgen surface', 'smesh')
-FileType('tetgen', 'Tetgen files', 'poly', 'smesh', 'ele', 'face', 'edge', 'node', 'neigh')
+FileType('tetgen', 'Tetgen files', 'poly', 'smesh', 'ele', 'face',
+         'edge', 'node', 'neigh')
 FileType('vtk', 'VTK types', 'vtk', 'vtp')
 FileType('vtp', 'vtkPolyData file', 'vtp')
 
@@ -644,7 +654,7 @@ def fileTypesFromFilter(fdesc):
     A file type descriptor is a string consisting of an initial part
     followed by a second part enclosed in parentheses. The second part
     is a space separated list of glob patterns. An example
-    file descriptor is 'file type text (\*.ext1 \*.ext2)'.
+    file descriptor is 'file type text (\\*.ext1 \\*.ext2)'.
     This is the format as returned by :meth:`FileType.desc`.
 
     Parameters
@@ -769,7 +779,6 @@ def listIconNames(dirs=None, types=None):
     return sorted(icons)
 
 
-
 ##########################################################################
 ## File lists ##
 ################
@@ -799,10 +808,9 @@ def sourceFiles(relative=False, symlinks=True, extended=False):
     path = pf.cfg['pyformexdir']
     if relative:
         path = path.relative_to(Path.cwd())
-    #print(f"PATH {path}")
-    files = path.listTree(listdirs=False, sorted=True,
-                     includedirs=pf.cfg['sourcedirs'],
-                     includefiles=['.*\.py$', 'pyformexrc'], symlinks=symlinks)
+    files = path.listTree(
+        listdirs=False, sorted=True, includedirs=pf.cfg['sourcedirs'],
+        includefiles=['.*[.]py$', 'pyformexrc'], symlinks=symlinks)
     # Add the one file from vtk_light that is really pyFormex source
     onemore = path / "vtk_light" / "__init__.py"
     if onemore.exists():
@@ -811,8 +819,9 @@ def sourceFiles(relative=False, symlinks=True, extended=False):
         searchdirs = [Path(i[1]) for i in pf.cfg['appdirs'] + pf.cfg['scriptdirs']]
         for path in set(searchdirs):
             if path.exists():
-                files += path.listTree(listdirs=False, sorted=True,
-                                  includefiles=['.*\.py$'], symlinks=symlinks)
+                files += path.listTree(
+                    listdirs=False, sorted=True,
+                    includefiles=['.*[.]py$'], symlinks=symlinks)
     return files
 
 
@@ -834,7 +843,7 @@ def grepSource(pattern, options='', relative=True):
     else:
         extended = False
     files = sourceFiles(relative=relative, extended=extended, symlinks=False)
-    cmd = "grep %s '%s' %s" % (options, pattern, ' '.join(files))
+    cmd = f"grep {options} '{pattern}' {' '.join(files)}"
     P = system(cmd, verbose=True)
     if not P.sta:
         return P.out
@@ -847,7 +856,6 @@ def moduleList(package='all'):
     Python module syntax.
     """
     files = sourceFiles(relative=True)
-    dirname = files[0].parent
     directory = os.path.split(files[0])[0]
     dirlen = len(directory)
     if dirlen > 0:
@@ -855,10 +863,11 @@ def moduleList(package='all'):
     modules = [fn[dirlen:].replace('.py', '').replace('/', '.') for fn in files]
     if package == 'core':
         # only core
-        modules = [m for m in modules if not '.' in m]
+        modules = [m for m in modules if '.' not in m]
     elif package == 'all':
         # everything except examples
-        modules = [m for m in modules if not m.startswith('examples.') and not m.startswith('scripts.')]
+        modules = [m for m in modules if not m.startswith('examples.')
+                   and not m.startswith('scripts.')]
     elif package == 'all+ex':
         # everything including examples
         pass
@@ -1072,9 +1081,11 @@ def setSaneLocale(localestring=''):
     locale.setlocale(locale.LC_NUMERIC, 'C')
     locale.setlocale(locale.LC_COLLATE, 'C')
 
+
 ##########################################################################
 ## Text conversion  tools ##
 ############################
+
 
 def to_str(s):
     """Silently convert bytes to str.
@@ -1086,7 +1097,7 @@ def to_str(s):
     elif isinstance(s, bytes):
         return bytes.decode(s)
     else:
-        raise valueError("Input should be str or bytes")
+        raise ValueError("Input should be str or bytes")
 
 
 def strNorm(s):
@@ -1102,6 +1113,7 @@ def strNorm(s):
 
 
 _punct_re = re.compile(r'[\t !"#$%&\'()*\-/<=>?@\[\\\]^_`{|},.:]+')
+
 
 def slugify(text, delim='-'):
     """Convert a string into a URL-ready readable ascii text.
@@ -1125,13 +1137,11 @@ def slugify(text, delim='-'):
 
 ###################### ReST conversion ###################
 
-#try:
-# be quiet, because the import is done early
+
 if Module.has('docutils', quiet=True):
-    from docutils.core import publish_string
     def rst2html(text, writer='html'):
+        from docutils.core import publish_string
         return publish_string(text, writer_name=writer)
-#except ImportError:
 else:
     def rst2html(text, writer='html'):
         return """.. note:
@@ -1234,45 +1244,17 @@ def prefixText(text, prefix):
     return '\n'.join([prefix+line for line in text.split('\n')])
 
 
-def versaText(obj):
-    """Versatile text creator
-
-    This functions converts any input into a (multiline) string.
-    Currently, different inputs are treated as follows:
-
-    - string: return as is,
-    - function: use the output of the function as input,
-    - anything else: use str() or repr() on the object.
-
-    >>> versaText("Me")
-    'Me'
-    >>> versaText(1)
-    '1'
-    >>> versaText(len("Me"))
-    '2'
-    >>> versaText({1:"Me"})
-    "{1: 'Me'}"
-    """
-    if callable(obj):
-        obj = obj()
-    if not isinstance(obj, str):
-        try:
-            obj = str(obj)
-        except:
-            obj = repr(obj)
-    return obj
-
-
 ###################### file conversion ###################
 
 
 def dos2unix(infile):
     """Convert a text file to unix line endings."""
-    return system("sed -i 's|$|\\r|' %s" % infile)
+    return system(f"sed -i 's|$|\\r|' {infile}")
+
 
 def unix2dos(infile, outfile=None):
     """Convert a text file to dos line endings."""
-    return system("sed -i 's|\\r||' %s" % infile)
+    return system(f"sed -i 's|\\r||' {infile}")
 
 
 def gzip(filename, gzipped=None, remove=True, level=5, compr='gz'):
@@ -1552,8 +1534,9 @@ class File(object):
         """
         self.file.close()
         if self.compr and self.mode[0:1] in 'wa':
-            # - compress the resulting file
-            gzip(self.tmpname, gzipped=self.name, remove=True, compr=self.compr, level=self.level)
+            # compress the resulting file
+            gzip(self.tmpname, gzipped=self.name, remove=True,
+                 compr=self.compr, level=self.level)
         if self.tmpname and self.delete:
             Path(self.tmpname).remove()
 
@@ -1594,9 +1577,9 @@ class File(object):
 
 
 # These two functions are undocumented for a reason. Believe me! BV
-def splitme(s):
+def splitme(s):  # noqa: E302
     return s[::2], s[1::2]
-def mergeme(s1, s2):
+def mergeme(s1, s2):  # noqa: E302
     return ''.join([a+b for a, b in zip(s1, s2)])
 
 
@@ -1616,7 +1599,7 @@ def timeEval(s, glob=None):
     start = time.time()
     res = eval(s, glob)
     stop = time.time()
-    print("Timed evaluation: %s seconds" % (stop-start))
+    print(f"Timed evaluation: {stop-start} seconds")
     return res
 
 
@@ -1629,11 +1612,9 @@ def countLines(fn):
         return 0
 
 
-
 ##########################################################################
 ##  Miscellaneous            ##
 ###############################
-
 
 def userName():
     """Find the name of the user."""
@@ -1761,7 +1742,6 @@ def splitDigits(s, pos=-1):
     if i >= -n and i+1 < n:
         if i >= 0:
             i += 1
-        #print(g,i,n)
         return ''.join(g[:i]), g[i], ''.join(g[i+1:])
     else:
         return s, '', ''
@@ -1895,9 +1875,11 @@ def globFiles(pattern, sort=hsorted):
         files = sort(files)
     return files
 
+
 ################### automatic naming of objects ##########################
 
 _autoname = {}
+
 
 def autoName(clas):
     """Return the autoname class instance for objects of type clas.
@@ -1936,13 +1918,13 @@ def autoName(clas):
     else:
         try:
             name = clas.__name__
-        except:
+        except Exception:
             try:
                 name = clas.__class__.__name__
-            except:
+            except Exception:
                 raise ValueError("Expected an instance, class or string")
     name = name.lower()
-    if not name in _autoname:
+    if name not in _autoname:
         _autoname[name] = NameSequence(name+'-0')
     return _autoname[name]
 
@@ -2184,12 +2166,14 @@ class DictDiff():
 
 
     def report(self):
-        return(f"Dict difference report:"
-               f"    (1) items added : {', '.join(self.added())}"
-               f"    (2) items removed : {', '.join(self.removed())}"
-               f"    (3) keys same in both but changed values : {', '.join(self.changed())}"
-               f"    (4) keys same in both and unchanged values : {', '.join(self.unchanged())}"
-               )
+        """Create a reports of the differences"""
+        return(f"""Dict difference report:
+    (1) items added : {', '.join(self.added())}
+    (2) items removed : {', '.join(self.removed())}
+    (3) keys same in both but changed values : {', '.join(self.changed())}
+    (4) keys same in both and unchanged values : {', '.join(self.unchanged())}
+""")
+
 
 def listAllFonts():
     """List all fonts known to the system.
@@ -2203,7 +2187,8 @@ def listAllFonts():
     cmd = "fc-list : file | sed 's|.*file=||;s|:||'"
     P = system(cmd, shell=True)
     if P.sta:
-        warning("fc-list could not find your font files.\nMaybe you do not have fontconfig installed?")
+        warning("fc-list could not find your font files.\n"
+                "Maybe you do not have fontconfig installed?")
         fonts = []
     else:
         fonts = sorted([Path(f.strip()) for f in P.out.split('\n')])
@@ -2258,17 +2243,16 @@ def execFile(f, *args, **kargs):
 
 
 def procInfo():
-    print('module name: %s' %  __name__)
+    print('module name: %s' % __name__)
     print('parent process: %s' % os.getppid())
     print('process id: %s' % os.getpid())
 
 
 def interrogate(item):
     """Print useful information about item."""
-    from collections import OrderedDict
     info = OrderedDict()
     if hasattr(item, '__name__'):
-        info["NAME:    "] =  item.__name__
+        info["NAME:    "] = item.__name__
     if hasattr(item, '__class__'):
         info["CLASS:   "] = item.__class__.__name__
     info["ID:      "] = id(item)
@@ -2296,7 +2280,7 @@ def memory_report(keys=None):
             k = k.strip()
             v = v.replace('kB', '').strip()
             res[k] = int(v)
-        except:
+        except Exception:
             break
     res['MemUsed'] = res['MemTotal'] - res['MemFree'] - res['Buffers'] - res['Cached']
     if keys:
@@ -2309,10 +2293,13 @@ def memory_diff(mem0, mem1, tag=None):
     m1 = mem1['MemUsed']/1024.
     m2 = m1 - m0
     m3 = mem1['MemFree']/1024.
-    print("%10.1f MB before; %10.1f MB after; %10.1f MB used; %10.1f MB free; %s" % (m0, m1, m2, m3, tag))
+    print(f"{m0:10.1f} MB before; {m1:10.1f} MB after; "
+          f"{m2:10.1f} MB used; {m3:10.1f} MB free; {tag}")
 
 
 _mem_state = None
+
+
 def memory_track(tag=None, since=None):
     global _mem_state
     if since is None:
@@ -2383,7 +2370,6 @@ def totalMemSize(o, handlers={}, verbose=False):
 
 # THis is not a good way of computing memory usage
 def vmSize():
-    import os
     return int(os.popen('ps h o vsize %s' % os.getpid()).read().strip())
 
 
@@ -2392,16 +2378,17 @@ def memUsed():
 
 
 def memory_used():
-    import re
     rsskb = int(re.search(r'^VmRSS:\s+(\d+) kb$',
                           open('/proc/self/status', 'r').read(),
-                          flags=re.IGNORECASE|re.MULTILINE).group(1))
+                          flags=re.IGNORECASE | re.MULTILINE).group(1))
     return rsskb
+
 
 ###########################################################################
 ####  Deprecated  #####
 
 is_pyFormex = is_script
+
 
 @deprecated_by('utils.runCommand', 'utils.command')
 def runCommand(cmd, timeout=None, shell=True, **kargs):
@@ -2445,8 +2432,8 @@ def tempName(*args, **kargs):
 def changeExt(path, ext, accept_ext=None, reject_ext=None):
     p = Path(path)
     oldext = p.suffix
-    if (accept_ext and oldext not in accept_ext or
-        reject_ext and oldext in reject_ext):
+    if ((accept_ext and oldext not in accept_ext)
+            or (reject_ext and oldext in reject_ext)):
         return str(p) + ext
     else:
         return str(p.with_suffix(ext))

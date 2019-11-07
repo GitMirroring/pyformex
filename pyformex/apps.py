@@ -33,21 +33,29 @@ This module contains functions to find, handle, list and (un)load
 applications and manage application directories.
 """
 
-import os, sys
+import os
+import sys
+from importlib import reload
 
 import pyformex as pf
-from importlib import reload
 from pyformex import utils
 from pyformex import Path
 
 
-# Guess the appdir from the name
-# This works for dirs having a matching cfg['NAMEdir'] entry
-#
-guessDir = lambda n, s: Path(s) if s else pf.cfg['%sdir' % n.lower()]
-
 # global variable used for tracing application load errors
 _traceback = ''
+
+
+def guessDir(n, s):
+    """ Guess the appdir from the name
+
+    n: app name
+    s: app path
+
+    This works for dirs having a matching cfg['NAMEdir'] entry
+    """
+    return Path(s) if s else pf.cfg['%sdir' % n.lower()]
+
 
 class AppDir(object):
     """Application directory
@@ -73,7 +81,6 @@ class AppDir(object):
             self.name = self.pkg.capitalize()
         else:
             self.name = name
-        #print("DEBUG: %s %s" % (self.pkg,self.name))
         pf.debug("Created %s" % self, pf.DEBUG.APPS)
 
     def __repr__(self):
@@ -83,13 +90,13 @@ class AppDir(object):
 def setAppDirs():
     """Set the configured application directories"""
     # If this is a reset, first remove sys.path components
-    try:
+    if hasattr(pf, 'appdirs'):
         for p in pf.appdirs:
             if p.added:
-                sys.path.remove(str(p.path.parent))
+                parent = str(p.path.parent)
+                if parent in sys.path:
+                    sys.path.remove(parent)
         print('SYSPATH IS NOW:', sys.path)
-    except:
-        pass
 
     pf.appdirs = [AppDir(i[1], i[0]) for i in pf.cfg['appdirs']]
     for p in pf.appdirs:
@@ -121,7 +128,7 @@ directory as a pyFormex application path.
 \"\"\"
 # End
 """)
-        except:
+        except Exception:
             pass
     if initfile.exists():
         return d
@@ -161,7 +168,7 @@ def load(appname, refresh=False, strict=False):
             if not hasattr(app, 'run') or not callable(app.run):
                 return None
         return app
-    except:
+    except Exception:
         import traceback
         _traceback = traceback.format_exc()
         return None
@@ -258,12 +265,12 @@ def detect(appdir):
     else:
         pf.debug("Detect apps: scan %s" % appdir, pf.DEBUG.APPS)
 
-        files = appdir.listTree(listdirs=False, excludedirs=['.*'], includefiles=[r'.*\.py$'])
+        files = appdir.listTree(
+            listdirs=False, excludedirs=['.*'], includefiles=[r'.*\.py$'])
         apps = [f.stem for f in files if f.stem[0] not in '._']
         apps = sorted(apps)
         pf.debug("%s" % apps, pf.DEBUG.APPS)
         return apps
-
 
 
 # End

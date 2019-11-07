@@ -26,7 +26,6 @@
 
 """
 
-
 _status = 'checked'
 _level = 'advanced'
 _topics = []

@@ -263,7 +263,7 @@ class Varray(object):
         try:
             data = at.checkArray(data, kind='i', ndim=2)
             data = [row[row >= 0] for row in data]
-        except:
+        except Exception:
             pass
 
         # If data is a list of lists, concatenate and create index
@@ -272,7 +272,7 @@ class Varray(object):
             rowlen = [len(row) for row in data]
             ind = at.cumsum([0] + rowlen)
             data = np.concatenate(data).astype(at.Int)
-        except:
+        except Exception:
             pass
 
         # data should now be 1D array
@@ -297,7 +297,7 @@ class Varray(object):
                 raise ValueError
             if ind[-1] != len(data):
                 ind = np.concatenate([ind, [len(data)]])
-        except:
+        except Exception:
             raise ValueError("Invalid input data for Varray")
 
         # Store the data
@@ -321,6 +321,7 @@ class Varray(object):
 
 
     # Attributes computed ad hoc, because cheap(er)
+
 
     @property
     def lengths(self):
@@ -346,7 +347,6 @@ class Varray(object):
         return (self.nrows, self.width)
 
 
-    ## Do we need this? Yes, if we do not store lengths
     def length(self, i):
         """Return the length of row i"""
         return self.ind[i + 1] - self.ind[i]
@@ -515,7 +515,7 @@ class Varray(object):
         try:
             sel = at.checkArray(sel, shape=(self.size,), kind='b')
             sel = np.where(sel)[0]
-        except:
+        except ValueError:
             sel = at.checkArray(sel, kind='i')
         return sel
 
@@ -603,8 +603,6 @@ class Varray(object):
         for i in srt[::-1]:
             ind[ind>i] -= 1
         return Varray(data, ind)
-
-
 
 
     def sort(self):
