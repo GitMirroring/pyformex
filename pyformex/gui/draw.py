@@ -2248,7 +2248,8 @@ def drawField(fld, comp=0, scale='RAINBOW', symmetric_scale=False,
         CLAx = CLAy = CLAw = CLAh // 10
     CLA = ColorLegend(CS, 256, CLAx, CLAy, CLAw, CLAh, scale=multiplier)
     drawActor(CLA)
-    decorate(drawText("{} (1.e{})".format(fld.fldname, -multiplier), (20, 250), size=18, color='black'))
+    decorate(drawText(f"{fld.fldname} (1.e{-multiplier})",
+                      (20, 250), size=18, color='black'))
     if fld.fldtype == 'node':
         draw(fld.geometry, color=cval[fld.geometry.elems], **kargs)
     else:

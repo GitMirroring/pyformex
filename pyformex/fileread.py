@@ -353,7 +353,7 @@ def read_stl_asc(fil):
             try:
                 data = getdata(m.group(1))
             except:
-                raise ValueError("Data error in line {count}: \n{line}")
+                raise ValueError(f"Data error in line {count}: \n{line}")
             nverts += 1
             coords.append(data)
             if nverts == 3:
@@ -362,7 +362,7 @@ def read_stl_asc(fil):
             try:
                 data = getdata(m.group(1))
             except:
-                raise ValueError("Data error in line {count}: \n{line}")
+                raise ValueError(f"Data error in line {count}: \n{line}")
             normals.append(data)
             mode = outer
         elif mode == outer:

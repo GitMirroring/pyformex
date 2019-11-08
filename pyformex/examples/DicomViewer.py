@@ -91,7 +91,7 @@ def run():
     print("You selected %s" % path)
     ext = path.suffix
     if ext:
-        filepat = ['.*\.%s$' % ext[1:]]
+        filepat = ['.*[.]%s$' % ext[1:]]
     else:
         filepat = None
     files = path.parent.listTree(listdirs=False, sorted=True, includefiles=filepat)

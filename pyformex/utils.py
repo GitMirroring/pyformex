@@ -860,7 +860,8 @@ def moduleList(package='all'):
     dirlen = len(directory)
     if dirlen > 0:
         dirlen += 1
-    modules = [fn[dirlen:].replace('.py', '').replace('/', '.') for fn in files]
+    modules = [fn[dirlen:].replace('.py', '').replace('/', '.')
+               for fn in files if fn.endswith('.py')]
     if package == 'core':
         # only core
         modules = [m for m in modules if '.' not in m]
@@ -873,6 +874,12 @@ def moduleList(package='all'):
         pass
     else:
         modules = [m for m in modules if m.startswith(package+'.')]
+    for i,m in enumerate(modules):
+        if m.endswith('__init__'):
+            if m == '__init__':
+                modules[i] = 'pyformex'
+            else:
+                modules[i] = m[:-9]
 
     return modules
 
@@ -891,7 +898,7 @@ def findModuleSource(module):
     if isinstance(module, str):
         spec = importlib.util.find_spec(module)
         if spec is None:
-            raise ImportError("Can't find module {}".format(module))
+            raise ImportError(f"Can't find module {module}")
     else:
         spec = module.__spec__
     return spec.origin
@@ -1850,7 +1857,7 @@ class NameSequence(object):
         """
         m = re.match(r'(.*)%\d*d(.*)', self.template)
         if m:
-            return "{}*{}".format(m.group(1), m.group(2))
+            return f"{m.group(1)}*{ m.group(2)}"
         else:
             raise ValueError("Invalid template")
 
@@ -2265,7 +2272,7 @@ def interrogate(item):
         firstline = doc.split('\n')[0]
         info["DOC:     "] = firstline
     for k in info:
-        print("{} {}".format(k, info[k]))
+        print(f"{k} {info[k]}")
 
 
 def memory_report(keys=None):

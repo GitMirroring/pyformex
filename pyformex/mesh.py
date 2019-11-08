@@ -781,7 +781,7 @@ class Mesh(Geometry):
             obj = self
         else:
             raise ValueError(
-                "Can not convert a Mesh of level {self.level()} to a Surface")
+                f"Can not convert a Mesh of level {self.level()} to a Surface")
 
         obj = obj.convert('tri3')
         return TriSurface(obj)

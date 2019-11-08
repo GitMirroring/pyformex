@@ -2589,8 +2589,7 @@ class Coords(ndarray):
             measured. It can be a single axis number (0,1,2) or a tuple of
             two or three axis numbers. If a single axis, the bump
             will vary only in one direction and distance is measured
-            along that direction and is signed. The bump will only vary
-            in that direction.
+            along that direction and is signed.
             If two or three axes, distance is the (always positive)
             euclidean distance over these directions and the bump will
             vary in these directions. Default value is the set of 3 axes
@@ -2666,9 +2665,9 @@ class Coords(ndarray):
             raise ValueError("Invalid func: f(0)=0")
         f = self.copy()
         if dist is None:
-            dist = otherAxes(dir)
+            dist = ((dir+1) % 3, (dir+2) % 3)
         if isInt(dist):
-            dist = [dist]
+            dist = (dist,)
         d = f[..., dist[0]] - a[dist[0]]
         if len(dist) > 1:
             # compute euclidean distance
@@ -4202,6 +4201,7 @@ class Coords(ndarray):
 #########################
 
 def otherAxes(i):
+    # TODO: this can be removed
     """Return all global axes except the specified one
 
     Parameters
@@ -4214,15 +4214,11 @@ def otherAxes(i):
     tuple of ints
         Two ints (j,k) identifying the other global axes in such order
         that (i,j,k) is a right-handed coordinate system.
+
+    >>> otherAxes(1)
+    (2, 0)
     """
-    if i == 0:
-        return (1, 2)
-    elif i == 1:
-        return (2, 0)
-    elif i == 2:
-        return (0, 1)
-    else:
-        raise ValueError("Invalid axis number")
+    return ((i+1) % 3, (i+2) % 3)
 
 
 def bbox(objects):

@@ -259,7 +259,7 @@ class KnotVector(object):
     >>> print(K.mul)
     [3 2 3]
     >>> print(K)
-    KnotVector: 0.0(3), 0.5(2), 1.0(3)
+    KnotVector: 0*3, 0.5*2, 1*3
     >>> print([(v,m) for v,m in zip(K.val,K.mul)])
     [(0.0, 3), (0.5, 2), (1.0, 3)]
     >>> print(K.values())
@@ -278,6 +278,9 @@ class KnotVector(object):
     array([ 0.5,  1. ])
 
     """
+    # This makes the KnotVector string format customizable.
+    # The {v} field formats the value, {m} the multiplicity of the knot.
+    _knot_format = "{v:.6g}*{m}"
 
     def __init__(self, data=None, val=None, mul=None):
         """Initialize a KnotVector"""
@@ -310,11 +313,9 @@ class KnotVector(object):
 
     def __str__(self):
         """Format the knot vector as a string."""
-        # TODO
-        # the format method makes doctests fail.
-        # We should check if we can set precision for all .format operations
-        #return "KnotVector: " + ", ".join(["{}({})".format(v,m) for v,m in zip(self.val,self.mul)])
-        return "KnotVector: " + ", ".join(["%s(%s)" % (v, m) for v, m in zip(self.val, self.mul)])
+        return "KnotVector: " + ", ".join([
+            KnotVector._knot_format.format(v=v, m=m)
+            for v, m in zip(self.val, self.mul)])
 
 
     def index(self, u):
@@ -424,14 +425,14 @@ def genKnotVector(nctrl, degree, blended=True, closed=False):
 
     Returns a KnotVector instance.
 
-    Example:
-
+    Examples
+    ========
     >>> print(genKnotVector(7,3))
-    KnotVector: 0.0(4), 0.25(1), 0.5(1), 0.75(1), 1.0(4)
+    KnotVector: 0*4, 0.25*1, 0.5*1, 0.75*1, 1*4
     >>> print(genKnotVector(7,3,blended=False))
-    KnotVector: 0.0(4), 1.0(3), 2.0(4)
+    KnotVector: 0*4, 1*3, 2*4
     >>> print(genKnotVector(3,2,closed=True))
-    KnotVector: 0.0(1), 0.2(1), 0.4(1), 0.6(1), 0.8(1), 1.0(1)
+    KnotVector: 0*1, 0.2*1, 0.4*1, 0.6*1, 0.8*1, 1*1
     """
     nknots = nctrl+degree+1
     if closed or blended:
@@ -445,7 +446,9 @@ def genKnotVector(nctrl, degree, blended=True, closed=False):
     else:
         nparts = (nctrl-1) // degree
         if nparts*degree+1 != nctrl:
-            raise ValueError("Discrete knot vectors can only be used if the number of control points is a multiple of the degree, plus one.")
+            raise ValueError(
+                "Discrete knot vectors can only be used if the number of "
+                "control points is a multiple of the degree, plus one.")
         val = np.arange(nparts+1).astype(at.Float)
         mul = np.ones(nparts+1, dtype=at.Int) * degree
         mul[0] = mul[-1] = degree+1

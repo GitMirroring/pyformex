@@ -1492,7 +1492,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         self.button = e.button()
         self.mod = e.modifiers() & ALLMODS
         #imod = int(self.mod)
-        #bmod = "{:032b}".format(imod)
+        #bmod = f"{imod:032b}"
         #print("PRESS BUTTON %s WITH MODIFIER %s(%s)" % (self.button,bmod,imod))
         func = self.getMouseFunc()
         if func:

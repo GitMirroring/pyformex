@@ -1363,7 +1363,7 @@ def arcsind(arg, angle_spec=DEG):
 
     Examples
     --------
-    >>> print("{:.1f} {:.4f}".format(arcsind(0.5), arcsind(1.0,RAD)))
+    >>> print(f"{arcsind(0.5):.1f} {arcsind(1.0,RAD):.4f}")
     30.0 1.5708
     >>> arcsind(-1)
     -90.0
@@ -1403,7 +1403,7 @@ def arccosd(arg, angle_spec=DEG):
 
     Examples
     --------
-    >>> print("{:.1f} {:.4f}".format(arccosd(0.5), arccosd(-1.0,RAD)))
+    >>> print(f"{arccosd(0.5):.1f} {arccosd(-1.0,RAD):.4f}")
     60.0 3.1416
     >>> arccosd(array([-1,0,1]))
     array([ 180.,   90.,    0.])
@@ -1442,7 +1442,7 @@ def arctand(arg, angle_spec=DEG):
     Examples
     --------
 
-    >>> print("{:.1f} {:.4f}".format(arctand(1.0), arctand(-1.0,RAD)))
+    >>> print(f"{arctand(1.0):.1f} {arctand(-1.0,RAD):.4f}")
     45.0 -0.7854
     >>> arctand(array([-inf,-1,0,1,inf]))
     array([-90., -45.,   0.,  45.,  90.])
@@ -1490,7 +1490,7 @@ def arctand2(sin, cos, angle_spec=DEG):
 
     Examples
     --------
-    >>> print("{:.1f} {:.4f}".format(arctand2(0.0,-1.0), arctand2(-sqrt(0.5),-sqrt(0.5),RAD)))
+    >>> print(f"{arctand2(0.0,-1.0):.1f} {arctand2(-sqrt(0.5),-sqrt(0.5),RAD):.4f}")
     180.0 -2.3562
     >>> arctand2(array([0., 1., 0., -1.]), np.array([1., 0., -1., 0.]))
     array([   0.,   90.,  180.,  -90.])

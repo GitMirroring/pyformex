@@ -101,7 +101,7 @@ class ElementType(object):
         If the element contains faces of different plexitudes, they
         should be specified with the highest plexitude and degenerate
         elements should be used for the lower plexitude faces.
-    *kargs: keyword arguments
+    **kargs: keyword arguments
         Other keyword arguments are stored in the ElementType as is.
         These can also be set after initialization by direct assignment
         to the instance's attribute. Below are some predefined values
@@ -369,7 +369,8 @@ class ElementType(object):
     # - getAlignedCoords(): return coords between 0 ad 1 and aligned on 0 in all
     #   directions
 
-    def __init__(self,name, doc, ndim, vertices, edges=None, faces=None, **kargs):
+    def __init__(self, name, doc, ndim, vertices, edges=None, faces=None,
+                 **kargs):
         name = name.capitalize()
         if name in ElementType.register:
             raise ValueError("Element type %s already exists" % name)
@@ -377,7 +378,7 @@ class ElementType(object):
         self._name = name
         self.doc = str(doc)
         if ndim in range(4):
-           self.ndim = int(ndim)
+            self.ndim = int(ndim)
         else:
             raise ValueError("ndim should be in range(4)")
         self.vertices = Coords(vertices)
@@ -390,7 +391,6 @@ class ElementType(object):
         # sanitize these valid options
         for a in ['drawgl2edges', 'drawgl2faces']:
             if a in kargs:
-                #print(kargs[a])
                 D[a] = self._sanitize(kargs[a])
                 del kargs[a]
         # reject these obsolete options
@@ -403,17 +403,17 @@ class ElementType(object):
 
         # register the element
         ElementType.register[name.lower()] = self
-        #print(self)
 
-    # TODO: remove this: just specify an Elems ?
-    def _sanitize(self,ent):
+
+    def _sanitize(self, ent):
+        # TODO: remove this: just specify an Elems ?
         # input is Elems or Connectivity or (table,eltype)
         # output is Elems
         if isinstance(ent, Elems):
             return ent
         elif isinstance(ent, Connectivity):
             if hasattr(ent, 'eltype'):
-                return Elems(ent,ent.eltype)
+                return Elems(ent, ent.eltype)
             else:
                 raise ValueError("Connectivity should have an element type")
         else:
@@ -506,7 +506,7 @@ class ElementType(object):
         return self.getEntities(3)
 
     def getElement(self):
-        """Return the element connectivity: the entity od level self.ndim"""
+        """Return the element connectivity: the entity of level self.ndim"""
         return self.getEntities(self.ndim)
 
     def getDrawFaces(self, quadratic=False):
@@ -650,7 +650,7 @@ class ElementType(object):
         if isinstance(eltype, ElementType):
             return eltype
 
-        if isinstance(eltype,str):
+        if isinstance(eltype, str):
             eltype = eltype.lower()
             if eltype in ElementType.register:
                 return ElementType.register[eltype]
@@ -745,17 +745,17 @@ class Elems(Connectivity):
     """
     def __new__(self, data, eltype):
         """Create a new Elems"""
-        if not isinstance(data,Connectivity):
+        if not isinstance(data, Connectivity):
             data = Connectivity(data=data, eltype=eltype)
         try:
-            eltype = ElementType.get(eltype,data.nplex())
+            eltype = ElementType.get(eltype, data.nplex())
         except Exception:
             raise ValueError("Not a valid eltype: %s" % eltype)
         if not isinstance(eltype, ElementType):
             raise ValueError("Not a valid eltype: %s" % eltype)
         if eltype.nplex() != data.nplex():
             raise ValueError("Data plexitude (%s) != eltype plexitude (%s)" %
-                             (data.nplex(),eltype.nplex()))
+                             (data.nplex(), eltype.nplex()))
         data.eltype = eltype
         return data.view(self)
 
@@ -783,7 +783,7 @@ class Elems(Connectivity):
             ``(self.nelems*selector.nelems,selector.nplex)``.
         """
         sel = self.eltype.getEntities(level)
-        return Elems(sel,sel.eltype)
+        return Elems(sel, sel.eltype)
 
 
     def selectNodes(self, selector):
@@ -821,7 +821,7 @@ class Elems(Connectivity):
             selector = self.levelSelector(selector)
         else:
             selector = Connectivity(selector)
-        lo = Connectivity.selectNodes(self,selector)
+        lo = Connectivity.selectNodes(self, selector)
         clas = Elems if lo.eltype is not None else Connectivity
         return clas(lo, eltype=lo.eltype)
 
@@ -891,7 +891,7 @@ class Elems(Connectivity):
             selector = self.levelSelector(selector)
         else:
             selector = Connectivity(selector)
-        hi, lo = Connectivity.insertLevel(self,selector)
+        hi, lo = Connectivity.insertLevel(self, selector)
         lo.eltype = selector.eltype
         return hi, lo
 
@@ -1013,7 +1013,7 @@ class Elems(Connectivity):
                 try:
                     w = (e[:, cond[:, 0]] == e[:, cond[:, 1]]).all(axis=1)
                     sel = np.where(w)[0]
-                except:
+                except Exception:
                     raise ValueError(
                         "Invalid data in %s.degenerate:\n%s = %s" % (
                             self.eltype, totype, (conditions, selector)))
@@ -1085,10 +1085,10 @@ class Elems(Connectivity):
         """
         try:
             eltype, reorder = self.eltype.extruded[degree]
-        except:
+        except Exception:
             try:
                 eltype = self.eltype.name()
-            except:
+            except Exception:
                 eltype = None
             raise ValueError("I don't know how to extrude an Elems"
                              "of eltype '%s' in degree %s" % (eltype, degree))
@@ -1257,10 +1257,10 @@ Tri6.drawgl2edges = Tri6.edges.selectNodes(Line3.drawgl2faces)
 Quad4 = ElementType(
     'quad4', "A 4-node quadrilateral",
     ndim = 2,
-    vertices = [(0.0,  0.0, 0.0),
-                (1.0,  0.0, 0.0),
-                (1.0,  1.0, 0.0),
-                (0.0,  1.0, 0.0),
+    vertices = [(0.0, 0.0, 0.0),
+                (1.0, 0.0, 0.0),
+                (1.0, 1.0, 0.0),
+                (0.0, 1.0, 0.0),
     ],
     edges = Elems([(0, 1), (1, 2), (2, 3), (3, 0)], Line2),
     drawgl2faces = Elems([(0, 1, 3), (1, 2, 3)], Tri3),
@@ -1271,8 +1271,8 @@ Quad6 = ElementType(
     ndim = 2,
     vertices = Coords.concatenate([
         Quad4.vertices,
-        [(0.5,  0.0, 0.0),
-         (0.5,  1.0, 0.0),
+        [(0.5, 0.0, 0.0),
+         (0.5, 1.0, 0.0),
         ]]),
     edges = Elems([(0, 4, 1), (1, 1, 2), (2, 5, 3), (3, 3, 0)], Line3),
     reversed = (3, 2, 1, 0, 5, 4),
@@ -1290,10 +1290,10 @@ Quad8 = ElementType(
     ndim = 2,
     vertices = Coords.concatenate([
         Quad4.vertices,
-        [(0.5,  0.0, 0.0),
-         (1.0,  0.5, 0.0),
-         (0.5,  1.0, 0.0),
-         (0.0,  0.5, 0.0),
+        [(0.5, 0.0, 0.0),
+         (1.0, 0.5, 0.0),
+         (0.5, 1.0, 0.0),
+         (0.0, 0.5, 0.0),
         ]]),
     edges = Elems([(0, 4, 1), (1, 5, 2), (2, 6, 3), (3, 7, 0)], Line3),
     reversed = (3, 2, 1, 0, 6, 5, 4, 7),
@@ -1309,7 +1309,7 @@ Quad9 = ElementType(
     ndim = 2,
     vertices = Coords.concatenate([
         Quad8.vertices,
-        [(0.5,  0.5, 0.0),
+        [(0.5, 0.5, 0.0),
         ]]),
     edges = Quad8.edges,
     reversed = (3, 2, 1, 0, 6, 5, 4, 7, 8),
@@ -1325,14 +1325,14 @@ Quad12 = ElementType(
     ndim = 2,
     vertices = Coords.concatenate([
         Quad4.vertices,
-        [(e3,  0.0, 0.0),
+        [(  e3,  0.0, 0.0),
          (2*e3,  0.0, 0.0),
-         (1.0,   e3, 0.0),
-         (1.0, 2*e3, 0.0),
+         (1.0,    e3, 0.0),
+         (1.0,  2*e3, 0.0),
          (2*e3,  1.0, 0.0),
-         (e3,  1.0, 0.0),
-         (0.0, 2*e3, 0.0),
-         (0.0,   e3, 0.0),
+         (  e3,  1.0, 0.0),
+         ( 0.0, 2*e3, 0.0),
+         ( 0.0,   e3, 0.0),
         ]]),
     edges = Elems([(0, 4, 5, 1), (1, 6, 7, 2), (2, 8, 9, 3), (3, 10, 11, 0)],
                   Line4),

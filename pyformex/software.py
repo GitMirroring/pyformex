@@ -30,12 +30,12 @@ and to check the versions of it.
 import os
 import sys
 import re
+import operator
 from distutils.version import LooseVersion as SaneVersion
 from collections import OrderedDict
 from importlib import import_module
 
 import pyformex as pf
-from pyformex import Path
 
 
 class Software():
@@ -196,7 +196,7 @@ class Software():
             A dict with the software name as key and the detected version
             as value.
         """
-        return OrderedDict([(k,clas.register[k].version) for k in
+        return OrderedDict([(k, clas.register[k].version) for k in
                             clas.register if all or clas.register[k].version])
 
 
@@ -268,7 +268,8 @@ class Software():
     However, the required version for that software could not be found.
     """
                     pf.error(errmsg)
-                    raise ValueError(f"Required version of {clas.__name__} '{name}' ({realname}) not found")
+                    raise ValueError(f"Required version of {clas.__name__} "
+                                     f"'{name}' ({realname}) not found")
 
 
 
@@ -359,7 +360,7 @@ class Module(Software):
         self.attr = attr
 
 
-    def detect(self,fatal=False, quiet=False):
+    def detect(self, fatal=False, quiet=False):
         """Detect the version of the module.
 
         Parameters
@@ -399,7 +400,7 @@ class Module(Software):
             for a in ver:
                 m = getattr(m, a)
                 pf.debug(m, pf.DEBUG.DETECT)
-        except:
+        except Exception:
             # failure: unexisting or unregistered modules
             if fatal:
                 raise
@@ -412,14 +413,14 @@ class Module(Software):
                 m = '.'.join(map(str, m))
         # make sure version is a string (e.g. gl2ps uses a float!)
         version = str(m)
-        super().detect(version,fatal)
+        super().detect(version, fatal)
         return self.version
 
 
 Module('calpy')
 Module('docutils')
-Module('gl2ps',attr='GL2PS_VERSION')
-Module('gnuplot',modname='Gnuplot')
+Module('gl2ps', attr='GL2PS_VERSION')
+Module('gnuplot', modname='Gnuplot')
 # Module('ipython', modname='IPython',)
 # Module('ipython-qt', modname='IPython.frontend.qt',)
 Module('matplotlib')
@@ -526,7 +527,7 @@ class External(Software):
         if m:
             version = str(m.group(1))
 
-        super().detect(version,fatal)
+        super().detect(version, fatal)
         return self.version
 
 
@@ -564,9 +565,9 @@ def Shaders():
     currently available. The default shader programs do not have the
     '_SHADER' part and will not be contained in this list.
     """
-    from pyformex import utils
-    files = pf.cfg['shaderdir'].listTree(listdirs=False, sorted=True,
-        includefiles=['vertex_shader_.*\.c$', 'fragment_shader_.*\.c$'])
+    files = pf.cfg['shaderdir'].listTree(
+        listdirs=False, sorted=True,
+        includefiles=['vertex_shader_.*[.]c$', 'fragment_shader_.*[.]c$'])
     files = [f.name for f in files]
     vshaders = [f[14:-2] for f in files if f.startswith('v')]
     fshaders = [f[16:-2] for f in files if f.startswith('f')]
@@ -581,35 +582,36 @@ def detectedSoftware(all=True):
 
     system, host, release, version, arch = os.uname()
     System = OrderedDict([
-            ('pyFormex_version',  pf.__version__.split()[0]),
-            ('pyFormex_installtype', pf.installtype),
-            ('pyFormex_fullversion', pf.fullVersion()),
-            ('pyFormex_libraries', ', '.join(Libraries())),
-            ('pyFormex_shaders', ', '.join(Shaders())),
-            ('Python_version', sys.version.split()[0]),
-            ('Python_fullversion', sys.version.replace('\n', ' ')),
-            ('System', system),
-            ('Host', host),
-            ('Release', release),
-            ('Version', version),
-            ('Arch', arch),
-            ])
+        ('pyFormex_version', pf.__version__.split()[0]),
+        ('pyFormex_installtype', pf.installtype),
+        ('pyFormex_fullversion', pf.fullVersion()),
+        ('pyFormex_libraries', ', '.join(Libraries())),
+        ('pyFormex_shaders', ', '.join(Shaders())),
+        ('Python_version', sys.version.split()[0]),
+        ('Python_fullversion', sys.version.replace('\n', ' ')),
+        ('System', system),
+        ('Host', host),
+        ('Release', release),
+        ('Version', version),
+        ('Arch', arch),
+    ])
     if pf.GUI:
         System['Qt bindings'] = pf.gui.bindings
     soft = {
         'System': System,
         'Modules': Module.detected(all),
         'Externals': External.detected(all),
-        }
+    }
     return soft
 
 
 def reportSoftware(soft=None, header=None):
     from pyformex import utils
     notfound = '** Not Found **'
+
     def format_dict(d, sort=True):
         keys = sorted(d.keys()) if sort else d
-        items = ["  {} ({})".format(k, d[k] if d[k] else notfound) for k in keys]
+        items = [f"  {k} ({d[k] if d[k] else notfound})" for k in keys]
         return '\n'.join(items)
 
     if soft is None:
@@ -619,10 +621,10 @@ def reportSoftware(soft=None, header=None):
         header = str(header)
         s += utils.underlineHeader(header)
     for key, desc, sort in [
-        ('System', 'Installed System', False),
-        ('Modules', 'Detected Python Modules', True),
-        ('Externals', 'Detected External Programs', True)
-        ]:
+            ('System', 'Installed System', False),
+            ('Modules', 'Detected Python Modules', True),
+            ('Externals', 'Detected External Programs', True)
+    ]:
         s += f"\n{desc}:\n"
         s += format_dict(soft[key], sort=sort)
         s += '\n'
@@ -632,7 +634,7 @@ def reportSoftware(soft=None, header=None):
 def formatDict(d, indent=4):
     """Format a dict in nicely formatted Python source representation.
 
-    Each (key,value) pair is formatted on a line of the form::
+    Each (key, alue) pair is formatted on a line of the form::
 
        key = value
 
@@ -655,7 +657,6 @@ def formatDict(d, indent=4):
     return s
 
 
-import operator
 comparators = {
     '==': operator.__eq__,
     '!=': operator.__ne__,
@@ -663,9 +664,10 @@ comparators = {
     '>=': operator.__ge__,
     '<': operator.__lt__,
     '<=': operator.__le__,
-    }
+}
 
-re_Required = re.compile('(?P<cmp>(==|!=|([<>]=?)))? *(?P<require>.*)')
+re_Required = re.compile(r'(?P<cmp>(==|!=|([<>]=?)))? *(?P<require>.*)')
+
 
 def compareVersion(has, want):
     """Check whether a detected version matches the requirements.
@@ -727,7 +729,7 @@ def checkSoftware(req, report=False):
     Returns True or False.
     If report=True, also returns a string with a full report.
     """
-    from pyformex.utils import underlineHeader
+    from pyformex import utils
     soft = detectedSoftware()
     comp = []
     for k in req:
@@ -799,7 +801,7 @@ def readSoftware(fn, mode='python'):
     - `mode` = 'pickle': binary
     """
     from pyformex import config
-    #fn = Path(fn)
+    from pyformex import utils
     soft = None
     if mode == 'python':
         d = {}
@@ -822,15 +824,15 @@ if __name__ in ["_draw__", "__script__"]:
         'System': {
             'pyFormex_installtype': 'R',
             'Python_version': '>= 3.6.0',
-            },
+        },
         'Modules': {
             'pyformex': '>= 0.9.1',
             'matplotlib': '1.1.1',
-            },
+        },
         'Externals': {
             'admesh': '>= 0.95',
-            },
-        }
+        },
+    }
 
     soft = detectedSoftware()
     print((reportSoftware(header="Detected Software")))

@@ -33,7 +33,7 @@ from pyformex import utils
 utils.External.require('vmtk')
 
 import pyformex as pf
-from pyformex.coords import *
+from pyformex.lazy import *
 from pyformex.mesh import Mesh
 from pyformex.trisurface import TriSurface
 from pyformex import multi

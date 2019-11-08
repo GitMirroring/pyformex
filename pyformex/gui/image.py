@@ -530,14 +530,16 @@ def createMovie(files, encoder='convert', outfn='output', **kargs):
 
     if encoder == 'convert':
         outfile = outfn.with_suffix('.gif')
-        cmd= "convert "+" ".join(["-{} {}".format(k, kargs[k]) for k in kargs])+" %s %s"%(files, outfile)
+        cmd= "convert " + " ".join(
+            [f"-{k} {kargs[k]}" for k in kargs]) + f" {files} {outfile}"
     elif encoder == 'mencoder':
         outfile = outfn.with_suffix('.avi')
-        cmd = "mencoder \"mf://%s\" -o %s -mf fps=%s -ovc lavc -lavcopts vcodec=msmpeg4v2:vbitrate=%s" % (files, outfile, kargs['fps'], kargs['vbirate'])
+        cmd = (f"mencoder \"mf://{files}\" -o {outfile} -mf fps={kargs['fps']} "
+               f"-ovc lavc -lavcopts vcodec=msmpeg4v2:vbitrate={kargs['vbirate']}")
     else:
         outfile = outfn.with_suffix('.mp4')
-        cmd = "ffmpeg -qscale 1 -r 1 -i %s output.mp4" % files
-    pf.debug(cmd, pf.DEBUG.IMAGE)
+        cmd = f"ffmpeg -qscale 1 -r 1 -i {files} output.mp4"
+        pf.debug(cmd, pf.DEBUG.IMAGE)
     P = utils.command(cmd)
     print("Created file %s" % outfile.resolve())
     return P.sta

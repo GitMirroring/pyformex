@@ -259,7 +259,7 @@ def run_pytest(modules):
         print("Can not import pytest")
         pass
     testpath = pf.cfg['testdir']
-    print("TESTPATH={}".format(testpath))
+    print(f"TESTPATH={testpath}")
     args = ['--maxfail', '10']
     if not modules:
         pytest.main(args + [testpath])
@@ -267,7 +267,7 @@ def run_pytest(modules):
         print("Running pytests for modules %s" % modules)
         for m in modules:
             path = Path(*m.split('.'))
-            path = testpath / path.with_name("test_{}.py".format(path.name))
+            path = testpath / path.with_name(f"test_{path.name}.py")
             if path.exists():
                 pytest.main(args + [path])
             else:
@@ -306,24 +306,26 @@ def run_doctest(modules):
     os.chdir(pf.pyformexdir.parent)
     if not modules:
         modules = ['all']
+    todo = []
     for mod in modules:
-        if mod in ['core', 'all'] or mod.endswith('.'):
-            todo = utils.moduleList(mod.replace('.', ''))
+        if mod in ['all'] or mod.endswith('.'):
+            todo.extend(utils.moduleList(mod.replace('.', '')))
         else:
-            todo = [mod]
-        for m in [ 'pyformexrc', ]:
-            if m in todo:
-                todo.remove(m)
-        #print(software.reportSoftware())
+            todo.append(mod)
+        #print("\nList is now")
         #print(todo)
-        for m in todo:
-            try:
-                result = doctest_module(m)
-            except Exception as e:
-                result = "FAIL"
-                pf.debug(e, pf.DEBUG.DOCTEST)
+    for m in [ 'pyformexrc', ]:
+        if m in todo:
+            todo.remove(m)
+    pf.debug(f"Final list of modules to test: {todo}", pf.DEBUG.DOCTEST)
+    for m in todo:
+        try:
+            result = doctest_module(m)
+        except Exception as e:
+            result = "FAIL"
+            pf.debug(f"Failed because: {e}", pf.DEBUG.DOCTEST)
 
-            print("Module {}: {}".format(m, result))
+        print(f"Module {m}: {result}")
 
 
 def doctest_module(module):
@@ -339,16 +341,20 @@ def doctest_module(module):
     """
     import doctest
     import warnings
+    import importlib
     # Note that a non-empty fromlist is needed to make the
     # __import__ function always return the imported module
     # even if a dotted path is specified
-    if not module.startswith('pyformex.'):
+    if not module.startswith('pyformex'):
         module = 'pyformex.' + module
-    mod = __import__(module, fromlist=[None])
+    # print(module)
+    mod = importlib.import_module(module)
+    # print(mod)
 
     pf.options.verbose = 0
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
+        pf.debug(f"Running doctests on {mod}", pf.DEBUG.DOCTEST)
         return doctest.testmod(mod, optionflags=doctest.NORMALIZE_WHITESPACE |
                                doctest.ELLIPSIS)
 

@@ -402,8 +402,8 @@ class TriSurface(Mesh):
                         a = Formex(a)
                     except ValueError:
                         raise ValueError(
-                            "Can not convert objects "
-                            "of type {type(a)} to TriSurface!")
+                            "Can not convert objects of type "
+                            f"{type(a)} to TriSurface!")
 
                 # now a is a Formex
                 if a.nplex() != 3:

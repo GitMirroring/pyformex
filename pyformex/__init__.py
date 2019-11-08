@@ -276,7 +276,7 @@ You should probably exit pyFormex, fix the problem first and then restart pyForm
     set_branch()
 
 logger.info(f"This is {fullVersion()}")
-logger.info("Installation type {installtype} at {pyformexdir}")
+logger.info(f"Installation type {installtype} at {pyformexdir}")
 
 ################ pyFormex global variables and functions ###############
 
@@ -415,8 +415,6 @@ def run(args=[]):
 ###################################################################
 ## Load selected Path class
 ###########################
-
-#print(sys.argv[1])
 
 if len(sys.argv) > 1 and sys.argv[1].endswith('pyformex'):
     from pyformex.options import parseOptions

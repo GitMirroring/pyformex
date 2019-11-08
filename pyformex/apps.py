@@ -266,7 +266,7 @@ def detect(appdir):
         pf.debug("Detect apps: scan %s" % appdir, pf.DEBUG.APPS)
 
         files = appdir.listTree(
-            listdirs=False, excludedirs=['.*'], includefiles=[r'.*\.py$'])
+            listdirs=False, excludedirs=['.*'], includefiles=[r'.*[.]py$'])
         apps = [f.stem for f in files if f.stem[0] not in '._']
         apps = sorted(apps)
         pf.debug("%s" % apps, pf.DEBUG.APPS)

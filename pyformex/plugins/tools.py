@@ -28,7 +28,7 @@ Graphic Tools for pyFormex.
 """
 
 import pyformex as pf
-from pyformex.coords import *
+from pyformex.lazy import *
 from pyformex.collection import Collection
 from pyformex.mesh import Mesh
 from pyformex.formex import Formex

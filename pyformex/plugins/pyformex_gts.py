@@ -27,7 +27,7 @@ This module provides access to GTS from insisde pyFormex.
 """
 
 import pyformex as pf
-from pyformex.coords import *
+from pyformex.lazy import *
 from pyformex import utils
 from pyformex.multi import multitask
 
