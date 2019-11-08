@@ -43,9 +43,6 @@ import numpy as np
 from pyformex import arraytools as at
 from pyformex import utils
 
-# TODO: remove this
-from pyformex.arraytools import *
-
 
 ###########################################################################
 ##
@@ -54,14 +51,14 @@ from pyformex.arraytools import *
 #########################
 #
 
-class Coords(ndarray):
+class Coords(np.ndarray):
     #
     # :DEV
     # Because we have a __new__ constructor and no __init__,
     # we have to put the signature of the object creation explicitely
     # in the first line of the docstring.
     #
-    """Coords(data=None,dtyp=Float,copy=False)
+    """Coords(data=None,dtyp=at.Float,copy=False)
 
     A structured collection of points in a 3D cartesian space.
 
@@ -167,7 +164,7 @@ class Coords(ndarray):
     --------
     >>> Coords([1.,2.])
     Coords([ 1., 2., 0.])
-    >>> X = Coords(arange(6).reshape(2,3))
+    >>> X = Coords(np.arange(6).reshape(2,3))
     >>> print(X)
     [[ 0. 1. 2.]
      [ 3. 4. 5.]]
@@ -225,20 +222,20 @@ class Coords(ndarray):
     # Maybe by oveloading __getitem__, but should we bother???
     #
 
-    def __new__(clas, data=None, dtyp=Float, copy=False):
+    def __new__(clas, data=None, dtyp=at.Float, copy=False):
         """Create a new instance of :class:`Coords`."""
 
         if data is None:
             # create an empty array : we need at least a 2D array
             # because we want the last axis to have length 3 and
             # we also need an axis with length 0 to have size 0
-            ar = ndarray((0, 3), dtype=dtyp)
+            ar = np.ndarray((0, 3), dtype=dtyp)
         else:
             # turn the data into an array, and copy if requested
             # DO NOT ADD ndmin=1 HERE ! (see below)
             if isinstance(data, str):
                 data = pattern(data, aslist=True)
-            ar = array(data, dtype=dtyp, copy=copy)
+            ar = np.array(data, dtype=dtyp, copy=copy)
 
         if ar.dtype.kind != 'f':
             raise ValueError("data type should be of kind 'f'")
@@ -257,7 +254,7 @@ class Coords(ndarray):
             pass
         elif ar.shape[-1] in [1, 2]:
             # make last axis length 3, adding 0 values
-            ar = growAxis(ar, 3-ar.shape[-1], -1)
+            ar = at.growAxis(ar, 3-ar.shape[-1], -1)
         elif ar.shape[-1] == 0:
             # allow empty coords objects
             ar = ar.reshape(0, 3)
@@ -274,22 +271,24 @@ class Coords(ndarray):
         return ar
 
 
-    # for now, very simple detector of not-full coordinates
+    @staticmethod
+    def __is_valid__(obj):
+        """Check that an array is valid as Coords"""
+        return obj.shape[-1] == 3
+
+
+    # overload some some ndarray methods that could easily return
+    # invalid Coords
+
+
     def __getitem__(self, i):
+        # this detects simple cases that should return ndarray
         res = np.ndarray.__getitem__(self, i)
         if res.ndim < 1 or res.shape[-1] != 3:
             res = res.view(np.ndarray)
         return res
 
 
-    # check that an array is a valid Coords
-    @staticmethod
-    def __is_valid__(obj):
-        return obj.shape[-1] == 3
-
-
-    # overload some some ndarray methods that could easily return
-    # invalid Coords
     def swapaxes(self, *args, **kargs):
         res = np.ndarray.swapaxes(self, *args, **kargs)
         if not Coords.__is_valid__(res):
@@ -307,7 +306,7 @@ class Coords(ndarray):
         of all the points.
 
         """
-        return self.view(type=ndarray)
+        return self.view(type=np.ndarray)
 
     @property
     def x(self):
@@ -337,7 +336,7 @@ class Coords(ndarray):
         on the Z-coordinates of all the points.
 
         """
-        return self[..., 2].view(type=ndarray)
+        return self[..., 2].view(type=np.ndarray)
 
     @property
     def xy(self):
@@ -430,16 +429,15 @@ class Coords(ndarray):
 
     #     """
     #     res = np.ndarray.__repr__(self)
-    #     if self.dtype == Float:
+    #     if self.dtype == at.Float:
     #         res = res.replace(', dtype=float32','')
     #     return res
 
 
-    ## THIS IS A CANDIDATE FOR THE LIBRARY
-    ## (possibly in a more general arrayprint form)
-    ## (could be common with calpy)
-
     def fprint(self, fmt="%10.3e %10.3e %10.3e"):
+        # TODO: this is a candidate for the library
+        # (possibly in a more general arrayprint form)
+        # (could be common with calpy)
         """Formatted printing of the points of a :class:`Coords` object.
 
         Parameters
@@ -468,12 +466,13 @@ class Coords(ndarray):
             print(fmt % tuple(p))
 
 
-###########################################################################
+    #######################################################################
     #
     #   Methods that return information about a Coords object or other
     #   views on the object data, without changing the object itself.
 
     # General
+
 
     def pshape(self):
         """Return the points shape of the :class:`Coords` object.
@@ -488,7 +487,7 @@ class Coords(ndarray):
 
         Examples
         --------
-        >>> X = Coords(arange(12).reshape(2,1,2,3))
+        >>> X = Coords(np.arange(12).reshape(2,1,2,3))
         >>> X.shape
         (2, 1, 2, 3)
         >>> X.pshape()
@@ -509,7 +508,7 @@ class Coords(ndarray):
 
         Examples
         --------
-        >>> X = Coords(arange(12).reshape(2,1,2,3))
+        >>> X = Coords(np.arange(12).reshape(2,1,2,3))
         >>> X.shape
         (2, 1, 2, 3)
         >>> X.points().shape
@@ -527,10 +526,10 @@ class Coords(ndarray):
 
         Examples
         --------
-        >>> Coords(arange(12).reshape(2,1,2,3)).npoints()
+        >>> Coords(np.arange(12).reshape(2,1,2,3)).npoints()
         4
         """
-        return array(self.shape[:-1]).prod()
+        return np.array(self.shape[:-1]).prod()
 
     ncoords = npoints
 
@@ -564,7 +563,7 @@ class Coords(ndarray):
         """
         if self.size > 0:
             x = self.points()
-            bb = row_stack([x.min(axis=0), x.max(axis=0)])
+            bb = np.row_stack([x.min(axis=0), x.max(axis=0)])
         else:
             o = origin()
             bb = [o, o]
@@ -632,7 +631,7 @@ class Coords(ndarray):
         """
         bb = self.bbox()
         al = {'-': bb[0], '+': bb[1], '0': 0.5*(bb[0]+bb[1])}
-        pt = zeros(3)
+        pt = np.zeros(3)
         for i, c in enumerate(position):
             if c in al:
                 pt[i] = al[c][i]
@@ -696,7 +695,7 @@ class Coords(ndarray):
         --------
         >>> X = Coords([[[0.,0.,0.],[1.,0.,0.],[2.,0.,0.]], \
                 [[4.,0.,0.],[5.,0.,0.],[6.,0.,0.]]])
-        >>> X = Coords(arange(6).reshape(3,2,1))
+        >>> X = Coords(np.arange(6).reshape(3,2,1))
         >>> X
         Coords([[[ 0.,  0.,  0.],
                  [ 1.,  0.,  0.]],
@@ -722,7 +721,7 @@ class Coords(ndarray):
         [[ 0.25  0.    0.  ]
          [ 2.25  0.    0.  ]
          [ 4.25  0.    0.  ]]
-        >>> print(X.average(wts=multiplex([3,1],3,0)))
+        >>> print(X.average(wts=at.multiplex([3,1],3,0)))
         [ 2.25  0.    0.  ]
         """
         if axis is None:
@@ -732,7 +731,7 @@ class Coords(ndarray):
                 if wts.shape == self.shape:
                     pass
                 elif wts.shape == self.shape[:-1]:
-                    wts = multiplex(wts, 3, -1)
+                    wts = at.multiplex(wts, 3, -1)
                 else:
                     raise ValueError("Shape of wts should match "
                                      "self.shape or self.pshape()")
@@ -856,7 +855,7 @@ class Coords(ndarray):
 
         """
         X0, X1 = self.bbox()
-        return length(X1-X0)
+        return at.length(X1-X0)
 
 
     def bsphere(self):
@@ -906,7 +905,7 @@ class Coords(ndarray):
 
         Examples
         --------
-        >>> X = Coords(arange(18).reshape(2,3,3))
+        >>> X = Coords(np.arange(18).reshape(2,3,3))
         >>> print(X)
          [[[  0.   1.   2.]
           [  3.   4.   5.]
@@ -922,10 +921,11 @@ class Coords(ndarray):
          [[  9.  10.  11.]
           [ 15.  16.  17.]]]
         """
-        return minmax(self, axis=1)
+        return at.minmax(self, axis=1)
 
 
     # Inertia
+
 
     @utils.warning("warn_inertia_changed")
     def inertia(self, mass=None):
@@ -966,8 +966,8 @@ class Coords(ndarray):
 
         """
         from pyformex import inertia
-        M, C, I = inertia.point_inertia(self.points(), mass)
-        I = inertia.Tensor(I)
+        M, C, I = inertia.point_inertia(self.points(), mass)  # noqa: E741
+        I = inertia.Tensor(I)  # noqa: E741
         return inertia.Inertia(I, ctr=C, mass=M)
 
 
@@ -1003,7 +1003,7 @@ class Coords(ndarray):
 
         """
         from pyformex.coordsys import CoordSys
-        I = self.inertia(mass)
+        I = self.inertia(mass)  # noqa: E741
         prin, axes = I.principal()
         return CoordSys(rot=axes, trl=I.ctr)
 
@@ -1093,8 +1093,8 @@ class Coords(ndarray):
         [ 0.    2.    3.16  1.  ]
 
         """
-        p = checkArray(p, size=3, kind='f', allow='i').reshape(3)
-        return length(self-p)
+        p = at.checkArray(p, size=3, kind='f', allow='i').reshape(3)
+        return at.length(self-p)
 
 
     def distanceFromLine(self, p, n):
@@ -1121,13 +1121,13 @@ class Coords(ndarray):
         [ 0.   1.41 1.41 0.71]
 
         """
-        p = checkArray(p, size=3, kind='f', allow='i').reshape(3)
-        n = checkArray(n, size=3, kind='f', allow='i').reshape(3)
-        n = normalize(n)
+        p = at.checkArray(p, size=3, kind='f', allow='i').reshape(3)
+        n = at.checkArray(n, size=3, kind='f', allow='i').reshape(3)
+        n = at.normalize(n)
         xp = self-p
-        xpt = dotpr(xp, n)
-        a = dotpr(xp, xp)-xpt*xpt
-        return sqrt(a.clip(0))
+        xpt = at.dotpr(xp, n)
+        a = at.dotpr(xp, xp)-xpt*xpt
+        return np.sqrt(a.clip(0))
 
 
     def distanceFromPlane(self, p, n):
@@ -1159,11 +1159,11 @@ class Coords(ndarray):
         [ 0.  2.  1. -1.]
 
         """
-        p = checkArray(p, size=3, kind='f', allow='i').reshape(3)
-        n = checkArray(n, size=3, kind='f', allow='i').reshape(3)
-        n = normalize(n)
-        d = inner(self, n) - inner(p, n)
-        return asarray(d)
+        p = at.checkArray(p, size=3, kind='f', allow='i').reshape(3)
+        n = at.checkArray(n, size=3, kind='f', allow='i').reshape(3)
+        n = at.normalize(n)
+        d = np.inner(self, n) - np.inner(p, n)
+        return np.asarray(d)
 
 
     def closestToPoint(self, p, return_dist=False):
@@ -1252,7 +1252,7 @@ class Coords(ndarray):
                 [ 3. ,  1.5,  0. ]]))
 
         """
-        n = unitVector(n)
+        n = at.unitVector(n)
         if p is None:
             p = self.center()
         else:
@@ -1331,6 +1331,7 @@ class Coords(ndarray):
 
     # Test position
 
+
     def test(self, dir=0, min=None, max=None, atol=0.):
         """Flag points having coordinates between min and max.
 
@@ -1405,7 +1406,7 @@ class Coords(ndarray):
         if min is None and max is None:
             raise ValueError("At least one of min or max have to be specified.")
 
-        if array(dir).size == 1:
+        if np.array(dir).size == 1:
             if min is not None:
                 T1 = self[..., dir] >= (min - atol)
             if max is not None:
@@ -1422,11 +1423,12 @@ class Coords(ndarray):
             T = T1
         else:
             T = T1 * T2
-        return asarray(T)
+        return np.asarray(T)
 
 
 
-##############################################################################
+    ########################################################################
+
 
     def set(self, f):
         """Set the coordinates from those in the given array.
@@ -1456,8 +1458,8 @@ class Coords(ndarray):
          [ 0.  1.  0.]]
 
         """
-        f = checkArray(f, kind='f', allow='i')
-        if checkBroadcast(self.shape, f.shape) != self.shape:
+        f = at.checkArray(f, kind='f', allow='i')
+        if at.checkBroadcast(self.shape, f.shape) != self.shape:
             raise ValueError("Invalid array shape")
         self[...] = f      # do not be tempted to use self = f !
 
@@ -1524,7 +1526,7 @@ class Coords(ndarray):
 
         """
         if center is not None:
-            center = asarray(center)
+            center = np.asarray(center)
             return self.trl(-center).scale(scale, dir).translate(center)
 
         if inplace:
@@ -1542,7 +1544,7 @@ class Coords(ndarray):
         """Return a translated copy of the :class:`Coords` object.
 
         Translate the Coords in the direction `dir` over a distance
-        `step * length(dir)`.
+        `step * at.length(dir)`.
 
         Parameters
         ----------
@@ -1583,7 +1585,7 @@ class Coords(ndarray):
         [ 1. 2. 1.]
         >>> print(x.translate([0,2,0],0.5))
         [ 1. 2. 1.]
-        >>> x = Coords(arange(4).reshape(2,2,1))
+        >>> x = Coords(np.arange(4).reshape(2,2,1))
         >>> x
         Coords([[[ 0.,  0.,  0.],
                 [ 1.,  0.,  0.]],
@@ -1602,7 +1604,7 @@ class Coords(ndarray):
             out = self
         else:
             out = self.copy()
-        if isInt(dir):
+        if at.isInt(dir):
             out[..., dir] += step
         else:
             dir = Coords(dir, copy=True)
@@ -1688,7 +1690,7 @@ class Coords(ndarray):
         return self.translate(point-self.bboxPoint(alignment))
 
 
-    def rotate(self, angle, axis=2, around=None, angle_spec=DEG):
+    def rotate(self, angle, axis=2, around=None, angle_spec=at.DEG):
         """Return a copy rotated over angle around axis.
 
         Parameters
@@ -1710,9 +1712,9 @@ class Coords(ndarray):
         around: float :term:`array_like` (3,)
             If provided, it specifies a point on the rotation axis. If not,
             the rotation axis goes through the origin of the global axes.
-        angle_spec: float, DEG or RAD, optional
+        angle_spec: float, at.DEG or RAD, optional
             Only used if `angle` is a float.
-            The default (DEG) interpretes the angle in degrees. Use RAD to
+            The default (at.DEG) interpretes the angle in degrees. Use RAD to
             specify the angle in radians.
 
         Returns
@@ -1749,19 +1751,19 @@ class Coords(ndarray):
          [ 1.    0.07 -0.25]
          [ 1.    0.93  0.25]
          [ 0.    0.93  0.25]]
-        >>> m = rotationMatrix(30,axis=0)
+        >>> m = at.rotationMatrix(30,axis=0)
         >>> print(X.rotate(m))
         [[ 0.    0.    0.  ]
          [ 1.    0.    0.  ]
          [ 1.    0.87  0.5 ]
          [ 0.    0.87  0.5 ]]
         """
-        mat = asarray(angle)
+        mat = np.asarray(angle)
         if mat.size == 1:
-            mat = rotationMatrix(angle, axis=axis, angle_spec=angle_spec)
-        mat = checkArray(mat, shape=(3, 3), kind='f')
+            mat = at.rotationMatrix(angle, axis=axis, angle_spec=angle_spec)
+        mat = at.checkArray(mat, shape=(3, 3), kind='f')
         if around is not None:
-            around = asarray(around)
+            around = np.asarray(around)
             out = self.translate(-around)
         else:
             out = self
@@ -1812,9 +1814,8 @@ class Coords(ndarray):
         return out
 
 
-    # TODO: Add mirroring against any plane/axis/point
-    #
     def reflect(self, dir=0, pos=0., inplace=False):
+        # TODO: Add mirroring against any plane/axis/point
         """Reflect the coordinates in the direction of a global axis.
 
         Parameters
@@ -1857,7 +1858,7 @@ class Coords(ndarray):
             out = self
         else:
             out = self.copy()
-        out[..., dir] = 2*asarray(pos) - out[..., dir]
+        out[..., dir] = 2*np.asarray(pos) - out[..., dir]
         return out
 
 
@@ -1884,10 +1885,10 @@ class Coords(ndarray):
         Examples
         --------
         >>> X = Coords('0123')
-        >>> S = array([[2.,0.,0.],[0.,3.,0.],[0.,0.,4.]]) # non-uniform scaling
-        >>> R = rotationMatrix(90.,2) # rotation matrix
+        >>> S = np.array([[2.,0.,0.],[0.,3.,0.],[0.,0.,4.]]) # non-uniform scaling
+        >>> R = at.rotationMatrix(90.,2) # rotation matrix
         >>> T = [20., 0., 2.] # translation
-        >>> M = dot(S,R)  # combined scaling and rotation
+        >>> M = np.dot(S,R)  # combined scaling and rotation
         >>> print(X.affine(M,T))
         [[ 20.   0.   2.]
          [ 20.   2.   2.]
@@ -1895,7 +1896,7 @@ class Coords(ndarray):
          [ 17.   0.   2.]]
 
         """
-        out = dot(self, mat)
+        out = np.dot(self, mat)
         if vec is not None:
             out += vec
         return out
@@ -2064,7 +2065,7 @@ class Coords(ndarray):
          [ 1.  2.  1.]
          [ 1.  2.  2.]]
         """
-        return self.affine(*trfmat(x, y))
+        return self.affine(*at.trfmat(x, y))
 
 #
 #
@@ -2075,7 +2076,7 @@ class Coords(ndarray):
 #        Cylindrical, Spherical, Isoparametric
 #
 
-    def cylindrical(self, dir=(0, 1, 2), scale=(1., 1., 1.), angle_spec=DEG):
+    def cylindrical(self, dir=(0, 1, 2), scale=(1., 1., 1.), angle_spec=at.DEG):
         """Convert from cylindrical coordinates to cartesian.
 
         A cylindrical coordinate system is defined by a longitudinal axis
@@ -2107,9 +2108,9 @@ class Coords(ndarray):
             conversion from cylindrical to cartesian coordinates. These factors
             are always given in the order (r,theta,z), irrespective of the
             permutation by `dir`.
-        angle_spec: float, DEG or RAD, optional
+        angle_spec: float, at.DEG or RAD, optional
             Multiplication factor for angle coordinates.
-            The default (DEG) interpretes the angle in degrees. Use RAD to
+            The default (at.DEG) interpretes the angle in degrees. Use RAD to
             specify the angle in radians.
 
         Returns
@@ -2174,16 +2175,17 @@ class Coords(ndarray):
         range [-180,180].
 
         """
-        f = zeros_like(self)
+        f = np.zeros_like(self)
         theta = (scale[1]*angle_spec) * self[..., dir[1]]
         r = scale[0] * self[..., dir[0]]
-        f[..., 0] = r*cos(theta)
-        f[..., 1] = r*sin(theta)
+        f[..., 0] = r*np.cos(theta)
+        f[..., 1] = r*np.sin(theta)
         f[..., 2] = scale[2] * self[..., dir[2]]
         return f
 
 
-    def hyperCylindrical(self, dir=(0, 1, 2), scale=(1., 1., 1.), rfunc=None, zfunc=None, angle_spec=DEG):
+    def hyperCylindrical(self, dir=(0, 1, 2), scale=(1., 1., 1.),
+                         rfunc=None, zfunc=None, angle_spec=at.DEG):
         """Convert cylindrical coordinates to cartesian with advanced scaling.
 
         This is similar to :meth:`cylindrical` but allows the specification
@@ -2211,16 +2213,16 @@ class Coords(ndarray):
             rfunc = lambda x: 1
         if zfunc is None:
             zfunc = lambda x: 1
-        f = zeros_like(self)
+        f = np.zeros_like(self)
         theta = (scale[1]*angle_spec) * self[..., dir[1]]
         r = scale[0] * rfunc(theta) * self[..., dir[0]]
-        f[..., 0] = r * cos(theta)
-        f[..., 1] = r * sin(theta)
+        f[..., 0] = r * np.cos(theta)
+        f[..., 1] = r * np.sin(theta)
         f[..., 2] = scale[2] * zfunc(theta) * self[..., dir[2]]
         return f
 
 
-    def toCylindrical(self, dir=(0, 1, 2), angle_spec=DEG):
+    def toCylindrical(self, dir=(0, 1, 2), angle_spec=at.DEG):
         """Converts from cartesian to cylindrical coordinates.
 
         Returns a Coords where the values are the coordinates of the
@@ -2234,9 +2236,9 @@ class Coords(ndarray):
             the radial, circumferential and axial direction of the
             cylindrical coordinate system. Make sure to keep the axes ordering
             in order to get a right-handed system.
-        angle_spec: float, DEG or RAD, optional
+        angle_spec: float, at.DEG or RAD, optional
             Multiplication factor for angle coordinates.
-            The default (DEG) returns angles in degrees. Use RAD to
+            The default (at.DEG) returns angles in degrees. Use RAD to
             return angles in radians.
 
         Returns
@@ -2253,15 +2255,16 @@ class Coords(ndarray):
         see :meth:`cylindrical`
 
         """
-        f = zeros_like(self)
+        f = np.zeros_like(self)
         x, y, z = (self[..., i] for i in dir)
-        f[..., 0] = sqrt(x*x+y*y)
-        f[..., 1] = arctand2(y, x, angle_spec)
+        f[..., 0] = np.sqrt(x*x+y*y)
+        f[..., 1] = at.arctand2(y, x, angle_spec)
         f[..., 2] = z
         return f
 
 
-    def spherical(self, dir=(0, 1, 2), scale=(1., 1., 1.), angle_spec=DEG, colat=False):
+    def spherical(self, dir=(0, 1, 2), scale=(1., 1., 1.),
+                  angle_spec=at.DEG, colat=False):
         """Convert spherical coordinates to cartesian coordinates.
 
         Consider a spherical coordinate system with the global xy-plane as
@@ -2301,9 +2304,9 @@ class Coords(ndarray):
             to making the conversion from spherical to cartesian coordinates.
             These factors are always given in the order (theta,phi,rz),
             irrespective of the permutation by `dir`.
-        angle_spec: float, DEG or RAD, optional
+        angle_spec: float, at.DEG or RAD, optional
             Multiplication factor for angle coordinates.
-            The default (DEG) interpretes the angles in degrees. Use RAD to
+            The default (at.DEG) interpretes the angles in degrees. Use RAD to
             specify the angles in radians.
         colat: bool
             If True, the second coordinate is the colatitude instead. The
@@ -2347,12 +2350,13 @@ class Coords(ndarray):
         r = scale[2] * f[:, dir[2]]
         if colat:
             phi = 90.0*angle_spec - phi
-        rc = r*cos(phi)
-        f = column_stack([rc*cos(theta), rc*sin(theta), r*sin(phi)])
+        rc = r*np.cos(phi)
+        f = np.column_stack([rc*np.cos(theta), rc*np.sin(theta), r*np.sin(phi)])
         return Coords(f.reshape(self.shape))
 
 
-    def superSpherical(self, n=1.0, e=1.0, k=0.0, dir=(0, 1, 2), scale=(1., 1., 1.), angle_spec=DEG, colat=False):
+    def superSpherical(self, n=1.0, e=1.0, k=0.0, dir=(0, 1, 2),
+                       scale=(1., 1., 1.), angle_spec=at.DEG, colat=False):
         """Performs a superspherical transformation.
 
         superSpherical is much like :meth:`spherical`, but adds some extra
@@ -2391,9 +2395,9 @@ class Coords(ndarray):
             to making the conversion from spherical to cartesian coordinates.
             These factors are always given in the order (theta,phi,rz),
             irrespective of the permutation by `dir`.
-        angle_spec: float, DEG or RAD, optional
+        angle_spec: float, at.DEG or RAD, optional
             Multiplication factor for angle coordinates.
-            The default (DEG) interpretes the angles in degrees. Use RAD to
+            The default (at.DEG) interpretes the angles in degrees. Use RAD to
             specify the angles in radians.
         colat: bool
             If True, the second coordinate is the colatitude instead. The
@@ -2444,12 +2448,12 @@ class Coords(ndarray):
             raise ValueError("n, e or k out of acceptable range")
 
         def c(o, m):
-            c = cos(o)
-            return sign(c)*abs(c)**m
+            c = np.cos(o)
+            return np.sign(c)*abs(c)**m
 
         def s(o, m):
-            c = sin(o)
-            return sign(c)*abs(c)**m
+            c = np.sin(o)
+            return np.sign(c)*abs(c)**m
 
         f = self.reshape((-1, 3))
         theta = (scale[0]*angle_spec) * f[:, dir[0]]
@@ -2459,13 +2463,13 @@ class Coords(ndarray):
             phi = 90.0*angle_spec - phi
         rc = r*c(phi, n)
         if k != 0:   # k should be > -1.0 !!!!
-            x = sin(phi)
+            x = np.sin(phi)
             rc *= (1.-k*x)/(1.+k*x)
-        f = column_stack([rc*c(theta, e), rc*s(theta, e), r*s(phi, n)])
+        f = np.column_stack([rc*c(theta, e), rc*s(theta, e), r*s(phi, n)])
         return Coords(f.reshape(self.shape))
 
 
-    def toSpherical(self, dir=[0, 1, 2], angle_spec=DEG):
+    def toSpherical(self, dir=[0, 1, 2], angle_spec=at.DEG):
         """Converts from cartesian to spherical coordinates.
 
         Returns a Coords where the values are the coordinates of the
@@ -2481,9 +2485,9 @@ class Coords(ndarray):
             the first and last value define the meridional zero plane.
             Make sure to preserve the axes ordering in order to get a
             right-handed system.
-        angle_spec: float, DEG or RAD, optional
+        angle_spec: float, at.DEG or RAD, optional
             Multiplication factor for angle coordinates.
-            The default (DEG) returns angles in degrees. Use RAD to
+            The default (at.DEG) returns angles in degrees. Use RAD to
             return angles in radians.
 
         Returns
@@ -2501,10 +2505,10 @@ class Coords(ndarray):
 
         """
         v = self[..., dir].reshape((-1, 3))
-        dist = sqrt(sum(v*v, -1))
-        long = arctand2(v[:, 0], v[:, 2], angle_spec)
-        lat = where(dist <= 0.0, 0.0, arcsind(v[:, 1]/dist, angle_spec))
-        f = column_stack([long, lat, dist])
+        dist = at.length(v)
+        long = at.arctand2(v[:, 0], v[:, 2], angle_spec)
+        lat = np.where(dist <= 0.0, 0.0, at.arcsind(v[:, 1]/dist, angle_spec))
+        f = np.column_stack([long, lat, dist])
         return Coords(f.reshape(self.shape))
 
 
@@ -2551,7 +2555,7 @@ class Coords(ndarray):
         while t.max() > 1.0:
             t[t>1.0] -= 1.0
         u = abs(0.5-t) * angle
-        c = cosd(u) / cosd(angle/2)
+        c = at.cosd(u) / at.cosd(angle/2)
         X.x *= c
         return X.cylindrical()
 
@@ -2582,7 +2586,7 @@ class Coords(ndarray):
             not be zero at the origin. The function may include constants,
             which can be specified as `xb`. If no function is specified,
             the default function will be used:
-            ``lambda x: where(x<xb,1.-(x/3)**2,0)``
+            ``lambda x: np.where(x<xb,1.-(x/3)**2,0)``
             This makes the bump quadratically die out over a distance `xb`.
         dist: int or tuple of ints, optional
             Specifies how the distance from points to the bump point `a` is
@@ -2617,7 +2621,7 @@ class Coords(ndarray):
         --------
         One-dimensional bump in a linear set of points.
 
-        >>> X = Coords(arange(6).reshape(-1,1))
+        >>> X = Coords(np.arange(6).reshape(-1,1))
         >>> X.bump1(1,[3.,5.,0.],dist=0)
         Coords([[ 0.,  0.,  0.],
                 [ 1.,  0.,  0.],
@@ -2636,7 +2640,7 @@ class Coords(ndarray):
         Create a grid a points in xz-plane, with a bump in direction y
         with a maximum 5 at x=1.5, z=0., extending over a distance 2.5.
 
-        >>> X = Coords(arange(4).reshape(-1,1)).replicate(4,dir=2)
+        >>> X = Coords(np.arange(4).reshape(-1,1)).replicate(4,dir=2)
         >>> X.bump(1,[1.5,5.,0.],xb=2.5)
         Coords([[[ 0.  ,  3.75,  0.  ],
                  [ 1.  ,  4.86,  0.  ],
@@ -2660,13 +2664,13 @@ class Coords(ndarray):
 
         """
         if func is None:
-            func = lambda x: where(abs(x)<xb, 1.-(x/3)**2, 0)
+            func = lambda x: np.where(abs(x)<xb, 1.-(x/3)**2, 0)
         if func(0.) == 0.:
             raise ValueError("Invalid func: f(0)=0")
         f = self.copy()
         if dist is None:
             dist = ((dir+1) % 3, (dir+2) % 3)
-        if isInt(dist):
+        if at.isInt(dist):
             dist = (dist,)
         d = f[..., dist[0]] - a[dist[0]]
         if len(dist) > 1:
@@ -2675,7 +2679,7 @@ class Coords(ndarray):
             for i in dist[1:]:
                 d1 = f[..., i] - a[i]
                 d += d1*d1
-            d = sqrt(d)
+            d = np.sqrt(d)
         f[..., dir] += func(d)*a[dir]/func(0)
         return f
 
@@ -2712,7 +2716,7 @@ class Coords(ndarray):
 
         Examples
         --------
-        >>> Coords(arange(6).reshape(-1,1)).flare(3.,1.6,(0,1),0)
+        >>> Coords(np.arange(6).reshape(-1,1)).flare(3.,1.6,(0,1),0)
         Coords([[ 0.  ,  1.6 ,  0.  ],
                 [ 1.  ,  1.07,  0.  ],
                 [ 2.  ,  0.53,  0.  ],
@@ -2779,7 +2783,7 @@ class Coords(ndarray):
         # we flatten coordinate sets to ease use of complicated functions
         # we should probably do this for map1 and mapd too
         X = self.points()
-        f = zeros_like(X)
+        f = np.zeros_like(X)
         f[..., 0], f[..., 1], f[..., 2] = func(X.x, X.y, X.z)
         return f.reshape(self.shape)
 
@@ -2823,7 +2827,7 @@ class Coords(ndarray):
 
         Examples
         --------
-        >>> Coords(arange(4).reshape(-1,1)).map1(1,lambda x:0.1*x,0)
+        >>> Coords(np.arange(4).reshape(-1,1)).map1(1,lambda x:0.1*x,0)
         Coords([[ 0. ,  0. ,  0. ],
                 [ 1. ,  0.1,  0. ],
                 [ 2. ,  0.2,  0. ],
@@ -2869,7 +2873,7 @@ class Coords(ndarray):
 
         >>> from .simple import regularGrid
         >>> X = Coords(regularGrid([0.,0.],[1.,1.],[3,3]))
-        >>> X.mapd(2,lambda d:sqrt(1.5**2-d**2),X[0,0],[0,1])
+        >>> X.mapd(2,lambda d:np.sqrt(1.5**2-d**2),X[0,0],[0,1])
         Coords([[[ 0.  ,  0.  ,  1.5 ],
                  [ 0.33,  0.  ,  1.46],
                  [ 0.67,  0.  ,  1.34],
@@ -2895,19 +2899,19 @@ class Coords(ndarray):
         if dist is None:
             dist = [0, 1, 2]
         try:
-            l = len(dist)
+            ld = len(dist)
         except TypeError:
-            l = 1
+            ld = 1
             dist = [dist]
         d = f[..., dist[0]] - point[dist[0]]
-        if l==1:
+        if ld==1:
             d = abs(d)
         else:
             d = d*d
             for i in dist[1:]:
                 d1 = f[..., i] - point[i]
                 d += d1*d1
-            d = sqrt(d)
+            d = np.sqrt(d)
         f[..., dir] = func(d)
         return f
 
@@ -2991,7 +2995,7 @@ class Coords(ndarray):
 
         Examples
         --------
-        >>> X = Coords(arange(6).reshape(-1,3))
+        >>> X = Coords(np.arange(6).reshape(-1,3))
         >>> X
         Coords([[ 0.,  1.,  2.],
                [ 3.,  4.,  5.]])
@@ -3050,7 +3054,7 @@ class Coords(ndarray):
                 [-0., -0.,  1.]])
 
         """
-        return roll(self, int(n) % 3, axis=-1)
+        return np.roll(self, int(n) % 3, axis=-1)
 
 
     def projectOnPlane(self, n=2, P=(0., 0., 0.)):
@@ -3085,7 +3089,7 @@ class Coords(ndarray):
 
         Examples
         --------
-        >>> X = Coords(arange(6).reshape(2,3))
+        >>> X = Coords(np.arange(6).reshape(2,3))
         >>> X.projectOnPlane(0,P=[2.5,0.,0.])
         Coords([[ 2.5,  1. ,  2. ],
                 [ 2.5,  4. ,  5. ]])
@@ -3095,11 +3099,11 @@ class Coords(ndarray):
         """
         x = self.reshape(-1, 3).copy()
         P = Coords(P).reshape(-1, 3)
-        if isInt(n):
+        if at.isInt(n):
             x[:, n] = P[:, n]
         else:
-            n = normalize(Coords(n).reshape(-1, 3))
-            d = dotpr(n, x-P).reshape(-1, 1)
+            n = at.normalize(Coords(n).reshape(-1, 3))
+            d = at.dotpr(n, x-P).reshape(-1, 1)
             x -= d * n
         return x.reshape(self.shape)
 
@@ -3192,9 +3196,9 @@ class Coords(ndarray):
                [ 2.  ,  0.89,  0.45],
                [ 3.  ,  0.95,  0.32]])
         """
-        d = self.distanceFromLine(center, unitVector(dir))
+        d = self.distanceFromLine(center, at.unitVector(dir))
         s = radius / d
-        c = resize(asarray(center), self.shape)
+        c = np.resize(np.asarray(center), self.shape)
         c[..., dir] = self[..., dir]
         f = self - c
         for i in range(3):
@@ -3281,14 +3285,14 @@ class Coords(ndarray):
         #         missing = None
 
         if at.isInt(dir):
-            dir = unitVector(dir)
+            dir = at.unitVector(dir)
         else:
-            dir = asarray(dir)
+            dir = np.asarray(dir)
         x = self.reshape(-1, 3)
         # Create planes through x in direction n
         # WE SHOULD MOVE THIS TO geomtools?
         v1 = anyPerpendicularVector(dir)
-        v2 = cross(dir, v1)
+        v2 = np.cross(dir, v1)
         # Create set of cuts with set of planes
         cuts = [S.intersectionWithPlane(xi, v1) for xi in x]
         nseg = [c.nelems() for c in cuts]
@@ -3328,6 +3332,7 @@ class Coords(ndarray):
 
     # Extra transformations implemented by plugins
 
+
     def isopar(self, eltype, coords, oldcoords):
         """Perform an isoparametric transformation on a Coords.
 
@@ -3361,12 +3366,12 @@ class Coords(ndarray):
 
         Examples
         --------
-        >>> X = Coords(arange(6).reshape(2,3))
+        >>> X = Coords(np.arange(6).reshape(2,3))
         >>> print((abs(X.addNoise(0.1) - X) < 0.1 * X.sizes()).all())
         True
         """
         max = asize + rsize * self.maxsize()
-        return self + randomNoise(self.shape, -max, +max)
+        return self + at.randomNoise(self.shape, -max, +max)
 
 
 ############################################################################
@@ -3423,7 +3428,7 @@ class Coords(ndarray):
         """
         n = int(n)
         f = np.resize(self, (n,)+self.shape)
-        if isInt(dir):
+        if at.isInt(dir):
             for i in range(1, n):
                 f[i, ..., dir] += i*step
         else:
@@ -3452,7 +3457,7 @@ class Coords(ndarray):
 
         Examples
         --------
-        >>> Coords(arange(6).reshape(2,3)).split()
+        >>> Coords(np.arange(6).reshape(2,3)).split()
         [Coords([ 0.,  1.,  2.]), Coords([ 3.,  4.,  5.])]
         """
         if self.ndim < 2:
@@ -3486,9 +3491,9 @@ class Coords(ndarray):
         >>> X.sort(1)
         array([0, 2, 1, 3])
         """
-        if isInt(order):
+        if at.isInt(order):
             order = (order,)
-        return sortByColumns(self.points()[:, order])
+        return at.sortByColumns(self.points()[:, order])
 
 
     def boxes(self, ppb=1, shift=0.5, minsize=1.e-5):
@@ -3552,9 +3557,9 @@ class Coords(ndarray):
 
         if esz.size == 0:
             # All points are coincident
-            ox = zeros(3, dtype=Float)
-            dx = ones(3, dtype=Float)
-            nx = ones(3, dtype=Int)
+            ox = np.zeros(3, dtype=at.Float)
+            dx = np.ones(3, dtype=at.Float)
+            nx = np.ones(3, dtype=at.Int)
 
         else:
             nboxes = max(1, nnod // ppb)  # ideal total number of boxes
@@ -3563,14 +3568,14 @@ class Coords(ndarray):
             errh = np.seterr(all='ignore')
             # set ideal box size, but not smaller than minsize
             boxsz = max(minsize, (vol/nboxes) ** (1./esz.shape[0]))
-            nx = (sz/boxsz).astype(int32)
-            dx = where(nx>0, sz/nx, boxsz)
+            nx = (sz/boxsz).astype(np.int32)
+            dx = np.where(nx>0, sz/nx, boxsz)
             np.seterr(**errh)
 
         # perform the origin shift and adjust nx to make sure we enclose all
         ox = lo - dx*shift
         ex = ox + dx*nx
-        adj = ceil((hi-ex)/dx).astype(Int).clip(min=0)
+        adj = np.ceil((hi-ex)/dx).astype(at.Int).clip(min=0)
         nx += adj
         return ox, dx, nx
 
@@ -3659,14 +3664,14 @@ class Coords(ndarray):
          [ 1.1 1.  0. ]]
         >>> print(e)
         [0 0 1]
-        >>> allclose(X,x[e],atol=0.01)
+        >>> np.allclose(X,x[e],atol=0.01)
         True
 
         """
         from pyformex.lib import misc
         if self.size == 0:
             # allow empty coords sets
-            return Coords(), array([], dtype=Int).reshape(self.pshape())
+            return Coords(), np.array([], dtype=at.Int).reshape(self.pshape())
 
         if repeat:
             # Apply twice with different shift value
@@ -3682,7 +3687,7 @@ class Coords(ndarray):
 
         if (self.sizes()==0.).all():
             # All points are coincident
-            e = zeros(x.shape[0], dtype=int32)
+            e = np.zeros(x.shape[0], dtype=np.int32)
             x = x[:1]
             return x, e
 
@@ -3690,28 +3695,28 @@ class Coords(ndarray):
         ox, dx, nx = self.boxes(ppb=ppb, shift=shift, minsize=atol)
 
         # Create box coordinates for all nodes
-        ind = floor((x-ox)/dx).astype(int32)
+        ind = np.floor((x-ox)/dx).astype(np.int32)
         # Create unique box numbers in smallest direction first
-        o = argsort(nx)
+        o = np.argsort(nx)
         val = (ind[:, o[2]] * nx[o[2]] + ind[:, o[1]]) * nx[o[1]] + ind[:, o[0]]
         # sort according to box number
-        srt = argsort(val)
+        srt = np.argsort(val)
         # rearrange the data according to the sort order
         val = val[srt]
         x = x[srt]
-        # make sure we use int32 (for the fast C fuse function)
-        # Using int32 limits this procedure to 10**9 points, which is more
+        # make sure we use np.int32 (for the fast C fuse function)
+        # Using np.int32 limits this procedure to 10**9 points, which is more
         # than enough for all practical purposes
-        x = x.astype(float32)
-        val = val.astype(int32)
-        tol = float32(max(rtol*self.maxsize(), atol))
+        x = x.astype(np.float32)
+        val = val.astype(np.int32)
+        tol = np.float32(max(rtol*self.maxsize(), atol))
         nnod = val.shape[0]
-        flag = ones((nnod,), dtype=int32)   # 1 = new, 0 = existing node
+        flag = np.ones((nnod,), dtype=np.int32)   # 1 = new, 0 = existing node
         # new fusing algorithm
-        sel = arange(nnod).astype(int32)      # replacement unique node nr
+        sel = np.arange(nnod).astype(np.int32)      # replacement unique node nr
         misc._fuse(x, val, flag, sel, tol)     # fuse the close points
         x = x[flag>0]          # extract unique nodes
-        s = sel[argsort(srt)]  # and indices for old nodes
+        s = sel[np.argsort(srt)]  # and indices for old nodes
         return (x, s.reshape(self.shape[:-1]))
 
 
@@ -3797,12 +3802,12 @@ class Coords(ndarray):
         x = Coords.concatenate([self.points(), coords.points()])
         c, e = x.fuse(**kargs)
         e0, e1 = e[:self.npoints()], e[self.npoints():]
-        return findFirst(e0, e1)
+        return at.findFirst(e0, e1)
 
 
-    # TODO: This is incorrect: doubles in self are not reported
-    # It is documented, but should we fix it or remove this method??
     def hasMatch(self, coords, **kargs):
+        # TODO: This is incorrect: doubles in self are not reported
+        # It is documented, but should we fix it or remove this method??
         """Find out which points are also in another Coords object.
 
         Find the points from self that coincide with (or are very close to)
@@ -3843,7 +3848,7 @@ class Coords(ndarray):
 
         """
         matches = self.match(coords, **kargs)
-        return unique(matches[matches>-1])
+        return np.unique(matches[matches>-1])
 
 
     def append(self, coords):
@@ -3883,7 +3888,7 @@ class Coords(ndarray):
                [ 3.,  0.,  0.],
                [ 4.,  0.,  0.]])
         """
-        return Coords(append(self, coords, axis=0))
+        return Coords(np.append(self, coords, axis=0))
 
 
     @classmethod
@@ -3951,13 +3956,13 @@ class Coords(ndarray):
                 [ 2.,  2.,  0.],
                 [ 3.,  3.,  0.]]])
         """
-        L2 = atleast_2d(*L)
+        L2 = np.atleast_2d(*L)
         if len(L2) == 0 or max([len(x) for x in L2]) == 0:
             return Coords()
         if len(L) == 1:
             return L2
         else:
-            return Coords(data=concatenate(L2, axis=axis))
+            return Coords(data=np.concatenate(L2, axis=axis))
 
 
     @classmethod
@@ -4012,7 +4017,7 @@ class Coords(ndarray):
                [ 5.,  6.,  0.]])
 
         """
-        x = fromstring(s, dtype=Float, sep=sep, count=count)
+        x = np.fromstring(s, dtype=at.Float, sep=sep, count=count)
         if count > 0 and x.size != count:
             raise ValueError("Number of coordinates read: %s, "
                              "expected %s!" % (x.size, count))
@@ -4054,7 +4059,7 @@ class Coords(ndarray):
         numpy.tofile: write an array to file
 
         """
-        x = fromfile(fil, dtype=Float, **kargs)
+        x = np.fromfile(fil, dtype=at.Float, **kargs)
         if x.size % 3 != 0:
             raise ValueError("Number of coordinates read: %s, "
                              "should be multiple of 3!" % x.size)
@@ -4113,7 +4118,7 @@ class Coords(ndarray):
         if self.shape != X.shape:
             raise RuntimeError("`X` should have same shape as `self`")
         div = at.smartSeed(div)
-        return self + outer(div, X-self).reshape((-1,)+self.shape)
+        return self + np.outer(div, X-self).reshape((-1,)+self.shape)
 
 
     def convexHull(self, dir=None, return_mesh=False):
@@ -4158,7 +4163,7 @@ class Coords(ndarray):
         """
         from pyformex.plugins import scipy_itf
         points = self.points()
-        if dir is not None and isInt(dir):
+        if dir is not None and at.isInt(dir):
             ind = list(range(3))
             ind.remove(dir)
             points = points[:, ind]
@@ -4166,7 +4171,7 @@ class Coords(ndarray):
         if return_mesh:
             from pyformex.mesh import Mesh
             hull = Mesh(self.points(), hull).compact()
-            if dir is not None and isInt(dir):
+            if dir is not None and at.isInt(dir):
                 hull.coords[:, dir] = 0.0
 
         return hull
@@ -4189,6 +4194,7 @@ class Coords(ndarray):
 
 
     # deprecated but kept for compatibility
+
 
     def bump1(self, dir, a, func=None, dist=0):
         return self.bump(dir, a, func, dist=dist)
@@ -4261,12 +4267,13 @@ def bbox(objects):
     """
     if not isinstance(objects, (list, tuple)):
         objects = [objects]
-    bboxes = [f.bbox() for f in objects if hasattr(f, 'bbox') and not isnan(f.bbox()).any()]
+    bboxes = [f.bbox() for f in objects
+              if hasattr(f, 'bbox') and not np.isnan(f.bbox()).any()]
     bboxes = [bb for bb in bboxes if bb is not None]
     if len(bboxes) == 0:
         o = origin()
         bboxes = [[o, o]]
-    return Coords(concatenate(bboxes)).bbox()
+    return Coords(np.concatenate(bboxes)).bbox()
 
 
 def bboxIntersection(A, B):
@@ -4318,8 +4325,8 @@ def bboxIntersection(A, B):
     """
     Amin, Amax = A.bbox()
     Bmin, Bmax = B.bbox()
-    min = where(Amin>Bmin, Amin, Bmin)
-    max = where(Amax<Bmax, Amax, Bmax)
+    min = np.where(Amin>Bmin, Amin, Bmin)
+    max = np.where(Amax<Bmax, Amax, Bmax)
     if (min > max).any():
         bb = Coords()
     else:
@@ -4341,7 +4348,7 @@ def origin():
     Coords([ 0.,  0.,  0.])
 
     """
-    return Coords(zeros((3)))
+    return Coords(np.zeros((3)))
 
 
 def pattern(s, aslist=False):
@@ -4420,7 +4427,7 @@ def pattern(s, aslist=False):
             [ 0.,  4.,  0.]])
     """
     x = y = z = 0
-    l = []
+    L = []
     insert = True
     for c in s:
         if c == '/':
@@ -4465,11 +4472,11 @@ def pattern(s, aslist=False):
             else:
                 raise RuntimeError("Unknown character '%c' in pattern input" % c)
         if insert:
-            l.append((x, y, z))
+            L.append((x, y, z))
         insert = True
     if not aslist:
-        l = Coords(l)
-    return l
+        L = Coords(L)
+    return L
 
 
 def xpattern(s, nplex=1):
@@ -4512,7 +4519,7 @@ def xpattern(s, nplex=1):
     x = Coords(pattern(s))
     try:
         return x.reshape(-1, nplex, 3)
-    except:
+    except Exception:
         raise ValueError("Could not reshape points list to plexitude %s" % nplex)
 
 

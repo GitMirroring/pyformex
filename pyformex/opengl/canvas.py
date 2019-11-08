@@ -31,9 +31,9 @@ from OpenGL import GL, GLU
 
 import pyformex as pf
 
-from pyformex import utils, coords
+from pyformex import utils
 from pyformex import arraytools as at
-
+from pyformex.coords import Coords, bbox
 from pyformex.mydict import Dict
 from collections import OrderedDict
 from pyformex.collection import Collection
@@ -628,7 +628,6 @@ class Canvas(object):
 
     def sceneBbox(self):
         """Return the bbox of all actors in the scene"""
-        from pyformex.coords import bbox
         return bbox(self.scene.actors)
 
 
@@ -1296,12 +1295,12 @@ class Canvas(object):
             self.camera.setLens(fovy, self.aspect)
             # Default correction is sqrt(3)
             correction = float(pf.cfg['gui/autozoomfactor'])
-            tf = coords.tand(fovy/2.)
+            tf = at.tand(fovy/2.)
 
             from pyformex import simple
             bbix = simple.regularGrid(X0, X1, [1, 1, 1], swapaxes=True)
             bbix = np.dot(bbix, self.camera.rot[:3, :3])
-            bbox = coords.Coords(bbix).bbox()
+            bbox = Coords(bbix).bbox()
             dx, dy, dz = bbox[1] - bbox[0]
             vsize = max(dx/self.aspect, dy)
             dsize = bbox.dsize()
@@ -1323,10 +1322,10 @@ class Canvas(object):
             # print "near,far = %s, %s" % (near,far)
             #print (0.0001*vsize,0.01*dist,near)
             # make sure near is positive
-            near = max(near, 0.0001*vsize, 0.01*dist, np.finfo(coords.Float).tiny)
+            near = max(near, 0.0001*vsize, 0.01*dist, np.finfo(at.Float).tiny)
             # make sure far > near
             if far <= near:
-                far += np.finfo(coords.Float).eps
+                far += np.finfo(at.Float).eps
             #print "near,far = %s, %s" % (near,far)
             self.camera.setClip(near, far)
             self.camera.resetArea()

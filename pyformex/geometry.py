@@ -27,17 +27,16 @@ This module defines a generic Geometry superclass which adds all the
 possibilities of coordinate transformations offered by the
 Coords class to the derived classes.
 """
+from collections import OrderedDict
+from abc import ABC, ABCMeta, abstractmethod
 
 import numpy as np
 
 import pyformex as pf
-
-from abc import ABC, ABCMeta, abstractmethod
-
 from pyformex import utils
-from pyformex.coords import Coords, Int
+from pyformex.arraytools import Int
+from pyformex.coords import Coords
 from pyformex.attributes import Attributes
-from collections import OrderedDict
 from pyformex.olist import List
 import pyformex.arraytools as at
 

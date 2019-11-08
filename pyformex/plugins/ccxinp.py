@@ -32,7 +32,6 @@ import re
 import numpy as np
 from pyformex import Path
 from pyformex import utils
-from pyformex.coords import concatenate
 
 re_eltypeB = re.compile("^(?P<type>B)(?P<ndim>[23])(?P<degree>\d)?(?P<mod>(OS)?H*)$")
 re_eltype = re.compile("^(?P<type>.*?)(?P<ndim>[23]D)?(?P<nplex>\d+)?(?P<mod>[HIMRSW]*)$")
@@ -292,8 +291,8 @@ def do_NODE(opts, data):
         coords += t
 
     if 'coords' in part:
-        part['nodid'] = concatenate([part['nodid'], nodid])
-        part['coords'] = concatenate([part['coords'], coords], axis=0)
+        part['nodid'] = np.concatenate([part['nodid'], nodid])
+        part['coords'] = np.concatenate([part['coords'], coords], axis=0)
     else:
         part['nodid'] = nodid
         part['coords'] = coords
