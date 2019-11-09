@@ -33,21 +33,20 @@ easily create new exporters for other formats.
 """
 
 import sys
+
 import numpy as np
 
 import pyformex as pf
 from pyformex.path import Path
 from pyformex.formex import Formex
-from pyformex.mesh import Mesh
+from pyformex.mesh import Mesh    # noqa: F401    (used in doctests)
 from pyformex import arraytools as at
 from pyformex import utils
 
 
-__all__ = [ 'writeOFF', 'writeOBJ', 'writePLY', 'writeGTS', 'writeSTL',
-            'writeData', 'writeIData' ]
+__all__ = ['writeOFF', 'writeOBJ', 'writePLY', 'writeGTS', 'writeSTL',
+           'writeData', 'writeIData']
 
-###############################
-## Output of mesh file formats
 
 def writeOFF(fn, mesh):
     """Write a mesh of polygons to a file in OFF format.
@@ -84,7 +83,7 @@ def writeOFF(fn, mesh):
     pf.verbose(1, f"Write OFF file {fn}")
     coords = mesh.coords
     elems = mesh.elems
-    with utils.File(fn,'wb') as fil:
+    with utils.File(fn, 'wb') as fil:
         fil.write(b"OFF\n")
         fil.write(b"%d %d 0\n" % (coords.shape[0], elems.shape[0]))
         writeData(fil, coords, fmt='%s', sep=' ')
@@ -135,7 +134,7 @@ def writeOBJ(fn, mesh, name=None):
     elems = mesh.elems
     if name is None and hasattr(mesh, 'attrib'):
         name = mesh.attrib.name
-    with utils.File(fn,'w') as fil:
+    with utils.File(fn, 'w') as fil:
         fil.write("# .obj file written by %s\n" % pf.Version())
         if name is not None:
             fil.write("o %s\n" % str(name))
@@ -199,7 +198,7 @@ def writePLY(fn, mesh, comment=None, color_table=None, binary=False):
     color_table = None   # broken anyway
     coords = mesh.coords
     elems = mesh.elems
-    with utils.File(fn,'w') as fil:
+    with utils.File(fn, 'w') as fil:
         if binary:
             fmt = 'binary_' + sys.byteorder + '_endian 1.0'
         else:
@@ -241,7 +240,7 @@ property {cprop_type} blue
                 coords = np.hstack([coords, color_table])
             if color_location == 'e':
                 ecol_type = cprop_types
-                els = np.hstack([els, color_table])
+                elems = np.hstack([elems, color_table])
         fil.write(f"""\
 element vertex {mesh.ncoords()}
 property float x
@@ -300,8 +299,9 @@ def writeGTS(fn, surf):
     coords = surf.coords
     edges = surf.getEdges()
     faces = surf.getElemEdges()
-    with utils.File(fn,'wb') as fil:
-        fil.write(f"{coords.shape[0]} {edges.shape[0]} {faces.shape[0]}\n".encode('latin1'))
+    with utils.File(fn, 'wb') as fil:
+        fil.write(f"{coords.shape[0]} {edges.shape[0]} "
+                  f"{faces.shape[0]}\n".encode('latin1'))
         writeData(fil, coords, fmt='%f', sep=' ')
         writeData(fil, edges+1, fmt='%i', sep=' ')
         writeData(fil, faces+1, fmt='%i', sep=' ')
@@ -391,7 +391,7 @@ def writeSTL(fn, x, n=None, binary=False, color=None):
     x = at.checkArray(x, shape=(-1, 4, 3), kind='f')
     pf.verbose(2, f"Writing {x.shape[0]} triangles")
     mode = 'wb' if binary else 'w'
-    with utils.File(fn,mode) as fil:
+    with utils.File(fn, mode) as fil:
         if binary:
             write_stl_bin(fil, x, color)
         else:
@@ -444,7 +444,9 @@ def write_stl_bin(fil, x, color=None):
 
     """
     if color is not None:
-        color = at.checkArray(color, shape=(4,), kind='u', allow='i').astype(np.uint8)
+        color = at.checkArray(color, shape=(4,),
+                              kind='u', allow='i').astype(np.uint8)
+
     def addTriangle(i):
         x[i].tofile(fil)
         fil.write(b'\x00\x00')
@@ -551,7 +553,7 @@ def writeData(fil, data, fmt=None, sep='', end='\n'):
         data.tofile(fil, sep)
     else:
         np.savetxt(fil, data, fmt=fmt, delimiter=sep, newline=end, header='',
-                   footer='', comments='# ') #, encoding=None)
+                   footer='', comments='# ')  # REMOVED encoding=None)
 
 
 def writeIData(fil, data, fmt, ind=1, sep=' ', end='\n'):
@@ -616,8 +618,9 @@ def writeIData(fil, data, fmt, ind=1, sep=' ', end='\n'):
             raise ValueError("Index should have same length as data")
     # We need to write row by row
     for i in range(nrows):
-        fil.write("%d  " % ind[i])
-        np.savetxt(fil, val[i].reshape(1,-1), fmt=fmt, delimiter=sep, newline=end)
+        fil.write(f"{ind[i]:d}  ")
+        np.savetxt(fil, val[i].reshape(1, -1), fmt=fmt,
+                   delimiter=sep, newline=end)
 
 
 

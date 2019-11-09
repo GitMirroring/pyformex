@@ -30,17 +30,19 @@ well known standardized formats.
 """
 
 import re
+
 import numpy as np
 
 import pyformex as pf
-from pyformex import Path
 import pyformex.arraytools as at
+from pyformex import utils
+from pyformex import Path
 from pyformex.connectivity import Connectivity
 from pyformex.coords import Coords
 from pyformex.mesh import Mesh
-from pyformex import utils
 
-__all__ = [ 'readOFF', 'readGTS', 'readSTL' ]
+__all__ = ['readOFF', 'readGTS', 'readSTL']
+
 
 def readOFF(fn):
     """Read a surface mesh from an OFF file.
@@ -89,7 +91,7 @@ def readOFF(fn):
         nodes = np.fromfile(file=fil, dtype=at.Float, count=3 * nnodes, sep=' ')
         # elems have number of vertices + 3 vertex numbers
         elems = np.fromfile(file=fil, dtype=np.int32, count=4 * nelems, sep=' ')
-    pf.verbose(2,f"Got {nnodes} nodes and {nelems} elems")
+    pf.verbose(2, f"Got {nnodes} nodes and {nelems} elems")
     return nodes.reshape((-1, 3)), elems.reshape((-1, 4))[:, 1:]
 
 
@@ -140,10 +142,12 @@ def readGTS(fn):
         header = fil.readline().split()
         ncoords, nedges, nfaces = [int(i) for i in header[:3]]
         if len(header) >= 7 and header[6].endswith('Binary'):
-            raise RuntimeError(
-                "We can not read binary GTS format yet. See https://savannah.nongnu.org/bugs/index.php?38608. Maybe you should recompile the extra/gts commands."
-            )
             sep = ''
+            raise RuntimeError(
+                "We can not read binary GTS format yet. "
+                "See https://savannah.nongnu.org/bugs/index.php?38608. "
+                "Maybe you should recompile the extra/gts commands."
+            )
         else:
             sep = ' '
         coords = np.fromfile(
@@ -159,7 +163,7 @@ def readGTS(fn):
     if coords.shape[0] != ncoords or \
        edges.shape[0] != nedges or \
        faces.shape[0] != nfaces:
-        pf.verbose(1,"Error reading GTS file! Result may be incomplete.")
+        pf.verbose(1, "Error reading GTS file! Result may be incomplete.")
     return coords, edges, faces
 
 
@@ -276,10 +280,10 @@ def read_stl_bin(fil):
 
     ntri = np.fromfile(file=fil, dtype=at.Int, count=1)[0]
     x = np.zeros((ntri, 4, 3), dtype=at.Float)
-    #nbytes = 12*4 + 2
+    # nbytes = 12*4 + 2
     [addTriangle(it) for it in range(ntri)]
-    normals = Coords(x[:,0])
-    coords = Coords(x[:,1:])
+    normals = Coords(x[:, 0])
+    coords = Coords(x[:, 1:])
     if color is not None:
         from pyformex.opengl.colors import GLcolor
         color = GLcolor(color[:3])
@@ -323,7 +327,7 @@ def read_stl_asc(fil):
         vertex: re_vertex,
         endloop: re_endloop,
         endfacet: re_endfacet,
-        }
+    }
 
     # place to store the results
     normals = []
@@ -331,14 +335,14 @@ def read_stl_asc(fil):
 
     def getdata(s):
         """Get 3 floats from a string"""
-        data = [ float(i) for i in s.split() ]
+        data = [float(i) for i in s.split()]
         if len(data) != 3:
             raise ValueError("Expected 3 float values")
         return data
 
     mode = solid
     facets = 0
-    ncoords = 0
+    nverts = 0
     count = 0
     for line in fil:
         count += 1
@@ -352,7 +356,7 @@ def read_stl_asc(fil):
         if mode == vertex:
             try:
                 data = getdata(m.group(1))
-            except:
+            except Exception:
                 raise ValueError(f"Data error in line {count}: \n{line}")
             nverts += 1
             coords.append(data)
@@ -361,7 +365,7 @@ def read_stl_asc(fil):
         elif mode == facet:
             try:
                 data = getdata(m.group(1))
-            except:
+            except Exception:
                 raise ValueError(f"Data error in line {count}: \n{line}")
             normals.append(data)
             mode = outer
@@ -380,7 +384,7 @@ def read_stl_asc(fil):
         else:
             raise ValueError(f"Invalid input on line {count}")
 
-    coords = Coords(coords).reshape(-1,3,3)
+    coords = Coords(coords).reshape(-1, 3, 3)
     normals = Coords(normals)
     return coords, normals
 
@@ -408,10 +412,9 @@ def read_stl_cvt(fn, intermediate=None):
     elif ftype == 'gts':
         return readGTS(ofn)
 
-#
-# TODO: this should unzip compressed input files and zip compressed output
-#
+
 def stlConvert(stlname, outname=None, binary=False, options='-d'):
+    # TODO: this should unzip compressed input files and zip compressed output
     """Convert an .stl file to .off or .gts or binary .stl format.
 
     Parameters
@@ -610,7 +613,7 @@ def readInpFile(filename):
             ]
             print('ELEM TYPES: %s' % [e.eltype for e in elems])
             fem[part['name']] = fe.Model(coords, elems)
-        except:
+        except Exception:
             print("Skipping part %s" % part['name'])
     return fem
 
@@ -644,9 +647,9 @@ def read_gambit_neutral(fn, eltype='tri'):
     return nodes, elems - 1
 
 
-#TODO: deprecate this
 def read_gambit_neutral_hex(fn):
-    return read_gambit_neutral_hex(fn, eltype='hex')
+    # TODO: deprecate this
+    return read_gambit_neutral(fn, eltype='hex')
 
 
 # End
