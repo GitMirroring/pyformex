@@ -392,7 +392,7 @@ def debug(s, level=DEBUG.ALL):
     """Print a debug message"""
     try:  # to make sure that debug() can be used before options are set
         if options.debuglevel & level:
-            pass
+            raise exception
     except Exception:
         print(f"DEBUG({level}): {s}")
 
