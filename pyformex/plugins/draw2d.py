@@ -61,7 +61,7 @@ def toggle_preview(onoff=None):
     if onoff is None:
         try:
             onoff = pf.GUI.menu.item(_menu).item('preview').isChecked()
-        except:
+        except Exception:
             onoff = not _preview
     _preview = onoff
 

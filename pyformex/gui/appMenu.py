@@ -85,7 +85,7 @@ def classify(appdir, pkg, nmax=0):
             app = apps.load(fullname, strict=True)
             if app is None:
                 raise RuntimeError("App '%s' has no run method" % fullname)
-        except:
+        except Exception:
             app = failed
             print("Failed to load app '%s'" % fullname)
 

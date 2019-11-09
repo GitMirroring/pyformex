@@ -168,7 +168,7 @@ def run():
     ## try:
     ##     saved_data = named('ColorScale_data')
     ##     widgets.updateDialogItems(input_data,saved_data)
-    ## except:
+    ## except Exception:
     ##     pass
 
     # Create the modeless dialog widget

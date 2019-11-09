@@ -42,7 +42,7 @@ Distributed under the GNU GPL version 3 or later
 from collections import defaultdict
 try:
     from collections.abc import Mapping
-except:
+except Exception:
     from collections import Mapping
 
 
@@ -255,7 +255,7 @@ class Dict(defaultdict):
         except AttributeError as e:
             try:
                 return self.__getitem__(key)
-            except:
+            except Exception:
                 raise e
 
     def __setattr__(self, key, value=None):
@@ -362,7 +362,7 @@ class CDict(Dict):
                     res = self[k][key]
                     if res:
                         return res
-                except:
+                except Exception:
                     continue
             elif isinstance(self[k], Mapping):
                 # Any other mapping: accept if it has the key itself

@@ -67,7 +67,7 @@ def draw_normals(n, avg=False):
     else:
         try:
             siz = float(siz)
-        except:
+        except Exception:
             siz = 0.05 * C.dsize()
     if avg:
         color = 'orange'
@@ -446,7 +446,7 @@ def fillBorders():
     S = showBorder()
     try:
         B = named('border')
-    except:
+    except Exception:
         return
     if B:
         props = [b.prop[0] for b in B]
@@ -553,7 +553,7 @@ def showStatistics(key=None, domain=True, dist=False, cumdist=False, clip=None, 
             if percentile:
                 try:
                     from scipy.stats.stats import scoreatpercentile
-                except:
+                except Exception:
                     warning("""..
 
 **The **percentile** clipping option is not available.
@@ -617,7 +617,7 @@ def _close_stats_dia():
         try:
             _stat_dia.close()
             # this may fail if fialog closed by window manager
-        except:
+        except Exception:
             pass
         _stat_dia = None
 

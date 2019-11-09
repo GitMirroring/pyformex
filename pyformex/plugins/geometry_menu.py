@@ -322,7 +322,7 @@ def writeGeometry(obj, filename, ftype=None, compr=False, **kargs):
             if not isinstance(mesh, Mesh):
                 try:
                     mesh = mesh.toMesh()
-                except:
+                except Exception:
                     error("Object is not a Mesh and can not be converted to a Mesh.")
                     continue
             if ftype in utils.fileTypes('obj', compr=compr):
@@ -401,15 +401,15 @@ def setAttributes():
         F = FL[0]
         try:
             color = F.color
-        except:
+        except Exception:
             color = 'black'
         try:
             alpha = F.alpha
-        except:
+        except Exception:
             alpha = 0.7
         try:
             visible = F.visible
-        except:
+        except Exception:
             visible = True
         res = askItems([
             _I('caption', name),
@@ -430,7 +430,7 @@ def printDataSize():
         S = named(s)
         try:
             size = S.info()
-        except:
+        except Exception:
             size = 'no info available'
         print("* %s (%s): %s" % (s, S.__class__.__name__, size))
 
@@ -822,7 +822,7 @@ def rotatePrincipal():
     """Rotate the selection according to the last shown principal axes."""
     try:
         data = named('_principal_data_')
-    except:
+    except Exception:
         data = showPrincipal()
     FL = selection.check()
     if FL:
@@ -838,7 +838,7 @@ def transformPrincipal():
     """
     try:
         data = named('_principal_data_')
-    except:
+    except Exception:
         data = showPrincipal()
     FL = selection.check()
     if FL:

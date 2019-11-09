@@ -49,7 +49,7 @@ def saneFloat(value):
     """
     try:
         value = float(value)
-    except:
+    except Exception:
         value = None
     return value
 
@@ -66,7 +66,7 @@ def saneLineStipple(stipple):
     """
     try:
         stipple = [int(i) for i in stipple]
-    except:
+    except Exception:
         stipple = None
     return stipple
 
@@ -115,7 +115,7 @@ def saneColor(color=None):
         if c.dtype.kind == 'i':
             # We have a color index
             return c
-    except:
+    except Exception:
         pass
 
     # not a color index: it must be colors
@@ -135,7 +135,7 @@ def saneColor(color=None):
         if color.dtype.kind == 'f' and color.shape[-1] == 3 or color.shape[-1] == 4:
             # Looks like we have a sane color array
             return color.astype(np.float32)
-    except:
+    except Exception:
         pass
 
     return None

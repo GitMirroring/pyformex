@@ -41,7 +41,7 @@ def setTriade():
     try:
         pos = pf.canvas.triade.pos
         size = pf.canvas.triade.size
-    except:
+    except Exception:
         pos = 'lb'
         size = 50
     res = draw.askItems([

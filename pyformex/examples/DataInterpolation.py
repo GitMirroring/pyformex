@@ -58,7 +58,7 @@ def run():
     from pyformex.plugins import calpy_itf
     try:
         Q = calpy_itf.QuadInterpolator
-    except:
+    except Exception:
         print("NO CALPY: I'm out of here!")
         return
 

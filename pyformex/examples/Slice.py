@@ -74,7 +74,7 @@ def run():
 
     try:
         P, n, t = askSlices(S.bbox())
-    except:
+    except Exception:
         return
 
     a = t/len(P)

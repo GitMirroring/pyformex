@@ -88,7 +88,7 @@ def getData(*args):
         if len(res) == 1:
             res = res[0]
         return res
-    except:
+    except Exception:
         print(args)
         error("I could not find all the data")
         raise
@@ -298,7 +298,7 @@ def sliceIt():
     try:
         hl = named('control_lines')
         cl = named('center_lines')
-    except:
+    except Exception:
         centerlines()
         hl = named('control_lines')
         cl = named('center_lines')
@@ -574,7 +574,7 @@ def seedLongitudinalSplines():
 
     try:
         seeds = named('sat')
-    except:
+    except Exception:
         warning("You need to set the longitudinal seeds first")
         return
 
@@ -606,7 +606,7 @@ def meshBranch(HC, OC, nlong, ncirc, ntr, nbl):
 def getMeshingParameters():
     try:
         res = named('mesh_block_params')
-    except:
+    except Exception:
         res = {
             'n_longit': 2,
             'n_circum': 3,
@@ -720,7 +720,7 @@ def divideControlLines():
     try:
         slice_data = named(_slice_data_name)
         print("1", slice_data)
-    except:
+    except Exception:
         slice_data = _slice_data
         print("2", slice_data)
     npcent = slice_data['nslice']
@@ -774,7 +774,7 @@ def centerlines():
     S, cp = getData('surface', 'central_point')
     try:
         hl = named('control_lines')
-    except:
+    except Exception:
         divideControlLines()
         hl = named('control_lines')
 
@@ -797,7 +797,7 @@ def inputDrawOptions():
     """Input the drawing options"""
     try:
         _draw_options.update(named(_draw_options_name))
-    except:
+    except Exception:
         pass
     res = askItems(list(_draw_options.items()))
     if res:
@@ -813,7 +813,7 @@ def inputSlicingParameters():
     """Input the slicing parameters"""
     try:
         _slice_data.update(named(_slice_data_name))
-    except:
+    except Exception:
         pass
     res = askItems(list(_slice_data.items()))
     if res:

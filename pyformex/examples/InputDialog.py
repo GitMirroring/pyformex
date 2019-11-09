@@ -150,7 +150,7 @@ def run():
     try:
         saved_data = named('InputDialog_data')
         widgets.updateDialogItems(input_data, save_data)
-    except:
+    except Exception:
         pass
 
     # Create the modeless dialog widget

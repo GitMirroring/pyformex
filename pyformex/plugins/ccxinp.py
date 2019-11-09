@@ -109,7 +109,7 @@ def abq_eltype(eltype):
         d = m.groupdict()
         try:
             nplex = int(d['nplex'])
-        except:
+        except Exception:
             if 'degree' in d:
                 degree = int(m.group('degree'))
                 if degree == 2:
@@ -130,7 +130,7 @@ def abq_eltype(eltype):
             d['ndim'] = '2'
         try:
             ndim = int(d['ndim'][0])
-        except:
+        except Exception:
             ndim = 3
         d['ndim'] = ndim
         if 'mod' not in d or d['mod'] is None:
@@ -256,7 +256,7 @@ def do_SYSTEM(opts, data):
     A = [float(v) for v in s[:3]]
     try:
         B = [float(v) for v in s[3:]]
-    except:
+    except Exception:
         B, C = None, None
     if len(data) > 1:
         C = [float(v) for v in data[1].split('')]

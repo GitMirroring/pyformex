@@ -71,7 +71,7 @@ def run():
     from pyformex import utils
     #try:
     #utils.Module.require('vtk')
-    #except:
+    #except Exception:
     #    return
     if not checkWorkdir():
         tmpdir = utils.TempDir()

@@ -488,7 +488,7 @@ class CanvasSettings(Dict):
                 else:
                     raise
                 ok[k] = v
-            except:
+            except Exception:
                 if strict:
                     raise ValueError("Invalid key/value for CanvasSettings: %s = %s" % (k, v))
         return ok
@@ -556,7 +556,7 @@ def print_lighting(s):
     try:
         settings = pf.GUI.viewports.current.settings
         print("%s: LIGTHING %s (%s)" %(s, settings.lighting, id(settings)))
-    except:
+    except Exception:
         print("No settings yet")
 
 
@@ -757,7 +757,7 @@ class Canvas(object):
         try:
             func = getattr(self, 'do_'+attr)
             func(state, oldstate)
-        except:
+        except Exception:
             pass
 
 
@@ -850,7 +850,7 @@ class Canvas(object):
             from pyformex.plugins.imagearray import qimage2numpy
             try:
                 image = qimage2numpy(self.settings.bgimage, indexed=False)
-            except:
+            except Exception:
                 pass
         actor = Actor(F, name='background', rendermode='smooth',
                       color=[self.settings.bgcolor], texture=image,
@@ -1282,7 +1282,7 @@ class Canvas(object):
                     axes = axes + ((1., 0., 0.),)
                     #print("canvas4: %s (%s)" % (angles, axes))
                 self.camera.setAngles(angles, axes)
-            except:
+            except Exception:
                 raise ValueError("Invalid view angles specified: %s %s" % (angles, orient))
 
         # set camera distance and clipping planes

@@ -108,7 +108,7 @@ def GLcolor(color):
          isinstance(col, QtCore.Qt.GlobalColor)):
         try:
             col = QtGui.QColor(col)
-        except:
+        except Exception:
             pass
 
     # QColor: convert to (r,g,b) tuple (0..255)
@@ -125,7 +125,7 @@ def GLcolor(color):
             col = [float(c) for c in col]
             # SUCCESS !
             return tuple(col)
-    except:
+    except Exception:
         pass
 
     # A single float value in the range 0..1 is converted to a grey value
@@ -133,7 +133,7 @@ def GLcolor(color):
         col = float(col)
         if col >= 0.0 and col <= 1.0:
             return grey(col)
-    except:
+    except Exception:
         pass
 
     # No success: raise an error
@@ -188,7 +188,7 @@ def GLcolorA(color):
          isinstance(col, QtCore.Qt.GlobalColor)):
         try:
             col = QtGui.QColor(col)
-        except:
+        except Exception:
             pass
 
     # QColor: convert to (r,g,b) tuple (0..255)
@@ -211,14 +211,14 @@ def GLcolorA(color):
                 cola /= 255.
             return cola
 
-    except:
+    except Exception:
         pass
 
     if isinstance(col, (list, tuple)):
         try:
             col = GLcolorA([GLcolorA(ci) for ci in col])
             return col
-        except:
+        except Exception:
             pass
 
     # No success: raise an error

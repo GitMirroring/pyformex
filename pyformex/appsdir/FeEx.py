@@ -486,7 +486,7 @@ def loadcaseFromTag(p):
     """
     try:
         return int(p.tag.split('-')[1])
-    except:
+    except Exception:
         return 1
 
 

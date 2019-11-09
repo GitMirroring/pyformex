@@ -230,7 +230,7 @@ class Isopar(object):
         if not isinstance(X, Coords):
             try:
                 X = Coords(X)
-            except:
+            except Exception:
                 raise ValueError("Expected a Coords object as argument")
 
         poly = Isopar.isodata[self.eltype]

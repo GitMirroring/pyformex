@@ -426,7 +426,7 @@ if __name__ == '__main__':
     mat.append({'name': 'concrete'})
     try:
         mat.append({'junk': 'concrete'})
-    except:
+    except Exception:
         print("Could not append record without 'name' field")
     print(mat)
     mat.key_error_handler = ignore_error

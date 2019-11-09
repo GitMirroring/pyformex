@@ -62,7 +62,7 @@ def select_geom(geom, nplex, eltype):
     """Construct the geometry"""
     try:
         nplex = int(eltype[-1])
-    except:
+    except Exception:
         if not nplex in Points.keys():
             nplex = max([i for i in plexitude if i in Points.keys()])
         eltype = None

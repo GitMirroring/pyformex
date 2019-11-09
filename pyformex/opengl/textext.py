@@ -105,7 +105,7 @@ class FontTexture(Texture):
         face = ft.Face(str(filename))
         try:
             face.set_char_size(int(size*64))
-        except:
+        except Exception:
             raise RuntimeError("Can not load font '%s' at size %s" % (filename, size))
         if not face.is_fixed_width:
             raise RuntimeError("Font is not monospace")

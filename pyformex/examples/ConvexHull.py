@@ -57,7 +57,7 @@ def run():
 
     try:
         ch = X.convexHull(return_mesh=True)
-    except:
+    except Exception:
         return
     draw(ch, color=yellow)
 

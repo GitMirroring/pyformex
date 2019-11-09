@@ -82,7 +82,7 @@ def run():
     try:
         # tetgen may not be available
         Bol = BolSurface.tetgen(quality=True).setProp(pbol)
-    except:
+    except Exception:
         return
     draw(Bol)
     view('xz')

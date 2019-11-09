@@ -130,7 +130,7 @@ def pickParts(filter=None):
         export({'_last_selection_': selection})
         print("Selected entities: %s" % selection)
         return selection
-    except:
+    except Exception:
         return None
 
 
@@ -257,7 +257,7 @@ def editParts():
         p = parts[i]
         try:
             newp = globals()['edit'+type(p).__name__](p)
-        except:
+        except Exception:
             newp = None
         if newp:
             print("Replacing part %s" % p.prop)

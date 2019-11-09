@@ -115,7 +115,6 @@ The 'pyformex --remove' command should be executed from outside the source.
     # Remove the installation
     import glob
     prefixdir = pyformexdir.commonpath('/usr/local')
-    #print(pyformexdir, prefixdir)
     bindir = prefixdir / 'bin'
     egginfo = pyformexdir.with_name(
         "pyformex-%s.egg-info" % (pf.__version__.replace('-', '_'))
@@ -134,7 +133,6 @@ The 'pyformex --remove' command should be executed from outside the source.
     scripts += [bindir / g for g in gtsexe]
     scripts = [p for p in scripts if p.exists()]
     datadir = prefixdir / 'share'
-    #print("datadir = %s" % datadir)
     data = [
         datadir / 'man/man1' / f for f in [
             'pyformex.1', 'pyformex-dxfparser.1', 'pyformex-postabq.1',
@@ -151,7 +149,6 @@ The 'pyformex --remove' command should be executed from outside the source.
     ]
     data = [p for p in data if p.exists()]
     other_files = scripts + data
-    #print(other_files)
 
     do_other = 'REMOVE'
 
@@ -189,7 +186,7 @@ unless you re-install it.
                     print("Removing %s" % f)
                     try:
                         Path(f).unlink()
-                    except:
+                    except Exception:
                         print("Could not remove %s" % f)
                 else:
                     print("No such file: %s" % f)
@@ -255,7 +252,7 @@ def run_pytest(modules):
     """
     try:
         import pytest
-    except:
+    except Exception:
         print("Can not import pytest")
         pass
     testpath = pf.cfg['testdir']
@@ -294,7 +291,7 @@ def run_doctest(modules):
     This implements the `pyformex --doctest` functionality.
     """
     import numpy
-    if utils.Module.check('numpy', '< 1.14'):
+    if software.Module.check('numpy', '< 1.14'):
         # does not have the legacy argument
         numpy.set_printoptions(precision=2, suppress=True)
     else:
@@ -312,9 +309,7 @@ def run_doctest(modules):
             todo.extend(utils.moduleList(mod.replace('.', '')))
         else:
             todo.append(mod)
-        #print("\nList is now")
-        #print(todo)
-    for m in [ 'pyformexrc', ]:
+    for m in ['pyformexrc']:
         if m in todo:
             todo.remove(m)
     pf.debug(f"Final list of modules to test: {todo}", pf.DEBUG.DOCTEST)
@@ -347,16 +342,14 @@ def doctest_module(module):
     # even if a dotted path is specified
     if not module.startswith('pyformex'):
         module = 'pyformex.' + module
-    # print(module)
     mod = importlib.import_module(module)
-    # print(mod)
 
     pf.options.verbose = 0
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         pf.debug(f"Running doctests on {mod}", pf.DEBUG.DOCTEST)
-        return doctest.testmod(mod, optionflags=doctest.NORMALIZE_WHITESPACE |
-                               doctest.ELLIPSIS)
+        return doctest.testmod(
+            mod, optionflags=doctest.NORMALIZE_WHITESPACE | doctest.ELLIPSIS)
 
 
 def migrateUserConfig():
@@ -389,7 +382,7 @@ def apply_config_changes(cfg):
         t = "render/light%s" % i
         try:
             cfg[t] = dict(cfg[t])
-        except:
+        except Exception:
             pass
 
     for d in ['scriptdirs', 'appdirs']:
@@ -457,11 +450,12 @@ def savePreferences():
         return
 
     # Create the user conf dir
-    #try:
+    # try:
     pf.preffile.parent.mkdir(parents=True, exist_ok=True)
-    #except:
-    #    print("The path where your user preferences should be stored can not be created!\nPreferences are not saved!")
-    #    return
+    # except Exception:
+    # print("The path where your user preferences should be stored can"
+    #       "not be created!\nPreferences are not saved!")
+    # return
 
     #     print("""
     # ############################
@@ -484,7 +478,7 @@ def savePreferences():
         pf.debug("Saving preferences to file %s" % pf.preffile, pf.DEBUG.CONFIG)
         pf.prefcfg.write(pf.preffile)
         res = "Saved"
-    except:
+    except Exception:
         res = "Could not save"
         raise
     pf.debug("%s preferences to file %s" % (res, pf.preffile), pf.DEBUG.CONFIG)
@@ -499,7 +493,7 @@ def filterWarnings():
     try:
         for w in pf.cfg['warnings/filters']:
             utils.filterWarning(*w)
-    except:
+    except Exception:
         pf.debug(
             "Error while processing warning filters: %s" %
             pf.cfg['warnings/filters'], pf.DEBUG.WARNING
@@ -533,11 +527,11 @@ pyFormex Warning
         return message
 
     import warnings
-    #if pf.cfg['warnings/deprec']:
+    # if pf.cfg['warnings/deprec']:
     # activate DeprecationWarning (since 2.7 default is ignore)
-    #warnings.simplefilter('default', DeprecationWarning)
-    #TODO: DeprecationWarning should be replaced with FutureWarning
-    #pass
+    # warnings.simplefilter('default', DeprecationWarning)
+    # TODO: DeprecationWarning should be replaced with FutureWarning
+    # pass
 
     if pf.cfg['warnings/nice']:
         warnings.formatwarning = _format_warning

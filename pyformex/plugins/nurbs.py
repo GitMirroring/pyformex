@@ -338,7 +338,7 @@ class KnotVector(object):
         try:
             i = self.index(u)
             return self.mul[i]
-        except:
+        except Exception:
             return 0
 
 
@@ -688,7 +688,7 @@ class NurbsCurve(Geometry4):
             if np.isnan(pts).any():
                 print("We got a NaN")
                 raise RuntimeError
-        except:
+        except Exception:
             raise RuntimeError("Some error occurred during the evaluation of the Nurbs curve")
 
         if pts.shape[-1] == 4:
@@ -733,7 +733,7 @@ class NurbsCurve(Geometry4):
                 print("We got a NaN")
                 print(pts)
                 raise RuntimeError
-        except:
+        except Exception:
             raise RuntimeError("Some error occurred during the evaluation of the Nurbs curve")
 
         if pts.shape[-1] == 4:
@@ -1376,7 +1376,7 @@ class NurbsSurface(Geometry4):
             if np.isnan(pts).any():
                 print("We got a NaN")
                 raise RuntimeError
-        except:
+        except Exception:
             raise RuntimeError("Some error occurred during the evaluation of the Nurbs surface.\nPerhaps you are not using the compiled library?")
 
         if pts.shape[-1] == 4:
@@ -1417,7 +1417,7 @@ class NurbsSurface(Geometry4):
             if np.isnan(pts).any():
                 print("We got a NaN")
                 raise RuntimeError
-        except:
+        except Exception:
             raise RuntimeError("Some error occurred during the evaluation of the Nurbs surface")
 
         if pts.shape[-1] == 4:

@@ -131,7 +131,7 @@ def run():
     try:
         ratioYX = float(hpic)/wpic
         mH = mH.scale(ratioYX, 1)  # Keep original aspect ratio
-    except:
+    except Exception:
         pass
 
     mH0 = mH.scale(scale).translate(trl)

@@ -315,7 +315,7 @@ class CoordSystem(object):
             cdata = asarray(cdata).flatten()
             if len(cdata) != 6:
                 raise
-        except:
+        except Exception:
             raise ValueError("Invalid initialization data for CoordSystem")
         self.sys = csys
         self.data = cdata
@@ -365,7 +365,7 @@ def checkIdValue(values):
         l = [len(v) for v in values]
         if min(l) == 2 and max(l) == 2:
             return [(int(i), float(v)) for i, v in values]
-    except:
+    except Exception:
         raise ValueError("Expected a list of (int,float) tuples")
 
 
@@ -393,7 +393,7 @@ def checkArrayOrIdValue(values):
         v = checkArray(values, (6,), 'f', 'i', ndim=1)
         w = where(v != 0.0)[0]
         values = [(i, v[i]) for i in w]
-    except:
+    except Exception:
         values = checkIdValue(values)
     return values
 
@@ -422,7 +422,7 @@ def checkArrayOrIdValueOrEmpty(values):
     try:
         if len(values) == 0:
             return []
-    except:
+    except Exception:
         pass
     return checkArrayOrIdValue(values)
 
@@ -437,7 +437,7 @@ def checkString(a, valid):
         a = a.upper()
         if a in valid:
             return a
-    except:
+    except Exception:
         print("Expected one of %s, got: %s" % (valid, a))
     raise ValueError
 
@@ -727,7 +727,7 @@ class PropertyDB(Dict):
             if ampl is not None:
                 d['ampl'] = ampl
             return self.Prop(kind='n', prop=prop, tag=tag, set=set, name=name, **d)
-        except:
+        except Exception:
             print("tag=%s,set=%s,name=%s,cload=%s,bound=%s,displ=%s,csys=%s" % (tag, set, name, cload, bound, displ, csys))
             raise ValueError("Invalid Node Property")
 
@@ -769,7 +769,7 @@ class PropertyDB(Dict):
 
 
             return self.Prop(kind='e', prop=prop, tag=tag, set=set, name=name, **d)
-        except:
+        except Exception:
             raise ValueError("Invalid Elem Property\n  tag=%s,set=%s,name=%s,eltype=%s,section=%s,dload=%s,eload=%s" % (tag, set, name, eltype, section, dload, eload))
 
 

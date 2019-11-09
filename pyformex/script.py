@@ -41,7 +41,7 @@ import shutil
 #try:
 #    from pympler import tracker
 #    _memtracker = tracker.SummaryTracker()
-#except:
+#except Exception:
 #    _memtracker = None
 
 ################ pyFormex modules
@@ -285,7 +285,7 @@ def autoExport(g):
             elif isinstance(a, type):
                 try:
                     an.extend(listAll(clas=a, dic=g))
-                except:
+                except Exception:
                     pass
         if an:
             an = sorted(list(set(an)))
@@ -386,7 +386,7 @@ def playScript(scr, name=None, filename=None, argv=[], encoding=None):
             atExit = g['atExit']
             try:
                 atExit()
-            except:
+            except Exception:
                 pf.debug('Error while calling script exit function', pf.DEBUG.SCRIPT)
 
         if pf.cfg['autoglobals']:
@@ -622,7 +622,7 @@ def runApp(appname, argv=[], refresh=False, lock=True, check=True):
         except SystemExit:
             print ("EXIT FROM APP")
             pass
-        except:
+        except Exception:
             raise
     finally:
         if hasattr(app, 'atExit'):
@@ -800,7 +800,7 @@ def chdir(path, create=False):
     try:
         os.chdir(str(path))
         setPrefs({'workdir': path}, save=True)
-    except:
+    except Exception:
         pass
     pwdir()
     if pf.GUI:

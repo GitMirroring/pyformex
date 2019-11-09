@@ -790,7 +790,7 @@ class Camera(object):
 
         try:
             self.projection_callback(self)
-        except:
+        except Exception:
             pass
         self.lensChanged = False
 
@@ -954,7 +954,7 @@ class Camera(object):
 
         try:
             self.modelview_callback(self)
-        except:
+        except Exception:
             pass
         self.viewChanged = False
 
@@ -1153,7 +1153,7 @@ class Camera(object):
         config = Config()
         try:
             config.read(filename)
-        except:
+        except Exception:
             raise ValueError("Invalid Camera save file: %s" % filename)
         self.loadConfig(config)
 

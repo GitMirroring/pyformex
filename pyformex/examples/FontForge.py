@@ -194,7 +194,7 @@ try:
                 try:
                     #from voronoi import voronoi
                     surface = delaunay(border.coords)
-                except:
+                except Exception:
                     #print(sys.path)
                     warning("DELAUNAY fill is not available")
                     surface = []
@@ -261,7 +261,7 @@ try:
             )
         try:
             data.update(pf.PF['_FontForge_data_'])
-        except:
+        except Exception:
             pass
         print("Number of available fonts: %s" % len(fonts))
         if not data['fontname']:
@@ -295,7 +295,7 @@ If you want to run this example, first make sure
 that you have fontforge and the proper Python
 bindings, and then try again.""")
 
-except:
+except Exception:
     raise
 
 

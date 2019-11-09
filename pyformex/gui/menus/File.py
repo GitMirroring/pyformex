@@ -98,7 +98,7 @@ def readProjectFile(fn):
         try:
             proj = project.Project(fn, access='wr')
             return proj
-        except:
+        except Exception:
             pass
 
     pf.warning("The project file '%s' could not be loaded" % fn)

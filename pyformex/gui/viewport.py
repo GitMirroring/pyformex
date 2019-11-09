@@ -101,13 +101,13 @@ _modifiername = ['NONE', 'SHIFT', 'CTRL', 'ALT', 'META']
 def modifierFlag(mod):
     try:
         return _modifiers[_modifiername.index(mod)]
-    except:
+    except Exception:
         return NONE
 
 def modifierName(mod):
     try:
         return _modifiername[_modifiers.index(mod)]
-    except:
+    except Exception:
         return 'UNKNOWN'
 
 # mouse modifiers used during picking actions
@@ -144,7 +144,7 @@ def setOpenGLFormat():
         try:
             major, minor = [int(o) for o in pf.options.opengl.split('.')]
             fmt.setVersion(major, minor)
-        except:
+        except Exception:
             pass
 
     if pf.options.multisample:
@@ -325,7 +325,7 @@ class CanvasMouseHandler(object):
         pf.debug("MOUSE SAVED %s" % self.mousefncsaved[mod][button], pf.DEBUG.MOUSE)
         try:
             func = self.mousefncsaved[mod][button].pop()
-        except:
+        except Exception:
             pf.debug("AAAAAHHH, COULD NOT POP", pf.DEBUG.MOUSE)
             func = None
         self.mousefnc[mod][button] = func
@@ -683,7 +683,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         pf.debug("resetMouse %s %s" % (button, mod), pf.DEBUG.MOUSE)
         try:
             func = self.mousefncsaved[mod][button].pop()
-        except:
+        except Exception:
             func = None
         self.mousefnc[mod][button] = func
         if button == LEFT and mod == NONE:
@@ -719,7 +719,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         self.resetMouse(LEFT)
         try:
             self.rectangle_func(*self.rectangle)
-        except:
+        except Exception:
             pass
         self.update()
         self.selection_timer = None
@@ -1651,7 +1651,7 @@ class MultiCanvas(QtWidgets.QGridLayout):
         if settings is None:
             try:
                 settings = self.current.settings
-            except:
+            except Exception:
                 settings = {}
         pf.debug("Create new viewport with settings:\n%s"%settings, pf.DEBUG.CANVAS)
         ##
@@ -1882,7 +1882,7 @@ Viewport %s;  Current:%s;  Settings:
         """Load the canvas settings from file"""
         try:
             C = Config(filename)
-        except:
+        except Exception:
             raise ValueError("Invalid Camera save file: %s" % filename)
         self.loadConfig(C)
 

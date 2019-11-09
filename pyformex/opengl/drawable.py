@@ -539,7 +539,7 @@ class BaseActor(Attributes):
             if not isinstance(texture, Texture):
                 try:
                     texture = Texture(texture)
-                except:
+                except Exception:
                     texture = None
         self.texture = texture
 
@@ -667,7 +667,7 @@ class Actor(BaseActor):
     def bbox(self):
         try:
             return self.object.bbox()
-        except:
+        except Exception:
             print("No bbox because no _coords for object of type %s" % type(self.object))
             return np.zeros(6).reshape(2, 3)
 
@@ -1048,12 +1048,12 @@ class Actor(BaseActor):
         """Set the Actors alpha value."""
         try:
             self.alpha = self.bkalpha = float(alpha)
-        except:
+        except Exception:
             del self.alpha
             del self.bkalpha
         try:
             self.bkalpha = float(bkalpha)
-        except:
+        except Exception:
             pass
         if self.opak is None:
             self.opak = (self.alpha == 1.0) and (self.bkalpha == 1.0)
@@ -1066,7 +1066,7 @@ class Actor(BaseActor):
             if not isinstance(texture, Texture):
                 try:
                     texture = Texture(texture)
-                except:
+                except Exception:
                     print("Error while creating Texture from %s" % type(texture))
                     raise
                     texture = None

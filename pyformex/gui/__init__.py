@@ -149,7 +149,7 @@ def loadX11Colors(filename):
             name = ''.join(s[3:]).lower()
             try:
                 x11colors[name] = tuple(int(i) for i in s[:3])
-            except:
+            except Exception:
                 pass
 
     return x11colors

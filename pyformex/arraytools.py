@@ -225,7 +225,7 @@ def checkFloat(value, min=None, max=None):
         if max is not None and a > max:
             raise ValueError
         return a
-    except:
+    except Exception:
         raise ValueError("Expected a float in the range(%s, %s), got: %s" % (min, max, value))
 
 

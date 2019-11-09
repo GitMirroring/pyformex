@@ -29,16 +29,22 @@ defines a few essential functions.
 It is the very first thing that is loaded when starting pyFormex.
 """
 
-import os, sys
-import time, datetime
+import os
+import sys
+import time
+import datetime
 import logging
+import logging.config
 
 __prog__ = "pyformex"
 __version__ = "1.1.99-r1"
 __revision__ = __version__
+__branch__ = "master"
 Copyright = 'Copyright (C) 2004-2019 Benedict Verhegghe'
 Url = 'http://pyformex.org'
-Description = "pyFormex is a tool for generating, manipulating and transforming large geometrical models of 3D structures by sequences of mathematical transformations."
+Description = ("pyFormex is a tool for generating, manipulating and "
+               "transforming large geometrical models of 3D structures "
+               "by sequences of mathematical transformations.")
 
 
 def Version():
@@ -144,7 +150,6 @@ if os.path.exists(os.path.join(parentdir, '.git')):
     installtype = 'G'
 
 ########## start the logger ####################
-import logging.config
 LOGGING = {
     'version': 1,
     'disable_existing_loggers': False,
@@ -156,7 +161,7 @@ LOGGING = {
             'format': "%(asctime)s %(message)s",
         },
         'detail': {
-            'format': "%(asctime)s::%(levelname)s::%(name)s::" \
+            'format': "%(asctime)s::%(levelname)s::%(name)s::"
             "%(filename)s::%(lineno)d::%(message)s",
         },
     },
@@ -209,11 +214,9 @@ if installtype in 'SG':
             suffix = importlib.machinery.EXTENSION_SUFFIXES[0]
             cmd = "%s --keep_modules '*%s'" % (source_clean, suffix)
             run_cmd(cmd)
-        except:
-            print(
-                "Error while executing %s, ignore error and continue" %
-                source_clean
-            )
+        except Exception:
+            print(f"Error while executing {source_clean}\n"
+                  "Ignore error and continue")
 
     # Running from source tree: make sure the compiled libraries are up-to-date
     libdir = os.path.join(pyformexdir, 'lib')
@@ -265,10 +268,11 @@ You should probably exit pyFormex, fix the problem first and then restart pyForm
             print("Could not set revision")
 
     def set_branch():
+        global __branch__
         cmd = 'cd %s && git symbolic-ref -q HEAD' % pyformexdir
         sta, out, err = run_cmd(cmd)
         if sta == 0:
-            branch = out.split('\n')[0].split('/')[-1]
+            __branch__ = out.split('\n')[0].split('/')[-1]
         else:
             print("Could not set branch name")
 
@@ -286,7 +290,6 @@ interactive = False
 app = None  # the Qapplication
 GUI = None  # the GUI QMainWindow
 canvas = None  # the OpenGL Drawing widget controlled by the running script
-#board = None      # the message board
 console = None  # alternate Python console
 
 # initialize some global variables used for communication between modules
@@ -349,17 +352,16 @@ class DebugLevels(object):
     """
     ALL = -1
     NONE = 0
-    INFO, WARNING, OPTION, CONFIG, DETECT, MEM, SCRIPT, GUI, MENU, DRAW, \
-          CANVAS, OPENGL, LIB, MOUSE, APPS, IMAGE, MISC, ABQ, WIDGET, \
-          PROJECT, WEBGL, MULTI, LEGACY, PLUGIN, UNICODE, FONT, \
-          PGF, VTK, DOCTEST = \
-          [2 ** i for i in range(29)]
+    (INFO, WARNING, OPTION, CONFIG, DETECT, MEM, SCRIPT, GUI, MENU, DRAW,
+     CANVAS, OPENGL, LIB, MOUSE, APPS, IMAGE, MISC, ABQ, WIDGET, PROJECT,
+     WEBGL, MULTI, LEGACY, PLUGIN, UNICODE, FONT, PGF, VTK, DOCTEST,
+     ) = [2 ** i for i in range(29)]
 
 
 try:
     # Python2 stores the local variable 'i'
     delattr(DebugLevels, 'i')
-except:
+except Exception:
     # Python3 seems not to store it
     pass
 
@@ -376,7 +378,7 @@ def debugLevel(sl):
     for l in sl:
         try:
             lev |= getattr(DEBUG, l.upper())
-        except:
+        except Exception:
             pass
     return lev
 
@@ -390,9 +392,8 @@ def debug(s, level=DEBUG.ALL):
     """Print a debug message"""
     try:  # to make sure that debug() can be used before options are set
         if options.debuglevel & level:
-            raise
-        pass
-    except:
+            pass
+    except Exception:
         print(f"DEBUG({level}): {s}")
 
 
@@ -422,22 +423,19 @@ if len(sys.argv) > 1 and sys.argv[1].endswith('pyformex'):
         sys.exit(1)
 
 if options.pathlib:
-    #print("Importing Path from Python3.pathlib")
     from pathlib import Path
 else:
-    #print("Importing Path from pyformex.path")
     from pyformex.path import Path
 
 # Placeholder for excutable, if pyformex: filled in by startup.py
 executable = Path(sys.executable)
-#print(executable)
 
 ############################################################################
 ###  Load default configuration
 ### (pyFormex does not work if not loaded)
 ##########################################
 
-from pyformex.config import Config
+from pyformex.config import Config  # noqa: E402
 
 # Create a config instance
 cfg = Config()

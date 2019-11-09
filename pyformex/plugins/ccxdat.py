@@ -139,7 +139,7 @@ def addFeResult(DB, step, time, result):
             stress = computeAveragedNodalStresses(mesh, stress, gprule)
             DB.datasize['S'] = result['stres'].shape[1]
             DB.R['S'] = stress
-        except:
+        except Exception:
             print("Error importing stresses")
     return DB
 

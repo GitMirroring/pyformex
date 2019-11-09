@@ -214,10 +214,10 @@ class Matrix4(np.matrix):
 
         try:
             rot = at.checkArray(angle, (4, 4), 'f')[:3, :3]
-        except:
+        except Exception:
             try:
                 rot = at.checkArray(angle, (3, 3), 'f')
-            except:
+            except Exception:
                 angle = at.checkFloat(angle)
                 rot = np.matrix(at.rotationMatrix(angle, axis))
         self.rot = rot*self.rot
@@ -287,7 +287,7 @@ class Matrix4(np.matrix):
         try:
             x = at.checkArray(x, (3,), 'f')
             return np.dot(x, self[:3, :3]) + self[3, :3]
-        except:
+        except Exception:
             x = at.checkArray(x, (4,), 'f')
             return np.dot(x, self)
 

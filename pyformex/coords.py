@@ -3276,7 +3276,7 @@ class Coords(np.ndarray):
             raise ValueError("Invalid value for 'missing'")
         # try:
         #     missing = float(missing)
-        # except:
+        # except Exception:
         #     if isinstance(missing, str) and len(missing) > 0:
         #         if missing[0] not in '+-':
         #             missing = '+' + missing

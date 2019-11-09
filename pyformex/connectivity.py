@@ -144,7 +144,7 @@ class Connectivity(np.ndarray):
         if eltype is None:
             try:
                 eltype = data.eltype
-            except:
+            except Exception:
                 eltype = None
 
         # Turn the data into an array, and copy if requested
@@ -211,13 +211,13 @@ class Connectivity(np.ndarray):
             nd_state, own_state = state
             np.ndarray.__setstate__(self, nd_state)
             self.eltype, self.inv = own_state
-        except:
+        except Exception:
             try:
                 # try to read legacy pickle format, which did not save
                 # the element type (rev < 2360)
                 np.ndarray.__setstate__(self, state)
                 print("WARNING: Connectivity was restored without element type!")
-            except:
+            except Exception:
                 print("I could not unpickle the Connectivity,"
                       " neither in old nor new format")
                 raise
@@ -315,6 +315,7 @@ class Connectivity(np.ndarray):
 
 
     ############### Detecting degenerates and duplicates ##############
+
 
     def testDegenerate(self):
         """Flag the degenerate elements (rows).
@@ -582,12 +583,13 @@ class Connectivity(np.ndarray):
         elif order == 'reverse':
             order = np.arange(self.nelems()-1, -1, -1)
         elif order == 'random':
-            order = random.permutation(self.nelems())
+            order = np.random.permutation(self.nelems())
         else:
             order = np.asarray(order)
-            if not (order.dtype.kind == 'i' and
-                    (np.sort(order) == np.arange(order.size)).all()):
-                raise ValueError("order should be a permutation of range(%s)" % self.nelems())
+            if not (order.dtype.kind == 'i'
+                    and (np.sort(order) == np.arange(order.size)).all()):
+                raise ValueError(
+                    f"order should be a permutation of range({self.nelems()})")
         return order
 
 
@@ -956,10 +958,10 @@ class Connectivity(np.ndarray):
 
     ### frontal methods ###
 
-    # TODO: This is still much slower that Adjacency.frontwalk
-    #   Maybe we should just remove this (or else implement in C)
 
     def frontGenerator(self, startat=0, frontinc=1, partinc=1):
+        # TODO: This is still much slower that Adjacency.frontwalk
+        #   Maybe we should just remove this (or else implement in C)
         """Generator function returning the frontal elements.
 
         This is a generator function and is normally not used directly,
@@ -1013,15 +1015,15 @@ class Connectivity(np.ndarray):
         prop = 0
         while elems.size > 0:
             # Store prop value for current elems
-            #at.printar("Elems ",elems)
+            # at.printar("Elems ",elems)
             p[elems] = prop
             yield p
 
             prop += frontinc
 
             # Determine adjacent elements
-            #nodes = np.unique(np.asarray(self[elems]))
-            #elems = self.connectedTo(nodes)
+            # nodes = np.unique(np.asarray(self[elems]))
+            # elems = self.connectedTo(nodes)
             elems = np.unique(self.adjacentElements(elems))
             while elems[0] < 0:  # There should only be one -1
                 elems = elems[1:]
@@ -1125,7 +1127,8 @@ class Connectivity(np.ndarray):
         return front
 
 
-######### Creating intermediate levels ###################
+    ##### Creating intermediate levels ###################
+
 
     def selectNodes(self, selector):
         """Return a :class:`Connectivity` containing subsets of the nodes.
@@ -1260,9 +1263,9 @@ class Connectivity(np.ndarray):
         return hi, lo
 
 
-    # TODO: This is currently far from general!!!
-    # should probably be moved to Mesh/TriSurface if needed there
     def combine(self, lo):
+        # TODO: This is currently far from general!!!
+        # should probably be moved to Mesh/TriSurface if needed there
         """Combine two hierarchical Connectivity levels to a single one.
 
         self and lo are two hierarchical Connectivity tables, representing
@@ -1298,7 +1301,8 @@ class Connectivity(np.ndarray):
         elems = lo[self]
         elems1 = np.roll(elems, -1, axis=1)
         for i in range(elems.shape[1]):
-            flags = (elems[:, i, 1] != elems1[:, i, 0]) * (elems[:, i, 1] != elems1[:, i, 1])
+            flags = (elems[:, i, 1] != elems1[:, i, 0]) * (
+                elems[:, i, 1] != elems1[:, i, 1])
             elems[flags, i] = np.roll(elems[flags, i], 1, axis=1)
         return Connectivity(elems[:, :, 0])
 
@@ -1334,9 +1338,9 @@ class Connectivity(np.ndarray):
         return lo[ind]
 
 
-    # BV: UNTESTED !
-    def reorderNodes(schemes, reverse=False):
-        """_Convert Connectivity to/from foreign node numbering schemes.
+    def reorderNodes(self, schemes, reverse=False):
+        # TODO: THIS IS UNTESTED! DO NOT USE!
+        """_Convert Elems to/from foreign node numbering schemes.
 
         The order in which the element's nodes are numbered internally in
         pyFormex may be different than the numbering scheme used in external
@@ -1349,23 +1353,21 @@ class Connectivity(np.ndarray):
         schemes: dict
             A dict having pyFormex element names as keys and
             the matching nodal permutation arrays as values. The length of
-            the array should match the plexitude of the Connectivity.
+            the array should match the plexitude of the Elems.
         reverse: bool
             If True, the conversion is from external to internal.
-            In this case, the Connectivity's eltype is interpreted as the
+            In this case, the Elems eltype is interpreted as the
             pyFormex target element type (and should be set beforehand).
 
         Returns
         -------
         Connectivity
-            If the Connectivity has an element type and `scheme` has a key
-            matching the element's name, a Connectivity with the renumbered
-            elements is returned.
+            If `schemes` has a key matching the element's name, a Connectivity
+            with the renumbered elements is returned.
 
             - If `reverse` is False (default), the renumbering is done according
-              to the permutation given by the `scheme` value matching the
-              element name and the returned Connectivity will have no element
-              type.
+              to the permutation given by the `schemes` value matching the
+              element name and a Connectivity without eltype is returned.
 
             - If `reverse` is True, the permutation scheme is reversed prior
               to using it. The target element type is retained in the returned
@@ -1376,11 +1378,11 @@ class Connectivity(np.ndarray):
 
         """
         if self.eltype is not None:
-            eltype = ElementType(self.eltype)
+            eltype = self.elName()
             key = eltype.name()
-            if key in scheme:
+            if key in schemes:
                 print('key = %s' % key)
-                trl = scheme[key]
+                trl = schemes[key]
                 print('trl = %s' % trl)
                 elems = self[trl]
                 if not reverse:
@@ -1533,7 +1535,7 @@ class Connectivity(np.ndarray):
         [array([[0, 1],
            [1, 1]]), array([[3, 1]]), array([[2, 1]])]
         """
-        elems = self[:,[0, -1]]    # this allows for plexitudes > 2
+        elems = self[:, [0, -1]]    # this allows for plexitudes > 2
         # Make sure we own the data and can write to it
         elems = np.require(elems, requirements=['O', 'W'])
         elnrs = np.arange(elems.shape[0])  # original element numbers
@@ -1582,7 +1584,7 @@ class Connectivity(np.ndarray):
                 rev = w[-1][0] > 0  # check if the target node is the first or last
 
             indi = ind[:ie]  # get the relevant part
-            indi[:,0] = elnrs[indi[:, 0]]  # translate element numbers
+            indi[:, 0] = elnrs[indi[:, 0]]  # translate element numbers
             chains.append(indi.copy())
             todo = (elems!=-1).any(axis=1)
             elems = elems[todo]
@@ -1596,16 +1598,16 @@ class Connectivity(np.ndarray):
             return chains
 
         conn = []
-        for i,c in enumerate(chains):
-            if c[:,1].sum() < 0:
-                c[:,1] = - c[:,1]
+        for i, c in enumerate(chains):
+            if c[:, 1].sum() < 0:
+                c[:, 1] = - c[:, 1]
                 chains[i] = c = c[::-1]
-            e = c[:,0]
-            d = c[:,1] == -1
+            e = c[:, 0]
+            d = c[:, 1] == -1
             els = self[e]
-            els[d] = els[d,::-1]
+            els[d] = els[d, ::-1]
             conn.append(els)
-        return chains,conn
+        return chains, conn
 
 
     def chained(self, disconnect=None):
@@ -1718,7 +1720,8 @@ class Connectivity(np.ndarray):
                 else:
                     raise TypeError
         except TypeError:
-            raise TypeError('Connectivity.connect(): first argument should be a list of Connectivities')
+            raise TypeError("Connectivity.connect(): first argument "
+                            "should be a list of Connectivities")
 
         if not nodid:
             nodid = [0 for i in range(m)]
@@ -1745,6 +1748,7 @@ def _elem_adj(inv, els, check):
     adj = inv[els].reshape((els.shape[0], -1))
     return Adjacency(adj, check_max=check)
 
+
 def _elem_adj_multi(inv, els, nproc=-1):
     from pyformex import multi
     datablocks = at.splitar(els, nproc)
@@ -1754,13 +1758,15 @@ def _elem_adj_multi(inv, els, nproc=-1):
     return multi.multitask(tasks, nproc=nproc)
 
 
-
 ######################################
 # Deprecated
 
+
 @utils.deprecated("depr_connectedLineElems")
 def connectedLineElems(elems, *args, **kargs):
-    raise ImplementationError("connectedLineElems has been removed. You should use Connectivity.chained or Connectivity.chain instead.")
+    raise NotImplementedError(
+        "connectedLineElems has been removed. "
+        "You should use Connectivity.chained or Connectivity.chain instead.")
 
 
 # End

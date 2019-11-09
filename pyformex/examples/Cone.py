@@ -57,7 +57,7 @@ def run():
 
     try:
         nb = int(ans)
-    except:
+    except Exception:
         nb = 3
 
     if nb > 0:

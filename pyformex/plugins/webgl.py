@@ -68,26 +68,26 @@ def saneSettings(k):
     ok = {}
     try:
         ok['color'] = checkArray(k['color'], (3,), 'f')
-    except:
+    except Exception:
         try:
             c = checkInt(k['color'][0])
             print("COLOR INDEX %s" % c)
             colormap = pf.canvas.settings.colormap
             ok['color'] = colormap[c % len(colormap)]
-        except:
+        except Exception:
             print("Unexpected color: %s" % k['color'])
 
     try:
         ok['alpha'] = checkFloat(k['alpha'], 0., 1.)
-    except:
+    except Exception:
         pass
     try:
         ok['caption'] = str(k['caption'])
-    except:
+    except Exception:
         pass
     try:
         ok['control'] = intersection(k['control'], controller_format.keys())
-    except:
+    except Exception:
         pass
     return ok
 

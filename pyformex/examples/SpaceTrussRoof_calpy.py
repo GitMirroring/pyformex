@@ -50,7 +50,7 @@ def run():
         from calpy import truss3d
 
         ############################
-    except:
+    except Exception:
         pf.warning("Calpy could not be loaded")
         return
 

@@ -890,7 +890,7 @@ def open_dialog():
     # Update the data items from saved values
     # try:
     #     newdata = named('PostProcMenu_data')
-    # except:
+    # except Exception:
     #     newdata = {}
     #     pass
     # if selection.check(single=True):

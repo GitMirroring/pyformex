@@ -568,7 +568,7 @@ def run():
     Explain = False
     try:
         globals().update(pf.PF[gdname])
-    except:
+    except Exception:
         pass
 
     close()

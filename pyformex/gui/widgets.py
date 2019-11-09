@@ -74,7 +74,7 @@ def standardIcon(label):
     try:
         icon = ['noicon', 'info', 'warning', 'error', 'question'].index(label)
         return QtWidgets.QMessageBox.standardIcon(icon)
-    except:
+    except Exception:
         return label
 
 
@@ -145,7 +145,7 @@ def addTimeOut(widget, timeout=None, timeoutfunc=None):
             timeout = int(1000*timeout)  # time count in milliseconds
             timer.start(timeout)
             widget.timer = timer  # make sure this timer stays alive
-    except:
+    except Exception:
         raise
         #raise ValueError("Could not start the timeout timer"
 
@@ -304,14 +304,14 @@ class InputItem(QtWidgets.QWidget):
         if 'readonly' in kargs:
             try:
                 self.input.setReadOnly(kargs['readonly'])
-            except:
+            except Exception:
                 print("Can not set readonly: %s,%s" % (name, kargs))
 
         if 'width' in kargs:
             try:
                 print('SETTING WIDTH', self.input)
                 self.input.setMinimumWidth(kargs['width'])
-            except:
+            except Exception:
                 pass
 
         if 'tooltip' in kargs:
@@ -321,7 +321,7 @@ class InputItem(QtWidgets.QWidget):
         ##         self.label.setToolTip(kargs['tooltip'])
         ## try:
         ##     self.input.setToolTip(kargs['tooltip'])
-        ## except:
+        ## except Exception:
         ##     pass
 
         if 'buttons' in kargs and kargs['buttons']:
@@ -480,7 +480,7 @@ class InputText(InputItem):
         if 'font' in kargs:
             try:
                 self.setFont(QtGui.QFont(kargs['font']))
-            except:
+            except Exception:
                 pass
         if 'size' in kargs:
             self._size = kargs['size']
@@ -618,7 +618,7 @@ class InputList(InputItem):
         """Initialize the input item."""
         try:
             choices = list(choices)
-        except:
+        except Exception:
             raise ValueError("Choices should be a list or tuple, got %s" % type(choices))
         if len(choices) == 0:
             raise ValueError("List of choices should not empty.")
@@ -737,7 +737,7 @@ class InputCombo(InputItem):
         """Initialize the input item."""
         try:
             choices = list(choices)
-        except:
+        except Exception:
             raise ValueError("Choices should be a list or tuple, got %s" % type(choices))
         if len(choices) == 0:
             raise ValueError("List of choices should not empty.")
@@ -800,7 +800,7 @@ class InputRadio(InputItem):
         """Initialize the input item."""
         try:
             choices = list(choices)
-        except:
+        except Exception:
             raise ValueError("Choices should be a list or tuple, got %s" % type(choices))
         if len(choices) == 0:
             raise ValueError("List of choices should not empty.")
@@ -875,7 +875,7 @@ class InputPush(InputItem):
         """Initialize the input item."""
         try:
             choices = list(choices)
-        except:
+        except Exception:
             raise ValueError("Choices should be a list or tuple, got %s" % type(choices))
         if len(choices) == 0:
             raise ValueError("List of choices should not empty.")
@@ -1544,7 +1544,7 @@ def convertInputItem(item):
     elif type(item) in [list, tuple]:
         try:
             return simpleInputItem(*item)
-        except:
+        except Exception:
             pass
     raise ValueError("Invalid InputItem item: %s" % str(item))
 
@@ -1554,7 +1554,7 @@ def enableItem(self, *args):
     try:
         ok = any([src.value() == val for src, val in self.enabled_by])
         self.setEnabled(ok)
-    except:
+    except Exception:
         utils.warn("error_widgets_enableitem")
         pass
 
@@ -1740,7 +1740,7 @@ class InputDialog(QtWidgets.QDialog):
                     if tgt:
                         try:
                             tgt.enabled_by.append((src, val))
-                        except:
+                        except Exception:
                             tgt.enabled_by = [(src, val)]
                         signal = None
                         if isinstance(src, InputBool):
@@ -1875,7 +1875,7 @@ class InputDialog(QtWidgets.QDialog):
             # THAT DOES NOT SEEM TO WORK: ALWAYS RETURNS FALSE
             try:
                 item['value'] = self.store[item['name']]
-            except:
+            except Exception:
                 pass
 
         # we should have a value now, or we can't continue!
@@ -2081,7 +2081,7 @@ def inputAny(name, value, itemtype, **options):
     """
     try:
         f = InputItems[itemtype]
-    except:
+    except Exception:
         f = InputString  # default convert to string
     return f(name, value, **options)
 
@@ -2319,7 +2319,7 @@ class TableModel(QtCore.QAbstractTableModel):
                 self.setCellData(r, c, value)
                 self.dataChanged.emit(index, index)  # not sure if needed
                 return True
-            except:
+            except Exception:
                 raise
                 print("Could not set the value")
                 return False
@@ -2451,7 +2451,7 @@ class ArrayModel(QtCore.QAbstractTableModel):
                 self._data[r, c] = value
                 self.dataChanged.emit(index, index)  # not sure if needed
                 return True
-            except:
+            except Exception:
                 raise
                 print("Could not set the value")
                 return False
@@ -2906,7 +2906,7 @@ class SaveImageDialog(FileDialog):
         nr = grid.rowCount()
         try:
             w, h = SaveImageDialog.default_size
-        except:
+        except Exception:
             w, h = pf.canvas.getSize()
         from pyformex.gui import image
         formats = ['From Extension'] + image.imageFormats()
@@ -3512,7 +3512,7 @@ class ImageView(QtWidgets.QLabel):
                 try:
                     fname = pf.cfg['datadir'] / 'image_not_loaded.png'
                     image = QImage(fname)
-                except:
+                except Exception:
                     raise ValueError("Cannot load image file %s" % filename)
             if maxheight:
                 image = image.scaledToHeight(maxheight)

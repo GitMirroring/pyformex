@@ -52,7 +52,7 @@ def delete_modules(modules):
     for module in modules:
         try:
             del sys.modules[module]
-        except:
+        except Exception:
             pass
 
 
@@ -313,19 +313,19 @@ def convert2VPD(M, clean=False):
         try:
             pf.debug("setting VERTS for data with %s maximum number of point for cell "%plex, pf.DEBUG.VTK)
             vpd.SetVerts(datav)
-        except:
+        except Exception:
             raise ValueError("Error in saving  VERTS")
     elif M.nplex() == 2:  # line2 mesh or polyline
         try:
             pf.debug("setting LINES for data with %s maximum number of point for cell "%plex, pf.DEBUG.VTK)
             vpd.SetLines(datav)
-        except:
+        except Exception:
             raise  ValueError("Error in saving  LINES")
     else:  # polygons
         try:
             pf.debug("setting POLYS for data with %s maximum number of point for cell "%plex, pf.DEBUG.VTK)
             vpd.SetPolys(datav)
-        except:
+        except Exception:
             raise ValueError("Error in saving  POLYS")
 
     if M.prop is not None:  # convert prop numbers into vtk array

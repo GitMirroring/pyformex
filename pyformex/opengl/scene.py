@@ -72,14 +72,14 @@ class ItemList(list):
 #            ##
 #            #
 #            try:
-#            except:
+#            except Exception:
 #                print("Could not remove object of type %s from list" % type(a))
 #                ids = [id(i) for i in self]
 #                try:
 #                    ind = ids.index(id(a))
 #                    print("However, the object is in the list: removing it by id")
 #                    del self[ind]
-#                except:
+#                except Exception:
 #                    print("The object is not in the list: skipping")
 
 
@@ -299,7 +299,7 @@ def sane_bbox(bb):
     # make sure we have no NaNs in the bbox
     try:
         bb = at.nan_to_num(bb)
-    except:
+    except Exception:
         print("Invalid Bbox: %s" % bb)
     # make sure bbox size is nonzero in all directions
     sz = bb[1]-bb[0]

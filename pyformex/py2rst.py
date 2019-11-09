@@ -35,18 +35,14 @@ discussion of the operation of this code.
 Usage:  py2rst.py PYTHONFILE [> outputfile.tex]
 """
 import sys
-
-_debug = False
+import inspect
 
 from pyformex.utils import underlineHeader
 
-import inspect
+_debug = False
+
 
 ############# Output formatting ##########################
-
-
-def debug(s):
-    sys.__stderr__.write(s)
 
 
 def indent(s, n):
@@ -63,7 +59,7 @@ def split_doc(docstring):
         else:
             longdoc = ''
         return shortdoc.strip('"'), longdoc.strip('"')
-    except:
+    except Exception:
         return '', ''
 
 
@@ -72,9 +68,9 @@ def sanitize(s):
     for c in '#&%':
         s = s.replace('\\' + c, c)
         s = s.replace(c, '\\' + c)
-    ## for c in '{}':
-    ##     s = s.replace('\\'+c,c)
-    ##     s = s.replace(c,'\\'+c)
+    # for c in '{}':
+    #     s = s.replace('\\'+c,c)
+    #     s = s.replace(c,'\\'+c)
     return s
 
 
@@ -200,7 +196,7 @@ def property_key(i):
         val = obj.fget.__code__.co_firstlineno
     else:
         val = 0
-    #print("Property %s is at %s\n" % (i[0],val))
+    # print("Property %s is at %s\n" % (i[0],val))
     return val
 
 
@@ -208,7 +204,7 @@ def class_key(i):
     obj = i[1]
     try:
         key = inspect.getsourcelines(obj)[1]
-    except:
+    except Exception:
         # occasionally, inspect does not find the source code
         # return a large number then
         key = 999999
@@ -225,15 +221,15 @@ def check_declared_members(obj):
     """
     try:
         members = getattr(obj, '_members_')
-    except:
+    except Exception:
         members = []
     try:
         special = getattr(obj, '_special_members_')
-    except:
+    except Exception:
         special = []
     try:
         exclude = getattr(obj, '_exclude_members_')
-    except:
+    except Exception:
         exclude = []
     return members, special, exclude
 
@@ -246,7 +242,7 @@ def do_class(name, obj):
     # # get class attributes
     # try:
     #     attrnames = getattr(obj,'_attributes_')
-    # except:
+    # except Exception:
     #     attrnames = []
 
     # # get class properties#
@@ -294,14 +290,15 @@ def do_module(modname,):
     module = __import__(fullname, fromlist=[None])
 
     members = inspect.getmembers(module)
-    visible = [m for m in members if not m[0].startswith('_')]
+    visible = [m for m in members if not m[0].startswith('_')]  # noqa: F841
 
     # Attributes #
     try:
         attrnames = getattr(module, '_attributes_')
-    except:
-        #attributes = [ m for m in visible if not inspect.isclass(m[1]) and not inspect.isfunction(m[1]) ]
-        #attrnames = [ m[0] for m in attributes ]
+    except Exception:
+        # attributes = [m for m in visible if not inspect.isclass(m[1])
+        #               and not inspect.isfunction(m[1])]
+        # attrnames = [m[0] for m in attributes]
         attrnames = []
 
     # Classes #

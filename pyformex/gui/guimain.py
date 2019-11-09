@@ -207,7 +207,7 @@ class FileWatcher(QtCore.QFileSystemWatcher):
         try:
             del self.filesWatched[path]
             self.removeWatch(path)
-        except:
+        except Exception:
             pass
 
 
@@ -231,7 +231,7 @@ def getMenuData(name):
     # try:
     #     print("Importing %s menu" % name)
     #     __import__('pyformex.plugins.menus.'+name)
-    # except:
+    # except Exception:
     #     print("Could not load menu '%s'" % name)
     # module = globals().get(name, None)
     # if isinstance(module, types.ModuleType) and hasattr(module, 'MenuData'):
@@ -683,7 +683,7 @@ class Gui(QtWidgets.QMainWindow):
         area = pf.cfg['gui/%s' % shortname]
         try:
             toolbar = getattr(self, shortname)
-        except:
+        except Exception:
             toolbar = None
 
         if area:
@@ -787,7 +787,7 @@ class Gui(QtWidgets.QMainWindow):
                 self.canPlay = False
                 try:
                     self.canEdit = apps.findAppSource(appname).exists()
-                except:
+                except Exception:
                     self.canEdit = False
             else:
                 self.canPlay = hasattr(app, 'run')
@@ -1615,7 +1615,7 @@ def runGUI():
         # Make the workdir the current dir
         os.chdir(pf.cfg['workdir'])
         pf.debug("Setting workdir to %s" % pf.cfg['workdir'], pf.DEBUG.INFO)
-    except:
+    except Exception:
         # Save the current dir as workdir
         Settings.updateSettings({'workdir': Path.cwd(), '_save_': True})
     # correctly display the current workdir
@@ -1627,7 +1627,7 @@ def runGUI():
         pf.debug("Show easter egg", pf.DEBUG.INFO)
         try:
             draw.playScript(easter_egg, encoding='egg')
-        except:
+        except Exception:
             pass
 
     pf.debug("Start main loop", pf.DEBUG.INFO)

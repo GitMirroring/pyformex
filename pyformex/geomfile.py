@@ -322,7 +322,7 @@ class GeometryFile(object):
         else:
             try:
                 writefunc = getattr(self, 'write'+geom.__class__.__name__)
-            except:
+            except Exception:
                 pf.warning(f"Can not (yet) write objects of type "
                            f"{type(geom)} to geometry file: skipping")
                 return 0
@@ -334,7 +334,7 @@ class GeometryFile(object):
 
         try:
             writefunc(geom, name, sep)
-        except:
+        except Exception:
             pf.warning(f"Error while writing objects of type "
                        f"{type(geom)} to geometry file: skipping")
             return 0
@@ -342,7 +342,7 @@ class GeometryFile(object):
         if geom.attrib and Version(self.version) >= Version('2.0'):
             try:
                 self.writeAttrib(geom.attrib)
-            except:
+            except Exception:
                 pf.warning(f"Error while writing objects of "
                            f"type {type(geom)} to geometry file: skipping")
                 return 0
@@ -392,7 +392,7 @@ class GeometryFile(object):
                     Fc = at.checkArray(Fc, kind='f')
                     colormap = None
                     colorshape = Fc.shape
-                except:
+                except Exception:
                     Fc = at.checkArray(Fc, kind='i')
                     colormap = 'default'
                     colorshape = Fc.shape + (3,)
@@ -661,7 +661,7 @@ class GeometryFile(object):
         loc = {'array': np.array}
         try:
             exec(s, loc, kargs)
-        except:
+        except Exception:
             raise RuntimeError("This does not look like a regular pyFormex geometry file. I got stuck on the following line:\n==> %s" % s)
         return kargs
 
@@ -784,7 +784,7 @@ class GeometryFile(object):
         """
         try:
             self.geometry.attrib(**attrib)
-        except:
+        except Exception:
             # Attributes readback may produce an error with
             # complex data types, e.g. vertex color array
             pf.warning("GeometryFile.read: Error while reading an Attribute block. The current version does not support the readback of some complex attribute data types (like a vertex color array). All attributes in this block will be skipped.")
@@ -829,7 +829,7 @@ class GeometryFile(object):
         if objtype != 'Mesh':
             try:
                 clas = locals()[objtype]
-            except:
+            except Exception:
                 clas = globals()[objtype]
             M = clas(M)
         if normals:
@@ -942,7 +942,7 @@ class GeometryFile(object):
             try:
                 exec(s[1:].strip())
                 #pf.debug("READ COLOR: %s" % str(color),pf.DEBUG.INFO)
-            except:
+            except Exception:
                 nelems = ncoords = None
 
             if nelems is None and ncoords is None:
@@ -982,7 +982,7 @@ class GeometryFile(object):
                 try:
                     color = at.checkArray(color, (3,), 'f')
                     obj.color = color
-                except:
+                except Exception:
                     pass
 
                 if name is None:

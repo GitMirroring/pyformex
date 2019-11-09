@@ -51,11 +51,11 @@ stored (using arrays) in two ways:
 """
 
 import numpy as np
+
 from pyformex import arraytools as at
 
 
 class Dynarray(object):
-
     """A variable width 2D integer array
 
     This class provides an efficient way to store tables of
@@ -232,7 +232,7 @@ class Dynarray(object):
 
     """
 
-    def __init__(self, data=None, shape=(0,0), fill=-1, dtype=np.int32):
+    def __init__(self, data=None, shape=(0, 0), fill=-1, dtype=np.int32):
         """Initialize the Dynarray. See the class docstring."""
         a = np.full(shape=shape, fill_value=fill, dtype=dtype)
         start = np.zeros(shape=shape[:1], dtype=dtype)
@@ -259,7 +259,7 @@ class Dynarray(object):
         nrows = len(data)
         maxwidth = max([len(row) for row in data])
         self.__init__(shape=(nrows, maxwidth), fill=self._fill)
-        for i,r in enumerate(data):
+        for i, r in enumerate(data):
             self[i] = r
 
     @property
@@ -267,7 +267,7 @@ class Dynarray(object):
         return self._start
 
     @start.setter
-    def start(self,start):
+    def start(self, start):
         self._start = start
 
     @property
@@ -275,16 +275,16 @@ class Dynarray(object):
         return self._stop
 
     @stop.setter
-    def stop(self,stop):
+    def stop(self, stop):
         self._start = stop
 
-    def __getitem__(self,i):
+    def __getitem__(self, i):
         """Return the data of row i"""
         if not at.isInt(i):
             raise ValueError("Requires an int argument")
         return self._data[i][self._start[i]:self._stop[i]]
 
-    def __setitem__(self,i,rowdata):
+    def __setitem__(self, i, rowdata):
         """Set the data of row i"""
         if not at.isInt(i):
             raise ValueError("Requires an int argument")
@@ -330,7 +330,7 @@ class Dynarray(object):
         """Return all sequential row data as a flat array."""
         return np.concatenate([r for r in self])
 
-    def resize(self,width):
+    def resize(self, width):
         """Change the maxwidth of the table"""
         maxwidth = self._data.shape[1]
         if width > maxwidth:
@@ -478,7 +478,7 @@ class Dynarray(object):
             if j < 0:
                 j += self._stop[i]
             if j < 0 or j >= self._stop[i]:
-                raise ValuerError("IndexError: index out of range")
+                raise ValueError("IndexError: index out of range")
             self._data[i][j:self._stop[i]-1] = self._data[i][j+1:self._stop[i]]
             self._stop[i] -= 1
         return val
@@ -536,7 +536,7 @@ class Dynarray(object):
             # Now j is positive valid index
             if rowlen >= self.width:
                 # need to enlarge data array
-                self._data = at.growAxis(self._data,1,fill=self._fill)
+                self._data = at.growAxis(self._data, 1, fill=self._fill)
             # Now we certainly have space to insert
             if j < rowlen // 2:
                 # roll forward if we can:
@@ -546,8 +546,6 @@ class Dynarray(object):
                 forward = self._stop[i] >= self._data.shape[1]
             # shift data if needed and insert value
             k = self._start[i]
-            #print("row %s: %s" % (i,self[i]))
-            #print("rolling %s %s %s %s %s" % (forward,k,j,k+rowlen,self._stop[i]))
             if forward:
                 if j > 0:
                     self._data[i][k-1:k-1+j] = self._data[i][k:k+j]
@@ -558,7 +556,6 @@ class Dynarray(object):
                     self._data[i][k+j+1:k+rowlen+1] = self._data[i][k+j:k+rowlen]
                 self._data[i][k+j] = val
                 self._stop[i] += 1
-            #print(self[i])
 
     def append(self, i, val):
         """Append a value at the end of a given row.
@@ -589,11 +586,11 @@ class Dynarray(object):
         """
         while self._stop[i] >= self._data.shape[1]:
             if self._start[i] > 0:
-                self._data[i] = np.roll(self._data[i],-1)
+                self._data[i] = np.roll(self._data[i], -1)
                 self._start[i] -= 1
                 self._stop[i] -= 1
             else:
-                self._data = at.growAxis(self._data,1,fill=self._fill)
+                self._data = at.growAxis(self._data, 1, fill=self._fill)
         self._data[i][self._stop[i]] = val
         self._stop[i] += 1
 
@@ -704,13 +701,13 @@ class Dynarray(object):
         neg = c[0] < 0
         if neg.any():
             if ignore_neg:
-                c = c[:,~neg]
+                c = c[:, ~neg]
         s = c[0].argsort()
         t = c[0][s]
         u = c[1][s]
         v = t.searchsorted(np.arange(t.max() + 1))
-        v = np.append(v,len(u))
-        a = Dynarray([ u[v[i]:v[i+1]] for i in range(len(v)-1) ])
+        v = np.append(v, len(u))
+        a = Dynarray([u[v[i]:v[i+1]] for i in range(len(v)-1)])
         if sort:
             a.sort()
         return a

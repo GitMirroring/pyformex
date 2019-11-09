@@ -714,7 +714,7 @@ def projectOnSurface2(p, **args):
     that returns empty list instead of error"""
     try:
         return p.projectOnSurface(**args)
-    except:
+    except Exception:
         return []
 
 
@@ -782,7 +782,7 @@ def create_points(color=0, obj=None):
     for o in obj:
         try:
             S.append(o.toSurface())
-        except:
+        except Exception:
             pass
     if len(S)==0:
         warning('there are no objects on the screen')

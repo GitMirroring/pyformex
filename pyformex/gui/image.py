@@ -173,7 +173,7 @@ def save_canvas(canvas, fn, fmt=None, quality=-1, size=None, alpha=False):
             wc, hc = canvas.getSize()
             try:
                 w, h = size
-            except:
+            except Exception:
                 w, h = wc, hc
             pf.debug("Saving image from virtual buffer with size %sx%s" % (w, h), pf.DEBUG.IMAGE)
             qim = canvas.image(w, h, remove_alpha=not alpha)

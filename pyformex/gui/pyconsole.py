@@ -204,7 +204,7 @@ parent=None):
                 self.runSource(command)
             except SystemExit:
                 self.close()
-            except:
+            except Exception:
                 traceback_lines = traceback.format_exc().split('\n')
                 # Remove traceback mentioning this file, and a linebreak
                 for i in (3, 2, 1, -1):
@@ -375,7 +375,7 @@ class OtherPyConsole(Board):
         ##             self.recallHistory()
         ##         else:
         ##             self.clearCurrentBlock()
-        ##     except:
+        ##     except Exception:
         ##         pass
         ##     return None
 
@@ -386,7 +386,7 @@ class OtherPyConsole(Board):
         ##             self.recallHistory()
         ##         else:
         ##             self.historyIndex = len(self.history)
-        ##     except:
+        ##     except Exception:
         ##         pass
         ##     return None
 
@@ -426,7 +426,7 @@ class OtherPyConsole(Board):
                     if line[-1] == ':':
                         self.multiLine = True
                     self.history.insert(0, line)
-                except:
+                except Exception:
                     self.haveLine = False
 
                 if self.haveLine and self.multiLine:  # multi line command

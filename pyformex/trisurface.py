@@ -159,7 +159,7 @@ def curvature(coords, elems, edges, neighbours=1):
         imax = np.nanargmax(k, -1)
         kmax = k[np.arange(len(k)), imax]
         tmax = t[np.arange(len(k)), imax]
-    except:  # bug with numpy.nanargmax: cannot convert float NaN to integer
+    except Exception:  # bug with numpy.nanargmax: cannot convert float NaN to integer
         kmax = np.resize(np.NaN, (k.shape[0]))
         tmax = np.resize(np.NaN, (t.shape[0], 3))
         w = ~(np.isnan(k).all(1))

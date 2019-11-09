@@ -604,7 +604,7 @@ def createAbaqusInput():
         model = FE.model
         prop = FE.prop
         nsteps = FE.nsteps
-    except:
+    except Exception:
         warning("I could not find the finite element model.\nMaybe you should try to create it first?")
         return
 
@@ -671,7 +671,7 @@ def runCalpyAnalysis():
 ##         nodloads = FE.loads
 ##         botnodes = FE.botnodes
 ##         nsteps = FE.nsteps
-    except:
+    except Exception:
         warning("I could not find the finite element model.\nMaybe you should try to create it first?")
         return
 
@@ -823,7 +823,7 @@ def postCalpy():
     try:
         FE = named('fe_model')
         displ, frc = named('calpy_results')
-    except:
+    except Exception:
         warning("I could not find the finite element model and/or the calpy results. Maybe you should try to first create them?")
         raise
         return

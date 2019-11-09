@@ -228,7 +228,7 @@ class FeResult(object):
             self.step = list(self.res.keys())[-1]
             self.inc = list(self.res[self.step].keys())[-1]
             self.R = self.res[self.step][self.inc]
-        except:
+        except Exception:
             self.step = None
             self.inc = None
             self.R = None
@@ -260,7 +260,7 @@ class FeResult(object):
             self.step = step
             self.inc = inc
             self.R = self.res[self.step][self.inc]
-        except:
+        except Exception:
             self.R = {}
 
 

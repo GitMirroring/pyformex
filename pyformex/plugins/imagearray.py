@@ -520,13 +520,13 @@ if utils.Module.has('pydicom') or pf.sphinx:
                     obj.spacing = dataset.PixelSpacing
                     try:
                         obj.spacingz = dataset.SpacingBetweenSlices
-                    except:
+                    except Exception:
                         obj.spacingz = None
                     obj.origin = np.array(dataset.ImagePositionPatient)
                     obj.intercept = dataset.RescaleIntercept
                     obj.slope = dataset.RescaleSlope
                     ok.append(obj)
-                except:
+                except Exception:
                     rejected.append(obj)
                     raise
 

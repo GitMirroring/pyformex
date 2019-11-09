@@ -266,7 +266,7 @@ def showDoc(obj=None, rst=True, modal=False):
             pf.GUI.doc_dialog.raise_()
             pf.GUI.doc_dialog.update()
             pf.app.processEvents()
-        except:
+        except Exception:
             pass
 
 
@@ -919,7 +919,7 @@ def flyAlong(path, upvector=[0., 1., 0.], sleeptime=None):
             path = path.toFormex()
         if not path.nplex() in (2, 3):
             raise ValueError
-    except:
+    except Exception:
         raise ValueError("The camera path should be (convertible to) a plex-2 or plex-3 Formex!")
 
     nplex = path.nplex()
@@ -1814,7 +1814,7 @@ def reset():
         if len(pf.GUI.viewports.all) == 1:
             size = (-1, -1)
             canvasSize(*size)
-    except:
+    except Exception:
         print("Warning: Resetting canvas before initialization?")
     clear(sticky=True)
     view('front')
@@ -1951,7 +1951,7 @@ def drawNumbers(G, numbers=None, color='black', trl=None, offset=0, prefix='', o
         ontop = getcfg('draw/numbersontop')
     try:
         X = G.centroids()
-    except:
+    except Exception:
         return None
     if trl is not None:
         X = X.trl(trl)

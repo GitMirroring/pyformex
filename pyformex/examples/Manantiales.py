@@ -156,7 +156,7 @@ def run():
     print(defaults)
     try:
         defaults.update(named('_Manantiales_data'))
-    except:
+    except Exception:
         pass
     print(defaults)
 

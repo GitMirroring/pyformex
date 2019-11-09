@@ -736,7 +736,7 @@ def fmtConnectorElasticity(elas):
                 out += ', NONLINEAR\n'
             else:
                 out += '\n'
-        except:
+        except Exception:
             out += '\n'
         out += '%s ,\n' % elas['value'][j]
     return out
