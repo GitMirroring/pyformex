@@ -38,13 +38,18 @@ ElementType instance as the eltype. The Elems class is one of the basic
 data holders in the :class:`Mesh` model.
 """
 
+#flake8: noqa
+
 import re
+from collections import OrderedDict
+
 import numpy as np
 
 from pyformex import arraytools as at
 from pyformex.coords import Coords
 from pyformex.connectivity import Connectivity
-from collections import OrderedDict
+from pyformex import simple
+from pyformex import utils
 
 
 class ElementType(object):
@@ -512,13 +517,13 @@ class ElementType(object):
     def getDrawFaces(self, quadratic=False):
         """Return the local connectivity for drawing the element's faces"""
         if not hasattr(self, 'drawgl2faces'):
-            self.drawgl2faces = self.getFaces()#.reduceDegenerate()
+            self.drawgl2faces = self.getFaces()  # .reduceDegenerate()
         return self.drawgl2faces
 
     def getDrawEdges(self, quadratic=False):
         """Return the local connectivity for drawing the element's edges"""
         if not hasattr(self, 'drawgl2edges'):
-            self.drawgl2edges = self.getEdges()#.reduceDegenerate()
+            self.drawgl2edges = self.getEdges()  # .reduceDegenerate()
         return self.drawgl2edges
 
     def toMesh(self):
@@ -1297,8 +1302,9 @@ Quad8 = ElementType(
         ]]),
     edges = Elems([(0, 4, 1), (1, 5, 2), (2, 6, 3), (3, 7, 0)], Line3),
     reversed = (3, 2, 1, 0, 6, 5, 4, 7),
-    # drawfaces = [('tri3', [(0, 4, 7), (1, 5, 4), (2, 6, 5), (3, 7, 6)]), ('quad4', [(4, 5, 6, 7)], )],
-    #drawfaces2 = [('quad8', [(0, 1, 2, 3, 4, 5, 6, 7)], )],
+    # drawfaces = [('tri3', [(0, 4, 7), (1, 5, 4), (2, 6, 5), (3, 7, 6)]),
+    #              ('quad4', [(4, 5, 6, 7)], )],
+    # drawfaces2 = [('quad8', [(0, 1, 2, 3, 4, 5, 6, 7)], )],
     drawgl2faces = Elems([(0, 4, 7), (1, 5, 4), (2, 6, 5), (3, 7, 6),
                           (4, 5, 6), (4, 6, 7)], Tri3),
 )
@@ -1524,13 +1530,12 @@ Hex20.drawgl2faces = Hex20.faces.selectNodes(Quad8.drawgl2faces)
 # THIS ELEMENT USES A REGULAR NODE NUMBERING!!
 # WE MIGHT SWITCH OTHER ELEMENTS TO THIS REGULAR SCHEME TOO
 # AND ADD THE RENUMBERING TO THE FE OUTPUT MODULES
-from pyformex.simple import regularGrid
 Hex27 = ElementType(
     'hex27', "A 27-node hexahedron",
     ndim = 3,
     # !! Add swapaxes=False to silence warning
-    vertices = regularGrid([0., 0., 0.], [1., 1., 1.], [2, 2, 2],
-                           swapaxes=False).reshape(-1, 3),
+    vertices = simple.regularGrid([0., 0., 0.], [1., 1., 1.], [2, 2, 2],
+                                  swapaxes=False).reshape(-1, 3),
     edges = Elems([(0, 1, 2), (6, 7, 8), (18, 19, 20), (24, 25, 26),
                   (0, 3, 6), (2, 5, 8), (18, 21, 24), (20, 23, 26),
                    (0, 9, 18), (2, 11, 20), (6, 15, 24), (8, 17, 26)], Line3),
@@ -1828,7 +1833,7 @@ Quad8.extruded = {
     2: (Hex20, [0, 1, 2, 3, 16, 17, 18, 19, 4, 5, 6, 7,
                 20, 21, 22, 23, 8, 9, 10, 11])}
 # BV: If Quad9 would be numbered consecutively, extrusion would be as easy as
-#Quad9.extruded = { 2: (Hex27, [] }
+# Quad9.extruded = { 2: (Hex27, [] }
 Quad9.extruded = {2: (Hex27, [0, 4, 1, 7, 8, 5, 3, 6, 2,
                               9, 13, 10, 16, 17, 14, 12, 15, 11,
                               18, 22, 19, 25, 26, 23, 21, 24, 20, ])}
@@ -1873,7 +1878,6 @@ Wedge6.degenerate = {
 }
 
 
-from pyformex import utils
 @utils.deprecated_by("elementType","ElementType.get")
 def elementType(*args,**kargs):
     return ElementType.get(*args,**kargs)

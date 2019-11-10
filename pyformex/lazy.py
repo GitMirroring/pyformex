@@ -26,4 +26,8 @@ from pyformex.plugins.saveload import savePZF, loadPZF
 
 from pyformex.coords import (bbox, bboxIntersection, origin, pattern, xpattern,
                              align)
+
+from numpy import pi, sin, cos, tan, arcsin, arccos, arctan, arctan2, sqrt, abs
+from numpy.linalg import norm
+
 from pyformex.arraytools import *

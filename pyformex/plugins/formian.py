@@ -74,7 +74,10 @@ from pyformex.formex import Formex
 
 Formex.order = Formex.nelems
 Formex.plexitude = Formex.nplex
-Formex.grade = Formex.ndim
+
+def grade(self):
+    return 3
+Formex.grade = grade
 
 Formex.cantle = Formex.element
 Formex.signet = Formex.point
@@ -83,7 +86,7 @@ Formex.cop = Formex.remove
 
 Formex.cantle2str = Formex.element2str
 Formex.signet2str = Formex.point2str
-Formex.pex = Formex.unique
+Formex.pex = Formex.removeDuplicate
 
 # methods that can be emulated in Formex
 

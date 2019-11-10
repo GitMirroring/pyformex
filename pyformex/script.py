@@ -40,13 +40,6 @@ from pyformex import geomfile
 from pyformex import utils
 from pyformex.geometry import Geometry
 
-# ######################## more pyFormex stuff
-# # Imported here only to have them available in scripts
-# # Everything from utils is passed by default to scripts
-# # TODO: we could instead add this at execution time?
-#from pyformex.lazy import *
-
-
 ######################### Exceptions #########################################
 
 
@@ -797,14 +790,6 @@ def mkdir(path, clear=False, new=False):
         except OSError:
             if not path.is_dir():
                 raise
-
-
-def mkpdir(path):
-    """Make sure the parent directory of path exists.
-
-    """
-    return mkdir(path.parent)
-
 
 
 def runtime():
