@@ -52,6 +52,7 @@ _G = widgets.groupInputItem
 _H = widgets.hboxInputItem
 _T = widgets.tabInputItem
 from pyformex.script import *
+from pyformex.lazy import *
 from pyformex.opengl.colors import *
 from pyformex.gui.toolbar import timeout
 from pyformex.gui import image

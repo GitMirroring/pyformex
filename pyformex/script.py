@@ -29,48 +29,26 @@ applications, without the need to explicitely importing the :mod:`script`
 module.
 """
 
-############### Standard libraries first
-
 import os
 import sys
-import re
 import time
 import shutil
 
-############### DEBUGGING MEMORY LEAKS
-#try:
-#    from pympler import tracker
-#    _memtracker = tracker.SummaryTracker()
-#except Exception:
-#    _memtracker = None
-
-################ pyFormex modules
-
 import pyformex as pf
 from pyformex import Path
-from pyformex import formex
 from pyformex import geomfile
 from pyformex import utils
-from pyformex.project import Project
 from pyformex.geometry import Geometry
 
-######################## more pyFormex stuff
-# Imported here only to have them available in scripts
-# Everything from utils is passed by default to scripts
-from pyformex.lazy import *
-from pyformex.mesh import *
-from pyformex.olist import List
-from pyformex.varray import Varray
-from pyformex.coords import Coords
-from pyformex.elements import Elems
-from pyformex.trisurface import TriSurface
-from pyformex.coordsys import CoordSys
-from pyformex.plugins.curve import PolyLine, BezierSpline
-from pyformex.plugins.saveload import savePZF, loadPZF
-from pyformex import simple
+# ######################## more pyFormex stuff
+# # Imported here only to have them available in scripts
+# # Everything from utils is passed by default to scripts
+# # TODO: we could instead add this at execution time?
+#from pyformex.lazy import *
 
 
 ######################### Exceptions #########################################
+
 
 class _Exit(Exception):
     """Exception raised to exit from a running script."""
@@ -98,10 +76,11 @@ def Globals():
     # because pf.PF may contain keys that are not valid Python names
     g = {}
     g.update(globals())
+    from pyformex import lazy
+    g.update(lazy.__dict__)
     if pf.GUI:
         from pyformex.gui import draw
         g.update(draw.__dict__)
-    g.update(formex.__dict__)
     # Set module correct
     if pf.GUI:
         modname = '__draw__'
@@ -178,7 +157,7 @@ def named(name):
     if name in pf.PF:
         dic = pf.PF
     else:
-        raise NameError("Name %s is not in pyformex.PF" % name)
+        raise NameError(f"Name {name} is not in pyformex.PF")
     return dic[name]
 
 
@@ -207,7 +186,7 @@ def ask(question, choices=None, default=''):
     0 on either 'y' or 'Y' and 1 on either 'n' or 'N'.
     """
     if choices:
-        question += " (%s) " % ', '.join(choices)
+        question += f" ({', '.join(choices)}) "
         choices = [c.lower() for c in choices]
     while True:
         res = input(question)
@@ -220,6 +199,7 @@ def ask(question, choices=None, default=''):
         except ValueError:
             pass
 
+
 def ack(question):
     """Show a Yes/No question and return True/False depending on answer."""
     return ask(question, ['Y', 'N']) == 0
@@ -231,10 +211,12 @@ def error(message):
     if not ack("Do you want to continue?"):
         exit()
 
+
 def warning(message):
     print("pyFormex Warning: "+message)
     if not ack("Do you want to continue?"):
         exit()
+
 
 def showInfo(message):
     print("pyFormex Info: "+message)
@@ -289,7 +271,7 @@ def autoExport(g):
                     pass
         if an:
             an = sorted(list(set(an)))
-            print("Autoglobals: %s" % ', '.join(an))
+            print(f"Autoglobals: {', '.join(an)}")
             pf.PF.update([(k, g[k]) for k in an])
 
 
@@ -300,11 +282,12 @@ def scriptLock(id):
     elif id == '__auto/app__':
         pf.scriptMode = 'app'
 
-    pf.debug("Setting script lock %s" %id, pf.DEBUG.SCRIPT)
+    pf.debug(f"Setting script lock {id}", pf.DEBUG.SCRIPT)
     pf.scriptlock |= {id}
 
+
 def scriptRelease(id):
-    pf.debug("Releasing script lock %s" %id, pf.DEBUG.SCRIPT)
+    pf.debug(f"Releasing script lock {id}", pf.DEBUG.SCRIPT)
     pf.scriptlock -= {id}
     pf.scriptMode = None
 
@@ -326,7 +309,8 @@ def playScript(scr, name=None, filename=None, argv=[], encoding=None):
     # (We only allow one script executing at a time!)
     # and scripts are non-reentrant
     if len(pf.scriptlock) > 0:
-        print("!!Not executing because a script lock has been set: %s" % pf.scriptlock)
+        print("!!Not executing because a script lock has been set: "
+              f"{pf.scriptlock}")
         return 1
 
     scriptLock('__auto/script__')
@@ -366,19 +350,19 @@ def playScript(scr, name=None, filename=None, argv=[], encoding=None):
     if pf.debugOn(pf.DEBUG.MEM):  # use a test to avoid evaluation of memUsed
         memu = utils.memUsed()
         vmsiz = utils.vmSize()
-        pf.debug("MemUsed = %s; vmSize = %s" % (memu, vmsiz), pf.DEBUG.MEM)
+        pf.debug(f"MemUsed = {memu}; vmSize = {vmsiz}", pf.DEBUG.MEM)
 
     if filename is None:
         filename = '<string>'
 
     # Execute the code
-    #starttime = time.clock()
+    # starttime = time.clock()
     try:
         pf.interpreter.locals.update(g)
         pf.interpreter.runsource(scr, str(filename), 'exec')
 
     except SystemExit:
-        print ("EXIT FROM SCRIPT")
+        print("EXIT FROM SCRIPT")
 
     finally:
         # honour the exit function
@@ -387,7 +371,8 @@ def playScript(scr, name=None, filename=None, argv=[], encoding=None):
             try:
                 atExit()
             except Exception:
-                pf.debug('Error while calling script exit function', pf.DEBUG.SCRIPT)
+                pf.debug('Error while calling script exit function',
+                         pf.DEBUG.SCRIPT)
 
         if pf.cfg['autoglobals']:
             if pf.console:
@@ -398,8 +383,10 @@ def playScript(scr, name=None, filename=None, argv=[], encoding=None):
             pf.GUI.stopRun()
 
     if pf.debugOn(pf.DEBUG.MEM):  # use a test to avoid evaluation of memUsed
-        pf.debug("MemUsed = %s; vmSize = %s" % (utils.memUsed(), utils.vmSize()), pf.DEBUG.MEM)
-        pf.debug("Diff MemUsed = %s; diff vmSize = %s" % (utils.memUsed()-memu, utils.vmSize()-vmsiz), pf.DEBUG.MEM)
+        pf.debug(f"MemUsed = {utils.memUsed()}; vmSize = {utils.vmSize()}",
+                 pf.DEBUG.MEM)
+        pf.debug(f"Diff MemUsed = {utils.memUsed()-memu}; "
+                 f"diff vmSize = {utils.vmSize()-vmsiz}", pf.DEBUG.MEM)
 
     if exitall:
         pf.debug("Calling quit() from playscript", pf.DEBUG.SCRIPT)
@@ -410,7 +397,6 @@ def playScript(scr, name=None, filename=None, argv=[], encoding=None):
 
 def force_finish():
     pf.scriptlock = set()  # release all script locks (in case of an error)
-    #print(pf.scriptlock)
 
 
 def breakpt(msg=None):
@@ -446,65 +432,6 @@ def stopatbreakpt():
     exitrequested = True
 
 
-def convertPrintSyntax(filename):
-    """Convert a script to using the print function"""
-    P = utils.system("2to3 -f print -wn %s" % filename)
-    if P.sta:
-        # Conversion error: show what is going on
-        print(P.out)
-    return P.sta == 0
-
-
-def checkPrintSyntax(filename):
-    """Check whether the script in the given files uses print function syntax.
-
-    Returns the compiled object if no error was found during compiling.
-    Returns the filename if an error was found and correction has been
-    attempted.
-    Raises an exception if an error is found and no correction attempted.
-    """
-    with Path(filename).open('r') as f:
-        try:
-            script = f.read()
-            scr = compile(script, str(filename), 'exec')
-            return scr
-        except SyntaxError as err:
-            if re.compile('.*print +[^ (]').match(err.text):
-                ans = pf.warning("""..
-
-Syntax error in line %s of %s::
-
-  %s
-
-It looks like your are using a print statement instead of the print function.
-In order to prepare you for the future (Python3), pyFormex already enforces
-the use of the print function.
-This means that you have to change any print statement from::
-
-    print something
-
-into a print function call::
-
-    print(something)
-
-You can try an automatic conversion with the command::
-
-    2to3 -f print -%s
-
-If you want, I can run this command for you now. Beware though!
-This will overwrite the contents of file %s.
-
-Also, the automatic conversion is not guaranteed to work, because
-there may be other errors.
-""" % (err.lineno, err.filename, err.text, filename, filename), actions=['Not this time', 'Convert now'],)
-                if ans == 'Convert now':
-                    print(ans)
-                    if convertPrintSyntax(filename):
-                        print("Script properly converted, now running the converted script")
-                        return filename
-                raise
-
-
 def runScript(fn, argv=[]):
     """Play a formex script from file fn.
 
@@ -516,26 +443,20 @@ def runScript(fn, argv=[]):
     fn = Path(fn)
     from pyformex.timer import Timer
     t = Timer()
-    msg = "Running script (%s)" % fn
+    msg = f"Running script ({fn})"
     if pf.GUI:
         pf.GUI.scripthistory.add(str(fn))
         pf.GUI.board.write(msg, color='red')
     else:
         print(msg)
-    pf.debug("  Executing with arguments: %s" % argv, pf.DEBUG.SCRIPT)
+    pf.debug(f"  Executing with arguments: {argv}", pf.DEBUG.SCRIPT)
     encoding = None
     if fn.suffix == '.pye':
         encoding = 'pye'
-    if pf.GUI and getcfg('check_print'):
-        pf.debug("Testing script for use of print function", pf.DEBUG.SCRIPT)
-        scr = checkPrintSyntax(fn)
-        #
-        # TODO: if scr is a compiled object, we could just execute it
-        #
 
     res = playScript(Path(fn).open('r'), fn, fn, argv, encoding)
-    pf.debug("  Arguments left after execution: %s" % argv, pf.DEBUG.SCRIPT)
-    msg = "Finished script %s in %s seconds" % (fn, t.seconds())
+    pf.debug(f"  Arguments left after execution: {argv}", pf.DEBUG.SCRIPT)
+    msg = f"Finished script {fn} in {t.seconds()} seconds"
     if pf.GUI:
         pf.GUI.board.write(msg, color='red')
     else:
@@ -561,19 +482,20 @@ def runApp(appname, argv=[], refresh=False, lock=True, check=True):
     Returns the exit value of the run function. A zero value is supposed
     to mean a normal exit.
     """
-    pf.debug("runApp '%s'" % appname, pf.DEBUG.APPS)
+    pf.debug(f"runApp '{appname}'", pf.DEBUG.APPS)
     global exitrequested
     if check and len(pf.scriptlock) > 0:
-        print("!!Not executing because a script lock has been set: %s" % pf.scriptlock)
+        print("!!Not executing because a script lock has been set: "
+              f"{pf.scriptlock}")
         return
 
     from pyformex import apps
     from pyformex.timer import Timer
     t = Timer()
-    print("Loading application %s with refresh=%s" % (appname, refresh))
+    print(f"Loading application {appname} with refresh={refresh}")
     app = apps.load(appname, refresh=refresh)
     if app is None:
-        errmsg = "An  error occurred while loading application %s" % appname
+        errmsg = "An  error occurred while loading application {appname}"
         if pf.GUI:
             if apps._traceback and pf.cfg['showapploaderrors']:
                 print(apps._traceback)
@@ -581,8 +503,11 @@ def runApp(appname, argv=[], refresh=False, lock=True, check=True):
             from pyformex.gui import draw
             fn = apps.findAppSource(appname)
             if fn.exists():
-                errmsg += "\n\nYou may try executing the application as a script,\n  or you can load the source file in the editor."
-                res = draw.ask(errmsg, choices=['Run as script', 'Load in editor', "Don't bother"])
+                errmsg += ("\n\nYou may try executing the application "
+                           "as a script,\n  or you can load the source "
+                           "file in the editor.")
+                res = draw.ask(errmsg, choices=[
+                    'Run as script', 'Load in editor', "Don't bother"])
                 if res[0] in 'RL':
                     if res[0] == 'L':
                         draw.editFile(fn)
@@ -598,15 +523,23 @@ def runApp(appname, argv=[], refresh=False, lock=True, check=True):
         return
 
     if hasattr(app, '_opengl2') and not app._opengl2:
-        pf.warning("This Example can not yet be run under the pyFormex opengl2 engine.\n")
+        pf.warning("This Example can not yet be run under the pyFormex "
+                   "opengl2 engine.\n")
         return
 
     if hasattr(app, '_status') and app._status == 'unchecked':
-        pf.warning("This looks like an Example script that has been automatically converted to the pyFormex Application model, but has not been checked yet as to whether it is working correctly in App mode.\nYou can help here by running and rerunning the example, checking that it works correctly, and where needed fixing it (or reporting the failure to us). If the example runs well, you can change its status to 'checked'")
+        pf.warning(
+            "This looks like an Example script that has been automatically "
+            "converted to the pyFormex Application model, but has not been "
+            "checked yet as to whether it is working correctly in App mode.\n"
+            "You can help here by running and rerunning the example, checking "
+            "that it works correctly, and where needed fixing it (or reporting "
+            "the failure to us). If the example runs well, you can change its "
+            "status to 'checked'")
 
     if lock:
         scriptLock('__auto/app__')
-    msg = "Running application '%s' from %s" % (appname, app.__file__)
+    msg = f"Running application '{appname}' from {app.__file__}"
     pf.scriptName = appname
     if pf.GUI:
         pf.GUI.startRun()
@@ -614,13 +547,13 @@ def runApp(appname, argv=[], refresh=False, lock=True, check=True):
         pf.GUI.board.write(msg, color='green')
     else:
         print(msg)
-    pf.debug("  Passing arguments: %s" % argv, pf.DEBUG.SCRIPT)
+    pf.debug(f"  Passing arguments: {argv}", pf.DEBUG.SCRIPT)
     app._args_ = argv
     try:
         try:
             res = app.run()
         except SystemExit:
-            print ("EXIT FROM APP")
+            print("EXIT FROM APP")
             pass
         except Exception:
             raise
@@ -635,13 +568,13 @@ def runApp(appname, argv=[], refresh=False, lock=True, check=True):
         if pf.GUI:
             pf.GUI.stopRun()
 
-    pf.debug("  Arguments left after execution: %s" % argv, pf.DEBUG.SCRIPT)
-    msg = "Finished %s in %s seconds" % (appname, t.seconds())
+    pf.debug(f"  Arguments left after execution: {argv}", pf.DEBUG.SCRIPT)
+    msg = f"Finished {appname} in {t.seconds()} seconds"
     if pf.GUI:
         pf.GUI.board.write(msg, color='green')
     else:
         print(msg)
-    pf.debug("Memory: %s" % utils.vmSize(), pf.DEBUG.MEM)
+    pf.debug(f"Memory: {utils.vmSize()}", pf.DEBUG.MEM)
     return res
 
 
@@ -720,7 +653,7 @@ def processArgs(args):
         else:
             res = runAny(fn, args, remember=False)
         if res:
-            print("Error during execution of script/app %s" % fn)
+            print(f"Error during execution of script/app {fn}")
 
     return res
 
@@ -734,15 +667,15 @@ def setPrefs(res, save=False):
     If save is True, the changes will be stored to the user's
     configuration file.
     """
-    pf.debug("Accepted settings:\n%s"%res, pf.DEBUG.CONFIG)
+    pf.debug(f"Accepted settings:\n{res}", pf.DEBUG.CONFIG)
     for k in res:
         pf.cfg[k] = res[k]
         if save and pf.prefcfg[k] != pf.cfg[k]:
             pf.prefcfg[k] = pf.cfg[k]
 
-    pf.debug("New settings:\n%s"%pf.cfg, pf.DEBUG.CONFIG)
+    pf.debug(f"New settings:\n{pf.cfg}", pf.DEBUG.CONFIG)
     if save:
-        pf.debug("New preferences:\n%s"%pf.prefcfg, pf.DEBUG.CONFIG)
+        pf.debug(f"New preferences:\n{pf.prefcfg}", pf.DEBUG.CONFIG)
 
 
 ########################## print information ################################
@@ -758,7 +691,7 @@ def printLoadedApps():
     from pyformex import apps, sys
     loaded = apps.listLoaded()
     refcnt = [sys.getrefcount(sys.modules[k]) for k in loaded]
-    print(', '.join(["%s (%s)" % (k, r) for k, r in zip(loaded, refcnt)]))
+    print(', '.join([f"{k} ({r})" for k, r in zip(loaded, refcnt)]))
 
 
 ### Utilities
@@ -796,7 +729,7 @@ def chdir(path, create=False):
         if create:
             mkdir(path)
         else:
-            raise ValueError("The path %s does not exist" % path)
+            raise ValueError(f"The path {path} does not exist")
     try:
         os.chdir(str(path))
         setPrefs({'workdir': path}, save=True)
@@ -811,7 +744,7 @@ def pwdir():
     """Print the current working directory.
 
     """
-    print("Current workdir is %s" % Path.cwd())
+    print(f"Current workdir is {Path.cwd()}")
 
 
 def mkdir(path, clear=False, new=False):
@@ -850,7 +783,7 @@ def mkdir(path, clear=False, new=False):
     """
     path = Path(path).expanduser()
     if new and path.exists():
-        raise RuntimeError("Path already exists: %s" % path)
+        raise RuntimeError(f"Path already exists: {path}")
     if clear and path.exists():
         if path.is_dir():
             shutil.rmtree(str(path))
@@ -912,8 +845,8 @@ def writeGeomFile(filename, objects, sep=' ', mode='w', shortlines=False, **karg
 
     Returns the number of objects written to the file.
     """
-    pf.debug("WriteGeomFile %s; sep='%s'; shortlines=%s; kargs=%s" % (
-        filename, sep, shortlines, kargs), pf.DEBUG.PGF)
+    pf.debug(f"WriteGeomFile filename{filename}; sep='{sep}'; "
+             f"shortlines={shortlines}; kargs={kargs}", pf.DEBUG.PGF)
     filename = Path(filename)
     pf.verbose(1, f"Write PGF file {filename.absolute()}")
     f = geomfile.GeometryFile(filename, mode, sep=sep, **kargs)
@@ -949,13 +882,17 @@ def readGeomFile(filename, count=-1):
     return objects
 
 
-# Always create an interpreter
+def create_interpreter():
+    import code
+    pf.interpreter = code.InteractiveInterpreter(Globals())
 
-import code
-pf.interpreter = code.InteractiveInterpreter(Globals())
+
+# Always create an interpreter
+create_interpreter()
 
 
 ############# deprecated functions ##################
+
 
 @utils.deprecated_by('script.message', 'print')
 def message(*args):

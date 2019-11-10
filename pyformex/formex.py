@@ -43,7 +43,6 @@ from pyformex.geometry import Geometry
 ##   Formex class
 ##
 #########################
-#
 
 
 class Formex(Geometry):
@@ -2248,9 +2247,9 @@ maxprop  = %s
         if atol is None:
             atol = 1.e-5*self.dsize()
         if self.nplex() == 2:
-            return cut2AtPlane(self, p, n, side, atol, newprops)
+            return _cut2AtPlane(self, p, n, side, atol, newprops)
         elif self.nplex() == 3:
-            return cut3AtPlane(self, p, n, side, atol, newprops)
+            return _cut3AtPlane(self, p, n, side, atol, newprops)
         else:
             # OTHER PLEXITUDES NEED TO BE IMPLEMENTED
             raise ValueError("Formex should be plex-2 or plex-3")
@@ -2622,7 +2621,7 @@ def _select_side(side, alist):
         return alist
 
 
-def cut2AtPlane(F, p, n, side='', atol=None, newprops=None):
+def _cut2AtPlane(F, p, n, side='', atol=None, newprops=None):
     """Returns all elements of the Formex cut at plane.
 
     F is a Formex of plexitude 2.
@@ -2631,7 +2630,7 @@ def cut2AtPlane(F, p, n, side='', atol=None, newprops=None):
 
     The return value is:
 
-    - with side = '+' or '-' or 'positive'or 'negative' :
+    - with side = '+' or '-' :
       a Formex of the same plexitude with all elements
       located completely at the positive/negative side of the plane(s) (p,n)
       retained, all elements lying completely at the negative/positive side
@@ -2644,13 +2643,15 @@ def cut2AtPlane(F, p, n, side='', atol=None, newprops=None):
     a tolerance can be specified. Points lying within the tolerance
     distance will be considered lying in the plane, and no cutting near
     these points.
+
+    >>> F = Formex('l:2').replic(2)
     """
     side = _sane_side(side)
     dist = F.distanceFromPlane(p, n)
     if atol is None:
         atol = 1.e-5*dist.max()
-    above = sum(dist>atol, -1)
-    below = sum(dist<-atol, -1)
+    above = np.sum(dist>atol, axis=-1)
+    below = np.sum(dist<-atol, axis=-1)
     A = F.clip(below==0)
     B = F.clip(above==0)
     cutting = (above>0)*(below>0)
@@ -2677,7 +2678,7 @@ def cut2AtPlane(F, p, n, side='', atol=None, newprops=None):
     return _select_side(side, [A, B])
 
 
-def cut3AtPlane(F, p, n, side='', atol=None, newprops=None):
+def _cut3AtPlane(F, p, n, side='', atol=None, newprops=None):
     """_Returns all elements of the Formex cut at plane(s).
 
     F is a Formex of plexitude 3.
@@ -2795,7 +2796,7 @@ def cut3AtPlane(F, p, n, side='', atol=None, newprops=None):
 def _cutElements3AtPlane(F, p, n, newprops=None, side='', atol=0.):
     """_This function needs documentation.
 
-    Should it be called by the user? or only via cut3AtPlane?
+    Should it be called by the user? or only via _cut3AtPlane?
     For now, lets suppose the last, so no need to check arguments here.
 
     newprops should be a list of 7 values: each an integer or None

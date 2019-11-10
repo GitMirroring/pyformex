@@ -1064,7 +1064,7 @@ def trf2CS(CS, angle_spec=at.DEG):
         from pyformex.geomtools import rotationAngle
         r, ax = rotationAngle(CS[0]-CS[3], CS[1]-CS[3])
         if abs(r-90.)<tol:
-            if sum(abs(at.normalize(CS[2]-CS[3]) - ax))<tol:
+            if np.sum(abs(at.normalize(CS[2]-CS[3]) - ax))<tol:
                 return True
         return False
     if isOrthogonal(CS) == False:

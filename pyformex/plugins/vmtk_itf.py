@@ -249,7 +249,7 @@ def remesh(self, elementsizemode='edgelength', edgelength=None, area=None,
         else:
             ps = self.propSet()
             mask = in1d(ar1=ps, ar2=checkArray1D(includeprop))
-            if sum(mask)==0:
+            if np.sum(mask)==0:
                 utils.warn("warn_vmtk_includeprop", data=(includeprop, ps))
                 return self
             excludeprop = ps[~mask]
@@ -364,8 +364,8 @@ def vmtkDistanceOfSurface(self, S, tryfixsign=True):
         from pyformex.plugins.vtk_itf import findElemContainingPoint
         cellids = findElemContainingPoint(self, S.coords+vdist)
         notFound = cellids==-1
-        if sum(notFound)>0:
-            print ("%d (of %d) points have not been found inside any cell. Check tolerance of findElemContainingPoint"%(sum(notFound), S.ncoords()))
+        if np.sum(notFound)>0:
+            print ("%d (of %d) points have not been found inside any cell. Check tolerance of findElemContainingPoint"%(np.sum(notFound), S.ncoords()))
         nc = self.areaNormals()[1][cellids]  # normals of cellids
         sdist1 = sign(dotpr(nc, vdist))*abs(sdist)
         sdist[~notFound] = sdist1[~notFound]

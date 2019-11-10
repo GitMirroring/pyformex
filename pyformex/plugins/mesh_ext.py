@@ -268,9 +268,9 @@ def nodalAveraging(self, val, iter=1, mask=None, includeself=False):
         nadj = concatenate([nadj, arange(alen(nadj)).reshape(-1, 1)], axis=1)
     inadj = nadj>=0  # False if == -1
     lnadj = inadj.sum(axis=1)  # nr of adjacent nodes
-    
-    lnadj = lnadj.astype(np.float32)  # NEEDED!!!, otherwise it becomes float64 and fails if mask is not None !  
-    
+
+    lnadj = lnadj.astype(np.float32)  # NEEDED!!!, otherwise it becomes float64 and fails if mask is not None !
+
     if mask is None:
         for j in range(iter):
             avgval = np.sum(avgval[nadj]*inadj, axis=1)/lnadj  # multiplying by inadj set to zero the values where nadj==-1
@@ -312,7 +312,7 @@ def edgeSpin(edges, elems, check=True):
         n1 = n0[:, ::-1]
         spinbad = [(edges == elems[:, i]).sum(axis=1)==2 for i in n1]
         spinbad = array(sum(spinbad, axis=0), dtype=bool)
-        diff = sum(spinok==spinbad)
+        diff = np.sum(spinok==spinbad)
         if diff>0:
             raise ValueError("there are %d edges which are not in elems" % diff)
     return spinok

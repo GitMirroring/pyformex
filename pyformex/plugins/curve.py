@@ -352,14 +352,14 @@ class Curve(Geometry):
         return atl
 
 
-    def atChordal(self, chordal, at=None):
+    def atChordal(self, chordal, atl=None):
         """Return parameter values to approximate within given chordal error.
 
         Parameters:
 
         - chordal: relative tolerance on the distance of the chord to the
           curve. The tolerance is relative to the curve's charLength().
-        - at: list of floats: list of parameter values that need to be
+        - atl: list of floats: list of parameter values that need to be
           included in the result. The list should contain increasing values
           in the curve's parameter range. If not specified, a default is
           set assuring that the curve is properly approximated. If you
@@ -373,16 +373,16 @@ class Curve(Geometry):
         chord.
         """
         # Create first approximation
-        if at is None:
+        if atl is None:
             if hasattr(self, 'degree'):
                 ndiv = self.degree
             else:
                 ndiv = 1
-            at = self.atApproximate(nseg=ndiv*self.nparts)
-        charlen = self.approxAt(at).charLength()
+            atl = self.atApproximate(nseg=ndiv*self.nparts)
+        charlen = self.approxAt(atl).charLength()
 
         # Split in handled and to-be-handled
-        at, bt = list(at[:1]), list(at[1:])
+        atl, bt = list(atl[:1]), list(atl[1:])
 
         # Handle segment by segment
         #
@@ -393,12 +393,12 @@ class Curve(Geometry):
         #    etc...
         #
         while len(bt) > 0:
-            c0, c2 = at[-1], bt[0]
+            c0, c2 = atl[-1], bt[0]
             if c2 > c0:
                 c1 = 0.5*(c0+c2)
                 X = self.pointsAt([c0, c1, c2])
                 XM = 0.5*(X[0]+X[2])
-                d = at.length(X[1]-XM) / charlen
+                d = pf.arraytools.length(X[1]-XM) / charlen
 
                 if d >= chordal:
                     # need refinement: put new point in front of todo list
@@ -406,21 +406,21 @@ class Curve(Geometry):
                     continue
 
             # move on
-            at.append(bt.pop(0))
+            atl.append(bt.pop(0))
 
-        return at
+        return atl
 
 
-    def approxAt(self, at):
+    def approxAt(self, atl):
         """Create a PolyLine approximation with specified parameter values.
 
         Parameters:
 
-        - `at`: a list of parameter values in the curve parameter range.
+        - `atl`: a list of parameter values in the curve parameter range.
           The Curve points at these parameter values are connected with
           straight segments to form a PolyLine approximation.
         """
-        X = self.pointsAt(at)
+        X = self.pointsAt(atl)
 
         PL = PolyLine(X, closed=self.closed)
         return PL.setProp(self.prop)
@@ -461,12 +461,12 @@ class Curve(Geometry):
 
         """
         if nseg or ndiv or equidistant:
-            at = self.atApproximate(nseg, ndiv, equidistant, npre)
+            atl = self.atApproximate(nseg, ndiv, equidistant, npre)
         else:
-            at = self.atChordal(chordal)
-        if self.closed and at[-1] == float(self.nparts):
-            at = at[:-1]
-        return self.approxAt(at)
+            atl = self.atChordal(chordal)
+        if self.closed and atl[-1] == float(self.nparts):
+            atl = atl[:-1]
+        return self.approxAt(atl)
 
 
     # For compatibility/convenience
@@ -607,7 +607,7 @@ class Curve(Geometry):
 
         """
         if scale is not None:
-            scale = at.cheackArray(scale, shape=(self.ncoords(), 3), kind='f', allow='i')
+            scale = at.checkArray(scale, shape=(self.ncoords(), 3), kind='f', allow='i')
 
         # translate input coords to origin
         base = coords.translate(-Coords(origin))
@@ -1039,7 +1039,7 @@ class PolyLine(Curve):
         - `B`: normalized binormal vector to the curve at `npts` points
         """
         if isinstance(avgdir, np.ndarray):
-            T = at.cheackArray(avgdir, (self.ncoords(), 3), 'f')
+            T = at.checkArray(avgdir, (self.ncoords(), 3), 'f')
         elif avgdir:
             T = self.avgDirections()
         else:
@@ -2026,7 +2026,7 @@ class Contour(Curve):
     def __init__(self, coords, elems):
         Geometry.__init__(self)
         self.prop = None
-        self.coords = Coords(at.cheackArray(coords, (-1, 3), 'f'))
+        self.coords = Coords(at.checkArray(coords, (-1, 3), 'f'))
         self.elems = Varray(elems)
         first = self.elems.col(0)
         last = self.elems.col(-1)
@@ -2101,11 +2101,11 @@ class Contour(Curve):
         return [self.stroke(i).length() for i in range(self.nparts)]
 
 
-    def atChordal(self, chordal=0.01, at=None):
+    def atChordal(self, chordal=0.01, atl=None):
         # Define specialized preapproximation
         if at is None:
-            at = self.atApproximate(ndiv=self.elems.lengths)
-        return Curve.atChordal(self, chordal, at)
+            atl = self.atApproximate(ndiv=self.elems.lengths)
+        return Curve.atChordal(self, chordal, atl)
 
 
     def toMesh(self):

@@ -30,6 +30,7 @@ pyFormex Geometry File (PGF) format.
 
 import re
 from distutils.version import StrictVersion as Version
+
 import numpy as np
 
 import pyformex as pf
@@ -133,7 +134,7 @@ class GeometryFile(object):
         filename = Path(filename)
         if version is None:
             version = GeometryFile._version_
-        if not version in ['1.9', '2.0', '2.1']:
+        if version not in ['1.9', '2.0', '2.1']:
             raise ValueError(f"Can not read/write GeometryFile "
                              f"of version {version}")
         self.version = version
@@ -144,12 +145,12 @@ class GeometryFile(object):
             else:
                 mode = 'wb'
         # Always force binary mode
-        if not 'b' in mode:
+        if 'b' not in mode:
             mode += 'b'
 
         # Check final mode
         if mode not in ['rb', 'wb', 'ab']:
-            raise ValueError("Invalid file  open mode %s " % mode)
+            raise ValueError(f"Invalid file  open mode {mode} ")
 
         pf.debug(f"Opening PGF file {filename} in {mode} mode", pf.DEBUG.PGF)
         self.file = utils.File(filename, mode, compr, level, delete_temp)
@@ -248,7 +249,8 @@ class GeometryFile(object):
         """
         if not self.writing:
             raise RuntimeError("File is not opened for writing")
-        filewrite.writeData(self.fil, data, sep=sep, fmt=self.fmt[data.dtype.kind])
+        filewrite.writeData(self.fil, data, sep=sep,
+                            fmt=self.fmt[data.dtype.kind])
         self.writeline('')  # Add a '\n'
 
 
@@ -432,7 +434,8 @@ class GeometryFile(object):
         # resets the original value).
         if pf.cfg['webgl/avoid_fewgl_read_pgf_bug']:
             save_first = F.coords[0, 0]
-            F.coords.view(np.int32)[0, 0] &= -2  # Force least significant bit of the first byte to zero
+            # Force least significant bit of the first byte to zero
+            F.coords.view(np.int32)[0, 0] &= -2
         self.writeData(F.coords, sep)
         if pf.cfg['webgl/avoid_fewgl_read_pgf_bug']:
             F.coords[0, 0] = save_first
@@ -444,7 +447,6 @@ class GeometryFile(object):
         if hasnorm:
             self.writeData(F.normals, sep)
         if color == 'element' or color == 'vertex':
-            #print("COLOR IS TYPE %s" % Fc.dtype)
             self.writeData(Fc, sep)
         for field in F.fields:
             fld = F.fields[field]
@@ -465,9 +467,11 @@ class GeometryFile(object):
         """
         if sep is None:
             sep = self.sep
-        head = "# objtype='%s'; ncoords=%s; closed=%s; sep='%s'" % (F.__class__.__name__, F.coords.shape[0], F.closed, sep)
+        head = (f"# objtype='{F.__class__.__name__}'; "
+                f"ncoords={F.coords.shape[0]}; "
+                f"closed={ F.closed}; sep='{sep}'")
         if name:
-            head += "; name='%s'" % name
+            head += f"; name='{name}'"
         if extra:
             head += extra
         self.writeline(head)
@@ -487,7 +491,8 @@ class GeometryFile(object):
 
         This is equivalent to writeCurve(F,name,sep,objtype='BezierSpline')
         """
-        self.writeCurve(F, name=name, sep=sep, objtype='BezierSpline', extra="; degree=%s" % F.degree)
+        self.writeCurve(F, name=name, sep=sep, objtype='BezierSpline',
+                        extra=f"; degree={F.degree}")
 
 
     def writeNurbsCurve(self, F, name=None, sep=None, extra=None):
@@ -501,9 +506,11 @@ class GeometryFile(object):
         """
         if sep is None:
             sep = self.sep
-        head = "# objtype='%s'; ncoords=%s; nknots=%s; closed=%s; sep='%s'" % (F.__class__.__name__, F.coords.shape[0], F.knots.shape[0], F.closed, sep)
+        head = (f"# objtype='{F.__class__.__name__}'; "
+                f"ncoords={F.coords.shape[0]}; nknots={F.knots.shape[0]}; "
+                f"closed={F.closed}; sep='{sep}'")
         if name:
-            head += "; name='%s'" % name
+            head += f"; name='{name}'"
         if extra:
             head += extra
         self.writeline(head)
@@ -522,9 +529,12 @@ class GeometryFile(object):
         """
         if sep is None:
             sep = self.sep
-        head = "# objtype='%s'; ncoords=%s; nuknots=%s; nvknots=%s; uclosed=%s; vclosed=%s; sep='%s'" % (F.__class__.__name__, F.coords.shape[0], F.uknots.shape[0], F.uknots.shape[0], F.closed[0], F.closed[1], sep)
+        head = (f"# objtype='{F.__class__.__name__}'; "
+                f"ncoords={F.coords.shape[0]}; nuknots={F.uknots.shape[0]}; "
+                f"nvknots={F.vknots.shape[0]}; "
+                f"uclosed={F.closed[0]}; vclosed={F.closed[1]}; sep='{sep}'")
         if name:
-            head += "; name='%s'" % name
+            head += f"; name='{name}'"
         if extra:
             head += extra
         self.writeline(head)
@@ -551,10 +561,10 @@ class GeometryFile(object):
 
             Currently, only bool, int, float and str types are stored.
             """
-            okkeys = [k for k in attrib
-                           if k is not 'color' and (
-                               isinstance(attrib[k], (bool, int, float, str))
-                               or isInt(attrib[k]) or isFloat(attrib[k]))]
+            okkeys = [k for k in attrib if (k != 'color')
+                      and (isinstance(attrib[k], (bool, int, float, str))
+                           or at.isInt(attrib[k])
+                           or at.isFloat(attrib[k]))]
             return utils.selectDict(attrib, okkeys)
 
         # We rely on Attributes __repr__ method, but multiple line
@@ -575,13 +585,13 @@ class GeometryFile(object):
             s = re.sub('\n *', '', s)
             # In case arrays are stored, remove the dtype (only int and float
             # dtypes are supported, and type is obvious from the stored values)
-            s = re.sub(', *dtype=[^)]*\)', ')', s)
+            s = re.sub(r', *dtype=[^)]*\)', ')', s)
             # Write the result to the file
-            self.writeline("# attrib = %s" % s)
+            self.writeline(f"# attrib = {s}")
 
 
-###########################################################################
-        ### READING ###
+    #######################################################################
+    ### READING ###
 
 
     def read(self, count=-1, warn_version=True):
@@ -611,9 +621,13 @@ class GeometryFile(object):
 
         if Version(self.version) < Version('1.6'):
             if warn_version:
-                pf.warning("This is an old PGF format (%s). We recommend you to convert it to a newer format. The geometry import menu contains an item to upgrade a PGF file to the latest format (%s)." % (self.version, GeometryFile._version_))
+                pf.warning(
+                    f"This is an old PGF format ({self.version}). "
+                    "We recommend you to convert it to a newer format. "
+                    "The geometry import menu contains an item to upgrade "
+                    "a PGF file to the latest format "
+                    f"({GeometryFile._version_}).")
             return self.readLegacy(count)
-
 
         while True:
             s = self.readline()
@@ -662,7 +676,9 @@ class GeometryFile(object):
         try:
             exec(s, loc, kargs)
         except Exception:
-            raise RuntimeError("This does not look like a regular pyFormex geometry file. I got stuck on the following line:\n==> %s" % s)
+            raise RuntimeError(
+                "This does not look like a regular pyFormex geometry file. "
+                f"I got stuck on the following line:\n==> {s}")
         return kargs
 
 
@@ -677,7 +693,7 @@ class GeometryFile(object):
         if s is None:
             s = self.readline()
 
-        pf.debug("PGF header line: %s" % s, pf.DEBUG.PGF)
+        pf.debug(f"PGF header line: {s}", pf.DEBUG.PGF)
         pos = s.rfind(')')
         s = s[pos+1:].strip()
         kargs = self.decode(s)
@@ -697,18 +713,22 @@ class GeometryFile(object):
         self.header_done = True
 
 
-    def readGeometry(self, objtype='Formex', name=None, nelems=None, ncoords=None, nplex=None, props=None, eltype=None, normals=None, color=None, colormap=None, closed=None, degree=None, nknots=None, sep=None, **kargs):
+    def readGeometry(self, objtype='Formex', name=None, nelems=None,
+                     ncoords=None, nplex=None, props=None, eltype=None,
+                     normals=None, color=None, colormap=None, closed=None,
+                     degree=None, nknots=None, sep=None, **kargs):
         """Read a geometry record of a pyFormex geometry file.
 
         If an object was successfully read, it is set in self.geometry
         """
-        pf.debug("Reading object of type %s" % objtype, pf.DEBUG.INFO)
+        pf.debug(f"Reading object of type {objtype}", pf.DEBUG.INFO)
         self.geometry = None
 
         if objtype == 'Formex':
             obj = self.readFormex(nelems, nplex, props, eltype, sep)
         elif objtype in ['Mesh', 'TriSurface']:
-            obj = self.readMesh(ncoords, nelems, nplex, props, eltype, normals, sep, objtype)
+            obj = self.readMesh(ncoords, nelems, nplex, props, eltype,
+                                normals, sep, objtype)
         elif objtype == 'PolyLine':
             obj = self.readPolyLine(ncoords, closed, sep)
         elif objtype == 'BezierSpline':
@@ -718,7 +738,8 @@ class GeometryFile(object):
         elif objtype in globals() and hasattr(globals()[objtype], 'read_geom'):
             obj = globals()[objtype].read_geom(self, **kargs)
         else:
-            print("Can not (yet) read objects of type %s from geometry file: skipping" % objtype)
+            print(f"Can not (yet) read objects of type {objtype} "
+                  "from geometry file: skipping")
 
         if obj is not None:
             if color is not None:
@@ -746,7 +767,8 @@ class GeometryFile(object):
                             # Read the color array
                             color = at.readArray(self.fil, colortype, colorshape, sep=sep)
                         except Exception as e:
-                            print("Invalid color array on PGF file: skipped. Traceback: %s" % e)
+                            print("Invalid color array on PGF file: skipped. "
+                                  f"Traceback: {e}")
                             color = None
 
                 else:
@@ -759,7 +781,8 @@ class GeometryFile(object):
                     try:
                         color = at.checkArray(color, colorshape, colortype)
                     except Exception as e:
-                        print("Invalid color attribute on PGF file: skipped. Traceback: %s" % e)
+                        print("Invalid color attribute on PGF file: skipped. "
+                              f"Traceback: {e}")
                         color = None
 
             obj.attrib.color = color
@@ -787,7 +810,11 @@ class GeometryFile(object):
         except Exception:
             # Attributes readback may produce an error with
             # complex data types, e.g. vertex color array
-            pf.warning("GeometryFile.read: Error while reading an Attribute block. The current version does not support the readback of some complex attribute data types (like a vertex color array). All attributes in this block will be skipped.")
+            pf.warning("GeometryFile.read: Error while reading an Attribute "
+                       "block. The current version does not support the "
+                       "readback of some complex attribute data types "
+                       "(like a vertex color array). All attributes in "
+                       "this block will be skipped.")
 
 
     def readFormex(self, nelems, nplex, props, eltype, sep):
@@ -806,7 +833,8 @@ class GeometryFile(object):
         return Formex(f, p, eltype)
 
 
-    def readMesh(self, ncoords, nelems, nplex, props, eltype, normals, sep, objtype='Mesh'):
+    def readMesh(self, ncoords, nelems, nplex, props, eltype,
+                 normals, sep, objtype='Mesh'):
         """Read a Mesh from a pyFormex geometry file.
 
         The following arrays are read from the file:
@@ -889,11 +917,13 @@ class GeometryFile(object):
         coords = at.readArray(self.fil, at.Float, (ncoords, ndim), sep=sep)
         uknots = at.readArray(self.fil, at.Float, (nuknots,), sep=sep)
         vknots = at.readArray(self.fil, at.Float, (nvknots,), sep=sep)
-        return NurbsSurface(control=coords, knots=(uknots, vknots), closed=(uclosed, vclosed))
+        return NurbsSurface(control=coords, knots=(uknots, vknots),
+                            closed=(uclosed, vclosed))
 
 
-###########################################################################
-        ### OLD READ FUNCTIONS ###
+    #######################################################################
+    ### OLD READ FUNCTIONS ###
+
 
     def readLegacy(self, count=-1):
         """Read the objects from a pyFormex Geometry File format <= 1.7.
@@ -911,7 +941,6 @@ class GeometryFile(object):
         if not self.header_done:
             self.readHeader()
         eltype = None  # for compatibility with pre 1.1 .formex files
-        #ndim = 3
         while True:
             objtype = 'Formex'  # the default obj type
             obj = None
@@ -935,29 +964,28 @@ class GeometryFile(object):
                 continue
 
 
-            ###
-            ###  THIS WILL USE UNDEFINED VALUES FROM A PREVIOUS OBJECT
-            ###  THIS SHOULD THEREFORE BE CHANGED !!!!
-            ###
+            # TODO: !! THIS WILL USE UNDEFINED VALUES FROM A PREVIOUS OBJECT
+            # !! THIS SHOULD THEREFORE BE CHANGED !!!!
             try:
                 exec(s[1:].strip())
-                #pf.debug("READ COLOR: %s" % str(color),pf.DEBUG.INFO)
+                # pf.debug(f"READ COLOR: {str(color)}",pf.DEBUG.INFO)
             except Exception:
                 nelems = ncoords = None
 
             if nelems is None and ncoords is None:
                 # For historical reasons, this is a certain way to test
                 # that no geom data block is following
-                pf.debug("SKIPPING %s" % s, pf.DEBUG.LEGACY)
+                pf.debug(f"SKIPPING {s}", pf.DEBUG.LEGACY)
                 continue  # not a legal header: skip
 
-            pf.debug("Reading object of type %s" % objtype, pf.DEBUG.INFO)
+            pf.debug(f"Reading object of type {objtype}", pf.DEBUG.INFO)
 
             # OK, we have a legal header, try to read data
             if objtype == 'Formex':
                 obj = self.readFormex(nelems, nplex, props, eltype, sep)
             elif objtype in ['Mesh', 'TriSurface']:
-                obj = self.readMesh(ncoords, nelems, nplex, props, eltype, normals, sep, objtype)
+                obj = self.readMesh(ncoords, nelems, nplex, props, eltype,
+                                    normals, sep, objtype)
             elif objtype == 'PolyLine':
                 obj = self.readPolyLine(ncoords, closed, sep)
             elif objtype == 'BezierSpline':
@@ -965,7 +993,7 @@ class GeometryFile(object):
                     # This looks like a version 1.3 BezierSpline
                     obj = self.oldReadBezierSpline(ncoords, nparts, closed, sep)
                 else:
-                    if not 'degree' in s:
+                    if 'degree' not in s:
                         # compatibility with 1.4  BezierSpline records
                         degree = 3
                     obj = self.readBezierSpline(ncoords, closed, degree, sep)
@@ -974,7 +1002,8 @@ class GeometryFile(object):
             elif objtype in globals() and hasattr(globals()[objtype], 'read_geom'):
                 obj = globals()[objtype].read_geom(self)
             else:
-                print("Can not (yet) read objects of type %s from geometry file: skipping" % objtype)
+                print(f"Can not (yet) read objects of type {objtype} "
+                      "from geometry file: skipping")
                 continue  # skip to next header
 
 

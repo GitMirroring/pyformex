@@ -43,6 +43,8 @@ import numpy as np
 from pyformex import arraytools as at
 from pyformex import utils
 
+__all__ = ['Coords', 'bbox', 'bboxIntersection', 'origin',
+           'pattern', 'xpattern', 'align']
 
 ###########################################################################
 ##

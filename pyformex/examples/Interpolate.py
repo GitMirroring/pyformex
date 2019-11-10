@@ -60,7 +60,7 @@ def run():
     drawNumbers(c)
 
     pause()
-    d = interpolate(a, b, n, swap=True)
+    d = a.interpolate(b, n, swap=True)
     clear()
     print("Interpolate again with swapped order")
     draw(d)

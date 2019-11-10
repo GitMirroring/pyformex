@@ -854,7 +854,6 @@ class Geometry(ABC):
         pass
 
 
-    @utils.warning("warn_select_changed")
     def select(self, sel, compact=False):
         """Select some element(s) from a Geometry.
 
@@ -888,10 +887,10 @@ class Geometry(ABC):
         clip: Like select, but with compact=True as default.
 
         """
+        utils.warn("warn_select_changed")
         return self._select(sel, compact=compact)
 
 
-    @utils.warning("warn_select_changed")
     def cselect(self, sel, compact=False):
         """Return the Geometry with the selected elements removed.
 
@@ -925,10 +924,10 @@ class Geometry(ABC):
         cclip: Like cselect, but with compact=True as default.
 
         """
+        utils.warn("warn_select_changed")
         return self._select(at.complement(sel, self.nelems()), compact=compact)
 
 
-    @utils.warning("warn_clip_changed")
     def clip(self, sel):
         """Return a Geometry only containing the selected elements.
 
@@ -941,10 +940,10 @@ class Geometry(ABC):
         cclip: The complement of clip, returning all but the selected elements.
 
         """
+        utils.warn("warn_clip_changed")
         return self.select(sel, compact=True)
 
 
-    @utils.warning("warn_clip_changed")
     def cclip(self, sel):
         """Return a Geometry with the selected elements removed.
 
@@ -956,6 +955,7 @@ class Geometry(ABC):
         cselect: Return a Geometry with only the selected elements.
         clip: The complement of cclip, returning only the selected elements.
         """
+        utils.warn("warn_clip_changed")
         return self.cselect(sel, compact=True)
 
 
