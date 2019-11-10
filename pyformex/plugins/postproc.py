@@ -28,22 +28,25 @@ Postprocessing means collecting a geometrical model and computed values
 from a numerical simulation, and render the values on the domain.
 """
 
-from pyformex.arraytools import *
+import numpy as np
 
 
 # Some functions to calculate a scalar value from a vector
 # TODO: base these on numpy.linalg.norm or arraytools.norm
 def norm2(A):
-    return sqrt(square(asarray(A)).sum(axis=-1))
+    return np.sqrt(np.square(np.asarray(A)).sum(axis=-1))
+
 
 def norm(A, x):
-    return power(power(asarray(A), x).sum(axis=-1), 1./x)
+    return np.power(np.power(np.asarray(A), x).sum(axis=-1), 1./x)
+
 
 def max(A):
-    return asarray(A).max(axis=-1)
+    return np.asarray(A).max(axis=-1)
+
 
 def min(A):
-    return asarray(A).min(axis=-1)
+    return np.asarray(A).min(axis=-1)
 
 
 def frameScale(nframes=10, cycle='up', shape='linear'):
@@ -65,11 +68,11 @@ def frameScale(nframes=10, cycle='up', shape='linear'):
 
       ``'sine'``: sinusoidal scaling
     """
-    s = arange(nframes+1)
+    s = np.arange(nframes+1)
     if cycle in ['updown', 'revert']:
-        s = concatenate([s, fliplr(s[:-1].reshape((1, -1)))[0]])
+        s = np.concatenate([s, np.fliplr(s[:-1].reshape((1, -1)))[0]])
     if cycle in ['revert']:
-        s = concatenate([s, -fliplr(s[:-1].reshape((1, -1)))[0]])
+        s = np.concatenate([s, -np.fliplr(s[:-1].reshape((1, -1)))[0]])
     return s.astype(float)/nframes
 
 

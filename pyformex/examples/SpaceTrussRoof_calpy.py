@@ -193,7 +193,7 @@ def run():
 
     if pf.options.gui:
 
-        from pyformex.plugins.postproc import niceNumber, frameScale
+        from pyformex.plugins.postproc import frameScale
         from pyformex.gui.colorscale import ColorScale
         from pyformex.opengl.decors import ColorLegend
 

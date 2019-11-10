@@ -38,6 +38,8 @@ geometrical models like those used in Finite Element models.
 It also contains some useful functions to create such models.
 """
 
+import itertools
+
 import numpy as np
 
 from pyformex import utils
@@ -1807,7 +1809,7 @@ class Mesh(Geometry):
 
         ML = self.splitByConnection(1, sort='')
         nm = [np.intersect1d(Mi.elems, Mj.elems)
-              for Mi, Mj in at.combinations(ML, 2)]
+              for Mi, Mj in itertools.combinations(ML, 2)]
         return np.unique(at.concat(nm))
 
 
@@ -1834,7 +1836,7 @@ class Mesh(Geometry):
         elems = self.getElemEdges()
         p = self.partitionByConnection(2, sort='')
         eL = [elems[p==i] for i in np.unique(p)]
-        nm = [np.intersect1d(ei, ej) for ei, ej in at.combinations(eL, 2)]
+        nm = [np.intersect1d(ei, ej) for ei, ej in itertools.combinations(eL, 2)]
         return np.unique(at.concat(nm))
 
 
@@ -1854,7 +1856,7 @@ class Mesh(Geometry):
 
         ML = self.splitByConnection(2, sort='')
         nm = [np.intersect1d(Mi.elems, Mj.elems)
-              for Mi, Mj in at.combinations(ML, 2)]
+              for Mi, Mj in itertools.combinations(ML, 2)]
         return np.unique(at.concat(nm))
 
 

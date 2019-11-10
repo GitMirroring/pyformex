@@ -27,13 +27,15 @@ Properties can really be just about any Python object.
 Properties can be attributed to a set of geometrical elements.
 """
 
+import copy
+
+import numpy as np
 
 import pyformex as pf
+from pyformex import arraytools as at
 from pyformex import Path
 from pyformex.flatkeydb import FlatDB
 from pyformex.mydict import Dict, CDict
-from pyformex.arraytools import *
-import copy
 
 #################################################################
 # This first part still needs to be changed.
@@ -41,6 +43,7 @@ import copy
 
 _matDB = None
 _secDB = None
+
 
 def setMaterialDB(mat):
     """Set the global materials database.
@@ -54,6 +57,7 @@ def setMaterialDB(mat):
         _matDB = mat
     else:
         _matDB = MaterialDB(mat)
+
 
 def setSectionDB(sec):
     """Set the global sections database.
@@ -195,7 +199,6 @@ class ElemSection(CDict):
             self.orientation = orientation
 
 
-
     def addSection(self, section):
         """Create or replace the section properties of the element.
 
@@ -209,9 +212,9 @@ class ElemSection(CDict):
             else:
                 pf.warning("Section '%s' is not in the database" % section)
         elif isinstance(section, dict):
-            # WE COULD ADD AUTOMATIC CALCULATION OF SECTION PROPERTIES
-            #self.computeSection(section)
-            #print(section)
+            # TODO: WE COULD ADD AUTOMATIC CALCULATION OF SECTION PROPERTIES
+            # self.computeSection(section)
+            # print(section)
             _secDB[section['name']] = CDict(section)
             self.section = _secDB[section['name']]
         elif section is None:
@@ -226,8 +229,8 @@ class ElemSection(CDict):
             return
         if section['sectiontype'] == 'circ':
             r = section['radius']
-            A = pi * r**2
-            I = pi * r**4 / 4
+            A = np.pi * r**2
+            I = np.pi * r**4 / 4      # noqa: E741
             section.update({'cross_section': A,
                             'moment_inertia_11': I,
                             'moment_inertia_22': I,
@@ -310,12 +313,12 @@ class CoordSystem(object):
         """
         try:
             csys = csys[0].upper()
-            if not csys in CoordSystem.valid_csys:
-                raise
-            cdata = asarray(cdata).flatten()
+            if csys not in CoordSystem.valid_csys:
+                raise ValueError
+            cdata = np.asarray(cdata).flatten()
             if len(cdata) != 6:
-                raise
-        except Exception:
+                raise ValueError
+        except ValueError:
             raise ValueError("Invalid initialization data for CoordSystem")
         self.sys = csys
         self.data = cdata
@@ -337,16 +340,17 @@ class Amplitude(object):
     value?)
     """
 
-    def __init__(self, data, definition='TABULAR', atime='STEP TIME', smoothing=None):
+    def __init__(self, data, definition='TABULAR', atime='STEP TIME',
+                 smoothing=None):
         """Create a new amplitude."""
         if definition in ['TABULAR', 'SMOOTH STEP']:
             if atime in ['STEP TIME', 'TOTAL TIME']:
-                self.data = checkArray(data, (-1, 2), 'f', 'i')
+                self.data = at.checkArray(data, (-1, 2), 'f', 'i')
                 self.type = definition
                 self.atime = atime
                 if definition == 'TABULAR':
                     if smoothing is not None:
-                        self.type += ', SMOOTHING=%s'%smoothing
+                        self.type += f", SMOOTHING={smoothing}"
         else:
             raise ValueError("Expected definition = 'TABULAR' or 'SMOOTH STEP'")
 
@@ -362,8 +366,8 @@ def checkIdValue(values):
     If ok, return the values as a list of (int,float) tuples.
     """
     try:
-        l = [len(v) for v in values]
-        if min(l) == 2 and max(l) == 2:
+        lv = [len(v) for v in values]
+        if min(lv) == 2 and max(lv) == 2:
             return [(int(i), float(v)) for i, v in values]
     except Exception:
         raise ValueError("Expected a list of (int,float) tuples")
@@ -390,8 +394,8 @@ def checkArrayOrIdValue(values):
 
     """
     try:
-        v = checkArray(values, (6,), 'f', 'i', ndim=1)
-        w = where(v != 0.0)[0]
+        v = at.checkArray(values, (6,), 'f', 'i', ndim=1)
+        w = np.where(v != 0.0)[0]
         values = [(i, v[i]) for i in w]
     except Exception:
         values = checkIdValue(values)
@@ -442,10 +446,13 @@ def checkString(a, valid):
     raise ValueError
 
 
+####################################################
 # Create automatic names for node and element sets
+
 
 def autoName(base, *args):
     return (base + '_%s' * len(args)) % args
+
 
 # The following are not used by the PropertyDB class,
 # but may be convenient for the user in applications
@@ -453,11 +460,14 @@ def autoName(base, *args):
 Nset_prefix = 'Nset'
 Eset_prefix = 'Eset'
 
+
 def Nset(*args):
     return autoName(Nset_prefix, *args)
 
+
 def Eset(*args):
     return autoName(Eset_prefix, *args)
+
 
 #############################################################
 ##################### Properties Database ###################
@@ -523,7 +533,7 @@ class PropertyDB(Dict):
         self.prop = []
         self.nprop = []
         self.eprop = []
-        #self.mprop = []
+        # self.mprop = []
 
     @staticmethod
     def matDB():
@@ -591,7 +601,7 @@ class PropertyDB(Dict):
         if name is None and 'setname' in kargs:
             # allow for backwards compatibility
             pf.utils.warn("warn_properties_setname")
-            name = setname
+            name = kargs['setname']
         if name is None and isinstance(set, str):
             ### convenience to allow set='name' as alias for name='name'
             ### to reuse already defined set
@@ -604,16 +614,16 @@ class PropertyDB(Dict):
         if set is not None:
             if isinstance(set, int) or isinstance(set, str):
                 set = [set]
-            d.set = unique(set)
+            d.set = np.unique(set)
 
         prop.append(d)
         return d
 
 
-    # This should maybe change to operate on the property keys
-    # and finally return the selected keys or properties?
-
-    def getProp(self, kind='', rec=None, tag=None, attr=[], noattr=[], delete=False):
+    def getProp(self, kind='', rec=None, tag=None, attr=[], noattr=[],
+                delete=False):
+        # TODO: This should maybe change to operate on the property keys
+        # and finally return the selected keys or properties?
         """Return all properties of type kind matching tag and having attr.
 
         kind is either '', 'n', 'e' or 'm'
@@ -657,7 +667,7 @@ class PropertyDB(Dict):
         """
         prop = getattr(self, kind+'prop')
         if not isinstance(plist, list):
-            pdel = [plist]
+            plist = [plist]
         for p in plist:
             RemoveListItem(prop, p)
         self._sanitize(kind)
@@ -679,7 +689,9 @@ class PropertyDB(Dict):
         return self.getProp(kind=kind, rec=rec, tag=tag, attr=attr, delete=True)
 
 
-    def nodeProp(self, prop=None, set=None, name=None, tag=None, cload=None, bound=None, displ=None, veloc=None, accel=None, csys=None, ampl=None, **kargs):
+    def nodeProp(self, prop=None, set=None, name=None, tag=None, cload=None,
+                 bound=None, displ=None, veloc=None, accel=None, csys=None,
+                 ampl=None, **kargs):
         """Create a new node property, empty by default.
 
         A node property can contain any combination of the following fields:
@@ -714,7 +726,7 @@ class PropertyDB(Dict):
                     d['bound'] = checkString(bound, self.bound_strings)
                 elif isinstance(bound, list):
                     if not isinstance(bound[0], tuple):
-                        d['bound'] = checkArray1D(bound, kind='i', size=6)
+                        d['bound'] = at.checkArray1D(bound, kind='i', size=6)
                     else:
                         d['bound'] = bound  # unchecked
             if csys is not None:
@@ -726,13 +738,17 @@ class PropertyDB(Dict):
             # Currently unchecked!
             if ampl is not None:
                 d['ampl'] = ampl
-            return self.Prop(kind='n', prop=prop, tag=tag, set=set, name=name, **d)
+            return self.Prop(kind='n', prop=prop, tag=tag, set=set, name=name,
+                             **d)
         except Exception:
-            print("tag=%s,set=%s,name=%s,cload=%s,bound=%s,displ=%s,csys=%s" % (tag, set, name, cload, bound, displ, csys))
+            print(f"tag={tag}, set={set}, name={name}, cload={cload}, "
+                  f"bound={bound}, displ={displ}, csys={csys}")
             raise ValueError("Invalid Node Property")
 
 
-    def elemProp(self, prop=None, grp=None, set=None, name=None, tag=None, section=None, eltype=None, dload=None, eload=None, ampl=None, **kargs):
+    def elemProp(self, prop=None, grp=None, set=None, name=None, tag=None,
+                 section=None, eltype=None, dload=None, eload=None,
+                 ampl=None, **kargs):
         """Create a new element property, empty by default.
 
         An elem property can contain any combination of the following fields:
@@ -766,11 +782,13 @@ class PropertyDB(Dict):
             if ampl is not None:
                 d['ampl'] = ampl
             d.update(kargs)
-
-
-            return self.Prop(kind='e', prop=prop, tag=tag, set=set, name=name, **d)
+            return self.Prop(kind='e', prop=prop, tag=tag, set=set, name=name,
+                             **d)
         except Exception:
-            raise ValueError("Invalid Elem Property\n  tag=%s,set=%s,name=%s,eltype=%s,section=%s,dload=%s,eload=%s" % (tag, set, name, eltype, section, dload, eload))
+            raise ValueError(
+                f"Invalid Elem Property\n  tag={tag}, set={set}, name={name}, "
+                f"eltype={eltype}, section={section}, dload={dload}, "
+                f"eload={eload}")
 
 
     def __deepcopy__(self, memo):
@@ -781,10 +799,12 @@ class PropertyDB(Dict):
             newdict[k] = copy.deepcopy(self[k], memo)
         return newdict
 
+
 ##################################### Test ###########################
 
-if __name__ == '__script__' or  __name__ == '__draw__':
+if __name__ == '__script__' or __name__ == '__draw__':
 
+    from pyformex.script import chdir
 
     if pf.GUI:
         chdir(__file__)
@@ -792,10 +812,13 @@ if __name__ == '__script__' or  __name__ == '__draw__':
 
     P = PropertyDB()
 
-    Stick = P.Prop(color='green', name='Stick', weight=25, comment='This could be anything: a gum, a frog, a usb-stick,...')
+    Stick = P.Prop(color='green', name='Stick', weight=25,
+                   comment='This could be anything: a gum, a frog, a usb-stick,...')
     print(Stick)
 
-    author = P.Prop(tag='author', alias='Alfred E Neuman', address=CDict({'street': 'Krijgslaan', 'city': 'Gent', 'country': 'Belgium'}))
+    author = P.Prop(tag='author', alias='Alfred E Neuman',
+                    address=CDict({'street': 'Krijgslaan', 'city': 'Gent',
+                                   'country': 'Belgium'}))
 
     print(P.getProp(tag='author')[0])
 
@@ -810,7 +833,9 @@ if __name__ == '__script__' or  __name__ == '__draw__':
     author.address.street = 'Wiemersdreef'
     print(author.address.street)
 
-    author = P.Prop(tag='author', name='John Doe', address={'city': 'London', 'street': 'Downing Street 10', 'country': 'United Kingdom'})
+    author = P.Prop(tag='author', name='John Doe',
+                    address={'city': 'London', 'street': 'Downing Street 10',
+                             'country': 'United Kingdom'})
     print(author)
 
     for p in P.getProp(rec=[0, 2]):
@@ -850,11 +875,9 @@ if __name__ == '__script__' or  __name__ == '__draw__':
     for p in P.getProp():
         print(p)
 
-    #exit()
-
-    times = arange(10)
-    values = square(times)
-    amp = Amplitude(column_stack([times, values]))
+    times = np.arange(10)
+    values = np.square(times)
+    amp = Amplitude(np.column_stack([times, values]))
     P.Prop(amplitude=amp, name='amp1')
 
     P1 = [1.0, 1.0, 1.0, 0.0, 0.0, 0.0]
@@ -891,8 +914,12 @@ if __name__ == '__script__' or  __name__ == '__draw__':
         print(p)
 
     vert = ElemSection('IPEA100', 'steel')
-    hor = ElemSection({'name': 'IPEM800', 'A': 951247, 'I': CDict({'Ix': 1542, 'Iy': 6251, 'Ixy': 352})}, {'name': 'S400', 'E': 210, 'fy': 400})
-    circ = ElemSection({'name': 'circle', 'radius': 10, 'sectiontype': 'circ'}, 'steel')
+    hor = ElemSection({'name': 'IPEM800',
+                       'A': 951247,
+                       'I': CDict({'Ix': 1542, 'Iy': 6251, 'Ixy': 352})},
+                      {'name': 'S400', 'E': 210, 'fy': 400})
+    circ = ElemSection({'name': 'circle', 'radius': 10, 'sectiontype': 'circ'},
+                       'steel')
 
     print("Materials")
     Mat = P.matDB()
@@ -904,10 +931,8 @@ if __name__ == '__script__' or  __name__ == '__draw__':
     for s in Sec:
         print(Sec[s])
 
-
     q1 = ElemLoad('PZ', 2.5)
     q2 = ElemLoad('PY', 3.14)
-
 
     top = P.elemProp(set=[0, 1, 2], eltype='B22', section=hor, dload=q1)
     column = P.elemProp(eltype='B22', section=vert)

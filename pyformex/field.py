@@ -37,6 +37,8 @@ This module defines the Field class, which can be used to describe
 scalar and vectorial field data over a geometrical domain.
 """
 
+import numpy as np
+
 from pyformex import utils
 import pyformex.arraytools as at
 
@@ -137,7 +139,7 @@ class Field(object):
     Field 'field-2', type 'elemc', shape (2,), nnodes=6, nelems=2, nplex=4
     [ 0.5 1.5]
     >>> d1 = M.coords.distanceFromPlane([0.,0.,0.],[0.,1.,0.])
-    >>> f4 = Field(M,'node',at.column_stack([d,d1]))
+    >>> f4 = Field(M,'node',np.column_stack([d,d1]))
     >>> print(f4)
     Field 'field-3', type 'node', shape (6, 2), nnodes=6, nelems=2, nplex=4
     [[ 0. 0.]

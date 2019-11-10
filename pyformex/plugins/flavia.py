@@ -27,29 +27,32 @@ Interface with flavia FE result files.
 
 (C) 2010 Benedict Verhegghe.
 """
-
-from pyformex.arraytools import *
-from pyformex.mesh import Mesh
-from pyformex.plugins.fe_post import FeResult
 import shlex
+
+import numpy as np
+
+import pyformex.arraytools as at
+from pyformex.plugins.fe import Model
+from pyformex.plugins.fe_post import FeResult
+
 
 element_type_translation = {
     'quadrilateral': {
         4: 'quad4',
         8: 'quad8',
         9: 'quad9',
-        },
-    }
+    },
+}
 element_results_count = {
     'vector': {
         2: 2,
         3: 3,
-        },
+    },
     'matrix': {
         2: 3,
         3: 6,
-        },
-    }
+    },
+}
 
 ######################### functions #############################
 
@@ -91,7 +94,7 @@ def readMesh(fn):
 def readCoords(fil, ndim):
     """Read a set of coordinates from a flavia file"""
     ncoords = 100
-    coords = zeros((ncoords, 3), dtype=Float)
+    coords = np.zeros((ncoords, 3), dtype=at.Float)
     for line in fil:
         if line.startswith('End Coordinates'):
             break
@@ -100,7 +103,7 @@ def readCoords(fil, ndim):
             i = int(s[0])
             x = [float(v) for v in s[1:]]
             while i >= ncoords:
-                coords = growAxis(coords, ncoords, axis=0, fill=0.0)
+                coords = at.growAxis(coords, ncoords, axis=0, fill=0.0)
                 ncoords = coords.shape[0]
             coords[i-1, :ndim] = x
     return coords
@@ -109,8 +112,8 @@ def readCoords(fil, ndim):
 def readElems(fil, nplex):
     """Read a set of coordinates from a flavia file"""
     nelems = 100
-    elems = zeros((nelems, nplex), dtype=Int)
-    props = zeros((nelems), dtype=Int)
+    elems = np.zeros((nelems, nplex), dtype=at.Int)
+    props = np.zeros((nelems), dtype=at.Int)
     for line in fil:
         if line.startswith('End Elements'):
             break
@@ -120,8 +123,8 @@ def readElems(fil, nplex):
             e = [int(v) for v in s[1:nplex+1]]
             p = int(s[nplex+1])
             while i >= nelems:
-                elems = growAxis(elems, nelems, axis=0, fill=0)
-                props = growAxis(props, nelems, axis=0, fill=0)
+                elems = at.growAxis(elems, nelems, axis=0, fill=0)
+                props = at.growAxis(props, nelems, axis=0, fill=0)
                 nelems = elems.shape[0]
             elems[i-1] = e
             props[i-1] = p
@@ -163,7 +166,7 @@ def readResults(fn, nnodes, ndim):
 
 def readResult(fil, nvalues, nres):
     """Read a set of results from a flavia file"""
-    values = zeros((nvalues, nres), dtype=Float)
+    values = np.zeros((nvalues, nres), dtype=at.Float)
     for line in fil:
         if line.startswith('End Values'):
             break
@@ -174,16 +177,13 @@ def readResult(fil, nvalues, nres):
             values[i-1] = x
     return values
 
-from pyformex.plugins.fe import Model
-from pyformex.plugins.fe_post import FeResult
-
 
 def createFeResult(model, results):
     """Create an FeResult from meshes and results"""
     DB = FeResult()
     DB.nodes = model.coords
     DB.nnodes = model.coords.shape[0]
-    DB.nodid = arange(DB.nnodes)
+    DB.nodid = np.arange(DB.nnodes)
     DB.elems = dict(enumerate(model.elems))
     DB.nelems = model.celems[-1]
     DB.Finalize()
@@ -215,6 +215,7 @@ def readFlavia(meshfile, resfile):
 
 
 if __name__ == '__draw__':
+    from pyformex.gui.draw import chdir, Path, draw
     chdir('/home/bene/prj/pyformex')
     name = 'FeResult-001'
     meshfile = Path(name+'.flavia.msh')

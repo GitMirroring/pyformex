@@ -37,23 +37,19 @@ from pyformex import filewrite
 from pyformex import simple
 
 from pyformex.geomfile import GeometryFile
-
 from pyformex.gui import menu
-from pyformex.gui.draw import *
-
 from pyformex.plugins import objects
 from pyformex.plugins import partition
 from pyformex.plugins import sectionize
-from pyformex.plugins import surface_menu
+#from pyformex.plugins import surface_menu
 from pyformex.plugins import saveload
+from pyformex.gui.draw import *
 
 _name_ = 'geometry_menu'
-
 
 # settings for this module
 outline_linewidth = 2
 outline_color = 'red'
-
 
 
 ##################### selection of objects ##########################
@@ -63,7 +59,8 @@ outline_color = 'red'
 def _init_():
     global selection
     global selection_F, selection_M, selection_TS, selection_PL, selection_NC, setSelection, drawSelection
-    selection = pf.GUI.selection['geometry']
+    if pf.GUI:
+        selection = pf.GUI.selection['geometry']
 
 
 def geomList():
@@ -1352,8 +1349,8 @@ def run():
     _init_()
     reload_menu()
 
-if __name__ == '__draw__':
-    run()
+# if __name__ == '__draw__':
+#     run()
 
 
 # End

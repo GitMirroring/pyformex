@@ -31,3 +31,4 @@ from numpy import pi, sin, cos, tan, arcsin, arccos, arctan, arctan2, sqrt, abs
 from numpy.linalg import norm
 
 from pyformex.arraytools import *
+from numpy import *

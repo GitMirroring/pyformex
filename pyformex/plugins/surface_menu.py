@@ -42,6 +42,8 @@ from pyformex.plugins.objects import DrawableObjects
 from pyformex.plugins.tools import Plane
 from pyformex.opengl.decors import ColorLegend
 
+print("IMPORTS DONE")
+
 _name_ = '_surface_menu_'
 ##################### selection and annotations ##########################
 
@@ -93,7 +95,8 @@ class SurfaceObjects(DrawableObjects):
         pf.GUI.selection['geometry'].set(names)
 
 
-selection = SurfaceObjects()
+if pf.GUI:
+    selection = SurfaceObjects()
 
 ##################### select, read and write ##########################
 
@@ -1628,8 +1631,8 @@ def reload_menu():
 ####################################################################
 ######### What to do when the script is executed ###################
 
-if __name__ == '__draw__':
+# if __name__ == '__draw__':
 
-    reload_menu()
+#     reload_menu()
 
 # End

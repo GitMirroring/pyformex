@@ -26,11 +26,19 @@
 Interface with Calculix FE result files (.dat).
 
 """
+import re
 
+import numpy as np
+
+import pyformex.arraytools as at
 
 from pyformex.plugins.fe_post import FeResult
-from pyformex.arraytools import *
 from pyformex.mesh import Mesh
+
+
+re_float = re.compile(r"[-+]?(\d+(\.\d*)?|\.\d+)([eE][-+]?\d+)?")
+re_header = re.compile(
+    r" *(?P<name>[^ ]+) *\(.*\) +for set (?P<set>[^ ]+) *and time *(?P<time>[^ ]+)")
 
 
 ######################### functions #############################
@@ -40,12 +48,11 @@ def skipBlankLine(fil):
     if len(line) > 0:
         raise ValueError("Expected a blank line")
 
-#
-# REMARK: this could be speed up as done in tetgen.py
-#
+
+# TODO: this could be speed up as done in tetgen.py
 def readDispl(fil, nnodes, nres):
     """Read displacements from a Calculix .dat file"""
-    values = zeros((nnodes, nres), dtype=Float)
+    values = np.zeros((nnodes, nres), dtype=at.Float)
     for line in fil:
         if len(line.strip()) == 0:
             break
@@ -58,7 +65,7 @@ def readDispl(fil, nnodes, nres):
 
 def readStress(fil, nelems, ngp, nres):
     """Read stresses from a Calculix .dat file"""
-    values = zeros((nelems, ngp, nres), dtype=Float)
+    values = np.zeros((nelems, ngp, nres), dtype=at.Float)
     for line in fil:
         if len(line.strip()) == 0:
             break
@@ -68,10 +75,6 @@ def readStress(fil, nelems, ngp, nres):
         values[i-1, j-1] = x
     return values
 
-
-import re
-re_float = re.compile("[-+]?(\d+(\.\d*)?|\.\d+)([eE][-+]?\d+)?")
-re_header = re.compile(" *(?P<name>[^ ]+) *\(.*\) +for set (?P<set>[^ ]+) *and time *(?P<time>[^ ]+)")
 
 
 def readResults(fn, DB, nnodes, nelems, ngp):
@@ -109,7 +112,7 @@ def createResultDB(model):
     DB = FeResult()
     DB.nodes = model.coords
     DB.nnodes = model.coords.shape[0]
-    DB.nodid = arange(DB.nnodes)
+    DB.nodid = np.arange(DB.nnodes)
     DB.elems = dict(enumerate(model.elems))
     DB.nelems = model.celems[-1]
     DB.Finalize()
@@ -155,7 +158,7 @@ def computeAveragedNodalStresses(M, data, gprule):
 
     gprule = (2, 2)  # integration rule: minimum (1,1),  maximum (5,5)
     Q = calpy_itf.QuadInterpolator(M.nelems(), M.nplex(), gprule)
-    ngp = prod(gprule)  # number of datapoints per element
+    ngp = np.prod(gprule)  # number of datapoints per element
     print("Number of data points per element: %s" % ngp)
     print("Original element data: %s" % str(data.shape))
     # compute the data at the nodes, per element

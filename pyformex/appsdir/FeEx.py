@@ -26,22 +26,25 @@
 """
 
 from importlib import reload
+from collections import OrderedDict
 
+import numpy as np
+
+import pyformex as pf
 from pyformex.gui.draw import *
 from pyformex import utils
-from pyformex import GUI, PF
+# from pyformex import GUI, PF
 from pyformex.gui import menu
 from pyformex import elements
 
 from pyformex.simple import rectangle
 from pyformex.plugins.fe import FEModel
-from pyformex.plugins.properties import *
-from pyformex.plugins.fe_abq import *
+from pyformex.plugins.properties import PropertyDB
+# from pyformex.plugins.fe_abq import *
 from pyformex.plugins.fe_post import FeResult
 from pyformex.plugins import postproc_menu
-from pyformex.plugins import geometry_menu
+#from pyformex.plugins import geometry_menu
 from pyformex.plugins import isopar
-from collections import OrderedDict
 
 # global data
 
@@ -62,9 +65,9 @@ feresult_name = utils.NameSequence(name)
 
 def resetData():
     global parts, model, PDB
-    parts = PF.get('FeEx-parts', [])
-    model = PF.get('FeEx-model', None)
-    PDB = PF.get('FeEx-propdb', None)
+    parts = pf.PF.get('FeEx-parts', [])
+    model = pf.PF.get('FeEx-model', None)
+    PDB = pf.PF.get('FeEx-propdb', None)
     geometry_menu.selection.set([])
 
 
@@ -1186,9 +1189,7 @@ def reload_menu():
     show_menu()
 
 
-####################################################################
-######### What to do when the script is executed ###################
-
+## app main function ##
 def run():
     geometry_menu.show_menu()
     resetData()
@@ -1196,6 +1197,5 @@ def run():
     reload_menu()
     showInfo("You can now use the FeEx menu")
 
-if __name__ == '__draw__':
-    run()
+
 # End

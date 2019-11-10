@@ -25,6 +25,8 @@
 
 """
 
+import numpy as np
+
 from pyformex import arraytools as at
 from pyformex import coords
 from pyformex.opengl.drawable import Actor
@@ -298,9 +300,10 @@ def sane_bbox(bb):
     bb = at.checkArray(bb, (2, 3), 'f')
     # make sure we have no NaNs in the bbox
     try:
-        bb = at.nan_to_num(bb)
-    except Exception:
+        bb = np.nan_to_num(bb)
+    except Exception as e:
         print("Invalid Bbox: %s" % bb)
+        raise e
     # make sure bbox size is nonzero in all directions
     sz = bb[1]-bb[0]
     ds = 0.01 * at.length(sz)

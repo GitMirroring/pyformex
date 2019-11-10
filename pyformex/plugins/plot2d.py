@@ -26,6 +26,7 @@
 Generic 2D plotting functions for pyFormex.
 """
 
+import numpy as np
 
 import pyformex as pf
 from pyformex import utils
@@ -123,7 +124,7 @@ def createHistogram(data, cumulative=False, **kargs):
     Create a histogram from data
 
     """
-    y, x = at.histogram(data, **kargs)
+    y, x = np.histogram(data, **kargs)
     if cumulative:
         y = y.cumsum()
     return y, x

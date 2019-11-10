@@ -236,7 +236,7 @@ class Tensor(np.ndarray):
         if sort:
             s = prin.argsort()[::-1]
             prin, axes = prin[s], axes[s]
-        if right_handed and not at.allclose(at.normalize(
+        if right_handed and not np.allclose(at.normalize(
                 np.cross(axes[0], axes[1])), axes[2]):
             axes[2] = -axes[2]
         return prin, axes
