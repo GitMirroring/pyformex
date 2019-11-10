@@ -161,7 +161,7 @@ class Varray(object):
     >>> Vb = Varray(np.array([[-1,-1,0],[-1,1,2],[0,2,4],[-1,0,2]]))
     >>> print(str(Vb) == str(Va))
     True
-    >>> Vc = Varray([0,1,2,0,2,4,0,2],at.cumsum([0,1,2,3,2]))
+    >>> Vc = Varray([0,1,2,0,2,4,0,2], at.cumsum0([1,2,3,2]))
     >>> print(str(Vc) == str(Va))
     True
     >>> Vd = Varray([1,0, 2,1,2, 3,0,2,4, 2,0,2])
@@ -270,7 +270,7 @@ class Varray(object):
         try:
             # construct row length array
             rowlen = [len(row) for row in data]
-            ind = at.cumsum([0] + rowlen)
+            ind = at.cumsum0(rowlen)
             data = np.concatenate(data).astype(at.Int)
         except Exception:
             pass
@@ -288,7 +288,7 @@ class Varray(object):
                     rowlen.append(data[i])
                     i += data[i] + 1
                 # create indices and remove row lengths from data
-                ind = at.cumsum([0] + rowlen)
+                ind = at.cumsum0(rowlen)
                 data = np.delete(data, ind[:-1] + np.arange(len(rowlen)))
 
             ind = at.checkArray(ind, kind='i', ndim=1)
@@ -745,7 +745,7 @@ def inverseIndex(ind, sort=False, expand=False):
         ind = ind.toArray()
     ind = at.checkArray(ind, ndim=2, kind='i')
     b = np.resize(np.arange(ind.shape[0]), ind.shape[::-1])
-    c = at.stack([ind, b.transpose()]).reshape(2, -1)
+    c = np.stack([ind, b.transpose()]).reshape(2, -1)
     s = c[0].argsort()
     t = c[0][s]
     u = c[1][s]
