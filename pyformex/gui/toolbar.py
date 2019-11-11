@@ -129,8 +129,8 @@ def addCameraButtons(toolbar):
                 ["Translate up", "up", Camera.panUp],
                 ["Zoom Out", "zoomout", Camera.dollyOut],
                 ["Zoom In", "zoomin", Camera.dollyIn],
-                ["Zoom Rectangle", "zoomrect", Camera.zoomRectangle, False],
                 ["Zoom All", "zoomall", Camera.zoomAll, False],
+                ["Zoom Rectangle", "zoomrect", Camera.zoomRectangle, False],
                 ]
     for but in buttons:
         icon = widgets.pyformexIcon(but[1])
