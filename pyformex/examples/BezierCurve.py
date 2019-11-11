@@ -43,10 +43,7 @@ _topics = ['geometry', 'curve']
 _techniques = []
 
 from pyformex.gui.draw import *
-
-
-from pyformex.plugins.curve import *
-from pyformex.plugins.nurbs import *
+from pyformex.plugins.nurbs import pointsOnBezierCurve
 
 def run():
     predefined = ['514', '1234', '51414336', 'custom']

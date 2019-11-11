@@ -39,8 +39,7 @@ _topics = ['FEA', 'curve', 'drawing']
 _techniques = ['external', 'viewport']
 
 from pyformex.gui.draw import *
-from pyformex.plugins.curve import *
-from pyformex import simple
+from pyformex.plugins.curve import NaturalSpline
 
 def check_calix(version='>= 1.5-a8'):
     """Check that we have the required calix version"""

@@ -38,8 +38,6 @@ _topics = ['geometry', 'curve']
 _techniques = ['spline', 'dialog']
 
 from pyformex.gui.draw import *
-from pyformex.plugins.curve import BezierSpline
-
 
 # Predefined set of points
 _pts = Coords([

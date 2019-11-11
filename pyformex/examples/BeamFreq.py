@@ -31,15 +31,12 @@ The example BeamFreq_calix provides comparable functionality, but based on
 the external program calix.
 """
 
-
-
 _status = 'checked'
 _level = 'normal'
 _topics = ['FEA', 'curve', 'drawing']
 _techniques = ['external', 'viewport']
 
 from pyformex.gui.draw import *
-from pyformex.plugins.curve import PolyLine, BezierSpline, Curve
 from pyformex.fe.eigen import *
 from pyformex.fe.beam2d import *
 
