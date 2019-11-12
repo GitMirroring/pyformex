@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>17. filewrite — Write geometry to file in a whole number of formats. &#8212; pyFormex 1.2.0-r1 documentation</title>
+    <title>17. filewrite — Write geometry to file in a whole number of formats. &#8212; pyFormex 1.1.99-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -44,7 +44,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="18. geometry — A generic interface to the Coords transformation methods" href="geometry.html" />
-    <link rel="prev" title="16. fileread — Read geometry from file in a whole number of formats." href="fileread.html" />
+    <link rel="prev" title="16. fileread — Read geometry from files in a number of formats." href="fileread.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -69,9 +69,9 @@
           <a href="geometry.html" title="18. geometry — A generic interface to the Coords transformation methods"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="fileread.html" title="16. fileread — Read geometry from file in a whole number of formats."
+          <a href="fileread.html" title="16. fileread — Read geometry from files in a number of formats."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -91,7 +91,7 @@
 
   <h4>Previous topic</h4>
   <p class="topless"><a href="fileread.html"
-                        title="previous chapter">16. <code class="docutils literal notranslate"><span class="pre">fileread</span></code> — Read geometry from file in a whole number of formats.</a></p>
+                        title="previous chapter">16. <code class="docutils literal notranslate"><span class="pre">fileread</span></code> — Read geometry from files in a number of formats.</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="geometry.html"
                         title="next chapter">18. <code class="docutils literal notranslate"><span class="pre">geometry</span></code> — A generic interface to the Coords transformation methods</a></p>
@@ -118,160 +118,432 @@
             
   <div class="section" id="module-filewrite">
 <span id="filewrite-write-geometry-to-file-in-a-whole-number-of-formats"></span><span id="sec-ref-filewrite"></span><h1>17. <a class="reference internal" href="#module-filewrite" title="filewrite: Write geometry to file in a whole number of formats."><code class="xref py py-mod docutils literal notranslate"><span class="pre">filewrite</span></code></a> — Write geometry to file in a whole number of formats.<a class="headerlink" href="#module-filewrite" title="Permalink to this headline">¶</a></h1>
-<p>This module defines bothe the basic routines to write geometrical data
+<p>This module defines both the basic routines to write geometrical data
 to a file and the specialized exporters to write files in a number of
 well known standardized formats.</p>
-<p>The basic routines are very versatile as well as optimized (using the version
-in the pyFormex C-library) and allow to easily create new exporters for
-other formats.</p>
+<p>The basic routines are very versatile as well as optimizedand allow to
+easily create new exporters for other formats.</p>
 <div class="section" id="functions-defined-in-module-filewrite">
 <h2>17.1. Functions defined in module filewrite<a class="headerlink" href="#functions-defined-in-module-filewrite" title="Permalink to this headline">¶</a></h2>
-<dl class="function">
-<dt id="filewrite.writeData">
-<code class="descclassname">filewrite.</code><code class="descname">writeData</code><span class="sig-paren">(</span><em>fil</em>, <em>data</em>, <em>sep=''</em>, <em>fmt=None</em>, <em>end=''</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/filewrite.html#writeData"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#filewrite.writeData" title="Permalink to this definition">¶</a></dt>
-<dd><p>Write an array of numerical data to an open file.</p>
-<p>Parameters:</p>
-<ul>
-<li><p class="first"><cite>fil</cite>: an open file object</p>
-</li>
-<li><p class="first"><cite>data</cite>: a numerical array of int or float type</p>
-</li>
-<li><p class="first"><cite>sep</cite>: a string to be used as separator in case no <cite>fmt</cite> is specified.
-If an empty string, the data are written in binary mode. This is the
-default. For any other string, the data are written in ascii mode with
-the specified string inserted as separator between any two items, and a
-newline appended at the end.
-In both cases, the data are written using the <cite>numpy.tofile</cite>
-function.</p>
-</li>
-<li><p class="first"><cite>fmt</cite>: a format string compatible with the array data type.
-If specified, the <cite>sep</cite> argument is ignored and the data are written
-according to the specified format. This uses the pyFormex functions
-<cite>misc.tofile_int32</cite> or <cite>misc.tofile_float32</cite>, which have accelerated
-versions in the pyFormex C library. This also means that the data arrays
-will be forced to type <cite>float32</cite> or <cite>int32</cite> before writing.</p>
-<p>The format string should contain a valid format converter for a
-a single data item in both Python and C. They should also contain
-the necessary spacing or separator. Examples are ‘%5i ‘ for int data
-and ‘%f,’ or ‘%10.3e’ for float data. The array will be converted
-to a 2D array, keeping the length of the last axis. Then all elements
-will be written row by row using the specified format string, and the
-<cite>end</cite> string will be added after each row.</p>
-</li>
-<li><p class="first"><cite>end</cite>: a string to be written at the end of the data block (if no <cite>fmt</cite>)
-or at the end of each row (with <cite>fmt</cite>). The default
-value is a newline character.</p>
-</li>
-</ul>
-</dd></dl>
-
-<dl class="function">
-<dt id="filewrite.writeIData">
-<code class="descclassname">filewrite.</code><code class="descname">writeIData</code><span class="sig-paren">(</span><em>data</em>, <em>fil</em>, <em>fmt</em>, <em>ind=1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/filewrite.html#writeIData"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#filewrite.writeIData" title="Permalink to this definition">¶</a></dt>
-<dd><p>Write an indexed array of numerical data to an open file.</p>
-<dl class="docutils">
-<dt>ind = i: autoindex from i</dt>
-<dd>array: use these indices</dd>
-</dl>
-</dd></dl>
-
 <dl class="function">
 <dt id="filewrite.writeOFF">
 <code class="descclassname">filewrite.</code><code class="descname">writeOFF</code><span class="sig-paren">(</span><em>fn</em>, <em>mesh</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/filewrite.html#writeOFF"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#filewrite.writeOFF" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write a mesh of polygons to a file in OFF format.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>fn</cite>: file name, by preference ending on ‘.off’</li>
-<li><cite>mesh</cite>: a Mesh</li>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>fn</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – The output file name, commonly having a suffix ‘.off’.</li>
+<li><strong>mesh</strong> (<a class="reference internal" href="mesh.html#mesh.Mesh" title="mesh.Mesh"><em>Mesh</em></a>) – The Mesh to write to the file.</li>
 </ul>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Notes</p>
+<p>See <a class="reference external" href="https://en.wikipedia.org/wiki/OFF_(file_format">https://en.wikipedia.org/wiki/OFF_(file_format</a>).</p>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">&#39;test_filewrite.off&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">M</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;quad4&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s1">&#39;tri3-u&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">writeOFF</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">M</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+<span class="go">OFF</span>
+<span class="go">4 2 0</span>
+<span class="go">0.0 0.0 0.0</span>
+<span class="go">1.0 0.0 0.0</span>
+<span class="go">1.0 1.0 0.0</span>
+<span class="go">0.0 1.0 0.0</span>
+<span class="go">3 0 1 2</span>
+<span class="go">3 2 3 0</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">remove</span><span class="p">()</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="function">
 <dt id="filewrite.writeOBJ">
 <code class="descclassname">filewrite.</code><code class="descname">writeOBJ</code><span class="sig-paren">(</span><em>fn</em>, <em>mesh</em>, <em>name=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/filewrite.html#writeOBJ"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#filewrite.writeOBJ" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write a mesh of polygons to a file in OBJ format.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>fn</cite>: file name, by preference ending on ‘.obj’</li>
-<li><cite>mesh</cite>: a Mesh</li>
-<li><cite>name</cite>: name of the Mesh to be written into the file. If None, and the
-Mesh has an .attrib.name, that name will be used.</li>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>fn</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – The output file name, commonly having a suffix ‘.obj’.</li>
+<li><strong>mesh</strong> (<a class="reference internal" href="mesh.html#mesh.Mesh" title="mesh.Mesh"><em>Mesh</em></a>) – The Mesh to write to the file.</li>
+<li><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a><em>, </em><em>optional</em>) – Name of the Mesh to be written into the file. If not provided None
+and the Mesh has an .attrib.name, that name will be used.</li>
 </ul>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Notes</p>
+<p>See <a class="reference external" href="https://en.wikipedia.org/wiki/OBJ_(file_format">https://en.wikipedia.org/wiki/OBJ_(file_format</a>).</p>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">&#39;test_filewrite.obj&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">M</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;quad4&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s1">&#39;tri3-u&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">writeOBJ</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">M</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;test&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+<span class="go"># .obj file written by pyFormex ...</span>
+<span class="go">o test</span>
+<span class="go">v 0.0 0.0 0.0</span>
+<span class="go">v 1.0 0.0 0.0</span>
+<span class="go">v 1.0 1.0 0.0</span>
+<span class="go">v 0.0 1.0 0.0</span>
+<span class="go">f 1 2 3</span>
+<span class="go">f 3 4 1</span>
+<span class="go"># End</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">remove</span><span class="p">()</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="function">
 <dt id="filewrite.writePLY">
-<code class="descclassname">filewrite.</code><code class="descname">writePLY</code><span class="sig-paren">(</span><em>fn</em>, <em>mesh</em>, <em>comment=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/filewrite.html#writePLY"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#filewrite.writePLY" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">filewrite.</code><code class="descname">writePLY</code><span class="sig-paren">(</span><em>fn</em>, <em>mesh</em>, <em>comment=None</em>, <em>color_table=None</em>, <em>binary=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/filewrite.html#writePLY"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#filewrite.writePLY" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write a mesh to a file in PLY format.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>fn</cite>: file name, by preference ending on ‘.ply’</li>
-<li><cite>mesh</cite>: a Mesh</li>
-<li><cite>comment</cite>: an extra comment to add in the file header.</li>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>fn</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – The output file name, commonly having a suffix ‘.ply’.</li>
+<li><strong>mesh</strong> (<a class="reference internal" href="mesh.html#mesh.Mesh" title="mesh.Mesh"><em>Mesh</em></a>) – The Mesh to write to the file.</li>
+<li><strong>comment</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a><em>, </em><em>optional</em>) – An extra comment to add in the file header.</li>
 </ul>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Notes</p>
+<p>See <a class="reference external" href="https://en.wikipedia.org/wiki/PLY_(file_format)">https://en.wikipedia.org/wiki/PLY_(file_format)</a>).</p>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">&#39;test_filewrite.ply&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">M</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;quad4&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s1">&#39;tri3-u&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">writePLY</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">M</span><span class="p">,</span> <span class="n">comment</span><span class="o">=</span><span class="s1">&#39;This is a test&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+<span class="go">ply</span>
+<span class="go">format ascii 1.0</span>
+<span class="go">comment .ply file written by pyFormex ...</span>
+<span class="go">comment This is a test</span>
+<span class="go">element vertex 4</span>
+<span class="go">property float x</span>
+<span class="go">property float y</span>
+<span class="go">property float z</span>
+<span class="go">element face 2</span>
+<span class="go">property list uchar int vertex_indices</span>
+<span class="go">end_header</span>
+<span class="go">0.0 0.0 0.0</span>
+<span class="go">1.0 0.0 0.0</span>
+<span class="go">1.0 1.0 0.0</span>
+<span class="go">0.0 1.0 0.0</span>
+<span class="go">3 0 1 2</span>
+<span class="go">3 2 3 0</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">remove</span><span class="p">()</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="function">
 <dt id="filewrite.writeGTS">
-<code class="descclassname">filewrite.</code><code class="descname">writeGTS</code><span class="sig-paren">(</span><em>fn</em>, <em>coords</em>, <em>edges</em>, <em>faces</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/filewrite.html#writeGTS"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#filewrite.writeGTS" title="Permalink to this definition">¶</a></dt>
-<dd><p>Write a mesh of triangles to a file in GTS format.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>fn</cite>: file name, by preference ending on ‘.gts’</li>
-<li><cite>coords</cite>: float array with shape (ncoords,3), with the coordinates of
-<cite>ncoords</cite> vertices</li>
-<li><cite>edges</cite>: int array with shape (nedges,2), with the definition of
-<cite>nedges</cite> edges in function of the vertex indices</li>
-<li><cite>faces</cite>: int array with shape (nfaces,3), with the definition of
-<cite>nfaces</cite> triangles in function of the edge indices</li>
+<code class="descclassname">filewrite.</code><code class="descname">writeGTS</code><span class="sig-paren">(</span><em>fn</em>, <em>surf</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/filewrite.html#writeGTS"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#filewrite.writeGTS" title="Permalink to this definition">¶</a></dt>
+<dd><p>Write a TriSurface to a file in GTS format.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>fn</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – The output file name, commonly having a suffix ‘.gts’.</li>
+<li><strong>surf</strong> (<a class="reference internal" href="trisurface.html#trisurface.TriSurface" title="trisurface.TriSurface"><em>TriSurface</em></a>) – The TriSurface to write to the file.</li>
 </ul>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">&#39;test_filewrite.gts&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">M</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;quad4&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s1">&#39;tri3-u&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">writeGTS</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">M</span><span class="o">.</span><span class="n">toSurface</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+<span class="go">4 5 2</span>
+<span class="go">0.000000 0.000000 0.000000</span>
+<span class="go">1.000000 0.000000 0.000000</span>
+<span class="go">1.000000 1.000000 0.000000</span>
+<span class="go">0.000000 1.000000 0.000000</span>
+<span class="go">1 2</span>
+<span class="go">2 3</span>
+<span class="go">3 1</span>
+<span class="go">3 4</span>
+<span class="go">4 1</span>
+<span class="go">1 2 3</span>
+<span class="go">4 5 3</span>
+<span class="go">#GTS file written by pyFormex ...</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">remove</span><span class="p">()</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="function">
 <dt id="filewrite.writeSTL">
-<code class="descclassname">filewrite.</code><code class="descname">writeSTL</code><span class="sig-paren">(</span><em>f</em>, <em>x</em>, <em>n=None</em>, <em>binary=False</em>, <em>color=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/filewrite.html#writeSTL"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#filewrite.writeSTL" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">filewrite.</code><code class="descname">writeSTL</code><span class="sig-paren">(</span><em>fn</em>, <em>x</em>, <em>n=None</em>, <em>binary=False</em>, <em>color=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/filewrite.html#writeSTL"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#filewrite.writeSTL" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write a collection of triangles to an STL file.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>fn</cite>: file name, by preference ending with ‘.stl’ or ‘.stla’</li>
-<li><cite>x</cite>: (ntriangles,3,3) shaped array with the vertices of the
-triangles</li>
-<li><cite>n</cite>: (ntriangles,3) shaped array with the normals of the
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>fn</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – The output file name, commonly having a suffix ‘.stl’ or
+‘.stla’ (for ascii output) or ‘.stlb’ (for binary output).</li>
+<li><strong>x</strong> (<em>Coords | Formex</em>) – A Coords or Formex with shape (ntriangles,3,3) holding the coordinates of
+the vertices of the triangles to write to the file.</li>
+<li><strong>n</strong> (<a class="reference internal" href="coords.html#coords.Coords" title="coords.Coords"><em>Coords</em></a><em>, </em><em>optional</em>) – A Coords with shape (ntriangles,3) holding the normal vectors to the
 triangles. If not specified, they will be calculated.</li>
-<li><cite>binary</cite>: if True, the output file format  will be a binary STL.
-The default is an ascii STL. Note that creation of a binary STL
-requires the extermal program ‘admesh’.</li>
-<li><cite>color</cite>: a single color can be passed to a binary STL and will be
-stpored in the header.</li>
+<li><strong>binary</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, the output file format  will be a binary STL.
+The default is an ascii STL.</li>
+<li><strong>color</strong> (<em>(</em><em>4</em><em>,</em><em>) </em><em>int array</em>) – An int array with 4 values in the range 0..255. These are
+the red, green, blue and alpha components of a single color for all
+the triangles. It will be stored in the header of a binary
+STL file.</li>
 </ul>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">The color can only be used with a binary STL format, and
+is not recognized by all STL processing software.</p>
+</div>
+<div class="admonition warning">
+<p class="first admonition-title">Warning</p>
+<p class="last">The STL format stores a loose collection of triangles and does
+not include connectivity information between the triangles.
+Therefore the use of this format for intermediate storage is
+<strong>strongly discouraged</strong>, as many processing algorithms will need
+to build the connectivity information over and again, which may
+lead to different results depending on round-off errors.
+The STL format should only be used as a <strong>final export</strong> to
+e.g. visualisation methods or machining processes.</p>
+</div>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">&#39;test_filewrite.stl&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">M</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;quad4&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s1">&#39;tri3-u&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">writeSTL</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">M</span><span class="o">.</span><span class="n">toFormex</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+<span class="go">solid  Created by pyFormex ...</span>
+<span class="go">  facet normal 0.0 0.0 1.0</span>
+<span class="go">    outer loop</span>
+<span class="go">      vertex 0.0 0.0 0.0</span>
+<span class="go">      vertex 1.0 0.0 0.0</span>
+<span class="go">      vertex 1.0 1.0 0.0</span>
+<span class="go">    endloop</span>
+<span class="go">  endfacet</span>
+<span class="go">  facet normal 0.0 0.0 1.0</span>
+<span class="go">    outer loop</span>
+<span class="go">      vertex 1.0 1.0 0.0</span>
+<span class="go">      vertex 0.0 1.0 0.0</span>
+<span class="go">      vertex 0.0 0.0 0.0</span>
+<span class="go">    endloop</span>
+<span class="go">  endfacet</span>
+<span class="go">endsolid</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">remove</span><span class="p">()</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="function">
 <dt id="filewrite.write_stl_bin">
-<code class="descclassname">filewrite.</code><code class="descname">write_stl_bin</code><span class="sig-paren">(</span><em>fn</em>, <em>x</em>, <em>color=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/filewrite.html#write_stl_bin"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#filewrite.write_stl_bin" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">filewrite.</code><code class="descname">write_stl_bin</code><span class="sig-paren">(</span><em>fil</em>, <em>x</em>, <em>color=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/filewrite.html#write_stl_bin"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#filewrite.write_stl_bin" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write a binary stl.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>x</cite>: (ntri,4,3) float array describin ntri triangles.
-The first item of each triangle is the normal, the other
-three are the vertices.</li>
-<li><cite>color</cite>: (4,) int array with values in the range 0..255. These are
-the red, green, blue and alpha components of the color. This is a
-single color for all the triangles, and will be stored in the header
-of the STL file.</li>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">This is a low level routine for use in writeSTL. It is not intended
+to be used directly.</p>
+</div>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>fil</strong> (<a class="reference internal" href="../glossary.html#term-file-like"><span class="xref std std-term">file_like</span></a>) – The file to write the data to. It can be any object supporting
+the write(bytes) method, like a file opened in binary write mode.</li>
+<li><strong>x</strong> (<em>(</em><em>ntri</em><em>,</em><em>4</em><em>,</em><em>3</em><em>) </em><em>float array</em>) – Array with 1 normal and 3 vertices and 1 normal per triangle.</li>
+<li><strong>color</strong> (<em>(</em><em>4</em><em>,</em><em>) </em><em>int array</em><em>, </em><em>optional</em>) – Four color components in the range 0..255: red, green, blue and alpha.
+If specified, these will be stored in the header and <strong>may</strong> be
+recognized by some other software.</li>
 </ul>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">&#39;test_filewrite.stl&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">M</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;quad4&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s1">&#39;tri3-u&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">writeSTL</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">M</span><span class="o">.</span><span class="n">toFormex</span><span class="p">()</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span> <span class="n">binary</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="p">[</span><span class="mi">255</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">128</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">.fileread</span> <span class="k">import</span> <span class="n">readSTL</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">c</span> <span class="o">=</span> <span class="n">readSTL</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="go">[[[ 0.  0.  0.]</span>
+<span class="go">  [ 1.  0.  0.]</span>
+<span class="go">  [ 1.  1.  0.]]</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="go"> [[ 1.  1.  0.]</span>
+<span class="go">  [ 0.  1.  0.]</span>
+<span class="go">  [ 0.  0.  0.]]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+<span class="go">[[ 0.  0.  1.]</span>
+<span class="go"> [ 0.  0.  1.]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+<span class="go">(1.0, 0.0, 0.0)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">remove</span><span class="p">()</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="function">
 <dt id="filewrite.write_stl_asc">
-<code class="descclassname">filewrite.</code><code class="descname">write_stl_asc</code><span class="sig-paren">(</span><em>fn</em>, <em>x</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/filewrite.html#write_stl_asc"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#filewrite.write_stl_asc" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">filewrite.</code><code class="descname">write_stl_asc</code><span class="sig-paren">(</span><em>fil</em>, <em>x</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/filewrite.html#write_stl_asc"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#filewrite.write_stl_asc" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write a collection of triangles to an ascii .stl file.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>fn</cite>: file name, by preference ending with ‘.stl’ or ‘.stla’</li>
-<li><cite>x</cite>: (ntriangles,3,3) shaped array with the vertices of the
-triangles</li>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">This is a low level routine for use in writeSTL. It is not intended
+to be used directly.</p>
+</div>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>fil</strong> (<a class="reference internal" href="../glossary.html#term-file-like"><span class="xref std std-term">file_like</span></a>) – The file to write the data to. It can be any object supporting
+the write(bytes) method, like a file opened in binary write mode.</li>
+<li><strong>x</strong> (<em>(</em><em>ntri</em><em>,</em><em>4</em><em>,</em><em>3</em><em>) </em><em>float array</em>) – Array with 1 normal and 3 vertices and 1 normal per triangle.</li>
 </ul>
+</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="function">
+<dt id="filewrite.writeData">
+<code class="descclassname">filewrite.</code><code class="descname">writeData</code><span class="sig-paren">(</span><em>fil</em>, <em>data</em>, <em>fmt=None</em>, <em>sep=''</em>, <em>end='\n'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/filewrite.html#writeData"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#filewrite.writeData" title="Permalink to this definition">¶</a></dt>
+<dd><p>Write an array of numerical data to an open file.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>fil</strong> (<a class="reference internal" href="../glossary.html#term-file-like"><span class="xref std std-term">file_like</span></a>) – The file to write the data to. It can be any object supporting
+the write(bytes) method, like a file opened in binary write mode.</li>
+<li><strong>data</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – A numerical array of int or float type. For output, the array
+will be reshaped to a 2D array, keeping the length of the last axis.</li>
+<li><strong>fmt</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a><em>, </em><em>optional</em>) – A format string compatible with the array data type.
+If not provided, the data are written using <code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.tofile()</span></code>.
+If provided, the data are written in text mode using
+<a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.savetxt.html#numpy.savetxt" title="(in NumPy v1.17)"><code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.savetxt()</span></code></a> with the specified <cite>fmt</cite>. The <cite>sep</cite> string
+is inserted as delimiter between individual items and the <cite>end</cite>
+string is inserted at the end of each row.
+The format string should contain a valid format converter for a
+a single data item. It may also contain the necessary spacing or
+separator. Examples are ‘%5i ‘ for int data and ‘%f,’ or ‘%10.3e’
+for float data.</li>
+<li><strong>sep</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a><em>, </em><em>optional</em>) – A string to be used as separator between single items.
+If an empty string and no <cite>fmt</cite> is provided, the data are written
+in binary mode. This is the default.
+For any other string, the data are written in ascii mode with
+the specified string inserted as separator between any two items.</li>
+<li><strong>end</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a><em>, </em><em>optional</em>) – A string to be written at the end of the data block (if no <cite>fmt</cite>)
+or at the end of each row (with <cite>fmt</cite>). The default value is a newline
+character.</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">i</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">&#39;test_filewrite.out&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">f</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fil</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="n">writeData</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span><span class="n">i</span><span class="p">,</span><span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">size</span><span class="p">()</span>
+<span class="go">35</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+<span class="go">1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">f</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fil</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="n">writeData</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span><span class="n">i</span><span class="p">,</span><span class="n">fmt</span><span class="o">=</span><span class="s1">&#39;</span><span class="si">%.4f</span><span class="s1">&#39;</span><span class="p">,</span><span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">size</span><span class="p">()</span>
+<span class="go">63</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+<span class="go">1.0000 0.0000 0.0000</span>
+<span class="go">0.0000 1.0000 0.0000</span>
+<span class="go">0.0000 0.0000 1.0000</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">remove</span><span class="p">()</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="function">
+<dt id="filewrite.writeIData">
+<code class="descclassname">filewrite.</code><code class="descname">writeIData</code><span class="sig-paren">(</span><em>fil</em>, <em>data</em>, <em>fmt</em>, <em>ind=1</em>, <em>sep=' '</em>, <em>end='\n'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/filewrite.html#writeIData"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#filewrite.writeIData" title="Permalink to this definition">¶</a></dt>
+<dd><p>Write an indexed array of numerical data to an open file.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>fil</strong> (<a class="reference internal" href="../glossary.html#term-file-like"><span class="xref std std-term">file_like</span></a>) – The file to write the data to. It can be any object supporting
+the write(bytes) method, like a file opened in binary write mode.</li>
+<li><strong>data</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – A numerical array of int or float type. For output, the array
+will be reshaped to a 2D array, keeping the length of the last axis.</li>
+<li><strong>fmt</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – A format string compatible with the array data type.
+The data are written in text mode using
+<a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.savetxt.html#numpy.savetxt" title="(in NumPy v1.17)"><code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.savetxt()</span></code></a> with the specified <cite>fmt</cite>. The <cite>sep</cite> string
+is inserted as delimiter between individual items and the <cite>end</cite>
+string is inserted at the end of each row.
+The format string should contain a valid format converter for a
+a single data item. It may also contain the necessary spacing or
+separator. Examples are ‘%5i ‘ for int data and ‘%f,’ or ‘%10.3e’
+for float data.</li>
+<li><strong>ind</strong> (int or int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – The row indices to write with the data. If an array, its length
+should be equal to the numbe of rows in the (2D-reshaped) <cite>data</cite>
+array. If a single int, it specifies the index for the first row,
+and the value will be automatically incremented for the other rows.</li>
+<li><strong>sep</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a><em>, </em><em>optional</em>) – A string to be used as separator between single items.
+If an empty string and no <cite>fmt</cite> is provided, the data are written
+in binary mode. This is the default.
+For any other string, the data are written in ascii mode with
+the specified string inserted as separator between any two items.</li>
+<li><strong>end</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a><em>, </em><em>optional</em>) – A string to be written at the end of the data block (if no <cite>fmt</cite>)
+or at the end of each row (with <cite>fmt</cite>). The default value is a newline
+character.</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">i</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">&#39;test_filewrite.out&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">f</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fil</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="n">writeIData</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span><span class="n">i</span><span class="p">,</span><span class="n">fmt</span><span class="o">=</span><span class="s1">&#39;</span><span class="si">%.4f</span><span class="s1">&#39;</span><span class="p">,</span><span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">size</span><span class="p">()</span>
+<span class="go">72</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+<span class="go">1  1.0000 0.0000 0.0000</span>
+<span class="go">2  0.0000 1.0000 0.0000</span>
+<span class="go">3  0.0000 0.0000 1.0000</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">remove</span><span class="p">()</span>
+</pre></div>
+</div>
 </dd></dl>
 
 </div>
@@ -297,9 +569,9 @@ triangles</li>
           <a href="geometry.html" title="18. geometry — A generic interface to the Coords transformation methods"
              >next</a> |</li>
         <li class="right" >
-          <a href="fileread.html" title="16. fileread — Read geometry from file in a whole number of formats."
+          <a href="fileread.html" title="16. fileread — Read geometry from files in a number of formats."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -307,7 +579,7 @@ triangles</li>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jul 03, 2019.
+      Last updated on Nov 12, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

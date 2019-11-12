@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>46. gui.appMenu — Menu with pyFormex apps. &#8212; pyFormex 1.2.0-r1 documentation</title>
+    <title>40. gui.appMenu — Menu with pyFormex apps. &#8212; pyFormex 1.1.99-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -43,8 +43,8 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="47. gui.toolbar — Toolbars for the pyFormex GUI." href="gui.toolbar.html" />
-    <link rel="prev" title="45. gui.imageViewer — A general image viewer" href="gui.imageViewer.html" />
+    <link rel="next" title="41. gui.colorscale — Mapping numerical values into colors." href="gui.colorscale.html" />
+    <link rel="prev" title="39. track — track.py" href="track.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -66,12 +66,12 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="gui.toolbar.html" title="47. gui.toolbar — Toolbars for the pyFormex GUI."
+          <a href="gui.colorscale.html" title="41. gui.colorscale — Mapping numerical values into colors."
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="gui.imageViewer.html" title="45. gui.imageViewer — A general image viewer"
+          <a href="track.html" title="39. track — track.py"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -83,19 +83,19 @@
 
   <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">46. <code class="docutils literal notranslate"><span class="pre">gui.appMenu</span></code> — Menu with pyFormex apps.</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-gui-appmenu">46.1. Classes defined in module gui.appMenu</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-gui-appmenu">46.2. Functions defined in module gui.appMenu</a></li>
+<li><a class="reference internal" href="#">40. <code class="docutils literal notranslate"><span class="pre">gui.appMenu</span></code> — Menu with pyFormex apps.</a><ul>
+<li><a class="reference internal" href="#classes-defined-in-module-gui-appmenu">40.1. Classes defined in module gui.appMenu</a></li>
+<li><a class="reference internal" href="#functions-defined-in-module-gui-appmenu">40.2. Functions defined in module gui.appMenu</a></li>
 </ul>
 </li>
 </ul>
 
   <h4>Previous topic</h4>
-  <p class="topless"><a href="gui.imageViewer.html"
-                        title="previous chapter">45. <code class="docutils literal notranslate"><span class="pre">gui.imageViewer</span></code> — A general image viewer</a></p>
+  <p class="topless"><a href="track.html"
+                        title="previous chapter">39. <code class="docutils literal notranslate"><span class="pre">track</span></code> — track.py</a></p>
   <h4>Next topic</h4>
-  <p class="topless"><a href="gui.toolbar.html"
-                        title="next chapter">47. <code class="docutils literal notranslate"><span class="pre">gui.toolbar</span></code> — Toolbars for the pyFormex GUI.</a></p>
+  <p class="topless"><a href="gui.colorscale.html"
+                        title="next chapter">41. <code class="docutils literal notranslate"><span class="pre">gui.colorscale</span></code> — Mapping numerical values into colors.</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -118,9 +118,9 @@
           <div class="body" role="main">
             
   <div class="section" id="module-gui.appMenu">
-<span id="gui-appmenu-menu-with-pyformex-apps"></span><span id="sec-ref-gui-appmenu"></span><h1>46. <a class="reference internal" href="#module-gui.appMenu" title="gui.appMenu: Menu with pyFormex apps."><code class="xref py py-mod docutils literal notranslate"><span class="pre">gui.appMenu</span></code></a> — Menu with pyFormex apps.<a class="headerlink" href="#module-gui.appMenu" title="Permalink to this headline">¶</a></h1>
+<span id="gui-appmenu-menu-with-pyformex-apps"></span><span id="sec-ref-gui-appmenu"></span><h1>40. <a class="reference internal" href="#module-gui.appMenu" title="gui.appMenu: Menu with pyFormex apps."><code class="xref py py-mod docutils literal notranslate"><span class="pre">gui.appMenu</span></code></a> — Menu with pyFormex apps.<a class="headerlink" href="#module-gui.appMenu" title="Permalink to this headline">¶</a></h1>
 <div class="section" id="classes-defined-in-module-gui-appmenu">
-<h2>46.1. Classes defined in module gui.appMenu<a class="headerlink" href="#classes-defined-in-module-gui-appmenu" title="Permalink to this headline">¶</a></h2>
+<h2>40.1. Classes defined in module gui.appMenu<a class="headerlink" href="#classes-defined-in-module-gui-appmenu" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="gui.appMenu.AppMenu">
 <em class="property">class </em><code class="descclassname">gui.appMenu.</code><code class="descname">AppMenu</code><span class="sig-paren">(</span><em>title</em>, <em>dir=None</em>, <em>files=None</em>, <em>mode='app'</em>, <em>ext=None</em>, <em>recursive=None</em>, <em>max=0</em>, <em>autoplay=False</em>, <em>toplevel=True</em>, <em>parent=None</em>, <em>before=None</em>, <em>runall=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#AppMenu"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.AppMenu" title="Permalink to this definition">¶</a></dt>
@@ -302,7 +302,7 @@ Setting strict and or skipconfig to False will skip the filter(s).</p>
 
 </div>
 <div class="section" id="functions-defined-in-module-gui-appmenu">
-<h2>46.2. Functions defined in module gui.appMenu<a class="headerlink" href="#functions-defined-in-module-gui-appmenu" title="Permalink to this headline">¶</a></h2>
+<h2>40.2. Functions defined in module gui.appMenu<a class="headerlink" href="#functions-defined-in-module-gui-appmenu" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="gui.appMenu.sortSets">
 <code class="descclassname">gui.appMenu.</code><code class="descname">sortSets</code><span class="sig-paren">(</span><em>d</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#sortSets"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.sortSets" title="Permalink to this definition">¶</a></dt>
@@ -384,12 +384,12 @@ replaced.</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="gui.toolbar.html" title="47. gui.toolbar — Toolbars for the pyFormex GUI."
+          <a href="gui.colorscale.html" title="41. gui.colorscale — Mapping numerical values into colors."
              >next</a> |</li>
         <li class="right" >
-          <a href="gui.imageViewer.html" title="45. gui.imageViewer — A general image viewer"
+          <a href="track.html" title="39. track — track.py"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -397,7 +397,7 @@ replaced.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jul 03, 2019.
+      Last updated on Nov 12, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

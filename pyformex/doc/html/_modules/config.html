@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>config &#8212; pyFormex 1.2.0-r1 documentation</title>
+    <title>config &#8212; pyFormex 1.1.99-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -277,7 +277,7 @@
 <span class="sd">    ...     rng = list(range(_n))</span>
 <span class="sd">    ...     &#39;&#39;&#39;)</span>
 <span class="sd">    &gt;&gt;&gt; C</span>
-<span class="sd">    Dict({&#39;aa&#39;: &#39;bb&#39;, &#39;bb&#39;: &#39;bb&#39;, &#39;cc&#39;: Dict({&#39;aa&#39;: &#39;aa&#39;, &#39;rng&#39;: [0, 1, 2]})})</span>
+<span class="sd">    Config({&#39;aa&#39;: &#39;bb&#39;, &#39;bb&#39;: &#39;bb&#39;, &#39;cc&#39;: Dict({&#39;aa&#39;: &#39;aa&#39;, &#39;rng&#39;: [0, 1, 2]})})</span>
 <span class="sd">    &gt;&gt;&gt; C[&#39;aa&#39;]</span>
 <span class="sd">    &#39;bb&#39;</span>
 <span class="sd">    &gt;&gt;&gt; C[&#39;cc&#39;]</span>
@@ -289,7 +289,7 @@
 
 <span class="sd">    &gt;&gt;&gt; D = Config(default=C)</span>
 <span class="sd">    &gt;&gt;&gt; D</span>
-<span class="sd">    Dict({})</span>
+<span class="sd">    Config({})</span>
 <span class="sd">    &gt;&gt;&gt; D[&#39;aa&#39;]       # Get from C</span>
 <span class="sd">    &#39;bb&#39;</span>
 <span class="sd">    &gt;&gt;&gt; D[&#39;cc&#39;]       # Get from C</span>
@@ -305,9 +305,9 @@
 <span class="sd">    &gt;&gt;&gt; D[&#39;dd&#39;] = &#39;hoe&#39;</span>
 <span class="sd">    &gt;&gt;&gt; D[&#39;cc/aa&#39;] = &#39;ziedewel&#39;</span>
 <span class="sd">    &gt;&gt;&gt; D</span>
-<span class="sd">    Dict({&#39;aa&#39;: &#39;wel&#39;, &#39;dd&#39;: &#39;hoe&#39;, &#39;cc&#39;: Dict({&#39;aa&#39;: &#39;ziedewel&#39;})})</span>
+<span class="sd">    Config({&#39;aa&#39;: &#39;wel&#39;, &#39;dd&#39;: &#39;hoe&#39;, &#39;cc&#39;: Dict({&#39;aa&#39;: &#39;ziedewel&#39;})})</span>
 <span class="sd">    &gt;&gt;&gt; C</span>
-<span class="sd">    Dict({&#39;aa&#39;: &#39;bb&#39;, &#39;bb&#39;: &#39;bb&#39;, &#39;cc&#39;: Dict({&#39;aa&#39;: &#39;aa&#39;, &#39;rng&#39;: [0, 1, 2]})})</span>
+<span class="sd">    Config({&#39;aa&#39;: &#39;bb&#39;, &#39;bb&#39;: &#39;bb&#39;, &#39;cc&#39;: Dict({&#39;aa&#39;: &#39;aa&#39;, &#39;rng&#39;: [0, 1, 2]})})</span>
 <span class="sd">    &gt;&gt;&gt; D[&#39;cc/aa&#39;]</span>
 <span class="sd">    &#39;ziedewel&#39;</span>
 <span class="sd">    &gt;&gt;&gt; D[&#39;cc&#39;]</span>
@@ -408,7 +408,7 @@
         <span class="k">return</span> <span class="bp">self</span></div>
 
 
-<div class="viewcode-block" id="Config.read"><a class="viewcode-back" href="../ref/config.html#config.Config.read">[docs]</a>    <span class="k">def</span> <span class="nf">read</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">txt</span><span class="p">,</span> <span class="n">debug</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="Config.read"><a class="viewcode-back" href="../ref/config.html#config.Config.read">[docs]</a>    <span class="k">def</span> <span class="nf">read</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">txt</span><span class="p">,</span> <span class="n">debug</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>  <span class="c1"># noqa: C901</span>
         <span class="sd">&quot;&quot;&quot;Read a configuration from a file or text</span>
 
 <span class="sd">        `txt` is a sequence of strings. Any type that allows a loop like</span>
@@ -453,7 +453,7 @@
                 <span class="k">continue</span>
 
             <span class="k">if</span> <span class="n">continuation</span><span class="p">:</span>
-                <span class="n">s</span> <span class="o">+=</span> <span class="n">ls</span>
+                <span class="n">s</span> <span class="o">+=</span> <span class="n">ls</span>  <span class="c1"># noqa: F821</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">s</span> <span class="o">=</span> <span class="n">ls</span>
 
@@ -525,7 +525,7 @@
 
 
     <span class="k">def</span> <span class="nf">__delitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Allows items to be delete with del self[section/key].</span>
+        <span class="sd">&quot;&quot;&quot;Allows items to be deleted with del self[section/key].</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">i</span> <span class="o">=</span> <span class="n">key</span><span class="o">.</span><span class="n">rfind</span><span class="p">(</span><span class="s1">&#39;/&#39;</span><span class="p">)</span>
@@ -535,7 +535,7 @@
         <span class="k">else</span><span class="p">:</span>
             <span class="k">try</span><span class="p">:</span>
                 <span class="k">del</span> <span class="bp">self</span><span class="p">[</span><span class="n">key</span><span class="p">[:</span><span class="n">i</span><span class="p">]][</span><span class="n">key</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">:]]</span>
-            <span class="k">except</span><span class="p">:</span>
+            <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
                 <span class="k">pass</span>
 
 
@@ -621,7 +621,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -629,7 +629,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jul 03, 2019.
+      Last updated on Nov 12, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

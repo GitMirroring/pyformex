@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>62. plugins.isosurface — Isosurface: surface reconstruction algorithms &#8212; pyFormex 1.2.0-r1 documentation</title>
+    <title>67. plugins.isosurface — Isosurface: surface reconstruction algorithms &#8212; pyFormex 1.1.99-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -43,8 +43,8 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="63. plugins.lima — Lindenmayer Systems" href="plugins.lima.html" />
-    <link rel="prev" title="61. plugins.isopar — Isoparametric transformations" href="plugins.isopar.html" />
+    <link rel="next" title="68. plugins.lima — Lindenmayer Systems" href="plugins.lima.html" />
+    <link rel="prev" title="66. plugins.isopar — Isoparametric transformations" href="plugins.isopar.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -66,12 +66,12 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="plugins.lima.html" title="63. plugins.lima — Lindenmayer Systems"
+          <a href="plugins.lima.html" title="68. plugins.lima — Lindenmayer Systems"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="plugins.isopar.html" title="61. plugins.isopar — Isoparametric transformations"
+          <a href="plugins.isopar.html" title="66. plugins.isopar — Isoparametric transformations"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -83,18 +83,18 @@
 
   <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">62. <code class="docutils literal notranslate"><span class="pre">plugins.isosurface</span></code> — Isosurface: surface reconstruction algorithms</a><ul>
-<li><a class="reference internal" href="#functions-defined-in-module-plugins-isosurface">62.1. Functions defined in module plugins.isosurface</a></li>
+<li><a class="reference internal" href="#">67. <code class="docutils literal notranslate"><span class="pre">plugins.isosurface</span></code> — Isosurface: surface reconstruction algorithms</a><ul>
+<li><a class="reference internal" href="#functions-defined-in-module-plugins-isosurface">67.1. Functions defined in module plugins.isosurface</a></li>
 </ul>
 </li>
 </ul>
 
   <h4>Previous topic</h4>
   <p class="topless"><a href="plugins.isopar.html"
-                        title="previous chapter">61. <code class="docutils literal notranslate"><span class="pre">plugins.isopar</span></code> — Isoparametric transformations</a></p>
+                        title="previous chapter">66. <code class="docutils literal notranslate"><span class="pre">plugins.isopar</span></code> — Isoparametric transformations</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="plugins.lima.html"
-                        title="next chapter">63. <code class="docutils literal notranslate"><span class="pre">plugins.lima</span></code> — Lindenmayer Systems</a></p>
+                        title="next chapter">68. <code class="docutils literal notranslate"><span class="pre">plugins.lima</span></code> — Lindenmayer Systems</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -117,12 +117,12 @@
           <div class="body" role="main">
             
   <div class="section" id="module-plugins.isosurface">
-<span id="plugins-isosurface-isosurface-surface-reconstruction-algorithms"></span><span id="sec-ref-plugins-isosurface"></span><h1>62. <a class="reference internal" href="#module-plugins.isosurface" title="plugins.isosurface: Isosurface: surface reconstruction algorithms"><code class="xref py py-mod docutils literal notranslate"><span class="pre">plugins.isosurface</span></code></a> — Isosurface: surface reconstruction algorithms<a class="headerlink" href="#module-plugins.isosurface" title="Permalink to this headline">¶</a></h1>
+<span id="plugins-isosurface-isosurface-surface-reconstruction-algorithms"></span><span id="sec-ref-plugins-isosurface"></span><h1>67. <a class="reference internal" href="#module-plugins.isosurface" title="plugins.isosurface: Isosurface: surface reconstruction algorithms"><code class="xref py py-mod docutils literal notranslate"><span class="pre">plugins.isosurface</span></code></a> — Isosurface: surface reconstruction algorithms<a class="headerlink" href="#module-plugins.isosurface" title="Permalink to this headline">¶</a></h1>
 <p>This module contains the marching cube algorithm.</p>
 <p>Some of the code is based on the example by Paul Bourke from
 <a class="reference external" href="http://paulbourke.net/geometry/polygonise/">http://paulbourke.net/geometry/polygonise/</a></p>
 <div class="section" id="functions-defined-in-module-plugins-isosurface">
-<h2>62.1. Functions defined in module plugins.isosurface<a class="headerlink" href="#functions-defined-in-module-plugins-isosurface" title="Permalink to this headline">¶</a></h2>
+<h2>67.1. Functions defined in module plugins.isosurface<a class="headerlink" href="#functions-defined-in-module-plugins-isosurface" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="plugins.isosurface.isosurface">
 <code class="descclassname">plugins.isosurface.</code><code class="descname">isosurface</code><span class="sig-paren">(</span><em>data</em>, <em>level</em>, <em>nproc=-1</em>, <em>tet=0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/isosurface.html#isosurface"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.isosurface.isosurface" title="Permalink to this definition">¶</a></dt>
@@ -180,12 +180,12 @@ The result may be empty (if level is outside the data range).</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="plugins.lima.html" title="63. plugins.lima — Lindenmayer Systems"
+          <a href="plugins.lima.html" title="68. plugins.lima — Lindenmayer Systems"
              >next</a> |</li>
         <li class="right" >
-          <a href="plugins.isopar.html" title="61. plugins.isopar — Isoparametric transformations"
+          <a href="plugins.isopar.html" title="66. plugins.isopar — Isoparametric transformations"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -193,7 +193,7 @@ The result may be empty (if level is outside the data range).</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jul 03, 2019.
+      Last updated on Nov 12, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

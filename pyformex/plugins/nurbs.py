@@ -724,11 +724,11 @@ class NurbsCurve(Geometry4):
 
         Parameters
         ----------
-        u: an int or a float :term:`array_like`
-            If a float array (npts,), these are the parameter values at
+        u: float :term:`array_like` | int
+            If a float array (nu,), these are the parameter values at
             which to compute points and derivatives.
 
-            If an int, specifies the number of parameter values (npts)
+            If an int, specifies the number of parameter values (nu)
             at which to evaluate the points and derivatives of the curve.
             The points are equally spaced in parameter space.
 
@@ -737,7 +737,7 @@ class NurbsCurve(Geometry4):
 
         Returns
         -------
-        float array (d+1,npts,3)
+        float array (d+1,nu,3)
             The coordinates of the points and the derivates up to the
             order d at those points.
         """
@@ -779,26 +779,28 @@ class NurbsCurve(Geometry4):
     def frenet(self, u):
         """Compute Frenet vectors, curvature and torsion at parameter values u
 
-        Parameters:
+        Parameters
+        ----------
+        u: float :term:`array_like` | int
+            If a float array (nu,), these are the parameter values at
+            which to compute points and derivatives.
 
-        - `u`: either of:
+            If an int, specifies the number of parameter values (nu)
+            at which to evaluate the points and derivatives of the curve.
+            The points are equally spaced in parameter space.
 
-          - int: number of points (npts) at which to evaluate the points
-            and derivatives. The points will be equally spaced in parameter
-            space.
-
-          - float array (npts): parameter values at which to compute points
-            and derivatives.
-
-        Returns a float array of shape (d+1,npts,3).
-
-        Returns a tuple of arrays at nu parameter values u:
-
-        - `T`: normalized tangent vector (nu,3)
-        - `N`: normalized normal vector (nu,3)
-        - `B`: normalized binormal vector (nu,3)
-        - `k`: curvature of the curve (nu)
-        - `t`: torsion of the curve (nu)
+        Returns
+        -------
+        T: float array(nu,3)
+            Normalized tangent vectors (nu,3) at nu points.
+        N: float array(nu,3)
+            Normalized normal vectors (nu,3) at nu points.
+        B: float array(nu,3)
+            Normalized binormal vectors (nu,3) at nu points.
+        k: float array(nu,3)
+            Curvature of the curve (nu) at nu points.
+        t: float array(nu,3)
+            Torsion of the curve (nu) at nu points.
 
         """
         derivs = self.derivs(u, 3)
@@ -1709,25 +1711,39 @@ def splitBezierCurve(P, u):
 def frenet(d1, d2, d3=None):
     """Compute Frenet vectors, curvature and torsion.
 
+    This function computes Frenet vectors, curvature and torsion
+    from the provided first, second, and optional third derivatives
+    of curve. The derivatives can be obtained from
+    :func:`NurbsCurve.deriv`.
+    Curvature is computed as `abs| d1 x d2 | / |d1|**3`
+
     Parameters
     ----------
-    - `d1`: first derivative at `npts` points of a nurbs curve
-    - `d2`: second derivative at `npts` points of a nurbs curve
-    - `d3`: (optional) third derivative at `npts` points of a nurbs curve
-
-    The derivatives of the nurbs curve are normally obtained from
-    :func:`NurbsCurve.deriv`.
+    d1: float :term:`array_like` (npts,3)
+        First derivative at `npts` points of a nurbs curve
+    d2: float :term:`array_like` (npts,3)
+        Second derivative at `npts` points of a nurbs curve
+    d3: float :term:`array_like` (npts,3) , optional
+        Third derivative at `npts` points of a nurbs curve
 
     Returns
     -------
-    - `T`: normalized tangent vector to the curve at `npts` points
-    - `N`: normalized normal vector to the curve at `npts` points
-    - `B`: normalized binormal vector to the curve at `npts` points
-    - `k`: curvature of the curve at `npts` points
-    - `t`: (only if `d3` was specified) torsion of the curve at `npts` points
+    T: float array(npts,3)
+        Normalized tangent vector to the curve at `npts` points.
+    N: float array(npts,3)
+        Normalized normal vector to the curve at `npts` points.
+    B: float array(npts,3)
+        Normalized binormal vector to the curve at `npts` points.
+    k: float array(npts,3)
+        Curvature of the curve at `npts` points.
+    t: float array(npts,3), optional
+        Torsion of the curve at `npts` points. This value is only returned
+        if `d3` was provided.
 
-    Curvature is found from  `| d1 x d2 | / |d1|**3`
-
+    See Also
+    --------
+    NurbsCurve.frenet : the corresponding NurbsCurve method
+    NurbsCurve.deriv : computation of the derivatives of a NurbsCurve
     """
     ld = at.length(d1)
     # What to do when ld is 0? same as with k?

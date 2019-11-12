@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>20. geomtools — Basic geometrical operations. &#8212; pyFormex 1.2.0-r1 documentation</title>
+    <title>20. geomtools — Basic geometrical operations. &#8212; pyFormex 1.1.99-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -44,7 +44,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="21. inertia — Compute inertia related quantities of geometrical models." href="inertia.html" />
-    <link rel="prev" title="19. geomfile — Handling pyFormex Geometry Files" href="geomfile.html" />
+    <link rel="prev" title="19. geomfile — Export/import of files in pyFormex’s native PGF format" href="geomfile.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -69,9 +69,9 @@
           <a href="inertia.html" title="21. inertia — Compute inertia related quantities of geometrical models."
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="geomfile.html" title="19. geomfile — Handling pyFormex Geometry Files"
+          <a href="geomfile.html" title="19. geomfile — Export/import of files in pyFormex’s native PGF format"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -91,7 +91,7 @@
 
   <h4>Previous topic</h4>
   <p class="topless"><a href="geomfile.html"
-                        title="previous chapter">19. <code class="docutils literal notranslate"><span class="pre">geomfile</span></code> — Handling pyFormex Geometry Files</a></p>
+                        title="previous chapter">19. <code class="docutils literal notranslate"><span class="pre">geomfile</span></code> — Export/import of files in pyFormex’s native PGF format</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="inertia.html"
                         title="next chapter">21. <code class="docutils literal notranslate"><span class="pre">inertia</span></code> — Compute inertia related quantities of geometrical models.</a></p>
@@ -397,7 +397,7 @@ segments (n &lt;= nS*nP)</li>
 <dl class="function">
 <dt id="geomtools.intersectionPointsSWP">
 <code class="descclassname">geomtools.</code><code class="descname">intersectionPointsSWP</code><span class="sig-paren">(</span><em>S</em>, <em>p</em>, <em>n</em>, <em>mode='all'</em>, <em>return_all=False</em>, <em>atol=0.0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#intersectionPointsSWP"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.intersectionPointsSWP" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the intersection points of line segments S with planes (p,n) within tolerance atol.</p>
+<dd><p>Return the intersection points of line segments S with planes (p,n).</p>
 <p>This is like <a class="reference internal" href="#geomtools.intersectionSWP" title="geomtools.intersectionSWP"><code class="xref py py-func docutils literal notranslate"><span class="pre">intersectionSWP()</span></code></a> but does not return the parameter
 values. It is equivalent to:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">intersectionSWP</span><span class="p">(</span><span class="n">S</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">mode</span><span class="p">,</span><span class="n">return_all</span><span class="p">)[</span><span class="mi">1</span><span class="p">:]</span>
@@ -831,12 +831,12 @@ from <a class="reference external" href="http://www.osti.gov/scitech/servlets/pu
 of nelems elements, with nplex equal to 2, 3 or 4.</p>
 <p>If nplex == 2, returns the lengths of the straight line segments.
 If nplex == 3, returns the areas of the triangle elements.
-If nplex == 4, returns the signed volumes of the tetraeder elements.
+If nplex == 4, returns the signed volumes of the tetrahedron elements.
 Positive values result if vertex 3 is at the positive side of the plane
 defined by the vertices (0,1,2). Negative volumes are reported for
-tetraeders having reversed vertex order.</p>
+tetrahedra having reversed vertex order.</p>
 <p>For any other value of nplex, raises an error.
-If succesful, returns an (nelems,) shaped float array.</p>
+If successful, returns an (nelems,) shaped float array.</p>
 </dd></dl>
 
 <dl class="function">
@@ -1158,9 +1158,9 @@ triangles.</p>
           <a href="inertia.html" title="21. inertia — Compute inertia related quantities of geometrical models."
              >next</a> |</li>
         <li class="right" >
-          <a href="geomfile.html" title="19. geomfile — Handling pyFormex Geometry Files"
+          <a href="geomfile.html" title="19. geomfile — Export/import of files in pyFormex’s native PGF format"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1168,7 +1168,7 @@ triangles.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jul 03, 2019.
+      Last updated on Nov 12, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

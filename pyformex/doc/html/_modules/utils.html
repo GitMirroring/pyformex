@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>utils &#8212; pyFormex 1.2.0-r1 documentation</title>
+    <title>utils &#8212; pyFormex 1.1.99-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -126,6 +126,15 @@
 <span class="sd">that users can always call the utils functions without explicitely</span>
 <span class="sd">importing the module.</span>
 
+<span class="sd">Attributes</span>
+<span class="sd">----------</span>
+<span class="sd">FileTypes: OrderedDict</span>
+<span class="sd">    A collection of :class:`FileType` records. Each FileType instance holds</span>
+<span class="sd">    the definition of a file type, and is accessible from this dict with a</span>
+<span class="sd">    simple mnemonic key. See :func:`fileDescription` for the list of built-in</span>
+<span class="sd">    file types: these are the ones that are in use by pyFormex. But users</span>
+<span class="sd">    can add theur own definitions too.</span>
+
 <span class="sd">&quot;&quot;&quot;</span>
 
 <span class="kn">import</span> <span class="nn">os</span>
@@ -140,29 +149,31 @@
 <span class="kn">from</span> <span class="nn">pyformex.process</span> <span class="k">import</span> <span class="n">Process</span>
 
 <span class="c1"># These are here to re-export them as utils functions</span>
-<span class="kn">from</span> <span class="nn">pyformex.software</span> <span class="k">import</span> <span class="n">Module</span><span class="p">,</span> <span class="n">External</span>
-<span class="kn">from</span> <span class="nn">pyformex.config</span> <span class="k">import</span> <span class="n">formatDict</span>
+<span class="kn">from</span> <span class="nn">pyformex.software</span> <span class="k">import</span> <span class="n">Module</span><span class="p">,</span> <span class="n">External</span>    <span class="c1"># noqa: F401</span>
+<span class="kn">from</span> <span class="nn">pyformex.config</span> <span class="k">import</span> <span class="n">formatDict</span>            <span class="c1"># noqa: F401</span>
 
 <span class="n">_exclude_members_</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;runCommand&#39;</span><span class="p">]</span>
 
-
 <span class="n">shuffle</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">shuffle</span>
-
 
 <span class="c1"># Some regular expressions</span>
 <span class="n">RE_digits</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;(\d+)&#39;</span><span class="p">)</span>
 
 <span class="c1">######### WARNINGS ##############</span>
 
-<span class="n">_warn_category</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;W&#39;</span><span class="p">:</span> <span class="ne">Warning</span><span class="p">,</span> <span class="s1">&#39;U&#39;</span><span class="p">:</span> <span class="ne">UserWarning</span><span class="p">,</span> <span class="s1">&#39;F&#39;</span><span class="p">:</span> <span class="ne">FutureWarning</span><span class="p">,</span> <span class="s1">&#39;D&#39;</span><span class="p">:</span> <span class="ne">DeprecationWarning</span><span class="p">}</span>
+<span class="n">_warn_category</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;W&#39;</span><span class="p">:</span> <span class="ne">Warning</span><span class="p">,</span> <span class="s1">&#39;U&#39;</span><span class="p">:</span> <span class="ne">UserWarning</span><span class="p">,</span> <span class="s1">&#39;F&#39;</span><span class="p">:</span> <span class="ne">FutureWarning</span><span class="p">,</span>
+                  <span class="s1">&#39;D&#39;</span><span class="p">:</span> <span class="ne">DeprecationWarning</span><span class="p">}</span>
+
 
 <span class="k">def</span> <span class="nf">saveWarningFilter</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="n">module</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="ne">UserWarning</span><span class="p">):</span>
-    <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Save </span><span class="si">{}</span><span class="s2"> &#39;</span><span class="si">{}</span><span class="s2">&#39; &#39;</span><span class="si">{}</span><span class="s2">&#39;&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">category</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">message</span><span class="p">,</span> <span class="n">module</span><span class="p">),</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">WARNING</span><span class="p">)</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Save </span><span class="si">{category.__name__}</span><span class="s2"> &#39;</span><span class="si">{message}</span><span class="s2">&#39; &#39;</span><span class="si">{module}</span><span class="s2">&#39;&quot;</span><span class="p">,</span>
+             <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">WARNING</span><span class="p">)</span>
     <span class="n">cat</span> <span class="o">=</span> <span class="n">inverseDict</span><span class="p">(</span><span class="n">_warn_category</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">category</span><span class="p">,</span> <span class="s1">&#39;U&#39;</span><span class="p">)</span>
     <span class="n">oldfilters</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">prefcfg</span><span class="p">[</span><span class="s1">&#39;warnings/filters&#39;</span><span class="p">]</span>
     <span class="n">newfilters</span> <span class="o">=</span> <span class="n">oldfilters</span> <span class="o">+</span> <span class="p">[(</span><span class="nb">str</span><span class="p">(</span><span class="n">message</span><span class="p">),</span> <span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">cat</span><span class="p">)]</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">prefcfg</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s1">&#39;filters&#39;</span><span class="p">:</span> <span class="n">newfilters</span><span class="p">},</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;warnings&#39;</span><span class="p">)</span>
-    <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Warning filters: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">pf</span><span class="o">.</span><span class="n">prefcfg</span><span class="p">[</span><span class="s1">&#39;warnings/filters&#39;</span><span class="p">],</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">WARNING</span><span class="p">)</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Warning filters: </span><span class="si">{pf.prefcfg[&#39;warnings/filters&#39;]}</span><span class="s2">&quot;</span><span class="p">,</span>
+             <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">WARNING</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="filterWarning"><a class="viewcode-back" href="../ref/utils.html#utils.filterWarning">[docs]</a><span class="k">def</span> <span class="nf">filterWarning</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="n">module</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="s1">&#39;U&#39;</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s1">&#39;ignore&#39;</span><span class="p">):</span>
@@ -173,7 +184,8 @@
     <span class="kn">import</span> <span class="nn">warnings</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">category</span><span class="p">,</span> <span class="ne">Warning</span><span class="p">):</span>
         <span class="n">category</span> <span class="o">=</span> <span class="n">_warn_category</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">category</span><span class="p">,</span> <span class="ne">Warning</span><span class="p">)</span>
-    <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Warning filter: </span><span class="si">{}</span><span class="s2"> </span><span class="si">{}</span><span class="s2"> &#39;</span><span class="si">{}</span><span class="s2">&#39; from module &#39;</span><span class="si">{}</span><span class="s2">&#39;&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">action</span><span class="p">,</span> <span class="n">category</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">message</span><span class="p">,</span> <span class="n">module</span><span class="p">),</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">WARNING</span><span class="p">)</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Warning filter: </span><span class="si">{action}</span><span class="s2"> </span><span class="si">{category.__name__}</span><span class="s2"> &#39;</span><span class="si">{message}</span><span class="s2">&#39; &quot;</span>
+             <span class="n">f</span><span class="s2">&quot;from module &#39;</span><span class="si">{module}</span><span class="s2">&#39;&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">WARNING</span><span class="p">)</span>
     <span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="n">action</span><span class="p">,</span> <span class="n">message</span><span class="p">,</span> <span class="n">category</span><span class="p">,</span> <span class="n">module</span><span class="p">)</span></div>
 
 
@@ -205,6 +217,7 @@
 
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="kn">import</span> <span class="nn">functools</span>
+
     <span class="k">def</span> <span class="nf">decorator</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
         <span class="k">def</span> <span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">_args</span><span class="p">,</span> <span class="o">**</span><span class="n">_kargs</span><span class="p">):</span>
             <span class="n">warn</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="n">level</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="n">stacklevel</span><span class="p">)</span>
@@ -213,9 +226,9 @@
             <span class="c1"># Therefore we do it here explicitely</span>
             <span class="n">filterWarning</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="n">level</span><span class="p">)</span>
             <span class="k">return</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">_args</span><span class="p">,</span> <span class="o">**</span><span class="n">_kargs</span><span class="p">)</span>
-        <span class="c1">#if level==UserWarning:</span>
         <span class="n">functools</span><span class="o">.</span><span class="n">update_wrapper</span><span class="p">(</span><span class="n">wrapper</span><span class="p">,</span> <span class="n">func</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">wrapper</span>
+
     <span class="k">return</span> <span class="n">decorator</span></div>
 
 
@@ -236,7 +249,8 @@
 
 <span class="sd">    See also: :func:`deprecated`.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="n">deprecated</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2"> is deprecated: use </span><span class="si">%s</span><span class="s2"> instead&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">old</span><span class="p">,</span> <span class="n">new</span><span class="p">),</span> <span class="n">stacklevel</span><span class="o">=</span><span class="n">stacklevel</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">deprecated</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;</span><span class="si">{old}</span><span class="s2"> is deprecated: use </span><span class="si">{new}</span><span class="s2"> instead&quot;</span><span class="p">,</span>
+                      <span class="n">stacklevel</span><span class="o">=</span><span class="n">stacklevel</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="deprecated_future"><a class="viewcode-back" href="../ref/utils.html#utils.deprecated_future">[docs]</a><span class="k">def</span> <span class="nf">deprecated_future</span><span class="p">():</span>
@@ -244,7 +258,9 @@
 
 <span class="sd">    See also: :func:`deprecated`.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="n">deprecated</span><span class="p">(</span><span class="s2">&quot;This functionality is deprecated and will probably be removed in future, unless you explain to the developers why they should retain it.&quot;</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">deprecated</span><span class="p">(</span><span class="s2">&quot;This functionality is deprecated and will probably &quot;</span>
+                      <span class="s2">&quot;be removed in future, unless you explain to the &quot;</span>
+                      <span class="s2">&quot;developers why they should retain it.&quot;</span><span class="p">)</span></div>
 
 
 <span class="c1">##########################################################################</span>
@@ -256,7 +272,9 @@
 <span class="c1"># The process of the last run command</span>
 <span class="n">last_command</span> <span class="o">=</span> <span class="kc">None</span>
 
-<div class="viewcode-block" id="system"><a class="viewcode-back" href="../ref/utils.html#utils.system">[docs]</a><span class="k">def</span> <span class="nf">system</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">wait</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">raise_error</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+
+<div class="viewcode-block" id="system"><a class="viewcode-back" href="../ref/utils.html#utils.system">[docs]</a><span class="k">def</span> <span class="nf">system</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">wait</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">raise_error</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+           <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Execute an external command.</span>
 
 <span class="sd">    This and the more user oriented :func:`command` are the</span>
@@ -320,24 +338,24 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">global</span> <span class="n">last_command</span>
     <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Running command: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">cmd</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Running command: </span><span class="si">{cmd}</span><span class="s2">&quot;</span><span class="p">)</span>
     <span class="n">last_command</span> <span class="o">=</span> <span class="n">P</span> <span class="o">=</span> <span class="n">Process</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">timeout</span><span class="p">,</span> <span class="n">wait</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
-    <span class="c1">#P.run(timeout)</span>
     <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">timedout</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Command terminated due to timeout (</span><span class="si">%s</span><span class="s2">s)&quot;</span> <span class="o">%</span> <span class="n">timeout</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Command terminated due to timeout (</span><span class="si">{timeout}</span><span class="s2">s)&quot;</span><span class="p">)</span>
 
         <span class="k">elif</span> <span class="n">P</span><span class="o">.</span><span class="n">failed</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;The subprocess failed to start, probably because the executable does not exist or is not in your current PATH.&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;The subprocess failed to start, probably because the &quot;</span>
+                  <span class="s2">&quot;executable does not exist or is not in your current PATH.&quot;</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">raise_error</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Error while executing command:</span><span class="se">\n</span><span class="s2">  </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">cmd</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Error while executing command:</span><span class="se">\n</span><span class="s2">  </span><span class="si">{cmd}</span><span class="s2">&quot;</span><span class="p">)</span>
 
         <span class="k">elif</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
             <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">out</span><span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Command exited with an error (exitcode </span><span class="si">%s</span><span class="s2">)&quot;</span> <span class="o">%</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Command exited with an error (exitcode </span><span class="si">{P.sta}</span><span class="s2">)&quot;</span><span class="p">)</span>
             <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">err</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">raise_error</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Error while executing command:</span><span class="se">\n</span><span class="s2">  </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">cmd</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Error while executing command:</span><span class="se">\n</span><span class="s2">  </span><span class="si">{cmd}</span><span class="s2">&quot;</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">P</span></div>
 
 
@@ -347,7 +365,7 @@
 <span class="sd">    This is equivalent with the :func:`system` function but has</span>
 <span class="sd">    verbose=True and raise_error=True options on by default.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Command: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">cmd</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">INFO</span><span class="p">)</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Command: </span><span class="si">{cmd}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">INFO</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">system</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="n">verbose</span><span class="p">,</span> <span class="n">raise_error</span><span class="o">=</span><span class="n">raise_error</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span></div>
 
 
@@ -370,11 +388,11 @@
         <span class="k">return</span> <span class="s1">&#39;No external command has been run yet&#39;</span>
     <span class="n">s</span> <span class="o">=</span> <span class="s2">&quot;=&quot;</span> <span class="o">*</span> <span class="mi">8</span> <span class="o">+</span> <span class="s2">&quot; LAST COMMAND REPORT &quot;</span>
     <span class="n">s</span> <span class="o">+=</span> <span class="s2">&quot;=&quot;</span> <span class="o">*</span> <span class="p">(</span><span class="mi">50</span><span class="o">-</span><span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">))</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span>
-    <span class="n">s</span> <span class="o">+=</span> <span class="s2">&quot;</span><span class="si">%8s</span><span class="s2">: </span><span class="si">%s</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="s1">&#39;cmd&#39;</span><span class="p">,</span> <span class="n">P</span><span class="o">.</span><span class="n">cmd</span><span class="p">)</span>
+    <span class="n">s</span> <span class="o">+=</span> <span class="n">f</span><span class="s2">&quot;     cmd: </span><span class="si">{P.cmd}</span><span class="se">\n</span><span class="s2">&quot;</span>
     <span class="n">shell</span> <span class="o">=</span> <span class="n">P</span><span class="o">.</span><span class="n">kargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;shell&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">shell</span><span class="p">:</span>
-        <span class="n">s</span> <span class="o">+=</span> <span class="s2">&quot;</span><span class="si">%8s</span><span class="s2">: </span><span class="si">%s</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="s1">&#39;shell&#39;</span><span class="p">,</span> <span class="n">shell</span><span class="p">)</span>
-    <span class="n">s</span> <span class="o">+=</span> <span class="s2">&quot;</span><span class="si">%8s</span><span class="s2">: </span><span class="si">%s</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="s1">&#39;status&#39;</span><span class="p">,</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span><span class="p">)</span>
+        <span class="n">s</span> <span class="o">+=</span> <span class="n">f</span><span class="s2">&quot;   shell: </span><span class="si">{shell}</span><span class="se">\n</span><span class="s2">&quot;</span>
+    <span class="n">s</span> <span class="o">+=</span> <span class="n">f</span><span class="s2">&quot;  status: </span><span class="si">{P.sta}</span><span class="se">\n</span><span class="s2">&quot;</span>
     <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;stdin&#39;</span><span class="p">,</span> <span class="s1">&#39;stdout&#39;</span><span class="p">,</span> <span class="s1">&#39;stderr&#39;</span><span class="p">]:</span>
         <span class="n">a</span> <span class="o">=</span> <span class="n">P</span><span class="o">.</span><span class="n">kargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
         <span class="n">name</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">name</span> <span class="k">if</span> <span class="n">isFile</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="k">else</span> <span class="s1">&#39;&#39;</span>
@@ -384,14 +402,14 @@
             <span class="k">if</span> <span class="n">txt</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">isFile</span><span class="p">(</span><span class="n">a</span><span class="p">):</span>
                 <span class="k">try</span><span class="p">:</span>
                     <span class="n">txt</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">2000</span><span class="p">)</span>
-                <span class="k">except</span><span class="p">:</span>
+                <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
                     <span class="k">pass</span>
         <span class="k">if</span> <span class="n">name</span> <span class="ow">or</span> <span class="n">txt</span><span class="p">:</span>
-            <span class="n">s</span> <span class="o">+=</span> <span class="s2">&quot;</span><span class="si">%8s</span><span class="s2">: </span><span class="si">%s</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+            <span class="n">s</span> <span class="o">+=</span> <span class="n">f</span><span class="s2">&quot;</span><span class="si">{p:8}</span><span class="s2">: </span><span class="si">{name}</span><span class="se">\n</span><span class="s2">&quot;</span>
             <span class="k">if</span> <span class="n">txt</span><span class="p">:</span>
                 <span class="n">s</span> <span class="o">+=</span> <span class="n">txt</span>
     <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">timeout</span><span class="p">:</span>
-        <span class="n">s</span> <span class="o">+=</span> <span class="s2">&quot;</span><span class="si">%8s</span><span class="s2">: </span><span class="si">%s</span><span class="s2"> (timedout: </span><span class="si">%s</span><span class="s2">)</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="s1">&#39;timeout&#39;</span><span class="p">,</span> <span class="n">P</span><span class="o">.</span><span class="n">timeout</span><span class="p">,</span> <span class="n">P</span><span class="o">.</span><span class="n">timedout</span><span class="p">)</span>
+        <span class="n">s</span> <span class="o">+=</span> <span class="n">f</span><span class="s2">&quot; timeout: P.timeout (</span><span class="si">{P.timedout}</span><span class="s2">)</span><span class="se">\n</span><span class="s2">&quot;</span>
     <span class="n">s</span> <span class="o">+=</span> <span class="s2">&quot;=&quot;</span> <span class="o">*</span> <span class="mi">50</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span>
     <span class="k">return</span> <span class="n">s</span></div>
 
@@ -411,8 +429,8 @@
     <span class="k">for</span> <span class="n">pid</span> <span class="ow">in</span> <span class="n">pids</span><span class="p">:</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">os</span><span class="o">.</span><span class="n">kill</span><span class="p">(</span><span class="n">pid</span><span class="p">,</span> <span class="n">signal</span><span class="p">)</span>
-        <span class="k">except</span><span class="p">:</span>
-            <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Error in killing of process &#39;</span><span class="si">%s</span><span class="s2">&#39;&quot;</span> <span class="o">%</span> <span class="n">pid</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">INFO</span><span class="p">)</span></div>
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+            <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Error in killing of process </span><span class="si">{pid}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">INFO</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="execSource"><a class="viewcode-back" href="../ref/utils.html#utils.execSource">[docs]</a><span class="k">def</span> <span class="nf">execSource</span><span class="p">(</span><span class="n">script</span><span class="p">,</span> <span class="n">glob</span><span class="o">=</span><span class="p">{}):</span>
@@ -464,41 +482,154 @@
 <span class="c1">## File types ##</span>
 <span class="c1">################</span>
 
-<span class="c1"># The pyFormex database of known file types.</span>
-<span class="c1"># Only add file types here if they are relevan for pyFormex</span>
+<span class="n">FileTypes</span> <span class="o">=</span> <span class="n">OrderedDict</span><span class="p">()</span>
 
-<span class="n">file_description</span> <span class="o">=</span> <span class="n">OrderedDict</span><span class="p">([</span>
-    <span class="p">(</span><span class="s1">&#39;all&#39;</span><span class="p">,</span> <span class="s1">&#39;All files (*)&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">&#39;ccx&#39;</span><span class="p">,</span> <span class="s1">&#39;CalCuliX files (*.dat *.inp)&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">&#39;dcm&#39;</span><span class="p">,</span> <span class="s1">&#39;DICOM images (*.dcm)&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">&#39;dxf&#39;</span><span class="p">,</span> <span class="s1">&#39;AutoCAD .dxf files (*.dxf)&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">&#39;dxfall&#39;</span><span class="p">,</span> <span class="s1">&#39;AutoCAD .dxf or converted(*.dxf *.dxftext)&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">&#39;dxftext&#39;</span><span class="p">,</span> <span class="s1">&#39;Converted AutoCAD files (*.dxftext)&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">&#39;flavia&#39;</span><span class="p">,</span> <span class="s1">&#39;flavia results (*.flavia.msh *.flavia.res)&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">&#39;gts&#39;</span><span class="p">,</span> <span class="s1">&#39;GTS files (*.gts)&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">&#39;gz&#39;</span><span class="p">,</span>  <span class="s1">&#39;Compressed files (*.gz *.bz2)&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">&#39;html&#39;</span><span class="p">,</span> <span class="s1">&#39;Web pages (*.html)&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">&#39;icon&#39;</span><span class="p">,</span> <span class="s1">&#39;Icons (*.xpm)&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">&#39;img&#39;</span><span class="p">,</span> <span class="s1">&#39;Images (*.png *.jpg *.jpeg *.eps *.gif *.bmp)&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">&#39;inp&#39;</span><span class="p">,</span> <span class="s1">&#39;Abaqus or CalCuliX input files (*.inp)&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">&#39;neu&#39;</span><span class="p">,</span> <span class="s1">&#39;Gambit Neutral files (*.neu)&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">&#39;obj&#39;</span><span class="p">,</span> <span class="s1">&#39;Wavefront OBJ files (*.obj)&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">&#39;off&#39;</span><span class="p">,</span> <span class="s1">&#39;Geomview object files (*.off)&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">&#39;pgf&#39;</span><span class="p">,</span> <span class="s1">&#39;pyFormex geometry files (*.pgf)&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">&#39;ply&#39;</span><span class="p">,</span> <span class="s1">&#39;Stanford Polygon File Format files (*.ply)&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">&#39;png&#39;</span><span class="p">,</span> <span class="s1">&#39;PNG images (*.png)&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">&#39;postproc&#39;</span><span class="p">,</span> <span class="s1">&#39;Postproc scripts (*_post.py *.post)&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">&#39;pyformex&#39;</span><span class="p">,</span> <span class="s1">&#39;pyFormex scripts (*.py *.pye)&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">&#39;pyf&#39;</span><span class="p">,</span> <span class="s1">&#39;pyFormex projects (*.pyf)&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">&#39;pzf&#39;</span><span class="p">,</span> <span class="s1">&#39;pyFormex zip files (*.pzf)&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">&#39;smesh&#39;</span><span class="p">,</span> <span class="s1">&#39;Tetgen surface mesh files (*.smesh)&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">&#39;stl&#39;</span><span class="p">,</span> <span class="s1">&#39;STL files (*.stl)&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">&#39;stlb&#39;</span><span class="p">,</span> <span class="s1">&#39;Binary STL files (*.stl)&#39;</span><span class="p">),</span>  <span class="c1"># Use only for output</span>
-    <span class="p">(</span><span class="s1">&#39;surface&#39;</span><span class="p">,</span> <span class="s1">&#39;Surface models (*.off *.gts *.stl *.smesh *.vtp *.vtk)&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">&#39;tetgen&#39;</span><span class="p">,</span> <span class="s1">&#39;Tetgen files (*.poly *.smesh *.ele *.face *.edge *.node *.neigh)&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">&#39;vtk&#39;</span><span class="p">,</span> <span class="s1">&#39;All VTK types (*.vtk *.vtp)&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">&#39;vtp&#39;</span><span class="p">,</span> <span class="s1">&#39;vtkPolyData file (*.vtp)&#39;</span><span class="p">),</span>
-<span class="p">])</span>
+
+<div class="viewcode-block" id="FileType"><a class="viewcode-back" href="../ref/utils.html#utils.FileType">[docs]</a><span class="k">class</span> <span class="nc">FileType</span><span class="p">:</span>
+    <span class="sd">&quot;&quot;&quot;A class for holding file types and the related filename patterns.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    key: str</span>
+<span class="sd">        A short and unique mnemonic string, by preference lower case,</span>
+<span class="sd">        that wil be used as lookup key for this FileType definition</span>
+<span class="sd">        in the global :attr:`FileTypes` collection.</span>
+<span class="sd">    text: str</span>
+<span class="sd">        A textual description of the file type.</span>
+<span class="sd">    *suffixes: sequence of str</span>
+<span class="sd">        All remaining parameters are file suffixes that should be used</span>
+<span class="sd">        to filter files that are supposed to be of this type. Any number</span>
+<span class="sd">        of suffixes is allowed. If None are provided, all files will match</span>
+<span class="sd">        the file type.</span>
+
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="n">suffixes</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">text</span> <span class="o">=</span> <span class="n">text</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">suff</span> <span class="o">=</span> <span class="n">suffixes</span>
+        <span class="n">FileTypes</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span>
+
+
+<div class="viewcode-block" id="FileType.suffixes"><a class="viewcode-back" href="../ref/utils.html#utils.FileType.suffixes">[docs]</a>    <span class="k">def</span> <span class="nf">suffixes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">compr</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Return a list of file suffixes for the FileType.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        compr: bool</span>
+<span class="sd">            If True, the file suffixes for compressed files of this type</span>
+<span class="sd">            are automatically added.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; FileTypes[&#39;pgf&#39;].suffixes()</span>
+<span class="sd">        [&#39;pgf&#39;]</span>
+<span class="sd">        &gt;&gt;&gt; FileTypes[&#39;pgf&#39;].suffixes(compr=True)</span>
+<span class="sd">        [&#39;pgf&#39;, &#39;pgf.gz&#39;, &#39;pgf.bz2&#39;]</span>
+<span class="sd">        &gt;&gt;&gt; FileTypes[&#39;all&#39;].suffixes()</span>
+<span class="sd">        []</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">suff</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">suff</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">compr</span><span class="p">:</span>
+            <span class="n">compr_types</span> <span class="o">=</span> <span class="n">FileTypes</span><span class="p">[</span><span class="s1">&#39;gz&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">suff</span>
+            <span class="n">suff</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="n">f</span><span class="s2">&quot;</span><span class="si">{s}</span><span class="s2">.</span><span class="si">{c}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">suff</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">compr_types</span><span class="p">])</span>
+        <span class="k">return</span> <span class="n">suff</span></div>
+
+
+<div class="viewcode-block" id="FileType.patterns"><a class="viewcode-back" href="../ref/utils.html#utils.FileType.patterns">[docs]</a>    <span class="k">def</span> <span class="nf">patterns</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">compr</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Return a list with the file patterns matching the FileType.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        compr: bool</span>
+<span class="sd">            If True, the file suffixes for compressed files of this type</span>
+<span class="sd">            are automatically added.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; FileTypes[&#39;pgf&#39;].patterns()</span>
+<span class="sd">        [&#39;*.pgf&#39;]</span>
+<span class="sd">        &gt;&gt;&gt; FileTypes[&#39;pgf&#39;].patterns(compr=True)</span>
+<span class="sd">        [&#39;*.pgf&#39;, &#39;*.pgf.gz&#39;, &#39;*.pgf.bz2&#39;]</span>
+<span class="sd">        &gt;&gt;&gt; FileTypes[&#39;all&#39;].patterns()</span>
+<span class="sd">        [&#39;*&#39;]</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">suff</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">[</span><span class="n">f</span><span class="s2">&quot;*.</span><span class="si">{s}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">suffixes</span><span class="p">(</span><span class="n">compr</span><span class="p">)]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">[</span><span class="s1">&#39;*&#39;</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="FileType.desc"><a class="viewcode-back" href="../ref/utils.html#utils.FileType.desc">[docs]</a>    <span class="k">def</span> <span class="nf">desc</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">compr</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Create a filetype description compatible with QT4 Widgets.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        compr: bool</span>
+<span class="sd">            If True, the file patterns for compressed files are automatically</span>
+<span class="sd">            added.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        str</span>
+<span class="sd">            A string that can be directly used in the Qt4 File Dialog</span>
+<span class="sd">            widgets to filter the selectable files. This string has the</span>
+<span class="sd">            format::</span>
+
+<span class="sd">                file type text (*.ext1 *.ext2)</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; FileTypes[&#39;img&#39;].desc()</span>
+<span class="sd">        &#39;Images (*.png *.jpg *.jpeg *.eps *.gif *.bmp)&#39;</span>
+<span class="sd">        &gt;&gt;&gt; fileDescription(&#39;inp&#39;)</span>
+<span class="sd">        &#39;Abaqus or CalCuliX input files (*.inp)&#39;</span>
+<span class="sd">        &gt;&gt;&gt; fileDescription(&#39;doc&#39;)</span>
+<span class="sd">        &#39;DOC files (*.doc)&#39;</span>
+<span class="sd">        &gt;&gt;&gt; fileDescription(&#39;*.inp&#39;)</span>
+<span class="sd">        &#39;*.inp&#39;</span>
+<span class="sd">        &gt;&gt;&gt; fileDescription(&#39;pgf&#39;,compr=True)</span>
+<span class="sd">        &#39;pyFormex geometry files (*.pgf *.pgf.gz *.pgf.bz2)&#39;</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">f</span><span class="s2">&quot;</span><span class="si">{self.text}</span><span class="s2"> ({&#39; &#39;.join(self.patterns(compr))})&quot;</span></div>
+
+
+    <span class="fm">__str__</span> <span class="o">=</span> <span class="n">desc</span></div>
+
+
+<span class="c1"># The builtin file types. Only types that are relevant for pyFormex</span>
+<span class="c1"># should be added here. Users can of course add their own types.</span>
+
+<span class="c1"># Some tests</span>
+<span class="n">FileType</span><span class="p">(</span><span class="s1">&#39;all&#39;</span><span class="p">,</span> <span class="s1">&#39;All files&#39;</span><span class="p">)</span>
+<span class="n">FileType</span><span class="p">(</span><span class="s1">&#39;ccx&#39;</span><span class="p">,</span> <span class="s1">&#39;CalCuliX files&#39;</span><span class="p">,</span> <span class="s1">&#39;dat&#39;</span><span class="p">,</span> <span class="s1">&#39;inp&#39;</span><span class="p">)</span>
+<span class="n">FileType</span><span class="p">(</span><span class="s1">&#39;dcm&#39;</span><span class="p">,</span> <span class="s1">&#39;DICOM images&#39;</span><span class="p">,</span> <span class="s1">&#39;dcm&#39;</span><span class="p">)</span>
+<span class="n">FileType</span><span class="p">(</span><span class="s1">&#39;dxf&#39;</span><span class="p">,</span> <span class="s1">&#39;AutoCAD DXF files&#39;</span><span class="p">,</span> <span class="s1">&#39;dxf&#39;</span><span class="p">)</span>
+<span class="n">FileType</span><span class="p">(</span><span class="s1">&#39;dxftext&#39;</span><span class="p">,</span> <span class="s1">&#39;Converted AutoCAD files&#39;</span><span class="p">,</span> <span class="s1">&#39;dxftext&#39;</span><span class="p">)</span>
+<span class="n">FileType</span><span class="p">(</span><span class="s1">&#39;flavia&#39;</span><span class="p">,</span> <span class="s1">&#39;flavia results&#39;</span><span class="p">,</span> <span class="s1">&#39;flavia.msh&#39;</span><span class="p">,</span> <span class="s1">&#39;flavia.res&#39;</span><span class="p">)</span>
+<span class="n">FileType</span><span class="p">(</span><span class="s1">&#39;gts&#39;</span><span class="p">,</span> <span class="s1">&#39;GTS files&#39;</span><span class="p">,</span> <span class="s1">&#39;gts&#39;</span><span class="p">)</span>
+<span class="n">FileType</span><span class="p">(</span><span class="s1">&#39;gz&#39;</span><span class="p">,</span> <span class="s1">&#39;Compressed files&#39;</span><span class="p">,</span> <span class="s1">&#39;gz&#39;</span><span class="p">,</span> <span class="s1">&#39;bz2&#39;</span><span class="p">)</span>
+<span class="n">FileType</span><span class="p">(</span><span class="s1">&#39;html&#39;</span><span class="p">,</span> <span class="s1">&#39;Web pages&#39;</span><span class="p">,</span> <span class="s1">&#39;html&#39;</span><span class="p">)</span>
+<span class="n">FileType</span><span class="p">(</span><span class="s1">&#39;icon&#39;</span><span class="p">,</span> <span class="s1">&#39;Icons&#39;</span><span class="p">,</span> <span class="s1">&#39;xpm&#39;</span><span class="p">)</span>
+<span class="n">FileType</span><span class="p">(</span><span class="s1">&#39;img&#39;</span><span class="p">,</span> <span class="s1">&#39;Images&#39;</span><span class="p">,</span> <span class="s1">&#39;png&#39;</span><span class="p">,</span> <span class="s1">&#39;jpg&#39;</span><span class="p">,</span> <span class="s1">&#39;jpeg&#39;</span><span class="p">,</span> <span class="s1">&#39;eps&#39;</span><span class="p">,</span> <span class="s1">&#39;gif&#39;</span><span class="p">,</span> <span class="s1">&#39;bmp&#39;</span><span class="p">)</span>
+<span class="n">FileType</span><span class="p">(</span><span class="s1">&#39;inp&#39;</span><span class="p">,</span> <span class="s1">&#39;Abaqus or CalCuliX input files&#39;</span><span class="p">,</span> <span class="s1">&#39;inp&#39;</span><span class="p">)</span>
+<span class="n">FileType</span><span class="p">(</span><span class="s1">&#39;neu&#39;</span><span class="p">,</span> <span class="s1">&#39;Gambit Neutral files&#39;</span><span class="p">,</span> <span class="s1">&#39;neu&#39;</span><span class="p">)</span>
+<span class="n">FileType</span><span class="p">(</span><span class="s1">&#39;obj&#39;</span><span class="p">,</span> <span class="s1">&#39;Wavefront OBJ files&#39;</span><span class="p">,</span> <span class="s1">&#39;obj&#39;</span><span class="p">)</span>
+<span class="n">FileType</span><span class="p">(</span><span class="s1">&#39;off&#39;</span><span class="p">,</span> <span class="s1">&#39;Geomview object files&#39;</span><span class="p">,</span> <span class="s1">&#39;off&#39;</span><span class="p">)</span>
+<span class="n">FileType</span><span class="p">(</span><span class="s1">&#39;pgf&#39;</span><span class="p">,</span> <span class="s1">&#39;pyFormex geometry files&#39;</span><span class="p">,</span> <span class="s1">&#39;pgf&#39;</span><span class="p">)</span>
+<span class="n">FileType</span><span class="p">(</span><span class="s1">&#39;ply&#39;</span><span class="p">,</span> <span class="s1">&#39;Stanford Polygon File Format files&#39;</span><span class="p">,</span> <span class="s1">&#39;ply&#39;</span><span class="p">)</span>
+<span class="n">FileType</span><span class="p">(</span><span class="s1">&#39;png&#39;</span><span class="p">,</span> <span class="s1">&#39;PNG images&#39;</span><span class="p">,</span> <span class="s1">&#39;png&#39;</span><span class="p">)</span>
+<span class="n">FileType</span><span class="p">(</span><span class="s1">&#39;postproc&#39;</span><span class="p">,</span> <span class="s1">&#39;Postproc scripts&#39;</span><span class="p">,</span> <span class="s1">&#39;post.py&#39;</span><span class="p">)</span>
+<span class="n">FileType</span><span class="p">(</span><span class="s1">&#39;pyformex&#39;</span><span class="p">,</span> <span class="s1">&#39;pyFormex scripts&#39;</span><span class="p">,</span> <span class="s1">&#39;py&#39;</span><span class="p">,</span> <span class="s1">&#39;pye&#39;</span><span class="p">)</span>
+<span class="n">FileType</span><span class="p">(</span><span class="s1">&#39;pyf&#39;</span><span class="p">,</span> <span class="s1">&#39;pyFormex projects&#39;</span><span class="p">,</span> <span class="s1">&#39;pyf&#39;</span><span class="p">)</span>
+<span class="n">FileType</span><span class="p">(</span><span class="s1">&#39;pzf&#39;</span><span class="p">,</span> <span class="s1">&#39;pyFormex zip files&#39;</span><span class="p">,</span> <span class="s1">&#39;pzf&#39;</span><span class="p">)</span>
+<span class="n">FileType</span><span class="p">(</span><span class="s1">&#39;smesh&#39;</span><span class="p">,</span> <span class="s1">&#39;Tetgen surface mesh files&#39;</span><span class="p">,</span> <span class="s1">&#39;smesh&#39;</span><span class="p">)</span>
+<span class="n">FileType</span><span class="p">(</span><span class="s1">&#39;stl&#39;</span><span class="p">,</span> <span class="s1">&#39;STL files&#39;</span><span class="p">,</span> <span class="s1">&#39;stl&#39;</span><span class="p">)</span>
+<span class="n">FileType</span><span class="p">(</span><span class="s1">&#39;stlb&#39;</span><span class="p">,</span> <span class="s1">&#39;Binary STL files&#39;</span><span class="p">,</span> <span class="s1">&#39;stl&#39;</span><span class="p">)</span>  <span class="c1"># Use only for output</span>
+<span class="n">FileType</span><span class="p">(</span><span class="s1">&#39;surface&#39;</span><span class="p">,</span> <span class="s1">&#39;Surface models&#39;</span><span class="p">,</span> <span class="s1">&#39;off&#39;</span><span class="p">,</span> <span class="s1">&#39;gts&#39;</span><span class="p">,</span> <span class="s1">&#39;stl&#39;</span><span class="p">)</span>
+<span class="n">FileType</span><span class="p">(</span><span class="s1">&#39;tetsurf&#39;</span><span class="p">,</span> <span class="s1">&#39;Tetgen surface&#39;</span><span class="p">,</span> <span class="s1">&#39;smesh&#39;</span><span class="p">)</span>
+<span class="n">FileType</span><span class="p">(</span><span class="s1">&#39;tetgen&#39;</span><span class="p">,</span> <span class="s1">&#39;Tetgen files&#39;</span><span class="p">,</span> <span class="s1">&#39;poly&#39;</span><span class="p">,</span> <span class="s1">&#39;smesh&#39;</span><span class="p">,</span> <span class="s1">&#39;ele&#39;</span><span class="p">,</span> <span class="s1">&#39;face&#39;</span><span class="p">,</span>
+         <span class="s1">&#39;edge&#39;</span><span class="p">,</span> <span class="s1">&#39;node&#39;</span><span class="p">,</span> <span class="s1">&#39;neigh&#39;</span><span class="p">)</span>
+<span class="n">FileType</span><span class="p">(</span><span class="s1">&#39;vtk&#39;</span><span class="p">,</span> <span class="s1">&#39;VTK types&#39;</span><span class="p">,</span> <span class="s1">&#39;vtk&#39;</span><span class="p">,</span> <span class="s1">&#39;vtp&#39;</span><span class="p">)</span>
+<span class="n">FileType</span><span class="p">(</span><span class="s1">&#39;vtp&#39;</span><span class="p">,</span> <span class="s1">&#39;vtkPolyData file&#39;</span><span class="p">,</span> <span class="s1">&#39;vtp&#39;</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="fileDescription"><a class="viewcode-back" href="../ref/utils.html#utils.fileDescription">[docs]</a><span class="k">def</span> <span class="nf">fileDescription</span><span class="p">(</span><span class="n">ftype</span><span class="p">,</span> <span class="n">compr</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
@@ -525,10 +656,6 @@
 <span class="sd">        - any other string is returned as as: this allows the user to compose</span>
 <span class="sd">          his filters himself.</span>
 
-<span class="sd">    See also</span>
-<span class="sd">    --------</span>
-<span class="sd">    splitFileDescription</span>
-
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; fileDescription(&#39;img&#39;)</span>
@@ -542,16 +669,15 @@
 <span class="sd">    &gt;&gt;&gt; fileDescription(&#39;*.inp&#39;)</span>
 <span class="sd">    &#39;*.inp&#39;</span>
 <span class="sd">    &gt;&gt;&gt; fileDescription(&#39;pgf&#39;,compr=True)</span>
-<span class="sd">    &#39;pyFormex geometry files  (*.pgf *.pgf.gz *.pgf.bz2)&#39;</span>
+<span class="sd">    &#39;pyFormex geometry files (*.pgf *.pgf.gz *.pgf.bz2)&#39;</span>
 
 <span class="sd">    This lists all known types in pyFormex:</span>
 
-<span class="sd">    &gt;&gt;&gt; print(formatDict(file_description))</span>
+<span class="sd">    &gt;&gt;&gt; for k,v in FileTypes.items(): print(f&quot;{k} = &#39;{v}&#39;&quot;)</span>
 <span class="sd">    all = &#39;All files (*)&#39;</span>
 <span class="sd">    ccx = &#39;CalCuliX files (*.dat *.inp)&#39;</span>
 <span class="sd">    dcm = &#39;DICOM images (*.dcm)&#39;</span>
-<span class="sd">    dxf = &#39;AutoCAD .dxf files (*.dxf)&#39;</span>
-<span class="sd">    dxfall = &#39;AutoCAD .dxf or converted(*.dxf *.dxftext)&#39;</span>
+<span class="sd">    dxf = &#39;AutoCAD DXF files (*.dxf)&#39;</span>
 <span class="sd">    dxftext = &#39;Converted AutoCAD files (*.dxftext)&#39;</span>
 <span class="sd">    flavia = &#39;flavia results (*.flavia.msh *.flavia.res)&#39;</span>
 <span class="sd">    gts = &#39;GTS files (*.gts)&#39;</span>
@@ -566,132 +692,30 @@
 <span class="sd">    pgf = &#39;pyFormex geometry files (*.pgf)&#39;</span>
 <span class="sd">    ply = &#39;Stanford Polygon File Format files (*.ply)&#39;</span>
 <span class="sd">    png = &#39;PNG images (*.png)&#39;</span>
-<span class="sd">    postproc = &#39;Postproc scripts (*_post.py *.post)&#39;</span>
+<span class="sd">    postproc = &#39;Postproc scripts (*.post.py)&#39;</span>
 <span class="sd">    pyformex = &#39;pyFormex scripts (*.py *.pye)&#39;</span>
 <span class="sd">    pyf = &#39;pyFormex projects (*.pyf)&#39;</span>
 <span class="sd">    pzf = &#39;pyFormex zip files (*.pzf)&#39;</span>
 <span class="sd">    smesh = &#39;Tetgen surface mesh files (*.smesh)&#39;</span>
 <span class="sd">    stl = &#39;STL files (*.stl)&#39;</span>
 <span class="sd">    stlb = &#39;Binary STL files (*.stl)&#39;</span>
-<span class="sd">    surface = &#39;Surface models (*.off *.gts *.stl *.smesh *.vtp *.vtk)&#39;</span>
+<span class="sd">    surface = &#39;Surface models (*.off *.gts *.stl)&#39;</span>
+<span class="sd">    tetsurf = &#39;Tetgen surface (*.smesh)&#39;</span>
 <span class="sd">    tetgen = &#39;Tetgen files (*.poly *.smesh *.ele *.face *.edge *.node *.neigh)&#39;</span>
-<span class="sd">    vtk = &#39;All VTK types (*.vtk *.vtp)&#39;</span>
+<span class="sd">    vtk = &#39;VTK types (*.vtk *.vtp)&#39;</span>
 <span class="sd">    vtp = &#39;vtkPolyData file (*.vtp)&#39;</span>
-<span class="sd">    &lt;BLANKLINE&gt;</span>
 
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ftype</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
-        <span class="k">return</span> <span class="p">[</span><span class="n">fileDescription</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">compr</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">ftype</span><span class="p">]</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">FileTypes</span><span class="p">[</span><span class="n">f</span><span class="p">]</span><span class="o">.</span><span class="n">desc</span><span class="p">(</span><span class="n">compr</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">ftype</span><span class="p">]</span>
     <span class="n">ftype</span> <span class="o">=</span> <span class="n">ftype</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
-    <span class="k">if</span> <span class="n">ftype</span> <span class="ow">in</span> <span class="n">file_description</span><span class="p">:</span>
-        <span class="n">ret</span> <span class="o">=</span> <span class="n">file_description</span><span class="p">[</span><span class="n">ftype</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">ftype</span> <span class="ow">in</span> <span class="n">FileTypes</span><span class="p">:</span>
+        <span class="n">ret</span> <span class="o">=</span> <span class="n">FileTypes</span><span class="p">[</span><span class="n">ftype</span><span class="p">]</span><span class="o">.</span><span class="n">desc</span><span class="p">(</span><span class="n">compr</span><span class="p">)</span>
     <span class="k">elif</span> <span class="n">ftype</span><span class="o">.</span><span class="n">isalnum</span><span class="p">():</span>
-        <span class="n">ret</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="si">%s</span><span class="s2"> files (*.</span><span class="si">%s</span><span class="s2">)&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">ftype</span><span class="o">.</span><span class="n">upper</span><span class="p">(),</span> <span class="n">ftype</span><span class="p">)</span>
+        <span class="n">ret</span> <span class="o">=</span> <span class="n">f</span><span class="s2">&quot;{ftype.upper()} files (*.</span><span class="si">{ftype}</span><span class="s2">)&quot;</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">ftype</span>
-    <span class="k">if</span> <span class="n">compr</span><span class="p">:</span>
-        <span class="n">desc</span><span class="p">,</span> <span class="n">ext</span> <span class="o">=</span> <span class="n">splitFileDescription</span><span class="p">(</span><span class="n">ret</span><span class="p">,</span> <span class="n">compr</span><span class="p">)</span>
-        <span class="n">ext</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;*&#39;</span><span class="o">+</span><span class="n">e</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">ext</span><span class="p">]</span>
-        <span class="n">ret</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="si">%s</span><span class="s2"> (</span><span class="si">%s</span><span class="s2">)&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">desc</span><span class="p">,</span> <span class="s1">&#39; &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ext</span><span class="p">))</span>
+        <span class="n">ret</span> <span class="o">=</span> <span class="n">ftype</span>
     <span class="k">return</span> <span class="n">ret</span></div>
-
-
-<div class="viewcode-block" id="splitFileDescription"><a class="viewcode-back" href="../ref/utils.html#utils.splitFileDescription">[docs]</a><span class="k">def</span> <span class="nf">splitFileDescription</span><span class="p">(</span><span class="n">fdesc</span><span class="p">,</span> <span class="n">compr</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Split a file descriptor.</span>
-
-<span class="sd">    A file descriptor is a string consisting of an initial part followed</span>
-<span class="sd">    by a second part enclosed in parentheses.</span>
-<span class="sd">    The second part is a space separated list of glob patterns. An example</span>
-<span class="sd">    file descriptor is &#39;file type text (\*.ext1 \*.ext2)&#39;.</span>
-<span class="sd">    The values of :attr:`file_description` all have this format.</span>
-
-<span class="sd">    This function splits the file descriptor in two parts: the leading text</span>
-<span class="sd">    and a list of global patterns.</span>
-
-<span class="sd">    Parameters</span>
-<span class="sd">    ----------</span>
-<span class="sd">    fdesc: str</span>
-<span class="sd">        A file descriptor string.</span>
-<span class="sd">    compr: bool,optional</span>
-<span class="sd">        If True, the compressed file types are automatically added.</span>
-
-<span class="sd">    Returns</span>
-<span class="sd">    -------</span>
-<span class="sd">    desc: str</span>
-<span class="sd">        The file type description text.</span>
-<span class="sd">    ext: list of str</span>
-<span class="sd">        A list of the matching extensions for this type. Each string</span>
-<span class="sd">        starts with a &#39;.&#39;.</span>
-
-<span class="sd">    See also</span>
-<span class="sd">    --------</span>
-<span class="sd">    fileDescription: return the file descriptor from file type</span>
-<span class="sd">    fileExtensionsFromFilter: return only the list of extensions</span>
-
-<span class="sd">    Examples</span>
-<span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; splitFileDescription(file_description[&#39;img&#39;])</span>
-<span class="sd">    (&#39;Images &#39;, [&#39;.png&#39;, &#39;.jpg&#39;, &#39;.jpeg&#39;, &#39;.eps&#39;, &#39;.gif&#39;, &#39;.bmp&#39;])</span>
-<span class="sd">    &gt;&gt;&gt; splitFileDescription(file_description[&#39;pgf&#39;],compr=True)</span>
-<span class="sd">    (&#39;pyFormex geometry files &#39;, [&#39;.pgf&#39;, &#39;.pgf.gz&#39;, &#39;.pgf.bz2&#39;])</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">desc</span><span class="p">,</span> <span class="n">ext</span><span class="p">,</span> <span class="n">dummy</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="s1">&#39;[()]&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">fdesc</span><span class="p">)</span>
-    <span class="n">ext</span> <span class="o">=</span> <span class="p">[</span><span class="n">e</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="s1">&#39;*&#39;</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">ext</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39; &#39;</span><span class="p">)]</span>
-    <span class="k">if</span> <span class="n">compr</span><span class="p">:</span>
-        <span class="n">ext</span> <span class="o">=</span> <span class="n">addCompressedTypes</span><span class="p">(</span><span class="n">ext</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">desc</span><span class="p">,</span> <span class="n">ext</span></div>
-
-
-<div class="viewcode-block" id="fileExtensionsFromFilter"><a class="viewcode-back" href="../ref/utils.html#utils.fileExtensionsFromFilter">[docs]</a><span class="k">def</span> <span class="nf">fileExtensionsFromFilter</span><span class="p">(</span><span class="n">fdesc</span><span class="p">,</span> <span class="n">compr</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Return the list of file extensions for a given file type.</span>
-
-<span class="sd">    Parameters</span>
-<span class="sd">    ----------</span>
-<span class="sd">    fdesc: str</span>
-<span class="sd">        A file descriptor string.</span>
-<span class="sd">    compr: bool,optional</span>
-<span class="sd">        If True, the compressed file types are automatically added.</span>
-
-<span class="sd">    Returns</span>
-<span class="sd">    -------</span>
-<span class="sd">    list of str</span>
-<span class="sd">        A list of the matching extensions for this type. Each string</span>
-<span class="sd">        starts with a &#39;.&#39;.</span>
-
-<span class="sd">    Examples</span>
-<span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; fileExtensionsFromFilter(file_description[&#39;ccx&#39;])</span>
-<span class="sd">    [&#39;.dat&#39;, &#39;.inp&#39;]</span>
-<span class="sd">    &gt;&gt;&gt; fileExtensionsFromFilter(file_description[&#39;ccx&#39;],compr=True)</span>
-<span class="sd">    [&#39;.dat&#39;, &#39;.dat.gz&#39;, &#39;.dat.bz2&#39;, &#39;.inp&#39;, &#39;.inp.gz&#39;, &#39;.inp.bz2&#39;]</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="n">splitFileDescription</span><span class="p">(</span><span class="n">fdesc</span><span class="p">,</span> <span class="n">compr</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span></div>
-
-
-<div class="viewcode-block" id="fileExtensions"><a class="viewcode-back" href="../ref/utils.html#utils.fileExtensions">[docs]</a><span class="k">def</span> <span class="nf">fileExtensions</span><span class="p">(</span><span class="n">ftype</span><span class="p">,</span> <span class="n">compr</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Return the list of file extensions from a given type.</span>
-
-<span class="sd">    Parameters</span>
-<span class="sd">    ----------</span>
-<span class="sd">    ftype: str</span>
-<span class="sd">        The file type (see :func:`fileDescription`.</span>
-<span class="sd">    compr: bool,optional</span>
-<span class="sd">        If True, the compressed file types are automatically added.</span>
-
-<span class="sd">    Returns</span>
-<span class="sd">    -------</span>
-<span class="sd">    list of str</span>
-<span class="sd">        A list of the matching extensions for this type. Each string</span>
-<span class="sd">        starts with a &#39;.&#39;.</span>
-
-<span class="sd">    Examples</span>
-<span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; fileExtensions(&#39;pgf&#39;)</span>
-<span class="sd">    [&#39;.pgf&#39;]</span>
-<span class="sd">    &gt;&gt;&gt; fileExtensions(&#39;pgf&#39;,compr=True)</span>
-<span class="sd">    [&#39;.pgf&#39;, &#39;.pgf.gz&#39;, &#39;.pgf.bz2&#39;]</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="n">fileExtensionsFromFilter</span><span class="p">(</span><span class="n">file_description</span><span class="p">[</span><span class="n">ftype</span><span class="p">],</span> <span class="n">compr</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="fileTypes"><a class="viewcode-back" href="../ref/utils.html#utils.fileTypes">[docs]</a><span class="k">def</span> <span class="nf">fileTypes</span><span class="p">(</span><span class="n">ftype</span><span class="p">,</span> <span class="n">compr</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
@@ -718,31 +742,42 @@
 <span class="sd">    &gt;&gt;&gt; fileTypes(&#39;pgf&#39;,compr=True)</span>
 <span class="sd">    [&#39;pgf&#39;, &#39;pgf.gz&#39;, &#39;pgf.bz2&#39;]</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="p">[</span><span class="n">e</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">fileExtensions</span><span class="p">(</span><span class="n">ftype</span><span class="p">,</span> <span class="n">compr</span><span class="p">)]</span></div>
+    <span class="k">return</span> <span class="n">FileTypes</span><span class="p">[</span><span class="n">ftype</span><span class="p">]</span><span class="o">.</span><span class="n">suffixes</span><span class="p">(</span><span class="n">compr</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="addCompressedTypes"><a class="viewcode-back" href="../ref/utils.html#utils.addCompressedTypes">[docs]</a><span class="k">def</span> <span class="nf">addCompressedTypes</span><span class="p">(</span><span class="n">ext</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Add the defined compress types to a list of extensions</span>
+<div class="viewcode-block" id="fileTypesFromFilter"><a class="viewcode-back" href="../ref/utils.html#utils.fileTypesFromFilter">[docs]</a><span class="k">def</span> <span class="nf">fileTypesFromFilter</span><span class="p">(</span><span class="n">fdesc</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Extract the filetypes from a file type descriptor.</span>
+
+<span class="sd">    A file type descriptor is a string consisting of an initial part</span>
+<span class="sd">    followed by a second part enclosed in parentheses. The second part</span>
+<span class="sd">    is a space separated list of glob patterns. An example</span>
+<span class="sd">    file descriptor is &#39;file type text (\\*.ext1 \\*.ext2)&#39;.</span>
+<span class="sd">    This is the format as returned by :meth:`FileType.desc`.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    ext: list of str</span>
-<span class="sd">        A list a filename extensions</span>
+<span class="sd">    fdesc: str</span>
+<span class="sd">        A file descriptor string.</span>
+<span class="sd">    compr: bool,optional</span>
+<span class="sd">        If True, the compressed file types are automatically added.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
-<span class="sd">    list of str</span>
-<span class="sd">        The list of filename extensions echo extended with the</span>
-<span class="sd">        corresponding compressed types.</span>
+<span class="sd">    desc: str</span>
+<span class="sd">        The file type description text.</span>
+<span class="sd">    ext: list of str</span>
+<span class="sd">        A list of the matching extensions for this type. Each string</span>
+<span class="sd">        starts with a &#39;.&#39;.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; addCompressedTypes([&#39;.ccx&#39;,&#39;.inp&#39;])</span>
-<span class="sd">    [&#39;.ccx&#39;, &#39;.ccx.gz&#39;, &#39;.ccx.bz2&#39;, &#39;.inp&#39;, &#39;.inp.gz&#39;, &#39;.inp.bz2&#39;]</span>
+<span class="sd">    &gt;&gt;&gt; fileTypesFromFilter(FileTypes[&#39;img&#39;].desc())</span>
+<span class="sd">    [&#39;png&#39;, &#39;jpg&#39;, &#39;jpeg&#39;, &#39;eps&#39;, &#39;gif&#39;, &#39;bmp&#39;]</span>
+<span class="sd">    &gt;&gt;&gt; fileTypesFromFilter(FileTypes[&#39;pgf&#39;].desc(compr=True))</span>
+<span class="sd">    [&#39;pgf&#39;, &#39;pgf.gz&#39;, &#39;pgf.bz2&#39;]</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="kn">from</span> <span class="nn">.</span> <span class="k">import</span> <span class="n">olist</span>
-    <span class="n">ext</span> <span class="o">=</span>  <span class="p">[[</span><span class="n">e</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="n">e</span><span class="o">+</span><span class="n">ec</span> <span class="k">for</span> <span class="n">ec</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;.gz&#39;</span><span class="p">,</span> <span class="s1">&#39;.bz2&#39;</span><span class="p">]]</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">ext</span><span class="p">]</span>
-    <span class="k">return</span> <span class="n">olist</span><span class="o">.</span><span class="n">flatten</span><span class="p">(</span><span class="n">ext</span><span class="p">)</span></div>
+    <span class="n">desc</span><span class="p">,</span> <span class="n">ext</span><span class="p">,</span> <span class="n">dummy</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="s1">&#39;[()]&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">fdesc</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">e</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="s1">&#39;*&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">ext</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39; &#39;</span><span class="p">)]</span></div>
 
 
 <span class="c1">##########################################################################</span>
@@ -841,7 +876,6 @@
     <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">icons</span><span class="p">)</span></div>
 
 
-
 <span class="c1">##########################################################################</span>
 <span class="c1">## File lists ##</span>
 <span class="c1">################</span>
@@ -871,9 +905,9 @@
     <span class="n">path</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;pyformexdir&#39;</span><span class="p">]</span>
     <span class="k">if</span> <span class="n">relative</span><span class="p">:</span>
         <span class="n">path</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">())</span>
-    <span class="n">files</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">listTree</span><span class="p">(</span><span class="n">listdirs</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="nb">sorted</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-                     <span class="n">includedirs</span><span class="o">=</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;sourcedirs&#39;</span><span class="p">],</span>
-                     <span class="n">includefiles</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;.*\.py$&#39;</span><span class="p">,</span> <span class="s1">&#39;pyformexrc&#39;</span><span class="p">],</span> <span class="n">symlinks</span><span class="o">=</span><span class="n">symlinks</span><span class="p">)</span>
+    <span class="n">files</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">listTree</span><span class="p">(</span>
+        <span class="n">listdirs</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="nb">sorted</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">includedirs</span><span class="o">=</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;sourcedirs&#39;</span><span class="p">],</span>
+        <span class="n">includefiles</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;.*[.]py$&#39;</span><span class="p">,</span> <span class="s1">&#39;pyformexrc&#39;</span><span class="p">],</span> <span class="n">symlinks</span><span class="o">=</span><span class="n">symlinks</span><span class="p">)</span>
     <span class="c1"># Add the one file from vtk_light that is really pyFormex source</span>
     <span class="n">onemore</span> <span class="o">=</span> <span class="n">path</span> <span class="o">/</span> <span class="s2">&quot;vtk_light&quot;</span> <span class="o">/</span> <span class="s2">&quot;__init__.py&quot;</span>
     <span class="k">if</span> <span class="n">onemore</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
@@ -882,8 +916,9 @@
         <span class="n">searchdirs</span> <span class="o">=</span> <span class="p">[</span><span class="n">Path</span><span class="p">(</span><span class="n">i</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;appdirs&#39;</span><span class="p">]</span> <span class="o">+</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;scriptdirs&#39;</span><span class="p">]]</span>
         <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="nb">set</span><span class="p">(</span><span class="n">searchdirs</span><span class="p">):</span>
             <span class="k">if</span> <span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
-                <span class="n">files</span> <span class="o">+=</span> <span class="n">path</span><span class="o">.</span><span class="n">listTree</span><span class="p">(</span><span class="n">listdirs</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="nb">sorted</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-                                  <span class="n">includefiles</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;.*\.py$&#39;</span><span class="p">],</span> <span class="n">symlinks</span><span class="o">=</span><span class="n">symlinks</span><span class="p">)</span>
+                <span class="n">files</span> <span class="o">+=</span> <span class="n">path</span><span class="o">.</span><span class="n">listTree</span><span class="p">(</span>
+                    <span class="n">listdirs</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="nb">sorted</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                    <span class="n">includefiles</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;.*[.]py$&#39;</span><span class="p">],</span> <span class="n">symlinks</span><span class="o">=</span><span class="n">symlinks</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">files</span></div>
 
 
@@ -905,7 +940,7 @@
     <span class="k">else</span><span class="p">:</span>
         <span class="n">extended</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="n">files</span> <span class="o">=</span> <span class="n">sourceFiles</span><span class="p">(</span><span class="n">relative</span><span class="o">=</span><span class="n">relative</span><span class="p">,</span> <span class="n">extended</span><span class="o">=</span><span class="n">extended</span><span class="p">,</span> <span class="n">symlinks</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-    <span class="n">cmd</span> <span class="o">=</span> <span class="s2">&quot;grep </span><span class="si">%s</span><span class="s2"> &#39;</span><span class="si">%s</span><span class="s2">&#39; </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">options</span><span class="p">,</span> <span class="n">pattern</span><span class="p">,</span> <span class="s1">&#39; &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">files</span><span class="p">))</span>
+    <span class="n">cmd</span> <span class="o">=</span> <span class="n">f</span><span class="s2">&quot;grep </span><span class="si">{options}</span><span class="s2"> &#39;</span><span class="si">{pattern}</span><span class="s2">&#39; {&#39; &#39;.join(files)}&quot;</span>
     <span class="n">P</span> <span class="o">=</span> <span class="n">system</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">P</span><span class="o">.</span><span class="n">out</span></div>
@@ -918,21 +953,31 @@
 <span class="sd">    Python module syntax.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">files</span> <span class="o">=</span> <span class="n">sourceFiles</span><span class="p">(</span><span class="n">relative</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="n">dirname</span> <span class="o">=</span> <span class="n">files</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">parent</span>
-    <span class="n">dirlen</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">dirname</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
-    <span class="n">modules</span> <span class="o">=</span> <span class="p">[</span><span class="n">fn</span><span class="p">[</span><span class="n">dirlen</span><span class="p">:]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;.py&#39;</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;/&#39;</span><span class="p">,</span> <span class="s1">&#39;.&#39;</span><span class="p">)</span> <span class="k">for</span> <span class="n">fn</span> <span class="ow">in</span> <span class="n">files</span><span class="p">]</span>
+    <span class="n">directory</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">files</span><span class="p">[</span><span class="mi">0</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">dirlen</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">directory</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">dirlen</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">dirlen</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="c1"># Retain only .py files and convert to Python pkg.module format</span>
+    <span class="n">modules</span> <span class="o">=</span> <span class="p">[</span><span class="n">fn</span><span class="p">[</span><span class="n">dirlen</span><span class="p">:]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;.py&#39;</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;/&#39;</span><span class="p">,</span> <span class="s1">&#39;.&#39;</span><span class="p">)</span>
+               <span class="k">for</span> <span class="n">fn</span> <span class="ow">in</span> <span class="n">files</span> <span class="k">if</span> <span class="n">fn</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">&#39;.py&#39;</span><span class="p">)]</span>
     <span class="k">if</span> <span class="n">package</span> <span class="o">==</span> <span class="s1">&#39;core&#39;</span><span class="p">:</span>
         <span class="c1"># only core</span>
-        <span class="n">modules</span> <span class="o">=</span> <span class="p">[</span><span class="n">m</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">modules</span> <span class="k">if</span> <span class="ow">not</span> <span class="s1">&#39;.&#39;</span> <span class="ow">in</span> <span class="n">m</span><span class="p">]</span>
+        <span class="n">modules</span> <span class="o">=</span> <span class="p">[</span><span class="n">m</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">modules</span> <span class="k">if</span> <span class="s1">&#39;.&#39;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">m</span><span class="p">]</span>
     <span class="k">elif</span> <span class="n">package</span> <span class="o">==</span> <span class="s1">&#39;all&#39;</span><span class="p">:</span>
         <span class="c1"># everything except examples</span>
-        <span class="n">modules</span> <span class="o">=</span> <span class="p">[</span><span class="n">m</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">modules</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">m</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;examples.&#39;</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">m</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;scripts.&#39;</span><span class="p">)]</span>
+        <span class="n">modules</span> <span class="o">=</span> <span class="p">[</span><span class="n">m</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">modules</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">m</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;examples.&#39;</span><span class="p">)</span>
+                   <span class="ow">and</span> <span class="ow">not</span> <span class="n">m</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;scripts.&#39;</span><span class="p">)]</span>
     <span class="k">elif</span> <span class="n">package</span> <span class="o">==</span> <span class="s1">&#39;all+ex&#39;</span><span class="p">:</span>
         <span class="c1"># everything including examples</span>
         <span class="k">pass</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">modules</span> <span class="o">=</span> <span class="p">[</span><span class="n">m</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">modules</span> <span class="k">if</span> <span class="n">m</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">package</span><span class="o">+</span><span class="s1">&#39;.&#39;</span><span class="p">)]</span>
-
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span><span class="n">m</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">modules</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">m</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">&#39;__init__&#39;</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">m</span> <span class="o">==</span> <span class="s1">&#39;__init__&#39;</span><span class="p">:</span>
+                <span class="n">modules</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;pyformex&#39;</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">modules</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">m</span><span class="p">[:</span><span class="o">-</span><span class="mi">9</span><span class="p">]</span>
     <span class="k">return</span> <span class="n">modules</span></div>
 
 
@@ -950,7 +995,7 @@
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
         <span class="n">spec</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">util</span><span class="o">.</span><span class="n">find_spec</span><span class="p">(</span><span class="n">module</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">spec</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span><span class="s2">&quot;Can&#39;t find module </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">module</span><span class="p">))</span>
+            <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Can&#39;t find module </span><span class="si">{module}</span><span class="s2">&quot;</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">spec</span> <span class="o">=</span> <span class="n">module</span><span class="o">.</span><span class="n">__spec__</span>
     <span class="k">return</span> <span class="n">spec</span><span class="o">.</span><span class="n">origin</span></div>
@@ -1140,9 +1185,11 @@
     <span class="n">locale</span><span class="o">.</span><span class="n">setlocale</span><span class="p">(</span><span class="n">locale</span><span class="o">.</span><span class="n">LC_NUMERIC</span><span class="p">,</span> <span class="s1">&#39;C&#39;</span><span class="p">)</span>
     <span class="n">locale</span><span class="o">.</span><span class="n">setlocale</span><span class="p">(</span><span class="n">locale</span><span class="o">.</span><span class="n">LC_COLLATE</span><span class="p">,</span> <span class="s1">&#39;C&#39;</span><span class="p">)</span></div>
 
+
 <span class="c1">##########################################################################</span>
 <span class="c1">## Text conversion  tools ##</span>
 <span class="c1">############################</span>
+
 
 <div class="viewcode-block" id="to_str"><a class="viewcode-back" href="../ref/utils.html#utils.to_str">[docs]</a><span class="k">def</span> <span class="nf">to_str</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Silently convert bytes to str.</span>
@@ -1154,7 +1201,7 @@
     <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">):</span>
         <span class="k">return</span> <span class="nb">bytes</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="n">valueError</span><span class="p">(</span><span class="s2">&quot;Input should be str or bytes&quot;</span><span class="p">)</span></div>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Input should be str or bytes&quot;</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="strNorm"><a class="viewcode-back" href="../ref/utils.html#utils.strNorm">[docs]</a><span class="k">def</span> <span class="nf">strNorm</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
@@ -1170,6 +1217,7 @@
 
 
 <span class="n">_punct_re</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;[\t !&quot;#$%&amp;</span><span class="se">\&#39;</span><span class="s1">()*\-/&lt;=&gt;?@\[</span><span class="se">\\</span><span class="s1">\]^_`{|},.:]+&#39;</span><span class="p">)</span>
+
 
 <div class="viewcode-block" id="slugify"><a class="viewcode-back" href="../ref/utils.html#utils.slugify">[docs]</a><span class="k">def</span> <span class="nf">slugify</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">delim</span><span class="o">=</span><span class="s1">&#39;-&#39;</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Convert a string into a URL-ready readable ascii text.</span>
@@ -1193,13 +1241,11 @@
 
 <span class="c1">###################### ReST conversion ###################</span>
 
-<span class="c1">#try:</span>
-<span class="c1"># be quiet, because the import is done early</span>
+
 <span class="k">if</span> <span class="n">Module</span><span class="o">.</span><span class="n">has</span><span class="p">(</span><span class="s1">&#39;docutils&#39;</span><span class="p">,</span> <span class="n">quiet</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
-    <span class="kn">from</span> <span class="nn">docutils.core</span> <span class="k">import</span> <span class="n">publish_string</span>
     <span class="k">def</span> <span class="nf">rst2html</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">writer</span><span class="o">=</span><span class="s1">&#39;html&#39;</span><span class="p">):</span>
+        <span class="kn">from</span> <span class="nn">docutils.core</span> <span class="k">import</span> <span class="n">publish_string</span>
         <span class="k">return</span> <span class="n">publish_string</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">writer_name</span><span class="o">=</span><span class="n">writer</span><span class="p">)</span>
-<span class="c1">#except ImportError:</span>
 <span class="k">else</span><span class="p">:</span>
     <span class="k">def</span> <span class="nf">rst2html</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">writer</span><span class="o">=</span><span class="s1">&#39;html&#39;</span><span class="p">):</span>
         <span class="k">return</span> <span class="s2">&quot;&quot;&quot;.. note:</span>
@@ -1302,70 +1348,72 @@
     <span class="k">return</span> <span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">prefix</span><span class="o">+</span><span class="n">line</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">text</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)])</span></div>
 
 
-<div class="viewcode-block" id="versaText"><a class="viewcode-back" href="../ref/utils.html#utils.versaText">[docs]</a><span class="k">def</span> <span class="nf">versaText</span><span class="p">(</span><span class="n">obj</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Versatile text creator</span>
-
-<span class="sd">    This functions converts any input into a (multiline) string.</span>
-<span class="sd">    Currently, different inputs are treated as follows:</span>
-
-<span class="sd">    - string: return as is,</span>
-<span class="sd">    - function: use the output of the function as input,</span>
-<span class="sd">    - anything else: use str() or repr() on the object.</span>
-
-<span class="sd">    &gt;&gt;&gt; versaText(&quot;Me&quot;)</span>
-<span class="sd">    &#39;Me&#39;</span>
-<span class="sd">    &gt;&gt;&gt; versaText(1)</span>
-<span class="sd">    &#39;1&#39;</span>
-<span class="sd">    &gt;&gt;&gt; versaText(len(&quot;Me&quot;))</span>
-<span class="sd">    &#39;2&#39;</span>
-<span class="sd">    &gt;&gt;&gt; versaText({1:&quot;Me&quot;})</span>
-<span class="sd">    &quot;{1: &#39;Me&#39;}&quot;</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">callable</span><span class="p">(</span><span class="n">obj</span><span class="p">):</span>
-        <span class="n">obj</span> <span class="o">=</span> <span class="n">obj</span><span class="p">()</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
-        <span class="k">try</span><span class="p">:</span>
-            <span class="n">obj</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
-        <span class="k">except</span><span class="p">:</span>
-            <span class="n">obj</span> <span class="o">=</span> <span class="nb">repr</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">obj</span></div>
-
-
 <span class="c1">###################### file conversion ###################</span>
 
 
 <div class="viewcode-block" id="dos2unix"><a class="viewcode-back" href="../ref/utils.html#utils.dos2unix">[docs]</a><span class="k">def</span> <span class="nf">dos2unix</span><span class="p">(</span><span class="n">infile</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Convert a text file to unix line endings.&quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="n">system</span><span class="p">(</span><span class="s2">&quot;sed -i &#39;s|$|</span><span class="se">\\</span><span class="s2">r|&#39; </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">infile</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">system</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;sed -i &#39;s|$|</span><span class="se">\\</span><span class="s2">r|&#39; </span><span class="si">{infile}</span><span class="s2">&quot;</span><span class="p">)</span></div>
+
 
 <div class="viewcode-block" id="unix2dos"><a class="viewcode-back" href="../ref/utils.html#utils.unix2dos">[docs]</a><span class="k">def</span> <span class="nf">unix2dos</span><span class="p">(</span><span class="n">infile</span><span class="p">,</span> <span class="n">outfile</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Convert a text file to dos line endings.&quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="n">system</span><span class="p">(</span><span class="s2">&quot;sed -i &#39;s|</span><span class="se">\\</span><span class="s2">r||&#39; </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">infile</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">system</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;sed -i &#39;s|</span><span class="se">\\</span><span class="s2">r||&#39; </span><span class="si">{infile}</span><span class="s2">&quot;</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="gzip"><a class="viewcode-back" href="../ref/utils.html#utils.gzip">[docs]</a><span class="k">def</span> <span class="nf">gzip</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">gzipped</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">remove</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">compr</span><span class="o">=</span><span class="s1">&#39;gz&#39;</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Compress a file in gzip/bzip2 format.</span>
+    <span class="sa">r</span><span class="sd">&quot;&quot;&quot;Compress a file in gzip/bzip2 format.</span>
 
-<span class="sd">    Parameters:</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    filename: :term:`path_like`</span>
+<span class="sd">        The input file name.</span>
+<span class="sd">    gzipped: :term:`path_like`, optional</span>
+<span class="sd">        The output file name. If not specified, it will be set to</span>
+<span class="sd">        the input file name + &#39;.&#39; + `compr`. An existing output file will be</span>
+<span class="sd">        overwritten.</span>
+<span class="sd">    remove: bool</span>
+<span class="sd">        If True (default), the input file is removed after</span>
+<span class="sd">        successful compression.</span>
+<span class="sd">    level: int 1..9</span>
+<span class="sd">        The gzip/bzip2 compression level.</span>
+<span class="sd">        Higher values result in smaller files, but require longer compression</span>
+<span class="sd">        times. The default of 5 gives already a fairly good compression ratio.</span>
+<span class="sd">    compr: &#39;gz&#39; | &#39;bz2&#39;</span>
+<span class="sd">        The compression algorithm to be used.</span>
+<span class="sd">        The default is &#39;gz&#39; for gzip compression. Setting to &#39;bz2&#39; will use</span>
+<span class="sd">        bzip2 compression.</span>
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    :class:`Path`</span>
+<span class="sd">        The path of the compressed file.</span>
 
-<span class="sd">    - `filename`: input file name</span>
-<span class="sd">    - `gzipped`: output file name. If not specified, it will be set to</span>
-<span class="sd">      the input file name + &#39;.&#39; + `compr`. An existing output file will be</span>
-<span class="sd">      overwritten.</span>
-<span class="sd">    - `remove`: if True (default), the input file is removed after</span>
-<span class="sd">      succesful compression</span>
-<span class="sd">    - `level`: an integer from 1..9: gzip/bzip2 compression level.</span>
-<span class="sd">      Higher values result in smaller files, but require longer compression</span>
-<span class="sd">      times. The default of 5 gives already a fairly good compression ratio.</span>
-<span class="sd">    - `compr`: &#39;gz&#39; or &#39;bz2&#39;: the compression algorithm to be used.</span>
-<span class="sd">      The default is &#39;gz&#39; for gzip compression. Setting to &#39;bz2&#39; will use</span>
-<span class="sd">      bzip2 compression.</span>
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; f = Path(&#39;./test_gzip.out&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; f.write_text(&#39;This is a test\n&#39;*100)</span>
+<span class="sd">    1500</span>
+<span class="sd">    &gt;&gt;&gt; print(f.size())</span>
+<span class="sd">    1500</span>
+<span class="sd">    &gt;&gt;&gt; g = gzip(f)</span>
+<span class="sd">    &gt;&gt;&gt; print(g)</span>
+<span class="sd">    test_gzip.out.gz</span>
+<span class="sd">    &gt;&gt;&gt; print(g.size())</span>
+<span class="sd">    60</span>
+<span class="sd">    &gt;&gt;&gt; f.exists()</span>
+<span class="sd">    False</span>
+<span class="sd">    &gt;&gt;&gt; f = gunzip(g)</span>
+<span class="sd">    &gt;&gt;&gt; f.exists()</span>
+<span class="sd">    True</span>
+<span class="sd">    &gt;&gt;&gt; print(f.read_text().split(&#39;\n&#39;)[50])</span>
+<span class="sd">    This is a test</span>
+<span class="sd">    &gt;&gt;&gt; g.exists()</span>
+<span class="sd">    False</span>
 
-<span class="sd">    Returns the name of the compressed file.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">filename</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
+    <span class="n">filename</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">gzipped</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">gzipped</span> <span class="o">=</span> <span class="n">filename</span><span class="o">+</span><span class="s1">&#39;.&#39;</span><span class="o">+</span><span class="n">compr</span>
+        <span class="n">gzipped</span> <span class="o">=</span> <span class="n">filename</span> <span class="o">+</span> <span class="s1">&#39;.&#39;</span> <span class="o">+</span> <span class="n">compr</span>
     <span class="k">if</span> <span class="n">compr</span> <span class="o">==</span> <span class="s1">&#39;gz&#39;</span><span class="p">:</span>
         <span class="kn">import</span> <span class="nn">gzip</span>
         <span class="n">gz</span> <span class="o">=</span> <span class="n">gzip</span><span class="o">.</span><span class="n">GzipFile</span><span class="p">(</span><span class="n">gzipped</span><span class="p">,</span> <span class="s1">&#39;wb&#39;</span><span class="p">,</span> <span class="n">compresslevel</span><span class="o">=</span><span class="n">level</span><span class="p">)</span>
@@ -1378,39 +1426,50 @@
         <span class="n">gz</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">fil</span><span class="o">.</span><span class="n">read</span><span class="p">())</span>
     <span class="n">gz</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
     <span class="k">if</span> <span class="n">remove</span><span class="p">:</span>
-        <span class="n">Path</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span><span class="o">.</span><span class="n">remove</span><span class="p">()</span>
+        <span class="n">filename</span><span class="o">.</span><span class="n">remove</span><span class="p">()</span>
     <span class="k">return</span> <span class="n">gzipped</span></div>
 
 
 <div class="viewcode-block" id="gunzip"><a class="viewcode-back" href="../ref/utils.html#utils.gunzip">[docs]</a><span class="k">def</span> <span class="nf">gunzip</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">unzipped</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">remove</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">compr</span><span class="o">=</span><span class="s1">&#39;gz&#39;</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Uncompress a file in gzip/bzip2 format.</span>
 
-<span class="sd">    Parameters:</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    filename: :term:`path_like`</span>
+<span class="sd">        The compressed input file name (usually ending in &#39;.gz&#39; or</span>
+<span class="sd">        &#39;.bz2&#39;).</span>
+<span class="sd">    unzipped: :term:`path_like`, optional</span>
+<span class="sd">        The output file name. If not provided and `filename` ends with</span>
+<span class="sd">        &#39;.gz&#39; or &#39;.bz2&#39;, it will be set to the `filename` with the &#39;.gz&#39; or</span>
+<span class="sd">        &#39;.bz2&#39; removed.</span>
+<span class="sd">        If not provided and `filename` does not end in &#39;.gz&#39; or &#39;.bz2&#39;,</span>
+<span class="sd">        or if an empty string is provided, the name of a temporary file is</span>
+<span class="sd">        generated. Since you will normally want to read something from the</span>
+<span class="sd">        decompressed file, this temporary file is not deleted after closing.</span>
+<span class="sd">        It is up to the user to delete it (using the returned file name) when</span>
+<span class="sd">        the file has been dealt with.</span>
+<span class="sd">    remove: bool</span>
+<span class="sd">        If True (default), the input file is removed after successful</span>
+<span class="sd">        decompression. You probably want to set this to False when</span>
+<span class="sd">        decompressing to a temporary file.</span>
+<span class="sd">    compr: &#39;gz&#39; | &#39;bz2&#39;</span>
+<span class="sd">        The compression algorithm used in the input file.</span>
+<span class="sd">        If not provided, it is automatically set from the extension of the</span>
+<span class="sd">        `filename` if that is either &#39;.gz&#39; or &#39;.bz2&#39;, or else the default &#39;gz&#39;</span>
+<span class="sd">        is used.</span>
 
-<span class="sd">    - `filename`: compressed input file name (usually ending in &#39;.gz&#39; or</span>
-<span class="sd">      &#39;.bz2&#39;)</span>
-<span class="sd">    - `unzipped`: output file name. If not specified and `filename` ends with</span>
-<span class="sd">      &#39;.gz&#39; or &#39;.bz2&#39;, it will be set to the `filename` with the &#39;.gz&#39; or</span>
-<span class="sd">      &#39;.bz2&#39; removed.</span>
-<span class="sd">      If an empty string is specified or it is not specified and `filename`</span>
-<span class="sd">      does not end in &#39;.gz&#39; or &#39;.bz2&#39;, the name of a temporary file is</span>
-<span class="sd">      generated. Since you will normally want to read something from the</span>
-<span class="sd">      decompressed file, this temporary file is not deleted after closing.</span>
-<span class="sd">      It is up to the user to delete it (using the returned file name) when</span>
-<span class="sd">      he is ready with it.</span>
-<span class="sd">    - `remove`: if True (default), the input file is removed after</span>
-<span class="sd">      succesful decompression. You probably want to set this to False when</span>
-<span class="sd">      decompressing to a temporary file.</span>
-<span class="sd">    - `compr`: &#39;gz&#39; or &#39;bz2&#39;: the compression algorithm used in the input</span>
-<span class="sd">      file. If `filename` ends with either &#39;.gz&#39; or &#39;.bz2&#39;, it is automatically</span>
-<span class="sd">      set from the extension. Else, the default &#39;gz&#39; is used.</span>
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    :class:`Path`</span>
+<span class="sd">        The name of the uncompressed file.</span>
 
-<span class="sd">    Returns the name of the decompressed file.</span>
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    See `gzip`.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">filename</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">filename</span><span class="o">.</span><span class="n">suffix</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;.gz&#39;</span><span class="p">,</span> <span class="s1">&#39;.bz2&#39;</span><span class="p">]:</span>
         <span class="n">compr</span> <span class="o">=</span> <span class="n">filename</span><span class="o">.</span><span class="n">suffix</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
-    <span class="n">filename</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">compr</span> <span class="o">==</span> <span class="s1">&#39;gz&#39;</span><span class="p">:</span>
         <span class="kn">import</span> <span class="nn">gzip</span>
         <span class="n">gz</span> <span class="o">=</span> <span class="n">gzip</span><span class="o">.</span><span class="n">GzipFile</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s1">&#39;rb&#39;</span><span class="p">)</span>
@@ -1420,7 +1479,7 @@
     <span class="k">else</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;`compr` should be &#39;gz&#39; or &#39;bz2&#39;&quot;</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">unzipped</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">filename</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="o">+</span><span class="n">compr</span><span class="p">):</span>
-        <span class="n">unzipped</span> <span class="o">=</span> <span class="n">filename</span><span class="p">[:</span><span class="o">-</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">compr</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span><span class="p">)]</span>
+        <span class="n">unzipped</span> <span class="o">=</span> <span class="n">filename</span><span class="o">.</span><span class="n">without_suffix</span>
     <span class="k">if</span> <span class="n">unzipped</span><span class="p">:</span>
         <span class="n">fil</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">unzipped</span><span class="p">,</span> <span class="s1">&#39;wb&#39;</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
@@ -1430,7 +1489,7 @@
     <span class="n">gz</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
     <span class="n">fil</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
     <span class="k">if</span> <span class="n">remove</span><span class="p">:</span>
-        <span class="n">Path</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span><span class="o">.</span><span class="n">remove</span>
+        <span class="n">filename</span><span class="o">.</span><span class="n">remove</span><span class="p">()</span>
     <span class="k">return</span> <span class="n">unzipped</span></div>
 
 
@@ -1458,26 +1517,33 @@
 <span class="sd">    compressed (on writing) or decompressed (on reading) automatically.</span>
 <span class="sd">    The code can just stay the same as above.</span>
 
-<span class="sd">    Parameters:</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    filename: :term:`path_like`</span>
+<span class="sd">        Path of the file to open.</span>
+<span class="sd">        If the filename ends with &#39;.gz&#39; or &#39;.bz2&#39;, transparent (de)compression</span>
+<span class="sd">        will be used, with gzip or bzip2 compression algorithms respectively.</span>
+<span class="sd">    mode: str</span>
+<span class="sd">        File open mode: &#39;r&#39; for read, &#39;w&#39; for write or &#39;a&#39; for</span>
+<span class="sd">        append mode. See also the Python documentation for the</span>
+<span class="sd">        :func:`.open` builtin function.</span>
+<span class="sd">        For compressed files, append mode is not yet available.</span>
+<span class="sd">    compr: &#39;gz&#39; | &#39;bz2&#39;</span>
+<span class="sd">        The compression algorithm to be used: gzip or bzip2.</span>
+<span class="sd">        If not provided and the file name ends with &#39;.gz&#39; or &#39;.bz2&#39;,</span>
+<span class="sd">        `compr` is set automatically from the extension.</span>
+<span class="sd">    level: int (1..9)</span>
+<span class="sd">        Compression level for gzip/bzip2.</span>
+<span class="sd">        Higher values result in smaller files, but require longer compression</span>
+<span class="sd">        times. The default of 5 gives already a fairly good compression ratio.</span>
+<span class="sd">    delete_temp: bool</span>
+<span class="sd">        If True (default), the temporary files needed to</span>
+<span class="sd">        do the (de)compression are deleted when the File instance is closed.</span>
 
-<span class="sd">    - `filename`: string: name of the file to open.</span>
-<span class="sd">      If the filename ends with &#39;.gz&#39; or &#39;.bz2&#39;, transparent (de)compression</span>
-<span class="sd">      will be used, with gzip or bzip2 compression algorithms respectively.</span>
-<span class="sd">    - `mode`: string: file open mode: &#39;r&#39; for read, &#39;w&#39; for write or &#39;a&#39; for</span>
-<span class="sd">      append mode. See also the documentation for Python&#39;s open function.</span>
-<span class="sd">      For compressed files, append mode is not yet available.</span>
-<span class="sd">    - `compr`: string, one of &#39;gz&#39; or &#39;bz2&#39;: identifies the compression</span>
-<span class="sd">      algorithm to be used: gzip or bzip2. If the file name is ending with</span>
-<span class="sd">      &#39;.gz&#39; or &#39;.bz2&#39;, `compr` is set automatically from the extension.</span>
-<span class="sd">    - `level`: an integer from 1..9: gzip/bzip2 compression level.</span>
-<span class="sd">      Higher values result in smaller files, but require longer compression</span>
-<span class="sd">      times. The default of 5 gives already a fairly good compression ratio.</span>
-<span class="sd">    - `delete_temp`: bool: if True (default), the temporary files needed to</span>
-<span class="sd">      do the (de)compression are deleted when the File instance is closed.</span>
 
-<span class="sd">    The File class can also be used outside a `with` statement. In that case</span>
+<span class="sd">    The File class can also be used outside a ``with`` statement. In that case</span>
 <span class="sd">    the user has to open and close the File himself. The following are more</span>
-<span class="sd">    or less equivalent with the above examples (the `with` statement is</span>
+<span class="sd">    or less equivalent with the above examples (the ``with`` statement is</span>
 <span class="sd">    better at handling exceptions)::</span>
 
 <span class="sd">      fil = File(&#39;filename.ext&#39;,&#39;w&#39;)</span>
@@ -1545,7 +1611,7 @@
         <span class="k">else</span><span class="p">:</span>
             <span class="c1"># Open a compressed file in write mode</span>
             <span class="c1"># - open a temporary file (to be compressed after closing)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">tmpfile</span> <span class="o">=</span> <span class="n">TempFile</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s1">&#39;File-&#39;</span><span class="p">,</span> <span class="n">delete</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">tmpfile</span> <span class="o">=</span> <span class="n">TempFile</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s1">&#39;File-&#39;</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">mode</span><span class="p">,</span> <span class="n">delete</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">tmpname</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tmpfile</span><span class="o">.</span><span class="n">name</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">file</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tmpfile</span><span class="o">.</span><span class="n">file</span>
 
@@ -1574,8 +1640,9 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">file</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">compr</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">1</span><span class="p">]</span> <span class="ow">in</span> <span class="s1">&#39;wa&#39;</span><span class="p">:</span>
-            <span class="c1"># - compress the resulting file</span>
-            <span class="n">gzip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tmpname</span><span class="p">,</span> <span class="n">gzipped</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">remove</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">compr</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">compr</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">level</span><span class="p">)</span>
+            <span class="c1"># compress the resulting file</span>
+            <span class="n">gzip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tmpname</span><span class="p">,</span> <span class="n">gzipped</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">remove</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                 <span class="n">compr</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">compr</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">level</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">tmpname</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">delete</span><span class="p">:</span>
             <span class="n">Path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tmpname</span><span class="p">)</span><span class="o">.</span><span class="n">remove</span><span class="p">()</span></div>
 
@@ -1616,9 +1683,9 @@
 
 
 <span class="c1"># These two functions are undocumented for a reason. Believe me! BV</span>
-<span class="k">def</span> <span class="nf">splitme</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+<span class="k">def</span> <span class="nf">splitme</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>  <span class="c1"># noqa: E302</span>
     <span class="k">return</span> <span class="n">s</span><span class="p">[::</span><span class="mi">2</span><span class="p">],</span> <span class="n">s</span><span class="p">[</span><span class="mi">1</span><span class="p">::</span><span class="mi">2</span><span class="p">]</span>
-<span class="k">def</span> <span class="nf">mergeme</span><span class="p">(</span><span class="n">s1</span><span class="p">,</span> <span class="n">s2</span><span class="p">):</span>
+<span class="k">def</span> <span class="nf">mergeme</span><span class="p">(</span><span class="n">s1</span><span class="p">,</span> <span class="n">s2</span><span class="p">):</span>  <span class="c1"># noqa: E302</span>
     <span class="k">return</span> <span class="s1">&#39;&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">a</span><span class="o">+</span><span class="n">b</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">s1</span><span class="p">,</span> <span class="n">s2</span><span class="p">)])</span>
 
 
@@ -1638,7 +1705,7 @@
     <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
     <span class="n">res</span> <span class="o">=</span> <span class="nb">eval</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">glob</span><span class="p">)</span>
     <span class="n">stop</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Timed evaluation: </span><span class="si">%s</span><span class="s2"> seconds&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">stop</span><span class="o">-</span><span class="n">start</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Timed evaluation: {stop-start} seconds&quot;</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">res</span></div>
 
 
@@ -1651,11 +1718,9 @@
         <span class="k">return</span> <span class="mi">0</span></div>
 
 
-
 <span class="c1">##########################################################################</span>
 <span class="c1">##  Miscellaneous            ##</span>
 <span class="c1">###############################</span>
-
 
 <div class="viewcode-block" id="userName"><a class="viewcode-back" href="../ref/utils.html#utils.userName">[docs]</a><span class="k">def</span> <span class="nf">userName</span><span class="p">():</span>
     <span class="sd">&quot;&quot;&quot;Find the name of the user.&quot;&quot;&quot;</span>
@@ -1681,8 +1746,6 @@
 
 <span class="k">def</span> <span class="nf">is_app</span><span class="p">(</span><span class="n">appname</span><span class="p">):</span>
     <span class="k">return</span> <span class="ow">not</span> <span class="n">is_script</span><span class="p">(</span><span class="n">appname</span><span class="p">)</span>
-
-<span class="n">is_pyFormex</span> <span class="o">=</span> <span class="n">is_script</span>
 
 
 <div class="viewcode-block" id="getDocString"><a class="viewcode-back" href="../ref/utils.html#utils.getDocString">[docs]</a><span class="k">def</span> <span class="nf">getDocString</span><span class="p">(</span><span class="n">scriptfile</span><span class="p">):</span>
@@ -1785,7 +1848,6 @@
     <span class="k">if</span> <span class="n">i</span> <span class="o">&gt;=</span> <span class="o">-</span><span class="n">n</span> <span class="ow">and</span> <span class="n">i</span><span class="o">+</span><span class="mi">1</span> <span class="o">&lt;</span> <span class="n">n</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">i</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
             <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
-        <span class="c1">#print(g,i,n)</span>
         <span class="k">return</span> <span class="s1">&#39;&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">g</span><span class="p">[:</span><span class="n">i</span><span class="p">]),</span> <span class="n">g</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="s1">&#39;&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">g</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">:])</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">s</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="s1">&#39;&#39;</span></div>
@@ -1894,7 +1956,7 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">m</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;(.*)%\d*d(.*)&#39;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">template</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">m</span><span class="p">:</span>
-            <span class="k">return</span> <span class="s2">&quot;</span><span class="si">{}</span><span class="s2">*</span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+            <span class="k">return</span> <span class="n">f</span><span class="s2">&quot;{m.group(1)}*{ m.group(2)}&quot;</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Invalid template&quot;</span><span class="p">)</span></div></div>
 
@@ -1919,9 +1981,11 @@
         <span class="n">files</span> <span class="o">=</span> <span class="n">sort</span><span class="p">(</span><span class="n">files</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">files</span></div>
 
+
 <span class="c1">################### automatic naming of objects ##########################</span>
 
 <span class="n">_autoname</span> <span class="o">=</span> <span class="p">{}</span>
+
 
 <div class="viewcode-block" id="autoName"><a class="viewcode-back" href="../ref/utils.html#utils.autoName">[docs]</a><span class="k">def</span> <span class="nf">autoName</span><span class="p">(</span><span class="n">clas</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Return the autoname class instance for objects of type clas.</span>
@@ -1960,13 +2024,13 @@
     <span class="k">else</span><span class="p">:</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">name</span> <span class="o">=</span> <span class="n">clas</span><span class="o">.</span><span class="vm">__name__</span>
-        <span class="k">except</span><span class="p">:</span>
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
             <span class="k">try</span><span class="p">:</span>
                 <span class="n">name</span> <span class="o">=</span> <span class="n">clas</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span>
-            <span class="k">except</span><span class="p">:</span>
+            <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Expected an instance, class or string&quot;</span><span class="p">)</span>
     <span class="n">name</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">_autoname</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_autoname</span><span class="p">:</span>
         <span class="n">_autoname</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">NameSequence</span><span class="p">(</span><span class="n">name</span><span class="o">+</span><span class="s1">&#39;-0&#39;</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">_autoname</span><span class="p">[</span><span class="n">name</span><span class="p">]</span></div>
 
@@ -2162,13 +2226,13 @@
     <span class="k">return</span> <span class="s1">&#39;{&#39;</span> <span class="o">+</span> <span class="s1">&#39;, &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">s</span><span class="p">))</span> <span class="o">+</span> <span class="s1">&#39;}&#39;</span></div>
 
 
-<div class="viewcode-block" id="DictDiff"><a class="viewcode-back" href="../ref/utils.html#utils.DictDiff">[docs]</a><span class="k">class</span> <span class="nc">DictDiff</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+<div class="viewcode-block" id="DictDiff"><a class="viewcode-back" href="../ref/utils.html#utils.DictDiff">[docs]</a><span class="k">class</span> <span class="nc">DictDiff</span><span class="p">():</span>
     <span class="sd">&quot;&quot;&quot;A class to compute the difference between two dictionaries</span>
 
-<span class="sd">    Parameters:</span>
-
-<span class="sd">    - `current_dict`: dict</span>
-<span class="sd">    - `past_dict`: dict</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    current_dict: dict</span>
+<span class="sd">    past_dict: dict</span>
 
 <span class="sd">    The differences are reported as sets of keys:</span>
 <span class="sd">    - items added</span>
@@ -2207,13 +2271,14 @@
         <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">added</span><span class="p">()</span> <span class="o">|</span> <span class="bp">self</span><span class="o">.</span><span class="n">removed</span><span class="p">()</span> <span class="o">|</span> <span class="bp">self</span><span class="o">.</span><span class="n">changed</span><span class="p">())</span> <span class="o">==</span> <span class="mi">0</span></div>
 
 
-    <span class="k">def</span> <span class="nf">report</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="s2">&quot;&quot;&quot;Dict difference report:</span>
-<span class="s2">    (1) items added : </span><span class="si">%s</span><span class="s2"></span>
-<span class="s2">    (2) items removed : </span><span class="si">%s</span><span class="s2"></span>
-<span class="s2">    (3) keys same in both but changed values : </span><span class="si">%s</span><span class="s2"></span>
-<span class="s2">    (4) keys same in both and unchanged values : </span><span class="si">%s</span><span class="s2"></span>
-<span class="s2">&quot;&quot;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="s1">&#39;, &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">added</span><span class="p">()),</span> <span class="s1">&#39;, &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">removed</span><span class="p">()),</span> <span class="s1">&#39;, &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">changed</span><span class="p">()),</span> <span class="s1">&#39;, &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">unchanged</span><span class="p">()))</span></div>
+<div class="viewcode-block" id="DictDiff.report"><a class="viewcode-back" href="../ref/utils.html#utils.DictDiff.report">[docs]</a>    <span class="k">def</span> <span class="nf">report</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Create a reports of the differences&quot;&quot;&quot;</span>
+        <span class="k">return</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;&quot;&quot;Dict difference report:</span>
+<span class="s2">    (1) items added : {&#39;, &#39;.join(self.added())}</span>
+<span class="s2">    (2) items removed : {&#39;, &#39;.join(self.removed())}</span>
+<span class="s2">    (3) keys same in both but changed values : {&#39;, &#39;.join(self.changed())}</span>
+<span class="s2">    (4) keys same in both and unchanged values : {&#39;, &#39;.join(self.unchanged())}</span>
+<span class="s2">&quot;&quot;&quot;</span><span class="p">)</span></div></div>
 
 
 <div class="viewcode-block" id="listAllFonts"><a class="viewcode-back" href="../ref/utils.html#utils.listAllFonts">[docs]</a><span class="k">def</span> <span class="nf">listAllFonts</span><span class="p">():</span>
@@ -2228,7 +2293,8 @@
     <span class="n">cmd</span> <span class="o">=</span> <span class="s2">&quot;fc-list : file | sed &#39;s|.*file=||;s|:||&#39;&quot;</span>
     <span class="n">P</span> <span class="o">=</span> <span class="n">system</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">shell</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span><span class="p">:</span>
-        <span class="n">warning</span><span class="p">(</span><span class="s2">&quot;fc-list could not find your font files.</span><span class="se">\n</span><span class="s2">Maybe you do not have fontconfig installed?&quot;</span><span class="p">)</span>
+        <span class="n">warning</span><span class="p">(</span><span class="s2">&quot;fc-list could not find your font files.</span><span class="se">\n</span><span class="s2">&quot;</span>
+                <span class="s2">&quot;Maybe you do not have fontconfig installed?&quot;</span><span class="p">)</span>
         <span class="n">fonts</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">fonts</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">([</span><span class="n">Path</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">P</span><span class="o">.</span><span class="n">out</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)])</span>
@@ -2283,17 +2349,16 @@
 
 
 <span class="k">def</span> <span class="nf">procInfo</span><span class="p">():</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;module name: </span><span class="si">%s</span><span class="s1">&#39;</span> <span class="o">%</span>  <span class="vm">__name__</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;module name: </span><span class="si">%s</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="vm">__name__</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;parent process: </span><span class="si">%s</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="n">os</span><span class="o">.</span><span class="n">getppid</span><span class="p">())</span>
     <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;process id: </span><span class="si">%s</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="n">os</span><span class="o">.</span><span class="n">getpid</span><span class="p">())</span>
 
 
 <div class="viewcode-block" id="interrogate"><a class="viewcode-back" href="../ref/utils.html#utils.interrogate">[docs]</a><span class="k">def</span> <span class="nf">interrogate</span><span class="p">(</span><span class="n">item</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Print useful information about item.&quot;&quot;&quot;</span>
-    <span class="kn">from</span> <span class="nn">collections</span> <span class="k">import</span> <span class="n">OrderedDict</span>
     <span class="n">info</span> <span class="o">=</span> <span class="n">OrderedDict</span><span class="p">()</span>
     <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="s1">&#39;__name__&#39;</span><span class="p">):</span>
-        <span class="n">info</span><span class="p">[</span><span class="s2">&quot;NAME:    &quot;</span><span class="p">]</span> <span class="o">=</span>  <span class="n">item</span><span class="o">.</span><span class="vm">__name__</span>
+        <span class="n">info</span><span class="p">[</span><span class="s2">&quot;NAME:    &quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">item</span><span class="o">.</span><span class="vm">__name__</span>
     <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="s1">&#39;__class__&#39;</span><span class="p">):</span>
         <span class="n">info</span><span class="p">[</span><span class="s2">&quot;CLASS:   &quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">item</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span>
     <span class="n">info</span><span class="p">[</span><span class="s2">&quot;ID:      &quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">id</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
@@ -2306,7 +2371,7 @@
         <span class="n">firstline</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
         <span class="n">info</span><span class="p">[</span><span class="s2">&quot;DOC:     &quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">firstline</span>
     <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">info</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">{}</span><span class="s2"> </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">info</span><span class="p">[</span><span class="n">k</span><span class="p">]))</span></div>
+        <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;</span><span class="si">{k}</span><span class="s2"> </span><span class="si">{info[k]}</span><span class="s2">&quot;</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="memory_report"><a class="viewcode-back" href="../ref/utils.html#utils.memory_report">[docs]</a><span class="k">def</span> <span class="nf">memory_report</span><span class="p">(</span><span class="n">keys</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
@@ -2321,7 +2386,7 @@
             <span class="n">k</span> <span class="o">=</span> <span class="n">k</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
             <span class="n">v</span> <span class="o">=</span> <span class="n">v</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;kB&#39;</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
             <span class="n">res</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
-        <span class="k">except</span><span class="p">:</span>
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
             <span class="k">break</span>
     <span class="n">res</span><span class="p">[</span><span class="s1">&#39;MemUsed&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">res</span><span class="p">[</span><span class="s1">&#39;MemTotal&#39;</span><span class="p">]</span> <span class="o">-</span> <span class="n">res</span><span class="p">[</span><span class="s1">&#39;MemFree&#39;</span><span class="p">]</span> <span class="o">-</span> <span class="n">res</span><span class="p">[</span><span class="s1">&#39;Buffers&#39;</span><span class="p">]</span> <span class="o">-</span> <span class="n">res</span><span class="p">[</span><span class="s1">&#39;Cached&#39;</span><span class="p">]</span>
     <span class="k">if</span> <span class="n">keys</span><span class="p">:</span>
@@ -2334,10 +2399,13 @@
     <span class="n">m1</span> <span class="o">=</span> <span class="n">mem1</span><span class="p">[</span><span class="s1">&#39;MemUsed&#39;</span><span class="p">]</span><span class="o">/</span><span class="mf">1024.</span>
     <span class="n">m2</span> <span class="o">=</span> <span class="n">m1</span> <span class="o">-</span> <span class="n">m0</span>
     <span class="n">m3</span> <span class="o">=</span> <span class="n">mem1</span><span class="p">[</span><span class="s1">&#39;MemFree&#39;</span><span class="p">]</span><span class="o">/</span><span class="mf">1024.</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%10.1f</span><span class="s2"> MB before; </span><span class="si">%10.1f</span><span class="s2"> MB after; </span><span class="si">%10.1f</span><span class="s2"> MB used; </span><span class="si">%10.1f</span><span class="s2"> MB free; </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">m0</span><span class="p">,</span> <span class="n">m1</span><span class="p">,</span> <span class="n">m2</span><span class="p">,</span> <span class="n">m3</span><span class="p">,</span> <span class="n">tag</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;</span><span class="si">{m0:10.1f}</span><span class="s2"> MB before; </span><span class="si">{m1:10.1f}</span><span class="s2"> MB after; &quot;</span>
+          <span class="n">f</span><span class="s2">&quot;</span><span class="si">{m2:10.1f}</span><span class="s2"> MB used; </span><span class="si">{m3:10.1f}</span><span class="s2"> MB free; </span><span class="si">{tag}</span><span class="s2">&quot;</span><span class="p">)</span>
 
 
 <span class="n">_mem_state</span> <span class="o">=</span> <span class="kc">None</span>
+
+
 <span class="k">def</span> <span class="nf">memory_track</span><span class="p">(</span><span class="n">tag</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">since</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="k">global</span> <span class="n">_mem_state</span>
     <span class="k">if</span> <span class="n">since</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -2408,7 +2476,6 @@
 
 <span class="c1"># THis is not a good way of computing memory usage</span>
 <span class="k">def</span> <span class="nf">vmSize</span><span class="p">():</span>
-    <span class="kn">import</span> <span class="nn">os</span>
     <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">popen</span><span class="p">(</span><span class="s1">&#39;ps h o vsize </span><span class="si">%s</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="n">os</span><span class="o">.</span><span class="n">getpid</span><span class="p">())</span><span class="o">.</span><span class="n">read</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
 
 
@@ -2417,14 +2484,17 @@
 
 
 <span class="k">def</span> <span class="nf">memory_used</span><span class="p">():</span>
-    <span class="kn">import</span> <span class="nn">re</span>
     <span class="n">rsskb</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;^VmRSS:\s+(\d+) kb$&#39;</span><span class="p">,</span>
                           <span class="nb">open</span><span class="p">(</span><span class="s1">&#39;/proc/self/status&#39;</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">read</span><span class="p">(),</span>
-                          <span class="n">flags</span><span class="o">=</span><span class="n">re</span><span class="o">.</span><span class="n">IGNORECASE</span><span class="o">|</span><span class="n">re</span><span class="o">.</span><span class="n">MULTILINE</span><span class="p">)</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+                          <span class="n">flags</span><span class="o">=</span><span class="n">re</span><span class="o">.</span><span class="n">IGNORECASE</span> <span class="o">|</span> <span class="n">re</span><span class="o">.</span><span class="n">MULTILINE</span><span class="p">)</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
     <span class="k">return</span> <span class="n">rsskb</span>
+
 
 <span class="c1">###########################################################################</span>
 <span class="c1">####  Deprecated  #####</span>
+
+<span class="n">is_pyFormex</span> <span class="o">=</span> <span class="n">is_script</span>
+
 
 <span class="nd">@deprecated_by</span><span class="p">(</span><span class="s1">&#39;utils.runCommand&#39;</span><span class="p">,</span> <span class="s1">&#39;utils.command&#39;</span><span class="p">)</span>
 <span class="k">def</span> <span class="nf">runCommand</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">shell</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
@@ -2468,8 +2538,8 @@
 <span class="k">def</span> <span class="nf">changeExt</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">ext</span><span class="p">,</span> <span class="n">accept_ext</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">reject_ext</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="n">p</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
     <span class="n">oldext</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">suffix</span>
-    <span class="k">if</span> <span class="p">(</span><span class="n">accept_ext</span> <span class="ow">and</span> <span class="n">oldext</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">accept_ext</span> <span class="ow">or</span>
-        <span class="n">reject_ext</span> <span class="ow">and</span> <span class="n">oldext</span> <span class="ow">in</span> <span class="n">reject_ext</span><span class="p">):</span>
+    <span class="k">if</span> <span class="p">((</span><span class="n">accept_ext</span> <span class="ow">and</span> <span class="n">oldext</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">accept_ext</span><span class="p">)</span>
+            <span class="ow">or</span> <span class="p">(</span><span class="n">reject_ext</span> <span class="ow">and</span> <span class="n">oldext</span> <span class="ow">in</span> <span class="n">reject_ext</span><span class="p">)):</span>
         <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="o">+</span> <span class="n">ext</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="n">ext</span><span class="p">))</span>
@@ -2519,7 +2589,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -2527,7 +2597,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jul 03, 2019.
+      Last updated on Nov 12, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

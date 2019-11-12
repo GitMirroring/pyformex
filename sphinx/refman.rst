@@ -170,14 +170,20 @@ These modules create the components of the pyFormex GUI. They are located under 
    :numbered:
    :numberedfrom: -1
 
-   ref/gui.widgets
-   ref/gui.menu
+   ref/gui.appMenu
    ref/gui.colorscale
-   ref/gui.viewport
+   ref/gui.drawlock
+   ref/gui.guifunc
+   ref/gui.guimain
+   ref/gui.menu
    ref/gui.image
    ref/gui.imageViewer
-   ref/gui.appMenu
+   ref/gui.pyconsole
+   ref/gui.signals
    ref/gui.toolbar
+   ref/gui.viewport
+   ref/gui.views
+   ref/gui.widgets
 
 
 .. _sec:plugins-modules:

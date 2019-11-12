@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>8. adjacency — A class for storing and handling adjacency tables. &#8212; pyFormex 1.2.0-r1 documentation</title>
+    <title>8. adjacency — A class for storing and handling adjacency tables. &#8212; pyFormex 1.1.99-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -43,7 +43,7 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="9. connectivity — A class and functions for handling nodal connectivity." href="connectivity.html" />
+    <link rel="next" title="9. apps — pyFormex application loading." href="apps.html" />
     <link rel="prev" title="7. opengl.colors — Playing with colors." href="opengl.colors.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
@@ -66,12 +66,12 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="connectivity.html" title="9. connectivity — A class and functions for handling nodal connectivity."
+          <a href="apps.html" title="9. apps — pyFormex application loading."
              accesskey="N">next</a> |</li>
         <li class="right" >
           <a href="opengl.colors.html" title="7. opengl.colors — Playing with colors."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -85,8 +85,8 @@
   <p class="topless"><a href="opengl.colors.html"
                         title="previous chapter">7. <code class="docutils literal notranslate"><span class="pre">opengl.colors</span></code> — Playing with colors.</a></p>
   <h4>Next topic</h4>
-  <p class="topless"><a href="connectivity.html"
-                        title="next chapter">9. <code class="docutils literal notranslate"><span class="pre">connectivity</span></code> — A class and functions for handling nodal connectivity.</a></p>
+  <p class="topless"><a href="apps.html"
+                        title="next chapter">9. <code class="docutils literal notranslate"><span class="pre">apps</span></code> — pyFormex application loading.</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -150,11 +150,11 @@ shape <code class="docutils literal notranslate"><span class="pre">(nelems,ncon)
 <code class="docutils literal notranslate"><span class="pre">ncon</span></code> is the maximum number of connections per element.</li>
 <li><strong>dtyp</strong> (<em>float datatype</em><em>, </em><em>optional</em>) – Can be provided to force a specific int data type. If not, the
 datatype of <code class="docutils literal notranslate"><span class="pre">data</span></code> is used.</li>
-<li><strong>copy</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, the data are copied. The default setting will try to use
+<li><strong>copy</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, the data are copied. The default setting will try to use
 the original data if possible, e.g. if <code class="docutils literal notranslate"><span class="pre">data</span></code> is a correctly shaped
-and typed <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>.</li>
-<li><strong>normalize</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a><em>, </em><em>optional</em>) – If True (default) the Adjacency will be normalized at creation time.</li>
-<li><strong>allow_self</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, connections of elements with itself are allowed. The default
+and typed <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.17)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>.</li>
+<li><strong>normalize</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>, </em><em>optional</em>) – If True (default) the Adjacency will be normalized at creation time.</li>
+<li><strong>allow_self</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, connections of elements with itself are allowed. The default
 (False) will remove self-connections when the table is normalized.</li>
 </ul>
 </td>
@@ -215,6 +215,13 @@ of columns may be lower.</td>
 </tr>
 </tbody>
 </table>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><a class="reference internal" href="#adjacency.Adjacency.normalize" title="adjacency.Adjacency.normalize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">normalize()</span></code></a></dt>
+<dd>also removes self and duplicate entries</dd>
+</dl>
+</div>
 <p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Adjacency</span><span class="p">([[</span> <span class="mi">0</span><span class="p">,</span>  <span class="mi">2</span><span class="p">,</span>  <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">],</span>
 <span class="gp">... </span>               <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span>  <span class="mi">3</span><span class="p">,</span>  <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">],</span>
@@ -252,7 +259,7 @@ of columns may be lower.</td>
 <p>By default, an Adjacency gets normalized when it is constructed.
 Performing operations on an Adjacency may however leave it in
 a non-normalized state. Calling this method will normalize it again.
-This can obviously also be obtained by creating a new Adjacency
+Obviously this can also be obtained by creating a new Adjacency
 with self as data.</p>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
@@ -274,6 +281,13 @@ values.</td>
 <span class="gp">... </span>               <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">],</span>
 <span class="gp">... </span>               <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>  <span class="mi">5</span><span class="p">]],</span><span class="n">normalize</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">.</span><span class="n">normalize</span><span class="p">()</span>
+<span class="go">Adjacency([[ 1,  2,  5],</span>
+<span class="go">           [-1,  0,  3],</span>
+<span class="go">           [-1, -1,  0],</span>
+<span class="go">           [-1, -1,  1],</span>
+<span class="go">           [-1, -1, -1],</span>
+<span class="go">           [-1, -1,  0]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Adjacency</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
 <span class="go">Adjacency([[ 1,  2,  5],</span>
 <span class="go">           [-1,  0,  3],</span>
 <span class="go">           [-1, -1,  0],</span>
@@ -393,11 +407,11 @@ which an element is reached is recorded and returned.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>startat</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> or </em><em>list of ints</em>) – Initial element number(s) in the front.</li>
-<li><strong>frontinc</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Increment for the front number on each frontal step.</li>
-<li><strong>partinc</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Increment for the front number when the front gets empty and
+<li><strong>startat</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> or </em><em>list of ints</em>) – Initial element number(s) in the front.</li>
+<li><strong>frontinc</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Increment for the front number on each frontal step.</li>
+<li><strong>partinc</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Increment for the front number when the front gets empty and
 a new part is started.</li>
-<li><strong>maxval</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Maximum frontal value. If negative (default) the walk will
+<li><strong>maxval</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Maximum frontal value. If negative (default) the walk will
 continue until all elements have been reached. If non-negative,
 walking will stop as soon as the frontal value reaches this
 maximum.</li>
@@ -433,9 +447,9 @@ the element was reached by the walker.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>startat</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> or </em><em>list od ints</em>) – Element number(s) or a list of element numbers. The list of
+<li><strong>startat</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> or </em><em>list od ints</em>) – Element number(s) or a list of element numbers. The list of
 elements to find the next front for.</li>
-<li><strong>add</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, the <cite>startat</cite> elements wil be included in the
+<li><strong>add</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, the <cite>startat</cite> elements wil be included in the
 return value. The default (False) will only return the elements
 in the next front line.</li>
 </ul>
@@ -492,12 +506,12 @@ returned by frontWalk.</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="connectivity.html" title="9. connectivity — A class and functions for handling nodal connectivity."
+          <a href="apps.html" title="9. apps — pyFormex application loading."
              >next</a> |</li>
         <li class="right" >
           <a href="opengl.colors.html" title="7. opengl.colors — Playing with colors."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -505,7 +519,7 @@ returned by frontWalk.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jul 03, 2019.
+      Last updated on Nov 12, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

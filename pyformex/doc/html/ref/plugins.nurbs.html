@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>65. plugins.nurbs — Using NURBS in pyFormex. &#8212; pyFormex 1.2.0-r1 documentation</title>
+    <title>70. plugins.nurbs — Using NURBS in pyFormex. &#8212; pyFormex 1.1.99-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -43,8 +43,8 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="66. plugins.objects — Selection of objects from the global dictionary." href="plugins.objects.html" />
-    <link rel="prev" title="64. plugins.neu_exp — Gambit neutral file exporter." href="plugins.neu_exp.html" />
+    <link rel="next" title="71. plugins.objects — Selection of objects from the global dictionary." href="plugins.objects.html" />
+    <link rel="prev" title="69. plugins.neu_exp — Gambit neutral file exporter." href="plugins.neu_exp.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -66,12 +66,12 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="plugins.objects.html" title="66. plugins.objects — Selection of objects from the global dictionary."
+          <a href="plugins.objects.html" title="71. plugins.objects — Selection of objects from the global dictionary."
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="plugins.neu_exp.html" title="64. plugins.neu_exp — Gambit neutral file exporter."
+          <a href="plugins.neu_exp.html" title="69. plugins.neu_exp — Gambit neutral file exporter."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -83,19 +83,19 @@
 
   <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">65. <code class="docutils literal notranslate"><span class="pre">plugins.nurbs</span></code> — Using NURBS in pyFormex.</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-plugins-nurbs">65.1. Classes defined in module plugins.nurbs</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-plugins-nurbs">65.2. Functions defined in module plugins.nurbs</a></li>
+<li><a class="reference internal" href="#">70. <code class="docutils literal notranslate"><span class="pre">plugins.nurbs</span></code> — Using NURBS in pyFormex.</a><ul>
+<li><a class="reference internal" href="#classes-defined-in-module-plugins-nurbs">70.1. Classes defined in module plugins.nurbs</a></li>
+<li><a class="reference internal" href="#functions-defined-in-module-plugins-nurbs">70.2. Functions defined in module plugins.nurbs</a></li>
 </ul>
 </li>
 </ul>
 
   <h4>Previous topic</h4>
   <p class="topless"><a href="plugins.neu_exp.html"
-                        title="previous chapter">64. <code class="docutils literal notranslate"><span class="pre">plugins.neu_exp</span></code> — Gambit neutral file exporter.</a></p>
+                        title="previous chapter">69. <code class="docutils literal notranslate"><span class="pre">plugins.neu_exp</span></code> — Gambit neutral file exporter.</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="plugins.objects.html"
-                        title="next chapter">66. <code class="docutils literal notranslate"><span class="pre">plugins.objects</span></code> — Selection of objects from the global dictionary.</a></p>
+                        title="next chapter">71. <code class="docutils literal notranslate"><span class="pre">plugins.objects</span></code> — Selection of objects from the global dictionary.</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -118,11 +118,11 @@
           <div class="body" role="main">
             
   <div class="section" id="module-plugins.nurbs">
-<span id="plugins-nurbs-using-nurbs-in-pyformex"></span><span id="sec-ref-plugins-nurbs"></span><h1>65. <a class="reference internal" href="#module-plugins.nurbs" title="plugins.nurbs: Using NURBS in pyFormex."><code class="xref py py-mod docutils literal notranslate"><span class="pre">plugins.nurbs</span></code></a> — Using NURBS in pyFormex.<a class="headerlink" href="#module-plugins.nurbs" title="Permalink to this headline">¶</a></h1>
+<span id="plugins-nurbs-using-nurbs-in-pyformex"></span><span id="sec-ref-plugins-nurbs"></span><h1>70. <a class="reference internal" href="#module-plugins.nurbs" title="plugins.nurbs: Using NURBS in pyFormex."><code class="xref py py-mod docutils literal notranslate"><span class="pre">plugins.nurbs</span></code></a> — Using NURBS in pyFormex.<a class="headerlink" href="#module-plugins.nurbs" title="Permalink to this headline">¶</a></h1>
 <p>The <code class="xref py py-mod docutils literal notranslate"><span class="pre">nurbs</span></code> module defines functions and classes to manipulate
 NURBS curves and surface in pyFormex.</p>
 <div class="section" id="classes-defined-in-module-plugins-nurbs">
-<h2>65.1. Classes defined in module plugins.nurbs<a class="headerlink" href="#classes-defined-in-module-plugins-nurbs" title="Permalink to this headline">¶</a></h2>
+<h2>70.1. Classes defined in module plugins.nurbs<a class="headerlink" href="#classes-defined-in-module-plugins-nurbs" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="plugins.nurbs.Coords4">
 <em class="property">class </em><code class="descclassname">plugins.nurbs.</code><code class="descname">Coords4</code><a class="reference internal" href="../_modules/plugins/nurbs.html#Coords4"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.Coords4" title="Permalink to this definition">¶</a></dt>
@@ -133,7 +133,7 @@ homogeneous coordinates. The class <a class="reference internal" href="#plugins.
 functions and conversion to and from cartesian coordinates.
 Through the conversion, all other pyFormex functions, such as
 transformations, are available.</p>
-<p><a class="reference internal" href="#plugins.nurbs.Coords4" title="plugins.nurbs.Coords4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords4</span></code></a> is implemented as a float type <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>
+<p><a class="reference internal" href="#plugins.nurbs.Coords4" title="plugins.nurbs.Coords4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords4</span></code></a> is implemented as a float type <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.17)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>
 whose last axis has a length equal to 4.
 Each set of 4 values (x,y,z,w) along the last axis represents a
 single point in 3D space. The cartesian coordinates of the point
@@ -145,30 +145,33 @@ values in the resulting object.</p>
 responsibility of the user to keep this consistent throughout the
 lifetime of the object.</p>
 <p>Just like <code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code>, the class <a class="reference internal" href="#plugins.nurbs.Coords4" title="plugins.nurbs.Coords4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords4</span></code></a> is derived from
-<a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>.</p>
-<p>Parameters:</p>
-<dl class="docutils">
-<dt><cite>data</cite>: <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a></dt>
-<dd>If specified, data should evaluate to an array of floats, with the
-length of its last axis not larger than 4. When equal to four, each
-tuple along the last axis represents a ingle point in homogeneous
-coordinates.
-If smaller than four, the last axis will be expanded to four by adding
-values zero in the second and third position and values 1 in the last
-position.
-If no data are given, a single point (0.,0.,0.) will be created.</dd>
-<dt><cite>w</cite>: <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a></dt>
-<dd>If specified, the w values are used to denormalize the homogeneous
-data such that the last component becomes w.</dd>
-<dt><cite>dtyp</cite>: data-type</dt>
-<dd>The datatype to be used. It not specified, the datatype of <cite>data</cite>
+<a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.17)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>data</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, optional) – An array of floats, with the length of its last axis not larger
+than 4. If equal to four, each tuple along the last axis
+represents a single point in homogeneous coordinates.
+If smaller than four, the last axis will be expanded to four by
+adding values zero in the second and third position and values
+1 in the last position (the w-coordinate).
+If no data are given, a single point (0.,0.,0.,1.) will be
+created.</li>
+<li><strong>w</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, optional) – If specified, the w values are used to denormalize the
+homogeneous data such that the last component becomes w.</li>
+<li><strong>dtyp</strong> (<em>data-type</em><em>, </em><em>optional</em>) – The datatype to be used. It not specified, the datatype of <cite>data</cite>
 is used, or the default <code class="xref py py-data docutils literal notranslate"><span class="pre">Float</span></code> (which is equivalent to
-<code class="xref py py-data docutils literal notranslate"><span class="pre">numpy.float32</span></code>).</dd>
-<dt><cite>copy</cite>: boolean</dt>
-<dd>If <code class="docutils literal notranslate"><span class="pre">True</span></code>, the data are copied. By default, the original data are
-used if possible, e.g. if a correctly shaped and typed
-<a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a> is specified.</dd>
-</dl>
+<code class="xref py py-data docutils literal notranslate"><span class="pre">numpy.float32</span></code>).</li>
+<li><strong>copy</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>, </em><em>optional</em>) – If <code class="docutils literal notranslate"><span class="pre">True</span></code>, the data are copied. By default, the original data
+are used if possible, e.g. if a correctly shaped and typed
+<a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.17)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a> is provided.</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
 <dl class="method">
 <dt id="plugins.nurbs.Coords4.normalize">
 <code class="descname">normalize</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#Coords4.normalize"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.Coords4.normalize" title="Permalink to this definition">¶</a></dt>
@@ -205,12 +208,21 @@ its 4-th coordinate value after the call.</p>
 <dt id="plugins.nurbs.Coords4.toCoords">
 <code class="descname">toCoords</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#Coords4.toCoords"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.Coords4.toCoords" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert homogeneous coordinates to cartesian coordinates.</p>
-<p>Returns:</p>
-<p>A <code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code> object with the cartesian coordinates
-of the points. Points at infinity (w=0) will result in
-Inf or NaN value. If there are no points at infinity, the
-resulting <code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code> point set is equivalent to the
-<a class="reference internal" href="#plugins.nurbs.Coords4" title="plugins.nurbs.Coords4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords4</span></code></a> one.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><ul class="simple">
+<li>A <code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code> object with the cartesian coordinates</li>
+<li><em>of the points. Points at infinity (w=0) will result in</em></li>
+<li><em>Inf or NaN value. If there are no points at infinity, the</em></li>
+<li>resulting <code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code> point set is equivalent to the</li>
+<li><a class="reference internal" href="#plugins.nurbs.Coords4" title="plugins.nurbs.Coords4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords4</span></code></a> one.</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="method">
@@ -280,18 +292,18 @@ Values can occur multiple times. In they typical use case for this
 class (Nurbs) most values do indeed occur multiple times, and the
 multiplicity of the values is an important quantity.
 Therefore, the knot vector is stored in two arrays of the same length:</p>
-<ul class="simple">
-<li><cite>v</cite>: the unique float values, a strictly ascending sequence</li>
-<li><cite>m</cite>: the multiplicity of each of the values</li>
-</ul>
-<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>- `v`: the unique float values, a strictly ascending sequence
+- `m`: the multiplicity of each of the values
+</pre></div>
+</div>
+<p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">K</span> <span class="o">=</span> <span class="n">KnotVector</span><span class="p">([</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">K</span><span class="o">.</span><span class="n">val</span><span class="p">)</span>
 <span class="go">[ 0.   0.5  1. ]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">K</span><span class="o">.</span><span class="n">mul</span><span class="p">)</span>
 <span class="go">[3 2 3]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">K</span><span class="p">)</span>
-<span class="go">KnotVector: 0.0(3), 0.5(2), 1.0(3)</span>
+<span class="go">KnotVector: 0*3, 0.5*2, 1*3</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">([(</span><span class="n">v</span><span class="p">,</span><span class="n">m</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span><span class="p">,</span><span class="n">m</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">K</span><span class="o">.</span><span class="n">val</span><span class="p">,</span><span class="n">K</span><span class="o">.</span><span class="n">mul</span><span class="p">)])</span>
 <span class="go">[(0.0, 3), (0.5, 2), (1.0, 3)]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">K</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
@@ -355,7 +367,7 @@ the value is not in the KNotVector.</p>
 <dt id="plugins.nurbs.KnotVector.reverse">
 <code class="descname">reverse</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#KnotVector.reverse"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.KnotVector.reverse" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the reverse knot vector.</p>
-<p>Example:</p>
+<p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">KnotVector</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">8</span><span class="p">,</span><span class="mi">8</span><span class="p">,</span><span class="mi">8</span><span class="p">])</span><span class="o">.</span><span class="n">reverse</span><span class="p">()</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
 <span class="go">[ 0.  0.  0.  2.  2.  5.  7.  8.  8.  8.]</span>
 </pre></div>
@@ -370,16 +382,21 @@ the value is not in the KNotVector.</p>
 <dd><p>A NURBS curve</p>
 <p>The Nurbs curve is defined by nctrl control points, a degree (&gt;= 1) and
 a knot vector with nknots = nctrl+degree+1 parameter values.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>control</cite>: Coords-like (nctrl,3): the vertices of the control polygon.</li>
-<li><cite>degree</cite>: int: the degree of the Nurbs curve. If not specified, it is
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>control</strong> (<em>Coords-like</em><em> (</em><em>nctrl</em><em>,</em><em>3</em><em>)</em>) – The vertices of the control polygon.</li>
+<li><strong>degree</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – The degree of the Nurbs curve. If not specified, it is
 derived from the length of the knot vector (<cite>knots</cite>).</li>
-<li><cite>wts</cite>: float array (nctrl): weights to be attributed to the control
+<li><strong>wts</strong> (<em>float array</em><em> (</em><em>nctrl</em><em>)</em>) – Weights to be attributed to the control
 points. Default is to attribute a weight 1.0 to all points. Using
 different weights allows for more versatile modeling (like perfect
 circles and arcs.)</li>
-<li><cite>knots</cite>: KnotVector or an ascending list of nknots float values.
+<li><strong>knots</strong> (<a class="reference internal" href="#plugins.nurbs.KnotVector" title="plugins.nurbs.KnotVector"><em>KnotVector</em></a><em> or </em><em>list of floats</em>) – The knot values to be used. If a list, the values should be
+in ascending order. Identical values have to be repeated to
+their multiplicity.
 The values are only defined upon a multiplicative constant and will
 be normalized to set the last value to 1.
 If <cite>degree</cite> is specified, default values are constructed automatically
@@ -387,14 +404,19 @@ by calling <a class="reference internal" href="#plugins.nurbs.genKnotVector" tit
 If no knots are given and no degree is specified, the degree is set to
 the nctrl-1 if the curve is blended. If not blended, the degree is not
 set larger than 3.</li>
-<li><cite>closed</cite>: bool: determines whether the curve is closed. Default
-False. The use of closed NurbsCurves is currently very limited.</li>
-<li><cite>blended</cite>: bool: determines that the curve is blended. Default is True.
+<li><strong>closed</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>, </em><em>optional</em>) – Determines whether the curve is closed. Default is False.
+The use of closed NurbsCurves is currently very limited.</li>
+<li><strong>blended</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>, </em><em>optional</em>) – Determines that the curve is blended. Default is True.
 Set blended==False to define a nonblended curve.
-A nonblended curve is a chain of independent curves, Bezier curves if the
-weights are all ones. See also <a class="reference internal" href="#plugins.nurbs.NurbsCurve.decompose" title="plugins.nurbs.NurbsCurve.decompose"><code class="xref py py-meth docutils literal notranslate"><span class="pre">decompose()</span></code></a>.
-The number of control points should be a multiple of the degree, plus one.      This parameter is only used if no knots are specified.</li>
+A nonblended curve is a chain of independent curves, Bezier
+curves if the weights are all ones. See also <a class="reference internal" href="#plugins.nurbs.NurbsCurve.decompose" title="plugins.nurbs.NurbsCurve.decompose"><code class="xref py py-meth docutils literal notranslate"><span class="pre">decompose()</span></code></a>.
+The number of control points should be a multiple of the degree,
+plus one. This parameter is only used if no knots are specified.</li>
 </ul>
+</td>
+</tr>
+</tbody>
+</table>
 <dl class="attribute">
 <dt id="plugins.nurbs.NurbsCurve.knots">
 <code class="descname">knots</code><a class="headerlink" href="#plugins.nurbs.NurbsCurve.knots" title="Permalink to this definition">¶</a></dt>
@@ -496,45 +518,55 @@ parametric values.</p>
 <dt id="plugins.nurbs.NurbsCurve.derivs">
 <code class="descname">derivs</code><span class="sig-paren">(</span><em>u</em>, <em>d=1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsCurve.derivs"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsCurve.derivs" title="Permalink to this definition">¶</a></dt>
 <dd><p>Returns the points and derivatives up to d at parameter values u</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>u</cite>: either of:<ul>
-<li>int: number of points (npts) at which to evaluate the points
-and derivatives. The points will be equally spaced in parameter
-space.</li>
-<li>float array (npts): parameter values at which to compute points
-and derivatives.</li>
-</ul>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>u</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> | int) – <p>If a float array (nu,), these are the parameter values at
+which to compute points and derivatives.</p>
+<p>If an int, specifies the number of parameter values (nu)
+at which to evaluate the points and derivatives of the curve.
+The points are equally spaced in parameter space.</p>
 </li>
-<li><cite>d</cite>: int: highest derivative to compute.</li>
+<li><strong>d</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – The highest derivative to compute.</li>
 </ul>
-<p>Returns a float array of shape (d+1,npts,3).</p>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>float array (d+1,nu,3)</em> – The coordinates of the points and the derivates up to the
+order d at those points.</p>
+</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.nurbs.NurbsCurve.frenet">
 <code class="descname">frenet</code><span class="sig-paren">(</span><em>u</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsCurve.frenet"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsCurve.frenet" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute Frenet vectors, curvature and torsion at parameter values u</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>u</cite>: either of:<ul>
-<li>int: number of points (npts) at which to evaluate the points
-and derivatives. The points will be equally spaced in parameter
-space.</li>
-<li>float array (npts): parameter values at which to compute points
-and derivatives.</li>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>u</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> | int) – <p>If a float array (nu,), these are the parameter values at
+which to compute points and derivatives.</p>
+<p>If an int, specifies the number of parameter values (nu)
+at which to evaluate the points and derivatives of the curve.
+The points are equally spaced in parameter space.</p>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><ul class="simple">
+<li><strong>T</strong> (<em>float array(nu,3)</em>) – Normalized tangent vectors (nu,3) at nu points.</li>
+<li><strong>N</strong> (<em>float array(nu,3)</em>) – Normalized normal vectors (nu,3) at nu points.</li>
+<li><strong>B</strong> (<em>float array(nu,3)</em>) – Normalized binormal vectors (nu,3) at nu points.</li>
+<li><strong>k</strong> (<em>float array(nu,3)</em>) – Curvature of the curve (nu) at nu points.</li>
+<li><strong>t</strong> (<em>float array(nu,3)</em>) – Torsion of the curve (nu) at nu points.</li>
 </ul>
-</li>
-</ul>
-<p>Returns a float array of shape (d+1,npts,3).</p>
-<p>Returns a tuple of arrays at nu parameter values u:</p>
-<ul class="simple">
-<li><cite>T</cite>: normalized tangent vector (nu,3)</li>
-<li><cite>N</cite>: normalized normal vector (nu,3)</li>
-<li><cite>B</cite>: normalized binormal vector (nu,3)</li>
-<li><cite>k</cite>: curvature of the curve (nu)</li>
-<li><cite>t</cite>: torsion of the curve (nu)</li>
-</ul>
+</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="method">
@@ -867,7 +899,7 @@ points.</p>
 
 </div>
 <div class="section" id="functions-defined-in-module-plugins-nurbs">
-<h2>65.2. Functions defined in module plugins.nurbs<a class="headerlink" href="#functions-defined-in-module-plugins-nurbs" title="Permalink to this headline">¶</a></h2>
+<h2>70.2. Functions defined in module plugins.nurbs<a class="headerlink" href="#functions-defined-in-module-plugins-nurbs" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="plugins.nurbs.genKnotVector">
 <code class="descclassname">plugins.nurbs.</code><code class="descname">genKnotVector</code><span class="sig-paren">(</span><em>nctrl</em>, <em>degree</em>, <em>blended=True</em>, <em>closed=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#genKnotVector"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.genKnotVector" title="Permalink to this definition">¶</a></dt>
@@ -894,13 +926,13 @@ the knots, thus the curve is smooth, but the curvature may be discontinuous.
 There is an extra requirement in this case: <code class="docutils literal notranslate"><span class="pre">nctrl</span></code> should be a multiple
 of <code class="docutils literal notranslate"><span class="pre">degree</span></code> plus 1.</p>
 <p>Returns a KnotVector instance.</p>
-<p>Example:</p>
+<p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">genKnotVector</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span>
-<span class="go">KnotVector: 0.0(4), 0.25(1), 0.5(1), 0.75(1), 1.0(4)</span>
+<span class="go">KnotVector: 0*4, 0.25*1, 0.5*1, 0.75*1, 1*4</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">genKnotVector</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="n">blended</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
-<span class="go">KnotVector: 0.0(4), 1.0(3), 2.0(4)</span>
+<span class="go">KnotVector: 0*4, 1*3, 2*4</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">genKnotVector</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="n">closed</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
-<span class="go">KnotVector: 0.0(1), 0.2(1), 0.4(1), 0.6(1), 0.8(1), 1.0(1)</span>
+<span class="go">KnotVector: 0*1, 0.2*1, 0.4*1, 0.6*1, 0.8*1, 1*1</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -933,11 +965,11 @@ Typical values are:</p>
 
 <dl class="function">
 <dt id="plugins.nurbs.NurbsCircle">
-<code class="descclassname">plugins.nurbs.</code><code class="descname">NurbsCircle</code><span class="sig-paren">(</span><em>O=[0.0, 0.0, 0.0], r=1.0, X=[1.0, 0.0, 0.0], Y=[0.0, 1.0, 0.0], ths=0.0, the=360.0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsCircle"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsCircle" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">plugins.nurbs.</code><code class="descname">NurbsCircle</code><span class="sig-paren">(</span><em>C=[0.0, 0.0, 0.0], r=1.0, X=[1.0, 0.0, 0.0], Y=[0.0, 1.0, 0.0], ths=0.0, the=360.0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#NurbsCircle"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.NurbsCircle" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create a NurbsCurve representing a perfect circle or arc.</p>
 <p>Parameters:</p>
 <ul class="simple">
-<li><cite>O</cite>: float (3,): center of the circle</li>
+<li><cite>C</cite>: float (3,): center of the circle</li>
 <li><cite>r</cite>: float: radius</li>
 <li><cite>X</cite>: unit vector in the plane of the circle</li>
 <li>‘Y’: unit vector in the plane of the circle and perpendicular to <cite>X</cite></li>
@@ -1004,23 +1036,44 @@ corresponding curve.</p>
 <dt id="plugins.nurbs.frenet">
 <code class="descclassname">plugins.nurbs.</code><code class="descname">frenet</code><span class="sig-paren">(</span><em>d1</em>, <em>d2</em>, <em>d3=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/nurbs.html#frenet"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.nurbs.frenet" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute Frenet vectors, curvature and torsion.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>d1</cite>: first derivative at <cite>npts</cite> points of a nurbs curve</li>
-<li><cite>d2</cite>: second derivative at <cite>npts</cite> points of a nurbs curve</li>
-<li><cite>d3</cite>: (optional) third derivative at <cite>npts</cite> points of a nurbs curve</li>
+<p>This function computes Frenet vectors, curvature and torsion
+from the provided first, second, and optional third derivatives
+of curve. The derivatives can be obtained from
+<code class="xref py py-func docutils literal notranslate"><span class="pre">NurbsCurve.deriv()</span></code>.
+Curvature is computed as <cite>abs| d1 x d2 | / |d1|**3</cite></p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>d1</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (npts,3)) – First derivative at <cite>npts</cite> points of a nurbs curve</li>
+<li><strong>d2</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (npts,3)) – Second derivative at <cite>npts</cite> points of a nurbs curve</li>
+<li><strong>d3</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (npts,3) , optional) – Third derivative at <cite>npts</cite> points of a nurbs curve</li>
 </ul>
-<p>The derivatives of the nurbs curve are normally obtained from
-<code class="xref py py-func docutils literal notranslate"><span class="pre">NurbsCurve.deriv()</span></code>.</p>
-<p>Returns:</p>
-<ul class="simple">
-<li><cite>T</cite>: normalized tangent vector to the curve at <cite>npts</cite> points</li>
-<li><cite>N</cite>: normalized normal vector to the curve at <cite>npts</cite> points</li>
-<li><cite>B</cite>: normalized binormal vector to the curve at <cite>npts</cite> points</li>
-<li><cite>k</cite>: curvature of the curve at <cite>npts</cite> points</li>
-<li><cite>t</cite>: (only if <cite>d3</cite> was specified) torsion of the curve at <cite>npts</cite> points</li>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><ul class="simple">
+<li><strong>T</strong> (<em>float array(npts,3)</em>) – Normalized tangent vector to the curve at <cite>npts</cite> points.</li>
+<li><strong>N</strong> (<em>float array(npts,3)</em>) – Normalized normal vector to the curve at <cite>npts</cite> points.</li>
+<li><strong>B</strong> (<em>float array(npts,3)</em>) – Normalized binormal vector to the curve at <cite>npts</cite> points.</li>
+<li><strong>k</strong> (<em>float array(npts,3)</em>) – Curvature of the curve at <cite>npts</cite> points.</li>
+<li><strong>t</strong> (<em>float array(npts,3), optional</em>) – Torsion of the curve at <cite>npts</cite> points. This value is only returned
+if <cite>d3</cite> was provided.</li>
 </ul>
-<p>Curvature is found from  <cite>| d1 x d2 | / |d1|**3</cite></p>
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><a class="reference internal" href="#plugins.nurbs.NurbsCurve.frenet" title="plugins.nurbs.NurbsCurve.frenet"><code class="xref py py-func docutils literal notranslate"><span class="pre">NurbsCurve.frenet()</span></code></a></dt>
+<dd>the corresponding NurbsCurve method</dd>
+<dt><code class="xref py py-func docutils literal notranslate"><span class="pre">NurbsCurve.deriv()</span></code></dt>
+<dd>computation of the derivatives of a NurbsCurve</dd>
+</dl>
+</div>
 </dd></dl>
 
 </div>
@@ -1043,12 +1096,12 @@ corresponding curve.</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="plugins.objects.html" title="66. plugins.objects — Selection of objects from the global dictionary."
+          <a href="plugins.objects.html" title="71. plugins.objects — Selection of objects from the global dictionary."
              >next</a> |</li>
         <li class="right" >
-          <a href="plugins.neu_exp.html" title="64. plugins.neu_exp — Gambit neutral file exporter."
+          <a href="plugins.neu_exp.html" title="69. plugins.neu_exp — Gambit neutral file exporter."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1056,7 +1109,7 @@ corresponding curve.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jul 03, 2019.
+      Last updated on Nov 12, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

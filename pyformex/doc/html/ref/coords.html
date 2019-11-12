@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>1. coords — A structured collection of 3D coordinates. &#8212; pyFormex 1.2.0-r1 documentation</title>
+    <title>1. coords — A structured collection of 3D coordinates. &#8212; pyFormex 1.1.99-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="../refman.html" title="pyFormex reference manual"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -134,7 +134,7 @@ find good reason to use the <a class="reference internal" href="#coords.Coords" 
 <h2>1.1. Classes defined in module coords<a class="headerlink" href="#classes-defined-in-module-coords" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="coords.Coords">
-<em class="property">class </em><code class="descclassname">coords.</code><code class="descname">Coords</code><span class="sig-paren">(</span><em>data=None</em>, <em>dtyp=Float</em>, <em>copy=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/coords.html#Coords"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#coords.Coords" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">coords.</code><code class="descname">Coords</code><span class="sig-paren">(</span><em>data=None</em>, <em>dtyp=at.Float</em>, <em>copy=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/coords.html#Coords"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#coords.Coords" title="Permalink to this definition">¶</a></dt>
 <dd><p>A structured collection of points in a 3D cartesian space.</p>
 <p>The <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> class is the basic data structure used throughout
 pyFormex to store the coordinates of points in a 3D space.
@@ -144,7 +144,7 @@ It is used by other classes, such as <a class="reference internal" href="formex.
 capabilities. Applications will mostly use the higher level
 classes, which have more elaborated consistency checking
 and error handling.</p>
-<p><a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> is implemented as a subclass of <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>,
+<p><a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> is implemented as a subclass of <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.17)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>,
 and thus inherits all its methods and atttributes.
 The last axis of the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> however always has a length equal
 to 3. Each set of 3 values along the last axis are the coordinates (in a
@@ -187,9 +187,9 @@ coordinates of the points.</p>
 <li><strong>dtyp</strong> (<em>float datatype</em><em>, </em><em>optional</em>) – It not provided, the datatype of <code class="docutils literal notranslate"><span class="pre">data</span></code> is used, or the default
 <a class="reference internal" href="arraytools.html#arraytools.Float" title="arraytools.Float"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Float</span></code></a> (which is equivalent to
 <code class="xref py py-data docutils literal notranslate"><span class="pre">numpy.float32</span></code>).</li>
-<li><strong>copy</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, the data are copied. The default setting will try to use
+<li><strong>copy</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, the data are copied. The default setting will try to use
 the original data if possible, e.g. if <cite>data</cite> is a correctly shaped and
-typed <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>.</li>
+typed <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.17)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>.</li>
 </ul>
 </td>
 </tr>
@@ -312,7 +312,7 @@ not be changed.</p>
 <p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Coords</span><span class="p">([</span><span class="mf">1.</span><span class="p">,</span><span class="mf">2.</span><span class="p">])</span>
 <span class="go">Coords([ 1., 2., 0.])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">arange</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
 <span class="go">[[ 0. 1. 2.]</span>
 <span class="go"> [ 3. 4. 5.]]</span>
@@ -474,7 +474,7 @@ sequences, ome for each of the three coordinates.</td>
 <dt id="coords.Coords.pshape">
 <code class="descname">pshape</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/coords.html#Coords.pshape"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#coords.Coords.pshape" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the points shape of the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> object.</p>
-<p>This is the shape of the <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a> with the last axis
+<p>This is the shape of the <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.17)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a> with the last axis
 removed.</p>
 <div class="admonition note">
 <p class="first admonition-title">Note</p>
@@ -482,7 +482,7 @@ removed.</p>
 the inherited (NumPy) shape attribute.</p>
 </div>
 <p class="rubric">Examples</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">arange</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">X</span><span class="o">.</span><span class="n">shape</span>
 <span class="go">(2, 1, 2, 3)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">X</span><span class="o">.</span><span class="n">pshape</span><span class="p">()</span>
@@ -505,7 +505,7 @@ the structure of the points.</td>
 </tbody>
 </table>
 <p class="rubric">Examples</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">arange</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">X</span><span class="o">.</span><span class="n">shape</span>
 <span class="go">(2, 1, 2, 3)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">X</span><span class="o">.</span><span class="n">points</span><span class="p">()</span><span class="o">.</span><span class="n">shape</span>
@@ -522,7 +522,7 @@ the structure of the points.</td>
 <p><cite>npoints</cite> and <cite>ncoords</cite> are equivalent. The latter exists to provide
 a common interface with other geometry classes.</p>
 <p class="rubric">Examples</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Coords</span><span class="p">(</span><span class="n">arange</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span><span class="o">.</span><span class="n">npoints</span><span class="p">()</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Coords</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span><span class="o">.</span><span class="n">npoints</span><span class="p">()</span>
 <span class="go">4</span>
 </pre></div>
 </div>
@@ -536,7 +536,7 @@ a common interface with other geometry classes.</p>
 <p><cite>npoints</cite> and <cite>ncoords</cite> are equivalent. The latter exists to provide
 a common interface with other geometry classes.</p>
 <p class="rubric">Examples</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Coords</span><span class="p">(</span><span class="n">arange</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span><span class="o">.</span><span class="n">npoints</span><span class="p">()</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Coords</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span><span class="o">.</span><span class="n">npoints</span><span class="p">()</span>
 <span class="go">4</span>
 </pre></div>
 </div>
@@ -615,7 +615,7 @@ bounding box are a subset of these.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>position</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – <p>String of three characters, one for each direction 0, 1, 2.
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>position</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – <p>String of three characters, one for each direction 0, 1, 2.
 Each character should be one of the following</p>
 <blockquote>
 <div><ul class="simple">
@@ -698,7 +698,7 @@ Weights can be specified to get a weighted average.</p>
 an int, <cite>wts</cite> should be 1-dim with the same length as the
 specified axis. Else, it has a shape equal to self.shape or
 self.shape[:-1].</li>
-<li><strong>axis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> or </em><em>tuple of ints</em><em>, </em><em>optional</em>) – If provided, the average is computed along the specified
+<li><strong>axis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> or </em><em>tuple of ints</em><em>, </em><em>optional</em>) – If provided, the average is computed along the specified
 axis/axes only. Else, the average is taken over all the points,
 thus over all the axes of the array except the last.</li>
 </ul>
@@ -710,7 +710,7 @@ thus over all the axes of the array except the last.</li>
 <p>Averaging over the -1 axis does not make much sense.</p>
 <p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">2.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]],</span>                 <span class="p">[[</span><span class="mf">4.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">5.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">6.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]]])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">arange</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">X</span>
 <span class="go">Coords([[[ 0.,  0.,  0.],</span>
 <span class="go">         [ 1.,  0.,  0.]],</span>
@@ -736,7 +736,7 @@ thus over all the axes of the array except the last.</li>
 <span class="go">[[ 0.25  0.    0.  ]</span>
 <span class="go"> [ 2.25  0.    0.  ]</span>
 <span class="go"> [ 4.25  0.    0.  ]]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">average</span><span class="p">(</span><span class="n">wts</span><span class="o">=</span><span class="n">multiplex</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span><span class="mi">1</span><span class="p">],</span><span class="mi">3</span><span class="p">,</span><span class="mi">0</span><span class="p">)))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">average</span><span class="p">(</span><span class="n">wts</span><span class="o">=</span><span class="n">at</span><span class="o">.</span><span class="n">multiplex</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span><span class="mi">1</span><span class="p">],</span><span class="mi">3</span><span class="p">,</span><span class="mi">0</span><span class="p">)))</span>
 <span class="go">[ 2.25  0.    0.  ]</span>
 </pre></div>
 </div>
@@ -925,7 +925,7 @@ along that axis.</td>
 </tbody>
 </table>
 <p class="rubric">Examples</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">arange</span><span class="p">(</span><span class="mi">18</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">18</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
 <span class="go"> [[[  0.   1.   2.]</span>
 <span class="go">  [  3.   4.   5.]</span>
@@ -1215,7 +1215,7 @@ coordinates of that point.</td>
 number of a global axis. Else it is a vector with 3 components.</li>
 <li><strong>p</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,), optional) – Coordinates of a point in the plane. If not provided,
 the <a class="reference internal" href="#coords.Coords.center" title="coords.Coords.center"><code class="xref py py-meth docutils literal notranslate"><span class="pre">center()</span></code></a> of the Coords is used.</li>
-<li><strong>return_points</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, also return a Coords with two points along the line
+<li><strong>return_points</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, also return a Coords with two points along the line
 (p,n) and at the extreme distances from the plane(p,n).</li>
 </ul>
 </td>
@@ -1353,19 +1353,19 @@ or zero and/or the distance to the <cite>max</cite> plane is negative or zero.</
 <li><strong>dir</strong> (a single int or a float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – The direction in which to measure distances. If an int, it is
 one of the global axes (0,1,2). Else it is a vector with 3
 components. The default direction is the global x-axis.</li>
-<li><strong>min</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a><em> or </em><em>point-like</em><em>, </em><em>optional</em>) – Position of the minimal clipping plane.
+<li><strong>min</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em> or </em><em>point-like</em><em>, </em><em>optional</em>) – Position of the minimal clipping plane.
 If <cite>dir</cite> is an int, this is a single float giving the coordinate
 along the specified global axis. If <cite>dir</cite> is a vector, this must
 be a point and the minimal clipping plane is defined by this point
 and the normal vector <cite>dir</cite>. If not provided, there is no clipping
 at the minimal side.</li>
-<li><strong>max</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a><em> or </em><em>point-like.</em>) – Position of the maximal clipping plane.
+<li><strong>max</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em> or </em><em>point-like.</em>) – Position of the maximal clipping plane.
 If <cite>dir</cite> is an int, this is a single float giving the coordinate
 along the specified global axis. If <cite>dir</cite> is a vector, this must
 be a point and the maximal clipping plane is defined by this point
 and the normal vector <cite>dir</cite>. If not provided, there is no clipping
 at the maximal side.</li>
-<li><strong>atol</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Tolerance value added to the tests to account for accuracy
+<li><strong>atol</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Tolerance value added to the tests to account for accuracy
 and rounding errors.
 A <cite>min</cite> test will be ok if the point’s distance from the
 <cite>min</cite> clipping plane is <cite>&gt; -atol</cite> and/or the distance from the
@@ -1440,16 +1440,16 @@ be used to chage the shape of the Coords.</td>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>scale</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a><em> or </em><em>tuple of 3 floats</em>) – Scaling factor(s). If it is a single value, and no <cite>dir</cite> is
+<li><strong>scale</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em> or </em><em>tuple of 3 floats</em>) – Scaling factor(s). If it is a single value, and no <cite>dir</cite> is
 provided, scaling is uniformly applied to all axes; if <cite>dir</cite>
 is provided, only to the specified directions. If it is a tuple,
 the three scaling factors are applied to the respective
 global axes.</li>
-<li><strong>dir</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> or </em><em>tuple of ints</em><em>, </em><em>optional</em>) – One or more global axis numbers (0,1,2), indicating the direction(s)
+<li><strong>dir</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> or </em><em>tuple of ints</em><em>, </em><em>optional</em>) – One or more global axis numbers (0,1,2), indicating the direction(s)
 that should be scaled with the (single) value <cite>scale</cite>.</li>
 <li><strong>center</strong> (<em>point-like</em><em>, </em><em>optional</em>) – If provided, use this point as the center of the scaling.
 The default is the global origin.</li>
-<li><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a><em>,</em><em>optional</em>) – If True, the coordinates are change in-place.</li>
+<li><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>,</em><em>optional</em>) – If True, the coordinates are change in-place.</li>
 </ul>
 </td>
 </tr>
@@ -1480,7 +1480,7 @@ The default is the global origin.</li>
 <code class="descname">translate</code><span class="sig-paren">(</span><em>dir</em>, <em>step=1.0</em>, <em>inplace=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/coords.html#Coords.translate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#coords.Coords.translate" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a translated copy of the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> object.</p>
 <p>Translate the Coords in the direction <cite>dir</cite> over a distance
-<cite>step * length(dir)</cite>.</p>
+<cite>step * at.length(dir)</cite>.</p>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
 <col class="field-body" />
@@ -1492,7 +1492,7 @@ If an <a class="reference internal" href="../glossary.html#term-array-like"><spa
 If more than one, the array should be broadcastable to the Coords
 shape: this allows to translate different parts of the Coords over
 different vectors, all in one operation.</li>
-<li><strong>step</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – If <code class="docutils literal notranslate"><span class="pre">dir</span></code> is an int, this is the length of the translation.
+<li><strong>step</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – If <code class="docutils literal notranslate"><span class="pre">dir</span></code> is an int, this is the length of the translation.
 Else, it is a multiplying factor applied to <code class="docutils literal notranslate"><span class="pre">dir</span></code> prior to
 applying the translation.</li>
 </ul>
@@ -1526,7 +1526,7 @@ applying the translation.</li>
 <span class="go">[ 1. 2. 1.]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">translate</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span><span class="mf">0.5</span><span class="p">))</span>
 <span class="go">[ 1. 2. 1.]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">arange</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">x</span>
 <span class="go">Coords([[[ 0.,  0.,  0.],</span>
 <span class="go">        [ 1.,  0.,  0.]],</span>
@@ -1587,7 +1587,7 @@ to the target point.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>alignment</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – <p>The requested alignment is a string of three characters,
+<li><strong>alignment</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – <p>The requested alignment is a string of three characters,
 one for each of the coordinate axes. The character determines how
 the structure is aligned in the corresponding direction:</p>
 <blockquote>
@@ -1647,8 +1647,8 @@ either one of 0,1,2 for a global axis, or a vector with
 is convenient for working with 2D-structures in the x-y plane.</li>
 <li><strong>around</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – If provided, it specifies a point on the rotation axis. If not,
 the rotation axis goes through the origin of the global axes.</li>
-<li><strong>angle_spec</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a><em>, </em><em>DEG</em><em> or </em><em>RAD</em><em>, </em><em>optional</em>) – Only used if <cite>angle</cite> is a float.
-The default (DEG) interpretes the angle in degrees. Use RAD to
+<li><strong>angle_spec</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em>, </em><em>at.DEG</em><em> or </em><em>RAD</em><em>, </em><em>optional</em>) – Only used if <cite>angle</cite> is a float.
+The default (at.DEG) interpretes the angle in degrees. Use RAD to
 specify the angle in radians.</li>
 </ul>
 </td>
@@ -1690,7 +1690,7 @@ specify the angle in radians.</li>
 <span class="go"> [ 1.    0.07 -0.25]</span>
 <span class="go"> [ 1.    0.93  0.25]</span>
 <span class="go"> [ 0.    0.93  0.25]]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="n">rotationMatrix</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">rotationMatrix</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="n">m</span><span class="p">))</span>
 <span class="go">[[ 0.    0.    0.  ]</span>
 <span class="go"> [ 1.    0.    0.  ]</span>
@@ -1711,12 +1711,12 @@ over a distance dependent on the coordinates along another axis.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
-<li><strong>dir</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>)</em>) – Global axis in which direction the points are translated.</li>
-<li><strong>dir1</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>)</em>) – Global axis whose coordinates determine the length of the
+<li><strong>dir</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>)</em>) – Global axis in which direction the points are translated.</li>
+<li><strong>dir1</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>)</em>) – Global axis whose coordinates determine the length of the
 translation.</li>
-<li><strong>skew</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Multiplication factor to the coordinates dir1 defining the
+<li><strong>skew</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Multiplication factor to the coordinates dir1 defining the
 translation distance.</li>
-<li><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, the coordinates are translated in-place.</li>
+<li><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, the coordinates are translated in-place.</li>
 </ul>
 </td>
 </tr>
@@ -1748,9 +1748,9 @@ effect is that of scaling in the dir direction.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>dir</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>)</em>) – Global axis direction of the reflection (default 0 or x-axis).</li>
-<li><strong>pos</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Offset of the mirror plane from origin (default 0.0)</li>
-<li><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, the coordinates are translated in-place.</li>
+<li><strong>dir</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>)</em>) – Global axis direction of the reflection (default 0 or x-axis).</li>
+<li><strong>pos</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Offset of the mirror plane from origin (default 0.0)</li>
+<li><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, the coordinates are translated in-place.</li>
 </ul>
 </td>
 </tr>
@@ -1808,10 +1808,10 @@ plus translation of the object.</p>
 </table>
 <p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="s1">&#39;0123&#39;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">S</span> <span class="o">=</span> <span class="n">array</span><span class="p">([[</span><span class="mf">2.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">4.</span><span class="p">]])</span> <span class="c1"># non-uniform scaling</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">R</span> <span class="o">=</span> <span class="n">rotationMatrix</span><span class="p">(</span><span class="mf">90.</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span> <span class="c1"># rotation matrix</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">S</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">2.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">3.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">4.</span><span class="p">]])</span> <span class="c1"># non-uniform scaling</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">R</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">rotationMatrix</span><span class="p">(</span><span class="mf">90.</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span> <span class="c1"># rotation matrix</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">T</span> <span class="o">=</span> <span class="p">[</span><span class="mf">20.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">2.</span><span class="p">]</span> <span class="c1"># translation</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">M</span> <span class="o">=</span> <span class="n">dot</span><span class="p">(</span><span class="n">S</span><span class="p">,</span><span class="n">R</span><span class="p">)</span>  <span class="c1"># combined scaling and rotation</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">M</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">S</span><span class="p">,</span><span class="n">R</span><span class="p">)</span>  <span class="c1"># combined scaling and rotation</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">affine</span><span class="p">(</span><span class="n">M</span><span class="p">,</span><span class="n">T</span><span class="p">))</span>
 <span class="go">[[ 20.   0.   2.]</span>
 <span class="go"> [ 20.   2.   2.]</span>
@@ -2027,8 +2027,8 @@ by pyFormex</li>
 conversion from cylindrical to cartesian coordinates. These factors
 are always given in the order (r,theta,z), irrespective of the
 permutation by <cite>dir</cite>.</li>
-<li><strong>angle_spec</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a><em>, </em><em>DEG</em><em> or </em><em>RAD</em><em>, </em><em>optional</em>) – Multiplication factor for angle coordinates.
-The default (DEG) interpretes the angle in degrees. Use RAD to
+<li><strong>angle_spec</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em>, </em><em>at.DEG</em><em> or </em><em>RAD</em><em>, </em><em>optional</em>) – Multiplication factor for angle coordinates.
+The default (at.DEG) interpretes the angle in degrees. Use RAD to
 specify the angle in radians.</li>
 </ul>
 </td>
@@ -2145,8 +2145,8 @@ of the Coords then correspond to (r, theta, z).</p>
 the radial, circumferential and axial direction of the
 cylindrical coordinate system. Make sure to keep the axes ordering
 in order to get a right-handed system.</li>
-<li><strong>angle_spec</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a><em>, </em><em>DEG</em><em> or </em><em>RAD</em><em>, </em><em>optional</em>) – Multiplication factor for angle coordinates.
-The default (DEG) returns angles in degrees. Use RAD to
+<li><strong>angle_spec</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em>, </em><em>at.DEG</em><em> or </em><em>RAD</em><em>, </em><em>optional</em>) – Multiplication factor for angle coordinates.
+The default (at.DEG) returns angles in degrees. Use RAD to
 return angles in radians.</li>
 </ul>
 </td>
@@ -2208,10 +2208,10 @@ system.</li>
 to making the conversion from spherical to cartesian coordinates.
 These factors are always given in the order (theta,phi,rz),
 irrespective of the permutation by <cite>dir</cite>.</li>
-<li><strong>angle_spec</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a><em>, </em><em>DEG</em><em> or </em><em>RAD</em><em>, </em><em>optional</em>) – Multiplication factor for angle coordinates.
-The default (DEG) interpretes the angles in degrees. Use RAD to
+<li><strong>angle_spec</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em>, </em><em>at.DEG</em><em> or </em><em>RAD</em><em>, </em><em>optional</em>) – Multiplication factor for angle coordinates.
+The default (at.DEG) interpretes the angles in degrees. Use RAD to
 specify the angles in radians.</li>
-<li><strong>colat</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, the second coordinate is the colatitude instead. The
+<li><strong>colat</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, the second coordinate is the colatitude instead. The
 colatitude is the angle measured from the north pole towards
 the south. In degrees, it is equal to <code class="docutils literal notranslate"><span class="pre">90</span> <span class="pre">-</span> <span class="pre">latitude</span></code> and
 ranges from 0 to 180.
@@ -2267,13 +2267,13 @@ the longitude, latitude and distance in a spherical coordinate system.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a><em>, </em><em>&gt;=0</em>) – Exponent defining the variation of the distance in nort-south
+<li><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em>, </em><em>&gt;=0</em>) – Exponent defining the variation of the distance in nort-south
 (latitude) direction. The default value 1 turns constant r-values
 into circular meridians. See notes.</li>
-<li><strong>e</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a><em>, </em><em>&gt;=0</em>) – Exponent defining the variation of the distance in nort-south
+<li><strong>e</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em>, </em><em>&gt;=0</em>) – Exponent defining the variation of the distance in nort-south
 (latitude) direction. The default value 1 turns constant r-values
 into a circular latitude lines. See notes.</li>
-<li><strong>k</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a><em>, </em><em>-1 &lt; k &lt; 1</em>) – Eggness factor. If nonzero, creates asymmetric northern and
+<li><strong>k</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em>, </em><em>-1 &lt; k &lt; 1</em>) – Eggness factor. If nonzero, creates asymmetric northern and
 southern hemisheres. Values &gt; 0 enlarge the southern hemisphere
 and shrink the northern, while negative values yield the
 opposite.</li>
@@ -2290,10 +2290,10 @@ system.</li>
 to making the conversion from spherical to cartesian coordinates.
 These factors are always given in the order (theta,phi,rz),
 irrespective of the permutation by <cite>dir</cite>.</li>
-<li><strong>angle_spec</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a><em>, </em><em>DEG</em><em> or </em><em>RAD</em><em>, </em><em>optional</em>) – Multiplication factor for angle coordinates.
-The default (DEG) interpretes the angles in degrees. Use RAD to
+<li><strong>angle_spec</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em>, </em><em>at.DEG</em><em> or </em><em>RAD</em><em>, </em><em>optional</em>) – Multiplication factor for angle coordinates.
+The default (at.DEG) interpretes the angles in degrees. Use RAD to
 specify the angles in radians.</li>
-<li><strong>colat</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, the second coordinate is the colatitude instead. The
+<li><strong>colat</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, the second coordinate is the colatitude instead. The
 colatitude is the angle measured from the north pole towards
 the south. In degrees, it is equal to <code class="docutils literal notranslate"><span class="pre">90</span> <span class="pre">-</span> <span class="pre">latitude</span></code> and
 ranges from 0 to 180.
@@ -2302,7 +2302,7 @@ benefit from using this option.</li>
 </ul>
 </td>
 </tr>
-<tr class="field-even field"><th class="field-name">Raises:</th><td class="field-body"><p class="first last"><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.7)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a> – If one of <cite>n</cite>, <cite>e</cite> or <cite>k</cite> is out of the acceptable range.</p>
+<tr class="field-even field"><th class="field-name">Raises:</th><td class="field-body"><p class="first last"><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.8)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a> – If one of <cite>n</cite>, <cite>e</cite> or <cite>k</cite> is out of the acceptable range.</p>
 </td>
 </tr>
 </tbody>
@@ -2353,8 +2353,8 @@ of the system; the first two values are the equatorial plane;
 the first and last value define the meridional zero plane.
 Make sure to preserve the axes ordering in order to get a
 right-handed system.</li>
-<li><strong>angle_spec</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a><em>, </em><em>DEG</em><em> or </em><em>RAD</em><em>, </em><em>optional</em>) – Multiplication factor for angle coordinates.
-The default (DEG) returns angles in degrees. Use RAD to
+<li><strong>angle_spec</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em>, </em><em>at.DEG</em><em> or </em><em>RAD</em><em>, </em><em>optional</em>) – Multiplication factor for angle coordinates.
+The default (at.DEG) returns angles in degrees. Use RAD to
 return angles in radians.</li>
 </ul>
 </td>
@@ -2383,7 +2383,7 @@ return angles in radians.</li>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Number of edges of the regular polygon.</td>
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Number of edges of the regular polygon.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>Coords</em> – A Coords where the points inside each sector of a n-sided
 regular polygon around the origin are reposition to fill
@@ -2423,7 +2423,7 @@ uses is to force a surface to be indented at some point.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>dir</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em>, </em><em>one of</em><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>)</em>) – The axis of the coordinates to be modified.</li>
+<li><strong>dir</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>, </em><em>one of</em><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>)</em>) – The axis of the coordinates to be modified.</li>
 <li><strong>a</strong> (<em>point</em><em> (</em><em>3</em><em>,</em><em>)</em>) – The point that sets the bump location and intensity.</li>
 <li><strong>func</strong> (<em>callable</em><em>, </em><em>optional</em>) – A function that returns the bump intensity in function
 of the distance from the bump point <cite>a</cite>. The distance is the
@@ -2433,19 +2433,18 @@ returns a float (the bump intensity). Its value should
 not be zero at the origin. The function may include constants,
 which can be specified as <cite>xb</cite>. If no function is specified,
 the default function will be used:
-<code class="docutils literal notranslate"><span class="pre">lambda</span> <span class="pre">x:</span> <span class="pre">where(x&lt;xb,1.-(x/3)**2,0)</span></code>
+<code class="docutils literal notranslate"><span class="pre">lambda</span> <span class="pre">x:</span> <span class="pre">np.where(x&lt;xb,1.-(x/3)**2,0)</span></code>
 This makes the bump quadratically die out over a distance <cite>xb</cite>.</li>
-<li><strong>dist</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> or </em><em>tuple of ints</em><em>, </em><em>optional</em>) – Specifies how the distance from points to the bump point <cite>a</cite> is
+<li><strong>dist</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> or </em><em>tuple of ints</em><em>, </em><em>optional</em>) – Specifies how the distance from points to the bump point <cite>a</cite> is
 measured. It can be a single axis number (0,1,2) or a tuple of
 two or three axis numbers. If a single axis, the bump
 will vary only in one direction and distance is measured
-along that direction and is signed. The bump will only vary
-in that direction.
+along that direction and is signed.
 If two or three axes, distance is the (always positive)
 euclidean distance over these directions and the bump will
 vary in these directions. Default value is the set of 3 axes
 minus the direction of modification <cite>dir</cite>.</li>
-<li><strong>xb</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a><em> or </em><em>list of floats</em>) – Constant(s) to be used in func. Often, this includes the
+<li><strong>xb</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em> or </em><em>list of floats</em>) – Constant(s) to be used in func. Often, this includes the
 distance over which the bump will extend. The default
 bump function will reach zero at this distance.</li>
 </ul>
@@ -2464,7 +2463,7 @@ pyFormex versions. The default value of <cite>dist</cite> makes it work like
 <p>See also examples BaumKuchen, Circle, Clip, Novation</p>
 <p class="rubric">Examples</p>
 <p>One-dimensional bump in a linear set of points.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">arange</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">))</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">X</span><span class="o">.</span><span class="n">bump1</span><span class="p">(</span><span class="mi">1</span><span class="p">,[</span><span class="mf">3.</span><span class="p">,</span><span class="mf">5.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],</span><span class="n">dist</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="go">Coords([[ 0.,  0.,  0.],</span>
 <span class="go">        [ 1.,  0.,  0.],</span>
@@ -2483,7 +2482,7 @@ pyFormex versions. The default value of <cite>dist</cite> makes it work like
 </div>
 <p>Create a grid a points in xz-plane, with a bump in direction y
 with a maximum 5 at x=1.5, z=0., extending over a distance 2.5.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">arange</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">replicate</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="nb">dir</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">replicate</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="nb">dir</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">X</span><span class="o">.</span><span class="n">bump</span><span class="p">(</span><span class="mi">1</span><span class="p">,[</span><span class="mf">1.5</span><span class="p">,</span><span class="mf">5.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],</span><span class="n">xb</span><span class="o">=</span><span class="mf">2.5</span><span class="p">)</span>
 <span class="go">Coords([[[ 0.  ,  3.75,  0.  ],</span>
 <span class="go">         [ 1.  ,  4.86,  0.  ],</span>
@@ -2519,15 +2518,15 @@ at the end of a structure.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>xf</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Length over which the local change occurs, measured along <code class="docutils literal notranslate"><span class="pre">dir[0]</span></code>.</li>
-<li><strong>f</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Maximum amplitude of the flare, in the direction <code class="docutils literal notranslate"><span class="pre">dir[1]</span></code>.</li>
+<li><strong>xf</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Length over which the local change occurs, measured along <code class="docutils literal notranslate"><span class="pre">dir[0]</span></code>.</li>
+<li><strong>f</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Maximum amplitude of the flare, in the direction <code class="docutils literal notranslate"><span class="pre">dir[1]</span></code>.</li>
 <li><strong>dir</strong> (<em>tuple of two ints</em><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>)</em>) – Two axis designations. The first axis defines the direction along
 which the flare decays. The second is the direction of the
 coordinate modification.</li>
 <li><strong>end</strong> (<em>0</em><em> or </em><em>1</em>) – With end=0, the flare exists at the end with the smallest
 coordinates in <code class="docutils literal notranslate"><span class="pre">dir[0]]</span></code> direction; with end=1, at the
 end with the highest coordinates.</li>
-<li><strong>exp</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Exponent setting the speed of decay of the flare. The default
+<li><strong>exp</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Exponent setting the speed of decay of the flare. The default
 makes the flare change linearly over the length <cite>f</cite>.</li>
 </ul>
 </td>
@@ -2539,7 +2538,7 @@ change of coordinates at one end of the point set.</p>
 </tbody>
 </table>
 <p class="rubric">Examples</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Coords</span><span class="p">(</span><span class="n">arange</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">flare</span><span class="p">(</span><span class="mf">3.</span><span class="p">,</span><span class="mf">1.6</span><span class="p">,(</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">),</span><span class="mi">0</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Coords</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">flare</span><span class="p">(</span><span class="mf">3.</span><span class="p">,</span><span class="mf">1.6</span><span class="p">,(</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">),</span><span class="mi">0</span><span class="p">)</span>
 <span class="go">Coords([[ 0.  ,  1.6 ,  0.  ],</span>
 <span class="go">        [ 1.  ,  1.07,  0.  ],</span>
 <span class="go">        [ 2.  ,  0.53,  0.  ],</span>
@@ -2602,7 +2601,7 @@ ScallopDome</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>dir</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> (</em><em>0</em><em>,</em><em>1</em><em> or </em><em>2</em><em>)</em>) – The coordinate axis to be modified.</li>
+<li><strong>dir</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> (</em><em>0</em><em>,</em><em>1</em><em> or </em><em>2</em><em>)</em>) – The coordinate axis to be modified.</li>
 <li><strong>func</strong> (<em>callable</em>) – <p>Function taking a single float argument (the coordinate <cite>x</cite>)
 and returning a float value: the new coordinate to replace the
 <cite>dir</cite> coordinate.</p>
@@ -2612,7 +2611,7 @@ numpy module.</p>
 <p>Often an inline lambda function is used, but a normally defined
 function will work as well.</p>
 </li>
-<li><strong>x</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em>(</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>)</em><em>, </em><em>optional</em>) – If provided, specifies the coordinate that is used as argument
+<li><strong>x</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>(</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>)</em><em>, </em><em>optional</em>) – If provided, specifies the coordinate that is used as argument
 in <cite>func</cite>. Default is to use the same as <cite>dir</cite>.</li>
 </ul>
 </td>
@@ -2635,7 +2634,7 @@ through the specified function.</p>
 <p class="rubric">Notes</p>
 <p>See also example SplineSurface</p>
 <p class="rubric">Examples</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Coords</span><span class="p">(</span><span class="n">arange</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">map1</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span><span class="mf">0.1</span><span class="o">*</span><span class="n">x</span><span class="p">,</span><span class="mi">0</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Coords</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">map1</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span><span class="mf">0.1</span><span class="o">*</span><span class="n">x</span><span class="p">,</span><span class="mi">0</span><span class="p">)</span>
 <span class="go">Coords([[ 0. ,  0. ,  0. ],</span>
 <span class="go">        [ 1. ,  0.1,  0. ],</span>
 <span class="go">        [ 2. ,  0.2,  0. ],</span>
@@ -2653,7 +2652,7 @@ through the specified function.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
-<li><strong>dir</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> (</em><em>0</em><em>, </em><em>1</em><em> or </em><em>2</em><em>)</em>) – The coordinate that will be replaced with <code class="docutils literal notranslate"><span class="pre">func(d)</span></code>, where <cite>d</cite>
+<li><strong>dir</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> (</em><em>0</em><em>, </em><em>1</em><em> or </em><em>2</em><em>)</em>) – The coordinate that will be replaced with <code class="docutils literal notranslate"><span class="pre">func(d)</span></code>, where <cite>d</cite>
 is calculated as the distance to <cite>point</cite>.</li>
 <li><strong>func</strong> (<em>callable</em>) – <p>Function taking one float argument (distance to <cite>point</cite>) and
 returning a float: the new value for the <cite>dist</cite> coordinate.
@@ -2665,7 +2664,7 @@ numpy module.</p>
 function will work as well.</p>
 </li>
 <li><strong>point</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – The point to where the distance is computed.</li>
-<li><strong>dist</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> or </em><em>tuple of ints</em><em> (</em><em>0</em><em>, </em><em>1</em><em>, </em><em>2</em><em>)</em>) – The coordinate directions that are used to compute the distance
+<li><strong>dist</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> or </em><em>tuple of ints</em><em> (</em><em>0</em><em>, </em><em>1</em><em>, </em><em>2</em><em>)</em>) – The coordinate directions that are used to compute the distance
 to <cite>point</cite>. The default is to use 3-D distances.</li>
 </ul>
 </td>
@@ -2677,7 +2676,7 @@ to <cite>point</cite>. The default is to use 3-D distances.</li>
 radius 1.5 and center at the corner of the grid.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">.simple</span> <span class="k">import</span> <span class="n">regularGrid</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">regularGrid</span><span class="p">([</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">],[</span><span class="mi">3</span><span class="p">,</span><span class="mi">3</span><span class="p">]))</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">X</span><span class="o">.</span><span class="n">mapd</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="k">lambda</span> <span class="n">d</span><span class="p">:</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">1.5</span><span class="o">**</span><span class="mi">2</span><span class="o">-</span><span class="n">d</span><span class="o">**</span><span class="mi">2</span><span class="p">),</span><span class="n">X</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">X</span><span class="o">.</span><span class="n">mapd</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="k">lambda</span> <span class="n">d</span><span class="p">:</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">1.5</span><span class="o">**</span><span class="mi">2</span><span class="o">-</span><span class="n">d</span><span class="o">**</span><span class="mi">2</span><span class="p">),</span><span class="n">X</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">])</span>
 <span class="go">Coords([[[ 0.  ,  0.  ,  1.5 ],</span>
 <span class="go">         [ 0.33,  0.  ,  1.46],</span>
 <span class="go">         [ 0.67,  0.  ,  1.34],</span>
@@ -2710,9 +2709,9 @@ radius 1.5 and center at the corner of the grid.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>i</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> (</em><em>0</em><em>,</em><em>1 2</em><em>) or </em><em>tuple of ints</em><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>)</em>) – One or more coordinate axes that should have replaced their
+<li><strong>i</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> (</em><em>0</em><em>,</em><em>1 2</em><em>) or </em><em>tuple of ints</em><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>)</em>) – One or more coordinate axes that should have replaced their
 coordinates by those along the axes <cite>j</cite>.</li>
-<li><strong>j</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> (</em><em>0</em><em>,</em><em>1 2</em><em>) or </em><em>tuple of ints</em><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>)</em>) – One or more axes whose coordinates should be copied along the
+<li><strong>j</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> (</em><em>0</em><em>,</em><em>1 2</em><em>) or </em><em>tuple of ints</em><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>)</em>) – One or more axes whose coordinates should be copied along the
 axes <cite>i</cite>. <cite>j</cite> should have the same type and length as <cite>i</cite>.</li>
 <li><strong>other</strong> (<em>Coords object</em><em>, </em><em>optional</em>) – If provided, this is the source Coords for the coordinates. It
 should have the same shape as self. The default is to take the
@@ -2753,8 +2752,8 @@ by those along axes <cite>j</cite>.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>i</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>)</em>) – First coordinate axis</li>
-<li><strong>j</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>)</em>) – Second coordinate axis</li>
+<li><strong>i</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>)</em>) – First coordinate axis</li>
+<li><strong>j</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>)</em>) – Second coordinate axis</li>
 </ul>
 </td>
 </tr>
@@ -2767,7 +2766,7 @@ by those along axes <cite>j</cite>.</p>
 <p class="first admonition-title">Warning</p>
 <p class="last">Coords.swapAxes merely changes the order of the elements
 along the last axis of the ndarray.
-This is quite different from <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.ndarray.swapaxes.html#numpy.ndarray.swapaxes" title="(in NumPy v1.16)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">numpy.ndarray.swapaxes()</span></code></a>,
+This is quite different from <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.ndarray.swapaxes.html#numpy.ndarray.swapaxes" title="(in NumPy v1.17)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">numpy.ndarray.swapaxes()</span></code></a>,
 which is inherited  by the Coords class. The latter method
 interchanges the array axes of the ndarray, and will not yield
 a valid Coords object if the interchange involves the last axis.</p>
@@ -2777,7 +2776,7 @@ a valid Coords object if the interchange involves the last axis.</p>
 <p>Swapping two coordinate axes has the same effect as mirroring
 against the bisector plane between the two axes.</p>
 <p class="rubric">Examples</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">arange</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">X</span>
 <span class="go">Coords([[ 0.,  1.,  2.],</span>
 <span class="go">       [ 3.,  4.,  5.]])</span>
@@ -2800,7 +2799,7 @@ against the bisector plane between the two axes.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Number of positions to roll the axes. With the default (1), the
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Number of positions to roll the axes. With the default (1), the
 old axes (0,1,2) become the new axes (2,0,1).</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>Coords</em> – A Coords where the coordinate axes of the points have been rolled
@@ -2864,7 +2863,7 @@ the same shape as self, or can be reshaped to the same shape.
 This will project each point on its individual plane.</p>
 <p>See also example BorderExtension</p>
 <p class="rubric">Examples</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">arange</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">X</span><span class="o">.</span><span class="n">projectOnPlane</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="n">P</span><span class="o">=</span><span class="p">[</span><span class="mf">2.5</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">])</span>
 <span class="go">Coords([[ 2.5,  1. ,  2. ],</span>
 <span class="go">        [ 2.5,  4. ,  5. ]])</span>
@@ -2885,7 +2884,7 @@ This will project each point on its individual plane.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>radius</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a><em>, </em><em>optional</em>) – The radius of the sphere, default 1.</li>
+<li><strong>radius</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em>, </em><em>optional</em>) – The radius of the sphere, default 1.</li>
 <li><strong>center</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,), optional) – The center of the sphere. This point should not be part
 the the Coords. The default is the origin of the global axes.</li>
 </ul>
@@ -2928,8 +2927,8 @@ No points of the <a class="reference internal" href="#coords.Coords" title="coor
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>radius</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a><em>, </em><em>optional</em>) – The radius of the sphere, default 1.</li>
-<li><strong>dir</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>)</em><em>, </em><em>optional</em>) – The global axis parallel to the cylinder’s axis.</li>
+<li><strong>radius</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em>, </em><em>optional</em>) – The radius of the sphere, default 1.</li>
+<li><strong>dir</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>)</em><em>, </em><em>optional</em>) – The global axis parallel to the cylinder’s axis.</li>
 <li><strong>center</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,), optional) – A point on the axis of the cylinder. Default is the origin of
 the global axes.</li>
 </ul>
@@ -2983,7 +2982,7 @@ points correspond with the projections.</li>
 <li>’e’: raise an exception (default).</li>
 </ul>
 </li>
-<li><strong>return_indices</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, also returns the indices of the points that have a
+<li><strong>return_indices</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, also returns the indices of the points that have a
 projection on the surface.</li>
 </ul>
 </td>
@@ -3053,16 +3052,16 @@ exceed <code class="docutils literal notranslate"><span class="pre">asize+rsize*
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
-<li><strong>rsize</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Relative size of the noise compared with the maximum size
+<li><strong>rsize</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Relative size of the noise compared with the maximum size
 of the input Coords.</li>
-<li><strong>asize</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Absolute size of the noise</li>
+<li><strong>asize</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Absolute size of the noise</li>
 </ul>
 </td>
 </tr>
 </tbody>
 </table>
 <p class="rubric">Examples</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">arange</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">((</span><span class="nb">abs</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">addNoise</span><span class="p">(</span><span class="mf">0.1</span><span class="p">)</span> <span class="o">-</span> <span class="n">X</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.1</span> <span class="o">*</span> <span class="n">X</span><span class="o">.</span><span class="n">sizes</span><span class="p">())</span><span class="o">.</span><span class="n">all</span><span class="p">())</span>
 <span class="go">True</span>
 </pre></div>
@@ -3078,10 +3077,10 @@ of the input Coords.</li>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Number of times to replicate the Coords.</li>
+<li><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Number of times to replicate the Coords.</li>
 <li><strong>dir</strong> (int (0,1,2) or float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – The translation vector. If an int, it specifies a global axis
 and the translation is in the direction of that axis.</li>
-<li><strong>step</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – If <code class="docutils literal notranslate"><span class="pre">dir</span></code> is an int, this is the length of the translation.
+<li><strong>step</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – If <code class="docutils literal notranslate"><span class="pre">dir</span></code> is an int, this is the length of the translation.
 Else, it is a multiplying factor applied to the translation
 vector.</li>
 </ul>
@@ -3129,12 +3128,12 @@ interpreted just like in the <a class="reference internal" href="#coords.Coords.
 axis 0. The number of objects in the list is <code class="docutils literal notranslate"><span class="pre">self.shape[0]</span></code>
 and each Coords has the shape <code class="docutils literal notranslate"><span class="pre">self.shape[1:]</span></code>.</td>
 </tr>
-<tr class="field-even field"><th class="field-name">Raises:</th><td class="field-body"><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.7)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a> – If <code class="docutils literal notranslate"><span class="pre">self.ndim</span> <span class="pre">&lt;</span> <span class="pre">2</span></code>.</td>
+<tr class="field-even field"><th class="field-name">Raises:</th><td class="field-body"><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.8)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a> – If <code class="docutils literal notranslate"><span class="pre">self.ndim</span> <span class="pre">&lt;</span> <span class="pre">2</span></code>.</td>
 </tr>
 </tbody>
 </table>
 <p class="rubric">Examples</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Coords</span><span class="p">(</span><span class="n">arange</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Coords</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
 <span class="go">[Coords([ 0.,  1.,  2.]), Coords([ 3.,  4.,  5.])]</span>
 </pre></div>
 </div>
@@ -3148,7 +3147,7 @@ and each Coords has the shape <code class="docutils literal notranslate"><span c
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>order</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>) or </em><em>tuple of ints</em><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>)</em>) – The order in which the coordinates have to be taken into
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>order</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>) or </em><em>tuple of ints</em><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>)</em>) – The order in which the coordinates have to be taken into
 account during the sorting operation.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>int array</em> – An index into the sequential point list <code class="docutils literal notranslate"><span class="pre">self.points()</span></code>
@@ -3181,12 +3180,12 @@ are determined from the specified parameters.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>ppb</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Average number of points per box. The box sizes and number
+<li><strong>ppb</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Average number of points per box. The box sizes and number
 of boxes will be determined to approximate this number.</li>
-<li><strong>shift</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a><em> (</em><em>0.0 .. 1.0</em><em>)</em>) – Relative shift value for the grid. Applying a shift of 0.5
+<li><strong>shift</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em> (</em><em>0.0 .. 1.0</em><em>)</em>) – Relative shift value for the grid. Applying a shift of 0.5
 will make the lowest coordinate values fall at the center
 of the outer boxes.</li>
-<li><strong>minsize</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Absolute minimal size of the boxes, in each coordinate direction.</li>
+<li><strong>minsize</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Absolute minimal size of the boxes, in each coordinate direction.</li>
 </ul>
 </td>
 </tr>
@@ -3238,14 +3237,14 @@ the maximum of <cite>atol</cite> and <cite>rtol * self.maxsize()</cite>.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>ppb</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em>, </em><em>optional</em>) – Average number of points per box. The box sizes and number
+<li><strong>ppb</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>, </em><em>optional</em>) – Average number of points per box. The box sizes and number
 of boxes will be determined to approximate this number.</li>
-<li><strong>shift</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a><em> (</em><em>0.0 .. 1.0</em><em>)</em><em>, </em><em>optional</em>) – Relative shift value for the box grid. Applying a shift of 0.5
+<li><strong>shift</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em> (</em><em>0.0 .. 1.0</em><em>)</em><em>, </em><em>optional</em>) – Relative shift value for the box grid. Applying a shift of 0.5
 will make the lowest coordinate values fall at the center
 of the outer boxes.</li>
-<li><strong>rtol</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a><em>, </em><em>optional</em>) – Relative tolerance used when considering two points for fusing.</li>
-<li><strong>atol</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a><em>, </em><em>optional</em>) – Absolute tolerance used when considering two points for fusing.</li>
-<li><strong>repeat</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, repeat the procedure with a second shift value.</li>
+<li><strong>rtol</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em>, </em><em>optional</em>) – Relative tolerance used when considering two points for fusing.</li>
+<li><strong>atol</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em>, </em><em>optional</em>) – Absolute tolerance used when considering two points for fusing.</li>
+<li><strong>repeat</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, repeat the procedure with a second shift value.</li>
 </ul>
 </td>
 </tr>
@@ -3302,7 +3301,7 @@ if available.</p>
 <span class="go"> [ 1.1 1.  0. ]]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">e</span><span class="p">)</span>
 <span class="go">[0 0 1]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">allclose</span><span class="p">(</span><span class="n">X</span><span class="p">,</span><span class="n">x</span><span class="p">[</span><span class="n">e</span><span class="p">],</span><span class="n">atol</span><span class="o">=</span><span class="mf">0.01</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">X</span><span class="p">,</span><span class="n">x</span><span class="p">[</span><span class="n">e</span><span class="p">],</span><span class="n">atol</span><span class="o">=</span><span class="mf">0.01</span><span class="p">)</span>
 <span class="go">True</span>
 </pre></div>
 </div>
@@ -3446,7 +3445,7 @@ but the first axis.</p>
 </tbody>
 </table>
 <p class="rubric">Notes</p>
-<p>This is comparable to <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.append.html#numpy.append" title="(in NumPy v1.16)"><code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.append()</span></code></a>, but the result
+<p>This is comparable to <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.append.html#numpy.append" title="(in NumPy v1.17)"><code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.append()</span></code></a>, but the result
 is a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> object, the default axis is the first one
 instead of the last, and it is a method rather than a function.</p>
 <div class="admonition seealso">
@@ -3483,7 +3482,7 @@ shape except for the length of the specified axis.</td>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>Coords</em> – A Coords with at least two dimensions, even when the list contains
 only a single Coords with a single point, or is empty.</td>
 </tr>
-<tr class="field-odd field"><th class="field-name">Raises:</th><td class="field-body"><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.7)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a> – If the shape of the Coords in the list do not match or if
+<tr class="field-odd field"><th class="field-name">Raises:</th><td class="field-body"><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.8)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a> – If the shape of the Coords in the list do not match or if
 concatenation along the last axis is attempted.</td>
 </tr>
 </tbody>
@@ -3492,7 +3491,7 @@ concatenation along the last axis is attempted.</td>
 <p>This is a class method. It is commonly invoked as
 <code class="docutils literal notranslate"><span class="pre">Coords.concatenate</span></code>, and if used as a method on a Coords object,
 that object will not be included in the list.</p>
-<p>It is like <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.concatenate.html#numpy.concatenate" title="(in NumPy v1.16)"><code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.concatenate()</span></code></a> (which it uses internally),
+<p>It is like <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.concatenate.html#numpy.concatenate" title="(in NumPy v1.17)"><code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.concatenate()</span></code></a> (which it uses internally),
 but makes sure to return <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> object, and sets the first
 axis as default instead of the last (which would not make sense).</p>
 <div class="admonition seealso">
@@ -3535,21 +3534,21 @@ axis as default instead of the last (which would not make sense).</p>
 <dt id="coords.Coords.fromstring">
 <em class="property">classmethod </em><code class="descname">fromstring</code><span class="sig-paren">(</span><em>s</em>, <em>sep=' '</em>, <em>ndim=3</em>, <em>count=-1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/coords.html#Coords.fromstring"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#coords.Coords.fromstring" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> object with data from a string.</p>
-<p>This uses <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.fromstring.html#numpy.fromstring" title="(in NumPy v1.16)"><code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.fromstring()</span></code></a> to read coordinates from a
+<p>This uses <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.fromstring.html#numpy.fromstring" title="(in NumPy v1.17)"><code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.fromstring()</span></code></a> to read coordinates from a
 string and creates a Coords object from them.</p>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>s</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – A string containing a single sequence of float numbers separated
+<li><strong>s</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – A string containing a single sequence of float numbers separated
 by whitespace and a possible separator string.</li>
-<li><strong>sep</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – The separator used between the coordinates. If not a space,
+<li><strong>sep</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – The separator used between the coordinates. If not a space,
 all extra whitespace is ignored.</li>
-<li><strong>ndim</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em>,</em>) – Number of coordinates per point. Should be 1, 2 or 3 (default).
+<li><strong>ndim</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>,</em>) – Number of coordinates per point. Should be 1, 2 or 3 (default).
 If 1, resp. 2, the coordinate string only holds x, resp. x,y
 values.</li>
-<li><strong>count</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em>, </em><em>optional</em>) – Total number of coordinates to read. This should be a multiple
+<li><strong>count</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>, </em><em>optional</em>) – Total number of coordinates to read. This should be a multiple
 of <cite>ndim</cite>. The default is to read all the coordinates in the
 string.</li>
 </ul>
@@ -3558,7 +3557,7 @@ string.</li>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first"><em>Coords</em> – A Coords object with the coordinates read from the string.</p>
 </td>
 </tr>
-<tr class="field-odd field"><th class="field-name">Raises:</th><td class="field-body"><p class="first last"><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.7)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a> – If count was provided and the string does not contain that exact
+<tr class="field-odd field"><th class="field-name">Raises:</th><td class="field-body"><p class="first last"><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.8)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a> – If count was provided and the string does not contain that exact
 number of coordinates.</p>
 </td>
 </tr>
@@ -3584,7 +3583,7 @@ be used.</p>
 <dt id="coords.Coords.fromfile">
 <em class="property">classmethod </em><code class="descname">fromfile</code><span class="sig-paren">(</span><em>fil</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/coords.html#Coords.fromfile"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#coords.Coords.fromfile" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> from file.</p>
-<p>This uses <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.fromfile.html#numpy.fromfile" title="(in NumPy v1.16)"><code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.fromfile()</span></code></a> to read coordinates from a file
+<p>This uses <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.fromfile.html#numpy.fromfile" title="(in NumPy v1.17)"><code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.fromfile()</span></code></a> to read coordinates from a file
 and create a Coords. Coordinates X, Y and Z for subsequent points
 are read from the file. The total number of coordinates on the file
 should be a multiple of 3.</p>
@@ -3593,15 +3592,15 @@ should be a multiple of 3.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>fil</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a><em> or </em><em>file</em>) – If str, it is a file name. An open file object can also be passed</li>
-<li><strong>**kargs</strong> – Arguments to be passed to <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.fromfile.html#numpy.fromfile" title="(in NumPy v1.16)"><code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.fromfile()</span></code></a>.</li>
+<li><strong>fil</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a><em> or </em><em>file</em>) – If str, it is a file name. An open file object can also be passed</li>
+<li><strong>**kargs</strong> – Arguments to be passed to <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.fromfile.html#numpy.fromfile" title="(in NumPy v1.17)"><code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.fromfile()</span></code></a>.</li>
 </ul>
 </td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first"><em>Coords</em> – A Coords formed by reading all coordinates from the specified file.</p>
 </td>
 </tr>
-<tr class="field-odd field"><th class="field-name">Raises:</th><td class="field-body"><p class="first last"><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.7)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a> – If the number of coordinates read is not a multiple of 3.</p>
+<tr class="field-odd field"><th class="field-name">Raises:</th><td class="field-body"><p class="first last"><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.8)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a> – If the number of coordinates read is not a multiple of 3.</p>
 </td>
 </tr>
 </tbody>
@@ -3679,10 +3678,10 @@ in <cite>div</cite>.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>dir</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>)</em><em>, </em><em>optional</em>) – If provided, it is one if the global axes and the 2D convex
+<li><strong>dir</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>)</em><em>, </em><em>optional</em>) – If provided, it is one if the global axes and the 2D convex
 hull in the specified viewing direction will be computed.
 The default is to compute the 3D convex hull.</li>
-<li><strong>return_mesh</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, returns the convex hull as a <a class="reference internal" href="mesh.html#mesh.Mesh" title="mesh.Mesh"><code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code></a> object
+<li><strong>return_mesh</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, returns the convex hull as a <a class="reference internal" href="mesh.html#mesh.Mesh" title="mesh.Mesh"><code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code></a> object
 instead of a <a class="reference internal" href="connectivity.html#connectivity.Connectivity" title="connectivity.Connectivity"><code class="xref py py-class docutils literal notranslate"><span class="pre">Connectivity</span></code></a>.</li>
 </ul>
 </td>
@@ -3734,8 +3733,8 @@ either one of 0,1,2 for a global axis, or a vector with
 is convenient for working with 2D-structures in the x-y plane.</li>
 <li><strong>around</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – If provided, it specifies a point on the rotation axis. If not,
 the rotation axis goes through the origin of the global axes.</li>
-<li><strong>angle_spec</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a><em>, </em><em>DEG</em><em> or </em><em>RAD</em><em>, </em><em>optional</em>) – Only used if <cite>angle</cite> is a float.
-The default (DEG) interpretes the angle in degrees. Use RAD to
+<li><strong>angle_spec</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em>, </em><em>at.DEG</em><em> or </em><em>RAD</em><em>, </em><em>optional</em>) – Only used if <cite>angle</cite> is a float.
+The default (at.DEG) interpretes the angle in degrees. Use RAD to
 specify the angle in radians.</li>
 </ul>
 </td>
@@ -3777,7 +3776,7 @@ specify the angle in radians.</li>
 <span class="go"> [ 1.    0.07 -0.25]</span>
 <span class="go"> [ 1.    0.93  0.25]</span>
 <span class="go"> [ 0.    0.93  0.25]]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="n">rotationMatrix</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">rotationMatrix</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="n">m</span><span class="p">))</span>
 <span class="go">[[ 0.    0.    0.  ]</span>
 <span class="go"> [ 1.    0.    0.  ]</span>
@@ -3792,7 +3791,7 @@ specify the angle in radians.</li>
 <code class="descname">trl</code><span class="sig-paren">(</span><em>dir</em>, <em>step=1.0</em>, <em>inplace=False</em><span class="sig-paren">)</span><a class="headerlink" href="#coords.Coords.trl" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a translated copy of the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> object.</p>
 <p>Translate the Coords in the direction <cite>dir</cite> over a distance
-<cite>step * length(dir)</cite>.</p>
+<cite>step * at.length(dir)</cite>.</p>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
 <col class="field-body" />
@@ -3804,7 +3803,7 @@ If an <a class="reference internal" href="../glossary.html#term-array-like"><spa
 If more than one, the array should be broadcastable to the Coords
 shape: this allows to translate different parts of the Coords over
 different vectors, all in one operation.</li>
-<li><strong>step</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – If <code class="docutils literal notranslate"><span class="pre">dir</span></code> is an int, this is the length of the translation.
+<li><strong>step</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – If <code class="docutils literal notranslate"><span class="pre">dir</span></code> is an int, this is the length of the translation.
 Else, it is a multiplying factor applied to <code class="docutils literal notranslate"><span class="pre">dir</span></code> prior to
 applying the translation.</li>
 </ul>
@@ -3838,7 +3837,7 @@ applying the translation.</li>
 <span class="go">[ 1. 2. 1.]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">translate</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span><span class="mf">0.5</span><span class="p">))</span>
 <span class="go">[ 1. 2. 1.]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">arange</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">x</span>
 <span class="go">Coords([[[ 0.,  0.,  0.],</span>
 <span class="go">        [ 1.,  0.,  0.]],</span>
@@ -3864,10 +3863,10 @@ applying the translation.</li>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Number of times to replicate the Coords.</li>
+<li><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Number of times to replicate the Coords.</li>
 <li><strong>dir</strong> (int (0,1,2) or float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – The translation vector. If an int, it specifies a global axis
 and the translation is in the direction of that axis.</li>
-<li><strong>step</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – If <code class="docutils literal notranslate"><span class="pre">dir</span></code> is an int, this is the length of the translation.
+<li><strong>step</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – If <code class="docutils literal notranslate"><span class="pre">dir</span></code> is an int, this is the length of the translation.
 Else, it is a multiplying factor applied to the translation
 vector.</li>
 </ul>
@@ -3916,10 +3915,15 @@ interpreted just like in the <a class="reference internal" href="#coords.Coords.
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>i</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>)</em>) – One of the global axes.</td>
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>i</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>)</em>) – One of the global axes.</td>
 </tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>tuple of ints</em> – Two ints (j,k) identifying the other global axes in such order
-that (i,j,k) is a right-handed coordinate system.</td>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><ul class="simple">
+<li><em>tuple of ints</em> – Two ints (j,k) identifying the other global axes in such order
+that (i,j,k) is a right-handed coordinate system.</li>
+<li><em>&gt;&gt;&gt; otherAxes(1)</em></li>
+<li><em>(2, 0)</em></li>
+</ul>
+</td>
 </tr>
 </tbody>
 </table>
@@ -3938,7 +3942,7 @@ in the list.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>objects</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#object" title="(in Python v3.7)"><em>object</em></a><em> or </em><em>list of objects</em>) – One or more (list or tuple) objects that have a method <a class="reference internal" href="#coords.bbox" title="coords.bbox"><code class="xref py py-meth docutils literal notranslate"><span class="pre">bbox()</span></code></a>
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>objects</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#object" title="(in Python v3.8)"><em>object</em></a><em> or </em><em>list of objects</em>) – One or more (list or tuple) objects that have a method <a class="reference internal" href="#coords.bbox" title="coords.bbox"><code class="xref py py-meth docutils literal notranslate"><span class="pre">bbox()</span></code></a>
 returning the object’s bounding box as a Coords with two points.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>Coords</em> – A Coords object with two points: the first contains the minimal
@@ -4081,8 +4085,8 @@ with a ‘0’ or ‘9’ to include the starting point (the origin) in the outp
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>s</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – A string with characters generating subsequent points.</li>
-<li><strong>aslist</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, the points are returned as lists of <strong>integer</strong>
+<li><strong>s</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – A string with characters generating subsequent points.</li>
+<li><strong>aslist</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, the points are returned as lists of <strong>integer</strong>
 coordinates instead of a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> object.</li>
 </ul>
 </td>
@@ -4124,9 +4128,9 @@ points by <code class="docutils literal notranslate"><span class="pre">nplex</sp
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>s</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – The string to pass to <a class="reference internal" href="#coords.pattern" title="coords.pattern"><code class="xref py py-func docutils literal notranslate"><span class="pre">pattern()</span></code></a> to produce the sequence
+<li><strong>s</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – The string to pass to <a class="reference internal" href="#coords.pattern" title="coords.pattern"><code class="xref py py-func docutils literal notranslate"><span class="pre">pattern()</span></code></a> to produce the sequence
 of points.</li>
-<li><strong>nplex</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – The number of subsequent points to group together to create
+<li><strong>nplex</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – The number of subsequent points to group together to create
 the structured Coords.</li>
 </ul>
 </td>
@@ -4134,7 +4138,7 @@ the structured Coords.</li>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first"><em>Coords</em> – A Coords with shape (-1,nplex,3).</p>
 </td>
 </tr>
-<tr class="field-odd field"><th class="field-name">Raises:</th><td class="field-body"><p class="first last"><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.7)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a> – If the number of points produced by the input string <cite>s</cite> is not
+<tr class="field-odd field"><th class="field-name">Raises:</th><td class="field-body"><p class="first last"><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.8)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a> – If the number of points produced by the input string <cite>s</cite> is not
 a multiple of <cite>nplex</cite>.</p>
 </td>
 </tr>
@@ -4165,7 +4169,7 @@ a multiple of <cite>nplex</cite>.</p>
 <li><strong>L</strong> (<em>list of Coords</em><em> or </em><em>Geometry objects</em>) – A list of objects that have an appropriate <code class="docutils literal notranslate"><span class="pre">align</span></code> method,
 like the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> and <a class="reference internal" href="geometry.html#geometry.Geometry" title="geometry.Geometry"><code class="xref py py-class docutils literal notranslate"><span class="pre">Geometry</span></code></a>
 (and its subclasses).</li>
-<li><strong>align</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – <p>A string of three characters, one for each coordinate direction,
+<li><strong>align</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – <p>A string of three characters, one for each coordinate direction,
 that define how the subsequent objects have to be aligned in each of
 the global axis directions:</p>
 <blockquote>
@@ -4231,7 +4235,7 @@ juxtaposing them.</li>
         <li class="right" >
           <a href="../refman.html" title="pyFormex reference manual"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -4239,7 +4243,7 @@ juxtaposing them.</li>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jun 26, 2019.
+      Last updated on Nov 12, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

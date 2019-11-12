@@ -1428,7 +1428,8 @@ class File(object):
         will be used, with gzip or bzip2 compression algorithms respectively.
     mode: str
         File open mode: 'r' for read, 'w' for write or 'a' for
-        append mode. See also the documentation for Python's open function.
+        append mode. See also the Python documentation for the
+        :func:`.open` builtin function.
         For compressed files, append mode is not yet available.
     compr: 'gz' | 'bz2'
         The compression algorithm to be used: gzip or bzip2.
@@ -1442,9 +1443,10 @@ class File(object):
         If True (default), the temporary files needed to
         do the (de)compression are deleted when the File instance is closed.
 
-    The File class can also be used outside a `with` statement. In that case
+
+    The File class can also be used outside a ``with`` statement. In that case
     the user has to open and close the File himself. The following are more
-    or less equivalent with the above examples (the `with` statement is
+    or less equivalent with the above examples (the ``with`` statement is
     better at handling exceptions)::
 
       fil = File('filename.ext','w')

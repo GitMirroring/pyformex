@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>opengl.decors &#8212; pyFormex 1.2.0-r1 documentation</title>
+    <title>opengl.decors &#8212; pyFormex 1.1.99-r1 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -138,10 +138,25 @@
 
 
 <div class="viewcode-block" id="BboxActor"><a class="viewcode-back" href="../../ref/opengl.decors.html#opengl.decors.BboxActor">[docs]</a><span class="k">class</span> <span class="nc">BboxActor</span><span class="p">(</span><span class="n">Actor</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Draws a bounding bbox.</span>
+    <span class="sd">&quot;&quot;&quot;Create a bounding box actor.</span>
 
 <span class="sd">    A bounding box is a hexaeder in global axes. The hexaeder is</span>
 <span class="sd">    drawn in wireframe mode with default color black.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    bbox: :term:`coords_like`</span>
+<span class="sd">        A Coords with two points: the minimal and maximal coordinates</span>
+<span class="sd">        of the bounding box to be drawn.</span>
+<span class="sd">    **kargs: keyword parameters</span>
+<span class="sd">        Keyword parameters like in the :func:`draw` funnction.</span>
+<span class="sd">        The `mode`, `lighting`, `opak` parameters are fixed and can not be</span>
+<span class="sd">        used.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    :class:`Actor`</span>
+<span class="sd">        An Actor representing a bounding box.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bbox</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="n">F</span> <span class="o">=</span> <span class="n">simple</span><span class="o">.</span><span class="n">cuboid</span><span class="p">(</span><span class="o">*</span><span class="n">bbox</span><span class="p">)</span>
@@ -421,7 +436,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -429,7 +444,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jul 03, 2019.
+      Last updated on Nov 12, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

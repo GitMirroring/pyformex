@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>geometry &#8212; pyFormex 1.2.0-r1 documentation</title>
+    <title>geometry &#8212; pyFormex 1.1.99-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -124,19 +124,16 @@
 <span class="sd">possibilities of coordinate transformations offered by the</span>
 <span class="sd">Coords class to the derived classes.</span>
 <span class="sd">&quot;&quot;&quot;</span>
+<span class="kn">from</span> <span class="nn">collections</span> <span class="k">import</span> <span class="n">OrderedDict</span>
+<span class="kn">from</span> <span class="nn">abc</span> <span class="k">import</span> <span class="n">ABC</span><span class="p">,</span> <span class="n">abstractmethod</span>
 
 <span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 
-<span class="kn">import</span> <span class="nn">pyformex</span> <span class="k">as</span> <span class="nn">pf</span>
-
-<span class="kn">from</span> <span class="nn">abc</span> <span class="k">import</span> <span class="n">ABC</span><span class="p">,</span> <span class="n">ABCMeta</span><span class="p">,</span> <span class="n">abstractmethod</span>
-
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
-<span class="kn">from</span> <span class="nn">pyformex.coords</span> <span class="k">import</span> <span class="n">Coords</span><span class="p">,</span> <span class="n">Int</span>
-<span class="kn">from</span> <span class="nn">pyformex.attributes</span> <span class="k">import</span> <span class="n">Attributes</span>
-<span class="kn">from</span> <span class="nn">collections</span> <span class="k">import</span> <span class="n">OrderedDict</span>
-<span class="kn">from</span> <span class="nn">pyformex.olist</span> <span class="k">import</span> <span class="n">List</span>
 <span class="kn">import</span> <span class="nn">pyformex.arraytools</span> <span class="k">as</span> <span class="nn">at</span>
+<span class="kn">from</span> <span class="nn">pyformex.coords</span> <span class="k">import</span> <span class="n">Coords</span>
+<span class="kn">from</span> <span class="nn">pyformex.attributes</span> <span class="k">import</span> <span class="n">Attributes</span>
+<span class="kn">from</span> <span class="nn">pyformex.olist</span> <span class="k">import</span> <span class="n">List</span>
 
 
 <div class="viewcode-block" id="Geometry"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry">[docs]</a><span class="k">class</span> <span class="nc">Geometry</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
@@ -294,7 +291,7 @@
 <span class="sd">        exists when at least one Field has been defined. See :meth:`addField`.</span>
 
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="c1">#_attributes_ = [ &#39;xyz&#39;, &#39;x&#39;, &#39;y&#39;, &#39;z&#39;, &#39;xy&#39;, &#39;xz&#39;, &#39;yz&#39; ]</span>
+    <span class="c1"># _attributes_ = [ &#39;xyz&#39;, &#39;x&#39;, &#39;y&#39;, &#39;z&#39;, &#39;xy&#39;, &#39;xz&#39;, &#39;yz&#39; ]</span>
 
 
     <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -354,11 +351,12 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">funcname</span> <span class="o">=</span> <span class="n">func</span><span class="o">.</span><span class="vm">__name__</span>
         <span class="nb">print</span><span class="p">(</span><span class="n">func</span><span class="o">.</span><span class="vm">__code__</span><span class="o">.</span><span class="n">co_firstlineno</span><span class="p">)</span>
+
         <span class="nd">@property</span>
         <span class="k">def</span> <span class="nf">newf</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
             <span class="sd">&quot;&quot;&quot;Call the Coords %s method on the coords attribute&quot;&quot;&quot;</span>
             <span class="k">return</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span> <span class="n">funcname</span><span class="p">)</span>
-        <span class="c1">#newf.__name__ = func.__name__</span>
+        <span class="c1"># newf.__name__ = func.__name__</span>
         <span class="n">newf</span><span class="o">.</span><span class="n">fget</span><span class="o">.</span><span class="vm">__doc__</span> <span class="o">=</span><span class="s2">&quot;&quot;&quot;NEWDOC&quot;&quot;&quot;</span>
         <span class="nb">print</span><span class="p">(</span><span class="n">newf</span><span class="o">.</span><span class="n">fget</span><span class="o">.</span><span class="vm">__code__</span><span class="o">.</span><span class="n">co_firstlineno</span><span class="p">)</span>  <span class="c1"># = func.__code__.co_firstlineno</span>
         <span class="k">return</span> <span class="n">newf</span>
@@ -375,21 +373,27 @@
     <span class="nd">@xyz</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span> <span class="nf">xyz</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">xyz</span> <span class="o">=</span> <span class="n">value</span>
+
     <span class="nd">@x</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span> <span class="nf">x</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="n">value</span>
+
     <span class="nd">@y</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span> <span class="nf">y</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">y</span> <span class="o">=</span> <span class="n">value</span>
+
     <span class="nd">@z</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span> <span class="nf">z</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">z</span> <span class="o">=</span> <span class="n">value</span>
+
     <span class="nd">@xy</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span> <span class="nf">xy</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">xy</span> <span class="o">=</span> <span class="n">value</span>
+
     <span class="nd">@yz</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span> <span class="nf">yz</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">yz</span> <span class="o">=</span> <span class="n">value</span>
+
     <span class="nd">@xz</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span> <span class="nf">xz</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">xz</span> <span class="o">=</span> <span class="n">value</span>
@@ -451,67 +455,84 @@
 <span class="sd">        This is a decorator function.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">coords_func</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">Coords</span><span class="p">,</span> <span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
+
         <span class="k">def</span> <span class="nf">newf</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
-            <span class="sd">&quot;&quot;&quot;Call the Coords %s method on the coords attribute&quot;&quot;&quot;</span>
             <span class="k">return</span> <span class="n">coords_func</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
         <span class="n">newf</span><span class="o">.</span><span class="vm">__name__</span> <span class="o">=</span> <span class="n">func</span><span class="o">.</span><span class="vm">__name__</span>
-        <span class="n">newf</span><span class="o">.</span><span class="vm">__doc__</span> <span class="o">=</span><span class="s2">&quot;&quot;&quot;Call :meth:`~coords.Coords.</span><span class="si">%s</span><span class="s2">` method on the ``coords`` attribute of the Geometry object.</span>
-
-<span class="s2">        See :meth:`coords.Coords.</span><span class="si">%s</span><span class="s2">` for details.</span>
-<span class="s2">&quot;&quot;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
+        <span class="n">newf</span><span class="o">.</span><span class="vm">__doc__</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">f</span><span class="s2">&quot;Call Coords.</span><span class="si">{func.__name__}</span><span class="s2"> method &quot;</span>
+            <span class="s2">&quot;on the Geometry object&#39;s coords.</span><span class="se">\n\n</span><span class="s2">&quot;</span>
+            <span class="n">f</span><span class="s2">&quot;See :meth:`coords.Coords.</span><span class="si">{func.__name__}</span><span class="s2">` for details.&quot;</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">newf</span>
 
 <div class="viewcode-block" id="Geometry.points"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.points">[docs]</a>    <span class="nd">@_coords_method</span>
     <span class="k">def</span> <span class="nf">points</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.bbox"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.bbox">[docs]</a>    <span class="nd">@_coords_method</span>
     <span class="k">def</span> <span class="nf">bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.center"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.center">[docs]</a>    <span class="nd">@_coords_method</span>
     <span class="k">def</span> <span class="nf">center</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.bboxPoint"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.bboxPoint">[docs]</a>    <span class="nd">@_coords_method</span>
     <span class="k">def</span> <span class="nf">bboxPoint</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.centroid"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.centroid">[docs]</a>    <span class="nd">@_coords_method</span>
     <span class="k">def</span> <span class="nf">centroid</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.sizes"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.sizes">[docs]</a>    <span class="nd">@_coords_method</span>
     <span class="k">def</span> <span class="nf">sizes</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.dsize"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.dsize">[docs]</a>    <span class="nd">@_coords_method</span>
     <span class="k">def</span> <span class="nf">dsize</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.bsphere"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.bsphere">[docs]</a>    <span class="nd">@_coords_method</span>
     <span class="k">def</span> <span class="nf">bsphere</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.bboxes"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.bboxes">[docs]</a>    <span class="nd">@_coords_method</span>
     <span class="k">def</span> <span class="nf">bboxes</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.inertia"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.inertia">[docs]</a>    <span class="nd">@_coords_method</span>
     <span class="k">def</span> <span class="nf">inertia</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.principalCS"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.principalCS">[docs]</a>    <span class="nd">@_coords_method</span>
     <span class="k">def</span> <span class="nf">principalCS</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.principalSizes"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.principalSizes">[docs]</a>    <span class="nd">@_coords_method</span>
     <span class="k">def</span> <span class="nf">principalSizes</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.distanceFromPlane"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.distanceFromPlane">[docs]</a>    <span class="nd">@_coords_method</span>
     <span class="k">def</span> <span class="nf">distanceFromPlane</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.distanceFromLine"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.distanceFromLine">[docs]</a>    <span class="nd">@_coords_method</span>
     <span class="k">def</span> <span class="nf">distanceFromLine</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.distanceFromPoint"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.distanceFromPoint">[docs]</a>    <span class="nd">@_coords_method</span>
     <span class="k">def</span> <span class="nf">distanceFromPoint</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.directionalSize"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.directionalSize">[docs]</a>    <span class="nd">@_coords_method</span>
     <span class="k">def</span> <span class="nf">directionalSize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.directionalWidth"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.directionalWidth">[docs]</a>    <span class="nd">@_coords_method</span>
     <span class="k">def</span> <span class="nf">directionalWidth</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.directionalExtremes"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.directionalExtremes">[docs]</a>    <span class="nd">@_coords_method</span>
     <span class="k">def</span> <span class="nf">directionalExtremes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="k">pass</span></div>
@@ -555,11 +576,13 @@
 <span class="sd">            The array flags the elements that are inside the given</span>
 <span class="sd">            bounding box.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">test</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">test</span><span class="p">(</span><span class="n">nodes</span><span class="o">=</span><span class="n">nodes</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="n">i</span><span class="p">,</span> <span class="nb">min</span><span class="o">=</span><span class="n">bb</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="n">i</span><span class="p">],</span> <span class="nb">max</span><span class="o">=</span><span class="n">bb</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="n">i</span><span class="p">],</span> <span class="n">atol</span><span class="o">=</span><span class="n">atol</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">dirs</span><span class="p">]</span>
+        <span class="n">test</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">test</span><span class="p">(</span><span class="n">nodes</span><span class="o">=</span><span class="n">nodes</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="n">i</span><span class="p">,</span> <span class="nb">min</span><span class="o">=</span><span class="n">bb</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="n">i</span><span class="p">],</span> <span class="nb">max</span><span class="o">=</span><span class="n">bb</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="n">i</span><span class="p">],</span>
+                          <span class="n">atol</span><span class="o">=</span><span class="n">atol</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">dirs</span><span class="p">]</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">test</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span></div>
 
 
     <span class="c1">########### Coords transformations #################</span>
+
 
     <span class="k">def</span> <span class="nf">_coords_transform</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Perform a transformation on the .coords attribute of the object.</span>
@@ -567,14 +590,14 @@
 <span class="sd">        This is a decorator function.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">coords_func</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">Coords</span><span class="p">,</span> <span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
+
         <span class="k">def</span> <span class="nf">newf</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
-            <span class="sd">&quot;&quot;&quot;Apply a transformation to the coords attribute&quot;&quot;&quot;</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_set_coords</span><span class="p">(</span><span class="n">coords_func</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">))</span>
         <span class="n">newf</span><span class="o">.</span><span class="vm">__name__</span> <span class="o">=</span> <span class="n">func</span><span class="o">.</span><span class="vm">__name__</span>
-        <span class="n">newf</span><span class="o">.</span><span class="vm">__doc__</span> <span class="o">=</span><span class="s2">&quot;&quot;&quot;Apply the :class:`~coords.Coords.</span><span class="si">%s</span><span class="s2">` transformation to the Geometry object.</span>
-
-<span class="s2">        See :meth:`coords.Coords.</span><span class="si">%s</span><span class="s2">` for details.</span>
-<span class="s2">&quot;&quot;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
+        <span class="n">newf</span><span class="o">.</span><span class="vm">__doc__</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">f</span><span class="s2">&quot;Apply the :class:`~coords.Coords.</span><span class="si">{func.__name__}</span><span class="s2">` transformation &quot;</span>
+            <span class="s2">&quot;to the Geometry object.</span><span class="se">\n\n</span><span class="s2">&quot;</span>
+            <span class="n">f</span><span class="s2">&quot;See :meth:`coords.Coords.</span><span class="si">{func.__name__}</span><span class="s2">` for details.&quot;</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">newf</span>
 
 <div class="viewcode-block" id="Geometry.scale"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.scale">[docs]</a>    <span class="nd">@_coords_transform</span>
@@ -600,96 +623,127 @@
 <div class="viewcode-block" id="Geometry.adjust"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.adjust">[docs]</a>    <span class="nd">@_coords_transform</span>
     <span class="k">def</span> <span class="nf">adjust</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.translate"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.translate">[docs]</a>    <span class="nd">@_coords_transform</span>
     <span class="k">def</span> <span class="nf">translate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.centered"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.centered">[docs]</a>    <span class="nd">@_coords_transform</span>
     <span class="k">def</span> <span class="nf">centered</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.align"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.align">[docs]</a>    <span class="nd">@_coords_transform</span>
     <span class="k">def</span> <span class="nf">align</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.rotate"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.rotate">[docs]</a>    <span class="nd">@_coords_transform</span>
     <span class="k">def</span> <span class="nf">rotate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.shear"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.shear">[docs]</a>    <span class="nd">@_coords_transform</span>
     <span class="k">def</span> <span class="nf">shear</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.reflect"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.reflect">[docs]</a>    <span class="nd">@_coords_transform</span>
     <span class="k">def</span> <span class="nf">reflect</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.affine"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.affine">[docs]</a>    <span class="nd">@_coords_transform</span>
     <span class="k">def</span> <span class="nf">affine</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.toCS"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.toCS">[docs]</a>    <span class="nd">@_coords_transform</span>
     <span class="k">def</span> <span class="nf">toCS</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.fromCS"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.fromCS">[docs]</a>    <span class="nd">@_coords_transform</span>
     <span class="k">def</span> <span class="nf">fromCS</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.transformCS"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.transformCS">[docs]</a>    <span class="nd">@_coords_transform</span>
     <span class="k">def</span> <span class="nf">transformCS</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.position"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.position">[docs]</a>    <span class="nd">@_coords_transform</span>
     <span class="k">def</span> <span class="nf">position</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.cylindrical"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.cylindrical">[docs]</a>    <span class="nd">@_coords_transform</span>
     <span class="k">def</span> <span class="nf">cylindrical</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.hyperCylindrical"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.hyperCylindrical">[docs]</a>    <span class="nd">@_coords_transform</span>
     <span class="k">def</span> <span class="nf">hyperCylindrical</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.toCylindrical"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.toCylindrical">[docs]</a>    <span class="nd">@_coords_transform</span>
     <span class="k">def</span> <span class="nf">toCylindrical</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.spherical"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.spherical">[docs]</a>    <span class="nd">@_coords_transform</span>
     <span class="k">def</span> <span class="nf">spherical</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.superSpherical"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.superSpherical">[docs]</a>    <span class="nd">@_coords_transform</span>
     <span class="k">def</span> <span class="nf">superSpherical</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.toSpherical"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.toSpherical">[docs]</a>    <span class="nd">@_coords_transform</span>
     <span class="k">def</span> <span class="nf">toSpherical</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.circulize"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.circulize">[docs]</a>    <span class="nd">@_coords_transform</span>
     <span class="k">def</span> <span class="nf">circulize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.bump"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.bump">[docs]</a>    <span class="nd">@_coords_transform</span>
     <span class="k">def</span> <span class="nf">bump</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.flare"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.flare">[docs]</a>    <span class="nd">@_coords_transform</span>
     <span class="k">def</span> <span class="nf">flare</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.map"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.map">[docs]</a>    <span class="nd">@_coords_transform</span>
     <span class="k">def</span> <span class="nf">map</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.map1"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.map1">[docs]</a>    <span class="nd">@_coords_transform</span>
     <span class="k">def</span> <span class="nf">map1</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.mapd"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.mapd">[docs]</a>    <span class="nd">@_coords_transform</span>
     <span class="k">def</span> <span class="nf">mapd</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.copyAxes"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.copyAxes">[docs]</a>    <span class="nd">@_coords_transform</span>
     <span class="k">def</span> <span class="nf">copyAxes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.swapAxes"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.swapAxes">[docs]</a>    <span class="nd">@_coords_transform</span>
     <span class="k">def</span> <span class="nf">swapAxes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.rollAxes"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.rollAxes">[docs]</a>    <span class="nd">@_coords_transform</span>
     <span class="k">def</span> <span class="nf">rollAxes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.projectOnPlane"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.projectOnPlane">[docs]</a>    <span class="nd">@_coords_transform</span>
     <span class="k">def</span> <span class="nf">projectOnPlane</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.projectOnSphere"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.projectOnSphere">[docs]</a>    <span class="nd">@_coords_transform</span>
     <span class="k">def</span> <span class="nf">projectOnSphere</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.projectOnCylinder"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.projectOnCylinder">[docs]</a>    <span class="nd">@_coords_transform</span>
     <span class="k">def</span> <span class="nf">projectOnCylinder</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.isopar"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.isopar">[docs]</a>    <span class="nd">@_coords_transform</span>
     <span class="k">def</span> <span class="nf">isopar</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="k">pass</span></div>
+
 <div class="viewcode-block" id="Geometry.addNoise"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.addNoise">[docs]</a>    <span class="nd">@_coords_transform</span>
     <span class="k">def</span> <span class="nf">addNoise</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="k">pass</span></div>
@@ -703,6 +757,7 @@
     <span class="c1">#  Operations on property numbers</span>
     <span class="c1">#</span>
     <span class="c1">##########################################################################</span>
+
 
 <div class="viewcode-block" id="Geometry.setProp"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.setProp">[docs]</a>    <span class="k">def</span> <span class="nf">setProp</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">prop</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Create or destroy the property array for the Geometry.</span>
@@ -864,6 +919,7 @@
     <span class="c1">#</span>
     <span class="c1">##########################################################################</span>
 
+
 <div class="viewcode-block" id="Geometry.copy"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.copy">[docs]</a>    <span class="k">def</span> <span class="nf">copy</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return a deep copy of the Geometry  object.</span>
 
@@ -886,7 +942,7 @@
 
 
     <span class="nd">@abstractmethod</span>
-    <span class="k">def</span> <span class="nf">_select</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sel</span><span class="p">,</span> <span class="n">compact</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">_select</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">selected</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Low level selection</span>
 
 <span class="sd">        This is an abstract method and has to be reimplemented by the</span>
@@ -895,8 +951,7 @@
         <span class="k">pass</span>
 
 
-<div class="viewcode-block" id="Geometry.select"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.select">[docs]</a>    <span class="nd">@utils</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;warn_select_changed&quot;</span><span class="p">)</span>
-    <span class="k">def</span> <span class="nf">select</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sel</span><span class="p">,</span> <span class="n">compact</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="Geometry.select"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.select">[docs]</a>    <span class="k">def</span> <span class="nf">select</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sel</span><span class="p">,</span> <span class="n">compact</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Select some element(s) from a Geometry.</span>
 
 <span class="sd">        Parameters</span>
@@ -929,11 +984,11 @@
 <span class="sd">        clip: Like select, but with compact=True as default.</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">utils</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">&quot;warn_select_changed&quot;</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_select</span><span class="p">(</span><span class="n">sel</span><span class="p">,</span> <span class="n">compact</span><span class="o">=</span><span class="n">compact</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="Geometry.cselect"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.cselect">[docs]</a>    <span class="nd">@utils</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;warn_select_changed&quot;</span><span class="p">)</span>
-    <span class="k">def</span> <span class="nf">cselect</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sel</span><span class="p">,</span> <span class="n">compact</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="Geometry.cselect"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.cselect">[docs]</a>    <span class="k">def</span> <span class="nf">cselect</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sel</span><span class="p">,</span> <span class="n">compact</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the Geometry with the selected elements removed.</span>
 
 <span class="sd">        Parameters</span>
@@ -966,11 +1021,11 @@
 <span class="sd">        cclip: Like cselect, but with compact=True as default.</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">utils</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">&quot;warn_select_changed&quot;</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_select</span><span class="p">(</span><span class="n">at</span><span class="o">.</span><span class="n">complement</span><span class="p">(</span><span class="n">sel</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">nelems</span><span class="p">()),</span> <span class="n">compact</span><span class="o">=</span><span class="n">compact</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="Geometry.clip"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.clip">[docs]</a>    <span class="nd">@utils</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;warn_clip_changed&quot;</span><span class="p">)</span>
-    <span class="k">def</span> <span class="nf">clip</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sel</span><span class="p">):</span>
+<div class="viewcode-block" id="Geometry.clip"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.clip">[docs]</a>    <span class="k">def</span> <span class="nf">clip</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sel</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return a Geometry only containing the selected elements.</span>
 
 <span class="sd">        This is equivalent with :meth:`select` but having ``compact=True``</span>
@@ -982,11 +1037,11 @@
 <span class="sd">        cclip: The complement of clip, returning all but the selected elements.</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">utils</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">&quot;warn_clip_changed&quot;</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">sel</span><span class="p">,</span> <span class="n">compact</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="Geometry.cclip"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.cclip">[docs]</a>    <span class="nd">@utils</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;warn_clip_changed&quot;</span><span class="p">)</span>
-    <span class="k">def</span> <span class="nf">cclip</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sel</span><span class="p">):</span>
+<div class="viewcode-block" id="Geometry.cclip"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.cclip">[docs]</a>    <span class="k">def</span> <span class="nf">cclip</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sel</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return a Geometry with the selected elements removed.</span>
 
 <span class="sd">        This is equivalent with :meth:`select` but having ``compact=True``</span>
@@ -997,6 +1052,7 @@
 <span class="sd">        cselect: Return a Geometry with only the selected elements.</span>
 <span class="sd">        clip: The complement of cclip, returning only the selected elements.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">utils</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">&quot;warn_clip_changed&quot;</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">cselect</span><span class="p">(</span><span class="n">sel</span><span class="p">,</span> <span class="n">compact</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
 
 
@@ -1099,6 +1155,7 @@
     <span class="c1">#</span>
     <span class="c1">##########################################################################</span>
 
+
     <span class="nd">@property</span>
     <span class="k">def</span> <span class="nf">fields</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the Fields dict of the Geometry.</span>
@@ -1152,7 +1209,8 @@
         <span class="kn">from</span> <span class="nn">pyformex.field</span> <span class="k">import</span> <span class="n">Field</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;fieldtypes&#39;</span><span class="p">)</span> <span class="ow">or</span> <span class="n">fldtype</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">fieldtypes</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Can not add field of type &#39;</span><span class="si">%s</span><span class="s2">&#39; to a </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">fldtype</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="p">))</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Can not add field of type &#39;</span><span class="si">{fldtype}</span><span class="s2">&#39; &quot;</span>
+                             <span class="n">f</span><span class="s2">&quot;to a </span><span class="si">{self.__class__.__name__}</span><span class="s2">&quot;</span><span class="p">)</span>
 
         <span class="n">fld</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">fldtype</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">fldname</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_add_field</span><span class="p">(</span><span class="n">fld</span><span class="p">)</span></div>
@@ -1241,8 +1299,8 @@
 
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span>
-            <span class="s2">&quot;Field &#39;</span><span class="si">%s</span><span class="s2">&#39;, fldtype &#39;</span><span class="si">%s</span><span class="s2">&#39;, dtype </span><span class="si">%s</span><span class="s2">, shape </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> \
-            <span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">fldname</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">fldtype</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">dtype</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> \
+            <span class="n">f</span><span class="s2">&quot;Field &#39;</span><span class="si">{f.fldname}</span><span class="s2">&#39;, fldtype &#39;</span><span class="si">{f.fldtype}</span><span class="s2">&#39;, &quot;</span>
+            <span class="n">f</span><span class="s2">&quot;dtype </span><span class="si">{f.data.dtype}</span><span class="s2">, shape </span><span class="si">{f.data.shape}</span><span class="s2">&quot;</span>
             <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">fields</span><span class="o">.</span><span class="n">values</span><span class="p">()])</span></div>
 
 
@@ -1251,6 +1309,7 @@
     <span class="c1">#  Export/import to/from PGF files</span>
     <span class="c1">#</span>
     <span class="c1">##########################################################################</span>
+
 
 <div class="viewcode-block" id="Geometry.write"><a class="viewcode-back" href="../ref/geometry.html#geometry.Geometry.write">[docs]</a>    <span class="k">def</span> <span class="nf">write</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">filename</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;w&#39;</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Write a Geometry to a PGF file.</span>
@@ -1306,7 +1365,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -1314,7 +1373,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jul 03, 2019.
+      Last updated on Nov 12, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

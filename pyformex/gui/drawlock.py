@@ -120,7 +120,7 @@ class Repeater(object):
 
     - `func`: if callable, this function will be called repeatedly why
       the Repeater class is active. The function will be passed all
-      the extra parameters *args and **kargs. If the function returns
+      the extra parameters `*args` and `**kargs`. If the function returns
       a value that does not evaluate to False, execution is halted.
     - `duration`: max duration for the repeated execution. If < 0, repeats
       indefinitely.

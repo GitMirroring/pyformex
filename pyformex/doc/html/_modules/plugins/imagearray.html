@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>plugins.imagearray &#8212; pyFormex 1.2.0-r1 documentation</title>
+    <title>plugins.imagearray &#8212; pyFormex 1.1.99-r1 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -134,12 +134,11 @@
 <span class="kn">import</span> <span class="nn">pyformex</span> <span class="k">as</span> <span class="nn">pf</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">arraytools</span> <span class="k">as</span> <span class="n">at</span>
-<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">gui</span>
 <span class="kn">from</span> <span class="nn">pyformex.gui</span> <span class="k">import</span> <span class="n">QtGui</span><span class="p">,</span> <span class="n">QImage</span>
 
 <span class="n">QColor</span> <span class="o">=</span> <span class="n">QtGui</span><span class="o">.</span><span class="n">QColor</span>
 
-<span class="k">if</span> <span class="n">gui</span><span class="o">.</span><span class="n">bindings</span> <span class="o">==</span> <span class="s1">&#39;pyside2&#39;</span><span class="p">:</span>
+<span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">gui</span><span class="o">.</span><span class="n">bindings</span> <span class="o">==</span> <span class="s1">&#39;pyside2&#39;</span><span class="p">:</span>
     <span class="n">QImage</span><span class="o">.</span><span class="n">numBytes</span> <span class="o">=</span> <span class="n">QImage</span><span class="o">.</span><span class="n">byteCount</span>
 
 <span class="c1">####################################################################</span>
@@ -168,6 +167,12 @@
 <span class="sd">        when using images as fonts in :class:`FontTexture`, because the</span>
 <span class="sd">        FontTexture engine itself takes account of the top-down image</span>
 <span class="sd">        storage.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; im = image2array(pf.cfg[&#39;datadir&#39;] / &#39;butterfly.png&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; im.shape</span>
+<span class="sd">    (419, 420, 3)</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">im</span> <span class="o">=</span> <span class="n">PIL</span><span class="o">.</span><span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">mode</span> <span class="ow">and</span> <span class="n">im</span><span class="o">.</span><span class="n">mode</span> <span class="o">!=</span> <span class="n">mode</span><span class="p">:</span>
@@ -204,7 +209,6 @@
     <span class="k">except</span> <span class="ne">SystemError</span><span class="p">:</span>
         <span class="n">data</span> <span class="o">=</span> <span class="n">im</span><span class="o">.</span><span class="n">tostring</span><span class="p">(</span><span class="s2">&quot;raw&quot;</span><span class="p">,</span> <span class="s2">&quot;RGBX&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">nx</span><span class="p">,</span> <span class="n">ny</span><span class="p">,</span> <span class="n">data</span>
-
 
 
 <span class="c1">####################################################################</span>
@@ -335,21 +339,21 @@
                           <span class="n">QImage</span><span class="o">.</span><span class="n">Format_ARGB32</span><span class="p">,</span>
                           <span class="n">QImage</span><span class="o">.</span><span class="n">Format_RGB32</span><span class="p">):</span>
         <span class="n">buf</span> <span class="o">=</span> <span class="n">image</span><span class="o">.</span><span class="n">bits</span><span class="p">()</span>
-        <span class="k">if</span> <span class="n">gui</span><span class="o">.</span><span class="n">bindings</span> <span class="o">==</span> <span class="s1">&#39;pyqt4&#39;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">gui</span><span class="o">.</span><span class="n">bindings</span> <span class="o">==</span> <span class="s1">&#39;pyqt4&#39;</span><span class="p">:</span>
             <span class="n">buf</span> <span class="o">=</span> <span class="n">buf</span><span class="o">.</span><span class="n">asstring</span><span class="p">(</span><span class="n">image</span><span class="o">.</span><span class="n">numBytes</span><span class="p">())</span>
-        <span class="n">ar</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">frombuffer</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s1">&#39;ubyte&#39;</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="n">image</span><span class="o">.</span><span class="n">numBytes</span><span class="p">())</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+        <span class="n">ar</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">frombuffer</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s1">&#39;ubyte&#39;</span><span class="p">,</span>
+                           <span class="n">count</span><span class="o">=</span><span class="n">image</span><span class="o">.</span><span class="n">numBytes</span><span class="p">())</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
         <span class="n">idx</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;BGRA&#39;</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">order</span><span class="p">]</span>
         <span class="n">ar</span> <span class="o">=</span> <span class="n">ar</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">idx</span><span class="p">]</span>
         <span class="n">ct</span> <span class="o">=</span> <span class="kc">None</span>
 
     <span class="k">elif</span> <span class="n">image</span><span class="o">.</span><span class="n">format</span><span class="p">()</span> <span class="o">==</span> <span class="n">QImage</span><span class="o">.</span><span class="n">Format_Indexed8</span><span class="p">:</span>
         <span class="n">ct</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">image</span><span class="o">.</span><span class="n">colorTable</span><span class="p">(),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint32</span><span class="p">)</span>
-        <span class="c1">#print(&quot;IMAGE FORMAT is INDEXED with %s colors&quot; % ct.shape[0])</span>
         <span class="n">ct</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
         <span class="n">idx</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;BGRA&#39;</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">order</span><span class="p">]</span>
         <span class="n">ct</span> <span class="o">=</span> <span class="n">ct</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">idx</span><span class="p">]</span>
         <span class="n">buf</span> <span class="o">=</span> <span class="n">image</span><span class="o">.</span><span class="n">bits</span><span class="p">()</span>
-        <span class="k">if</span> <span class="n">gui</span><span class="o">.</span><span class="n">bindings</span> <span class="o">==</span> <span class="s1">&#39;pyqt4&#39;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">gui</span><span class="o">.</span><span class="n">bindings</span> <span class="o">==</span> <span class="s1">&#39;pyqt4&#39;</span><span class="p">:</span>
             <span class="n">buf</span> <span class="o">=</span> <span class="n">buf</span><span class="o">.</span><span class="n">asstring</span><span class="p">(</span><span class="n">image</span><span class="o">.</span><span class="n">numBytes</span><span class="p">())</span>
         <span class="n">ar</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">frombuffer</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">ar</span><span class="o">.</span><span class="n">size</span> <span class="o">%</span> <span class="n">h</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
@@ -364,10 +368,12 @@
         <span class="k">if</span> <span class="n">ar</span><span class="o">.</span><span class="n">size</span> <span class="o">!=</span> <span class="n">w</span><span class="o">*</span><span class="n">h</span><span class="p">:</span>
             <span class="c1"># This should no longer happen, since we have now adjusted</span>
             <span class="c1"># the numpy buffer width to the correct image width.</span>
-            <span class="n">pf</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;Size of image data (</span><span class="si">%s</span><span class="s2">) does not match the reported dimensions: </span><span class="si">%s</span><span class="s2"> x </span><span class="si">%s</span><span class="s2"> = </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">ar</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">w</span><span class="o">*</span><span class="n">h</span><span class="p">))</span>
+            <span class="n">pf</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Size of image data (</span><span class="si">{ar.size}</span><span class="s2">) does not match &quot;</span>
+                       <span class="n">f</span><span class="s2">&quot;the reported dimensions: </span><span class="si">{w}</span><span class="s2"> x </span><span class="si">{h}</span><span class="s2"> = {w*h}&quot;</span><span class="p">)</span>
 
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;qimage2numpy only supports 32bit and 8bit images. Your qimage format is </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">image</span><span class="o">.</span><span class="n">format</span><span class="p">())</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;qimage2numpy only supports 32bit and 8bit images. &quot;</span>
+                         <span class="n">f</span><span class="s2">&quot;Your qimage format is {image.format()}&quot;</span><span class="p">)</span>
 
     <span class="c1"># Put upright as expected</span>
     <span class="k">if</span> <span class="n">flip</span><span class="p">:</span>
@@ -375,8 +381,8 @@
 
     <span class="c1"># Convert indexed to nonindexed if requested</span>
     <span class="k">if</span> <span class="n">indexed</span> <span class="ow">is</span> <span class="kc">False</span> <span class="ow">and</span> <span class="n">ct</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">ar</span> <span class="o">=</span> <span class="n">ct</span><span class="p">[</span><span class="n">ar</span><span class="p">]</span>
-            <span class="n">ct</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">ar</span> <span class="o">=</span> <span class="n">ct</span><span class="p">[</span><span class="n">ar</span><span class="p">]</span>
+        <span class="n">ct</span> <span class="o">=</span> <span class="kc">None</span>
 
     <span class="c1"># Return only full colors if requested</span>
     <span class="k">if</span> <span class="n">indexed</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
@@ -386,94 +392,96 @@
 
 
 <div class="viewcode-block" id="numpy2qimage"><a class="viewcode-back" href="../../ref/plugins.imagearray.html#plugins.imagearray.numpy2qimage">[docs]</a><span class="k">def</span> <span class="nf">numpy2qimage</span><span class="p">(</span><span class="n">array</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Convert a 2D or 3D integer numpy array into a QImage</span>
+    <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Convert a 2D or 3D integer numpy array into a QImage</span>
 
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        array: 2D or 3D int array</span>
-<span class="sd">            If the input array is 2D, the array is converted into a gray image.</span>
-<span class="sd">            If the input array is 3D, the last axis should have length 3 or 4</span>
-<span class="sd">            and represents the color channels in order RGB or RGBA.</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    array: 2D or 3D int array</span>
+<span class="sd">        If the input array is 2D, the array is converted into a gray image.</span>
+<span class="sd">        If the input array is 3D, the last axis should have length 3 or 4</span>
+<span class="sd">        and represents the color channels in order RGB or RGBA.</span>
 
-<span class="sd">        Notes</span>
-<span class="sd">        -----</span>
-<span class="sd">        This is equivalent to calling :func:`gray2qimage` for a 2D array</span>
-<span class="sd">        and :func:`rgb2qimage` for a 3D array.</span>
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    This is equivalent to calling :func:`gray2qimage` for a 2D array</span>
+<span class="sd">    and :func:`rgb2qimage` for a 3D array.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">ndim</span><span class="p">(</span><span class="n">array</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
-                <span class="k">return</span> <span class="n">gray2qimage</span><span class="p">(</span><span class="n">array</span><span class="p">)</span>
-        <span class="k">elif</span> <span class="n">np</span><span class="o">.</span><span class="n">ndim</span><span class="p">(</span><span class="n">array</span><span class="p">)</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
-                <span class="k">return</span> <span class="n">rgb2qimage</span><span class="p">(</span><span class="n">array</span><span class="p">)</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;can only convert 2D or 3D arrays&quot;</span><span class="p">)</span></div>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">ndim</span><span class="p">(</span><span class="n">array</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">gray2qimage</span><span class="p">(</span><span class="n">array</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">np</span><span class="o">.</span><span class="n">ndim</span><span class="p">(</span><span class="n">array</span><span class="p">)</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">rgb2qimage</span><span class="p">(</span><span class="n">array</span><span class="p">)</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;can only convert 2D or 3D arrays&quot;</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="gray2qimage"><a class="viewcode-back" href="../../ref/plugins.imagearray.html#plugins.imagearray.gray2qimage">[docs]</a><span class="k">def</span> <span class="nf">gray2qimage</span><span class="p">(</span><span class="n">gray</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Convert a 2D numpy array to gray QImage.</span>
+    <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Convert a 2D numpy array to gray QImage.</span>
 
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        gray: uint8 array (height,width)</span>
-<span class="sd">            Array with the grey values of an image with size (height,width).</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    gray: uint8 array (height,width)</span>
+<span class="sd">        Array with the grey values of an image with size (height,width).</span>
 
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        QImage</span>
-<span class="sd">            A QImage with the corresponding gray image. The image format</span>
-<span class="sd">            will be indexed.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">gray</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;gray2QImage can only convert 2D arrays&quot;</span><span class="p">)</span>
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    QImage</span>
+<span class="sd">        A QImage with the corresponding gray image. The image format</span>
+<span class="sd">        will be indexed.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">gray</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;gray2QImage can only convert 2D arrays&quot;</span><span class="p">)</span>
 
-        <span class="n">gray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">require</span><span class="p">(</span><span class="n">gray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">,</span> <span class="s1">&#39;C&#39;</span><span class="p">)</span>
-        <span class="n">h</span><span class="p">,</span> <span class="n">w</span> <span class="o">=</span> <span class="n">gray</span><span class="o">.</span><span class="n">shape</span>
-        <span class="n">result</span> <span class="o">=</span> <span class="n">QImage</span><span class="p">(</span><span class="n">gray</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">QImage</span><span class="o">.</span><span class="n">Format_Indexed8</span><span class="p">)</span>
-        <span class="n">result</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">gray</span>
-        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">256</span><span class="p">):</span>
-                <span class="n">result</span><span class="o">.</span><span class="n">setColor</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">QColor</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span><span class="o">.</span><span class="n">rgb</span><span class="p">())</span>
-        <span class="k">return</span> <span class="n">result</span></div>
+    <span class="n">gray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">require</span><span class="p">(</span><span class="n">gray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">,</span> <span class="s1">&#39;C&#39;</span><span class="p">)</span>
+    <span class="n">h</span><span class="p">,</span> <span class="n">w</span> <span class="o">=</span> <span class="n">gray</span><span class="o">.</span><span class="n">shape</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">QImage</span><span class="p">(</span><span class="n">gray</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">QImage</span><span class="o">.</span><span class="n">Format_Indexed8</span><span class="p">)</span>
+    <span class="n">result</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">gray</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">256</span><span class="p">):</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">setColor</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">QColor</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span><span class="o">.</span><span class="n">rgb</span><span class="p">())</span>
+    <span class="k">return</span> <span class="n">result</span></div>
 
 
 <div class="viewcode-block" id="rgb2qimage"><a class="viewcode-back" href="../../ref/plugins.imagearray.html#plugins.imagearray.rgb2qimage">[docs]</a><span class="k">def</span> <span class="nf">rgb2qimage</span><span class="p">(</span><span class="n">rgb</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Convert a 3D numpy array into a 32-bit QImage.</span>
+    <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Convert a 3D numpy array into a 32-bit QImage.</span>
 
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        rgb: int array (height,width,ncomp)</span>
-<span class="sd">            Int array with the pixel values of the image. The data can have</span>
-<span class="sd">            3 (RGB) or 4 (RGBA) components.</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    rgb: int array (height,width,ncomp)</span>
+<span class="sd">        Int array with the pixel values of the image. The data can have</span>
+<span class="sd">        3 (RGB) or 4 (RGBA) components.</span>
 
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        QImage</span>
-<span class="sd">            A QImage with size (height,width) in the format</span>
-<span class="sd">            RGB32 (3 components) or ARGB32 (4 components).</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">rgb</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">3</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;rgb2QImage expects the first (or last) dimension to contain exactly three (R,G,B) channels&quot;</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">rgb</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">3</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;rgb2QImage can only convert 3D arrays&quot;</span><span class="p">)</span>
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    QImage</span>
+<span class="sd">        A QImage with size (height,width) in the format</span>
+<span class="sd">        RGB32 (3 components) or ARGB32 (4 components).</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">rgb</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="s2">&quot;rgb2QImage expects the first (or last) dimension &quot;</span>
+            <span class="s2">&quot;to contain exactly three (R,G,B) channels&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">rgb</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;rgb2QImage can only convert 3D arrays&quot;</span><span class="p">)</span>
 
-        <span class="n">h</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">channels</span> <span class="o">=</span> <span class="n">rgb</span><span class="o">.</span><span class="n">shape</span>
+    <span class="n">h</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">channels</span> <span class="o">=</span> <span class="n">rgb</span><span class="o">.</span><span class="n">shape</span>
 
-        <span class="c1"># Qt expects 32bit BGRA data for color images:</span>
-        <span class="n">bgra</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">h</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">,</span> <span class="s1">&#39;C&#39;</span><span class="p">)</span>
-        <span class="n">bgra</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">rgb</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
-        <span class="n">bgra</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">rgb</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
-        <span class="n">bgra</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">rgb</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+    <span class="c1"># Qt expects 32bit BGRA data for color images:</span>
+    <span class="n">bgra</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">h</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">,</span> <span class="s1">&#39;C&#39;</span><span class="p">)</span>
+    <span class="n">bgra</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">rgb</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+    <span class="n">bgra</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">rgb</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+    <span class="n">bgra</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">rgb</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
 
-        <span class="k">if</span> <span class="n">channels</span> <span class="o">==</span> <span class="mi">4</span><span class="p">:</span>
-            <span class="n">bgra</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="n">rgb</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
-            <span class="n">fmt</span> <span class="o">=</span> <span class="n">QImage</span><span class="o">.</span><span class="n">Format_ARGB32</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">fmt</span> <span class="o">=</span> <span class="n">QImage</span><span class="o">.</span><span class="n">Format_RGB32</span>
+    <span class="k">if</span> <span class="n">channels</span> <span class="o">==</span> <span class="mi">4</span><span class="p">:</span>
+        <span class="n">bgra</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="n">rgb</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+        <span class="n">fmt</span> <span class="o">=</span> <span class="n">QImage</span><span class="o">.</span><span class="n">Format_ARGB32</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">fmt</span> <span class="o">=</span> <span class="n">QImage</span><span class="o">.</span><span class="n">Format_RGB32</span>
 
-        <span class="n">result</span> <span class="o">=</span> <span class="n">QImage</span><span class="p">(</span><span class="n">bgra</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">fmt</span><span class="p">)</span>
-        <span class="n">result</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">bgra</span>
-        <span class="k">return</span> <span class="n">result</span></div>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">QImage</span><span class="p">(</span><span class="n">bgra</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">fmt</span><span class="p">)</span>
+    <span class="n">result</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">bgra</span>
+    <span class="k">return</span> <span class="n">result</span></div>
 
 
 <div class="viewcode-block" id="qimage2glcolor"><a class="viewcode-back" href="../../ref/plugins.imagearray.html#plugins.imagearray.qimage2glcolor">[docs]</a><span class="k">def</span> <span class="nf">qimage2glcolor</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">resize</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)):</span>
@@ -551,190 +559,8 @@
     <span class="n">im</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">f</span><span class="p">)</span></div>
 
 
-
-
 <span class="k">if</span> <span class="n">utils</span><span class="o">.</span><span class="n">Module</span><span class="o">.</span><span class="n">has</span><span class="p">(</span><span class="s1">&#39;pydicom&#39;</span><span class="p">)</span> <span class="ow">or</span> <span class="n">pf</span><span class="o">.</span><span class="n">sphinx</span><span class="p">:</span>
-
-<div class="viewcode-block" id="DicomStack"><a class="viewcode-back" href="../../ref/plugins.imagearray.html#plugins.imagearray.DicomStack">[docs]</a>    <span class="k">class</span> <span class="nc">DicomStack</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        A stack of DICOM images.</span>
-
-<span class="sd">        Note</span>
-<span class="sd">        ----</span>
-<span class="sd">        This class is only available if you have pydicom installed.</span>
-
-
-<span class="sd">        The DicomStack class stores a collection of DICOM images</span>
-<span class="sd">        and provides conversion to ndarray.</span>
-
-<span class="sd">        The DicomStack is initialized by a list of file names.</span>
-<span class="sd">        All input files are scanned for DICOM image data and</span>
-<span class="sd">        non-DICOM files are skipped.</span>
-<span class="sd">        From the DICOM files, the pixel and slice spacing are read,</span>
-<span class="sd">        as well as the origin.</span>
-<span class="sd">        The DICOM files are sorted in order of ascending origin_z value.</span>
-
-<span class="sd">        While reading the DICOM files, the following attributes are set:</span>
-
-<span class="sd">        - `files`: a list of the valid DICOM files, in order of ascending</span>
-<span class="sd">          z-value.</span>
-<span class="sd">        - `pixel_spacing`: a dict with an (x,y) pixel spacing tuple as key</span>
-<span class="sd">          and a list of indices of the matching images as value.</span>
-<span class="sd">        - `slice_thickness`: a list of the slice thicknesses of the</span>
-<span class="sd">          images, in the same order as `files`.</span>
-<span class="sd">        - `xy_origin`: a dict with an (x,y) position the pixel (0,0) as key</span>
-<span class="sd">          and a list of indices of the matching images as value.</span>
-<span class="sd">        - `z_origin`: a list of the z positions of the images,</span>
-<span class="sd">          in the same order as `files`.</span>
-<span class="sd">        - `rejected`: list of rejected files.</span>
-
-<span class="sd">        &quot;&quot;&quot;</span>
-
-<div class="viewcode-block" id="DicomStack.Object"><a class="viewcode-back" href="../../ref/plugins.imagearray.html#plugins.imagearray.DicomStack.Object">[docs]</a>        <span class="k">class</span> <span class="nc">Object</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
-            <span class="sd">&quot;&quot;&quot;_A dummy object to allow attributes&quot;&quot;&quot;</span>
-            <span class="k">pass</span></div>
-
-
-        <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">files</span><span class="p">,</span> <span class="n">zsort</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-            <span class="sd">&quot;&quot;&quot;Initialize the DicomStack.&quot;&quot;&quot;</span>
-            <span class="c1"># defer import for startup efficiency</span>
-            <span class="kn">import</span> <span class="nn">pydicom</span>
-
-            <span class="n">ok</span> <span class="o">=</span> <span class="p">[]</span>
-            <span class="n">rejected</span> <span class="o">=</span> <span class="p">[]</span>
-            <span class="k">for</span> <span class="n">fn</span> <span class="ow">in</span> <span class="n">files</span><span class="p">:</span>
-                <span class="n">obj</span> <span class="o">=</span> <span class="n">DicomStack</span><span class="o">.</span><span class="n">Object</span><span class="p">()</span>
-                <span class="n">dataset</span> <span class="o">=</span> <span class="n">pydicom</span><span class="o">.</span><span class="n">dcmread</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
-                <span class="k">try</span><span class="p">:</span>
-                    <span class="n">obj</span><span class="o">.</span><span class="n">fn</span> <span class="o">=</span> <span class="n">fn</span>
-                    <span class="n">obj</span><span class="o">.</span><span class="n">image</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">pixel_array</span>
-                    <span class="n">obj</span><span class="o">.</span><span class="n">spacing</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">PixelSpacing</span>
-                    <span class="k">try</span><span class="p">:</span>
-                        <span class="n">obj</span><span class="o">.</span><span class="n">spacingz</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">SpacingBetweenSlices</span>
-                    <span class="k">except</span><span class="p">:</span>
-                        <span class="n">obj</span><span class="o">.</span><span class="n">spacingz</span> <span class="o">=</span> <span class="kc">None</span>
-                    <span class="n">obj</span><span class="o">.</span><span class="n">origin</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">dataset</span><span class="o">.</span><span class="n">ImagePositionPatient</span><span class="p">)</span>
-                    <span class="n">obj</span><span class="o">.</span><span class="n">intercept</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">RescaleIntercept</span>
-                    <span class="n">obj</span><span class="o">.</span><span class="n">slope</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">RescaleSlope</span>
-                    <span class="n">ok</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
-                <span class="k">except</span><span class="p">:</span>
-                    <span class="n">rejected</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
-                    <span class="k">raise</span>
-
-            <span class="k">if</span> <span class="n">zsort</span><span class="p">:</span>
-                <span class="n">ok</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">obj</span><span class="p">:</span> <span class="n">obj</span><span class="o">.</span><span class="n">origin</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">reverse</span><span class="o">=</span><span class="n">reverse</span><span class="p">)</span>
-
-            <span class="bp">self</span><span class="o">.</span><span class="n">ok</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">rejected</span> <span class="o">=</span> <span class="n">ok</span><span class="p">,</span> <span class="n">rejected</span>
-
-
-
-<div class="viewcode-block" id="DicomStack.nfiles"><a class="viewcode-back" href="../../ref/plugins.imagearray.html#plugins.imagearray.DicomStack.nfiles">[docs]</a>        <span class="k">def</span> <span class="nf">nfiles</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-            <span class="sd">&quot;&quot;&quot;Return the number of accepted files.&quot;&quot;&quot;</span>
-            <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ok</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="DicomStack.files"><a class="viewcode-back" href="../../ref/plugins.imagearray.html#plugins.imagearray.DicomStack.files">[docs]</a>        <span class="k">def</span> <span class="nf">files</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-            <span class="sd">&quot;&quot;&quot;Return the list of accepted filenames&quot;&quot;&quot;</span>
-            <span class="k">return</span> <span class="p">[</span><span class="n">obj</span><span class="o">.</span><span class="n">fn</span> <span class="k">for</span> <span class="n">obj</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">ok</span><span class="p">]</span></div>
-
-
-<div class="viewcode-block" id="DicomStack.rejected"><a class="viewcode-back" href="../../ref/plugins.imagearray.html#plugins.imagearray.DicomStack.rejected">[docs]</a>        <span class="k">def</span> <span class="nf">rejected</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-            <span class="sd">&quot;&quot;&quot;Return the list of rejected filenames&quot;&quot;&quot;</span>
-            <span class="k">return</span> <span class="p">[</span><span class="n">obj</span><span class="o">.</span><span class="n">fn</span> <span class="k">for</span> <span class="n">obj</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">rejected</span><span class="p">]</span></div>
-
-
-<div class="viewcode-block" id="DicomStack.pspacing"><a class="viewcode-back" href="../../ref/plugins.imagearray.html#plugins.imagearray.DicomStack.pspacing">[docs]</a>        <span class="k">def</span> <span class="nf">pspacing</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-            <span class="sd">&quot;&quot;&quot;Return the pixel spacing and slice thickness.</span>
-
-<span class="sd">            Return the pixel spacing (x,y) and the slice thickness (z)</span>
-<span class="sd">            in the accepted images.</span>
-
-<span class="sd">            Returns: a float array of shape (nfiles,3).</span>
-<span class="sd">            &quot;&quot;&quot;</span>
-            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">obj</span><span class="o">.</span><span class="n">spacing</span> <span class="k">for</span> <span class="n">obj</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">ok</span><span class="p">])</span></div>
-
-
-<div class="viewcode-block" id="DicomStack.origin"><a class="viewcode-back" href="../../ref/plugins.imagearray.html#plugins.imagearray.DicomStack.origin">[docs]</a>        <span class="k">def</span> <span class="nf">origin</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-            <span class="sd">&quot;&quot;&quot;Return the origin of all accepted images.</span>
-
-<span class="sd">            Return the world position of the pixel (0,0) in all accepted images.</span>
-
-<span class="sd">            Returns: a float array of shape (nfiles,3).</span>
-<span class="sd">            &quot;&quot;&quot;</span>
-            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">obj</span><span class="o">.</span><span class="n">origin</span> <span class="k">for</span> <span class="n">obj</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">ok</span><span class="p">])</span></div>
-
-
-<div class="viewcode-block" id="DicomStack.zvalues"><a class="viewcode-back" href="../../ref/plugins.imagearray.html#plugins.imagearray.DicomStack.zvalues">[docs]</a>        <span class="k">def</span> <span class="nf">zvalues</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-            <span class="sd">&quot;&quot;&quot;Return the zvalue of all accepted images.</span>
-
-<span class="sd">            The zvalue is the z value of the origin of the image.</span>
-
-<span class="sd">            Returns: a float array of shape (nfiles).</span>
-<span class="sd">            &quot;&quot;&quot;</span>
-            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">obj</span><span class="o">.</span><span class="n">origin</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="k">for</span> <span class="n">obj</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">ok</span><span class="p">])</span></div>
-
-
-<div class="viewcode-block" id="DicomStack.zspacing"><a class="viewcode-back" href="../../ref/plugins.imagearray.html#plugins.imagearray.DicomStack.zspacing">[docs]</a>        <span class="k">def</span> <span class="nf">zspacing</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-            <span class="sd">&quot;&quot;&quot;Check for constant slice spacing.&quot;&quot;&quot;</span>
-            <span class="n">zval</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">zvalues</span><span class="p">()</span>
-            <span class="n">zdif</span> <span class="o">=</span> <span class="n">zval</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">-</span> <span class="n">zval</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
-            <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">zdif</span><span class="p">,</span> <span class="n">zdif</span><span class="p">[</span><span class="mi">0</span><span class="p">]):</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">spacingz</span> <span class="o">=</span> <span class="n">zdif</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">spacingz</span> <span class="o">=</span> <span class="kc">None</span>
-            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">spacingz</span></div>
-
-
-<div class="viewcode-block" id="DicomStack.spacing"><a class="viewcode-back" href="../../ref/plugins.imagearray.html#plugins.imagearray.DicomStack.spacing">[docs]</a>        <span class="k">def</span> <span class="nf">spacing</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-            <span class="sd">&quot;&quot;&quot;Return uniform spacing parameters, if uniform.&quot;&quot;&quot;</span>
-            <span class="n">pspacing</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pspacing</span><span class="p">()</span>
-            <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">pspacing</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">pspacing</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span> <span class="ow">and</span> \
-               <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">pspacing</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">pspacing</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]):</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">spacingp</span> <span class="o">=</span> <span class="n">pspacing</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">zspacing</span><span class="p">():</span>
-                    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">spacingp</span><span class="p">,</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">spacingz</span><span class="p">]])</span>
-            <span class="k">return</span> <span class="kc">None</span></div>
-
-
-<div class="viewcode-block" id="DicomStack.image"><a class="viewcode-back" href="../../ref/plugins.imagearray.html#plugins.imagearray.DicomStack.image">[docs]</a>        <span class="k">def</span> <span class="nf">image</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">i</span><span class="p">):</span>
-            <span class="sd">&quot;&quot;&quot;Return the image at index i&quot;&quot;&quot;</span>
-            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">ok</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">image</span></div>
-
-
-<div class="viewcode-block" id="DicomStack.pixar"><a class="viewcode-back" href="../../ref/plugins.imagearray.html#plugins.imagearray.DicomStack.pixar">[docs]</a>        <span class="k">def</span> <span class="nf">pixar</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">raw</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-            <span class="sd">&quot;&quot;&quot;Return the DicomStack as an array</span>
-
-<span class="sd">            Returns all images in a single array. This is only succesful</span>
-<span class="sd">            if all accepted images have the same size.</span>
-<span class="sd">            &quot;&quot;&quot;</span>
-            <span class="k">if</span> <span class="n">raw</span><span class="p">:</span>
-                <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dstack</span><span class="p">([</span><span class="n">obj</span><span class="o">.</span><span class="n">image</span> <span class="k">for</span> <span class="n">obj</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">ok</span><span class="p">])</span>
-            <span class="k">else</span><span class="p">:</span>
-                 <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dstack</span><span class="p">([</span><span class="n">obj</span><span class="o">.</span><span class="n">image</span><span class="o">*</span><span class="n">obj</span><span class="o">.</span><span class="n">slope</span><span class="o">+</span><span class="n">obj</span><span class="o">.</span><span class="n">intercept</span> <span class="k">for</span> <span class="n">obj</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">ok</span><span class="p">])</span>
-            <span class="k">return</span> <span class="n">data</span></div></div>
-
-
-<div class="viewcode-block" id="dicom2numpy"><a class="viewcode-back" href="../../ref/plugins.imagearray.html#plugins.imagearray.dicom2numpy">[docs]</a>    <span class="k">def</span> <span class="nf">dicom2numpy</span><span class="p">(</span><span class="n">files</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Easy conversion of a set of dicom images to a numpy array.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        files: list of :term:`path_like`</span>
-<span class="sd">            List of file names containing the subsequent DICOM images</span>
-<span class="sd">            in the stack.</span>
-<span class="sd">            The file names should be in the correct order.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        pixar: int array (nfiles, height, width)</span>
-<span class="sd">            Pixel array with the nfiles images.</span>
-<span class="sd">        spacing:</span>
-
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">ds</span> <span class="o">=</span> <span class="n">DicomStack</span><span class="p">(</span><span class="n">files</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">ds</span><span class="o">.</span><span class="n">pixar</span><span class="p">(),</span> <span class="n">ds</span><span class="o">.</span><span class="n">spacing</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span></div>
-
+    <span class="kn">from</span> <span class="nn">.dicomstack</span> <span class="k">import</span> <span class="n">DicomStack</span><span class="p">,</span> <span class="n">dicom2numpy</span>   <span class="c1"># noqa: F401</span>
 
 <span class="c1"># End</span>
 </pre></div>
@@ -754,7 +580,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -762,7 +588,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jul 03, 2019.
+      Last updated on Nov 12, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

@@ -911,7 +911,7 @@ class Path(str):
         """
         Open the file pointed to by the Path.
 
-        Parameters are like in Python's built-in :func:`python.open` function.
+        Parameters are like in Python's built-in :func:`.open` function.
         """
         return open(self, mode=mode, buffering=buffering,
                     encoding=encoding, errors=errors)

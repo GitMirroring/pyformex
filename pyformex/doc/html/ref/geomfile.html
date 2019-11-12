@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>19. geomfile — Handling pyFormex Geometry Files &#8212; pyFormex 1.2.0-r1 documentation</title>
+    <title>19. geomfile — Export/import of files in pyFormex’s native PGF format &#8212; pyFormex 1.1.99-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="geometry.html" title="18. geometry — A generic interface to the Coords transformation methods"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -109,12 +109,12 @@
           <div class="body" role="main">
             
   <div class="section" id="module-geomfile">
-<span id="geomfile-handling-pyformex-geometry-files"></span><span id="sec-ref-geomfile"></span><h1>19. <a class="reference internal" href="#module-geomfile" title="geomfile: Handling pyFormex Geometry Files"><code class="xref py py-mod docutils literal notranslate"><span class="pre">geomfile</span></code></a> — Handling pyFormex Geometry Files<a class="headerlink" href="#module-geomfile" title="Permalink to this headline">¶</a></h1>
+<span id="geomfile-export-import-of-files-in-pyformex-s-native-pgf-format"></span><span id="sec-ref-geomfile"></span><h1>19. <a class="reference internal" href="#module-geomfile" title="geomfile: Export/import of files in pyFormex's native PGF format"><code class="xref py py-mod docutils literal notranslate"><span class="pre">geomfile</span></code></a> — Export/import of files in pyFormex’s native PGF format<a class="headerlink" href="#module-geomfile" title="Permalink to this headline">¶</a></h1>
 <p>This module defines a class to work with files in the native
-pyFormex Geometry File Format.</p>
+pyFormex Geometry File (PGF) format.</p>
 <dl class="class">
 <dt id="geomfile.GeometryFile">
-<em class="property">class </em><code class="descclassname">geomfile.</code><code class="descname">GeometryFile</code><span class="sig-paren">(</span><em>filename</em>, <em>mode=None</em>, <em>compr=None</em>, <em>level=5</em>, <em>delete_temp=True</em>, <em>sep=' '</em>, <em>ifmt=''</em>, <em>ffmt=''</em>, <em>version=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">geomfile.</code><code class="descname">GeometryFile</code><span class="sig-paren">(</span><em>filename</em>, <em>mode=None</em>, <em>compr=None</em>, <em>level=5</em>, <em>delete_temp=True</em>, <em>sep=' '</em>, <em>ifmt=None</em>, <em>ffmt=None</em>, <em>version=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile" title="Permalink to this definition">¶</a></dt>
 <dd><p>A class to handle files in the pyFormex Geometry File format.</p>
 <p>The pyFormex Geometry File (PGF) format allows the persistent storage
 of most of the geometrical objects available in pyFormex using a format
@@ -164,16 +164,16 @@ suffix.</li>
 <li><strong>level</strong> (<em>int 1..9</em>) – Compression level for gzip/bzip2. Higher values result in smaller
 files, but require longer compression times. The default of 5 gives
 already a fairly good compression ratio.</li>
-<li><strong>delete_temp</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True (default), the temporary files needed to do the (de)compression
+<li><strong>delete_temp</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True (default), the temporary files needed to do the (de)compression
 are deleted when the GeometryFile is closed.</li>
-<li><strong>sep</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – Separator string to be used when writing numpy arrays to the file.
+<li><strong>sep</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – Separator string to be used when writing numpy arrays to the file.
 An empty string will make the arrays being written in
 binary format. Any other string will force text mode, and the <code class="docutils literal notranslate"><span class="pre">sep</span></code>
 string is used as a separator between subsequent array elements.
 See also <code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.tofile()</span></code>.</li>
-<li><strong>ifmt</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – Format for integer items when writing in text mode.</li>
-<li><strong>ffmt</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – Format for float items when writing in test mode.</li>
-<li><strong>version</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – Version of PGF format to use when writing. Currently available are
+<li><strong>ifmt</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – Format for integer items when writing in text mode.</li>
+<li><strong>ffmt</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – Format for float items when writing in test mode.</li>
+<li><strong>version</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – Version of PGF format to use when writing. Currently available are
 ‘1.9’, ‘2.0’, ‘2.1’. The default is ‘2.1’.</li>
 </ul>
 </td>
@@ -232,80 +232,79 @@ If fmt is specified, each</p>
 <dt id="geomfile.GeometryFile.write">
 <code class="descname">write</code><span class="sig-paren">(</span><em>geom</em>, <em>name=None</em>, <em>sep=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.write"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.write" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write a collection of Geometry objects to the Geometry File.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>geom</cite>: an object of one the supported Geometry data types
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>geom</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#object" title="(in Python v3.8)"><em>object</em></a>) – An object of one the supported Geometry data types
 or a list or dict of such objects, or a WebGL objdict.
 Currently exported geometry objects are
 <code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Formex</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code>,
-<code class="xref py py-class docutils literal notranslate"><span class="pre">PolyLine</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">BezierSpline</span></code>.</li>
-</ul>
-<p>Returns the number of objects written.</p>
+<code class="xref py py-class docutils literal notranslate"><span class="pre">PolyLine</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">BezierSpline</span></code>.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>int</em> – The number of objects written.</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="method">
 <dt id="geomfile.GeometryFile.writeGeometry">
 <code class="descname">writeGeometry</code><span class="sig-paren">(</span><em>geom</em>, <em>name=None</em>, <em>sep=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.writeGeometry"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.writeGeometry" title="Permalink to this definition">¶</a></dt>
-<dd><p>Write a single Geometry object to the Geometry File.</p>
+<dd><p>Write a single Geometry object.</p>
 <p>Writes a single Geometry object to the Geometry File, using the
 specified name and separator.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>geom</cite>: a supported Geometry type object.
-Currently supported Geometry objects are
-<code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code>,
-<code class="xref py py-class docutils literal notranslate"><span class="pre">Formex</span></code>,
-<code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code>,
-<code class="xref py py-class docutils literal notranslate"><span class="pre">PolyLine</span></code>,
-<code class="xref py py-class docutils literal notranslate"><span class="pre">BezierSpline</span></code>.
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>geom</strong> (<em>a supported Geometry type object</em>) – Currently supported Geometry objects are
+<code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Formex</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code>,
+<code class="xref py py-class docutils literal notranslate"><span class="pre">TriSurface</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">PolyLine</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">BezierSpline</span></code>.
 Other types are skipped, and a message is written, but processing
 continues.</li>
-<li><cite>name</cite>: string: the name of the object to be stored in the file.
+<li><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a><em>, </em><em>optional</em>) – The name of the object to be stored in the file.
 If not specified, and the object has an <cite>attrib</cite> dict containing
 a name, that value is used. Else an object name is generated
 from the file name.
 On readback, the object names are used as keys to store the objects
 in a dict.</li>
-<li><cite>sep</cite>: string: defines the separator to be used for writing this
+<li><strong>sep</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – The separator to be used for writing this
 object. If not specified, the value given in the constructor will
 be used. This argument allows to override it on a per object base.</li>
+<li><strong>1 if the object has been written</strong><strong>, </strong><strong>0 otherwise.</strong> (<em>Returns</em>) – </li>
 </ul>
-<p>Returns 1 if the object has been written, 0 otherwise.</p>
+</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="method">
-<dt id="geomfile.GeometryFile.writeAttrib">
-<code class="descname">writeAttrib</code><span class="sig-paren">(</span><em>attrib</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.writeAttrib"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.writeAttrib" title="Permalink to this definition">¶</a></dt>
-<dd><p>Write the Attributes block of the Geometry</p>
-<p>attrib: the Attributes dict of a Geometry object</p>
-<p>Beware: this is work in progress. Not all Attributes can currently
-be stored in the PGF format.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="geomfile.GeometryFile.writeMesh">
-<code class="descname">writeMesh</code><span class="sig-paren">(</span><em>F</em>, <em>name=None</em>, <em>sep=None</em>, <em>objtype='Mesh'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.writeMesh"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.writeMesh" title="Permalink to this definition">¶</a></dt>
-<dd><p>Write a Mesh to a pyFormex geometry file.</p>
+<dt id="geomfile.GeometryFile.writeFMT">
+<code class="descname">writeFMT</code><span class="sig-paren">(</span><em>F</em>, <em>name=None</em>, <em>sep=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.writeFMT"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.writeFMT" title="Permalink to this definition">¶</a></dt>
+<dd><p>Write a Formex, Mesh or TriSurface.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>F</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">Formex</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code> or <code class="xref py py-class docutils literal notranslate"><span class="pre">TriSurface</span></code>) – The object to be written.</li>
+<li><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – See <a class="reference internal" href="#geomfile.GeometryFile.writeGeometry" title="geomfile.GeometryFile.writeGeometry"><code class="xref py py-meth docutils literal notranslate"><span class="pre">writeGeometry()</span></code></a></li>
+<li><strong>sep</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – See <a class="reference internal" href="#geomfile.GeometryFile.writeGeometry" title="geomfile.GeometryFile.writeGeometry"><code class="xref py py-meth docutils literal notranslate"><span class="pre">writeGeometry()</span></code></a></li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Notes</p>
 <p>This writes a header line with these attributes and arguments:
 objtype, ncoords, nelems, nplex, props(True/False),
 eltype, normals(True/False), color, sep, name.
 This is followed by the array data for: coords, elems, prop,
 normals, color</p>
 <p>The objtype can/should be overridden for subclasses.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="geomfile.GeometryFile.writeFormex">
-<code class="descname">writeFormex</code><span class="sig-paren">(</span><em>F</em>, <em>name=None</em>, <em>sep=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.writeFormex"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.writeFormex" title="Permalink to this definition">¶</a></dt>
-<dd><p>Write a Formex to the geometry file.</p>
-<p>This is equivalent to writeMesh(F,name,sep,objtype=’Formex’)</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="geomfile.GeometryFile.writeTriSurface">
-<code class="descname">writeTriSurface</code><span class="sig-paren">(</span><em>F</em>, <em>name=None</em>, <em>sep=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.writeTriSurface"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.writeTriSurface" title="Permalink to this definition">¶</a></dt>
-<dd><p>Write a TriSurface to a pyFormex geometry file.</p>
-<p>This is equivalent to writeMesh(F,name,sep,objtype=’TriSurface’)</p>
 </dd></dl>
 
 <dl class="method">
@@ -354,6 +353,25 @@ The following attributes are written as arrays: coords, knotsu, knotsv</p>
 </dd></dl>
 
 <dl class="method">
+<dt id="geomfile.GeometryFile.writeAttrib">
+<code class="descname">writeAttrib</code><span class="sig-paren">(</span><em>attrib</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.writeAttrib"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.writeAttrib" title="Permalink to this definition">¶</a></dt>
+<dd><p>Write the Attributes block of the Geometry</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>attrib</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">Attributes</span></code>) – The Attributes dict of a Geometry object.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="first admonition-title">Warning</p>
+<p class="last">This is work in progress. Not all Attributes can currently
+be stored in the PGF format.</p>
+</div>
+</dd></dl>
+
+<dl class="method">
 <dt id="geomfile.GeometryFile.read">
 <code class="descname">read</code><span class="sig-paren">(</span><em>count=-1</em>, <em>warn_version=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.read"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.read" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read objects from a pyFormex Geometry File.</p>
@@ -398,7 +416,7 @@ a header line.</p>
 <dt id="geomfile.GeometryFile.readGeometry">
 <code class="descname">readGeometry</code><span class="sig-paren">(</span><em>objtype='Formex'</em>, <em>name=None</em>, <em>nelems=None</em>, <em>ncoords=None</em>, <em>nplex=None</em>, <em>props=None</em>, <em>eltype=None</em>, <em>normals=None</em>, <em>color=None</em>, <em>colormap=None</em>, <em>closed=None</em>, <em>degree=None</em>, <em>nknots=None</em>, <em>sep=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.readGeometry"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.readGeometry" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read a geometry record of a pyFormex geometry file.</p>
-<p>If an object was succesfully read, it is set in self.geometry</p>
+<p>If an object was successfully read, it is set in self.geometry</p>
 </dd></dl>
 
 <dl class="method">
@@ -496,7 +514,7 @@ A BezierSpline is constructed and returned.</p>
 <code class="descname">rewrite</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomfile.html#GeometryFile.rewrite"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomfile.GeometryFile.rewrite" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert the geometry file to the latest format.</p>
 <p>The conversion is done by reading all objects from the geometry file
-and writing them back. Parts that could not be succesfully read will
+and writing them back. Parts that could not be successfully read will
 be skipped.</p>
 </dd></dl>
 
@@ -526,7 +544,7 @@ be skipped.</p>
         <li class="right" >
           <a href="geometry.html" title="18. geometry — A generic interface to the Coords transformation methods"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -534,7 +552,7 @@ be skipped.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jul 03, 2019.
+      Last updated on Nov 12, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

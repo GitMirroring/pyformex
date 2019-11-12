@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>plugins.properties &#8212; pyFormex 1.2.0-r1 documentation</title>
+    <title>plugins.properties &#8212; pyFormex 1.1.99-r1 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -124,13 +124,15 @@
 <span class="sd">Properties can be attributed to a set of geometrical elements.</span>
 <span class="sd">&quot;&quot;&quot;</span>
 
+<span class="kn">import</span> <span class="nn">copy</span>
+
+<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 
 <span class="kn">import</span> <span class="nn">pyformex</span> <span class="k">as</span> <span class="nn">pf</span>
+<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">arraytools</span> <span class="k">as</span> <span class="n">at</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">Path</span>
 <span class="kn">from</span> <span class="nn">pyformex.flatkeydb</span> <span class="k">import</span> <span class="n">FlatDB</span>
 <span class="kn">from</span> <span class="nn">pyformex.mydict</span> <span class="k">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">CDict</span>
-<span class="kn">from</span> <span class="nn">pyformex.arraytools</span> <span class="k">import</span> <span class="o">*</span>
-<span class="kn">import</span> <span class="nn">copy</span>
 
 <span class="c1">#################################################################</span>
 <span class="c1"># This first part still needs to be changed.</span>
@@ -138,6 +140,7 @@
 
 <span class="n">_matDB</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="n">_secDB</span> <span class="o">=</span> <span class="kc">None</span>
+
 
 <div class="viewcode-block" id="setMaterialDB"><a class="viewcode-back" href="../../ref/plugins.properties.html#plugins.properties.setMaterialDB">[docs]</a><span class="k">def</span> <span class="nf">setMaterialDB</span><span class="p">(</span><span class="n">mat</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Set the global materials database.</span>
@@ -151,6 +154,7 @@
         <span class="n">_matDB</span> <span class="o">=</span> <span class="n">mat</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">_matDB</span> <span class="o">=</span> <span class="n">MaterialDB</span><span class="p">(</span><span class="n">mat</span><span class="p">)</span></div>
+
 
 <div class="viewcode-block" id="setSectionDB"><a class="viewcode-back" href="../../ref/plugins.properties.html#plugins.properties.setSectionDB">[docs]</a><span class="k">def</span> <span class="nf">setSectionDB</span><span class="p">(</span><span class="n">sec</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Set the global sections database.</span>
@@ -292,7 +296,6 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">orientation</span> <span class="o">=</span> <span class="n">orientation</span>
 
 
-
 <div class="viewcode-block" id="ElemSection.addSection"><a class="viewcode-back" href="../../ref/plugins.properties.html#plugins.properties.ElemSection.addSection">[docs]</a>    <span class="k">def</span> <span class="nf">addSection</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">section</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Create or replace the section properties of the element.</span>
 
@@ -306,9 +309,9 @@
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">pf</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;Section &#39;</span><span class="si">%s</span><span class="s2">&#39; is not in the database&quot;</span> <span class="o">%</span> <span class="n">section</span><span class="p">)</span>
         <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">section</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
-            <span class="c1"># WE COULD ADD AUTOMATIC CALCULATION OF SECTION PROPERTIES</span>
-            <span class="c1">#self.computeSection(section)</span>
-            <span class="c1">#print(section)</span>
+            <span class="c1"># TODO: WE COULD ADD AUTOMATIC CALCULATION OF SECTION PROPERTIES</span>
+            <span class="c1"># self.computeSection(section)</span>
+            <span class="c1"># print(section)</span>
             <span class="n">_secDB</span><span class="p">[</span><span class="n">section</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">]]</span> <span class="o">=</span> <span class="n">CDict</span><span class="p">(</span><span class="n">section</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">section</span> <span class="o">=</span> <span class="n">_secDB</span><span class="p">[</span><span class="n">section</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">]]</span>
         <span class="k">elif</span> <span class="n">section</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -323,8 +326,8 @@
             <span class="k">return</span>
         <span class="k">if</span> <span class="n">section</span><span class="p">[</span><span class="s1">&#39;sectiontype&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;circ&#39;</span><span class="p">:</span>
             <span class="n">r</span> <span class="o">=</span> <span class="n">section</span><span class="p">[</span><span class="s1">&#39;radius&#39;</span><span class="p">]</span>
-            <span class="n">A</span> <span class="o">=</span> <span class="n">pi</span> <span class="o">*</span> <span class="n">r</span><span class="o">**</span><span class="mi">2</span>
-            <span class="n">I</span> <span class="o">=</span> <span class="n">pi</span> <span class="o">*</span> <span class="n">r</span><span class="o">**</span><span class="mi">4</span> <span class="o">/</span> <span class="mi">4</span>
+            <span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">r</span><span class="o">**</span><span class="mi">2</span>
+            <span class="n">I</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">r</span><span class="o">**</span><span class="mi">4</span> <span class="o">/</span> <span class="mi">4</span>      <span class="c1"># noqa: E741</span>
             <span class="n">section</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s1">&#39;cross_section&#39;</span><span class="p">:</span> <span class="n">A</span><span class="p">,</span>
                             <span class="s1">&#39;moment_inertia_11&#39;</span><span class="p">:</span> <span class="n">I</span><span class="p">,</span>
                             <span class="s1">&#39;moment_inertia_22&#39;</span><span class="p">:</span> <span class="n">I</span><span class="p">,</span>
@@ -407,12 +410,12 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">csys</span> <span class="o">=</span> <span class="n">csys</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
-            <span class="k">if</span> <span class="ow">not</span> <span class="n">csys</span> <span class="ow">in</span> <span class="n">CoordSystem</span><span class="o">.</span><span class="n">valid_csys</span><span class="p">:</span>
-                <span class="k">raise</span>
-            <span class="n">cdata</span> <span class="o">=</span> <span class="n">asarray</span><span class="p">(</span><span class="n">cdata</span><span class="p">)</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">csys</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">CoordSystem</span><span class="o">.</span><span class="n">valid_csys</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span>
+            <span class="n">cdata</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">cdata</span><span class="p">)</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span>
             <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">cdata</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">6</span><span class="p">:</span>
-                <span class="k">raise</span>
-        <span class="k">except</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span>
+        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Invalid initialization data for CoordSystem&quot;</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">sys</span> <span class="o">=</span> <span class="n">csys</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">cdata</span></div>
@@ -434,16 +437,17 @@
 <span class="sd">    value?)</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">definition</span><span class="o">=</span><span class="s1">&#39;TABULAR&#39;</span><span class="p">,</span> <span class="n">atime</span><span class="o">=</span><span class="s1">&#39;STEP TIME&#39;</span><span class="p">,</span> <span class="n">smoothing</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">definition</span><span class="o">=</span><span class="s1">&#39;TABULAR&#39;</span><span class="p">,</span> <span class="n">atime</span><span class="o">=</span><span class="s1">&#39;STEP TIME&#39;</span><span class="p">,</span>
+                 <span class="n">smoothing</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Create a new amplitude.&quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="n">definition</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;TABULAR&#39;</span><span class="p">,</span> <span class="s1">&#39;SMOOTH STEP&#39;</span><span class="p">]:</span>
             <span class="k">if</span> <span class="n">atime</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;STEP TIME&#39;</span><span class="p">,</span> <span class="s1">&#39;TOTAL TIME&#39;</span><span class="p">]:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="s1">&#39;f&#39;</span><span class="p">,</span> <span class="s1">&#39;i&#39;</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">checkArray</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="s1">&#39;f&#39;</span><span class="p">,</span> <span class="s1">&#39;i&#39;</span><span class="p">)</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">type</span> <span class="o">=</span> <span class="n">definition</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">atime</span> <span class="o">=</span> <span class="n">atime</span>
                 <span class="k">if</span> <span class="n">definition</span> <span class="o">==</span> <span class="s1">&#39;TABULAR&#39;</span><span class="p">:</span>
                     <span class="k">if</span> <span class="n">smoothing</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-                        <span class="bp">self</span><span class="o">.</span><span class="n">type</span> <span class="o">+=</span> <span class="s1">&#39;, SMOOTHING=</span><span class="si">%s</span><span class="s1">&#39;</span><span class="o">%</span><span class="n">smoothing</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">type</span> <span class="o">+=</span> <span class="n">f</span><span class="s2">&quot;, SMOOTHING=</span><span class="si">{smoothing}</span><span class="s2">&quot;</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Expected definition = &#39;TABULAR&#39; or &#39;SMOOTH STEP&#39;&quot;</span><span class="p">)</span></div>
 
@@ -459,10 +463,10 @@
 <span class="sd">    If ok, return the values as a list of (int,float) tuples.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="n">l</span> <span class="o">=</span> <span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">values</span><span class="p">]</span>
-        <span class="k">if</span> <span class="nb">min</span><span class="p">(</span><span class="n">l</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span> <span class="ow">and</span> <span class="nb">max</span><span class="p">(</span><span class="n">l</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="n">lv</span> <span class="o">=</span> <span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">values</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">min</span><span class="p">(</span><span class="n">lv</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span> <span class="ow">and</span> <span class="nb">max</span><span class="p">(</span><span class="n">lv</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
             <span class="k">return</span> <span class="p">[(</span><span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">))</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">values</span><span class="p">]</span>
-    <span class="k">except</span><span class="p">:</span>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Expected a list of (int,float) tuples&quot;</span><span class="p">)</span></div>
 
 
@@ -487,10 +491,10 @@
 
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="n">v</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="p">(</span><span class="mi">6</span><span class="p">,),</span> <span class="s1">&#39;f&#39;</span><span class="p">,</span> <span class="s1">&#39;i&#39;</span><span class="p">,</span> <span class="n">ndim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-        <span class="n">w</span> <span class="o">=</span> <span class="n">where</span><span class="p">(</span><span class="n">v</span> <span class="o">!=</span> <span class="mf">0.0</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">checkArray</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="p">(</span><span class="mi">6</span><span class="p">,),</span> <span class="s1">&#39;f&#39;</span><span class="p">,</span> <span class="s1">&#39;i&#39;</span><span class="p">,</span> <span class="n">ndim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">v</span> <span class="o">!=</span> <span class="mf">0.0</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
         <span class="n">values</span> <span class="o">=</span> <span class="p">[(</span><span class="n">i</span><span class="p">,</span> <span class="n">v</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">w</span><span class="p">]</span>
-    <span class="k">except</span><span class="p">:</span>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
         <span class="n">values</span> <span class="o">=</span> <span class="n">checkIdValue</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">values</span></div>
 
@@ -519,7 +523,7 @@
     <span class="k">try</span><span class="p">:</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">values</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">return</span> <span class="p">[]</span>
-    <span class="k">except</span><span class="p">:</span>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
         <span class="k">pass</span>
     <span class="k">return</span> <span class="n">checkArrayOrIdValue</span><span class="p">(</span><span class="n">values</span><span class="p">)</span></div>
 
@@ -534,15 +538,18 @@
         <span class="n">a</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">valid</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">a</span>
-    <span class="k">except</span><span class="p">:</span>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Expected one of </span><span class="si">%s</span><span class="s2">, got: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">valid</span><span class="p">,</span> <span class="n">a</span><span class="p">))</span>
     <span class="k">raise</span> <span class="ne">ValueError</span></div>
 
 
+<span class="c1">####################################################</span>
 <span class="c1"># Create automatic names for node and element sets</span>
+
 
 <span class="k">def</span> <span class="nf">autoName</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">):</span>
     <span class="k">return</span> <span class="p">(</span><span class="n">base</span> <span class="o">+</span> <span class="s1">&#39;_</span><span class="si">%s</span><span class="s1">&#39;</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">args</span><span class="p">))</span> <span class="o">%</span> <span class="n">args</span>
+
 
 <span class="c1"># The following are not used by the PropertyDB class,</span>
 <span class="c1"># but may be convenient for the user in applications</span>
@@ -550,11 +557,14 @@
 <span class="n">Nset_prefix</span> <span class="o">=</span> <span class="s1">&#39;Nset&#39;</span>
 <span class="n">Eset_prefix</span> <span class="o">=</span> <span class="s1">&#39;Eset&#39;</span>
 
+
 <span class="k">def</span> <span class="nf">Nset</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">):</span>
     <span class="k">return</span> <span class="n">autoName</span><span class="p">(</span><span class="n">Nset_prefix</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">)</span>
 
+
 <span class="k">def</span> <span class="nf">Eset</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">):</span>
     <span class="k">return</span> <span class="n">autoName</span><span class="p">(</span><span class="n">Eset_prefix</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">)</span>
+
 
 <span class="c1">#############################################################</span>
 <span class="c1">##################### Properties Database ###################</span>
@@ -620,7 +630,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">prop</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">nprop</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">eprop</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="c1">#self.mprop = []</span>
+        <span class="c1"># self.mprop = []</span>
 
     <span class="nd">@staticmethod</span>
     <span class="k">def</span> <span class="nf">matDB</span><span class="p">():</span>
@@ -688,7 +698,7 @@
         <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="s1">&#39;setname&#39;</span> <span class="ow">in</span> <span class="n">kargs</span><span class="p">:</span>
             <span class="c1"># allow for backwards compatibility</span>
             <span class="n">pf</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">&quot;warn_properties_setname&quot;</span><span class="p">)</span>
-            <span class="n">name</span> <span class="o">=</span> <span class="n">setname</span>
+            <span class="n">name</span> <span class="o">=</span> <span class="n">kargs</span><span class="p">[</span><span class="s1">&#39;setname&#39;</span><span class="p">]</span>
         <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="nb">set</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
             <span class="c1">### convenience to allow set=&#39;name&#39; as alias for name=&#39;name&#39;</span>
             <span class="c1">### to reuse already defined set</span>
@@ -701,16 +711,16 @@
         <span class="k">if</span> <span class="nb">set</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="nb">set</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="nb">set</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
                 <span class="nb">set</span> <span class="o">=</span> <span class="p">[</span><span class="nb">set</span><span class="p">]</span>
-            <span class="n">d</span><span class="o">.</span><span class="n">set</span> <span class="o">=</span> <span class="n">unique</span><span class="p">(</span><span class="nb">set</span><span class="p">)</span>
+            <span class="n">d</span><span class="o">.</span><span class="n">set</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="nb">set</span><span class="p">)</span>
 
         <span class="n">prop</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">d</span></div>
 
 
-    <span class="c1"># This should maybe change to operate on the property keys</span>
-    <span class="c1"># and finally return the selected keys or properties?</span>
-
-<div class="viewcode-block" id="PropertyDB.getProp"><a class="viewcode-back" href="../../ref/plugins.properties.html#plugins.properties.PropertyDB.getProp">[docs]</a>    <span class="k">def</span> <span class="nf">getProp</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">rec</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">attr</span><span class="o">=</span><span class="p">[],</span> <span class="n">noattr</span><span class="o">=</span><span class="p">[],</span> <span class="n">delete</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="PropertyDB.getProp"><a class="viewcode-back" href="../../ref/plugins.properties.html#plugins.properties.PropertyDB.getProp">[docs]</a>    <span class="k">def</span> <span class="nf">getProp</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">rec</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">attr</span><span class="o">=</span><span class="p">[],</span> <span class="n">noattr</span><span class="o">=</span><span class="p">[],</span>
+                <span class="n">delete</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+        <span class="c1"># TODO: This should maybe change to operate on the property keys</span>
+        <span class="c1"># and finally return the selected keys or properties?</span>
         <span class="sd">&quot;&quot;&quot;Return all properties of type kind matching tag and having attr.</span>
 
 <span class="sd">        kind is either &#39;&#39;, &#39;n&#39;, &#39;e&#39; or &#39;m&#39;</span>
@@ -754,7 +764,7 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">prop</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">kind</span><span class="o">+</span><span class="s1">&#39;prop&#39;</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">plist</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
-            <span class="n">pdel</span> <span class="o">=</span> <span class="p">[</span><span class="n">plist</span><span class="p">]</span>
+            <span class="n">plist</span> <span class="o">=</span> <span class="p">[</span><span class="n">plist</span><span class="p">]</span>
         <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">plist</span><span class="p">:</span>
             <span class="n">RemoveListItem</span><span class="p">(</span><span class="n">prop</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_sanitize</span><span class="p">(</span><span class="n">kind</span><span class="p">)</span>
@@ -776,7 +786,9 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">getProp</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="n">kind</span><span class="p">,</span> <span class="n">rec</span><span class="o">=</span><span class="n">rec</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="n">tag</span><span class="p">,</span> <span class="n">attr</span><span class="o">=</span><span class="n">attr</span><span class="p">,</span> <span class="n">delete</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="PropertyDB.nodeProp"><a class="viewcode-back" href="../../ref/plugins.properties.html#plugins.properties.PropertyDB.nodeProp">[docs]</a>    <span class="k">def</span> <span class="nf">nodeProp</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">prop</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="nb">set</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cload</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">bound</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">displ</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">veloc</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">accel</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">csys</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ampl</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+<div class="viewcode-block" id="PropertyDB.nodeProp"><a class="viewcode-back" href="../../ref/plugins.properties.html#plugins.properties.PropertyDB.nodeProp">[docs]</a>    <span class="k">def</span> <span class="nf">nodeProp</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">prop</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="nb">set</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cload</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                 <span class="n">bound</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">displ</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">veloc</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">accel</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">csys</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                 <span class="n">ampl</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Create a new node property, empty by default.</span>
 
 <span class="sd">        A node property can contain any combination of the following fields:</span>
@@ -811,7 +823,7 @@
                     <span class="n">d</span><span class="p">[</span><span class="s1">&#39;bound&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">checkString</span><span class="p">(</span><span class="n">bound</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">bound_strings</span><span class="p">)</span>
                 <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">bound</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
                     <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">bound</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">):</span>
-                        <span class="n">d</span><span class="p">[</span><span class="s1">&#39;bound&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">checkArray1D</span><span class="p">(</span><span class="n">bound</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
+                        <span class="n">d</span><span class="p">[</span><span class="s1">&#39;bound&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">checkArray1D</span><span class="p">(</span><span class="n">bound</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
                     <span class="k">else</span><span class="p">:</span>
                         <span class="n">d</span><span class="p">[</span><span class="s1">&#39;bound&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">bound</span>  <span class="c1"># unchecked</span>
             <span class="k">if</span> <span class="n">csys</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -823,13 +835,17 @@
             <span class="c1"># Currently unchecked!</span>
             <span class="k">if</span> <span class="n">ampl</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">d</span><span class="p">[</span><span class="s1">&#39;ampl&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ampl</span>
-            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">Prop</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;n&#39;</span><span class="p">,</span> <span class="n">prop</span><span class="o">=</span><span class="n">prop</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="n">tag</span><span class="p">,</span> <span class="nb">set</span><span class="o">=</span><span class="nb">set</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="o">**</span><span class="n">d</span><span class="p">)</span>
-        <span class="k">except</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;tag=</span><span class="si">%s</span><span class="s2">,set=</span><span class="si">%s</span><span class="s2">,name=</span><span class="si">%s</span><span class="s2">,cload=</span><span class="si">%s</span><span class="s2">,bound=</span><span class="si">%s</span><span class="s2">,displ=</span><span class="si">%s</span><span class="s2">,csys=</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">tag</span><span class="p">,</span> <span class="nb">set</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">cload</span><span class="p">,</span> <span class="n">bound</span><span class="p">,</span> <span class="n">displ</span><span class="p">,</span> <span class="n">csys</span><span class="p">))</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">Prop</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;n&#39;</span><span class="p">,</span> <span class="n">prop</span><span class="o">=</span><span class="n">prop</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="n">tag</span><span class="p">,</span> <span class="nb">set</span><span class="o">=</span><span class="nb">set</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span>
+                             <span class="o">**</span><span class="n">d</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;tag=</span><span class="si">{tag}</span><span class="s2">, set=</span><span class="si">{set}</span><span class="s2">, name=</span><span class="si">{name}</span><span class="s2">, cload=</span><span class="si">{cload}</span><span class="s2">, &quot;</span>
+                  <span class="n">f</span><span class="s2">&quot;bound=</span><span class="si">{bound}</span><span class="s2">, displ=</span><span class="si">{displ}</span><span class="s2">, csys=</span><span class="si">{csys}</span><span class="s2">&quot;</span><span class="p">)</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Invalid Node Property&quot;</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="PropertyDB.elemProp"><a class="viewcode-back" href="../../ref/plugins.properties.html#plugins.properties.PropertyDB.elemProp">[docs]</a>    <span class="k">def</span> <span class="nf">elemProp</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">prop</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">grp</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="nb">set</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">section</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">eltype</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dload</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">eload</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ampl</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+<div class="viewcode-block" id="PropertyDB.elemProp"><a class="viewcode-back" href="../../ref/plugins.properties.html#plugins.properties.PropertyDB.elemProp">[docs]</a>    <span class="k">def</span> <span class="nf">elemProp</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">prop</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">grp</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="nb">set</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                 <span class="n">section</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">eltype</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dload</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">eload</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                 <span class="n">ampl</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Create a new element property, empty by default.</span>
 
 <span class="sd">        An elem property can contain any combination of the following fields:</span>
@@ -863,11 +879,13 @@
             <span class="k">if</span> <span class="n">ampl</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">d</span><span class="p">[</span><span class="s1">&#39;ampl&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ampl</span>
             <span class="n">d</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">kargs</span><span class="p">)</span>
-
-
-            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">Prop</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;e&#39;</span><span class="p">,</span> <span class="n">prop</span><span class="o">=</span><span class="n">prop</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="n">tag</span><span class="p">,</span> <span class="nb">set</span><span class="o">=</span><span class="nb">set</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="o">**</span><span class="n">d</span><span class="p">)</span>
-        <span class="k">except</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Invalid Elem Property</span><span class="se">\n</span><span class="s2">  tag=</span><span class="si">%s</span><span class="s2">,set=</span><span class="si">%s</span><span class="s2">,name=</span><span class="si">%s</span><span class="s2">,eltype=</span><span class="si">%s</span><span class="s2">,section=</span><span class="si">%s</span><span class="s2">,dload=</span><span class="si">%s</span><span class="s2">,eload=</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">tag</span><span class="p">,</span> <span class="nb">set</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">eltype</span><span class="p">,</span> <span class="n">section</span><span class="p">,</span> <span class="n">dload</span><span class="p">,</span> <span class="n">eload</span><span class="p">))</span></div>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">Prop</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;e&#39;</span><span class="p">,</span> <span class="n">prop</span><span class="o">=</span><span class="n">prop</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="n">tag</span><span class="p">,</span> <span class="nb">set</span><span class="o">=</span><span class="nb">set</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span>
+                             <span class="o">**</span><span class="n">d</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="n">f</span><span class="s2">&quot;Invalid Elem Property</span><span class="se">\n</span><span class="s2">  tag=</span><span class="si">{tag}</span><span class="s2">, set=</span><span class="si">{set}</span><span class="s2">, name=</span><span class="si">{name}</span><span class="s2">, &quot;</span>
+                <span class="n">f</span><span class="s2">&quot;eltype=</span><span class="si">{eltype}</span><span class="s2">, section=</span><span class="si">{section}</span><span class="s2">, dload=</span><span class="si">{dload}</span><span class="s2">, &quot;</span>
+                <span class="n">f</span><span class="s2">&quot;eload=</span><span class="si">{eload}</span><span class="s2">&quot;</span><span class="p">)</span></div>
 
 
     <span class="k">def</span> <span class="nf">__deepcopy__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">memo</span><span class="p">):</span>
@@ -878,10 +896,12 @@
             <span class="n">newdict</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="n">memo</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">newdict</span></div>
 
+
 <span class="c1">##################################### Test ###########################</span>
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__script__&#39;</span> <span class="ow">or</span>  <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__draw__&#39;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__script__&#39;</span> <span class="ow">or</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__draw__&#39;</span><span class="p">:</span>
 
+    <span class="kn">from</span> <span class="nn">pyformex.script</span> <span class="k">import</span> <span class="n">chdir</span>
 
     <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="p">:</span>
         <span class="n">chdir</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span>
@@ -889,10 +909,13 @@
 
     <span class="n">P</span> <span class="o">=</span> <span class="n">PropertyDB</span><span class="p">()</span>
 
-    <span class="n">Stick</span> <span class="o">=</span> <span class="n">P</span><span class="o">.</span><span class="n">Prop</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s1">&#39;green&#39;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;Stick&#39;</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span> <span class="n">comment</span><span class="o">=</span><span class="s1">&#39;This could be anything: a gum, a frog, a usb-stick,...&#39;</span><span class="p">)</span>
+    <span class="n">Stick</span> <span class="o">=</span> <span class="n">P</span><span class="o">.</span><span class="n">Prop</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s1">&#39;green&#39;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;Stick&#39;</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span>
+                   <span class="n">comment</span><span class="o">=</span><span class="s1">&#39;This could be anything: a gum, a frog, a usb-stick,...&#39;</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">Stick</span><span class="p">)</span>
 
-    <span class="n">author</span> <span class="o">=</span> <span class="n">P</span><span class="o">.</span><span class="n">Prop</span><span class="p">(</span><span class="n">tag</span><span class="o">=</span><span class="s1">&#39;author&#39;</span><span class="p">,</span> <span class="n">alias</span><span class="o">=</span><span class="s1">&#39;Alfred E Neuman&#39;</span><span class="p">,</span> <span class="n">address</span><span class="o">=</span><span class="n">CDict</span><span class="p">({</span><span class="s1">&#39;street&#39;</span><span class="p">:</span> <span class="s1">&#39;Krijgslaan&#39;</span><span class="p">,</span> <span class="s1">&#39;city&#39;</span><span class="p">:</span> <span class="s1">&#39;Gent&#39;</span><span class="p">,</span> <span class="s1">&#39;country&#39;</span><span class="p">:</span> <span class="s1">&#39;Belgium&#39;</span><span class="p">}))</span>
+    <span class="n">author</span> <span class="o">=</span> <span class="n">P</span><span class="o">.</span><span class="n">Prop</span><span class="p">(</span><span class="n">tag</span><span class="o">=</span><span class="s1">&#39;author&#39;</span><span class="p">,</span> <span class="n">alias</span><span class="o">=</span><span class="s1">&#39;Alfred E Neuman&#39;</span><span class="p">,</span>
+                    <span class="n">address</span><span class="o">=</span><span class="n">CDict</span><span class="p">({</span><span class="s1">&#39;street&#39;</span><span class="p">:</span> <span class="s1">&#39;Krijgslaan&#39;</span><span class="p">,</span> <span class="s1">&#39;city&#39;</span><span class="p">:</span> <span class="s1">&#39;Gent&#39;</span><span class="p">,</span>
+                                   <span class="s1">&#39;country&#39;</span><span class="p">:</span> <span class="s1">&#39;Belgium&#39;</span><span class="p">}))</span>
 
     <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">getProp</span><span class="p">(</span><span class="n">tag</span><span class="o">=</span><span class="s1">&#39;author&#39;</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
 
@@ -907,7 +930,9 @@
     <span class="n">author</span><span class="o">.</span><span class="n">address</span><span class="o">.</span><span class="n">street</span> <span class="o">=</span> <span class="s1">&#39;Wiemersdreef&#39;</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">author</span><span class="o">.</span><span class="n">address</span><span class="o">.</span><span class="n">street</span><span class="p">)</span>
 
-    <span class="n">author</span> <span class="o">=</span> <span class="n">P</span><span class="o">.</span><span class="n">Prop</span><span class="p">(</span><span class="n">tag</span><span class="o">=</span><span class="s1">&#39;author&#39;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;John Doe&#39;</span><span class="p">,</span> <span class="n">address</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;city&#39;</span><span class="p">:</span> <span class="s1">&#39;London&#39;</span><span class="p">,</span> <span class="s1">&#39;street&#39;</span><span class="p">:</span> <span class="s1">&#39;Downing Street 10&#39;</span><span class="p">,</span> <span class="s1">&#39;country&#39;</span><span class="p">:</span> <span class="s1">&#39;United Kingdom&#39;</span><span class="p">})</span>
+    <span class="n">author</span> <span class="o">=</span> <span class="n">P</span><span class="o">.</span><span class="n">Prop</span><span class="p">(</span><span class="n">tag</span><span class="o">=</span><span class="s1">&#39;author&#39;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;John Doe&#39;</span><span class="p">,</span>
+                    <span class="n">address</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;city&#39;</span><span class="p">:</span> <span class="s1">&#39;London&#39;</span><span class="p">,</span> <span class="s1">&#39;street&#39;</span><span class="p">:</span> <span class="s1">&#39;Downing Street 10&#39;</span><span class="p">,</span>
+                             <span class="s1">&#39;country&#39;</span><span class="p">:</span> <span class="s1">&#39;United Kingdom&#39;</span><span class="p">})</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">author</span><span class="p">)</span>
 
     <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">P</span><span class="o">.</span><span class="n">getProp</span><span class="p">(</span><span class="n">rec</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">]):</span>
@@ -947,11 +972,9 @@
     <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">P</span><span class="o">.</span><span class="n">getProp</span><span class="p">():</span>
         <span class="nb">print</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
 
-    <span class="c1">#exit()</span>
-
-    <span class="n">times</span> <span class="o">=</span> <span class="n">arange</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
-    <span class="n">values</span> <span class="o">=</span> <span class="n">square</span><span class="p">(</span><span class="n">times</span><span class="p">)</span>
-    <span class="n">amp</span> <span class="o">=</span> <span class="n">Amplitude</span><span class="p">(</span><span class="n">column_stack</span><span class="p">([</span><span class="n">times</span><span class="p">,</span> <span class="n">values</span><span class="p">]))</span>
+    <span class="n">times</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+    <span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">square</span><span class="p">(</span><span class="n">times</span><span class="p">)</span>
+    <span class="n">amp</span> <span class="o">=</span> <span class="n">Amplitude</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">times</span><span class="p">,</span> <span class="n">values</span><span class="p">]))</span>
     <span class="n">P</span><span class="o">.</span><span class="n">Prop</span><span class="p">(</span><span class="n">amplitude</span><span class="o">=</span><span class="n">amp</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;amp1&#39;</span><span class="p">)</span>
 
     <span class="n">P1</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]</span>
@@ -988,8 +1011,12 @@
         <span class="nb">print</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
 
     <span class="n">vert</span> <span class="o">=</span> <span class="n">ElemSection</span><span class="p">(</span><span class="s1">&#39;IPEA100&#39;</span><span class="p">,</span> <span class="s1">&#39;steel&#39;</span><span class="p">)</span>
-    <span class="n">hor</span> <span class="o">=</span> <span class="n">ElemSection</span><span class="p">({</span><span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;IPEM800&#39;</span><span class="p">,</span> <span class="s1">&#39;A&#39;</span><span class="p">:</span> <span class="mi">951247</span><span class="p">,</span> <span class="s1">&#39;I&#39;</span><span class="p">:</span> <span class="n">CDict</span><span class="p">({</span><span class="s1">&#39;Ix&#39;</span><span class="p">:</span> <span class="mi">1542</span><span class="p">,</span> <span class="s1">&#39;Iy&#39;</span><span class="p">:</span> <span class="mi">6251</span><span class="p">,</span> <span class="s1">&#39;Ixy&#39;</span><span class="p">:</span> <span class="mi">352</span><span class="p">})},</span> <span class="p">{</span><span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;S400&#39;</span><span class="p">,</span> <span class="s1">&#39;E&#39;</span><span class="p">:</span> <span class="mi">210</span><span class="p">,</span> <span class="s1">&#39;fy&#39;</span><span class="p">:</span> <span class="mi">400</span><span class="p">})</span>
-    <span class="n">circ</span> <span class="o">=</span> <span class="n">ElemSection</span><span class="p">({</span><span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;circle&#39;</span><span class="p">,</span> <span class="s1">&#39;radius&#39;</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">&#39;sectiontype&#39;</span><span class="p">:</span> <span class="s1">&#39;circ&#39;</span><span class="p">},</span> <span class="s1">&#39;steel&#39;</span><span class="p">)</span>
+    <span class="n">hor</span> <span class="o">=</span> <span class="n">ElemSection</span><span class="p">({</span><span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;IPEM800&#39;</span><span class="p">,</span>
+                       <span class="s1">&#39;A&#39;</span><span class="p">:</span> <span class="mi">951247</span><span class="p">,</span>
+                       <span class="s1">&#39;I&#39;</span><span class="p">:</span> <span class="n">CDict</span><span class="p">({</span><span class="s1">&#39;Ix&#39;</span><span class="p">:</span> <span class="mi">1542</span><span class="p">,</span> <span class="s1">&#39;Iy&#39;</span><span class="p">:</span> <span class="mi">6251</span><span class="p">,</span> <span class="s1">&#39;Ixy&#39;</span><span class="p">:</span> <span class="mi">352</span><span class="p">})},</span>
+                      <span class="p">{</span><span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;S400&#39;</span><span class="p">,</span> <span class="s1">&#39;E&#39;</span><span class="p">:</span> <span class="mi">210</span><span class="p">,</span> <span class="s1">&#39;fy&#39;</span><span class="p">:</span> <span class="mi">400</span><span class="p">})</span>
+    <span class="n">circ</span> <span class="o">=</span> <span class="n">ElemSection</span><span class="p">({</span><span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;circle&#39;</span><span class="p">,</span> <span class="s1">&#39;radius&#39;</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">&#39;sectiontype&#39;</span><span class="p">:</span> <span class="s1">&#39;circ&#39;</span><span class="p">},</span>
+                       <span class="s1">&#39;steel&#39;</span><span class="p">)</span>
 
     <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Materials&quot;</span><span class="p">)</span>
     <span class="n">Mat</span> <span class="o">=</span> <span class="n">P</span><span class="o">.</span><span class="n">matDB</span><span class="p">()</span>
@@ -1001,10 +1028,8 @@
     <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">Sec</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="n">Sec</span><span class="p">[</span><span class="n">s</span><span class="p">])</span>
 
-
     <span class="n">q1</span> <span class="o">=</span> <span class="n">ElemLoad</span><span class="p">(</span><span class="s1">&#39;PZ&#39;</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">)</span>
     <span class="n">q2</span> <span class="o">=</span> <span class="n">ElemLoad</span><span class="p">(</span><span class="s1">&#39;PY&#39;</span><span class="p">,</span> <span class="mf">3.14</span><span class="p">)</span>
-
 
     <span class="n">top</span> <span class="o">=</span> <span class="n">P</span><span class="o">.</span><span class="n">elemProp</span><span class="p">(</span><span class="nb">set</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;B22&#39;</span><span class="p">,</span> <span class="n">section</span><span class="o">=</span><span class="n">hor</span><span class="p">,</span> <span class="n">dload</span><span class="o">=</span><span class="n">q1</span><span class="p">)</span>
     <span class="n">column</span> <span class="o">=</span> <span class="n">P</span><span class="o">.</span><span class="n">elemProp</span><span class="p">(</span><span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;B22&#39;</span><span class="p">,</span> <span class="n">section</span><span class="o">=</span><span class="n">vert</span><span class="p">)</span>
@@ -1042,7 +1067,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -1050,7 +1075,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jul 03, 2019.
+      Last updated on Nov 12, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

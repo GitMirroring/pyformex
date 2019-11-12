@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>arraytools &#8212; pyFormex 1.2.0-r1 documentation</title>
+    <title>arraytools &#8212; pyFormex 1.1.99-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -131,33 +131,19 @@
 <span class="sd">    this module only depends on numpy and can be used outside</span>
 <span class="sd">    of pyFormex without changes.</span>
 
-<span class="sd">Definitions imported from numpy</span>
-<span class="sd">~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</span>
-<span class="sd">These all have the obvious meaning. Seed numpy documentation for details:</span>
-<span class="sd">**pi**, **sin**, **cos**, **tan**,</span>
-<span class="sd">**arcsin**, **arccos**, **arctan**, **arctan2**,</span>
-<span class="sd">**sqrt**, **abs**</span>
-<span class="sd">**linalg.norm**</span>
-
 <span class="sd">&quot;&quot;&quot;</span>
 
 <span class="kn">import</span> <span class="nn">warnings</span>
-<span class="kn">from</span> <span class="nn">itertools</span> <span class="k">import</span> <span class="n">combinations</span><span class="p">,</span> <span class="n">permutations</span>
+
 <span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
-<span class="kn">from</span> <span class="nn">numpy</span> <span class="k">import</span> <span class="n">random</span>
 
-<span class="c1"># TODO: REMOVE</span>
-<span class="c1"># For now, we need it for the doctests, and for other modules</span>
-<span class="c1"># that import * from arraytools</span>
-<span class="kn">from</span> <span class="nn">numpy</span> <span class="k">import</span> <span class="o">*</span>
-
-<span class="c1"># TODO: move this to script globals</span>
-<span class="kn">from</span> <span class="nn">numpy</span> <span class="k">import</span> <span class="n">pi</span><span class="p">,</span> <span class="n">sin</span><span class="p">,</span> <span class="n">cos</span><span class="p">,</span> <span class="n">tan</span><span class="p">,</span> <span class="n">arcsin</span><span class="p">,</span> <span class="n">arccos</span><span class="p">,</span> <span class="n">arctan</span><span class="p">,</span> <span class="n">arctan2</span><span class="p">,</span> <span class="n">sqrt</span><span class="p">,</span> <span class="nb">abs</span>
-
-<span class="c1"># TODO: this should be merged with the norm2, norm, min, max functions</span>
-<span class="c1"># from plugins.postproc</span>
-<span class="kn">from</span> <span class="nn">numpy.linalg</span> <span class="k">import</span> <span class="n">norm</span>
-
+<span class="c1"># NOTE: this overrides the Python builtin function abs. This is no</span>
+<span class="c1"># problem because np.abs works just like abs on a simple values and arrays.</span>
+<span class="c1"># But do not be tempted to override Python&#39;s sum with np.sum, because</span>
+<span class="c1"># these work very differently on multidimensional arrays and have other</span>
+<span class="c1"># optional arguments.</span>
+<span class="kn">from</span> <span class="nn">numpy</span> <span class="k">import</span> <span class="p">(</span><span class="n">pi</span><span class="p">,</span> <span class="n">sin</span><span class="p">,</span> <span class="n">cos</span><span class="p">,</span> <span class="n">tan</span><span class="p">,</span> <span class="n">arcsin</span><span class="p">,</span> <span class="n">arccos</span><span class="p">,</span> <span class="n">arctan</span><span class="p">,</span>  <span class="c1"># noqa: F401</span>
+                   <span class="n">arctan2</span><span class="p">,</span> <span class="n">sqrt</span><span class="p">,</span> <span class="nb">abs</span><span class="p">)</span>
 
 <span class="n">_attributes_</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Float&#39;</span><span class="p">,</span> <span class="s1">&#39;Int&#39;</span><span class="p">,</span> <span class="s1">&#39;DEG&#39;</span><span class="p">,</span> <span class="s1">&#39;RAD&#39;</span><span class="p">,</span> <span class="s1">&#39;golden_ratio&#39;</span><span class="p">]</span>
 
@@ -177,6 +163,7 @@
 <span class="c1">#</span>
 <span class="c1"># Functions for checking types, values and array dimensions</span>
 <span class="c1">###########################################################</span>
+
 
 <div class="viewcode-block" id="isInt"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.isInt">[docs]</a><span class="k">def</span> <span class="nf">isInt</span><span class="p">(</span><span class="n">obj</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Test if an object is an integer number.</span>
@@ -210,7 +197,7 @@
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; isFloat(1.)</span>
 <span class="sd">    True</span>
-<span class="sd">    &gt;&gt;&gt; isFloat(array([1,2],dtype=np.float32)[1])</span>
+<span class="sd">    &gt;&gt;&gt; isFloat(np.array([1,2],dtype=np.float32)[1])</span>
 <span class="sd">    True</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">return</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="p">(</span><span class="nb">float</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">))</span></div>
@@ -232,9 +219,9 @@
 <span class="sd">    True</span>
 <span class="sd">    &gt;&gt;&gt; isNum(1.0)</span>
 <span class="sd">    True</span>
-<span class="sd">    &gt;&gt;&gt; isNum(array([1,2],dtype=np.int32)[1])</span>
+<span class="sd">    &gt;&gt;&gt; isNum(np.array([1,2],dtype=np.int32)[1])</span>
 <span class="sd">    True</span>
-<span class="sd">    &gt;&gt;&gt; isNum(array([1,2],dtype=np.float32)[1])</span>
+<span class="sd">    &gt;&gt;&gt; isNum(np.array([1,2],dtype=np.float32)[1])</span>
 <span class="sd">    True</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">return</span> <span class="n">isInt</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span> <span class="ow">or</span> <span class="n">isFloat</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span></div>
@@ -280,7 +267,8 @@
             <span class="k">raise</span> <span class="ne">ValueError</span>
         <span class="k">return</span> <span class="n">a</span>
     <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Expected an int in the range(</span><span class="si">%s</span><span class="s2">, </span><span class="si">%s</span><span class="s2">), got: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="nb">min</span><span class="p">,</span> <span class="nb">max</span><span class="p">,</span> <span class="n">value</span><span class="p">))</span></div>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="n">f</span><span class="s2">&quot;Expected an int in the range(</span><span class="si">{min}</span><span class="s2">, </span><span class="si">{max}</span><span class="s2">), got: </span><span class="si">{value}</span><span class="s2">&quot;</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="checkFloat"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.checkFloat">[docs]</a><span class="k">def</span> <span class="nf">checkFloat</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">min</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="nb">max</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
@@ -322,8 +310,9 @@
         <span class="k">if</span> <span class="nb">max</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">a</span> <span class="o">&gt;</span> <span class="nb">max</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span>
         <span class="k">return</span> <span class="n">a</span>
-    <span class="k">except</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Expected a float in the range(</span><span class="si">%s</span><span class="s2">, </span><span class="si">%s</span><span class="s2">), got: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="nb">min</span><span class="p">,</span> <span class="nb">max</span><span class="p">,</span> <span class="n">value</span><span class="p">))</span></div>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="n">f</span><span class="s2">&quot;Expected a float in the range(</span><span class="si">{min}</span><span class="s2">, </span><span class="si">{max}</span><span class="s2">), got: </span><span class="si">{value}</span><span class="s2">&quot;</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="checkBroadcast"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.checkBroadcast">[docs]</a><span class="k">def</span> <span class="nf">checkBroadcast</span><span class="p">(</span><span class="n">shape1</span><span class="p">,</span> <span class="n">shape2</span><span class="p">):</span>
@@ -384,13 +373,15 @@
     <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="checkArray"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.checkArray">[docs]</a><span class="k">def</span> <span class="nf">checkArray</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">allow</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ndim</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">bcast</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="checkArray"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.checkArray">[docs]</a><span class="k">def</span> <span class="nf">checkArray</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">allow</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ndim</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+               <span class="n">bcast</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">subok</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Check that an array a has the correct shape, type and/or size.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    a: :term:`array_like`</span>
-<span class="sd">        Anything that can be converted into a numpy array.</span>
+<span class="sd">        An instance of a numpy.ndarray or a subclass thereof, or anything</span>
+<span class="sd">        that can be converted into a numpy array.</span>
 <span class="sd">    shape: tuple of ints, optional</span>
 <span class="sd">        If provided, the shape of the array should match this value</span>
 <span class="sd">        along each axis for which a nonzero value is specified. The</span>
@@ -409,6 +400,10 @@
 <span class="sd">    bcast: tuple of ints, optional</span>
 <span class="sd">        If provided, the array&#39;s shape should be broadcast comaptible with</span>
 <span class="sd">        the specified shape.</span>
+<span class="sd">    subok: bool, optional</span>
+<span class="sd">        If True, the returned array is of the same class as the input array</span>
+<span class="sd">        ``a``, if possible. If False (default), the returned array is always</span>
+<span class="sd">        of the base type numpy.ndarray.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -416,6 +411,8 @@
 <span class="sd">        The checked_array is equivalent to the input data. It has the same</span>
 <span class="sd">        contents and shape. It also has the same type, unless ``kind`` is</span>
 <span class="sd">        is provided, in which case the result is converted to this type.</span>
+<span class="sd">        If ``subok=True`` was provided, the returned array will be of the</span>
+<span class="sd">        same array subclass as the input ``a``, if possible.</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
@@ -454,7 +451,7 @@
 
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asanyarray</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="k">if</span> <span class="n">subok</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">shape</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">shape</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span>
             <span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">shape</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
@@ -485,7 +482,10 @@
             <span class="n">checkBroadcast</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">bcast</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">a</span>
     <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Invalid array</span><span class="se">\n</span><span class="s2">  Expected shape </span><span class="si">%s</span><span class="s2">, kind </span><span class="si">%s</span><span class="s2">, size </span><span class="si">%s</span><span class="s2">, ndim </span><span class="si">%s</span><span class="se">\n</span><span class="s2">  Got: shape </span><span class="si">%s</span><span class="s2">, kind </span><span class="si">%s</span><span class="s2">, size </span><span class="si">%s</span><span class="s2">, ndim </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">shape</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">ndim</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">kind</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">ndim</span><span class="p">))</span></div>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="s2">&quot;Invalid array</span><span class="se">\n</span><span class="s2">  Expected: &quot;</span>
+            <span class="n">f</span><span class="s2">&quot;shape </span><span class="si">{shape}</span><span class="s2">, kind </span><span class="si">{kind}</span><span class="s2">, size </span><span class="si">{size}</span><span class="s2">, ndim </span><span class="si">{ndim}</span><span class="se">\n</span><span class="s2">  Got:&quot;</span>
+            <span class="n">f</span><span class="s2">&quot;shape </span><span class="si">{a.shape}</span><span class="s2">, kind </span><span class="si">{a.dtype.kind}</span><span class="s2">, size </span><span class="si">{a.size}</span><span class="s2">, ndim </span><span class="si">{a.ndim}</span><span class="s2">&quot;</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="checkArray1D"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.checkArray1D">[docs]</a><span class="k">def</span> <span class="nf">checkArray1D</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">allow</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
@@ -550,9 +550,9 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">nrs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">nrs</span><span class="p">)</span>
     <span class="n">uniq</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">nrs</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">uniq</span><span class="o">.</span><span class="n">size</span> <span class="o">!=</span> <span class="n">nrs</span><span class="o">.</span><span class="n">size</span> <span class="ow">or</span> \
-           <span class="p">(</span><span class="n">nmin</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">uniq</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">nmin</span><span class="p">)</span> <span class="ow">or</span> \
-           <span class="p">(</span><span class="n">nmax</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">uniq</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">&gt;</span> <span class="n">nmax</span><span class="p">):</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">uniq</span><span class="o">.</span><span class="n">size</span> <span class="o">!=</span> <span class="n">nrs</span><span class="o">.</span><span class="n">size</span>
+            <span class="ow">or</span> <span class="p">(</span><span class="n">nmin</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">uniq</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">nmin</span><span class="p">)</span>
+            <span class="ow">or</span> <span class="p">(</span><span class="n">nmax</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">uniq</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">&gt;</span> <span class="n">nmax</span><span class="p">)):</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Values not unique or not in range&quot;</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">uniq</span></div>
 
@@ -561,6 +561,7 @@
 <span class="c1">##   Some generic array functions</span>
 <span class="c1">##</span>
 <span class="c1">#########################</span>
+
 
 <div class="viewcode-block" id="addAxis"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.addAxis">[docs]</a><span class="k">def</span> <span class="nf">addAxis</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">axis</span><span class="p">,</span> <span class="n">warn</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Add an additional axis with length 1 to an array.</span>
@@ -587,7 +588,7 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; A = array([[1,2,3],[4,5,6]])</span>
+<span class="sd">    &gt;&gt;&gt; A = np.array([[1,2,3],[4,5,6]])</span>
 <span class="sd">    &gt;&gt;&gt; addAxis(A,0)</span>
 <span class="sd">    array([[[1, 2, 3],</span>
 <span class="sd">            [4, 5, 6]]])</span>
@@ -699,9 +700,9 @@
     <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
     <span class="n">n</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="n">axis</span><span class="p">]</span>
     <span class="k">if</span> <span class="n">order</span> <span class="o">==</span> <span class="s1">&#39;reverse&#39;</span><span class="p">:</span>
-        <span class="n">order</span> <span class="o">=</span> <span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
     <span class="k">elif</span> <span class="n">order</span> <span class="o">==</span> <span class="s1">&#39;random&#39;</span><span class="p">:</span>
-        <span class="n">order</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+        <span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">order</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">a</span><span class="o">.</span><span class="n">take</span><span class="p">(</span><span class="n">order</span><span class="p">,</span> <span class="n">axis</span><span class="p">)</span></div>
@@ -733,7 +734,7 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; A = array([[1,2,3],[4,5,6]])</span>
+<span class="sd">    &gt;&gt;&gt; A = np.array([[1,2,3],[4,5,6]])</span>
 <span class="sd">    &gt;&gt;&gt; reverseAxis(A)</span>
 <span class="sd">    array([[3, 2, 1],</span>
 <span class="sd">           [6, 5, 4]])</span>
@@ -766,9 +767,9 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; interleave(arange(4), 10*arange(3))</span>
+<span class="sd">    &gt;&gt;&gt; interleave(np.arange(4), 10*np.arange(3))</span>
 <span class="sd">    array([ 0,  0,  1, 10,  2, 20,  3])</span>
-<span class="sd">    &gt;&gt;&gt; a = arange(8).reshape(2,4)</span>
+<span class="sd">    &gt;&gt;&gt; a = np.arange(8).reshape(2,4)</span>
 <span class="sd">    &gt;&gt;&gt; print(interleave(a,10*a))</span>
 <span class="sd">    [[ 0  1  2  3]</span>
 <span class="sd">     [ 0 10 20 30]</span>
@@ -780,7 +781,7 @@
     <span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">a</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">-</span><span class="n">b</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="ow">or</span> <span class="n">a</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">!=</span> <span class="n">b</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">:]:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Array sizes not compatible for interleave&quot;</span><span class="p">)</span>
-    <span class="n">c</span> <span class="o">=</span> <span class="n">empty</span><span class="p">((</span><span class="n">a</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">+</span><span class="n">b</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],)</span><span class="o">+</span><span class="n">a</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">a</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">a</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">+</span><span class="n">b</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],)</span><span class="o">+</span><span class="n">a</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">a</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
     <span class="n">c</span><span class="p">[</span><span class="mi">0</span><span class="p">::</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">a</span>
     <span class="n">c</span><span class="p">[</span><span class="mi">1</span><span class="p">::</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">b</span>
     <span class="k">return</span> <span class="n">c</span></div>
@@ -814,7 +815,7 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; a = arange(6).reshape(2,3)</span>
+<span class="sd">    &gt;&gt;&gt; a = np.arange(6).reshape(2,3)</span>
 <span class="sd">    &gt;&gt;&gt; print(a)</span>
 <span class="sd">    [[0 1 2]</span>
 <span class="sd">     [3 4 5]]</span>
@@ -907,15 +908,15 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; concat([array([0,1]),array([]),array([2,3])])</span>
+<span class="sd">    &gt;&gt;&gt; concat([np.array([0,1]),np.array([]),np.array([2,3])])</span>
 <span class="sd">    array([0, 1, 2, 3])</span>
 
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">al</span> <span class="o">=</span> <span class="p">[</span><span class="n">a</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">al</span> <span class="k">if</span> <span class="n">a</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">]</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">al</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">concatenate</span><span class="p">(</span><span class="n">al</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">al</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">array</span><span class="p">([])</span></div>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([])</span></div>
 
 
 <div class="viewcode-block" id="splitrange"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.splitrange">[docs]</a><span class="k">def</span> <span class="nf">splitrange</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">nblk</span><span class="p">):</span>
@@ -944,9 +945,9 @@
 <span class="sd">    array([0, 2, 5, 7])</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="n">nblk</span><span class="p">:</span>
-        <span class="n">ndata</span> <span class="o">=</span> <span class="p">(</span><span class="n">arange</span><span class="p">(</span><span class="n">nblk</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">n</span> <span class="o">*</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">nblk</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+        <span class="n">ndata</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">nblk</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">n</span> <span class="o">*</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">nblk</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">ndata</span> <span class="o">=</span> <span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">ndata</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">ndata</span></div>
 
 
@@ -976,11 +977,11 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; splitar(arange(7),3)</span>
+<span class="sd">    &gt;&gt;&gt; splitar(np.arange(7),3)</span>
 <span class="sd">    [array([0, 1]), array([2, 3, 4]), array([5, 6])]</span>
-<span class="sd">    &gt;&gt;&gt; splitar(arange(7),3,close=True)</span>
+<span class="sd">    &gt;&gt;&gt; splitar(np.arange(7),3,close=True)</span>
 <span class="sd">    [array([0, 1, 2]), array([2, 3, 4]), array([4, 5, 6])]</span>
-<span class="sd">    &gt;&gt;&gt; X = array([[0.,1.,2.],[3.,4.,5.]])</span>
+<span class="sd">    &gt;&gt;&gt; X = np.array([[0.,1.,2.],[3.,4.,5.]])</span>
 <span class="sd">    &gt;&gt;&gt; splitar(X,2)</span>
 <span class="sd">    [array([[ 0.,  1.,  2.]]), array([[ 3.,  4.,  5.]])]</span>
 <span class="sd">    &gt;&gt;&gt; splitar(np.matrix(X),2,axis=-1)</span>
@@ -991,7 +992,7 @@
 <span class="sd">    [array([[ 0.,  1.,  2.],</span>
 <span class="sd">           [ 3.,  4.,  5.]])]</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">a</span> <span class="o">=</span> <span class="n">asanyarray</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="o">.</span><span class="n">swapaxes</span><span class="p">(</span><span class="n">axis</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asanyarray</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="o">.</span><span class="n">swapaxes</span><span class="p">(</span><span class="n">axis</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
     <span class="n">na</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
     <span class="k">if</span> <span class="n">close</span><span class="p">:</span>
         <span class="n">na</span> <span class="o">-=</span> <span class="mi">1</span>
@@ -1023,7 +1024,7 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; a = array([[ [1.,0.,0.], [0.,1.,0.] ],</span>
+<span class="sd">    &gt;&gt;&gt; a = np.array([[ [1.,0.,0.], [0.,1.,0.] ],</span>
 <span class="sd">    ...            [ [2.,0.,0.], [0.,2.,0.] ] ])</span>
 <span class="sd">    &gt;&gt;&gt; print(minmax(a,axis=1))</span>
 <span class="sd">    [[[ 0. 0. 0.]</span>
@@ -1062,7 +1063,7 @@
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; stretch([1.,2.,3.],min=0,max=1)</span>
 <span class="sd">    array([ 0. , 0.5, 1. ])</span>
-<span class="sd">    &gt;&gt;&gt; A = arange(6).reshape(2,3)</span>
+<span class="sd">    &gt;&gt;&gt; A = np.arange(6).reshape(2,3)</span>
 <span class="sd">    &gt;&gt;&gt; stretch(A,min=20,max=30)</span>
 <span class="sd">    array([[20, 22, 24],</span>
 <span class="sd">           [26, 28, 30]])</span>
@@ -1169,7 +1170,7 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; a = arange(5).astype(np.int8)</span>
+<span class="sd">    &gt;&gt;&gt; a = np.arange(5).astype(np.int8)</span>
 <span class="sd">    &gt;&gt;&gt; print(array2str(a))</span>
 <span class="sd">    array([0, 1, 2, 3, 4])</span>
 <span class="sd">    &gt;&gt;&gt; a</span>
@@ -1266,7 +1267,7 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">shape</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span>
     <span class="n">size</span> <span class="o">=</span> <span class="n">shape</span><span class="o">.</span><span class="n">prod</span><span class="p">()</span>
-    <span class="n">data</span> <span class="o">=</span> <span class="n">fromfile</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="n">size</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="n">sep</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fromfile</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="n">size</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="n">sep</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">sep</span> <span class="o">==</span> <span class="s1">&#39;&#39;</span><span class="p">:</span>
         <span class="n">pos</span> <span class="o">=</span> <span class="n">fil</span><span class="o">.</span><span class="n">tell</span><span class="p">()</span>
         <span class="n">byte</span> <span class="o">=</span> <span class="n">fil</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
@@ -1297,7 +1298,7 @@
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; powers(2,5)</span>
 <span class="sd">    [1, 2, 4, 8, 16, 32]</span>
-<span class="sd">    &gt;&gt;&gt; powers(array([1.0,2.0]),5)</span>
+<span class="sd">    &gt;&gt;&gt; powers(np.array([1.0,2.0]),5)</span>
 <span class="sd">    [array([ 1.,  1.]), array([ 1.,  2.]), array([ 1.,  4.]), \</span>
 <span class="sd">    array([ 1.,  8.]), array([  1.,  16.]), array([  1.,  32.])]</span>
 <span class="sd">    &quot;&quot;&quot;</span>
@@ -1344,7 +1345,7 @@
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; print(sind(30), sind(pi/6,RAD))</span>
 <span class="sd">    0.5 0.5</span>
-<span class="sd">    &gt;&gt;&gt; sind(array([0.,30.,45.,60.,90.]))</span>
+<span class="sd">    &gt;&gt;&gt; sind(np.array([0.,30.,45.,60.,90.]))</span>
 <span class="sd">    array([ 0.  ,  0.5 ,  0.71,  0.87,  1.  ])</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">arg</span><span class="o">*</span><span class="n">angle_spec</span><span class="p">)</span></div>
@@ -1452,7 +1453,7 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; print(&quot;{:.1f} {:.4f}&quot;.format(arcsind(0.5), arcsind(1.0,RAD)))</span>
+<span class="sd">    &gt;&gt;&gt; print(f&quot;{arcsind(0.5):.1f} {arcsind(1.0,RAD):.4f}&quot;)</span>
 <span class="sd">    30.0 1.5708</span>
 <span class="sd">    &gt;&gt;&gt; arcsind(-1)</span>
 <span class="sd">    -90.0</span>
@@ -1492,9 +1493,9 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; print(&quot;{:.1f} {:.4f}&quot;.format(arccosd(0.5), arccosd(-1.0,RAD)))</span>
+<span class="sd">    &gt;&gt;&gt; print(f&quot;{arccosd(0.5):.1f} {arccosd(-1.0,RAD):.4f}&quot;)</span>
 <span class="sd">    60.0 3.1416</span>
-<span class="sd">    &gt;&gt;&gt; arccosd(array([-1,0,1]))</span>
+<span class="sd">    &gt;&gt;&gt; arccosd(np.array([-1,0,1]))</span>
 <span class="sd">    array([ 180.,   90.,    0.])</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">arccos</span><span class="p">(</span><span class="n">arg</span><span class="p">)</span><span class="o">/</span><span class="n">angle_spec</span></div>
@@ -1531,9 +1532,9 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 
-<span class="sd">    &gt;&gt;&gt; print(&quot;{:.1f} {:.4f}&quot;.format(arctand(1.0), arctand(-1.0,RAD)))</span>
+<span class="sd">    &gt;&gt;&gt; print(f&quot;{arctand(1.0):.1f} {arctand(-1.0,RAD):.4f}&quot;)</span>
 <span class="sd">    45.0 -0.7854</span>
-<span class="sd">    &gt;&gt;&gt; arctand(array([-inf,-1,0,1,inf]))</span>
+<span class="sd">    &gt;&gt;&gt; arctand(np.array([-np.inf,-1,0,1,np.inf]))</span>
 <span class="sd">    array([-90., -45.,   0.,  45.,  90.])</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">arctan</span><span class="p">(</span><span class="n">arg</span><span class="p">)</span><span class="o">/</span><span class="n">angle_spec</span></div>
@@ -1579,14 +1580,15 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; print(&quot;{:.1f} {:.4f}&quot;.format(arctand2(0.0,-1.0), arctand2(-sqrt(0.5),-sqrt(0.5),RAD)))</span>
+<span class="sd">    &gt;&gt;&gt; print(f&quot;{arctand2(0.0,-1.0):.1f} &quot;</span>
+<span class="sd">    ...       f&quot;{arctand2(-sqrt(0.5),-sqrt(0.5),RAD):.4f}&quot;)</span>
 <span class="sd">    180.0 -2.3562</span>
-<span class="sd">    &gt;&gt;&gt; arctand2(array([0., 1., 0., -1.]), np.array([1., 0., -1., 0.]))</span>
+<span class="sd">    &gt;&gt;&gt; arctand2(np.array([0., 1., 0., -1.]), np.array([1., 0., -1., 0.]))</span>
 <span class="sd">    array([   0.,   90.,  180.,  -90.])</span>
 <span class="sd">    &gt;&gt;&gt; arctand2(2.,2.)</span>
 <span class="sd">    45.0</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">arctan2</span><span class="p">(</span><span class="n">sin</span><span class="p">,</span> <span class="n">cos</span><span class="p">)</span><span class="o">/</span><span class="n">angle_spec</span></div>
+    <span class="k">return</span> <span class="n">arctan2</span><span class="p">(</span><span class="n">sin</span><span class="p">,</span> <span class="n">cos</span><span class="p">)</span><span class="o">/</span><span class="n">angle_spec</span></div>
 
 
 <div class="viewcode-block" id="niceLogSize"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.niceLogSize">[docs]</a><span class="k">def</span> <span class="nf">niceLogSize</span><span class="p">(</span><span class="n">f</span><span class="p">):</span>
@@ -1727,8 +1729,8 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; A = array( [[1.0, 1.0], [1.0,-1.0], [0.0, 5.0]] )</span>
-<span class="sd">    &gt;&gt;&gt; B = array( [[5.0, 3.0], [2.0, 3.0], [1.33,2.0]] )</span>
+<span class="sd">    &gt;&gt;&gt; A = np.array( [[1.0, 1.0], [1.0,-1.0], [0.0, 5.0]] )</span>
+<span class="sd">    &gt;&gt;&gt; B = np.array( [[5.0, 3.0], [2.0, 3.0], [1.33,2.0]] )</span>
 <span class="sd">    &gt;&gt;&gt; print(dotpr(A,B))</span>
 <span class="sd">    [ 8. -1. 10.]</span>
 <span class="sd">    &gt;&gt;&gt; print(dotpr(A,B,0))</span>
@@ -1763,7 +1765,7 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; A = array( [[1.0, 1.0], [1.0,-1.0], [0.0, 5.0]] )</span>
+<span class="sd">    &gt;&gt;&gt; A = np.array( [[1.0, 1.0], [1.0,-1.0], [0.0, 5.0]] )</span>
 <span class="sd">    &gt;&gt;&gt; print(length(A))</span>
 <span class="sd">    [ 1.41 1.41 5.  ]</span>
 <span class="sd">    &gt;&gt;&gt; print(length(A,0))</span>
@@ -1814,7 +1816,7 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; A = array( [[3.0, 3.0], [4.0,-3.0], [0.0, 0.0]] )</span>
+<span class="sd">    &gt;&gt;&gt; A = np.array( [[3.0, 3.0], [4.0,-3.0], [0.0, 0.0]] )</span>
 <span class="sd">    &gt;&gt;&gt; print(normalize(A))</span>
 <span class="sd">    [[ 0.71  0.71]</span>
 <span class="sd">     [ 0.8  -0.6 ]</span>
@@ -2042,7 +2044,7 @@
     <span class="k">if</span> <span class="n">isInt</span><span class="p">(</span><span class="n">v</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">v</span> <span class="ow">not</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;v should be one of 0, 1 or 2&quot;</span><span class="p">)</span>
-        <span class="n">u</span> <span class="o">=</span> <span class="n">zeros</span><span class="p">((</span><span class="mi">3</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">Float</span><span class="p">)</span>
+        <span class="n">u</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">3</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">Float</span><span class="p">)</span>
         <span class="n">u</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">v</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="mi">3</span><span class="p">,),</span> <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;f&#39;</span><span class="p">,</span> <span class="n">allow</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">)</span>
@@ -2096,8 +2098,8 @@
     <span class="n">s</span> <span class="o">=</span> <span class="n">sin</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">axis</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">f</span> <span class="o">=</span> <span class="p">[[</span><span class="n">c</span><span class="p">,</span> <span class="n">s</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="n">s</span><span class="p">,</span> <span class="n">c</span><span class="p">]]</span>
-    <span class="k">elif</span> <span class="n">array</span><span class="p">(</span><span class="n">axis</span><span class="p">)</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
-        <span class="n">f</span> <span class="o">=</span> <span class="n">zeros</span><span class="p">((</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+    <span class="k">elif</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">axis</span><span class="p">)</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">f</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
         <span class="n">axes</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
         <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">k</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[</span><span class="n">axis</span><span class="p">:]</span><span class="o">+</span><span class="n">axes</span><span class="p">[:</span><span class="n">axis</span><span class="p">]</span>
         <span class="n">f</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
@@ -2109,10 +2111,10 @@
         <span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">Z</span> <span class="o">=</span> <span class="n">unitVector</span><span class="p">(</span><span class="n">axis</span><span class="p">)</span>
         <span class="n">t</span> <span class="o">=</span> <span class="mf">1.</span><span class="o">-</span><span class="n">c</span>
         <span class="n">f</span> <span class="o">=</span> <span class="p">[[</span><span class="n">t</span><span class="o">*</span><span class="n">X</span><span class="o">*</span><span class="n">X</span> <span class="o">+</span> <span class="n">c</span><span class="p">,</span> <span class="n">t</span><span class="o">*</span><span class="n">X</span><span class="o">*</span><span class="n">Y</span> <span class="o">+</span> <span class="n">s</span><span class="o">*</span><span class="n">Z</span><span class="p">,</span> <span class="n">t</span><span class="o">*</span><span class="n">X</span><span class="o">*</span><span class="n">Z</span> <span class="o">-</span> <span class="n">s</span><span class="o">*</span><span class="n">Y</span><span class="p">],</span>
-              <span class="p">[</span><span class="n">t</span><span class="o">*</span><span class="n">Y</span><span class="o">*</span><span class="n">X</span> <span class="o">-</span> <span class="n">s</span><span class="o">*</span><span class="n">Z</span><span class="p">,</span> <span class="n">t</span><span class="o">*</span><span class="n">Y</span><span class="o">*</span><span class="n">Y</span> <span class="o">+</span> <span class="n">c</span><span class="p">,</span> <span class="n">t</span><span class="o">*</span><span class="n">Y</span><span class="o">*</span><span class="n">Z</span> <span class="o">+</span> <span class="n">s</span><span class="o">*</span><span class="n">X</span><span class="p">],</span>
-              <span class="p">[</span><span class="n">t</span><span class="o">*</span><span class="n">Z</span><span class="o">*</span><span class="n">X</span> <span class="o">+</span> <span class="n">s</span><span class="o">*</span><span class="n">Y</span><span class="p">,</span> <span class="n">t</span><span class="o">*</span><span class="n">Z</span><span class="o">*</span><span class="n">Y</span> <span class="o">-</span> <span class="n">s</span><span class="o">*</span><span class="n">X</span><span class="p">,</span> <span class="n">t</span><span class="o">*</span><span class="n">Z</span><span class="o">*</span><span class="n">Z</span> <span class="o">+</span> <span class="n">c</span><span class="p">]]</span>
+             <span class="p">[</span><span class="n">t</span><span class="o">*</span><span class="n">Y</span><span class="o">*</span><span class="n">X</span> <span class="o">-</span> <span class="n">s</span><span class="o">*</span><span class="n">Z</span><span class="p">,</span> <span class="n">t</span><span class="o">*</span><span class="n">Y</span><span class="o">*</span><span class="n">Y</span> <span class="o">+</span> <span class="n">c</span><span class="p">,</span> <span class="n">t</span><span class="o">*</span><span class="n">Y</span><span class="o">*</span><span class="n">Z</span> <span class="o">+</span> <span class="n">s</span><span class="o">*</span><span class="n">X</span><span class="p">],</span>
+             <span class="p">[</span><span class="n">t</span><span class="o">*</span><span class="n">Z</span><span class="o">*</span><span class="n">X</span> <span class="o">+</span> <span class="n">s</span><span class="o">*</span><span class="n">Y</span><span class="p">,</span> <span class="n">t</span><span class="o">*</span><span class="n">Z</span><span class="o">*</span><span class="n">Y</span> <span class="o">-</span> <span class="n">s</span><span class="o">*</span><span class="n">X</span><span class="p">,</span> <span class="n">t</span><span class="o">*</span><span class="n">Z</span><span class="o">*</span><span class="n">Z</span> <span class="o">+</span> <span class="n">c</span><span class="p">]]</span>
 
-    <span class="k">return</span> <span class="n">array</span><span class="p">(</span><span class="n">f</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">f</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="rotationMatrix3"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.rotationMatrix3">[docs]</a><span class="k">def</span> <span class="nf">rotationMatrix3</span><span class="p">(</span><span class="n">rx</span><span class="p">,</span> <span class="n">ry</span><span class="p">,</span> <span class="n">rz</span><span class="p">,</span> <span class="n">angle_spec</span><span class="o">=</span><span class="n">DEG</span><span class="p">):</span>
@@ -2156,7 +2158,7 @@
     <span class="n">Rx</span> <span class="o">=</span> <span class="n">rotationMatrix</span><span class="p">(</span><span class="n">rx</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">angle_spec</span><span class="o">=</span><span class="n">angle_spec</span><span class="p">)</span>
     <span class="n">Ry</span> <span class="o">=</span> <span class="n">rotationMatrix</span><span class="p">(</span><span class="n">ry</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">angle_spec</span><span class="o">=</span><span class="n">angle_spec</span><span class="p">)</span>
     <span class="n">Rz</span> <span class="o">=</span> <span class="n">rotationMatrix</span><span class="p">(</span><span class="n">rz</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">angle_spec</span><span class="o">=</span><span class="n">angle_spec</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">dot</span><span class="p">(</span><span class="n">Rx</span><span class="p">,</span> <span class="n">dot</span><span class="p">(</span><span class="n">Ry</span><span class="p">,</span> <span class="n">Rz</span><span class="p">))</span></div>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">Rx</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">Ry</span><span class="p">,</span> <span class="n">Rz</span><span class="p">))</span></div>
 
 
 <div class="viewcode-block" id="cardanAngles"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.cardanAngles">[docs]</a><span class="k">def</span> <span class="nf">cardanAngles</span><span class="p">(</span><span class="n">R</span><span class="p">,</span> <span class="n">angle_spec</span><span class="o">=</span><span class="n">DEG</span><span class="p">):</span>
@@ -2291,7 +2293,7 @@
 <span class="sd">    array([[ 1.,  0.,  0.],</span>
 <span class="sd">           [ 0.,  1.,  0.],</span>
 <span class="sd">           [ 0.,  0.,  1.]])</span>
-<span class="sd">    &gt;&gt;&gt; rotmat(eye(3,3))</span>
+<span class="sd">    &gt;&gt;&gt; rotmat(np.eye(3,3))</span>
 <span class="sd">    array([[-0.71,  0.71,  0.  ],</span>
 <span class="sd">           [-0.41, -0.41,  0.82],</span>
 <span class="sd">           [ 0.58,  0.58,  0.58]])</span>
@@ -2301,8 +2303,8 @@
 <span class="sd">    [[ 0.87  0.5   0.  ]</span>
 <span class="sd">     [-0.5   0.87  0.  ]</span>
 <span class="sd">     [ 0.   -0.    1.  ]]</span>
-<span class="sd">    &gt;&gt;&gt; B = array([[2.,0.,0.],[3*s,3*c,3]])</span>
-<span class="sd">    &gt;&gt;&gt; D = dot(B,R)    # Rotate some vectors with the matrix R</span>
+<span class="sd">    &gt;&gt;&gt; B = np.array([[2.,0.,0.],[3*s,3*c,3]])</span>
+<span class="sd">    &gt;&gt;&gt; D = np.dot(B,R)    # Rotate some vectors with the matrix R</span>
 <span class="sd">    &gt;&gt;&gt; print(D)</span>
 <span class="sd">    [[ 1.73  1.    0.  ]</span>
 <span class="sd">     [-0.    3.    3.  ]]</span>
@@ -2311,8 +2313,8 @@
     <span class="n">u</span> <span class="o">=</span> <span class="n">normalize</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">-</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
     <span class="n">v</span> <span class="o">=</span> <span class="n">normalize</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">-</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
     <span class="n">v</span> <span class="o">=</span> <span class="n">normalize</span><span class="p">(</span><span class="n">orthog</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">u</span><span class="p">))</span>
-    <span class="n">w</span> <span class="o">=</span> <span class="n">cross</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span>  <span class="c1"># is orthog and normalized</span>
-    <span class="n">m</span> <span class="o">=</span> <span class="n">row_stack</span><span class="p">([</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">w</span><span class="p">])</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cross</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span>  <span class="c1"># is orthog and normalized</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">row_stack</span><span class="p">([</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">w</span><span class="p">])</span>
     <span class="k">return</span> <span class="n">m</span></div>
 
 
@@ -2349,7 +2351,7 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; R,T = trfmat(eye(3,3), [[0,0,0],[1,0,0],[0,1,0]])</span>
+<span class="sd">    &gt;&gt;&gt; R,T = trfmat(np.eye(3,3), [[0,0,0],[1,0,0],[0,1,0]])</span>
 <span class="sd">    &gt;&gt;&gt; print(R)</span>
 <span class="sd">    [[-0.71 -0.41  0.58]</span>
 <span class="sd">     [ 0.71 -0.41  0.58]</span>
@@ -2362,15 +2364,14 @@
     <span class="n">r1</span> <span class="o">=</span> <span class="n">rotmat</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
     <span class="n">r2</span> <span class="o">=</span> <span class="n">rotmat</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
     <span class="c1"># combined rotation matrix</span>
-    <span class="n">r</span> <span class="o">=</span> <span class="n">dot</span><span class="p">(</span><span class="n">r1</span><span class="o">.</span><span class="n">transpose</span><span class="p">(),</span> <span class="n">r2</span><span class="p">)</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">r1</span><span class="o">.</span><span class="n">transpose</span><span class="p">(),</span> <span class="n">r2</span><span class="p">)</span>
     <span class="c1"># translation vector (in a rotate first operation</span>
-    <span class="n">t</span> <span class="o">=</span> <span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">dot</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">r</span><span class="p">)</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">r</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">r</span><span class="p">,</span> <span class="n">t</span></div>
 
 
-
-<span class="c1"># TODO: we could allow here a None value for w, like in rotMatrix2</span>
 <div class="viewcode-block" id="rotMatrix"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.rotMatrix">[docs]</a><span class="k">def</span> <span class="nf">rotMatrix</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">w</span><span class="o">=</span><span class="p">[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">]):</span>
+    <span class="c1"># TODO: we could allow here a None value for w, like in rotMatrix2</span>
     <span class="sd">&quot;&quot;&quot;Create a rotation matrix that rotates global axis 0 to a given vector.</span>
 
 <span class="sd">    Parameters</span>
@@ -2432,20 +2433,20 @@
 <span class="sd">           [-0.71,  0.71,  0.  ],</span>
 <span class="sd">           [-0.41, -0.41,  0.82]])</span>
 
-<span class="sd">    &gt;&gt;&gt; dot([1,0,0], rotMatrix([1,1,1]))</span>
+<span class="sd">    &gt;&gt;&gt; np.dot([1,0,0], rotMatrix([1,1,1]))</span>
 <span class="sd">    array([ 0.58,  0.58,  0.58])</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">u</span> <span class="o">=</span> <span class="n">unitVector</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
     <span class="n">w</span> <span class="o">=</span> <span class="n">unitVector</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>
-    <span class="n">v</span> <span class="o">=</span> <span class="n">cross</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">u</span><span class="p">)</span>
+    <span class="n">v</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cross</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">u</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">length</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
         <span class="c1"># u and w are parallel</span>
         <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span> <span class="o">=</span> <span class="n">u</span>
-        <span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">])</span> <span class="k">if</span> <span class="n">x</span><span class="o">==</span><span class="mf">0.</span> <span class="ow">and</span> <span class="n">y</span><span class="o">==</span><span class="mf">0.</span> <span class="k">else</span> <span class="n">array</span><span class="p">([</span><span class="o">-</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="mf">0.</span><span class="p">])</span>
-        <span class="n">v</span> <span class="o">=</span> <span class="n">cross</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">u</span><span class="p">)</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">])</span> <span class="k">if</span> <span class="n">x</span><span class="o">==</span><span class="mf">0.</span> <span class="ow">and</span> <span class="n">y</span><span class="o">==</span><span class="mf">0.</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="o">-</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="mf">0.</span><span class="p">])</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cross</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">u</span><span class="p">)</span>
     <span class="n">v</span> <span class="o">=</span> <span class="n">unitVector</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
-    <span class="n">w</span> <span class="o">=</span> <span class="n">unitVector</span><span class="p">(</span><span class="n">cross</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">))</span>
-    <span class="n">m</span> <span class="o">=</span> <span class="n">row_stack</span><span class="p">([</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">w</span><span class="p">])</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">unitVector</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">cross</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">))</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">row_stack</span><span class="p">([</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">w</span><span class="p">])</span>
     <span class="k">return</span> <span class="n">m</span></div>
 
 
@@ -2628,7 +2629,9 @@
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    a: float :term:`array_like` (n+1,nd)</span>
-<span class="sd">        `nd`-dimensional coefficients of a polynom of degree `n` ``n`` *n* **n** in a scalar variable `u`. The coefficients are in order of increasing degree.</span>
+<span class="sd">        ``nd``-dimensional coefficients of a polynom of degree ``n``</span>
+<span class="sd">        in a scalar variable ``u``. The coefficients are in order of</span>
+<span class="sd">        increasing degree.</span>
 <span class="sd">    u: float :term:`array_like` (nu)</span>
 <span class="sd">        Parametric values where the polynom is to be evaluated.</span>
 
@@ -2689,20 +2692,22 @@
             <span class="n">x</span> <span class="o">=</span> <span class="n">b</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">/</span><span class="n">A</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
 
         <span class="k">elif</span> <span class="n">ndof</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
-            <span class="n">denom</span> <span class="o">=</span> <span class="n">cross</span><span class="p">(</span><span class="n">A</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">A</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-            <span class="n">As</span> <span class="o">=</span> <span class="n">roll</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+            <span class="n">denom</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cross</span><span class="p">(</span><span class="n">A</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">A</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+            <span class="n">As</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">roll</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
             <span class="n">As</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">*=</span> <span class="o">-</span><span class="mf">1.</span>
-            <span class="n">x</span> <span class="o">=</span> <span class="n">cross</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">As</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">/</span> <span class="n">denom</span>
+            <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cross</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">As</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">/</span> <span class="n">denom</span>
 
         <span class="k">elif</span> <span class="n">ndof</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
-            <span class="n">C</span> <span class="o">=</span> <span class="n">cross</span><span class="p">(</span><span class="n">roll</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">roll</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+            <span class="n">C</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cross</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">roll</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">roll</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
             <span class="n">denom</span> <span class="o">=</span> <span class="n">dotpr</span><span class="p">(</span><span class="n">A</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">C</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
             <span class="n">x</span> <span class="o">=</span> <span class="n">dotpr</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">/</span> <span class="n">denom</span>
 
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">x</span> <span class="o">=</span> <span class="n">dstack</span><span class="p">([</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">A</span><span class="p">[:,</span> <span class="p">:,</span> <span class="n">i</span><span class="p">],</span> <span class="n">b</span><span class="p">[:,</span> <span class="p">:,</span> <span class="n">i</span><span class="p">])</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nsys</span><span class="p">)])</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dstack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">A</span><span class="p">[:,</span> <span class="p">:,</span> <span class="n">i</span><span class="p">],</span> <span class="n">b</span><span class="p">[:,</span> <span class="p">:,</span> <span class="n">i</span><span class="p">])</span>
+                       <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nsys</span><span class="p">)])</span>
 
     <span class="k">return</span> <span class="n">x</span></div>
+
 
 <div class="viewcode-block" id="cubicEquation"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.cubicEquation">[docs]</a><span class="k">def</span> <span class="nf">cubicEquation</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">d</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Solve a cubiq equation using a direct method.</span>
@@ -2790,7 +2795,7 @@
 
     <span class="c1"># scale variable</span>
     <span class="n">sc</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">r</span><span class="p">),</span> <span class="n">sqrt</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">s</span><span class="p">)),</span> <span class="nb">abs</span><span class="p">(</span><span class="n">t</span><span class="p">)</span><span class="o">**</span><span class="n">e3</span><span class="p">)</span>
-    <span class="n">sc</span> <span class="o">=</span> <span class="mi">10</span><span class="o">**</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">log10</span><span class="p">(</span><span class="n">sc</span><span class="p">)))</span>
+    <span class="n">sc</span> <span class="o">=</span> <span class="mi">10</span><span class="o">**</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">sc</span><span class="p">)))</span>
     <span class="n">r</span> <span class="o">=</span> <span class="n">r</span><span class="o">/</span><span class="n">sc</span>
     <span class="n">s</span> <span class="o">=</span> <span class="n">s</span><span class="o">/</span><span class="n">sc</span><span class="o">/</span><span class="n">sc</span>
     <span class="n">t</span> <span class="o">=</span> <span class="n">t</span><span class="o">/</span><span class="n">sc</span><span class="o">/</span><span class="n">sc</span><span class="o">/</span><span class="n">sc</span>
@@ -2808,7 +2813,7 @@
         <span class="c1"># two equal real roots</span>
         <span class="n">ic</span> <span class="o">=</span> <span class="mi">1</span>
         <span class="n">u</span> <span class="o">=</span> <span class="o">-</span><span class="n">q2</span>
-        <span class="n">r1</span> <span class="o">=</span> <span class="n">sign</span><span class="p">(</span><span class="n">u</span><span class="p">)</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="n">u</span><span class="p">)</span><span class="o">**</span><span class="n">e3</span>
+        <span class="n">r1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sign</span><span class="p">(</span><span class="n">u</span><span class="p">)</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="n">u</span><span class="p">)</span><span class="o">**</span><span class="n">e3</span>
         <span class="n">r2</span> <span class="o">=</span> <span class="o">-</span><span class="n">r1</span><span class="o">-</span><span class="n">rx</span>
         <span class="n">r3</span> <span class="o">=</span> <span class="n">r2</span>
         <span class="n">r1</span> <span class="o">=</span> <span class="n">r1</span><span class="o">+</span><span class="n">r1</span><span class="o">-</span><span class="n">rx</span>
@@ -2842,9 +2847,9 @@
         <span class="n">ic</span> <span class="o">=</span> <span class="mi">4</span>
         <span class="n">som</span> <span class="o">=</span> <span class="n">sqrt</span><span class="p">(</span><span class="n">som</span><span class="p">)</span>
         <span class="n">u</span> <span class="o">=</span> <span class="o">-</span><span class="n">q2</span><span class="o">+</span><span class="n">som</span>
-        <span class="n">u</span> <span class="o">=</span> <span class="n">sign</span><span class="p">(</span><span class="n">u</span><span class="p">)</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="n">u</span><span class="p">)</span><span class="o">**</span><span class="n">e3</span>
+        <span class="n">u</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sign</span><span class="p">(</span><span class="n">u</span><span class="p">)</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="n">u</span><span class="p">)</span><span class="o">**</span><span class="n">e3</span>
         <span class="n">v</span> <span class="o">=</span> <span class="o">-</span><span class="n">q2</span><span class="o">-</span><span class="n">som</span>
-        <span class="n">v</span> <span class="o">=</span> <span class="n">sign</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="o">**</span><span class="n">e3</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sign</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="o">**</span><span class="n">e3</span>
         <span class="n">r1</span> <span class="o">=</span> <span class="n">u</span><span class="o">+</span><span class="n">v</span>
         <span class="n">r2</span> <span class="o">=</span> <span class="o">-</span><span class="n">r1</span><span class="o">/</span><span class="mi">2</span><span class="o">-</span><span class="n">rx</span>
         <span class="n">r3</span> <span class="o">=</span> <span class="p">(</span><span class="n">u</span><span class="o">-</span><span class="n">v</span><span class="p">)</span><span class="o">*</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">3.</span><span class="p">)</span><span class="o">/</span><span class="mf">2.</span>
@@ -2932,7 +2937,7 @@
 
 <span class="sd">    The inverse index translates the unique index numbers in a</span>
 <span class="sd">    sequential index, so that</span>
-<span class="sd">    ``inverseUniqueIndex(index)[index] == arange(1+index.max())``.</span>
+<span class="sd">    ``inverseUniqueIndex(index)[index] == np.arange(1+index.max())``.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -2945,8 +2950,8 @@
     <span class="n">index</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">ndim</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">index</span><span class="p">)</span><span class="o">.</span><span class="n">size</span> <span class="o">!=</span> <span class="n">index</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;The array does not contain unique values&quot;</span><span class="p">)</span>
-    <span class="n">inv</span> <span class="o">=</span> <span class="o">-</span><span class="n">ones</span><span class="p">(</span><span class="n">index</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">index</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
-    <span class="n">inv</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="n">arange</span><span class="p">(</span><span class="n">index</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">index</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+    <span class="n">inv</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">index</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">index</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+    <span class="n">inv</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">index</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">index</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">inv</span></div>
 
 
@@ -2977,7 +2982,7 @@
 <span class="sd">    &gt;&gt;&gt; n = cumsum0([len(i) for i in L])</span>
 <span class="sd">    &gt;&gt;&gt; print(n)</span>
 <span class="sd">    [ 0  2  6  7 10]</span>
-<span class="sd">    &gt;&gt;&gt; C = concatenate(L)</span>
+<span class="sd">    &gt;&gt;&gt; C = np.concatenate(L)</span>
 <span class="sd">    &gt;&gt;&gt; print(C)</span>
 <span class="sd">    [0 1 2 3 4 5 6 7 8 9]</span>
 <span class="sd">    &gt;&gt;&gt; for i,j in zip(n[:-1],n[1:]):</span>
@@ -3014,9 +3019,9 @@
 <span class="sd">    (array([1, 1, 2, 2]), array([ 0. ,  0.2,  0.5,  1. ]))</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">a</span> <span class="o">=</span> <span class="n">checkArray1D</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
-    <span class="n">bins</span> <span class="o">=</span> <span class="n">unique</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+    <span class="n">bins</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">bins</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="n">mult</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">histogram</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="n">concatenate</span><span class="p">([</span><span class="n">bins</span><span class="p">,</span> <span class="p">[</span><span class="nb">max</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span><span class="p">]]))</span>
+        <span class="n">mult</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">histogram</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">bins</span><span class="p">,</span> <span class="p">[</span><span class="nb">max</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span><span class="p">]]))</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">mult</span> <span class="o">=</span> <span class="n">bins</span>
     <span class="k">return</span> <span class="n">mult</span><span class="p">,</span> <span class="n">bins</span></div>
@@ -3066,8 +3071,8 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="kn">from</span> <span class="nn">pyformex.varray</span> <span class="k">import</span> <span class="n">Varray</span>
     <span class="n">a</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">ndim</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">)</span>
-    <span class="n">val</span> <span class="o">=</span> <span class="n">unique</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
-    <span class="n">ind</span> <span class="o">=</span> <span class="n">Varray</span><span class="p">([</span><span class="n">where</span><span class="p">(</span><span class="n">a</span><span class="o">==</span><span class="n">v</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">val</span><span class="p">])</span>
+    <span class="n">val</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+    <span class="n">ind</span> <span class="o">=</span> <span class="n">Varray</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">a</span><span class="o">==</span><span class="n">v</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">val</span><span class="p">])</span>
     <span class="k">return</span> <span class="n">val</span><span class="p">,</span> <span class="n">ind</span></div>
 
 
@@ -3112,9 +3117,9 @@
         <span class="n">h</span><span class="p">,</span> <span class="n">u</span> <span class="o">=</span> <span class="n">multiplicity</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">w</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="n">a</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;f&#39;</span><span class="p">,</span> <span class="n">allow</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">)</span>
-        <span class="n">u</span> <span class="o">=</span> <span class="n">unique</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+        <span class="n">u</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
         <span class="n">h</span> <span class="o">=</span> <span class="p">[</span><span class="n">w</span><span class="p">[</span><span class="n">a</span><span class="o">==</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">u</span><span class="p">]</span>
-    <span class="n">srt</span> <span class="o">=</span> <span class="n">argsort</span><span class="p">(</span><span class="n">h</span><span class="p">)[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">srt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">h</span><span class="p">)[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
     <span class="n">inv</span> <span class="o">=</span> <span class="n">inverseUniqueIndex</span><span class="p">(</span><span class="n">srt</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">inv</span><span class="p">[</span><span class="n">a</span><span class="p">]</span></div>
 
@@ -3206,14 +3211,14 @@
     <span class="k">if</span> <span class="n">index</span><span class="o">.</span><span class="n">dtype</span> <span class="o">==</span> <span class="nb">bool</span><span class="p">:</span>
         <span class="n">m</span> <span class="o">=</span> <span class="n">index</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
         <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="n">m</span><span class="p">:</span>
-            <span class="n">comp</span> <span class="o">=</span> <span class="n">ones</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+            <span class="n">comp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
             <span class="n">comp</span><span class="p">[:</span><span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="o">~</span><span class="n">index</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">comp</span> <span class="o">=</span> <span class="o">~</span><span class="n">index</span><span class="p">[:</span><span class="n">n</span><span class="p">]</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
             <span class="n">n</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="mi">1</span><span class="o">+</span><span class="n">index</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
-        <span class="n">comp</span> <span class="o">=</span> <span class="n">delete</span><span class="p">(</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="n">index</span><span class="p">)</span>
+        <span class="n">comp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">delete</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="n">index</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">comp</span></div>
 
 
@@ -3242,7 +3247,7 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">a</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">ndim</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
     <span class="n">keys</span> <span class="o">=</span> <span class="p">[</span><span class="n">a</span><span class="p">[:,</span> <span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)]</span>
-    <span class="k">return</span> <span class="n">lexsort</span><span class="p">(</span><span class="n">keys</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">lexsort</span><span class="p">(</span><span class="n">keys</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="minroll"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.minroll">[docs]</a><span class="k">def</span> <span class="nf">minroll</span><span class="p">(</span><span class="n">a</span><span class="p">):</span>
@@ -3260,7 +3265,7 @@
 <span class="sd">    -------</span>
 <span class="sd">    m: int</span>
 <span class="sd">        The index of the element that should be put in front. This</span>
-<span class="sd">        means that the ``roll(a,-m)`` gives the rolled array with</span>
+<span class="sd">        means that the ``np.roll(a,-m)`` gives the rolled array with</span>
 <span class="sd">        the lowest elements in front.</span>
 
 <span class="sd">    Examples</span>
@@ -3273,12 +3278,12 @@
 <span class="sd">    0</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">a</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">ndim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-    <span class="n">m</span> <span class="o">=</span> <span class="n">argmin</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
-    <span class="n">w</span> <span class="o">=</span> <span class="n">where</span><span class="p">(</span><span class="n">a</span><span class="o">==</span><span class="n">a</span><span class="p">[</span><span class="n">m</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">a</span><span class="o">==</span><span class="n">a</span><span class="p">[</span><span class="n">m</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span>
     <span class="n">m</span> <span class="o">=</span> <span class="n">w</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
     <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">w</span><span class="p">[</span><span class="mi">1</span><span class="p">:]:</span>
-        <span class="n">d</span> <span class="o">=</span> <span class="n">roll</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="o">-</span><span class="n">m</span><span class="p">)</span> <span class="o">-</span> <span class="n">roll</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="o">-</span><span class="n">k</span><span class="p">)</span>
-        <span class="n">u</span> <span class="o">=</span> <span class="n">where</span><span class="p">(</span><span class="n">d</span><span class="o">!=</span><span class="mi">0</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">roll</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="o">-</span><span class="n">m</span><span class="p">)</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">roll</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="o">-</span><span class="n">k</span><span class="p">)</span>
+        <span class="n">u</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">d</span><span class="o">!=</span><span class="mi">0</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">u</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">d</span><span class="p">[</span><span class="n">u</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
             <span class="n">m</span> <span class="o">=</span> <span class="n">k</span>
     <span class="k">return</span> <span class="n">m</span></div>
@@ -3303,23 +3308,23 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; isroll(array([1,2,3,4]),array([2,3,4,1]))</span>
+<span class="sd">    &gt;&gt;&gt; isroll(np.array([1,2,3,4]), np.array([2,3,4,1]))</span>
 <span class="sd">    1</span>
-<span class="sd">    &gt;&gt;&gt; isroll(array([1,2,3,4]),array([2,3,1,4]))</span>
+<span class="sd">    &gt;&gt;&gt; isroll(np.array([1,2,3,4]), np.array([2,3,1,4]))</span>
 <span class="sd">    -1</span>
-<span class="sd">    &gt;&gt;&gt; isroll(array([1,2,3,4]),array([3,2,1,4]))</span>
+<span class="sd">    &gt;&gt;&gt; isroll(np.array([1,2,3,4]), np.array([3,2,1,4]))</span>
 <span class="sd">    -1</span>
-<span class="sd">    &gt;&gt;&gt; isroll(array([1,2,3,4]),array([1,2,3]))</span>
+<span class="sd">    &gt;&gt;&gt; isroll(np.array([1,2,3,4]), np.array([1,2,3]))</span>
 <span class="sd">    -2</span>
 
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">a</span> <span class="o">=</span> <span class="n">asarray</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
-    <span class="n">b</span> <span class="o">=</span> <span class="n">asarray</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">a</span><span class="o">.</span><span class="n">size</span> <span class="o">!=</span> <span class="n">b</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>
         <span class="k">return</span> <span class="o">-</span><span class="mi">2</span>
 
     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">)):</span>
-        <span class="k">if</span> <span class="p">(</span><span class="n">a</span><span class="o">==</span><span class="n">roll</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">i</span><span class="p">))</span><span class="o">.</span><span class="n">all</span><span class="p">():</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">a</span><span class="o">==</span><span class="n">np</span><span class="o">.</span><span class="n">roll</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">i</span><span class="p">))</span><span class="o">.</span><span class="n">all</span><span class="p">():</span>
             <span class="k">return</span> <span class="n">i</span>
 
     <span class="k">return</span> <span class="o">-</span><span class="mi">1</span></div>
@@ -3560,7 +3565,7 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">v</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">values</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
     <span class="n">c</span> <span class="o">=</span> <span class="n">v</span> <span class="o">-</span> <span class="n">target</span>
-    <span class="k">return</span> <span class="n">argmin</span><span class="p">(</span><span class="n">c</span><span class="o">*</span><span class="n">c</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">c</span><span class="o">*</span><span class="n">c</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="nearestValue"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.nearestValue">[docs]</a><span class="k">def</span> <span class="nf">nearestValue</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">target</span><span class="p">):</span>
@@ -3610,7 +3615,7 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; A = array([[0,1],[0,2],[1,2],[0,3]])</span>
+<span class="sd">    &gt;&gt;&gt; A = np.array([[0,1],[0,2],[1,2],[0,3]])</span>
 <span class="sd">    &gt;&gt;&gt; print(A)</span>
 <span class="sd">    [[0 1]</span>
 <span class="sd">     [0 2]</span>
@@ -3677,8 +3682,8 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; A = array([1,3,4,5,7,3,8,9])</span>
-<span class="sd">    &gt;&gt;&gt; B = array([0,7,1,3])</span>
+<span class="sd">    &gt;&gt;&gt; A = np.array([1,3,4,5,7,3,8,9])</span>
+<span class="sd">    &gt;&gt;&gt; B = np.array([0,7,1,3])</span>
 <span class="sd">    &gt;&gt;&gt; ind = findFirst(A,B)</span>
 <span class="sd">    &gt;&gt;&gt; print(ind)</span>
 <span class="sd">    [-1  4  0 1]</span>
@@ -3689,10 +3694,11 @@
     <span class="n">target</span> <span class="o">=</span> <span class="n">checkArray1D</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
     <span class="n">values</span> <span class="o">=</span> <span class="n">checkArray1D</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">)</span>
     <span class="n">inv</span> <span class="o">=</span> <span class="n">varray</span><span class="o">.</span><span class="n">inverseIndex</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">sort</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">array</span><span class="p">([</span><span class="n">inv</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">inv</span><span class="o">.</span><span class="n">nrows</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">inv</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="o">-</span><span class="mi">1</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">values</span><span class="p">])</span></div>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">inv</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">inv</span><span class="o">.</span><span class="n">nrows</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">inv</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="o">-</span><span class="mi">1</span>
+                     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">values</span><span class="p">])</span></div>
 
 
-<div class="viewcode-block" id="matchLine2"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.matchLine2">[docs]</a><span class="k">def</span> <span class="nf">matchLine2</span><span class="p">(</span><span class="n">edges</span><span class="p">,</span><span class="n">edges1</span><span class="p">):</span>
+<div class="viewcode-block" id="matchLine2"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.matchLine2">[docs]</a><span class="k">def</span> <span class="nf">matchLine2</span><span class="p">(</span><span class="n">edges</span><span class="p">,</span> <span class="n">edges1</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Match Line elems in a given Connectivity.</span>
 
 <span class="sd">    Find the rows in edges that have the same nodes as the rows of edges1.</span>
@@ -3715,9 +3721,9 @@
     <span class="n">e</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">edges</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
     <span class="n">e1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">edges1</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
     <span class="n">maxv</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="n">e1</span><span class="o">.</span><span class="n">max</span><span class="p">())</span> <span class="o">+</span> <span class="mi">1</span>
-    <span class="n">e</span> <span class="o">=</span> <span class="n">maxv</span><span class="o">*</span><span class="n">e</span><span class="p">[:,</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">e</span><span class="p">[:,</span><span class="mi">1</span><span class="p">]</span>
-    <span class="n">e1</span> <span class="o">=</span> <span class="n">maxv</span><span class="o">*</span><span class="n">e1</span><span class="p">[:,</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">e1</span><span class="p">[:,</span><span class="mi">1</span><span class="p">]</span>
-    <span class="k">return</span> <span class="n">findFirst</span><span class="p">(</span><span class="n">e</span><span class="p">,</span><span class="n">e1</span><span class="p">)</span></div>
+    <span class="n">e</span> <span class="o">=</span> <span class="n">maxv</span><span class="o">*</span><span class="n">e</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">e</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span>
+    <span class="n">e1</span> <span class="o">=</span> <span class="n">maxv</span><span class="o">*</span><span class="n">e1</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">e1</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">findFirst</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="n">e1</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="findAll"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.findAll">[docs]</a><span class="k">def</span> <span class="nf">findAll</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">values</span><span class="p">):</span>
@@ -3747,12 +3753,12 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; gid = array([ 2, 1, 1, 6, 6, 1 ])</span>
-<span class="sd">    &gt;&gt;&gt; values = array([ 1, 2, 6 ])</span>
+<span class="sd">    &gt;&gt;&gt; gid = np.array([ 2, 1, 1, 6, 6, 1 ])</span>
+<span class="sd">    &gt;&gt;&gt; values = np.array([ 1, 2, 6 ])</span>
 <span class="sd">    &gt;&gt;&gt; print(findAll(gid,values))</span>
 <span class="sd">    [array([1, 2, 5]), array([0]), array([3, 4])]</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="p">[</span><span class="n">where</span><span class="p">(</span><span class="n">target</span><span class="o">==</span><span class="n">i</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">values</span><span class="p">]</span></div>
+    <span class="k">return</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">target</span><span class="o">==</span><span class="n">i</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">values</span><span class="p">]</span></div>
 
 
 <div class="viewcode-block" id="groupArgmin"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.groupArgmin">[docs]</a><span class="k">def</span> <span class="nf">groupArgmin</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="n">gid</span><span class="p">):</span>
@@ -3780,15 +3786,15 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; val = array([ 0.0, 1.0, 2.0, 3.0, 4.0, -5.0 ])</span>
-<span class="sd">    &gt;&gt;&gt; gid = array([ 2, 1, 1, 6, 6, 1 ])</span>
+<span class="sd">    &gt;&gt;&gt; val = np.array([ 0.0, 1.0, 2.0, 3.0, 4.0, -5.0 ])</span>
+<span class="sd">    &gt;&gt;&gt; gid = np.array([ 2, 1, 1, 6, 6, 1 ])</span>
 <span class="sd">    &gt;&gt;&gt; print(groupArgmin(val,gid))</span>
 <span class="sd">    (array([1, 2, 6]), array([5, 0, 3]))</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">ugid</span> <span class="o">=</span> <span class="n">unique</span><span class="p">(</span><span class="n">gid</span><span class="p">)</span>
+    <span class="n">ugid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">gid</span><span class="p">)</span>
     <span class="n">pos</span> <span class="o">=</span> <span class="n">findAll</span><span class="p">(</span><span class="n">gid</span><span class="p">,</span> <span class="n">ugid</span><span class="p">)</span>
-    <span class="n">minid</span> <span class="o">=</span> <span class="n">hstack</span><span class="p">([</span><span class="n">val</span><span class="p">[</span><span class="n">ind</span><span class="p">]</span><span class="o">.</span><span class="n">argmin</span><span class="p">()</span> <span class="k">for</span> <span class="n">ind</span> <span class="ow">in</span> <span class="n">pos</span><span class="p">])</span>
-    <span class="n">minpos</span> <span class="o">=</span> <span class="n">hstack</span><span class="p">([</span><span class="n">ind</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">ind</span><span class="p">,</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">pos</span><span class="p">,</span> <span class="n">minid</span><span class="p">)])</span>
+    <span class="n">minid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">val</span><span class="p">[</span><span class="n">ind</span><span class="p">]</span><span class="o">.</span><span class="n">argmin</span><span class="p">()</span> <span class="k">for</span> <span class="n">ind</span> <span class="ow">in</span> <span class="n">pos</span><span class="p">])</span>
+    <span class="n">minpos</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">ind</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">ind</span><span class="p">,</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">pos</span><span class="p">,</span> <span class="n">minid</span><span class="p">)])</span>
     <span class="k">return</span> <span class="n">ugid</span><span class="p">,</span> <span class="n">minpos</span></div>
 
 
@@ -3870,8 +3876,8 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; a = array([[3.,4,0],[1,0,0],[1,-2,1]])</span>
-<span class="sd">    &gt;&gt;&gt; b = array([[1.,3.,0],[1,0,1],[-2,4,-2]])</span>
+<span class="sd">    &gt;&gt;&gt; a = np.array([[3.,4,0],[1,0,0],[1,-2,1]])</span>
+<span class="sd">    &gt;&gt;&gt; b = np.array([[1.,3.,0],[1,0,1],[-2,4,-2]])</span>
 <span class="sd">    &gt;&gt;&gt; l,v = vectorPairAreaNormals(a,b)</span>
 <span class="sd">    &gt;&gt;&gt; print(l)</span>
 <span class="sd">    [ 5.  1.  0.]</span>
@@ -3882,7 +3888,7 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">vec1</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">vec1</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;f&#39;</span><span class="p">,</span> <span class="n">allow</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">)</span>
     <span class="n">vec2</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">vec2</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;f&#39;</span><span class="p">,</span> <span class="n">allow</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">)</span>
-    <span class="n">normal</span> <span class="o">=</span> <span class="n">cross</span><span class="p">(</span><span class="n">vec1</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">vec2</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+    <span class="n">normal</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cross</span><span class="p">(</span><span class="n">vec1</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">vec2</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
     <span class="k">return</span> <span class="n">normalize</span><span class="p">(</span><span class="n">normal</span><span class="p">,</span> <span class="n">return_length</span><span class="o">=</span><span class="kc">True</span><span class="p">)[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span></div>
 
 
@@ -3908,8 +3914,8 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; a = array([[3.,4,0],[1,0,0],[1,-2,1]])</span>
-<span class="sd">    &gt;&gt;&gt; b = array([[1.,3.,0],[1,0,1],[-2,4,-2]])</span>
+<span class="sd">    &gt;&gt;&gt; a = np.array([[3.,4,0],[1,0,0],[1,-2,1]])</span>
+<span class="sd">    &gt;&gt;&gt; b = np.array([[1.,3.,0],[1,0,1],[-2,4,-2]])</span>
 <span class="sd">    &gt;&gt;&gt; v = vectorPairNormals(a,b)</span>
 <span class="sd">    &gt;&gt;&gt; print(v)</span>
 <span class="sd">    [[  0.   0.   1.]</span>
@@ -3941,15 +3947,15 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; a = array([[3.,4,0],[1,0,0],[1,-2,1]])</span>
-<span class="sd">    &gt;&gt;&gt; b = array([[1.,3.,0],[1,0,1],[-2,4,-2]])</span>
+<span class="sd">    &gt;&gt;&gt; a = np.array([[3.,4,0],[1,0,0],[1,-2,1]])</span>
+<span class="sd">    &gt;&gt;&gt; b = np.array([[1.,3.,0],[1,0,1],[-2,4,-2]])</span>
 <span class="sd">    &gt;&gt;&gt; l = vectorPairArea(a,b)</span>
 <span class="sd">    &gt;&gt;&gt; print(l)</span>
 <span class="sd">    [ 5.  1.  0.]</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">vec1</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">vec1</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;f&#39;</span><span class="p">,</span> <span class="n">allow</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">)</span>
     <span class="n">vec2</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">vec2</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;f&#39;</span><span class="p">,</span> <span class="n">allow</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">)</span>
-    <span class="n">normal</span> <span class="o">=</span> <span class="n">cross</span><span class="p">(</span><span class="n">vec1</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">vec2</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+    <span class="n">normal</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cross</span><span class="p">(</span><span class="n">vec1</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">vec2</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
     <span class="k">return</span> <span class="n">length</span><span class="p">(</span><span class="n">normal</span><span class="p">)</span></div>
 
 
@@ -3977,7 +3983,7 @@
 <span class="sd">    If vec1 has a unit length, the result is also the area of the parallellogram</span>
 <span class="sd">    (vec2,vec3) projected in the direction vec1.</span>
 
-<span class="sd">    This is functionally equivalent with `dotpr(vec1, cross(vec2, vec3))`</span>
+<span class="sd">    This is functionally equivalent with `dotpr(vec1, np.cross(vec2, vec3))`</span>
 <span class="sd">    but is implemented in a more efficient way, using the determinant formula.</span>
 
 <span class="sd">    Examples</span>
@@ -4175,7 +4181,7 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; percentile(arange(100),[10,50,90])</span>
+<span class="sd">    &gt;&gt;&gt; percentile(np.arange(100),[10,50,90])</span>
 <span class="sd">    array([  9.,  49.,  89.])</span>
 <span class="sd">    &gt;&gt;&gt; percentile([1,1,1,1,1,2,2,2,3,5])</span>
 <span class="sd">    array([ 1.,  1.,  2.])</span>
@@ -4190,13 +4196,16 @@
     <span class="n">ind</span> <span class="o">=</span> <span class="n">values</span><span class="o">.</span><span class="n">argsort</span><span class="p">()</span>
     <span class="n">values</span> <span class="o">=</span> <span class="n">values</span><span class="p">[</span><span class="n">ind</span><span class="p">]</span>
     <span class="k">if</span> <span class="n">wts</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">wts</span> <span class="o">=</span> <span class="n">resize</span><span class="p">(</span><span class="mf">1.</span><span class="p">,</span> <span class="n">values</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+        <span class="n">wts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">resize</span><span class="p">(</span><span class="mf">1.</span><span class="p">,</span> <span class="n">values</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">wts</span> <span class="o">=</span> <span class="n">wts</span><span class="p">[</span><span class="n">ind</span><span class="p">]</span>
     <span class="n">wts</span> <span class="o">=</span> <span class="n">wts</span><span class="o">.</span><span class="n">cumsum</span><span class="p">()</span>
     <span class="n">w</span> <span class="o">=</span> <span class="n">perc</span> <span class="o">/</span><span class="mf">100.</span> <span class="o">*</span> <span class="p">(</span><span class="n">wts</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
     <span class="n">ind</span> <span class="o">=</span> <span class="n">wts</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>
-    <span class="n">val</span> <span class="o">=</span> <span class="n">where</span><span class="p">(</span><span class="n">ind</span><span class="o">&gt;</span><span class="mi">0</span><span class="p">,</span> <span class="n">values</span><span class="p">[</span><span class="n">ind</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">+</span><span class="p">(</span><span class="n">w</span><span class="o">-</span><span class="n">wts</span><span class="p">[</span><span class="n">ind</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span><span class="o">/</span><span class="p">(</span><span class="n">wts</span><span class="p">[</span><span class="n">ind</span><span class="p">]</span><span class="o">-</span><span class="n">wts</span><span class="p">[</span><span class="n">ind</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span><span class="o">*</span><span class="p">(</span><span class="n">values</span><span class="p">[</span><span class="n">ind</span><span class="p">]</span><span class="o">-</span><span class="n">values</span><span class="p">[</span><span class="n">ind</span><span class="o">-</span><span class="mi">1</span><span class="p">]),</span> <span class="n">values</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="n">val</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">ind</span><span class="o">&gt;</span><span class="mi">0</span><span class="p">,</span>
+                   <span class="n">values</span><span class="p">[</span><span class="n">ind</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="n">w</span><span class="o">-</span><span class="n">wts</span><span class="p">[</span><span class="n">ind</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="o">/</span> <span class="p">(</span><span class="n">wts</span><span class="p">[</span><span class="n">ind</span><span class="p">]</span><span class="o">-</span><span class="n">wts</span><span class="p">[</span><span class="n">ind</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+                   <span class="o">*</span> <span class="p">(</span><span class="n">values</span><span class="p">[</span><span class="n">ind</span><span class="p">]</span><span class="o">-</span><span class="n">values</span><span class="p">[</span><span class="n">ind</span><span class="o">-</span><span class="mi">1</span><span class="p">]),</span>
+                   <span class="n">values</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
     <span class="k">return</span> <span class="n">val</span></div>
 
 
@@ -4246,7 +4255,7 @@
 <span class="sd">    [3]</span>
 <span class="sd">    &gt;&gt;&gt; print(bins)</span>
 <span class="sd">    [1 2 3 4 5]</span>
-<span class="sd">    &gt;&gt;&gt; hist,bins = histogram([1,2,3,4,2,3,1],5)</span>
+<span class="sd">    &gt;&gt;&gt; hist,bins = np.histogram([1,2,3,4,2,3,1],5)</span>
 <span class="sd">    &gt;&gt;&gt; print(hist)</span>
 <span class="sd">    [2 2 0 2 1]</span>
 <span class="sd">    &gt;&gt;&gt; hist,ind,bins = histogram2([1,2,3,4,2,3,1],5)</span>
@@ -4260,7 +4269,7 @@
 <span class="sd">    [3]</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">iterable</span><span class="p">(</span><span class="n">bins</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">iterable</span><span class="p">(</span><span class="n">bins</span><span class="p">):</span>
         <span class="n">bins</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">bins</span><span class="p">)</span>
         <span class="k">if</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">bins</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;`bins` must increase monotonically.&quot;</span><span class="p">)</span>
@@ -4290,8 +4299,8 @@
         <span class="n">mx</span> <span class="o">=</span> <span class="n">bins</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
         <span class="n">bins</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nextafter</span><span class="p">(</span><span class="n">mx</span><span class="p">,</span> <span class="n">mx</span><span class="o">+</span><span class="mf">0.5</span><span class="p">)</span>
 
-    <span class="n">d</span> <span class="o">=</span> <span class="n">digitize</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">bins</span><span class="p">)</span>
-    <span class="n">ind</span> <span class="o">=</span> <span class="p">[</span><span class="n">where</span><span class="p">(</span><span class="n">d</span><span class="o">==</span><span class="n">i</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">bins</span><span class="p">))]</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">digitize</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">bins</span><span class="p">)</span>
+    <span class="n">ind</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">d</span><span class="o">==</span><span class="n">i</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">bins</span><span class="p">))]</span>
     <span class="n">hist</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">([</span><span class="n">i</span><span class="o">.</span><span class="n">size</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">ind</span><span class="p">])</span>
     <span class="k">return</span> <span class="n">hist</span><span class="p">,</span> <span class="n">ind</span><span class="p">,</span> <span class="n">bins</span></div>
 
@@ -4329,7 +4338,7 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; x=arange(10).reshape((5,2))</span>
+<span class="sd">    &gt;&gt;&gt; x=np.arange(10).reshape((5,2))</span>
 <span class="sd">    &gt;&gt;&gt; print(x)</span>
 <span class="sd">    [[0 1]</span>
 <span class="sd">     [2 3]</span>
@@ -4400,7 +4409,7 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; x=arange(10).reshape((5,2))</span>
+<span class="sd">    &gt;&gt;&gt; x=np.arange(10).reshape((5,2))</span>
 <span class="sd">    &gt;&gt;&gt; print(x)</span>
 <span class="sd">    [[0 1]</span>
 <span class="sd">     [2 3]</span>
@@ -4428,7 +4437,7 @@
         <span class="k">if</span> <span class="n">m0</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">m1</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Invalid value a m0 or m1&quot;</span><span class="p">)</span>
         <span class="n">ae</span> <span class="o">=</span> <span class="p">[</span><span class="n">a</span><span class="p">[:</span><span class="mi">1</span><span class="p">]]</span> <span class="o">*</span> <span class="n">m0</span> <span class="o">+</span> <span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="n">a</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">:]]</span> <span class="o">*</span> <span class="n">m1</span>
-        <span class="n">ae</span> <span class="o">=</span> <span class="n">concatenate</span><span class="p">(</span><span class="n">ae</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">ae</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">ae</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">movingView</span><span class="p">(</span><span class="n">ae</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span></div>
 
 
@@ -4460,7 +4469,7 @@
 <span class="sd">    &gt;&gt;&gt; (x &lt;= 1.0).all()</span>
 <span class="sd">    True</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="nb">max</span><span class="o">-</span><span class="nb">min</span><span class="p">)</span> <span class="o">+</span> <span class="nb">min</span></div>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="nb">max</span><span class="o">-</span><span class="nb">min</span><span class="p">)</span> <span class="o">+</span> <span class="nb">min</span></div>
 
 
 <div class="viewcode-block" id="stuur"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.stuur">[docs]</a><span class="k">def</span> <span class="nf">stuur</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">xval</span><span class="p">,</span> <span class="n">yval</span><span class="p">,</span> <span class="n">exp</span><span class="o">=</span><span class="mf">2.5</span><span class="p">):</span>
@@ -4479,7 +4488,7 @@
 <span class="sd">    &gt;&gt;&gt; x = unitDivisor(4)</span>
 <span class="sd">    &gt;&gt;&gt; x</span>
 <span class="sd">    array([ 0.  ,  0.25,  0.5 ,  0.75,  1.  ])</span>
-<span class="sd">    &gt;&gt;&gt; array([stuur(xi, (0.,0.5,1.0), (0.,0.5,1.0) ) for xi in x])</span>
+<span class="sd">    &gt;&gt;&gt; np.array([stuur(xi, (0.,0.5,1.0), (0.,0.5,1.0) ) for xi in x])</span>
 <span class="sd">    array([ 0.  ,  0.41,  0.5 ,  0.59,  1.  ])</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">xmin</span><span class="p">,</span> <span class="n">x0</span><span class="p">,</span> <span class="n">xmax</span> <span class="o">=</span> <span class="n">xval</span>
@@ -4565,9 +4574,9 @@
 <span class="sd">    [1.5, 2.0, 2.5]</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">array</span><span class="p">([</span><span class="mf">0.5</span><span class="o">*</span><span class="p">(</span><span class="n">umax</span><span class="o">+</span><span class="n">umin</span><span class="p">)])</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.5</span><span class="o">*</span><span class="p">(</span><span class="n">umax</span><span class="o">+</span><span class="n">umin</span><span class="p">)])</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">umin</span> <span class="o">+</span> <span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">umax</span><span class="o">-</span><span class="n">umin</span><span class="p">)</span> <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="n">n</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="n">umin</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">umax</span><span class="o">-</span><span class="n">umin</span><span class="p">)</span> <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="n">n</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="unitAttractor"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.unitAttractor">[docs]</a><span class="k">def</span> <span class="nf">unitAttractor</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">e0</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span> <span class="n">e1</span><span class="o">=</span><span class="mf">0.</span><span class="p">):</span>
@@ -4591,23 +4600,23 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; set_printoptions(precision=4)</span>
+<span class="sd">    &gt;&gt;&gt; np.set_printoptions(precision=4)</span>
 <span class="sd">    &gt;&gt;&gt; print(unitAttractor([0.,0.25,0.5,0.75,1.0], 2.))</span>
 <span class="sd">    [ 0.     0.0039 0.0625 0.3164 1.    ]</span>
-<span class="sd">    &gt;&gt;&gt; set_printoptions(precision=2)</span>
+<span class="sd">    &gt;&gt;&gt; np.set_printoptions(precision=2)</span>
 <span class="sd">    &gt;&gt;&gt; unitAttractor([0.,0.25,0.5,0.75,1.0])</span>
 <span class="sd">    array([ 0.  ,  0.25,  0.5 ,  0.75,  1.  ])</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">x</span> <span class="o">=</span> <span class="n">asarray</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
     <span class="n">e0</span> <span class="o">=</span> <span class="mi">2</span><span class="o">**</span><span class="n">e0</span>
     <span class="n">e1</span> <span class="o">=</span> <span class="mi">2</span><span class="o">**</span><span class="n">e1</span>
-    <span class="n">at0</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">,</span> <span class="n">e</span><span class="p">:</span> <span class="n">x</span><span class="o">**</span><span class="n">e</span>
-    <span class="n">at1</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">,</span> <span class="n">e</span><span class="p">:</span> <span class="mf">1.</span><span class="o">-</span><span class="p">(</span><span class="mf">1.</span><span class="o">-</span><span class="n">x</span><span class="p">)</span><span class="o">**</span><span class="n">e</span>
+    <span class="n">at0</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">,</span> <span class="n">e</span><span class="p">:</span> <span class="n">x</span><span class="o">**</span><span class="n">e</span>  <span class="c1"># noqa: E731</span>
+    <span class="n">at1</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">,</span> <span class="n">e</span><span class="p">:</span> <span class="mf">1.</span><span class="o">-</span><span class="p">(</span><span class="mf">1.</span><span class="o">-</span><span class="n">x</span><span class="p">)</span><span class="o">**</span><span class="n">e</span>  <span class="c1"># noqa: E731</span>
     <span class="k">return</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">at1</span><span class="p">(</span><span class="n">at0</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">e0</span><span class="p">),</span> <span class="n">e1</span><span class="p">)</span> <span class="o">+</span> <span class="n">at0</span><span class="p">(</span><span class="n">at1</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">e1</span><span class="p">),</span> <span class="n">e0</span><span class="p">))</span></div>
 
 
-<span class="c1"># TODO: this function could be merged into smartSeed</span>
 <div class="viewcode-block" id="seed"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.seed">[docs]</a><span class="k">def</span> <span class="nf">seed</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">e0</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span> <span class="n">e1</span><span class="o">=</span><span class="mf">0.</span><span class="p">):</span>
+    <span class="c1"># TODO: this function could be merged into smartSeed</span>
     <span class="sd">&quot;&quot;&quot;Create a list of seed values.</span>
 
 <span class="sd">    A seed list is a list of float values in the range 0.0 to 1.0.</span>
@@ -4645,10 +4654,10 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; set_printoptions(precision=4)</span>
+<span class="sd">    &gt;&gt;&gt; np.set_printoptions(precision=4)</span>
 <span class="sd">    &gt;&gt;&gt; print(seed(5,2.,2.))</span>
 <span class="sd">    [ 0.     0.0639 0.3362 0.6638 0.9361 1.    ]</span>
-<span class="sd">    &gt;&gt;&gt; set_printoptions(precision=2)</span>
+<span class="sd">    &gt;&gt;&gt; np.set_printoptions(precision=2)</span>
 <span class="sd">    &gt;&gt;&gt; for e0 in [ 0., 0.1, 0.2, 0.5, 1.0]: print(seed(5,e0))</span>
 <span class="sd">    [ 0.    0.2   0.4   0.6   0.8   1. ]</span>
 <span class="sd">    [ 0.    0.18  0.37  0.58  0.79  1.  ]</span>
@@ -4656,7 +4665,7 @@
 <span class="sd">    [ 0.    0.1   0.27  0.49  0.73  1.  ]</span>
 <span class="sd">    [ 0.    0.04  0.16  0.36  0.64  1.  ]</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">x</span> <span class="o">=</span> <span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="mf">1.</span> <span class="o">/</span> <span class="n">n</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="mf">1.</span> <span class="o">/</span> <span class="n">n</span>
     <span class="k">if</span> <span class="n">e0</span> <span class="o">!=</span> <span class="mf">0.</span> <span class="ow">or</span> <span class="n">e1</span> <span class="o">!=</span> <span class="mf">0.</span><span class="p">:</span>
         <span class="n">x</span> <span class="o">=</span> <span class="n">unitAttractor</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">e0</span><span class="p">,</span> <span class="n">e1</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">x</span></div>
@@ -4700,7 +4709,7 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; set_printoptions(precision=4)</span>
+<span class="sd">    &gt;&gt;&gt; np.set_printoptions(precision=4)</span>
 <span class="sd">    &gt;&gt;&gt; S = seed1(5,0,1.)</span>
 <span class="sd">    &gt;&gt;&gt; print(S)</span>
 <span class="sd">    [ 0.   0.04 0.16 0.36 0.64 1.  ]</span>
@@ -4711,7 +4720,7 @@
 <span class="sd">    [ 0.     0.0435 0.1739 0.3913 0.6957 1.    ]</span>
 <span class="sd">    &gt;&gt;&gt; print(S[1:]-S[:-1])</span>
 <span class="sd">    [ 0.0435 0.1304 0.2174 0.3043 0.3043]</span>
-<span class="sd">    &gt;&gt;&gt; set_printoptions(precision=2)</span>
+<span class="sd">    &gt;&gt;&gt; np.set_printoptions(precision=2)</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="n">nuni</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
         <span class="n">seeds</span> <span class="o">=</span> <span class="n">seed</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">e0</span><span class="p">,</span> <span class="mf">0.</span><span class="p">)</span>
@@ -4719,8 +4728,8 @@
         <span class="n">n0</span> <span class="o">=</span> <span class="n">n</span><span class="o">-</span><span class="n">nuni</span><span class="o">+</span><span class="mi">1</span>
         <span class="n">seeds</span> <span class="o">=</span> <span class="n">seed</span><span class="p">(</span><span class="n">n0</span><span class="p">,</span> <span class="n">e0</span><span class="p">,</span> <span class="mf">0.</span><span class="p">)</span>
         <span class="n">length</span> <span class="o">=</span> <span class="n">seeds</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">seeds</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span>
-        <span class="n">seeds2</span> <span class="o">=</span> <span class="n">seeds</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">nuni</span><span class="p">)</span> <span class="o">*</span> <span class="n">length</span>
-        <span class="n">seeds</span> <span class="o">=</span> <span class="n">concatenate</span><span class="p">([</span><span class="n">seeds</span><span class="p">,</span> <span class="n">seeds2</span><span class="p">])</span>
+        <span class="n">seeds2</span> <span class="o">=</span> <span class="n">seeds</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">nuni</span><span class="p">)</span> <span class="o">*</span> <span class="n">length</span>
+        <span class="n">seeds</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">seeds</span><span class="p">,</span> <span class="n">seeds2</span><span class="p">])</span>
     <span class="n">seeds</span> <span class="o">/=</span> <span class="nb">float</span><span class="p">(</span><span class="n">seeds</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
     <span class="k">return</span> <span class="n">seeds</span></div>
 
@@ -4751,22 +4760,22 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; set_printoptions(precision=4)</span>
+<span class="sd">    &gt;&gt;&gt; np.set_printoptions(precision=4)</span>
 <span class="sd">    &gt;&gt;&gt; print(smartSeed(5))</span>
 <span class="sd">    [ 0.  0.2 0.4 0.6 0.8 1. ]</span>
 <span class="sd">    &gt;&gt;&gt; print(smartSeed((5,2.,1.)))</span>
 <span class="sd">    [ 0.     0.01   0.1092 0.3701 0.7504 1.    ]</span>
 <span class="sd">    &gt;&gt;&gt; print(smartSeed([0.0,0.2,0.3,0.4,0.8,1.0]))</span>
 <span class="sd">    [ 0.  0.2  0.3  0.4  0.8  1. ]</span>
-<span class="sd">    &gt;&gt;&gt; set_printoptions(precision=2)</span>
+<span class="sd">    &gt;&gt;&gt; np.set_printoptions(precision=2)</span>
 
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="n">isInt</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">seed</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
     <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">seed</span><span class="p">(</span><span class="o">*</span><span class="n">n</span><span class="p">)</span>
-    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="n">ndarray</span><span class="p">)):</span>
-        <span class="k">return</span> <span class="n">asarray</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)):</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Expected an integer, tuple or list; got </span><span class="si">%s</span><span class="s2"> = </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="n">n</span><span class="p">))</span></div>
 
@@ -4808,26 +4817,29 @@
 <span class="sd">           [ 0.  ,  0.  ,  1.  ,  0.  ]])</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="n">seed0</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">seed0</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">isInt</span><span class="p">(</span><span class="n">seed0</span><span class="p">):</span>
             <span class="n">seed0</span> <span class="o">=</span> <span class="n">seed</span><span class="p">(</span><span class="n">seed0</span><span class="p">)</span>
         <span class="n">sh</span> <span class="o">=</span> <span class="mi">1</span>
-        <span class="n">pts</span> <span class="o">=</span> <span class="n">asarray</span><span class="p">(</span><span class="n">seed0</span><span class="p">)</span>
+        <span class="n">pts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">seed0</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">seed1</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">seed1</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">isInt</span><span class="p">(</span><span class="n">seed1</span><span class="p">):</span>
             <span class="n">seed1</span> <span class="o">=</span> <span class="n">seed</span><span class="p">(</span><span class="n">seed1</span><span class="p">)</span>
         <span class="n">sh</span> <span class="o">=</span> <span class="mi">4</span>
-        <span class="n">x1</span> <span class="o">=</span> <span class="n">asarray</span><span class="p">(</span><span class="n">seed0</span><span class="p">)</span>
-        <span class="n">y1</span> <span class="o">=</span> <span class="n">asarray</span><span class="p">(</span><span class="n">seed1</span><span class="p">)</span>
+        <span class="n">x1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">seed0</span><span class="p">)</span>
+        <span class="n">y1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">seed1</span><span class="p">)</span>
         <span class="n">x0</span> <span class="o">=</span> <span class="mf">1.</span><span class="o">-</span><span class="n">x1</span>
         <span class="n">y0</span> <span class="o">=</span> <span class="mf">1.</span><span class="o">-</span><span class="n">y1</span>
-        <span class="n">pts</span> <span class="o">=</span> <span class="n">dstack</span><span class="p">([</span><span class="n">outer</span><span class="p">(</span><span class="n">y0</span><span class="p">,</span> <span class="n">x0</span><span class="p">),</span> <span class="n">outer</span><span class="p">(</span><span class="n">y0</span><span class="p">,</span> <span class="n">x1</span><span class="p">),</span> <span class="n">outer</span><span class="p">(</span><span class="n">y1</span><span class="p">,</span> <span class="n">x1</span><span class="p">),</span> <span class="n">outer</span><span class="p">(</span><span class="n">y1</span><span class="p">,</span> <span class="n">x0</span><span class="p">)])</span>
+        <span class="n">pts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dstack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">y0</span><span class="p">,</span> <span class="n">x0</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">y0</span><span class="p">,</span> <span class="n">x1</span><span class="p">),</span>
+                         <span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">y1</span><span class="p">,</span> <span class="n">x1</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">y1</span><span class="p">,</span> <span class="n">x0</span><span class="p">)])</span>
     <span class="k">if</span> <span class="n">seed2</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">seed2</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">isInt</span><span class="p">(</span><span class="n">seed2</span><span class="p">):</span>
             <span class="n">seed2</span> <span class="o">=</span> <span class="n">seed</span><span class="p">(</span><span class="n">seed2</span><span class="p">)</span>
         <span class="n">sh</span> <span class="o">=</span> <span class="mi">8</span>
-        <span class="n">z1</span> <span class="o">=</span> <span class="n">asarray</span><span class="p">(</span><span class="n">seed2</span><span class="p">)</span>
+        <span class="n">z1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">seed2</span><span class="p">)</span>
         <span class="n">z0</span> <span class="o">=</span> <span class="mf">1.</span><span class="o">-</span><span class="n">z1</span>
-        <span class="n">pts</span> <span class="o">=</span> <span class="n">dstack</span><span class="p">([</span><span class="n">dstack</span><span class="p">([</span><span class="n">outer</span><span class="p">(</span><span class="n">pts</span><span class="p">[:,</span> <span class="p">:,</span> <span class="n">ipts</span><span class="p">],</span> <span class="n">zz</span><span class="p">)</span> <span class="k">for</span> <span class="n">ipts</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">pts</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">])])</span> <span class="k">for</span> <span class="n">zz</span> <span class="ow">in</span> <span class="p">[</span><span class="n">z0</span><span class="p">,</span> <span class="n">z1</span><span class="p">]])</span>
+        <span class="n">pts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dstack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">dstack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">pts</span><span class="p">[:,</span> <span class="p">:,</span> <span class="n">ipts</span><span class="p">],</span> <span class="n">zz</span><span class="p">)</span>
+                                    <span class="k">for</span> <span class="n">ipts</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">pts</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">])])</span>
+                         <span class="k">for</span> <span class="n">zz</span> <span class="ow">in</span> <span class="p">[</span><span class="n">z0</span><span class="p">,</span> <span class="n">z1</span><span class="p">]])</span>
     <span class="k">return</span> <span class="n">pts</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">sh</span><span class="p">)</span><span class="o">.</span><span class="n">squeeze</span><span class="p">()</span></div>
 
 
@@ -4861,7 +4873,8 @@
     <span class="k">if</span> <span class="n">val</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">3</span><span class="p">:</span>
         <span class="n">val</span> <span class="o">=</span> <span class="n">val</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">val</span><span class="o">.</span><span class="n">shape</span><span class="o">+</span><span class="p">(</span><span class="mi">1</span><span class="p">,))</span>
     <span class="k">if</span> <span class="n">elems</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="n">val</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="mi">2</span><span class="p">]:</span>
-        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;shapes of val </span><span class="si">%s</span><span class="s2"> and elems </span><span class="si">%s</span><span class="s2"> do not match&quot;</span><span class="o">%</span><span class="p">(</span><span class="n">elems</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">val</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="mi">2</span><span class="p">]))</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;shapes of elems (</span><span class="si">{elems.shape}</span><span class="s2">) and val&quot;</span>
+                           <span class="n">f</span><span class="s2">&quot;(</span><span class="si">{val.shape[:2]}</span><span class="s2">) do not match&quot;</span><span class="p">)</span>
     <span class="n">val</span> <span class="o">=</span> <span class="n">val</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">Float</span><span class="p">)</span>
     <span class="n">elems</span> <span class="o">=</span> <span class="n">elems</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">Int</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">misc</span><span class="o">.</span><span class="n">nodalSum</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="n">elems</span><span class="p">,</span> <span class="n">nnod</span><span class="p">)</span></div>
@@ -4892,7 +4905,7 @@
 <span class="sd">    nodalSum: compute the nodal sum of values defined on element nodes</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="nb">sum</span><span class="p">,</span> <span class="n">cnt</span> <span class="o">=</span> <span class="n">nodalSum</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="n">elems</span><span class="p">,</span> <span class="n">nnod</span><span class="p">)</span>
-    <span class="k">return</span> <span class="nb">sum</span><span class="o">/</span><span class="n">cnt</span><span class="p">[:,</span> <span class="n">newaxis</span><span class="p">]</span></div>
+    <span class="k">return</span> <span class="nb">sum</span><span class="o">/</span><span class="n">cnt</span><span class="p">[:,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span></div>
 
 
 <div class="viewcode-block" id="fmtData1d"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.fmtData1d">[docs]</a><span class="k">def</span> <span class="nf">fmtData1d</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">npl</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39;, &#39;</span><span class="p">,</span> <span class="n">linesep</span><span class="o">=</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="nb">str</span><span class="p">):</span>
@@ -4928,7 +4941,7 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; print(fmtData1d(arange(10)))</span>
+<span class="sd">    &gt;&gt;&gt; print(fmtData1d(np.arange(10)))</span>
 <span class="sd">    0, 1, 2, 3, 4, 5, 6, 7</span>
 <span class="sd">    8, 9</span>
 <span class="sd">    &gt;&gt;&gt; print(fmtData1d([1.25, 3, &#39;no&#39;, 2.50, 4, &#39;yes&#39;],npl=3))</span>
@@ -4940,40 +4953,55 @@
 <span class="sd">           2.5,          4,        yes</span>
 
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">ndarray</span><span class="p">):</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
         <span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">flat</span>
-    <span class="k">return</span> <span class="n">linesep</span><span class="o">.</span><span class="n">join</span><span class="p">([</span>
-        <span class="n">sep</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">fmt</span><span class="p">,</span> <span class="n">data</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">i</span><span class="o">+</span><span class="n">npl</span><span class="p">]))</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">),</span> <span class="n">npl</span><span class="p">)</span>
-        <span class="p">])</span></div>
+    <span class="k">return</span> <span class="n">linesep</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">sep</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">fmt</span><span class="p">,</span> <span class="n">data</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">i</span><span class="o">+</span><span class="n">npl</span><span class="p">]))</span>
+                         <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">),</span> <span class="n">npl</span><span class="p">)])</span></div>
+
 
 <span class="c1"># These are retained for compatibility, but deprecated</span>
+
+
 <span class="k">def</span> <span class="nf">trfMatrix</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
     <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">&quot;warn_trfMatrix_deprecated&quot;</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">trfmat</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+
+
 <span class="k">def</span> <span class="nf">vectorRotation</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
     <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">&quot;warn_vectorRotation_deprecated&quot;</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">rotMatrix2</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+
+
 <span class="k">def</span> <span class="nf">rotationAnglesFromMatrix</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
     <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">&quot;warn_rotationAnglesFromMatrix_deprecated&quot;</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">cardanAngles</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+
+
 <span class="k">def</span> <span class="nf">findIndex</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
-   <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">&quot;warn_findIndex_deprecated&quot;</span><span class="p">)</span>
-   <span class="k">return</span> <span class="n">findFirst</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+    <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">&quot;warn_findIndex_deprecated&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">findFirst</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+
+
 <span class="k">def</span> <span class="nf">groupPositions</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
     <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">&quot;warn_groupPositions_deprecated&quot;</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">findAll</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+
+
 <span class="k">def</span> <span class="nf">vectorLength</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
     <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">&quot;warn_vectorLength_deprecated&quot;</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">length</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+
+
 <span class="k">def</span> <span class="nf">vectorNormalize</span><span class="p">(</span><span class="n">A</span><span class="p">):</span>
     <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">&quot;warn_vectorNormalize_deprecated&quot;</span><span class="p">)</span>
-    <span class="n">v</span><span class="p">,</span> <span class="n">l</span> <span class="o">=</span> <span class="n">normalize</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">return_length</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">l</span><span class="p">,</span> <span class="n">v</span>
+    <span class="n">v</span><span class="p">,</span> <span class="n">ll</span> <span class="o">=</span> <span class="n">normalize</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">return_length</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">ll</span><span class="p">,</span> <span class="n">v</span>
+
 
 <span class="c1"># Removed</span>
-<span class="c1">#def matchIndex(*args,**kargs):</span>
-<span class="c1">#    warnings.warn(&quot;warn_matchIndex_deprecated&quot;)</span>
-<span class="c1">#    return findFirst(*args,**kargs)</span>
+<span class="c1"># def matchIndex(*args,**kargs):</span>
+<span class="c1">#     warnings.warn(&quot;warn_matchIndex_deprecated&quot;)</span>
+<span class="c1">#     return findFirst(*args,**kargs)</span>
 
 
 <span class="c1"># End</span>
@@ -4994,7 +5022,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -5002,7 +5030,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jul 03, 2019.
+      Last updated on Nov 12, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

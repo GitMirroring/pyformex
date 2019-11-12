@@ -222,7 +222,7 @@ class FEModel():
         ----------
         group: int
             The group number
-        elems: int :term:`aaray_like`
+        elems: int :term:`array_like`
             A list of local element numbers from the specified group.
             If omitted, the list of all the elements in that group is used.
 

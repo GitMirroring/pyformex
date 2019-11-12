@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>56. plugins.fe — Finite Element Models in pyFormex. &#8212; pyFormex 1.2.0-r1 documentation</title>
+    <title>61. plugins.fe — Finite Element Models in pyFormex. &#8212; pyFormex 1.1.99-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -43,8 +43,8 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="57. plugins.fe_abq — Export finite element models in Abaqus™ input file format." href="plugins.fe_abq.html" />
-    <link rel="prev" title="55. plugins.export — Classes and functions for exporting geometry in various formats." href="plugins.export.html" />
+    <link rel="next" title="62. plugins.fe_abq — Export finite element models in Abaqus™ input file format." href="plugins.fe_abq.html" />
+    <link rel="prev" title="60. plugins.dxf — Read/write geometry in DXF format." href="plugins.dxf.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -66,12 +66,12 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="plugins.fe_abq.html" title="57. plugins.fe_abq — Export finite element models in Abaqus™ input file format."
+          <a href="plugins.fe_abq.html" title="62. plugins.fe_abq — Export finite element models in Abaqus™ input file format."
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="plugins.export.html" title="55. plugins.export — Classes and functions for exporting geometry in various formats."
+          <a href="plugins.dxf.html" title="60. plugins.dxf — Read/write geometry in DXF format."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -83,19 +83,19 @@
 
   <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">56. <code class="docutils literal notranslate"><span class="pre">plugins.fe</span></code> — Finite Element Models in pyFormex.</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-plugins-fe">56.1. Classes defined in module plugins.fe</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-plugins-fe">56.2. Functions defined in module plugins.fe</a></li>
+<li><a class="reference internal" href="#">61. <code class="docutils literal notranslate"><span class="pre">plugins.fe</span></code> — Finite Element Models in pyFormex.</a><ul>
+<li><a class="reference internal" href="#classes-defined-in-module-plugins-fe">61.1. Classes defined in module plugins.fe</a></li>
+<li><a class="reference internal" href="#functions-defined-in-module-plugins-fe">61.2. Functions defined in module plugins.fe</a></li>
 </ul>
 </li>
 </ul>
 
   <h4>Previous topic</h4>
-  <p class="topless"><a href="plugins.export.html"
-                        title="previous chapter">55. <code class="docutils literal notranslate"><span class="pre">plugins.export</span></code> — Classes and functions for exporting geometry in various formats.</a></p>
+  <p class="topless"><a href="plugins.dxf.html"
+                        title="previous chapter">60. <code class="docutils literal notranslate"><span class="pre">plugins.dxf</span></code> — Read/write geometry in DXF format.</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="plugins.fe_abq.html"
-                        title="next chapter">57. <code class="docutils literal notranslate"><span class="pre">plugins.fe_abq</span></code> — Export finite element models in Abaqus™ input file format.</a></p>
+                        title="next chapter">62. <code class="docutils literal notranslate"><span class="pre">plugins.fe_abq</span></code> — Export finite element models in Abaqus™ input file format.</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -118,17 +118,17 @@
           <div class="body" role="main">
             
   <div class="section" id="module-plugins.fe">
-<span id="plugins-fe-finite-element-models-in-pyformex"></span><span id="sec-ref-plugins-fe"></span><h1>56. <a class="reference internal" href="#module-plugins.fe" title="plugins.fe: Finite Element Models in pyFormex."><code class="xref py py-mod docutils literal notranslate"><span class="pre">plugins.fe</span></code></a> — Finite Element Models in pyFormex.<a class="headerlink" href="#module-plugins.fe" title="Permalink to this headline">¶</a></h1>
+<span id="plugins-fe-finite-element-models-in-pyformex"></span><span id="sec-ref-plugins-fe"></span><h1>61. <a class="reference internal" href="#module-plugins.fe" title="plugins.fe: Finite Element Models in pyFormex."><code class="xref py py-mod docutils literal notranslate"><span class="pre">plugins.fe</span></code></a> — Finite Element Models in pyFormex.<a class="headerlink" href="#module-plugins.fe" title="Permalink to this headline">¶</a></h1>
 <p>Finite element models are geometrical models that consist of a unique
 set of nodal coordinates and one of more sets of elements.</p>
 <div class="section" id="classes-defined-in-module-plugins-fe">
-<h2>56.1. Classes defined in module plugins.fe<a class="headerlink" href="#classes-defined-in-module-plugins-fe" title="Permalink to this headline">¶</a></h2>
+<h2>61.1. Classes defined in module plugins.fe<a class="headerlink" href="#classes-defined-in-module-plugins-fe" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="plugins.fe.FEModel">
 <em class="property">class </em><code class="descclassname">plugins.fe.</code><code class="descname">FEModel</code><span class="sig-paren">(</span><em>meshes</em>, <em>fuse=True</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe.html#FEModel"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe.FEModel" title="Permalink to this definition">¶</a></dt>
 <dd><p>A base class for a Finite Element Model.</p>
 <p>An FEModel is a collection of <code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code> instances which share a
-single group of nodes.</p>
+single set of nodes.</p>
 <p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">..formex</span> <span class="k">import</span> <span class="n">Formex</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">M0</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;4:01234412&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">toMesh</span><span class="p">()</span><span class="o">.</span><span class="n">setProp</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
@@ -142,10 +142,23 @@ single group of nodes.</p>
 <span class="go">Plexitude of each group: [4, 3]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">FEM</span><span class="o">.</span><span class="n">celems</span><span class="p">)</span>
 <span class="go">[0 2 4]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">FEM</span><span class="o">.</span><span class="n">props</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">FEM</span><span class="o">.</span><span class="n">coords</span><span class="p">)</span>
+<span class="go">[[ 0. -1.  0.]</span>
+<span class="go"> [ 1. -1.  0.]</span>
+<span class="go"> [-1.  0.  0.]</span>
+<span class="go"> [ 0.  0.  0.]</span>
+<span class="go"> [ 1.  0.  0.]</span>
+<span class="go"> [ 0.  1.  0.]</span>
+<span class="go"> [ 1.  1.  0.]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">FEM</span><span class="o">.</span><span class="n">elems</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="nb">repr</span><span class="p">(</span><span class="n">e</span><span class="p">))</span>
+<span class="go">Elems([[3, 4, 6, 5],</span>
+<span class="go">       [3, 0, 1, 4]], eltype=Quad4)</span>
+<span class="go">Elems([[3, 5, 2],</span>
+<span class="go">       [3, 2, 0]], eltype=Tri3)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">FEM</span><span class="o">.</span><span class="n">props</span><span class="p">():</span> <span class="nb">print</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
 <span class="go">[1 1]</span>
 <span class="go">[2 2]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">M</span> <span class="ow">in</span> <span class="n">FEM</span><span class="o">.</span><span class="n">meshes</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">M</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">M</span> <span class="ow">in</span> <span class="n">FEM</span><span class="o">.</span><span class="n">meshes</span><span class="p">():</span> <span class="nb">print</span><span class="p">(</span><span class="n">M</span><span class="p">)</span>
 <span class="go">Mesh: nnodes: 7, nelems: 2, nplex: 4, level: 2, eltype: quad4</span>
 <span class="go">  BBox: [-1. -1.  0.], [ 1.  1.  0.]</span>
 <span class="go">  Size: [ 2.  2.  0.]</span>
@@ -154,6 +167,16 @@ single group of nodes.</p>
 <span class="go">  BBox: [-1. -1.  0.], [ 1.  1.  0.]</span>
 <span class="go">  Size: [ 2.  2.  0.]</span>
 <span class="go">  Area: 1.0</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">glo</span><span class="p">,</span> <span class="n">loc</span> <span class="o">=</span> <span class="n">FEM</span><span class="o">.</span><span class="n">splitElems</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">glo</span><span class="p">)</span>
+<span class="go">[array([0, 1]), array([2])]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">loc</span><span class="p">)</span>
+<span class="go">[array([0, 1]), array([0])]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">FEM</span><span class="o">.</span><span class="n">elemNrs</span><span class="p">(</span><span class="mi">1</span><span class="p">,[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">])</span>
+<span class="go">array([2, 3])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">FEM</span><span class="o">.</span><span class="n">getElems</span><span class="p">([[],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]])</span>
+<span class="go">[Elems([], shape=(0, 4), eltype=Quad4), Elems([[3, 5, 2],</span>
+<span class="go">       [3, 2, 0]], eltype=Tri3)]</span>
 </pre></div>
 </div>
 <dl class="method">
@@ -181,56 +204,118 @@ single group of nodes.</p>
 <p>Returns a list of integers.</p>
 </dd></dl>
 
-<dl class="attribute">
+<dl class="method">
 <dt id="plugins.fe.FEModel.props">
-<code class="descname">props</code><a class="headerlink" href="#plugins.fe.FEModel.props" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the individual prop for all meshes</p>
+<code class="descname">props</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe.html#FEModel.props"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe.FEModel.props" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the individual prop arrays for all element groups.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><em>list of int arrays</em> – A list with the prop array for each of the element groups
+in the model.</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
-<dl class="attribute">
+<dl class="method">
 <dt id="plugins.fe.FEModel.meshes">
-<code class="descname">meshes</code><a class="headerlink" href="#plugins.fe.FEModel.meshes" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the parts as a list of meshes</p>
+<code class="descname">meshes</code><span class="sig-paren">(</span><em>sel=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe.html#FEModel.meshes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe.FEModel.meshes" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the element groups as a list of separate Meshes.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>sel</strong> (int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – The list of global element numbers to be included in the output.
+The default is to include all elements.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body">list of <code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code> – A list with the Meshes corresponding with the (possibly partial)
+element groups in the model. The Meshes are not compacted and
+may be empty.</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.FEModel.splitElems">
-<code class="descname">splitElems</code><span class="sig-paren">(</span><em>elems</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe.html#FEModel.splitElems"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe.FEModel.splitElems" title="Permalink to this definition">¶</a></dt>
-<dd><p>Splits a set of element numbers over the element groups.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>elems</cite>: a list of element numbers in the range 0..self.nelems()</li>
+<code class="descname">splitElems</code><span class="sig-paren">(</span><em>sel=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe.html#FEModel.splitElems"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe.FEModel.splitElems" title="Permalink to this definition">¶</a></dt>
+<dd><p>Splits a list of element numbers over the element groups.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>sel</strong> (int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, optional.) – A list of global element numbers. All values should be in the
+range 0..self.nelems(). If not provided, the list of all elements
+is used.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><ul class="simple">
+<li><strong>global</strong> (<em>lists of int arrays</em>) – A list with the global element numbers from the input that
+belong to each of the groups.</li>
+<li><strong>local</strong> (<em>list of int arrays</em>) – A list with the local (group) element numbers corresponding
+with the returned global numbers.</li>
 </ul>
-<p>Returns two lists of element sets, the first in global numbering,
-the second in group numbering.
-Each item contains the element numbers from the given set that
-belong to the corresponding group.</p>
+</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.FEModel.elemNrs">
 <code class="descname">elemNrs</code><span class="sig-paren">(</span><em>group</em>, <em>elems=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe.html#FEModel.elemNrs"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe.FEModel.elemNrs" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the global element numbers for elements in group</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>group</cite>: group number</li>
-<li><cite>elems</cite>: list of local element numbers. If omitted, the list of all
-the elements in that group is used.</li>
+<dd><p>Return the global element numbers for given local group numbers.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>group</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – The group number</li>
+<li><strong>elems</strong> (int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – A list of local element numbers from the specified group.
+If omitted, the list of all the elements in that group is used.</li>
 </ul>
-<p>Returns a list with corresponding global element numbers.</p>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>int array</em> – A list with global element numbers corresponding with input.</p>
+</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="method">
 <dt id="plugins.fe.FEModel.getElems">
-<code class="descname">getElems</code><span class="sig-paren">(</span><em>sets</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe.html#FEModel.getElems"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe.FEModel.getElems" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the definitions of the elements in sets.</p>
-<p>sets should be a list of element sets with length equal to the
-number of element groups. Each set contains element numbers local
-to that group.</p>
-<p>As the elements can be grouped according to plexitude,
-this function returns a list of element arrays matching
-the element groups in self.elems. Some of these arrays may
-be empty.</p>
+<code class="descname">getElems</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe.html#FEModel.getElems"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe.FEModel.getElems" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the definitions of selected elements.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>sel</strong> (list of int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – A list with for each element group the list of local element
+numbers to be included in the output.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body">list of <a class="reference internal" href="elements.html#elements.Elems" title="elements.Elems"><code class="xref py py-class docutils literal notranslate"><span class="pre">Elems</span></code></a> – The connectivity table of the selected elements.</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="method">
+<dt id="plugins.fe.FEModel.getProps">
+<code class="descname">getProps</code><span class="sig-paren">(</span><em>sel</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe.html#FEModel.getProps"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe.FEModel.getProps" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the prop values of selected elements.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>sel</strong> (list of int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – A list with for each element group the list of local element
+numbers to be included in the output.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>list of int arrays</em> – The prop values of the selected elements.</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="method">
@@ -255,13 +340,37 @@ old ones.</p>
 
 </div>
 <div class="section" id="functions-defined-in-module-plugins-fe">
-<h2>56.2. Functions defined in module plugins.fe<a class="headerlink" href="#functions-defined-in-module-plugins-fe" title="Permalink to this headline">¶</a></h2>
+<h2>61.2. Functions defined in module plugins.fe<a class="headerlink" href="#functions-defined-in-module-plugins-fe" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="plugins.fe.mergedModel">
 <code class="descclassname">plugins.fe.</code><code class="descname">mergedModel</code><span class="sig-paren">(</span><em>meshes</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe.html#mergedModel"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe.mergedModel" title="Permalink to this definition">¶</a></dt>
 <dd><p>Returns the fe Model obtained from merging individual meshes.</p>
 <p>The input arguments are (coords,elems) tuples.
 The return value is a merged fe Model.</p>
+</dd></dl>
+
+<dl class="function">
+<dt id="plugins.fe.Model">
+<code class="descclassname">plugins.fe.</code><code class="descname">Model</code><span class="sig-paren">(</span><em>coords</em>, <em>elems</em>, <em>prop=None</em>, <em>fuse=False</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe.html#Model"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe.Model" title="Permalink to this definition">¶</a></dt>
+<dd><p>Create an FEModel from a single Coords and multiple Elems.</p>
+<p>This is a convenience function to create an FEModel from a single
+Coords block and a list of Elems, and avoid the fusing and renumbering
+of the nodes.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>coords</strong> (<a class="reference internal" href="coords.html#coords.Coords" title="coords.Coords"><em>Coords</em></a>) – A single block of nodes shared by all the meshes in the model.</li>
+<li><strong>elems</strong> (<em>list of Elems</em>) – A list of element connectivity tables, that can have different
+element types.</li>
+<li><strong>prop</strong> (<em>list of prop</em>) – A list of prop arrays for the meshes. If props are specified,
+they need to be given for all the meshes.</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 </div>
@@ -284,12 +393,12 @@ The return value is a merged fe Model.</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="plugins.fe_abq.html" title="57. plugins.fe_abq — Export finite element models in Abaqus™ input file format."
+          <a href="plugins.fe_abq.html" title="62. plugins.fe_abq — Export finite element models in Abaqus™ input file format."
              >next</a> |</li>
         <li class="right" >
-          <a href="plugins.export.html" title="55. plugins.export — Classes and functions for exporting geometry in various formats."
+          <a href="plugins.dxf.html" title="60. plugins.dxf — Read/write geometry in DXF format."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -297,7 +406,7 @@ The return value is a merged fe Model.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jul 03, 2019.
+      Last updated on Nov 12, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

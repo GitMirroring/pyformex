@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>16. fileread — Read geometry from file in a whole number of formats. &#8212; pyFormex 1.2.0-r1 documentation</title>
+    <title>16. fileread — Read geometry from files in a number of formats. &#8212; pyFormex 1.1.99-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="field.html" title="15. field — Field data defined over a geometry."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -83,7 +83,7 @@
 
   <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">16. <code class="docutils literal notranslate"><span class="pre">fileread</span></code> — Read geometry from file in a whole number of formats.</a><ul>
+<li><a class="reference internal" href="#">16. <code class="docutils literal notranslate"><span class="pre">fileread</span></code> — Read geometry from files in a number of formats.</a><ul>
 <li><a class="reference internal" href="#functions-defined-in-module-fileread">16.1. Functions defined in module fileread</a></li>
 </ul>
 </li>
@@ -117,15 +117,266 @@
           <div class="body" role="main">
             
   <div class="section" id="module-fileread">
-<span id="fileread-read-geometry-from-file-in-a-whole-number-of-formats"></span><span id="sec-ref-fileread"></span><h1>16. <a class="reference internal" href="#module-fileread" title="fileread: Read geometry from file in a whole number of formats."><code class="xref py py-mod docutils literal notranslate"><span class="pre">fileread</span></code></a> — Read geometry from file in a whole number of formats.<a class="headerlink" href="#module-fileread" title="Permalink to this headline">¶</a></h1>
+<span id="fileread-read-geometry-from-files-in-a-number-of-formats"></span><span id="sec-ref-fileread"></span><h1>16. <a class="reference internal" href="#module-fileread" title="fileread: Read geometry from files in a number of formats."><code class="xref py py-mod docutils literal notranslate"><span class="pre">fileread</span></code></a> — Read geometry from files in a number of formats.<a class="headerlink" href="#module-fileread" title="Permalink to this headline">¶</a></h1>
 <p>This module defines basic routines to read geometrical data
 from a file and the specialized importers to read files in a number of
 well known standardized formats.</p>
-<p>The basic routines are very versatile as well as optimized (using the version
-in the pyFormex C-library) and allow to easily create new exporters for
-other formats.</p>
 <div class="section" id="functions-defined-in-module-fileread">
 <h2>16.1. Functions defined in module fileread<a class="headerlink" href="#functions-defined-in-module-fileread" title="Permalink to this headline">¶</a></h2>
+<dl class="function">
+<dt id="fileread.readOFF">
+<code class="descclassname">fileread.</code><code class="descname">readOFF</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/fileread.html#readOFF"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#fileread.readOFF" title="Permalink to this definition">¶</a></dt>
+<dd><p>Read a surface mesh from an OFF file.</p>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">All the faces in the file should have 3 vertices.</p>
+</div>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>fn</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – The name of a file in OFF format, commonly having a suffix ‘.off’.
+If the name ends with ‘.off.gz’ or ‘.off.bz2’, then the file will
+transparently be uncompressed during reading.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><ul class="simple">
+<li><strong>coords</strong> (<em>float array (ncoords, 3)</em>) – The coordinates of all vertices.</li>
+<li><strong>elems</strong> (<em>int array (nelems,3)</em>) – The element connectivity table.</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">.filewrite</span> <span class="k">import</span> <span class="n">writeOFF</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">&#39;test_filewrite.off&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">M</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;quad4&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s1">&#39;tri3-u&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">writeOFF</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">M</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">coords</span><span class="p">,</span> <span class="n">elems</span> <span class="o">=</span> <span class="n">readOFF</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">coords</span><span class="p">)</span>
+<span class="go">[[ 0.  0.  0.]</span>
+<span class="go"> [ 1.  0.  0.]</span>
+<span class="go"> [ 1.  1.  0.]</span>
+<span class="go"> [ 0.  1.  0.]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">elems</span><span class="p">)</span>
+<span class="go">[[0 1 2]</span>
+<span class="go"> [2 3 0]]</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="function">
+<dt id="fileread.readGTS">
+<code class="descclassname">fileread.</code><code class="descname">readGTS</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/fileread.html#readGTS"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#fileread.readGTS" title="Permalink to this definition">¶</a></dt>
+<dd><p>Read a surface mesh from a GTS file.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>fn</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – The name of a file in GTS format, commonly having a suffix ‘.gts’.
+If the name ends with ‘.gts.gz’ or ‘.gts.bz2’, then the file will
+transparently be uncompressed during reading.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><ul class="simple">
+<li><strong>coords</strong> (<em>float array (ncoords, 3)</em>) – The coordinates of all vertices.</li>
+<li><strong>edges</strong> (<em>int array (nedges,2)</em>) – The edges to nodes connectivity table.</li>
+<li><strong>faces</strong> (<em>int array (nfaces,2)</em>) – The faces to edges connectivity table.</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">.filewrite</span> <span class="k">import</span> <span class="n">writeGTS</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">&#39;test_filewrite.gts&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">M</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;quad4&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s1">&#39;tri3-u&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">writeGTS</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">M</span><span class="o">.</span><span class="n">toSurface</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">coords</span><span class="p">,</span> <span class="n">edges</span><span class="p">,</span> <span class="n">faces</span> <span class="o">=</span> <span class="n">readGTS</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">coords</span><span class="p">)</span>
+<span class="go">[[ 0.  0.  0.]</span>
+<span class="go"> [ 1.  0.  0.]</span>
+<span class="go"> [ 1.  1.  0.]</span>
+<span class="go"> [ 0.  1.  0.]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">edges</span><span class="p">)</span>
+<span class="go">[[0 1]</span>
+<span class="go"> [1 2]</span>
+<span class="go"> [2 0]</span>
+<span class="go"> [2 3]</span>
+<span class="go"> [3 0]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">faces</span><span class="p">)</span>
+<span class="go">[[0 1 2]</span>
+<span class="go"> [3 4 2]]</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="function">
+<dt id="fileread.readSTL">
+<code class="descclassname">fileread.</code><code class="descname">readSTL</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/fileread.html#readSTL"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#fileread.readSTL" title="Permalink to this definition">¶</a></dt>
+<dd><p>Read a surface mesh from an STL file.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>fn</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – The name of a file in STL format, commonly having a suffix ‘.stl’.
+If the name ends with ‘.gz’ or ‘.bz2’, then the file will
+transparently be uncompressed during reading.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><ul class="simple">
+<li><strong>coords</strong> (<em>float array (ncoords, 3)</em>) – The coordinates of all vertices.</li>
+<li><strong>edges</strong> (<em>int array (nedges,2)</em>) – The edges to nodes connectivity table.</li>
+<li><strong>faces</strong> (<em>int array (nfaces,2)</em>) – The faces to edges connectivity table.</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Notes</p>
+<p>STL files come in ascii and binary formats. As there is no simple
+way to detect the format, a binary read is tried first, and if
+unsuccessful, the ascii read is tried next.</p>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">.filewrite</span> <span class="k">import</span> <span class="n">writeSTL</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">&#39;test_filewrite.stl&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">M</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;quad4&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s1">&#39;tri3-u&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">writeSTL</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">M</span><span class="o">.</span><span class="n">toFormex</span><span class="p">()</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span> <span class="n">binary</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="p">[</span><span class="mi">255</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">128</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">coords</span><span class="p">,</span> <span class="n">normals</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="n">readSTL</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">coords</span><span class="p">)</span>
+<span class="go">[[[ 0.  0.  0.]</span>
+<span class="go">  [ 1.  0.  0.]</span>
+<span class="go">  [ 1.  1.  0.]]</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="go"> [[ 1.  1.  0.]</span>
+<span class="go">  [ 0.  1.  0.]</span>
+<span class="go">  [ 0.  0.  0.]]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">normals</span><span class="p">)</span>
+<span class="go">[[ 0.  0.  1.]</span>
+<span class="go"> [ 0.  0.  1.]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">color</span><span class="p">)</span>
+<span class="go">(1.0, 0.0, 0.0)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">writeSTL</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">M</span><span class="o">.</span><span class="n">toFormex</span><span class="p">()</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span> <span class="n">binary</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">coords</span><span class="p">,</span> <span class="n">normals</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="n">readSTL</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">coords</span><span class="p">)</span>
+<span class="go">[[[ 0.  0.  0.]</span>
+<span class="go">  [ 1.  0.  0.]</span>
+<span class="go">  [ 1.  1.  0.]]</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="go"> [[ 1.  1.  0.]</span>
+<span class="go">  [ 0.  1.  0.]</span>
+<span class="go">  [ 0.  0.  0.]]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">normals</span><span class="p">)</span>
+<span class="go">[[ 0.  0.  1.]</span>
+<span class="go"> [ 0.  0.  1.]]</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="function">
+<dt id="fileread.read_stl_bin">
+<code class="descclassname">fileread.</code><code class="descname">read_stl_bin</code><span class="sig-paren">(</span><em>fil</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/fileread.html#read_stl_bin"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#fileread.read_stl_bin" title="Permalink to this definition">¶</a></dt>
+<dd><p>Read a binary STL file.</p>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">This is a low level routine for use in readSTL. It is not intended
+to be used directly.</p>
+</div>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>fil</strong> (<em>open file</em>) – File opened in binary read mode, holding binary STL data.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><ul class="simple">
+<li><strong>coords</strong> (<em>Coords (ntri,3,3)</em>) – A Coords with ntri triangles. Each triangle consists of 3 vertices.</li>
+<li><strong>normals</strong> (<em>Coords (ntri,3)</em>) – A Coords with ntri vectors: the outer normals on the triangles.</li>
+<li><strong>color</strong> (<em>None | float array (3,)</em>) – If the STL file header contained a color in Materialise (TM) format,
+the RGB color components are returned as OpenGL color components.
+The alpha value is currently not returned.</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="function">
+<dt id="fileread.read_stl_asc">
+<code class="descclassname">fileread.</code><code class="descname">read_stl_asc</code><span class="sig-paren">(</span><em>fil</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/fileread.html#read_stl_asc"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#fileread.read_stl_asc" title="Permalink to this definition">¶</a></dt>
+<dd><p>Read an ascii STL file.</p>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">This is a low level routine for use in readSTL. It is not intended
+to be used directly.</p>
+</div>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>fil</strong> (<em>open file</em>) – File opened in binary read mode, holding ascii STL data.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><ul class="simple">
+<li><strong>coords</strong> (<em>Coords (ntri,3,3)</em>) – A Coords with ntri triangles. Each triangle consists of 3 vertices.</li>
+<li><strong>normals</strong> (<em>Coords (ntri,3)</em>) – A Coords with ntri vectors: the outer normals on the triangles.</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="function">
+<dt id="fileread.read_stl_cvt">
+<code class="descclassname">fileread.</code><code class="descname">read_stl_cvt</code><span class="sig-paren">(</span><em>fn</em>, <em>intermediate=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/fileread.html#read_stl_cvt"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#fileread.read_stl_cvt" title="Permalink to this definition">¶</a></dt>
+<dd><p>Read a surface from .stl file.</p>
+<p>This is done by first coverting the .stl to .gts or .off format.
+The name of the intermediate file may be specified. If not, it will be
+generated by changing the extension of fn to ‘.gts’ or ‘.off’ depending
+on the setting of the ‘surface/stlread’ config setting.</p>
+<p>Return a coords,edges,faces or a coords,elems tuple, depending on the
+intermediate format.</p>
+</dd></dl>
+
+<dl class="function">
+<dt id="fileread.stlConvert">
+<code class="descclassname">fileread.</code><code class="descname">stlConvert</code><span class="sig-paren">(</span><em>stlname</em>, <em>outname=None</em>, <em>binary=False</em>, <em>options='-d'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/fileread.html#stlConvert"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#fileread.stlConvert" title="Permalink to this definition">¶</a></dt>
+<dd><p>Convert an .stl file to .off or .gts or binary .stl format.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>stlname</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – Name of an existing .stl file (either ascii or binary).</li>
+<li><strong>outname</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a><em> or </em><a class="reference internal" href="path.html#path.Path" title="path.Path"><em>Path</em></a>) – Name or suffix of the output file. The suffix defines the format
+and should be one of ‘.off’, ‘.gts’, ‘.stl’, ‘.stla’, or .stlb’.
+If a suffix only is given (other than ‘.stl’), then the outname
+will be constructed by changing the suffix of the input <code class="docutils literal notranslate"><span class="pre">stlname</span></code>.
+If not specified, the suffix of the configuration variable
+‘surface/stlread’ is used.</li>
+<li><strong>binary</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – Only used if the extension of <code class="docutils literal notranslate"><span class="pre">outname</span></code> is ‘.stl’. Defines whether
+the output format is a binary or ascii STL format.</li>
+<li><strong>options</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – </li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><ul class="simple">
+<li><strong>outname</strong> (<em>Path</em>) – The name of the output file.</li>
+<li><strong>status</strong> (<em>int</em>) – The exit status (0 if successful) of the conversion program.</li>
+<li><strong>stdout</strong> (<em>str</em>) – The output of running the conversion program or a
+‘file is already up to date’ message.</li>
+</ul>
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Notes</p>
+<p>If the outname file exists and its mtime is more recent than the stlname,
+the outname file is considered up to date and the conversion program will
+not be run.</p>
+<p>The conversion program will be choosen depending on the extension.
+This uses the external commands ‘admesh’ or ‘stl2gts’.</p>
+</dd></dl>
+
 <dl class="function">
 <dt id="fileread.getParams">
 <code class="descclassname">fileread.</code><code class="descname">getParams</code><span class="sig-paren">(</span><em>line</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/fileread.html#getParams"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#fileread.getParams" title="Permalink to this definition">¶</a></dt>
@@ -156,9 +407,9 @@ other formats.</p>
 <dd><p>Read a nodes/elems model from file.</p>
 <p>Returns a dict:</p>
 <ul class="simple">
-<li><cite>coords</cite>: a Coords with all nodes</li>
-<li><cite>elems</cite>: a list of Connectivities</li>
-<li><cite>esets</cite>: a list of element sets</li>
+<li>‘coords’: a Coords with all nodes</li>
+<li>‘elems’: a list of Connectivities</li>
+<li>‘esets’: a list of element sets</li>
 </ul>
 </dd></dl>
 
@@ -185,39 +436,6 @@ Currently still experimental and limited in functionality (aimed
 primarily at Calculix). But also many simple meshes from Abaqus can
 already be read.</p>
 <p>Returns an dict.</p>
-</dd></dl>
-
-<dl class="function">
-<dt id="fileread.read_off">
-<code class="descclassname">fileread.</code><code class="descname">read_off</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/fileread.html#read_off"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#fileread.read_off" title="Permalink to this definition">¶</a></dt>
-<dd><p>Read an OFF surface mesh.</p>
-<p>The mesh should consist of only triangles!
-Returns a nodes,elems tuple.</p>
-</dd></dl>
-
-<dl class="function">
-<dt id="fileread.read_gts">
-<code class="descclassname">fileread.</code><code class="descname">read_gts</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/fileread.html#read_gts"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#fileread.read_gts" title="Permalink to this definition">¶</a></dt>
-<dd><p>Read a GTS surface mesh.</p>
-<p>Return a coords,edges,faces tuple.</p>
-</dd></dl>
-
-<dl class="function">
-<dt id="fileread.read_stl_bin">
-<code class="descclassname">fileread.</code><code class="descname">read_stl_bin</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/fileread.html#read_stl_bin"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#fileread.read_stl_bin" title="Permalink to this definition">¶</a></dt>
-<dd><p>Read a binary stl.</p>
-<table class="docutils field-list" frame="void" rules="none">
-<col class="field-name" />
-<col class="field-body" />
-<tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>fn</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – Name of the file to read, holding binary STL data.</td>
-</tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>Coords (ntri,4,3)</em> – A Coords with ntri triangles. Each triangle consists of 4
-items: the first one is the normal, the other three are the
-coordinates of the vertices.</td>
-</tr>
-</tbody>
-</table>
 </dd></dl>
 
 <dl class="function">
@@ -254,7 +472,7 @@ Returns a nodes,elems tuple.</p>
         <li class="right" >
           <a href="field.html" title="15. field — Field data defined over a geometry."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -262,7 +480,7 @@ Returns a nodes,elems tuple.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jul 03, 2019.
+      Last updated on Nov 12, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>gui.viewport &#8212; pyFormex 1.2.0-r1 documentation</title>
+    <title>gui.viewport &#8212; pyFormex 1.1.99-r1 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -126,7 +126,6 @@
 <span class="sd">implements a dynamic array of multiple canvases.</span>
 <span class="sd">&quot;&quot;&quot;</span>
 
-<span class="kn">import</span> <span class="nn">logging</span>
 <span class="kn">import</span> <span class="nn">math</span>
 <span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 <span class="kn">from</span> <span class="nn">OpenGL</span> <span class="k">import</span> <span class="n">GL</span>
@@ -199,13 +198,13 @@
 <span class="k">def</span> <span class="nf">modifierFlag</span><span class="p">(</span><span class="n">mod</span><span class="p">):</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">_modifiers</span><span class="p">[</span><span class="n">_modifiername</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">mod</span><span class="p">)]</span>
-    <span class="k">except</span><span class="p">:</span>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">NONE</span>
 
 <span class="k">def</span> <span class="nf">modifierName</span><span class="p">(</span><span class="n">mod</span><span class="p">):</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">_modifiername</span><span class="p">[</span><span class="n">_modifiers</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">mod</span><span class="p">)]</span>
-    <span class="k">except</span><span class="p">:</span>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
         <span class="k">return</span> <span class="s1">&#39;UNKNOWN&#39;</span>
 
 <span class="c1"># mouse modifiers used during picking actions</span>
@@ -242,7 +241,7 @@
         <span class="k">try</span><span class="p">:</span>
             <span class="n">major</span><span class="p">,</span> <span class="n">minor</span> <span class="o">=</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">o</span><span class="p">)</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">pf</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">opengl</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">)]</span>
             <span class="n">fmt</span><span class="o">.</span><span class="n">setVersion</span><span class="p">(</span><span class="n">major</span><span class="p">,</span> <span class="n">minor</span><span class="p">)</span>
-        <span class="k">except</span><span class="p">:</span>
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
             <span class="k">pass</span>
 
     <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">multisample</span><span class="p">:</span>
@@ -423,7 +422,7 @@
         <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;MOUSE SAVED </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">mousefncsaved</span><span class="p">[</span><span class="n">mod</span><span class="p">][</span><span class="n">button</span><span class="p">],</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">MOUSE</span><span class="p">)</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">func</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mousefncsaved</span><span class="p">[</span><span class="n">mod</span><span class="p">][</span><span class="n">button</span><span class="p">]</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
-        <span class="k">except</span><span class="p">:</span>
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
             <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;AAAAAHHH, COULD NOT POP&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">MOUSE</span><span class="p">)</span>
             <span class="n">func</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">mousefnc</span><span class="p">[</span><span class="n">mod</span><span class="p">][</span><span class="n">button</span><span class="p">]</span> <span class="o">=</span> <span class="n">func</span>
@@ -781,7 +780,7 @@
         <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;resetMouse </span><span class="si">%s</span><span class="s2"> </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">button</span><span class="p">,</span> <span class="n">mod</span><span class="p">),</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">MOUSE</span><span class="p">)</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">func</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mousefncsaved</span><span class="p">[</span><span class="n">mod</span><span class="p">][</span><span class="n">button</span><span class="p">]</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
-        <span class="k">except</span><span class="p">:</span>
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
             <span class="n">func</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">mousefnc</span><span class="p">[</span><span class="n">mod</span><span class="p">][</span><span class="n">button</span><span class="p">]</span> <span class="o">=</span> <span class="n">func</span>
         <span class="k">if</span> <span class="n">button</span> <span class="o">==</span> <span class="n">LEFT</span> <span class="ow">and</span> <span class="n">mod</span> <span class="o">==</span> <span class="n">NONE</span><span class="p">:</span>
@@ -817,7 +816,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">resetMouse</span><span class="p">(</span><span class="n">LEFT</span><span class="p">)</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">rectangle_func</span><span class="p">(</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">rectangle</span><span class="p">)</span>
-        <span class="k">except</span><span class="p">:</span>
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
             <span class="k">pass</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">update</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">selection_timer</span> <span class="o">=</span> <span class="kc">None</span>
@@ -906,16 +905,16 @@
 <div class="viewcode-block" id="QtCanvas.wait_selection"><a class="viewcode-back" href="../../ref/gui.viewport.html#gui.viewport.QtCanvas.wait_selection">[docs]</a>    <span class="k">def</span> <span class="nf">wait_selection</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Wait for the user to interactively make a selection.&quot;&quot;&quot;</span>
         <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;WAIT SELECTION&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">GUI</span><span class="p">)</span>
-        <span class="c1">#logging.info(&quot;wait_selection: %s&quot; % self.events)</span>
+        <span class="c1">#pf.logger.debug(&quot;wait_selection: %s&quot; % self.events)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">selection_timer</span> <span class="o">=</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">QThread</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">selection_busy</span> <span class="o">=</span> <span class="kc">True</span>
-        <span class="c1">#logging.info(&quot;now entering wait&quot;)</span>
+        <span class="c1">#pf.logger.debug(&quot;now entering wait&quot;)</span>
         <span class="k">while</span> <span class="bp">self</span><span class="o">.</span><span class="n">selection_busy</span><span class="p">:</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">events</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">emit_events</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">events</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">selection_timer</span><span class="o">.</span><span class="n">msleep</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span>
             <span class="n">pf</span><span class="o">.</span><span class="n">app</span><span class="o">.</span><span class="n">processEvents</span><span class="p">()</span>
-        <span class="c1">#logging.info(&quot;Done waiting&quot;)</span>
+        <span class="c1">#pf.logger.debug(&quot;Done waiting&quot;)</span>
         <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;WAIT SELECTION DONE&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">GUI</span><span class="p">)</span></div>
 
 
@@ -953,7 +952,7 @@
 
 
     <span class="k">def</span> <span class="nf">emit_events</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">events</span><span class="p">):</span>
-        <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;sending events </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">events</span><span class="p">)</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;sending events </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">events</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">event</span> <span class="ow">in</span> <span class="n">events</span><span class="p">:</span>
             <span class="n">pf</span><span class="o">.</span><span class="n">app</span><span class="o">.</span><span class="n">sendEvent</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">event</span><span class="p">)</span>
 
@@ -1590,7 +1589,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">button</span> <span class="o">=</span> <span class="n">e</span><span class="o">.</span><span class="n">button</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">mod</span> <span class="o">=</span> <span class="n">e</span><span class="o">.</span><span class="n">modifiers</span><span class="p">()</span> <span class="o">&amp;</span> <span class="n">ALLMODS</span>
         <span class="c1">#imod = int(self.mod)</span>
-        <span class="c1">#bmod = &quot;{:032b}&quot;.format(imod)</span>
+        <span class="c1">#bmod = f&quot;{imod:032b}&quot;</span>
         <span class="c1">#print(&quot;PRESS BUTTON %s WITH MODIFIER %s(%s)&quot; % (self.button,bmod,imod))</span>
         <span class="n">func</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getMouseFunc</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">func</span><span class="p">:</span>
@@ -1749,7 +1748,7 @@
         <span class="k">if</span> <span class="n">settings</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">try</span><span class="p">:</span>
                 <span class="n">settings</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">current</span><span class="o">.</span><span class="n">settings</span>
-            <span class="k">except</span><span class="p">:</span>
+            <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
                 <span class="n">settings</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Create new viewport with settings:</span><span class="se">\n</span><span class="si">%s</span><span class="s2">&quot;</span><span class="o">%</span><span class="n">settings</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">CANVAS</span><span class="p">)</span>
         <span class="c1">##</span>
@@ -1980,7 +1979,7 @@
         <span class="sd">&quot;&quot;&quot;Load the canvas settings from file&quot;&quot;&quot;</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">C</span> <span class="o">=</span> <span class="n">Config</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
-        <span class="k">except</span><span class="p">:</span>
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Invalid Camera save file: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">filename</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">loadConfig</span><span class="p">(</span><span class="n">C</span><span class="p">)</span></div></div>
 
@@ -2002,7 +2001,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -2010,7 +2009,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jul 03, 2019.
+      Last updated on Nov 12, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

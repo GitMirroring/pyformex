@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>plugins.flavia &#8212; pyFormex 1.2.0-r1 documentation</title>
+    <title>plugins.flavia &#8212; pyFormex 1.1.99-r1 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -124,29 +124,32 @@
 
 <span class="sd">(C) 2010 Benedict Verhegghe.</span>
 <span class="sd">&quot;&quot;&quot;</span>
-
-<span class="kn">from</span> <span class="nn">pyformex.arraytools</span> <span class="k">import</span> <span class="o">*</span>
-<span class="kn">from</span> <span class="nn">pyformex.mesh</span> <span class="k">import</span> <span class="n">Mesh</span>
-<span class="kn">from</span> <span class="nn">pyformex.plugins.fe_post</span> <span class="k">import</span> <span class="n">FeResult</span>
 <span class="kn">import</span> <span class="nn">shlex</span>
+
+<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+
+<span class="kn">import</span> <span class="nn">pyformex.arraytools</span> <span class="k">as</span> <span class="nn">at</span>
+<span class="kn">from</span> <span class="nn">pyformex.plugins.fe</span> <span class="k">import</span> <span class="n">Model</span>
+<span class="kn">from</span> <span class="nn">pyformex.plugins.fe_post</span> <span class="k">import</span> <span class="n">FeResult</span>
+
 
 <span class="n">element_type_translation</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s1">&#39;quadrilateral&#39;</span><span class="p">:</span> <span class="p">{</span>
         <span class="mi">4</span><span class="p">:</span> <span class="s1">&#39;quad4&#39;</span><span class="p">,</span>
         <span class="mi">8</span><span class="p">:</span> <span class="s1">&#39;quad8&#39;</span><span class="p">,</span>
         <span class="mi">9</span><span class="p">:</span> <span class="s1">&#39;quad9&#39;</span><span class="p">,</span>
-        <span class="p">},</span>
-    <span class="p">}</span>
+    <span class="p">},</span>
+<span class="p">}</span>
 <span class="n">element_results_count</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s1">&#39;vector&#39;</span><span class="p">:</span> <span class="p">{</span>
         <span class="mi">2</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
         <span class="mi">3</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span>
-        <span class="p">},</span>
+    <span class="p">},</span>
     <span class="s1">&#39;matrix&#39;</span><span class="p">:</span> <span class="p">{</span>
         <span class="mi">2</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span>
         <span class="mi">3</span><span class="p">:</span> <span class="mi">6</span><span class="p">,</span>
-        <span class="p">},</span>
-    <span class="p">}</span>
+    <span class="p">},</span>
+<span class="p">}</span>
 
 <span class="c1">######################### functions #############################</span>
 
@@ -154,7 +157,7 @@
 <div class="viewcode-block" id="readMesh"><a class="viewcode-back" href="../../ref/plugins.flavia.html#plugins.flavia.readMesh">[docs]</a><span class="k">def</span> <span class="nf">readMesh</span><span class="p">(</span><span class="n">fn</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Read a flavia mesh file.</span>
 
-<span class="sd">    Returns a list of Meshes if succesful.</span>
+<span class="sd">    Returns a list of Meshes if successful.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">fil</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">)</span>
 
@@ -188,7 +191,7 @@
 <div class="viewcode-block" id="readCoords"><a class="viewcode-back" href="../../ref/plugins.flavia.html#plugins.flavia.readCoords">[docs]</a><span class="k">def</span> <span class="nf">readCoords</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="n">ndim</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Read a set of coordinates from a flavia file&quot;&quot;&quot;</span>
     <span class="n">ncoords</span> <span class="o">=</span> <span class="mi">100</span>
-    <span class="n">coords</span> <span class="o">=</span> <span class="n">zeros</span><span class="p">((</span><span class="n">ncoords</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">Float</span><span class="p">)</span>
+    <span class="n">coords</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">ncoords</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">at</span><span class="o">.</span><span class="n">Float</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">fil</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;End Coordinates&#39;</span><span class="p">):</span>
             <span class="k">break</span>
@@ -197,7 +200,7 @@
             <span class="n">i</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
             <span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">s</span><span class="p">[</span><span class="mi">1</span><span class="p">:]]</span>
             <span class="k">while</span> <span class="n">i</span> <span class="o">&gt;=</span> <span class="n">ncoords</span><span class="p">:</span>
-                <span class="n">coords</span> <span class="o">=</span> <span class="n">growAxis</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span> <span class="n">ncoords</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+                <span class="n">coords</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">growAxis</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span> <span class="n">ncoords</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
                 <span class="n">ncoords</span> <span class="o">=</span> <span class="n">coords</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
             <span class="n">coords</span><span class="p">[</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="p">:</span><span class="n">ndim</span><span class="p">]</span> <span class="o">=</span> <span class="n">x</span>
     <span class="k">return</span> <span class="n">coords</span></div>
@@ -206,8 +209,8 @@
 <div class="viewcode-block" id="readElems"><a class="viewcode-back" href="../../ref/plugins.flavia.html#plugins.flavia.readElems">[docs]</a><span class="k">def</span> <span class="nf">readElems</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="n">nplex</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Read a set of coordinates from a flavia file&quot;&quot;&quot;</span>
     <span class="n">nelems</span> <span class="o">=</span> <span class="mi">100</span>
-    <span class="n">elems</span> <span class="o">=</span> <span class="n">zeros</span><span class="p">((</span><span class="n">nelems</span><span class="p">,</span> <span class="n">nplex</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">Int</span><span class="p">)</span>
-    <span class="n">props</span> <span class="o">=</span> <span class="n">zeros</span><span class="p">((</span><span class="n">nelems</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">Int</span><span class="p">)</span>
+    <span class="n">elems</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">nelems</span><span class="p">,</span> <span class="n">nplex</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">at</span><span class="o">.</span><span class="n">Int</span><span class="p">)</span>
+    <span class="n">props</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">nelems</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">at</span><span class="o">.</span><span class="n">Int</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">fil</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;End Elements&#39;</span><span class="p">):</span>
             <span class="k">break</span>
@@ -217,8 +220,8 @@
             <span class="n">e</span> <span class="o">=</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">s</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="n">nplex</span><span class="o">+</span><span class="mi">1</span><span class="p">]]</span>
             <span class="n">p</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="n">nplex</span><span class="o">+</span><span class="mi">1</span><span class="p">])</span>
             <span class="k">while</span> <span class="n">i</span> <span class="o">&gt;=</span> <span class="n">nelems</span><span class="p">:</span>
-                <span class="n">elems</span> <span class="o">=</span> <span class="n">growAxis</span><span class="p">(</span><span class="n">elems</span><span class="p">,</span> <span class="n">nelems</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-                <span class="n">props</span> <span class="o">=</span> <span class="n">growAxis</span><span class="p">(</span><span class="n">props</span><span class="p">,</span> <span class="n">nelems</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+                <span class="n">elems</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">growAxis</span><span class="p">(</span><span class="n">elems</span><span class="p">,</span> <span class="n">nelems</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+                <span class="n">props</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">growAxis</span><span class="p">(</span><span class="n">props</span><span class="p">,</span> <span class="n">nelems</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
                 <span class="n">nelems</span> <span class="o">=</span> <span class="n">elems</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
             <span class="n">elems</span><span class="p">[</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">e</span>
             <span class="n">props</span><span class="p">[</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">p</span>
@@ -260,7 +263,7 @@
 
 <div class="viewcode-block" id="readResult"><a class="viewcode-back" href="../../ref/plugins.flavia.html#plugins.flavia.readResult">[docs]</a><span class="k">def</span> <span class="nf">readResult</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="n">nvalues</span><span class="p">,</span> <span class="n">nres</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Read a set of results from a flavia file&quot;&quot;&quot;</span>
-    <span class="n">values</span> <span class="o">=</span> <span class="n">zeros</span><span class="p">((</span><span class="n">nvalues</span><span class="p">,</span> <span class="n">nres</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">Float</span><span class="p">)</span>
+    <span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">nvalues</span><span class="p">,</span> <span class="n">nres</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">at</span><span class="o">.</span><span class="n">Float</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">fil</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;End Values&#39;</span><span class="p">):</span>
             <span class="k">break</span>
@@ -271,16 +274,13 @@
             <span class="n">values</span><span class="p">[</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">x</span>
     <span class="k">return</span> <span class="n">values</span></div>
 
-<span class="kn">from</span> <span class="nn">pyformex.plugins.fe</span> <span class="k">import</span> <span class="n">Model</span>
-<span class="kn">from</span> <span class="nn">pyformex.plugins.fe_post</span> <span class="k">import</span> <span class="n">FeResult</span>
-
 
 <div class="viewcode-block" id="createFeResult"><a class="viewcode-back" href="../../ref/plugins.flavia.html#plugins.flavia.createFeResult">[docs]</a><span class="k">def</span> <span class="nf">createFeResult</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">results</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Create an FeResult from meshes and results&quot;&quot;&quot;</span>
     <span class="n">DB</span> <span class="o">=</span> <span class="n">FeResult</span><span class="p">()</span>
     <span class="n">DB</span><span class="o">.</span><span class="n">nodes</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">coords</span>
     <span class="n">DB</span><span class="o">.</span><span class="n">nnodes</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-    <span class="n">DB</span><span class="o">.</span><span class="n">nodid</span> <span class="o">=</span> <span class="n">arange</span><span class="p">(</span><span class="n">DB</span><span class="o">.</span><span class="n">nnodes</span><span class="p">)</span>
+    <span class="n">DB</span><span class="o">.</span><span class="n">nodid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">DB</span><span class="o">.</span><span class="n">nnodes</span><span class="p">)</span>
     <span class="n">DB</span><span class="o">.</span><span class="n">elems</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">enumerate</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">elems</span><span class="p">))</span>
     <span class="n">DB</span><span class="o">.</span><span class="n">nelems</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">celems</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
     <span class="n">DB</span><span class="o">.</span><span class="n">Finalize</span><span class="p">()</span>
@@ -312,6 +312,7 @@
 
 
 <span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__draw__&#39;</span><span class="p">:</span>
+    <span class="kn">from</span> <span class="nn">pyformex.gui.draw</span> <span class="k">import</span> <span class="n">chdir</span><span class="p">,</span> <span class="n">Path</span><span class="p">,</span> <span class="n">draw</span>
     <span class="n">chdir</span><span class="p">(</span><span class="s1">&#39;/home/bene/prj/pyformex&#39;</span><span class="p">)</span>
     <span class="n">name</span> <span class="o">=</span> <span class="s1">&#39;FeResult-001&#39;</span>
     <span class="n">meshfile</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">name</span><span class="o">+</span><span class="s1">&#39;.flavia.msh&#39;</span><span class="p">)</span>
@@ -354,7 +355,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -362,7 +363,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jul 03, 2019.
+      Last updated on Nov 12, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

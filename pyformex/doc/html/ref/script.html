@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>5. script — Basic pyFormex script functions &#8212; pyFormex 1.2.0-r1 documentation</title>
+    <title>5. script — Basic pyFormex script functions &#8212; pyFormex 1.1.99-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="arraytools.html" title="4. arraytools — A collection of numerical utilities."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -272,22 +272,6 @@ If filename is specified, set the global variable __file__ to it.</p>
 </dd></dl>
 
 <dl class="function">
-<dt id="script.convertPrintSyntax">
-<code class="descclassname">script.</code><code class="descname">convertPrintSyntax</code><span class="sig-paren">(</span><em>filename</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/script.html#convertPrintSyntax"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#script.convertPrintSyntax" title="Permalink to this definition">¶</a></dt>
-<dd><p>Convert a script to using the print function</p>
-</dd></dl>
-
-<dl class="function">
-<dt id="script.checkPrintSyntax">
-<code class="descclassname">script.</code><code class="descname">checkPrintSyntax</code><span class="sig-paren">(</span><em>filename</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/script.html#checkPrintSyntax"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#script.checkPrintSyntax" title="Permalink to this definition">¶</a></dt>
-<dd><p>Check whether the script in the given files uses print function syntax.</p>
-<p>Returns the compiled object if no error was found during compiling.
-Returns the filename if an error was found and correction has been
-attempted.
-Raises an exception if an error is found and no correction attempted.</p>
-</dd></dl>
-
-<dl class="function">
 <dt id="script.runScript">
 <code class="descclassname">script.</code><code class="descname">runScript</code><span class="sig-paren">(</span><em>fn</em>, <em>argv=[]</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/script.html#runScript"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#script.runScript" title="Permalink to this definition">¶</a></dt>
 <dd><p>Play a formex script from file fn.</p>
@@ -444,7 +428,7 @@ combinations of the parameters:</p>
 </tr>
 </tbody>
 </table>
-<p>If succesful, returns the tilde-expanded path of the directory.
+<p>If successful, returns the tilde-expanded path of the directory.
 Raises an exception in the following cases:</p>
 <ul class="simple">
 <li>the directory could not be created,</li>
@@ -452,12 +436,6 @@ Raises an exception in the following cases:</p>
 <li><cite>new</cite> is False, <cite>clear</cite> is False, and the existing path is not a directory,</li>
 <li><cite>new</cite> is True, and the path exists.</li>
 </ul>
-</dd></dl>
-
-<dl class="function">
-<dt id="script.mkpdir">
-<code class="descclassname">script.</code><code class="descname">mkpdir</code><span class="sig-paren">(</span><em>path</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/script.html#mkpdir"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#script.mkpdir" title="Permalink to this definition">¶</a></dt>
-<dd><p>Make sure the parent directory of path exists.</p>
 </dd></dl>
 
 <dl class="function">
@@ -477,7 +455,7 @@ Raises an exception in the following cases:</p>
 <code class="descclassname">script.</code><code class="descname">writeGeomFile</code><span class="sig-paren">(</span><em>filename</em>, <em>objects</em>, <em>sep=' '</em>, <em>mode='w'</em>, <em>shortlines=False</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/script.html#writeGeomFile"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#script.writeGeomFile" title="Permalink to this definition">¶</a></dt>
 <dd><p>Save geometric objects to a pyFormex Geometry File.</p>
 <p>A pyFormex Geometry File can store multiple geometrical objects in a
-native format that can be efficiently read back into pyformex.
+native format that can be efficiently read back into pyFormex.
 The format is portable over different pyFormex versions and
 even to other software.</p>
 <ul class="simple">
@@ -539,7 +517,7 @@ Else, default names will be provided.</p>
         <li class="right" >
           <a href="arraytools.html" title="4. arraytools — A collection of numerical utilities."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -547,7 +525,7 @@ Else, default names will be provided.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jun 30, 2019.
+      Last updated on Nov 12, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

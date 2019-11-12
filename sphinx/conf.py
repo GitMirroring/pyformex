@@ -682,7 +682,10 @@ else:
 
 # Add any Sphinx extension module names here, as strings. They can be extensions
 # coming with Sphinx (named 'sphinx.ext.*') or your custom ones.
-extensions = ['sphinx.ext.autodoc', 'sphinx.ext.imgmath', 'sphinx.ext.autosummary', 'sphinx.ext.intersphinx', 'sphinx.ext.napoleon', 'sphinx.ext.viewcode' ]
+extensions = [
+    'sphinx.ext.autodoc', 'sphinx.ext.imgmath', 'sphinx.ext.autosummary',
+    'sphinx.ext.intersphinx', 'sphinx.ext.napoleon', 'sphinx.ext.doctest',
+    'sphinx.ext.viewcode' ]
 #  'sphinx.ext.linkcode' #'sphinx.ext.jsmath',
 
 #render_class_autosummary = False
@@ -765,8 +768,8 @@ pygments_style = 'sphinx'
 napoleon_use_rtype = False
 
 # intersphinx settings
-intersphinx_mapping ={
-    'python': ('http://docs.python.org/3', None),
+intersphinx_mapping = {
+    'blog': ('http://docs.python.org/3', None),
     'numpy': ('http://docs.scipy.org/doc/numpy', None),
 #    'scipy': ('http://docs.scipy.org/doc/scipy/reference', None),
 #    'matplotlib': ('http://matplotlib.sourceforge.net', None),

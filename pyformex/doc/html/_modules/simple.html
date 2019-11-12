@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>simple &#8212; pyFormex 1.2.0-r1 documentation</title>
+    <title>simple &#8212; pyFormex 1.1.99-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -129,10 +129,9 @@
 <span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
-<span class="kn">from</span> <span class="nn">pyformex.formex</span> <span class="k">import</span> <span class="n">Formex</span><span class="p">,</span> <span class="n">connect</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">arraytools</span> <span class="k">as</span> <span class="n">at</span>
-
-<span class="kn">from</span> <span class="nn">pyformex.formex</span> <span class="k">import</span> <span class="o">*</span>
+<span class="kn">from</span> <span class="nn">pyformex.coords</span> <span class="k">import</span> <span class="n">Coords</span>
+<span class="kn">from</span> <span class="nn">pyformex.formex</span> <span class="k">import</span> <span class="n">Formex</span><span class="p">,</span> <span class="n">connect</span>
 
 <span class="c1"># A collection of Formex string input patterns to construct some simple</span>
 <span class="c1"># geometrical shapes</span>
@@ -155,7 +154,7 @@
     <span class="sd">&quot;&quot;&quot;Return a Formex with one of the predefined named shapes.</span>
 
 <span class="sd">    This is a convenience function returning a plex-2 Formex constructed</span>
-<span class="sd">    from one of the patterns defined in the simple.Pattern dictionary.</span>
+<span class="sd">    from one of the patterns defined in the Pattern dictionary.</span>
 <span class="sd">    Currently, the following pattern names are defined:</span>
 <span class="sd">    &#39;line&#39;, &#39;angle&#39;, &#39;square&#39;, &#39;plus&#39;, &#39;cross&#39;, &#39;diamond&#39;, &#39;rtriangle&#39;, &#39;cube&#39;,</span>
 <span class="sd">    &#39;star&#39;, &#39;star3d&#39;.</span>
@@ -164,10 +163,23 @@
     <span class="k">return</span> <span class="n">Formex</span><span class="p">(</span><span class="n">Pattern</span><span class="p">[</span><span class="n">name</span><span class="p">])</span></div>
 
 
-
 <div class="viewcode-block" id="randomPoints"><a class="viewcode-back" href="../ref/simple.html#simple.randomPoints">[docs]</a><span class="k">def</span> <span class="nf">randomPoints</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">bbox</span><span class="o">=</span><span class="p">[[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">]]):</span>
-    <span class="sd">&quot;&quot;&quot;Create n random points in a specified bbox.&quot;&quot;&quot;</span>
-    <span class="n">bbox</span> <span class="o">=</span> <span class="n">array</span><span class="p">(</span><span class="n">bbox</span><span class="p">)</span>
+    <span class="sd">&quot;&quot;&quot;Create n random points in a specified bbox.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; X = randomPoints(10)</span>
+<span class="sd">    &gt;&gt;&gt; X.shape</span>
+<span class="sd">    (10, 3)</span>
+<span class="sd">    &gt;&gt;&gt; np.asarray(X &gt;= 0.).all(), np.asarray(X &lt;= 1.).all()</span>
+<span class="sd">    (True, True)</span>
+<span class="sd">    &gt;&gt;&gt; X = randomPoints(15, bbox=[[1.,1.,1.],[2.,2.,2.]])</span>
+<span class="sd">    &gt;&gt;&gt; X.shape</span>
+<span class="sd">    (15, 3)</span>
+<span class="sd">    &gt;&gt;&gt; np.asarray(X &gt;= 1.).all(), np.asarray(X &lt;= 2.).all()</span>
+<span class="sd">    (True, True)</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">bbox</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">checkArray</span><span class="p">(</span><span class="n">bbox</span><span class="p">,(</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">),</span><span class="s1">&#39;f&#39;</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">Coords</span><span class="p">(</span><span class="n">at</span><span class="o">.</span><span class="n">randomNoise</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="mi">3</span><span class="p">)))</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="n">bbox</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">-</span><span class="n">bbox</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="o">.</span><span class="n">trl</span><span class="p">(</span><span class="n">bbox</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span></div>
 
 
@@ -296,10 +308,12 @@
 <span class="sd">    The default b/h values are equal to nx/ny, resulting in a modular grid.</span>
 <span class="sd">    The rectangle lies in the (x,y) plane, with one corner at [0,0,0].</span>
 <span class="sd">    By default, the elements are quads. By setting diag=&#39;u&#39;,&#39;d&#39; of &#39;x&#39;,</span>
-<span class="sd">    diagonals are added in /, resp. \ and both directions, to form triangles.</span>
+<span class="sd">    diagonals are added in /, resp. \\ and both directions, to form triangles.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="n">diag</span> <span class="o">==</span> <span class="s1">&#39;x&#39;</span><span class="p">:</span>
-        <span class="n">base</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">([[[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]]])</span><span class="o">.</span><span class="n">rosette</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mf">90.</span><span class="p">)</span><span class="o">.</span><span class="n">translate</span><span class="p">([</span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">])</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
+        <span class="n">base</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">(</span>
+            <span class="p">[[[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]]]</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">rosette</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mf">90.</span><span class="p">)</span><span class="o">.</span><span class="n">translate</span><span class="p">([</span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">])</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">base</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">({</span><span class="s1">&#39;u&#39;</span><span class="p">:</span> <span class="s1">&#39;3:012934&#39;</span><span class="p">,</span> <span class="s1">&#39;d&#39;</span><span class="p">:</span> <span class="s1">&#39;3:016823&#39;</span><span class="p">}</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">diag</span><span class="p">,</span> <span class="s1">&#39;4:0123&#39;</span><span class="p">))</span>
     <span class="k">if</span> <span class="n">b</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -326,7 +340,8 @@
     <span class="k">return</span> <span class="n">TriSurface</span><span class="p">(</span><span class="n">faces</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="circle"><a class="viewcode-back" href="../ref/simple.html#simple.circle">[docs]</a><span class="k">def</span> <span class="nf">circle</span><span class="p">(</span><span class="n">a1</span><span class="o">=</span><span class="mf">2.</span><span class="p">,</span> <span class="n">a2</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span> <span class="n">a3</span><span class="o">=</span><span class="mf">360.</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;line2&#39;</span><span class="p">):</span>
+<div class="viewcode-block" id="circle"><a class="viewcode-back" href="../ref/simple.html#simple.circle">[docs]</a><span class="k">def</span> <span class="nf">circle</span><span class="p">(</span><span class="n">a1</span><span class="o">=</span><span class="mf">2.</span><span class="p">,</span> <span class="n">a2</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span> <span class="n">a3</span><span class="o">=</span><span class="mf">360.</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;line2&#39;</span><span class="p">,</span>
+           <span class="n">angle_spec</span><span class="o">=</span><span class="n">at</span><span class="o">.</span><span class="n">DEG</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;A polygonal approximation of a circle or arc.</span>
 
 <span class="sd">    All points generated by this function lie on a circle with unit radius at</span>
@@ -357,19 +372,65 @@
 <span class="sd">    - `r`: the radius of the circle</span>
 <span class="sd">    - `n`: the normal on the plane of the circle</span>
 <span class="sd">    - `c`: the center of the circle</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; circle(90., 90.).coords</span>
+<span class="sd">    Coords([[[ 1.,  0.,  0.],</span>
+<span class="sd">             [ 0.,  1.,  0.]],</span>
+<span class="sd">    &lt;BLANKLINE&gt;</span>
+<span class="sd">            [[ 0.,  1.,  0.],</span>
+<span class="sd">             [-1.,  0.,  0.]],</span>
+<span class="sd">    &lt;BLANKLINE&gt;</span>
+<span class="sd">            [[-1.,  0.,  0.],</span>
+<span class="sd">             [-0., -1.,  0.]],</span>
+<span class="sd">    &lt;BLANKLINE&gt;</span>
+<span class="sd">            [[-0., -1.,  0.],</span>
+<span class="sd">             [ 1., -0.,  0.]]])</span>
+<span class="sd">    &gt;&gt;&gt; circle(90., 45.).coords</span>
+<span class="sd">    Coords([[[ 1.  ,  0.  ,  0.  ],</span>
+<span class="sd">             [ 0.  ,  1.  ,  0.  ]],</span>
+<span class="sd">    &lt;BLANKLINE&gt;</span>
+<span class="sd">            [[ 0.71,  0.71,  0.  ],</span>
+<span class="sd">             [-0.71,  0.71,  0.  ]],</span>
+<span class="sd">    &lt;BLANKLINE&gt;</span>
+<span class="sd">            [[ 0.  ,  1.  ,  0.  ],</span>
+<span class="sd">             [-1.  ,  0.  ,  0.  ]],</span>
+<span class="sd">    &lt;BLANKLINE&gt;</span>
+<span class="sd">            [[-0.71,  0.71,  0.  ],</span>
+<span class="sd">             [-0.71, -0.71,  0.  ]],</span>
+<span class="sd">    &lt;BLANKLINE&gt;</span>
+<span class="sd">            [[-1.  ,  0.  ,  0.  ],</span>
+<span class="sd">             [-0.  , -1.  ,  0.  ]],</span>
+<span class="sd">    &lt;BLANKLINE&gt;</span>
+<span class="sd">            [[-0.71, -0.71,  0.  ],</span>
+<span class="sd">             [ 0.71, -0.71,  0.  ]],</span>
+<span class="sd">    &lt;BLANKLINE&gt;</span>
+<span class="sd">            [[-0.  , -1.  ,  0.  ],</span>
+<span class="sd">             [ 1.  , -0.  ,  0.  ]],</span>
+<span class="sd">    &lt;BLANKLINE&gt;</span>
+<span class="sd">            [[ 0.71, -0.71,  0.  ],</span>
+<span class="sd">             [ 0.71,  0.71,  0.  ]]])</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">a2</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
-        <span class="n">a2</span> <span class="o">=</span> <span class="n">a1</span>
-    <span class="n">ns</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="n">a3</span><span class="o">/</span><span class="n">a2</span><span class="p">)</span>
-    <span class="n">a1</span> <span class="o">*=</span> <span class="n">pi</span><span class="o">/</span><span class="mf">180.</span>
+    <span class="n">a1</span> <span class="o">=</span> <span class="n">a1</span> <span class="o">*</span> <span class="n">angle_spec</span>
+    <span class="n">a2</span> <span class="o">=</span> <span class="n">a1</span> <span class="k">if</span> <span class="n">a2</span> <span class="o">==</span> <span class="mf">0.0</span> <span class="k">else</span> <span class="n">a2</span> <span class="o">*</span> <span class="n">angle_spec</span>
+    <span class="n">a3</span> <span class="o">=</span> <span class="n">a3</span> <span class="o">*</span> <span class="n">angle_spec</span>
+    <span class="n">ns</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">a3</span><span class="o">/</span><span class="n">a2</span><span class="p">))</span>
     <span class="k">if</span> <span class="n">eltype</span><span class="o">==</span><span class="s1">&#39;line2&#39;</span><span class="p">:</span>
-        <span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">([[[</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">],</span> <span class="p">[</span><span class="n">cos</span><span class="p">(</span><span class="n">a1</span><span class="p">),</span> <span class="n">sin</span><span class="p">(</span><span class="n">a1</span><span class="p">),</span> <span class="mf">0.</span><span class="p">]]])</span><span class="o">.</span><span class="n">rosette</span><span class="p">(</span><span class="n">ns</span><span class="p">,</span> <span class="n">a2</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">around</span><span class="o">=</span><span class="p">[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">])</span>
+        <span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">(</span>
+            <span class="p">[[[</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">],</span>
+              <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">a1</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">a1</span><span class="p">),</span> <span class="mf">0.</span><span class="p">]]]</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">rosette</span><span class="p">(</span><span class="n">ns</span><span class="p">,</span> <span class="n">a2</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">around</span><span class="o">=</span><span class="p">[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">],</span> <span class="n">angle_spec</span><span class="o">=</span><span class="n">at</span><span class="o">.</span><span class="n">RAD</span><span class="p">)</span>
     <span class="k">elif</span> <span class="n">eltype</span><span class="o">==</span><span class="s1">&#39;line3&#39;</span><span class="p">:</span>
-        <span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">([[[</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">],</span> <span class="p">[</span><span class="n">cos</span><span class="p">(</span><span class="n">a1</span><span class="o">/</span><span class="mf">2.</span><span class="p">),</span> <span class="n">sin</span><span class="p">(</span><span class="n">a1</span><span class="o">/</span><span class="mf">2.</span><span class="p">),</span> <span class="mf">0.</span><span class="p">],</span> <span class="p">[</span><span class="n">cos</span><span class="p">(</span><span class="n">a1</span><span class="p">),</span> <span class="n">sin</span><span class="p">(</span><span class="n">a1</span><span class="p">),</span> <span class="mf">0.</span><span class="p">]]],</span> <span class="n">eltype</span><span class="o">=</span><span class="n">eltype</span><span class="p">)</span><span class="o">.</span><span class="n">rosette</span><span class="p">(</span><span class="n">ns</span><span class="p">,</span> <span class="n">a2</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">around</span><span class="o">=</span><span class="p">[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">])</span>
+        <span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">(</span>
+            <span class="p">[[[</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">],</span>
+              <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">a1</span><span class="o">/</span><span class="mf">2.</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">a1</span><span class="o">/</span><span class="mf">2.</span><span class="p">),</span> <span class="mf">0.</span><span class="p">],</span>
+              <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">a1</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">a1</span><span class="p">),</span> <span class="mf">0.</span><span class="p">]]],</span> <span class="n">eltype</span><span class="o">=</span><span class="n">eltype</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">rosette</span><span class="p">(</span><span class="n">ns</span><span class="p">,</span> <span class="n">a2</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">around</span><span class="o">=</span><span class="p">[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">],</span> <span class="n">angle_spec</span><span class="o">=</span><span class="n">at</span><span class="o">.</span><span class="n">RAD</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">r</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">F</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">n</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">F</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="n">rotMatrix2</span><span class="p">([</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">],</span> <span class="n">n</span><span class="p">))</span>
+        <span class="n">F</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="n">at</span><span class="o">.</span><span class="n">rotMatrix2</span><span class="p">([</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">],</span> <span class="n">n</span><span class="p">))</span>
     <span class="k">if</span> <span class="n">c</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">F</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">trl</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">F</span></div>
@@ -404,7 +465,7 @@
 <span class="sd">    The first point is the origin, the second points is on the axis 0.</span>
 <span class="sd">    The return value is a plex-3 Formex.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="n">Formex</span><span class="p">([[[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">sqrt</span><span class="p">(</span><span class="mf">3.</span><span class="p">),</span> <span class="mf">0.</span><span class="p">]]])</span></div>
+    <span class="k">return</span> <span class="n">Formex</span><span class="p">([[[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">3.</span><span class="p">),</span> <span class="mf">0.</span><span class="p">]]])</span></div>
 
 
 <div class="viewcode-block" id="quadraticCurve"><a class="viewcode-back" href="../ref/simple.html#simple.quadraticCurve">[docs]</a><span class="k">def</span> <span class="nf">quadraticCurve</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">8</span><span class="p">):</span>
@@ -416,13 +477,12 @@
 <span class="sd">    the points x. Each of the intervals [x0,x1] and [x1,x2] will be divided</span>
 <span class="sd">    in n segments.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="c1">#if x.shape != (3,3):</span>
-    <span class="c1">#    raise ValueError(&quot;Expected a (3,3) shaped array.&quot;</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">checkArray</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;f&#39;</span><span class="p">)</span>
     <span class="c1"># Interpolation functions in normalized coordinates (-1..1)</span>
     <span class="n">h</span> <span class="o">=</span> <span class="p">[</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">*</span><span class="p">(</span><span class="n">x</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="p">(</span><span class="mi">1</span><span class="o">+</span><span class="n">x</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">x</span><span class="p">),</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="o">+</span><span class="n">x</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span><span class="p">]</span>
-    <span class="n">t</span> <span class="o">=</span> <span class="n">arange</span><span class="p">(</span><span class="o">-</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
-    <span class="n">H</span> <span class="o">=</span> <span class="n">column_stack</span><span class="p">([</span><span class="n">hi</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">hi</span> <span class="ow">in</span> <span class="n">h</span><span class="p">])</span>
-    <span class="k">return</span> <span class="n">dot</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span></div>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="o">-</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="n">H</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">hi</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">hi</span> <span class="ow">in</span> <span class="n">h</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="sphere"><a class="viewcode-back" href="../ref/simple.html#simple.sphere">[docs]</a><span class="k">def</span> <span class="nf">sphere</span><span class="p">(</span><span class="n">ndiv</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">base</span><span class="o">=</span><span class="s1">&#39;icosa&#39;</span><span class="p">,</span> <span class="n">equiv</span><span class="o">=</span><span class="s1">&#39;max&#39;</span><span class="p">):</span>
@@ -536,7 +596,8 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">r</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
     <span class="n">t</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
-    <span class="n">p</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">(</span><span class="n">regularGrid</span><span class="p">([</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">],</span> <span class="p">[</span><span class="n">r</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">],</span> <span class="p">[</span><span class="n">nr</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">swapaxes</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">(</span><span class="n">regularGrid</span><span class="p">([</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">],</span> <span class="p">[</span><span class="n">r</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">],</span> <span class="p">[</span><span class="n">nr</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+                           <span class="n">swapaxes</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
     <span class="k">if</span> <span class="n">h</span> <span class="o">!=</span> <span class="mf">0.</span><span class="p">:</span>
         <span class="n">p</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">shear</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">h</span> <span class="o">/</span> <span class="n">r</span><span class="p">)</span>
     <span class="n">q</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="n">t</span> <span class="o">/</span> <span class="n">nt</span><span class="p">)</span>
@@ -707,7 +768,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -715,7 +776,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jul 03, 2019.
+      Last updated on Nov 12, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

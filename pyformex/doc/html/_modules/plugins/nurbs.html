@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>plugins.nurbs &#8212; pyFormex 1.2.0-r1 documentation</title>
+    <title>plugins.nurbs &#8212; pyFormex 1.1.99-r1 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -168,34 +168,32 @@
 <span class="sd">    Just like :class:`Coords`, the class :class:`Coords4` is derived from</span>
 <span class="sd">    :class:`numpy.ndarray`.</span>
 
-<span class="sd">    Parameters:</span>
-
-<span class="sd">    `data`: :term:`array_like`</span>
-<span class="sd">      If specified, data should evaluate to an array of floats, with the</span>
-<span class="sd">      length of its last axis not larger than 4. When equal to four, each</span>
-<span class="sd">      tuple along the last axis represents a ingle point in homogeneous</span>
-<span class="sd">      coordinates.</span>
-<span class="sd">      If smaller than four, the last axis will be expanded to four by adding</span>
-<span class="sd">      values zero in the second and third position and values 1 in the last</span>
-<span class="sd">      position.</span>
-<span class="sd">      If no data are given, a single point (0.,0.,0.) will be created.</span>
-
-<span class="sd">    `w`: :term:`array_like`</span>
-<span class="sd">      If specified, the w values are used to denormalize the homogeneous</span>
-<span class="sd">      data such that the last component becomes w.</span>
-
-<span class="sd">    `dtyp`: data-type</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    data: :term:`array_like`, optional</span>
+<span class="sd">        An array of floats, with the length of its last axis not larger</span>
+<span class="sd">        than 4. If equal to four, each tuple along the last axis</span>
+<span class="sd">        represents a single point in homogeneous coordinates.</span>
+<span class="sd">        If smaller than four, the last axis will be expanded to four by</span>
+<span class="sd">        adding values zero in the second and third position and values</span>
+<span class="sd">        1 in the last position (the w-coordinate).</span>
+<span class="sd">        If no data are given, a single point (0.,0.,0.,1.) will be</span>
+<span class="sd">        created.</span>
+<span class="sd">    w: :term:`array_like`, optional</span>
+<span class="sd">      If specified, the w values are used to denormalize the</span>
+<span class="sd">      homogeneous data such that the last component becomes w.</span>
+<span class="sd">    dtyp: data-type, optional</span>
 <span class="sd">      The datatype to be used. It not specified, the datatype of `data`</span>
 <span class="sd">      is used, or the default :data:`Float` (which is equivalent to</span>
 <span class="sd">      :data:`numpy.float32`).</span>
-
-<span class="sd">    `copy`: boolean</span>
-<span class="sd">      If ``True``, the data are copied. By default, the original data are</span>
-<span class="sd">      used if possible, e.g. if a correctly shaped and typed</span>
-<span class="sd">      :class:`numpy.ndarray` is specified.</span>
+<span class="sd">    copy: bool, optional</span>
+<span class="sd">      If ``True``, the data are copied. By default, the original data</span>
+<span class="sd">      are used if possible, e.g. if a correctly shaped and typed</span>
+<span class="sd">      :class:`numpy.ndarray` is provided.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
-    <span class="k">def</span> <span class="nf">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">w</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">normalize</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">dtyp</span><span class="o">=</span><span class="n">at</span><span class="o">.</span><span class="n">Float</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">w</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">normalize</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">dtyp</span><span class="o">=</span><span class="n">at</span><span class="o">.</span><span class="n">Float</span><span class="p">,</span>
+                <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Create a new instance of :class:`Coords4`.&quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="n">data</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="c1"># create an empty array</span>
@@ -274,8 +272,8 @@
 <div class="viewcode-block" id="Coords4.toCoords"><a class="viewcode-back" href="../../ref/plugins.nurbs.html#plugins.nurbs.Coords4.toCoords">[docs]</a>    <span class="k">def</span> <span class="nf">toCoords</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Convert homogeneous coordinates to cartesian coordinates.</span>
 
-<span class="sd">        Returns:</span>
-
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
 <span class="sd">        A :class:`Coords` object with the cartesian coordinates</span>
 <span class="sd">        of the points. Points at infinity (w=0) will result in</span>
 <span class="sd">        Inf or NaN value. If there are no points at infinity, the</span>
@@ -296,12 +294,15 @@
 <div class="viewcode-block" id="Coords4.x"><a class="viewcode-back" href="../../ref/plugins.nurbs.html#plugins.nurbs.Coords4.x">[docs]</a>    <span class="k">def</span> <span class="nf">x</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the x-plane&quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span></div>
+
 <div class="viewcode-block" id="Coords4.y"><a class="viewcode-back" href="../../ref/plugins.nurbs.html#plugins.nurbs.Coords4.y">[docs]</a>    <span class="k">def</span> <span class="nf">y</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the y-plane&quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span></div>
+
 <div class="viewcode-block" id="Coords4.z"><a class="viewcode-back" href="../../ref/plugins.nurbs.html#plugins.nurbs.Coords4.z">[docs]</a>    <span class="k">def</span> <span class="nf">z</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the z-plane&quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span></div>
+
 <div class="viewcode-block" id="Coords4.w"><a class="viewcode-back" href="../../ref/plugins.nurbs.html#plugins.nurbs.Coords4.w">[docs]</a>    <span class="k">def</span> <span class="nf">w</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the w-plane&quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span></div>
@@ -343,20 +344,20 @@
 <span class="sd">    Values can occur multiple times. In they typical use case for this</span>
 <span class="sd">    class (Nurbs) most values do indeed occur multiple times, and the</span>
 <span class="sd">    multiplicity of the values is an important quantity.</span>
-<span class="sd">    Therefore, the knot vector is stored in two arrays of the same length:</span>
+<span class="sd">    Therefore, the knot vector is stored in two arrays of the same length::</span>
 
 <span class="sd">    - `v`: the unique float values, a strictly ascending sequence</span>
 <span class="sd">    - `m`: the multiplicity of each of the values</span>
 
-<span class="sd">    Example:</span>
-
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; K = KnotVector([0.,0.,0.,0.5,0.5,1.,1.,1.])</span>
 <span class="sd">    &gt;&gt;&gt; print(K.val)</span>
 <span class="sd">    [ 0.   0.5  1. ]</span>
 <span class="sd">    &gt;&gt;&gt; print(K.mul)</span>
 <span class="sd">    [3 2 3]</span>
 <span class="sd">    &gt;&gt;&gt; print(K)</span>
-<span class="sd">    KnotVector: 0.0(3), 0.5(2), 1.0(3)</span>
+<span class="sd">    KnotVector: 0*3, 0.5*2, 1*3</span>
 <span class="sd">    &gt;&gt;&gt; print([(v,m) for v,m in zip(K.val,K.mul)])</span>
 <span class="sd">    [(0.0, 3), (0.5, 2), (1.0, 3)]</span>
 <span class="sd">    &gt;&gt;&gt; print(K.values())</span>
@@ -375,6 +376,9 @@
 <span class="sd">    array([ 0.5,  1. ])</span>
 
 <span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># This makes the KnotVector string format customizable.</span>
+    <span class="c1"># The {v} field formats the value, {m} the multiplicity of the knot.</span>
+    <span class="n">_knot_format</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="si">{v:.6g}</span><span class="s2">*</span><span class="si">{m}</span><span class="s2">&quot;</span>
 
     <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">val</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">mul</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Initialize a KnotVector&quot;&quot;&quot;</span>
@@ -407,11 +411,9 @@
 
     <span class="k">def</span> <span class="nf">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Format the knot vector as a string.&quot;&quot;&quot;</span>
-        <span class="c1"># TODO</span>
-        <span class="c1"># the format method makes doctests fail.</span>
-        <span class="c1"># We should check if we can set precision for all .format operations</span>
-        <span class="c1">#return &quot;KnotVector: &quot; + &quot;, &quot;.join([&quot;{}({})&quot;.format(v,m) for v,m in zip(self.val,self.mul)])</span>
-        <span class="k">return</span> <span class="s2">&quot;KnotVector: &quot;</span> <span class="o">+</span> <span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2">(</span><span class="si">%s</span><span class="s2">)&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span><span class="p">,</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">val</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">mul</span><span class="p">)])</span>
+        <span class="k">return</span> <span class="s2">&quot;KnotVector: &quot;</span> <span class="o">+</span> <span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span>
+            <span class="n">KnotVector</span><span class="o">.</span><span class="n">_knot_format</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">v</span><span class="o">=</span><span class="n">v</span><span class="p">,</span> <span class="n">m</span><span class="o">=</span><span class="n">m</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">v</span><span class="p">,</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">val</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">mul</span><span class="p">)])</span>
 
 
 <div class="viewcode-block" id="KnotVector.index"><a class="viewcode-back" href="../../ref/plugins.nurbs.html#plugins.nurbs.KnotVector.index">[docs]</a>    <span class="k">def</span> <span class="nf">index</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">u</span><span class="p">):</span>
@@ -421,7 +423,8 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">val</span><span class="p">,</span> <span class="n">u</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">w</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;The value </span><span class="si">%s</span><span class="s2"> does not appear in the KnotVector&quot;</span> <span class="o">%</span> <span class="n">u</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="n">f</span><span class="s2">&quot;The value </span><span class="si">{u}</span><span class="s2"> does not appear in the KnotVector&quot;</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">w</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span></div>
 
 
@@ -434,7 +437,7 @@
         <span class="k">try</span><span class="p">:</span>
             <span class="n">i</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">mul</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
-        <span class="k">except</span><span class="p">:</span>
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
             <span class="k">return</span> <span class="mi">0</span></div>
 
 
@@ -480,8 +483,8 @@
 <div class="viewcode-block" id="KnotVector.reverse"><a class="viewcode-back" href="../../ref/plugins.nurbs.html#plugins.nurbs.KnotVector.reverse">[docs]</a>    <span class="k">def</span> <span class="nf">reverse</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the reverse knot vector.</span>
 
-<span class="sd">        Example:</span>
-
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; print(KnotVector([0,0,0,1,3,6,6,8,8,8]).reverse().values())</span>
 <span class="sd">        [ 0.  0.  0.  2.  2.  5.  7.  8.  8.  8.]</span>
 
@@ -521,14 +524,14 @@
 
 <span class="sd">    Returns a KnotVector instance.</span>
 
-<span class="sd">    Example:</span>
-
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; print(genKnotVector(7,3))</span>
-<span class="sd">    KnotVector: 0.0(4), 0.25(1), 0.5(1), 0.75(1), 1.0(4)</span>
+<span class="sd">    KnotVector: 0*4, 0.25*1, 0.5*1, 0.75*1, 1*4</span>
 <span class="sd">    &gt;&gt;&gt; print(genKnotVector(7,3,blended=False))</span>
-<span class="sd">    KnotVector: 0.0(4), 1.0(3), 2.0(4)</span>
+<span class="sd">    KnotVector: 0*4, 1*3, 2*4</span>
 <span class="sd">    &gt;&gt;&gt; print(genKnotVector(3,2,closed=True))</span>
-<span class="sd">    KnotVector: 0.0(1), 0.2(1), 0.4(1), 0.6(1), 0.8(1), 1.0(1)</span>
+<span class="sd">    KnotVector: 0*1, 0.2*1, 0.4*1, 0.6*1, 0.8*1, 1*1</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">nknots</span> <span class="o">=</span> <span class="n">nctrl</span><span class="o">+</span><span class="n">degree</span><span class="o">+</span><span class="mi">1</span>
     <span class="k">if</span> <span class="n">closed</span> <span class="ow">or</span> <span class="n">blended</span><span class="p">:</span>
@@ -542,7 +545,9 @@
     <span class="k">else</span><span class="p">:</span>
         <span class="n">nparts</span> <span class="o">=</span> <span class="p">(</span><span class="n">nctrl</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">//</span> <span class="n">degree</span>
         <span class="k">if</span> <span class="n">nparts</span><span class="o">*</span><span class="n">degree</span><span class="o">+</span><span class="mi">1</span> <span class="o">!=</span> <span class="n">nctrl</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Discrete knot vectors can only be used if the number of control points is a multiple of the degree, plus one.&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">&quot;Discrete knot vectors can only be used if the number of &quot;</span>
+                <span class="s2">&quot;control points is a multiple of the degree, plus one.&quot;</span><span class="p">)</span>
         <span class="n">val</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">nparts</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">at</span><span class="o">.</span><span class="n">Float</span><span class="p">)</span>
         <span class="n">mul</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">nparts</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">at</span><span class="o">.</span><span class="n">Int</span><span class="p">)</span> <span class="o">*</span> <span class="n">degree</span>
         <span class="n">mul</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">mul</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">degree</span><span class="o">+</span><span class="mi">1</span>
@@ -557,45 +562,56 @@
 <span class="sd">    The Nurbs curve is defined by nctrl control points, a degree (&gt;= 1) and</span>
 <span class="sd">    a knot vector with nknots = nctrl+degree+1 parameter values.</span>
 
-<span class="sd">    Parameters:</span>
-
-<span class="sd">    - `control`: Coords-like (nctrl,3): the vertices of the control polygon.</span>
-<span class="sd">    - `degree`: int: the degree of the Nurbs curve. If not specified, it is</span>
-<span class="sd">      derived from the length of the knot vector (`knots`).</span>
-<span class="sd">    - `wts`: float array (nctrl): weights to be attributed to the control</span>
-<span class="sd">      points. Default is to attribute a weight 1.0 to all points. Using</span>
-<span class="sd">      different weights allows for more versatile modeling (like perfect</span>
-<span class="sd">      circles and arcs.)</span>
-<span class="sd">    - `knots`: KnotVector or an ascending list of nknots float values.</span>
-<span class="sd">      The values are only defined upon a multiplicative constant and will</span>
-<span class="sd">      be normalized to set the last value to 1.</span>
-<span class="sd">      If `degree` is specified, default values are constructed automatically</span>
-<span class="sd">      by calling :func:`genKnotVector`.</span>
-<span class="sd">      If no knots are given and no degree is specified, the degree is set to</span>
-<span class="sd">      the nctrl-1 if the curve is blended. If not blended, the degree is not</span>
-<span class="sd">      set larger than 3.</span>
-<span class="sd">    - `closed`: bool: determines whether the curve is closed. Default</span>
-<span class="sd">      False. The use of closed NurbsCurves is currently very limited.</span>
-<span class="sd">    - `blended`: bool: determines that the curve is blended. Default is True.</span>
-<span class="sd">      Set blended==False to define a nonblended curve.</span>
-<span class="sd">      A nonblended curve is a chain of independent curves, Bezier curves if the</span>
-<span class="sd">      weights are all ones. See also :meth:`decompose`.</span>
-<span class="sd">      The number of control points should be a multiple of the degree, plus one.      This parameter is only used if no knots are specified.</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    control: Coords-like (nctrl,3)</span>
+<span class="sd">        The vertices of the control polygon.</span>
+<span class="sd">    degree: int</span>
+<span class="sd">        The degree of the Nurbs curve. If not specified, it is</span>
+<span class="sd">        derived from the length of the knot vector (`knots`).</span>
+<span class="sd">    wts: float array (nctrl)</span>
+<span class="sd">        Weights to be attributed to the control</span>
+<span class="sd">        points. Default is to attribute a weight 1.0 to all points. Using</span>
+<span class="sd">        different weights allows for more versatile modeling (like perfect</span>
+<span class="sd">        circles and arcs.)</span>
+<span class="sd">    knots: KnotVector or list of floats</span>
+<span class="sd">        The knot values to be used. If a list, the values should be</span>
+<span class="sd">        in ascending order. Identical values have to be repeated to</span>
+<span class="sd">        their multiplicity.</span>
+<span class="sd">        The values are only defined upon a multiplicative constant and will</span>
+<span class="sd">        be normalized to set the last value to 1.</span>
+<span class="sd">        If `degree` is specified, default values are constructed automatically</span>
+<span class="sd">        by calling :func:`genKnotVector`.</span>
+<span class="sd">        If no knots are given and no degree is specified, the degree is set to</span>
+<span class="sd">        the nctrl-1 if the curve is blended. If not blended, the degree is not</span>
+<span class="sd">        set larger than 3.</span>
+<span class="sd">    closed: bool, optional</span>
+<span class="sd">        Determines whether the curve is closed. Default is False.</span>
+<span class="sd">        The use of closed NurbsCurves is currently very limited.</span>
+<span class="sd">    blended: bool, optional</span>
+<span class="sd">        Determines that the curve is blended. Default is True.</span>
+<span class="sd">        Set blended==False to define a nonblended curve.</span>
+<span class="sd">        A nonblended curve is a chain of independent curves, Bezier</span>
+<span class="sd">        curves if the weights are all ones. See also :meth:`decompose`.</span>
+<span class="sd">        The number of control points should be a multiple of the degree,</span>
+<span class="sd">        plus one. This parameter is only used if no knots are specified.</span>
 
 <span class="sd">    &quot;&quot;&quot;</span>
 
     <span class="n">N_approx</span> <span class="o">=</span> <span class="mi">100</span>
-<span class="c1">#</span>
-<span class="c1">#    order (2,3,4,...) = degree+1 = min. number of control points</span>
-<span class="c1">#    ncontrol &gt;= order</span>
-<span class="c1">#    nknots = order + ncontrol &gt;= 2*order</span>
-<span class="c1">#</span>
-<span class="c1">#    convenient solutions:</span>
-<span class="c1">#    OPEN:</span>
-<span class="c1">#      nparts = (ncontrol-1) // degree</span>
-<span class="c1">#      nintern =</span>
-<span class="c1">#</span>
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">control</span><span class="p">,</span> <span class="n">degree</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">wts</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">knots</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">closed</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">blended</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="c1">#</span>
+    <span class="c1">#    order (2,3,4,...) = degree+1 = min. number of control points</span>
+    <span class="c1">#    ncontrol &gt;= order</span>
+    <span class="c1">#    nknots = order + ncontrol &gt;= 2*order</span>
+    <span class="c1">#</span>
+    <span class="c1">#    convenient solutions:</span>
+    <span class="c1">#    OPEN:</span>
+    <span class="c1">#      nparts = (ncontrol-1) // degree</span>
+    <span class="c1">#      nintern =</span>
+    <span class="c1">#</span>
+
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">control</span><span class="p">,</span> <span class="n">degree</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">wts</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">knots</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                 <span class="n">closed</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">blended</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
         <span class="n">Geometry4</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">closed</span> <span class="o">=</span> <span class="n">closed</span>
         <span class="n">nctrl</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">control</span><span class="p">)</span>
@@ -612,7 +628,9 @@
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">degree</span> <span class="o">=</span> <span class="n">nknots</span> <span class="o">-</span> <span class="n">nctrl</span> <span class="o">-</span><span class="mi">1</span>
                 <span class="k">if</span> <span class="n">degree</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
-                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Length of knot vector (</span><span class="si">%s</span><span class="s2">) must be at least number of control points (</span><span class="si">%s</span><span class="s2">) plus 2&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">nknots</span><span class="p">,</span> <span class="n">nctrl</span><span class="p">))</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                        <span class="n">f</span><span class="s2">&quot;Length of knot vector (</span><span class="si">{nknots}</span><span class="s2">) must be at least&quot;</span>
+                        <span class="n">f</span><span class="s2">&quot;number of control points (</span><span class="si">{nctrl}</span><span class="s2">) plus 2&quot;</span><span class="p">)</span>
 
         <span class="n">order</span> <span class="o">=</span> <span class="n">degree</span><span class="o">+</span><span class="mi">1</span>
         <span class="n">control</span> <span class="o">=</span> <span class="n">Coords4</span><span class="p">(</span><span class="n">control</span><span class="p">)</span>
@@ -625,32 +643,34 @@
                 <span class="n">nwrap</span> <span class="o">=</span> <span class="n">degree</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">nwrap</span> <span class="o">=</span> <span class="n">nknots</span> <span class="o">-</span> <span class="n">nctrl</span> <span class="o">-</span> <span class="n">order</span>
-<span class="c1">#            # We split them over the start and end</span>
-<span class="c1">#            nextra1 = (nwrap+1) // 2</span>
-<span class="c1">#            nextra2 = nwrap-nextra1</span>
-<span class="c1">#            print(&quot;extra %s = %s + %s&quot; % (nwrap, nextra1, nextra2))</span>
-<span class="c1">#            control = Coords4(concatenate([control[-nextra1:], control, control[:nextra2]], axis=0))</span>
+            <span class="c1"># # We split them over the start and end</span>
+            <span class="c1"># nextra1 = (nwrap+1) // 2</span>
+            <span class="c1"># nextra2 = nwrap-nextra1</span>
+            <span class="c1"># print(&quot;extra %s = %s + %s&quot; % (nwrap, nextra1, nextra2))</span>
+            <span class="c1"># control = Coords4(concatenate([</span>
+            <span class="c1">#     control[-nextra1:], control, control[:nextra2]], axis=0))</span>
             <span class="c1"># !! Changed: wrap at the end</span>
             <span class="n">control</span> <span class="o">=</span> <span class="n">Coords4</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">control</span><span class="p">,</span> <span class="n">control</span><span class="p">[:</span><span class="n">nwrap</span><span class="p">]],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
 
         <span class="n">nctrl</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 
         <span class="k">if</span> <span class="n">nctrl</span> <span class="o">&lt;</span> <span class="n">order</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Number of control points (</span><span class="si">%s</span><span class="s2">) must not be smaller than order (</span><span class="si">%s</span><span class="s2">)&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">nctrl</span><span class="p">,</span> <span class="n">order</span><span class="p">))</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Number of control points (</span><span class="si">{nctrl}</span><span class="s2">) &quot;</span>
+                             <span class="n">f</span><span class="s2">&quot;must not be smaller than order (</span><span class="si">{order}</span><span class="s2">)&quot;</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">knots</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">knots</span> <span class="o">=</span> <span class="n">genKnotVector</span><span class="p">(</span><span class="n">nctrl</span><span class="p">,</span> <span class="n">degree</span><span class="p">,</span> <span class="n">blended</span><span class="o">=</span><span class="n">blended</span><span class="p">,</span> <span class="n">closed</span><span class="o">=</span><span class="n">closed</span><span class="p">)</span>
             <span class="n">nknots</span> <span class="o">=</span> <span class="n">knots</span><span class="o">.</span><span class="n">nknots</span><span class="p">()</span>
 
         <span class="k">if</span> <span class="n">nknots</span> <span class="o">!=</span> <span class="n">nctrl</span><span class="o">+</span><span class="n">order</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Length of knot vector (</span><span class="si">%s</span><span class="s2">) must be equal to number of control points (</span><span class="si">%s</span><span class="s2">) plus order (</span><span class="si">%s</span><span class="s2">)&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">nknots</span><span class="p">,</span> <span class="n">nctrl</span><span class="p">,</span> <span class="n">order</span><span class="p">))</span>
-
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="n">f</span><span class="s2">&quot;Length of knot vector (</span><span class="si">{nknots}</span><span class="s2">) must be equal to number &quot;</span>
+                <span class="n">f</span><span class="s2">&quot;of control points (</span><span class="si">{nctrl}</span><span class="s2">) plus order (</span><span class="si">{order}</span><span class="s2">)&quot;</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">coords</span> <span class="o">=</span> <span class="n">control</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">knotu</span> <span class="o">=</span> <span class="n">knots</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">degree</span> <span class="o">=</span> <span class="n">degree</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">closed</span> <span class="o">=</span> <span class="n">closed</span>
-
 
     <span class="nd">@property</span>
     <span class="k">def</span> <span class="nf">knots</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -659,10 +679,10 @@
 
     <span class="c1"># This is commented out because there is only 1 place where we set</span>
     <span class="c1"># the knots: __init__</span>
-<span class="c1">#    @knots.setter</span>
-<span class="c1">#    def knots(self,value):</span>
-<span class="c1">#        &quot;&quot;&quot;Set the knot values&quot;&quot;&quot;</span>
-<span class="c1">#        self.knotu = KnotVector(knots)</span>
+    <span class="c1"># @knots.setter</span>
+    <span class="c1"># def knots(self,value):</span>
+    <span class="c1">#     &quot;&quot;&quot;Set the knot values&quot;&quot;&quot;</span>
+    <span class="c1">#     self.knotu = KnotVector(knots)</span>
 
 
 <div class="viewcode-block" id="NurbsCurve.nctrl"><a class="viewcode-back" href="../../ref/plugins.nurbs.html#plugins.nurbs.NurbsCurve.nctrl">[docs]</a>    <span class="k">def</span> <span class="nf">nctrl</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -742,14 +762,16 @@
 
 
     <span class="k">def</span> <span class="nf">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="s2">&quot;&quot;&quot;NURBS Curve, degree = </span><span class="si">%s</span><span class="s2">, nctrl = </span><span class="si">%s</span><span class="s2">, nknots = </span><span class="si">%s</span><span class="s2"></span>
-<span class="s2">  closed: </span><span class="si">%s</span><span class="s2">; clamped: </span><span class="si">%s</span><span class="s2">; uniform: </span><span class="si">%s</span><span class="s2">; rational: </span><span class="si">%s</span><span class="s2"></span>
-<span class="s2">  Control points:</span>
-<span class="si">%s</span><span class="s2">,</span>
-<span class="s2">  </span><span class="si">%s</span><span class="s2"></span>
-<span class="s2">  urange = </span><span class="si">%s</span><span class="s2"></span>
-<span class="s2">&quot;&quot;&quot;</span>  <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">degree</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">nknots</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">closed</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">isClamped</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">isUniform</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">isRational</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">knotu</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">urange</span><span class="p">())</span>
-
+        <span class="k">return</span> <span class="p">(</span><span class="n">f</span><span class="s2">&quot;NURBS Curve, degree = </span><span class="si">{self.degree}</span><span class="s2">, &quot;</span>
+                <span class="n">f</span><span class="s2">&quot;nctrl = {len(self.coords)}, &quot;</span>
+                <span class="n">f</span><span class="s2">&quot;nknots = {self.nknots()}</span><span class="se">\n</span><span class="s2">  &quot;</span>
+                <span class="n">f</span><span class="s2">&quot;closed: </span><span class="si">{self.closed}</span><span class="s2">; &quot;</span>
+                <span class="n">f</span><span class="s2">&quot;clamped: {self.isClamped()}; &quot;</span>
+                <span class="n">f</span><span class="s2">&quot;uniform: {self.isUniform()}; &quot;</span>
+                <span class="n">f</span><span class="s2">&quot;rational: {self.isRational()}</span><span class="se">\n</span><span class="s2">  &quot;</span>
+                <span class="n">f</span><span class="s2">&quot;Control points:</span><span class="se">\n</span><span class="si">{self.coords}</span><span class="se">\n</span><span class="s2">  &quot;</span>
+                <span class="n">f</span><span class="s2">&quot;</span><span class="si">{self.knotu}</span><span class="se">\n</span><span class="s2">  &quot;</span>
+                <span class="n">f</span><span class="s2">&quot;urange: {self.urange()}&quot;</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="NurbsCurve.copy"><a class="viewcode-back" href="../../ref/plugins.nurbs.html#plugins.nurbs.NurbsCurve.copy">[docs]</a>    <span class="k">def</span> <span class="nf">copy</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -757,7 +779,8 @@
 
 <span class="sd">        Changing the copy will not change the original.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="n">NurbsCurve</span><span class="p">(</span><span class="n">control</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">copy</span><span class="p">(),</span> <span class="n">degree</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">degree</span><span class="p">,</span> <span class="n">knots</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">knotu</span><span class="o">.</span><span class="n">copy</span><span class="p">(),</span> <span class="n">closed</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">closed</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="n">NurbsCurve</span><span class="p">(</span><span class="n">control</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">copy</span><span class="p">(),</span> <span class="n">degree</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">degree</span><span class="p">,</span>
+                          <span class="n">knots</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">knotu</span><span class="o">.</span><span class="n">copy</span><span class="p">(),</span> <span class="n">closed</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">closed</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="NurbsCurve.pointsAt"><a class="viewcode-back" href="../../ref/plugins.nurbs.html#plugins.nurbs.NurbsCurve.pointsAt">[docs]</a>    <span class="k">def</span> <span class="nf">pointsAt</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">u</span><span class="p">):</span>
@@ -782,8 +805,9 @@
             <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">pts</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
                 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;We got a NaN&quot;</span><span class="p">)</span>
                 <span class="k">raise</span> <span class="ne">RuntimeError</span>
-        <span class="k">except</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Some error occurred during the evaluation of the Nurbs curve&quot;</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Some error occurred during the evaluation &quot;</span>
+                               <span class="s2">&quot;of the Nurbs curve&quot;</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">pts</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="mi">4</span><span class="p">:</span>
             <span class="n">pts</span> <span class="o">=</span> <span class="n">Coords4</span><span class="p">(</span><span class="n">pts</span><span class="p">)</span><span class="o">.</span><span class="n">toCoords</span><span class="p">()</span>
@@ -795,22 +819,26 @@
 <div class="viewcode-block" id="NurbsCurve.derivs"><a class="viewcode-back" href="../../ref/plugins.nurbs.html#plugins.nurbs.NurbsCurve.derivs">[docs]</a>    <span class="k">def</span> <span class="nf">derivs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">d</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Returns the points and derivatives up to d at parameter values u</span>
 
-<span class="sd">        Parameters:</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        u: float :term:`array_like` | int</span>
+<span class="sd">            If a float array (nu,), these are the parameter values at</span>
+<span class="sd">            which to compute points and derivatives.</span>
 
-<span class="sd">        - `u`: either of:</span>
+<span class="sd">            If an int, specifies the number of parameter values (nu)</span>
+<span class="sd">            at which to evaluate the points and derivatives of the curve.</span>
+<span class="sd">            The points are equally spaced in parameter space.</span>
 
-<span class="sd">          - int: number of points (npts) at which to evaluate the points</span>
-<span class="sd">            and derivatives. The points will be equally spaced in parameter</span>
-<span class="sd">            space.</span>
+<span class="sd">        d: int</span>
+<span class="sd">            The highest derivative to compute.</span>
 
-<span class="sd">          - float array (npts): parameter values at which to compute points</span>
-<span class="sd">            and derivatives.</span>
-
-<span class="sd">        - `d`: int: highest derivative to compute.</span>
-
-<span class="sd">        Returns a float array of shape (d+1,npts,3).</span>
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        float array (d+1,nu,3)</span>
+<span class="sd">            The coordinates of the points and the derivates up to the</span>
+<span class="sd">            order d at those points.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">at</span><span class="o">.</span><span class="n">isInt</span><span class="p">(</span><span class="n">u</span><span class="p">):</span>
             <span class="n">u</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">uniformParamValues</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">knotu</span><span class="o">.</span><span class="n">val</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">knotu</span><span class="o">.</span><span class="n">val</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">u</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">checkArray</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,),</span> <span class="s1">&#39;f&#39;</span><span class="p">,</span> <span class="s1">&#39;i&#39;</span><span class="p">)</span>
@@ -827,8 +855,9 @@
                 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;We got a NaN&quot;</span><span class="p">)</span>
                 <span class="nb">print</span><span class="p">(</span><span class="n">pts</span><span class="p">)</span>
                 <span class="k">raise</span> <span class="ne">RuntimeError</span>
-        <span class="k">except</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Some error occurred during the evaluation of the Nurbs curve&quot;</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Some error occurred during the evaluation &quot;</span>
+                               <span class="s2">&quot;of the Nurbs curve&quot;</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">pts</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="mi">4</span><span class="p">:</span>
             <span class="n">pts</span> <span class="o">=</span> <span class="n">Coords4</span><span class="p">(</span><span class="n">pts</span><span class="p">)</span>
@@ -847,26 +876,28 @@
 <div class="viewcode-block" id="NurbsCurve.frenet"><a class="viewcode-back" href="../../ref/plugins.nurbs.html#plugins.nurbs.NurbsCurve.frenet">[docs]</a>    <span class="k">def</span> <span class="nf">frenet</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">u</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Compute Frenet vectors, curvature and torsion at parameter values u</span>
 
-<span class="sd">        Parameters:</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        u: float :term:`array_like` | int</span>
+<span class="sd">            If a float array (nu,), these are the parameter values at</span>
+<span class="sd">            which to compute points and derivatives.</span>
 
-<span class="sd">        - `u`: either of:</span>
+<span class="sd">            If an int, specifies the number of parameter values (nu)</span>
+<span class="sd">            at which to evaluate the points and derivatives of the curve.</span>
+<span class="sd">            The points are equally spaced in parameter space.</span>
 
-<span class="sd">          - int: number of points (npts) at which to evaluate the points</span>
-<span class="sd">            and derivatives. The points will be equally spaced in parameter</span>
-<span class="sd">            space.</span>
-
-<span class="sd">          - float array (npts): parameter values at which to compute points</span>
-<span class="sd">            and derivatives.</span>
-
-<span class="sd">        Returns a float array of shape (d+1,npts,3).</span>
-
-<span class="sd">        Returns a tuple of arrays at nu parameter values u:</span>
-
-<span class="sd">        - `T`: normalized tangent vector (nu,3)</span>
-<span class="sd">        - `N`: normalized normal vector (nu,3)</span>
-<span class="sd">        - `B`: normalized binormal vector (nu,3)</span>
-<span class="sd">        - `k`: curvature of the curve (nu)</span>
-<span class="sd">        - `t`: torsion of the curve (nu)</span>
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        T: float array(nu,3)</span>
+<span class="sd">            Normalized tangent vectors (nu,3) at nu points.</span>
+<span class="sd">        N: float array(nu,3)</span>
+<span class="sd">            Normalized normal vectors (nu,3) at nu points.</span>
+<span class="sd">        B: float array(nu,3)</span>
+<span class="sd">            Normalized binormal vectors (nu,3) at nu points.</span>
+<span class="sd">        k: float array(nu,3)</span>
+<span class="sd">            Curvature of the curve (nu) at nu points.</span>
+<span class="sd">        t: float array(nu,3)</span>
+<span class="sd">            Torsion of the curve (nu) at nu points.</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">derivs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">derivs</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
@@ -928,13 +959,15 @@
 <span class="sd">        points adapted.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">closed</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;insertKnots currently does not work on closed curves&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;insertKnots currently does not work on &quot;</span>
+                             <span class="s2">&quot;closed curves&quot;</span><span class="p">)</span>
         <span class="c1"># sanitize arguments for library call</span>
         <span class="n">ctrl</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">double</span><span class="p">)</span>
         <span class="n">knots</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">knotu</span><span class="o">.</span><span class="n">values</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">double</span><span class="p">)</span>
         <span class="n">u</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">u</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">double</span><span class="p">)</span>
         <span class="n">newP</span><span class="p">,</span> <span class="n">newU</span> <span class="o">=</span> <span class="n">nurbs</span><span class="o">.</span><span class="n">curveKnotRefine</span><span class="p">(</span><span class="n">ctrl</span><span class="p">,</span> <span class="n">knots</span><span class="p">,</span> <span class="n">u</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">NurbsCurve</span><span class="p">(</span><span class="n">newP</span><span class="p">,</span> <span class="n">degree</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">degree</span><span class="p">,</span> <span class="n">knots</span><span class="o">=</span><span class="n">newU</span><span class="p">,</span> <span class="n">closed</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">closed</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="n">NurbsCurve</span><span class="p">(</span><span class="n">newP</span><span class="p">,</span> <span class="n">degree</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">degree</span><span class="p">,</span> <span class="n">knots</span><span class="o">=</span><span class="n">newU</span><span class="p">,</span>
+                          <span class="n">closed</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">closed</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="NurbsCurve.requireKnots"><a class="viewcode-back" href="../../ref/plugins.nurbs.html#plugins.nurbs.NurbsCurve.requireKnots">[docs]</a>    <span class="k">def</span> <span class="nf">requireKnots</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">,</span> <span class="n">mul</span><span class="p">):</span>
@@ -987,7 +1020,8 @@
         <span class="n">k1</span> <span class="o">=</span> <span class="n">N</span><span class="o">.</span><span class="n">knotu</span><span class="o">.</span><span class="n">span</span><span class="p">(</span><span class="n">u1</span><span class="p">)</span>
         <span class="n">nctrl</span> <span class="o">=</span> <span class="n">knots</span><span class="o">.</span><span class="n">nknots</span><span class="p">()</span> <span class="o">-</span> <span class="n">p</span> <span class="o">-</span> <span class="mi">1</span>
         <span class="n">ctrl</span> <span class="o">=</span> <span class="n">N</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="n">k1</span><span class="p">:</span><span class="n">k1</span><span class="o">+</span><span class="n">nctrl</span><span class="p">]</span>
-        <span class="k">return</span> <span class="n">NurbsCurve</span><span class="p">(</span><span class="n">control</span><span class="o">=</span><span class="n">ctrl</span><span class="p">,</span> <span class="n">degree</span><span class="o">=</span><span class="n">p</span><span class="p">,</span> <span class="n">knots</span><span class="o">=</span><span class="n">knots</span><span class="p">,</span> <span class="n">closed</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">closed</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="n">NurbsCurve</span><span class="p">(</span><span class="n">control</span><span class="o">=</span><span class="n">ctrl</span><span class="p">,</span> <span class="n">degree</span><span class="o">=</span><span class="n">p</span><span class="p">,</span> <span class="n">knots</span><span class="o">=</span><span class="n">knots</span><span class="p">,</span>
+                          <span class="n">closed</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">closed</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="NurbsCurve.clamp"><a class="viewcode-back" href="../../ref/plugins.nurbs.html#plugins.nurbs.NurbsCurve.clamp">[docs]</a>    <span class="k">def</span> <span class="nf">clamp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -1030,7 +1064,8 @@
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">isClamped</span><span class="p">():</span>
             <span class="kn">from</span> <span class="nn">pyformex.lib.nurbs_e</span> <span class="k">import</span> <span class="n">curveUnclamp</span>
             <span class="n">P</span><span class="p">,</span> <span class="n">U</span> <span class="o">=</span> <span class="n">curveUnclamp</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">knotu</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
-            <span class="k">return</span> <span class="n">NurbsCurve</span><span class="p">(</span><span class="n">control</span><span class="o">=</span><span class="n">P</span><span class="p">,</span> <span class="n">degree</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">degree</span><span class="p">,</span> <span class="n">knots</span><span class="o">=</span><span class="n">U</span><span class="p">,</span> <span class="n">closed</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">closed</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">NurbsCurve</span><span class="p">(</span><span class="n">control</span><span class="o">=</span><span class="n">P</span><span class="p">,</span> <span class="n">degree</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">degree</span><span class="p">,</span> <span class="n">knots</span><span class="o">=</span><span class="n">U</span><span class="p">,</span>
+                              <span class="n">closed</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">closed</span><span class="p">)</span>
 
         <span class="k">else</span><span class="p">:</span>
             <span class="k">return</span> <span class="bp">self</span></div>
@@ -1079,7 +1114,8 @@
         <span class="n">X</span> <span class="o">=</span> <span class="n">nurbs</span><span class="o">.</span><span class="n">curveDecompose</span><span class="p">(</span><span class="n">ctrl</span><span class="p">,</span> <span class="n">knots</span><span class="p">)</span>
         <span class="n">X</span> <span class="o">=</span> <span class="n">Coords4</span><span class="p">(</span><span class="n">X</span><span class="p">)</span><span class="o">.</span><span class="n">toCoords</span><span class="p">()</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">degree</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">force_Bezier</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">curve</span><span class="o">.</span><span class="n">BezierSpline</span><span class="p">(</span><span class="n">control</span><span class="o">=</span><span class="n">X</span><span class="p">,</span> <span class="n">degree</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">degree</span><span class="p">,</span> <span class="n">closed</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">closed</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">curve</span><span class="o">.</span><span class="n">BezierSpline</span><span class="p">(</span><span class="n">control</span><span class="o">=</span><span class="n">X</span><span class="p">,</span> <span class="n">degree</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">degree</span><span class="p">,</span>
+                                      <span class="n">closed</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">closed</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">curve</span><span class="o">.</span><span class="n">PolyLine</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">closed</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">closed</span><span class="p">)</span></div>
 
@@ -1108,7 +1144,8 @@
 
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">closed</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;removeKnots currently does not work on closed curves&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;removeKnots currently does not work on &quot;</span>
+                             <span class="s2">&quot;closed curves&quot;</span><span class="p">)</span>
 
         <span class="n">i</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">knotu</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
 
@@ -1121,10 +1158,11 @@
         <span class="n">t</span><span class="p">,</span> <span class="n">newP</span><span class="p">,</span> <span class="n">newU</span> <span class="o">=</span> <span class="n">nurbs</span><span class="o">.</span><span class="n">curveKnotRemove</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">Uv</span><span class="p">,</span> <span class="n">Um</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">tol</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">t</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Removed the knot value </span><span class="si">%s</span><span class="s2"> </span><span class="si">%s</span><span class="s2"> times&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">t</span><span class="p">))</span>
-            <span class="k">return</span> <span class="n">NurbsCurve</span><span class="p">(</span><span class="n">newP</span><span class="p">,</span> <span class="n">degree</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">degree</span><span class="p">,</span> <span class="n">knots</span><span class="o">=</span><span class="n">newU</span><span class="p">,</span> <span class="n">closed</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">closed</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Removed the knot value </span><span class="si">{u}</span><span class="s2"> </span><span class="si">{t}</span><span class="s2"> times&quot;</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">NurbsCurve</span><span class="p">(</span><span class="n">newP</span><span class="p">,</span> <span class="n">degree</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">degree</span><span class="p">,</span> <span class="n">knots</span><span class="o">=</span><span class="n">newU</span><span class="p">,</span>
+                              <span class="n">closed</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">closed</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Can not remove the knot value </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">u</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Can not remove the knot value </span><span class="si">{u}</span><span class="s2">&quot;</span><span class="p">)</span>
             <span class="k">return</span> <span class="bp">self</span></div>
 
 
@@ -1144,7 +1182,7 @@
         <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
             <span class="nb">print</span><span class="p">(</span><span class="n">N</span><span class="p">)</span>
             <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">N</span><span class="o">.</span><span class="n">knotu</span><span class="o">.</span><span class="n">val</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Removing </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">u</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Removing </span><span class="si">{u}</span><span class="s2">&quot;</span><span class="p">)</span>
                 <span class="n">NN</span> <span class="o">=</span> <span class="n">N</span><span class="o">.</span><span class="n">removeKnot</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">m</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="n">tol</span><span class="p">)</span>
                 <span class="k">if</span> <span class="n">NN</span> <span class="ow">is</span> <span class="n">N</span><span class="p">:</span>
                     <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Can not remove&quot;</span><span class="p">)</span>
@@ -1174,14 +1212,16 @@
 
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">closed</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;elevateDegree currently does not work on closed curves&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;elevateDegree currently does not work on &quot;</span>
+                             <span class="s2">&quot;closed curves&quot;</span><span class="p">)</span>
 
         <span class="n">P</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">double</span><span class="p">)</span>
         <span class="n">U</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">knotu</span><span class="o">.</span><span class="n">values</span><span class="p">()</span>
 
         <span class="n">newP</span><span class="p">,</span> <span class="n">newU</span><span class="p">,</span> <span class="n">nh</span><span class="p">,</span> <span class="n">mh</span> <span class="o">=</span> <span class="n">nurbs</span><span class="o">.</span><span class="n">curveDegreeElevate</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">U</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
 
-        <span class="k">return</span> <span class="n">NurbsCurve</span><span class="p">(</span><span class="n">newP</span><span class="p">,</span> <span class="n">degree</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">degree</span><span class="o">+</span><span class="n">t</span><span class="p">,</span> <span class="n">knots</span><span class="o">=</span><span class="n">newU</span><span class="p">,</span> <span class="n">closed</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">closed</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="n">NurbsCurve</span><span class="p">(</span><span class="n">newP</span><span class="p">,</span> <span class="n">degree</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">degree</span><span class="o">+</span><span class="n">t</span><span class="p">,</span> <span class="n">knots</span><span class="o">=</span><span class="n">newU</span><span class="p">,</span>
+                          <span class="n">closed</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">closed</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="NurbsCurve.reduceDegree"><a class="viewcode-back" href="../../ref/plugins.nurbs.html#plugins.nurbs.NurbsCurve.reduceDegree">[docs]</a>    <span class="k">def</span> <span class="nf">reduceDegree</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
@@ -1195,26 +1235,28 @@
 
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="kn">from</span> <span class="nn">pyformex.lib.nurbs_e</span> <span class="k">import</span> <span class="n">curveDegreeReduce</span>
-<span class="c1">#        from nurbs import curveDegreeReduce</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">closed</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;reduceDegree currently does not work on closed curves&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;reduceDegree currently does not work on &quot;</span>
+                             <span class="s2">&quot;closed curves&quot;</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">t</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">degree</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Can maximally reduce degree </span><span class="si">%s</span><span class="s2"> times&quot;</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">degree</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">&quot;Can maximally reduce degree {self.degree-1} times&quot;</span><span class="p">)</span>
 
         <span class="n">N</span> <span class="o">=</span> <span class="bp">self</span>
         <span class="k">while</span> <span class="n">t</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
             <span class="n">newP</span><span class="p">,</span> <span class="n">newU</span><span class="p">,</span> <span class="n">nh</span><span class="p">,</span> <span class="n">mh</span><span class="p">,</span> <span class="n">maxerr</span> <span class="o">=</span> <span class="n">curveDegreeReduce</span><span class="p">(</span><span class="n">N</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span> <span class="n">N</span><span class="o">.</span><span class="n">knots</span><span class="p">)</span>
-            <span class="c1">#newP,newU,nh,mh = nurbs.curveDegreeReduce(N.coords, N.knots)</span>
-            <span class="n">N</span> <span class="o">=</span> <span class="n">NurbsCurve</span><span class="p">(</span><span class="n">newP</span><span class="p">,</span> <span class="n">degree</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">degree</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">knots</span><span class="o">=</span><span class="n">newU</span><span class="p">,</span> <span class="n">closed</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">closed</span><span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Reduced to degree </span><span class="si">%s</span><span class="s2"> with maxerr = </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">N</span><span class="o">.</span><span class="n">degree</span><span class="p">,</span> <span class="n">maxerr</span><span class="p">))</span>
+            <span class="c1"># newP,newU,nh,mh = nurbs.curveDegreeReduce(N.coords, N.knots)</span>
+            <span class="n">N</span> <span class="o">=</span> <span class="n">NurbsCurve</span><span class="p">(</span><span class="n">newP</span><span class="p">,</span> <span class="n">degree</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">degree</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">knots</span><span class="o">=</span><span class="n">newU</span><span class="p">,</span>
+                           <span class="n">closed</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">closed</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Reduced to degree </span><span class="si">{N.degree}</span><span class="s2"> with maxerr = </span><span class="si">{maxerr}</span><span class="s2">&quot;</span><span class="p">)</span>
             <span class="n">t</span> <span class="o">-=</span> <span class="mi">1</span>
 
         <span class="k">return</span> <span class="n">N</span></div>
 
 
-    <span class="c1"># TODO: This might be implemented in C for efficiency</span>
 <div class="viewcode-block" id="NurbsCurve.projectPoint"><a class="viewcode-back" href="../../ref/plugins.nurbs.html#plugins.nurbs.NurbsCurve.projectPoint">[docs]</a>    <span class="k">def</span> <span class="nf">projectPoint</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">P</span><span class="p">,</span> <span class="n">eps1</span><span class="o">=</span><span class="mf">1.e-5</span><span class="p">,</span> <span class="n">eps2</span><span class="o">=</span><span class="mf">1.e-5</span><span class="p">,</span> <span class="n">maxit</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">nseed</span><span class="o">=</span><span class="mi">20</span><span class="p">):</span>
+        <span class="c1"># TODO: This might be implemented in C for efficiency</span>
         <span class="sd">&quot;&quot;&quot;Project a given point on the Nurbs curve.</span>
 
 <span class="sd">        This can also be used to determine the parameter value of a point</span>
@@ -1242,7 +1284,6 @@
         <span class="n">pts</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pointsAt</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
         <span class="n">i</span> <span class="o">=</span> <span class="n">pts</span><span class="o">.</span><span class="n">distanceFromPoint</span><span class="p">(</span><span class="n">P</span><span class="p">)</span><span class="o">.</span><span class="n">argmin</span><span class="p">()</span>
         <span class="n">u0</span><span class="p">,</span> <span class="n">P0</span> <span class="o">=</span> <span class="n">u</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">pts</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
-        <span class="c1">#print(&quot;Start at point %s : %s&quot; % (u0,P0))</span>
 
         <span class="c1"># Apply Newton&#39;s method to minimize distance</span>
         <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span>
@@ -1277,7 +1318,6 @@
             <span class="c1"># Check convergence</span>
             <span class="n">chk4</span> <span class="o">=</span> <span class="p">(</span><span class="n">uj</span><span class="o">-</span><span class="n">ui</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">C1xC1</span> <span class="o">&lt;=</span> <span class="n">eps1sq</span>
             <span class="n">P0</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pointsAt</span><span class="p">([</span><span class="n">uj</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span>
-            <span class="c1">#print(&quot;u[%s] = %s (P=%s) conv=%s&quot; % (i,uj,P0,(chk1,chk2,chk4)))</span>
 
             <span class="k">if</span> <span class="p">(</span><span class="n">chk1</span> <span class="ow">or</span> <span class="n">chk2</span><span class="p">)</span> <span class="ow">and</span> <span class="n">chk4</span><span class="p">:</span>
                 <span class="c1"># Converged!</span>
@@ -1287,7 +1327,7 @@
                 <span class="n">ui</span> <span class="o">=</span> <span class="n">uj</span>
 
         <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="n">maxit</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Convergence not reached after </span><span class="si">%s</span><span class="s2"> iterations&quot;</span> <span class="o">%</span> <span class="n">maxit</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Convergence not reached after </span><span class="si">{maxit}</span><span class="s2"> iterations&quot;</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="n">u0</span><span class="p">,</span> <span class="n">P0</span></div>
 
@@ -1329,9 +1369,8 @@
 <span class="sd">        The reversed curve is geometrically identical, but start and en point</span>
 <span class="sd">        are interchanged and parameter values increase in the opposite direction.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="n">NurbsCurve</span><span class="p">(</span><span class="n">control</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">knots</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">knotu</span><span class="o">.</span><span class="n">reverse</span><span class="p">(),</span> <span class="n">degree</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">degree</span><span class="p">,</span> <span class="n">closed</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">closed</span><span class="p">)</span></div></div>
-
-
+        <span class="k">return</span> <span class="n">NurbsCurve</span><span class="p">(</span><span class="n">control</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">knots</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">knotu</span><span class="o">.</span><span class="n">reverse</span><span class="p">(),</span>
+                          <span class="n">degree</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">degree</span><span class="p">,</span> <span class="n">closed</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">closed</span><span class="p">)</span></div></div>
 
 
 <span class="c1">#######################################################</span>
@@ -1359,7 +1398,9 @@
 
 <span class="sd">    &quot;&quot;&quot;</span>
 
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">control</span><span class="p">,</span> <span class="n">degree</span><span class="o">=</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="n">wts</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">knots</span><span class="o">=</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="n">closed</span><span class="o">=</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span> <span class="n">blended</span><span class="o">=</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">)):</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">control</span><span class="p">,</span> <span class="n">degree</span><span class="o">=</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="n">wts</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                 <span class="n">knots</span><span class="o">=</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="n">closed</span><span class="o">=</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span>
+                 <span class="n">blended</span><span class="o">=</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">)):</span>
         <span class="sd">&quot;&quot;&quot;Initialize the NurbsSurface.</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -1386,7 +1427,9 @@
                 <span class="k">else</span><span class="p">:</span>
                     <span class="n">deg</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">kn</span><span class="p">)</span> <span class="o">-</span> <span class="n">nctrl</span> <span class="o">-</span><span class="mi">1</span>
                     <span class="k">if</span> <span class="n">deg</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
-                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Length of knot vector (</span><span class="si">%s</span><span class="s2">) must be at least number of control points (</span><span class="si">%s</span><span class="s2">) plus 2&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">knots</span><span class="p">),</span> <span class="n">nctrl</span><span class="p">))</span>
+                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                            <span class="n">f</span><span class="s2">&quot;Length of knot vector ({len(knots)}) must be at&quot;</span>
+                            <span class="n">f</span><span class="s2">&quot;least number of control points (</span><span class="si">{nctrl}</span><span class="s2">) plus 2&quot;</span><span class="p">)</span>
                 <span class="c1"># make degree changeable</span>
                 <span class="n">degree</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">degree</span><span class="p">)</span>
                 <span class="n">degree</span><span class="p">[</span><span class="n">d</span><span class="p">]</span> <span class="o">=</span> <span class="n">deg</span>
@@ -1394,7 +1437,9 @@
             <span class="n">order</span> <span class="o">=</span> <span class="n">deg</span><span class="o">+</span><span class="mi">1</span>
 
             <span class="k">if</span> <span class="n">nctrl</span> <span class="o">&lt;</span> <span class="n">order</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Number of control points (</span><span class="si">%s</span><span class="s2">) must not be smaller than order (</span><span class="si">%s</span><span class="s2">)&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">nctrl</span><span class="p">,</span> <span class="n">order</span><span class="p">))</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="n">f</span><span class="s2">&quot;Number of control points (</span><span class="si">{nctrl}</span><span class="s2">) must not be &quot;</span>
+                    <span class="n">f</span><span class="s2">&quot;smaller than order (</span><span class="si">{order}</span><span class="s2">)&quot;</span><span class="p">)</span>
 
             <span class="k">if</span> <span class="n">kn</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">kn</span> <span class="o">=</span> <span class="n">genKnotVector</span><span class="p">(</span><span class="n">nctrl</span><span class="p">,</span> <span class="n">deg</span><span class="p">,</span> <span class="n">blended</span><span class="o">=</span><span class="n">bl</span><span class="p">,</span> <span class="n">closed</span><span class="o">=</span><span class="n">cl</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">()</span>
@@ -1404,7 +1449,9 @@
             <span class="n">nknots</span> <span class="o">=</span> <span class="n">kn</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 
             <span class="k">if</span> <span class="n">nknots</span> <span class="o">!=</span> <span class="n">nctrl</span><span class="o">+</span><span class="n">order</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Length of knot vector (</span><span class="si">%s</span><span class="s2">) must be equal to number of control points (</span><span class="si">%s</span><span class="s2">) plus order (</span><span class="si">%s</span><span class="s2">)&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">nknots</span><span class="p">,</span> <span class="n">nctrl</span><span class="p">,</span> <span class="n">order</span><span class="p">))</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="n">f</span><span class="s2">&quot;Length of knot vector (</span><span class="si">{nknots}</span><span class="s2">) must be equal to &quot;</span>
+                    <span class="n">f</span><span class="s2">&quot;number of control points (</span><span class="si">{nctrl}</span><span class="s2">) plus order (</span><span class="si">{order}</span><span class="s2">)&quot;</span><span class="p">)</span>
 
             <span class="k">if</span> <span class="n">d</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">knotu</span> <span class="o">=</span> <span class="n">kn</span>
@@ -1470,8 +1517,10 @@
             <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">pts</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
                 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;We got a NaN&quot;</span><span class="p">)</span>
                 <span class="k">raise</span> <span class="ne">RuntimeError</span>
-        <span class="k">except</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Some error occurred during the evaluation of the Nurbs surface.</span><span class="se">\n</span><span class="s2">Perhaps you are not using the compiled library?&quot;</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="s2">&quot;Some error occurred during the evaluation of the Nurbs &quot;</span>
+                <span class="s2">&quot;surface.</span><span class="se">\n</span><span class="s2">Perhaps you are not using the compiled library?&quot;</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">pts</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="mi">4</span><span class="p">:</span>
             <span class="n">pts</span> <span class="o">=</span> <span class="n">Coords4</span><span class="p">(</span><span class="n">pts</span><span class="p">)</span><span class="o">.</span><span class="n">toCoords</span><span class="p">()</span>
@@ -1511,8 +1560,9 @@
             <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">pts</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
                 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;We got a NaN&quot;</span><span class="p">)</span>
                 <span class="k">raise</span> <span class="ne">RuntimeError</span>
-        <span class="k">except</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Some error occurred during the evaluation of the Nurbs surface&quot;</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Some error occurred during the evaluation &quot;</span>
+                               <span class="s2">&quot;of the Nurbs surface&quot;</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">pts</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="mi">4</span><span class="p">:</span>
             <span class="n">pts</span> <span class="o">=</span> <span class="n">Coords4</span><span class="p">(</span><span class="n">pts</span><span class="p">)</span>
@@ -1587,8 +1637,8 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="kn">from</span> <span class="nn">pyformex.plugins.curve</span> <span class="k">import</span> <span class="n">PolyLine</span>
     <span class="c1"># set the knot values at the points</span>
-    <span class="c1">#nc = Q.shape[0]</span>
-    <span class="c1">#n = nc-1</span>
+    <span class="c1"># nc = Q.shape[0]</span>
+    <span class="c1"># n = nc-1</span>
 
     <span class="c1"># chord length</span>
     <span class="n">d</span> <span class="o">=</span> <span class="n">PolyLine</span><span class="p">(</span><span class="n">Q</span><span class="p">)</span><span class="o">.</span><span class="n">lengths</span><span class="p">()</span>
@@ -1604,21 +1654,18 @@
     <span class="n">d</span> <span class="o">=</span> <span class="n">d</span><span class="o">.</span><span class="n">cumsum</span><span class="p">()</span>
     <span class="n">d</span> <span class="o">/=</span> <span class="n">d</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
     <span class="n">u</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([[</span><span class="mf">0.</span><span class="p">],</span> <span class="n">d</span><span class="p">])</span>
-    <span class="c1">#print &quot;u = &quot;,u</span>
     <span class="n">U</span><span class="p">,</span> <span class="n">A</span> <span class="o">=</span> <span class="n">nurbs</span><span class="o">.</span><span class="n">curveGlobalInterpolationMatrix</span><span class="p">(</span><span class="n">Q</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">degree</span><span class="p">)</span>
-    <span class="c1">#print &quot;U = &quot;,U</span>
-    <span class="c1">#print &quot;A = &quot;,A</span>
     <span class="n">P</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">Q</span><span class="p">)</span>
-    <span class="c1">#print &quot;P = &quot;,P</span>
     <span class="k">return</span> <span class="n">NurbsCurve</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">knots</span><span class="o">=</span><span class="n">U</span><span class="p">,</span> <span class="n">degree</span><span class="o">=</span><span class="n">degree</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="NurbsCircle"><a class="viewcode-back" href="../../ref/plugins.nurbs.html#plugins.nurbs.NurbsCircle">[docs]</a><span class="k">def</span> <span class="nf">NurbsCircle</span><span class="p">(</span><span class="n">O</span><span class="o">=</span><span class="p">[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">],</span> <span class="n">r</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">X</span><span class="o">=</span><span class="p">[</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">],</span> <span class="n">Y</span><span class="o">=</span><span class="p">[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">],</span> <span class="n">ths</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span> <span class="n">the</span><span class="o">=</span><span class="mf">360.</span><span class="p">):</span>
+<div class="viewcode-block" id="NurbsCircle"><a class="viewcode-back" href="../../ref/plugins.nurbs.html#plugins.nurbs.NurbsCircle">[docs]</a><span class="k">def</span> <span class="nf">NurbsCircle</span><span class="p">(</span><span class="n">C</span><span class="o">=</span><span class="p">[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">],</span> <span class="n">r</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">X</span><span class="o">=</span><span class="p">[</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">],</span> <span class="n">Y</span><span class="o">=</span><span class="p">[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">],</span>
+                <span class="n">ths</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span> <span class="n">the</span><span class="o">=</span><span class="mf">360.</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Create a NurbsCurve representing a perfect circle or arc.</span>
 
 <span class="sd">    Parameters:</span>
 
-<span class="sd">    - `O`: float (3,): center of the circle</span>
+<span class="sd">    - `C`: float (3,): center of the circle</span>
 <span class="sd">    - `r`: float: radius</span>
 <span class="sd">    - `X`: unit vector in the plane of the circle</span>
 <span class="sd">    - &#39;Y&#39;: unit vector in the plane of the circle and perpendicular to `X`</span>
@@ -1633,12 +1680,12 @@
     <span class="c1"># Get the number of arcs</span>
     <span class="n">narcs</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">theta</span><span class="o">/</span><span class="mf">90.</span><span class="p">))</span>
     <span class="n">n</span> <span class="o">=</span> <span class="mi">2</span><span class="o">*</span><span class="n">narcs</span>   <span class="c1"># n+1 control points</span>
-    <span class="n">O</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">Y</span> <span class="o">=</span> <span class="p">(</span><span class="n">at</span><span class="o">.</span><span class="n">checkArray</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="p">(</span><span class="mi">3</span><span class="p">,),</span> <span class="s1">&#39;f&#39;</span><span class="p">,</span> <span class="s1">&#39;i&#39;</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">(</span><span class="n">O</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">))</span>
+    <span class="n">C</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">Y</span> <span class="o">=</span> <span class="p">(</span><span class="n">at</span><span class="o">.</span><span class="n">checkArray</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="p">(</span><span class="mi">3</span><span class="p">,),</span> <span class="s1">&#39;f&#39;</span><span class="p">,</span> <span class="s1">&#39;i&#39;</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">(</span><span class="n">C</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">))</span>
     <span class="n">dths</span> <span class="o">=</span> <span class="n">ths</span><span class="o">*</span><span class="n">at</span><span class="o">.</span><span class="n">DEG</span>
     <span class="n">dtheta</span> <span class="o">=</span> <span class="n">theta</span><span class="o">*</span><span class="n">at</span><span class="o">.</span><span class="n">DEG</span><span class="o">/</span><span class="n">narcs</span>
     <span class="n">w1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">dtheta</span><span class="o">/</span><span class="mf">2.</span><span class="p">)</span>  <span class="c1"># base angle</span>
     <span class="c1"># Initialize start values</span>
-    <span class="n">P0</span> <span class="o">=</span> <span class="n">O</span> <span class="o">+</span> <span class="n">r</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">dths</span><span class="p">)</span><span class="o">*</span><span class="n">X</span> <span class="o">+</span> <span class="n">r</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">dths</span><span class="p">)</span><span class="o">*</span><span class="n">Y</span>
+    <span class="n">P0</span> <span class="o">=</span> <span class="n">C</span> <span class="o">+</span> <span class="n">r</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">dths</span><span class="p">)</span><span class="o">*</span><span class="n">X</span> <span class="o">+</span> <span class="n">r</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">dths</span><span class="p">)</span><span class="o">*</span><span class="n">Y</span>
     <span class="n">T0</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">ths</span><span class="p">)</span><span class="o">*</span><span class="n">X</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">ths</span><span class="p">)</span><span class="o">*</span><span class="n">Y</span>
     <span class="n">Pw</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">at</span><span class="o">.</span><span class="n">Float</span><span class="p">)</span>
     <span class="n">Pw</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">Coords4</span><span class="p">(</span><span class="n">P0</span><span class="p">)</span>
@@ -1647,7 +1694,7 @@
     <span class="c1"># create narcs segments</span>
     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">narcs</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
         <span class="n">angle</span> <span class="o">+=</span> <span class="n">dtheta</span>
-        <span class="n">P2</span> <span class="o">=</span> <span class="n">O</span> <span class="o">+</span> <span class="n">r</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span><span class="o">*</span><span class="n">X</span> <span class="o">+</span> <span class="n">r</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span><span class="o">*</span><span class="n">Y</span>
+        <span class="n">P2</span> <span class="o">=</span> <span class="n">C</span> <span class="o">+</span> <span class="n">r</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span><span class="o">*</span><span class="n">X</span> <span class="o">+</span> <span class="n">r</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span><span class="o">*</span><span class="n">Y</span>
         <span class="n">Pw</span><span class="p">[</span><span class="n">index</span><span class="o">+</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">Coords4</span><span class="p">(</span><span class="n">P2</span><span class="p">)</span>
         <span class="n">T2</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span><span class="o">*</span><span class="n">X</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span><span class="o">*</span><span class="n">Y</span>
         <span class="n">P1</span><span class="p">,</span> <span class="n">P1b</span> <span class="o">=</span> <span class="n">gt</span><span class="o">.</span><span class="n">intersectLineWithLine</span><span class="p">(</span><span class="n">P0</span><span class="p">,</span> <span class="n">T0</span><span class="p">,</span> <span class="n">P2</span><span class="p">,</span> <span class="n">T2</span><span class="p">)</span>
@@ -1684,6 +1731,7 @@
 <span class="sd">    Returns a Coords4 object corresponding to the input cartesian coordinates.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">return</span> <span class="n">Coords4</span><span class="p">(</span><span class="n">x</span><span class="p">)</span></div>
+
 
 <span class="n">Coords</span><span class="o">.</span><span class="n">toCoords4</span> <span class="o">=</span> <span class="n">toCoords4</span>
 
@@ -1760,44 +1808,58 @@
 <div class="viewcode-block" id="frenet"><a class="viewcode-back" href="../../ref/plugins.nurbs.html#plugins.nurbs.frenet">[docs]</a><span class="k">def</span> <span class="nf">frenet</span><span class="p">(</span><span class="n">d1</span><span class="p">,</span> <span class="n">d2</span><span class="p">,</span> <span class="n">d3</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Compute Frenet vectors, curvature and torsion.</span>
 
-<span class="sd">    Parameters:</span>
-
-<span class="sd">    - `d1`: first derivative at `npts` points of a nurbs curve</span>
-<span class="sd">    - `d2`: second derivative at `npts` points of a nurbs curve</span>
-<span class="sd">    - `d3`: (optional) third derivative at `npts` points of a nurbs curve</span>
-
-<span class="sd">    The derivatives of the nurbs curve are normally obtained from</span>
+<span class="sd">    This function computes Frenet vectors, curvature and torsion</span>
+<span class="sd">    from the provided first, second, and optional third derivatives</span>
+<span class="sd">    of curve. The derivatives can be obtained from</span>
 <span class="sd">    :func:`NurbsCurve.deriv`.</span>
+<span class="sd">    Curvature is computed as `abs| d1 x d2 | / |d1|**3`</span>
 
-<span class="sd">    Returns:</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    d1: float :term:`array_like` (npts,3)</span>
+<span class="sd">        First derivative at `npts` points of a nurbs curve</span>
+<span class="sd">    d2: float :term:`array_like` (npts,3)</span>
+<span class="sd">        Second derivative at `npts` points of a nurbs curve</span>
+<span class="sd">    d3: float :term:`array_like` (npts,3) , optional</span>
+<span class="sd">        Third derivative at `npts` points of a nurbs curve</span>
 
-<span class="sd">    - `T`: normalized tangent vector to the curve at `npts` points</span>
-<span class="sd">    - `N`: normalized normal vector to the curve at `npts` points</span>
-<span class="sd">    - `B`: normalized binormal vector to the curve at `npts` points</span>
-<span class="sd">    - `k`: curvature of the curve at `npts` points</span>
-<span class="sd">    - `t`: (only if `d3` was specified) torsion of the curve at `npts` points</span>
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    T: float array(npts,3)</span>
+<span class="sd">        Normalized tangent vector to the curve at `npts` points.</span>
+<span class="sd">    N: float array(npts,3)</span>
+<span class="sd">        Normalized normal vector to the curve at `npts` points.</span>
+<span class="sd">    B: float array(npts,3)</span>
+<span class="sd">        Normalized binormal vector to the curve at `npts` points.</span>
+<span class="sd">    k: float array(npts,3)</span>
+<span class="sd">        Curvature of the curve at `npts` points.</span>
+<span class="sd">    t: float array(npts,3), optional</span>
+<span class="sd">        Torsion of the curve at `npts` points. This value is only returned</span>
+<span class="sd">        if `d3` was provided.</span>
 
-<span class="sd">    Curvature is found from  `| d1 x d2 | / |d1|**3`</span>
-
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    NurbsCurve.frenet : the corresponding NurbsCurve method</span>
+<span class="sd">    NurbsCurve.deriv : computation of the derivatives of a NurbsCurve</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">l</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">length</span><span class="p">(</span><span class="n">d1</span><span class="p">)</span>
-    <span class="c1"># What to do when l is 0? same as with k?</span>
-    <span class="k">if</span> <span class="n">l</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;l is zero at </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">l</span><span class="o">==</span><span class="mf">0.0</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
-    <span class="n">e1</span> <span class="o">=</span> <span class="n">d1</span> <span class="o">/</span> <span class="n">l</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">ld</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">length</span><span class="p">(</span><span class="n">d1</span><span class="p">)</span>
+    <span class="c1"># What to do when ld is 0? same as with k?</span>
+    <span class="k">if</span> <span class="n">ld</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;ld is zero at {np.where(ld==0.0)[0]}&quot;</span><span class="p">)</span>
+    <span class="n">e1</span> <span class="o">=</span> <span class="n">d1</span> <span class="o">/</span> <span class="n">ld</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
     <span class="n">e2</span> <span class="o">=</span> <span class="n">d2</span> <span class="o">-</span> <span class="n">at</span><span class="o">.</span><span class="n">dotpr</span><span class="p">(</span><span class="n">d2</span><span class="p">,</span> <span class="n">e1</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="n">e1</span>
     <span class="n">k</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">length</span><span class="p">(</span><span class="n">e2</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">k</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
         <span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">k</span><span class="o">==</span><span class="mf">0.0</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;k is zero at </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">w</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;k is zero at </span><span class="si">{w}</span><span class="s2">&quot;</span><span class="p">)</span>
     <span class="c1"># where k = 0: set e2 to mean of previous and following</span>
     <span class="n">e2</span> <span class="o">/=</span> <span class="n">k</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-    <span class="c1">#e3 = normalize(ddd - dotpr(ddd,e1)*e1 - dotpr(ddd,e2)*e2)</span>
+    <span class="c1"># e3 = normalize(ddd - dotpr(ddd,e1)*e1 - dotpr(ddd,e2)*e2)</span>
     <span class="n">e3</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cross</span><span class="p">(</span><span class="n">e1</span><span class="p">,</span> <span class="n">e2</span><span class="p">)</span>
-    <span class="c1">#m = at.dotpr(np.cross(d1, d2), e3)</span>
-    <span class="c1">#print &quot;m&quot;,m</span>
+    <span class="c1"># m = at.dotpr(np.cross(d1, d2), e3)</span>
+    <span class="c1"># print &quot;m&quot;,m</span>
     <span class="n">m</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cross</span><span class="p">(</span><span class="n">d1</span><span class="p">,</span> <span class="n">d2</span><span class="p">)</span>
-    <span class="n">k</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">length</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="o">/</span> <span class="n">l</span><span class="o">**</span><span class="mi">3</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">length</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="o">/</span> <span class="n">ld</span><span class="o">**</span><span class="mi">3</span>
     <span class="k">if</span> <span class="n">d3</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">e1</span><span class="p">,</span> <span class="n">e2</span><span class="p">,</span> <span class="n">e3</span><span class="p">,</span> <span class="n">k</span>
     <span class="c1"># compute torsion</span>
@@ -1823,7 +1885,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -1831,7 +1893,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jul 03, 2019.
+      Last updated on Nov 12, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

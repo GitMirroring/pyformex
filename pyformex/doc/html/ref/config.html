@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>32. config — A general yet simple configuration class. &#8212; pyFormex 1.2.0-r1 documentation</title>
+    <title>32. config — A general yet simple configuration class. &#8212; pyFormex 1.1.99-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="collection.html" title="31. collection — Tools for handling collections of elements belonging to multiple parts."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -177,7 +177,7 @@ file. See Notes below for details.</li>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
-<li><strong>data</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.7)"><em>dict</em></a><em> or </em><em>multiline string</em><em>, </em><em>optional</em>) – Data to initialize the Config. If a dict, all keys should follow
+<li><strong>data</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.8)"><em>dict</em></a><em> or </em><em>multiline string</em><em>, </em><em>optional</em>) – Data to initialize the Config. If a dict, all keys should follow
 the rules for valid config keys formulated above.
 If a multiline string, it should be an executable Python source
 text, with the limitations and exceptions outlined in the Notes
@@ -240,7 +240,7 @@ method calls.</p>
 <span class="gp">... </span><span class="s1">    rng = list(range(_n))</span>
 <span class="gp">... </span><span class="s1">    &#39;&#39;&#39;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">C</span>
-<span class="go">Dict({&#39;aa&#39;: &#39;bb&#39;, &#39;bb&#39;: &#39;bb&#39;, &#39;cc&#39;: Dict({&#39;aa&#39;: &#39;aa&#39;, &#39;rng&#39;: [0, 1, 2]})})</span>
+<span class="go">Config({&#39;aa&#39;: &#39;bb&#39;, &#39;bb&#39;: &#39;bb&#39;, &#39;cc&#39;: Dict({&#39;aa&#39;: &#39;aa&#39;, &#39;rng&#39;: [0, 1, 2]})})</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">C</span><span class="p">[</span><span class="s1">&#39;aa&#39;</span><span class="p">]</span>
 <span class="go">&#39;bb&#39;</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">C</span><span class="p">[</span><span class="s1">&#39;cc&#39;</span><span class="p">]</span>
@@ -252,7 +252,7 @@ method calls.</p>
 <p>Create a new Config with default lookup in C</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">D</span> <span class="o">=</span> <span class="n">Config</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="n">C</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">D</span>
-<span class="go">Dict({})</span>
+<span class="go">Config({})</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">D</span><span class="p">[</span><span class="s1">&#39;aa&#39;</span><span class="p">]</span>       <span class="c1"># Get from C</span>
 <span class="go">&#39;bb&#39;</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">D</span><span class="p">[</span><span class="s1">&#39;cc&#39;</span><span class="p">]</span>       <span class="c1"># Get from C</span>
@@ -268,9 +268,9 @@ method calls.</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">D</span><span class="p">[</span><span class="s1">&#39;dd&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;hoe&#39;</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">D</span><span class="p">[</span><span class="s1">&#39;cc/aa&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;ziedewel&#39;</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">D</span>
-<span class="go">Dict({&#39;aa&#39;: &#39;wel&#39;, &#39;dd&#39;: &#39;hoe&#39;, &#39;cc&#39;: Dict({&#39;aa&#39;: &#39;ziedewel&#39;})})</span>
+<span class="go">Config({&#39;aa&#39;: &#39;wel&#39;, &#39;dd&#39;: &#39;hoe&#39;, &#39;cc&#39;: Dict({&#39;aa&#39;: &#39;ziedewel&#39;})})</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">C</span>
-<span class="go">Dict({&#39;aa&#39;: &#39;bb&#39;, &#39;bb&#39;: &#39;bb&#39;, &#39;cc&#39;: Dict({&#39;aa&#39;: &#39;aa&#39;, &#39;rng&#39;: [0, 1, 2]})})</span>
+<span class="go">Config({&#39;aa&#39;: &#39;bb&#39;, &#39;bb&#39;: &#39;bb&#39;, &#39;cc&#39;: Dict({&#39;aa&#39;: &#39;aa&#39;, &#39;rng&#39;: [0, 1, 2]})})</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">D</span><span class="p">[</span><span class="s1">&#39;cc/aa&#39;</span><span class="p">]</span>
 <span class="go">&#39;ziedewel&#39;</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">D</span><span class="p">[</span><span class="s1">&#39;cc&#39;</span><span class="p">]</span>
@@ -410,7 +410,7 @@ on a file and executed.</p>
         <li class="right" >
           <a href="collection.html" title="31. collection — Tools for handling collections of elements belonging to multiple parts."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -418,7 +418,7 @@ on a file and executed.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jul 03, 2019.
+      Last updated on Nov 12, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

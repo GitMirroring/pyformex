@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>52. plugins.curve — Definition of curves in pyFormex. &#8212; pyFormex 1.2.0-r1 documentation</title>
+    <title>58. plugins.curve — Definition of curves in pyFormex. &#8212; pyFormex 1.1.99-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -43,8 +43,8 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="53. plugins.datareader — Numerical data reader" href="plugins.datareader.html" />
-    <link rel="prev" title="51. plugins.ccxinp —" href="plugins.ccxinp.html" />
+    <link rel="next" title="59. plugins.datareader — Numerical data reader" href="plugins.datareader.html" />
+    <link rel="prev" title="57. plugins.ccxinp —" href="plugins.ccxinp.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -66,12 +66,12 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="plugins.datareader.html" title="53. plugins.datareader — Numerical data reader"
+          <a href="plugins.datareader.html" title="59. plugins.datareader — Numerical data reader"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="plugins.ccxinp.html" title="51. plugins.ccxinp —"
+          <a href="plugins.ccxinp.html" title="57. plugins.ccxinp —"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -83,19 +83,19 @@
 
   <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">52. <code class="docutils literal notranslate"><span class="pre">plugins.curve</span></code> — Definition of curves in pyFormex.</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-plugins-curve">52.1. Classes defined in module plugins.curve</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-plugins-curve">52.2. Functions defined in module plugins.curve</a></li>
+<li><a class="reference internal" href="#">58. <code class="docutils literal notranslate"><span class="pre">plugins.curve</span></code> — Definition of curves in pyFormex.</a><ul>
+<li><a class="reference internal" href="#classes-defined-in-module-plugins-curve">58.1. Classes defined in module plugins.curve</a></li>
+<li><a class="reference internal" href="#functions-defined-in-module-plugins-curve">58.2. Functions defined in module plugins.curve</a></li>
 </ul>
 </li>
 </ul>
 
   <h4>Previous topic</h4>
   <p class="topless"><a href="plugins.ccxinp.html"
-                        title="previous chapter">51. <code class="docutils literal notranslate"><span class="pre">plugins.ccxinp</span></code> —</a></p>
+                        title="previous chapter">57. <code class="docutils literal notranslate"><span class="pre">plugins.ccxinp</span></code> —</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="plugins.datareader.html"
-                        title="next chapter">53. <code class="docutils literal notranslate"><span class="pre">plugins.datareader</span></code> — Numerical data reader</a></p>
+                        title="next chapter">59. <code class="docutils literal notranslate"><span class="pre">plugins.datareader</span></code> — Numerical data reader</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -118,13 +118,13 @@
           <div class="body" role="main">
             
   <div class="section" id="module-plugins.curve">
-<span id="plugins-curve-definition-of-curves-in-pyformex"></span><span id="sec-ref-plugins-curve"></span><h1>52. <a class="reference internal" href="#module-plugins.curve" title="plugins.curve: Definition of curves in pyFormex."><code class="xref py py-mod docutils literal notranslate"><span class="pre">plugins.curve</span></code></a> — Definition of curves in pyFormex.<a class="headerlink" href="#module-plugins.curve" title="Permalink to this headline">¶</a></h1>
+<span id="plugins-curve-definition-of-curves-in-pyformex"></span><span id="sec-ref-plugins-curve"></span><h1>58. <a class="reference internal" href="#module-plugins.curve" title="plugins.curve: Definition of curves in pyFormex."><code class="xref py py-mod docutils literal notranslate"><span class="pre">plugins.curve</span></code></a> — Definition of curves in pyFormex.<a class="headerlink" href="#module-plugins.curve" title="Permalink to this headline">¶</a></h1>
 <p>This module defines classes and functions specialized for handling
 one-dimensional geometry in pyFormex. These may be straight lines, polylines,
 higher order curves and collections thereof. In general, the curves are 3D,
 but special cases may be created for handling plane curves.</p>
 <div class="section" id="classes-defined-in-module-plugins-curve">
-<h2>52.1. Classes defined in module plugins.curve<a class="headerlink" href="#classes-defined-in-module-plugins-curve" title="Permalink to this headline">¶</a></h2>
+<h2>58.1. Classes defined in module plugins.curve<a class="headerlink" href="#classes-defined-in-module-plugins-curve" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="plugins.curve.Curve">
 <em class="property">class </em><code class="descclassname">plugins.curve.</code><code class="descname">Curve</code><a class="reference internal" href="../_modules/plugins/curve.html#Curve"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Curve" title="Permalink to this definition">¶</a></dt>
@@ -317,13 +317,13 @@ required to compute curve lengths.</li>
 
 <dl class="method">
 <dt id="plugins.curve.Curve.atChordal">
-<code class="descname">atChordal</code><span class="sig-paren">(</span><em>chordal</em>, <em>at=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#Curve.atChordal"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Curve.atChordal" title="Permalink to this definition">¶</a></dt>
+<code class="descname">atChordal</code><span class="sig-paren">(</span><em>chordal</em>, <em>atl=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#Curve.atChordal"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Curve.atChordal" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return parameter values to approximate within given chordal error.</p>
 <p>Parameters:</p>
 <ul class="simple">
 <li>chordal: relative tolerance on the distance of the chord to the
 curve. The tolerance is relative to the curve’s charLength().</li>
-<li>at: list of floats: list of parameter values that need to be
+<li>atl: list of floats: list of parameter values that need to be
 included in the result. The list should contain increasing values
 in the curve’s parameter range. If not specified, a default is
 set assuring that the curve is properly approximated. If you
@@ -339,11 +339,11 @@ chord.</p>
 
 <dl class="method">
 <dt id="plugins.curve.Curve.approxAt">
-<code class="descname">approxAt</code><span class="sig-paren">(</span><em>at</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#Curve.approxAt"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Curve.approxAt" title="Permalink to this definition">¶</a></dt>
+<code class="descname">approxAt</code><span class="sig-paren">(</span><em>atl</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#Curve.approxAt"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Curve.approxAt" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create a PolyLine approximation with specified parameter values.</p>
 <p>Parameters:</p>
 <ul class="simple">
-<li><cite>at</cite>: a list of parameter values in the curve parameter range.
+<li><cite>atl</cite>: a list of parameter values in the curve parameter range.
 The Curve points at these parameter values are connected with
 straight segments to form a PolyLine approximation.</li>
 </ul>
@@ -765,7 +765,7 @@ split the curve where the direction changes with more than 90
 degrees. A value 1.0 will split the curve at all points. A value
 of -1.0 will only split where the curve direction exactly reverses.</li>
 <li><cite>angle</cite>: float: if specified, cosangle will be computed from
-cosd(angle,angle_spec)</li>
+at.cosd(angle,angle_spec)</li>
 <li><cite>angle_spec</cite>: float: units used for the angle. Thiis is the number
 of radians for 1 unit.</li>
 </ul>
@@ -1221,13 +1221,13 @@ fonts. The contours are in that case usually 2D.</p>
 
 <dl class="method">
 <dt id="plugins.curve.Contour.atChordal">
-<code class="descname">atChordal</code><span class="sig-paren">(</span><em>chordal=0.01</em>, <em>at=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#Contour.atChordal"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Contour.atChordal" title="Permalink to this definition">¶</a></dt>
+<code class="descname">atChordal</code><span class="sig-paren">(</span><em>chordal=0.01</em>, <em>atl=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#Contour.atChordal"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Contour.atChordal" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return parameter values to approximate within given chordal error.</p>
 <p>Parameters:</p>
 <ul class="simple">
 <li>chordal: relative tolerance on the distance of the chord to the
 curve. The tolerance is relative to the curve’s charLength().</li>
-<li>at: list of floats: list of parameter values that need to be
+<li>atl: list of floats: list of parameter values that need to be
 included in the result. The list should contain increasing values
 in the curve’s parameter range. If not specified, a default is
 set assuring that the curve is properly approximated. If you
@@ -1340,15 +1340,9 @@ is less or equal than <cite>chordal</cite> times the radius of the arc.</p>
 
 </dd></dl>
 
-<dl class="class">
-<dt id="plugins.curve.Spiral">
-<em class="property">class </em><code class="descclassname">plugins.curve.</code><code class="descname">Spiral</code><span class="sig-paren">(</span><em>turns=2.0</em>, <em>nparts=100</em>, <em>rfunc=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#Spiral"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.Spiral" title="Permalink to this definition">¶</a></dt>
-<dd><p>A class representing a spiral curve.</p>
-</dd></dl>
-
 </div>
 <div class="section" id="functions-defined-in-module-plugins-curve">
-<h2>52.2. Functions defined in module plugins.curve<a class="headerlink" href="#functions-defined-in-module-plugins-curve" title="Permalink to this headline">¶</a></h2>
+<h2>58.2. Functions defined in module plugins.curve<a class="headerlink" href="#functions-defined-in-module-plugins-curve" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="plugins.curve.circle">
 <code class="descclassname">plugins.curve.</code><code class="descname">circle</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/curve.html#circle"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.curve.circle" title="Permalink to this definition">¶</a></dt>
@@ -1475,12 +1469,12 @@ and the user should normally not specify enddir.</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="plugins.datareader.html" title="53. plugins.datareader — Numerical data reader"
+          <a href="plugins.datareader.html" title="59. plugins.datareader — Numerical data reader"
              >next</a> |</li>
         <li class="right" >
-          <a href="plugins.ccxinp.html" title="51. plugins.ccxinp —"
+          <a href="plugins.ccxinp.html" title="57. plugins.ccxinp —"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1488,7 +1482,7 @@ and the user should normally not specify enddir.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jul 03, 2019.
+      Last updated on Nov 12, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>field &#8212; pyFormex 1.2.0-r1 documentation</title>
+    <title>field &#8212; pyFormex 1.1.99-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -133,6 +133,8 @@
 <span class="sd">This module defines the Field class, which can be used to describe</span>
 <span class="sd">scalar and vectorial field data over a geometrical domain.</span>
 <span class="sd">&quot;&quot;&quot;</span>
+
+<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
 <span class="kn">import</span> <span class="nn">pyformex.arraytools</span> <span class="k">as</span> <span class="nn">at</span>
@@ -234,7 +236,7 @@
 <span class="sd">    Field &#39;field-2&#39;, type &#39;elemc&#39;, shape (2,), nnodes=6, nelems=2, nplex=4</span>
 <span class="sd">    [ 0.5 1.5]</span>
 <span class="sd">    &gt;&gt;&gt; d1 = M.coords.distanceFromPlane([0.,0.,0.],[0.,1.,0.])</span>
-<span class="sd">    &gt;&gt;&gt; f4 = Field(M,&#39;node&#39;,at.column_stack([d,d1]))</span>
+<span class="sd">    &gt;&gt;&gt; f4 = Field(M,&#39;node&#39;,np.column_stack([d,d1]))</span>
 <span class="sd">    &gt;&gt;&gt; print(f4)</span>
 <span class="sd">    Field &#39;field-3&#39;, type &#39;node&#39;, shape (6, 2), nnodes=6, nelems=2, nplex=4</span>
 <span class="sd">    [[ 0. 0.]</span>
@@ -404,9 +406,13 @@
         <span class="k">return</span> <span class="n">Field</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">geometry</span><span class="p">,</span> <span class="n">totype</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">toname</span><span class="p">)</span></div>
 
     <span class="k">def</span> <span class="nf">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="n">s</span> <span class="o">=</span> <span class="s2">&quot;Field &#39;</span><span class="si">%s</span><span class="s2">&#39;, type &#39;</span><span class="si">%s</span><span class="s2">&#39;, shape </span><span class="si">%s</span><span class="s2">, nnodes=</span><span class="si">%s</span><span class="s2">, nelems=</span><span class="si">%s</span><span class="s2">, nplex=</span><span class="si">%s</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">%</span> \
-            <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">fldname</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">fldtype</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">nnodes</span><span class="p">(),</span>
-              <span class="bp">self</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">nelems</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">nplex</span><span class="p">(),)</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span>
+            <span class="n">f</span><span class="s2">&quot;Field &#39;</span><span class="si">{self.fldname}</span><span class="s2">&#39;&quot;</span><span class="p">,</span>
+            <span class="n">f</span><span class="s2">&quot;type &#39;</span><span class="si">{self.fldtype}</span><span class="s2">&#39;&quot;</span><span class="p">,</span>
+            <span class="n">f</span><span class="s2">&quot;shape </span><span class="si">{self.data.shape}</span><span class="s2">&quot;</span><span class="p">,</span>
+            <span class="n">f</span><span class="s2">&quot;nnodes={self.geometry.nnodes()}&quot;</span><span class="p">,</span>
+            <span class="n">f</span><span class="s2">&quot;nelems={self.geometry.nelems()}&quot;</span><span class="p">,</span>
+            <span class="n">f</span><span class="s2">&quot;nplex={self.geometry.nplex()}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">])</span>
         <span class="k">return</span> <span class="n">s</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">)</span></div>
 
 
@@ -428,7 +434,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -436,7 +442,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jul 03, 2019.
+      Last updated on Nov 12, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

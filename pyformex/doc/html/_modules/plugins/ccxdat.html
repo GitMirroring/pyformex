@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>plugins.ccxdat &#8212; pyFormex 1.2.0-r1 documentation</title>
+    <title>plugins.ccxdat &#8212; pyFormex 1.1.99-r1 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -123,11 +123,19 @@
 <span class="sd">Interface with Calculix FE result files (.dat).</span>
 
 <span class="sd">&quot;&quot;&quot;</span>
+<span class="kn">import</span> <span class="nn">re</span>
 
+<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+
+<span class="kn">import</span> <span class="nn">pyformex.arraytools</span> <span class="k">as</span> <span class="nn">at</span>
 
 <span class="kn">from</span> <span class="nn">pyformex.plugins.fe_post</span> <span class="k">import</span> <span class="n">FeResult</span>
-<span class="kn">from</span> <span class="nn">pyformex.arraytools</span> <span class="k">import</span> <span class="o">*</span>
 <span class="kn">from</span> <span class="nn">pyformex.mesh</span> <span class="k">import</span> <span class="n">Mesh</span>
+
+
+<span class="n">re_float</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;[-+]?(\d+(\.\d*)?|\.\d+)([eE][-+]?\d+)?&quot;</span><span class="p">)</span>
+<span class="n">re_header</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span>
+    <span class="sa">r</span><span class="s2">&quot; *(?P&lt;name&gt;[^ ]+) *\(.*\) +for set (?P&lt;set&gt;[^ ]+) *and time *(?P&lt;time&gt;[^ ]+)&quot;</span><span class="p">)</span>
 
 
 <span class="c1">######################### functions #############################</span>
@@ -137,12 +145,11 @@
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">line</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Expected a blank line&quot;</span><span class="p">)</span>
 
-<span class="c1">#</span>
-<span class="c1"># REMARK: this could be speed up as done in tetgen.py</span>
-<span class="c1">#</span>
+
+<span class="c1"># TODO: this could be speed up as done in tetgen.py</span>
 <div class="viewcode-block" id="readDispl"><a class="viewcode-back" href="../../ref/plugins.ccxdat.html#plugins.ccxdat.readDispl">[docs]</a><span class="k">def</span> <span class="nf">readDispl</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="n">nnodes</span><span class="p">,</span> <span class="n">nres</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Read displacements from a Calculix .dat file&quot;&quot;&quot;</span>
-    <span class="n">values</span> <span class="o">=</span> <span class="n">zeros</span><span class="p">((</span><span class="n">nnodes</span><span class="p">,</span> <span class="n">nres</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">Float</span><span class="p">)</span>
+    <span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">nnodes</span><span class="p">,</span> <span class="n">nres</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">at</span><span class="o">.</span><span class="n">Float</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">fil</span><span class="p">:</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">break</span>
@@ -155,7 +162,7 @@
 
 <div class="viewcode-block" id="readStress"><a class="viewcode-back" href="../../ref/plugins.ccxdat.html#plugins.ccxdat.readStress">[docs]</a><span class="k">def</span> <span class="nf">readStress</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="n">nelems</span><span class="p">,</span> <span class="n">ngp</span><span class="p">,</span> <span class="n">nres</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Read stresses from a Calculix .dat file&quot;&quot;&quot;</span>
-    <span class="n">values</span> <span class="o">=</span> <span class="n">zeros</span><span class="p">((</span><span class="n">nelems</span><span class="p">,</span> <span class="n">ngp</span><span class="p">,</span> <span class="n">nres</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">Float</span><span class="p">)</span>
+    <span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">nelems</span><span class="p">,</span> <span class="n">ngp</span><span class="p">,</span> <span class="n">nres</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">at</span><span class="o">.</span><span class="n">Float</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">fil</span><span class="p">:</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">break</span>
@@ -165,10 +172,6 @@
         <span class="n">values</span><span class="p">[</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">j</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">x</span>
     <span class="k">return</span> <span class="n">values</span></div>
 
-
-<span class="kn">import</span> <span class="nn">re</span>
-<span class="n">re_float</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="s2">&quot;[-+]?(\d+(\.\d*)?|\.\d+)([eE][-+]?\d+)?&quot;</span><span class="p">)</span>
-<span class="n">re_header</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="s2">&quot; *(?P&lt;name&gt;[^ ]+) *\(.*\) +for set (?P&lt;set&gt;[^ ]+) *and time *(?P&lt;time&gt;[^ ]+)&quot;</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="readResults"><a class="viewcode-back" href="../../ref/plugins.ccxdat.html#plugins.ccxdat.readResults">[docs]</a><span class="k">def</span> <span class="nf">readResults</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">DB</span><span class="p">,</span> <span class="n">nnodes</span><span class="p">,</span> <span class="n">nelems</span><span class="p">,</span> <span class="n">ngp</span><span class="p">):</span>
@@ -206,7 +209,7 @@
     <span class="n">DB</span> <span class="o">=</span> <span class="n">FeResult</span><span class="p">()</span>
     <span class="n">DB</span><span class="o">.</span><span class="n">nodes</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">coords</span>
     <span class="n">DB</span><span class="o">.</span><span class="n">nnodes</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-    <span class="n">DB</span><span class="o">.</span><span class="n">nodid</span> <span class="o">=</span> <span class="n">arange</span><span class="p">(</span><span class="n">DB</span><span class="o">.</span><span class="n">nnodes</span><span class="p">)</span>
+    <span class="n">DB</span><span class="o">.</span><span class="n">nodid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">DB</span><span class="o">.</span><span class="n">nnodes</span><span class="p">)</span>
     <span class="n">DB</span><span class="o">.</span><span class="n">elems</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">enumerate</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">elems</span><span class="p">))</span>
     <span class="n">DB</span><span class="o">.</span><span class="n">nelems</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">celems</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
     <span class="n">DB</span><span class="o">.</span><span class="n">Finalize</span><span class="p">()</span>
@@ -236,7 +239,7 @@
             <span class="n">stress</span> <span class="o">=</span> <span class="n">computeAveragedNodalStresses</span><span class="p">(</span><span class="n">mesh</span><span class="p">,</span> <span class="n">stress</span><span class="p">,</span> <span class="n">gprule</span><span class="p">)</span>
             <span class="n">DB</span><span class="o">.</span><span class="n">datasize</span><span class="p">[</span><span class="s1">&#39;S&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s1">&#39;stres&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
             <span class="n">DB</span><span class="o">.</span><span class="n">R</span><span class="p">[</span><span class="s1">&#39;S&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">stress</span>
-        <span class="k">except</span><span class="p">:</span>
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
             <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Error importing stresses&quot;</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">DB</span></div>
 
@@ -252,7 +255,7 @@
 
     <span class="n">gprule</span> <span class="o">=</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>  <span class="c1"># integration rule: minimum (1,1),  maximum (5,5)</span>
     <span class="n">Q</span> <span class="o">=</span> <span class="n">calpy_itf</span><span class="o">.</span><span class="n">QuadInterpolator</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">nelems</span><span class="p">(),</span> <span class="n">M</span><span class="o">.</span><span class="n">nplex</span><span class="p">(),</span> <span class="n">gprule</span><span class="p">)</span>
-    <span class="n">ngp</span> <span class="o">=</span> <span class="n">prod</span><span class="p">(</span><span class="n">gprule</span><span class="p">)</span>  <span class="c1"># number of datapoints per element</span>
+    <span class="n">ngp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">prod</span><span class="p">(</span><span class="n">gprule</span><span class="p">)</span>  <span class="c1"># number of datapoints per element</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Number of data points per element: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">ngp</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Original element data: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="nb">str</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span>
     <span class="c1"># compute the data at the nodes, per element</span>
@@ -283,7 +286,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -291,7 +294,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jul 03, 2019.
+      Last updated on Nov 12, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>27. trisurface — Operations on triangulated surfaces. &#8212; pyFormex 1.2.0-r1 documentation</title>
+    <title>27. trisurface — Operations on triangulated surfaces. &#8212; pyFormex 1.1.99-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="software.html" title="26. software — Detecting and checking installed software"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -461,17 +461,20 @@ elem_edges and edges attributes.</p>
 <dl class="method">
 <dt id="trisurface.TriSurface.edgeAngles">
 <code class="descname">edgeAngles</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.edgeAngles"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.edgeAngles" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the angles over all edges (in degrees). It is the angle (0 to 180) between 2 face normals.</p>
+<dd><p>Return the angles over all edges (in degrees).</p>
+<p>It is the angle (0 to 180) between 2 face normals.</p>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.edgeSignedAngles">
 <code class="descname">edgeSignedAngles</code><span class="sig-paren">(</span><em>return_mask=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.edgeSignedAngles"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.edgeSignedAngles" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the signed angles over all edges (in degrees). It is the angle (-180 to 180) between 2 face normals.</p>
-<p>Positive/negative angles are associated to convexity/concavity at that edge.
+<dd><p>Return the signed angles over all edges (in degrees).</p>
+<p>It is the angle (-180 to 180) between 2 face normals.</p>
+<p>Positive/negative angles are associated to convexity/concavity
+at that edge.
 The border edges attached to one triangle have angle 0.
-NB: The sign of the angle is relevant if the surface has fixed normals. Should
-this check be done?</p>
+NB: The sign of the angle is relevant if the surface has fixed normals.
+Should this check be done?</p>
 </dd></dl>
 
 <dl class="method">
@@ -622,7 +625,7 @@ The non feature edges then represent edges on a rather smooth surface.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>angle</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – The minimum value of the angle (in degrees) between the normals on
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>angle</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – The minimum value of the angle (in degrees) between the normals on
 two adjacent triangles in order for the edge to be considered a
 feature edge.</td>
 </tr>
@@ -657,10 +660,10 @@ angle.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>angle</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – The minimum value of the angle (in degrees) between the normals on
+<li><strong>angle</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – The minimum value of the angle (in degrees) between the normals on
 two adjacent triangles in order for the edge to be considered a
 sharp edge.</li>
-<li><strong>sort</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – <p>Defines how the resulting parts are sorted (by assigning them
+<li><strong>sort</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – <p>Defines how the resulting parts are sorted (by assigning them
 increasing part numbers). The following sort criteria are currently
 defined (any other value will return the parts unsorted):</p>
 <ul>
@@ -876,10 +879,10 @@ closed: this can be checked with <a class="reference internal" href="#trisurface
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>matched</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, self intersecting triangles are returned as element
+<li><strong>matched</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, self intersecting triangles are returned as element
 indices of self. This is the default. If False, the self
 intersecting triangles are returned as a separate TriSurface.</li>
-<li><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, prints the statistics reported by the gtscheck
+<li><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, prints the statistics reported by the gtscheck
 command.</li>
 </ul>
 </td>
@@ -933,21 +936,21 @@ Use the <a class="reference internal" href="#trisurface.TriSurface.check" title=
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
-<li><strong>min_edges</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Stop the coarsening process if the number of edges was to fall
+<li><strong>min_edges</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Stop the coarsening process if the number of edges was to fall
 below it.</li>
-<li><strong>max_cost</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Stop the coarsening process if the cost of collapsing an edge is
+<li><strong>max_cost</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Stop the coarsening process if the cost of collapsing an edge is
 larger than the specified value.</li>
-<li><strong>mid_vertex</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – Use midvertex as replacement vertex instead of the default, which
+<li><strong>mid_vertex</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – Use midvertex as replacement vertex instead of the default, which
 is a volume optimized point.</li>
-<li><strong>length_cost</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – Use length^2 as cost function instead of the default optimized
+<li><strong>length_cost</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – Use length^2 as cost function instead of the default optimized
 point cost.</li>
-<li><strong>max_fold</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Maximum fold angle in degrees.</li>
-<li><strong>volume_weight</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Weight used for volume optimization.</li>
-<li><strong>boundary_weight</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Weight used for boundary optimization.</li>
-<li><strong>shape_weight</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Weight used for shape optimization.</li>
-<li><strong>progressive</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, write progressive surface file.</li>
-<li><strong>log</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If Trye, log the evolution of the cost.</li>
-<li><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, print statistics about the surface.</li>
+<li><strong>max_fold</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Maximum fold angle in degrees.</li>
+<li><strong>volume_weight</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Weight used for volume optimization.</li>
+<li><strong>boundary_weight</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Weight used for boundary optimization.</li>
+<li><strong>shape_weight</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Weight used for shape optimization.</li>
+<li><strong>progressive</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, write progressive surface file.</li>
+<li><strong>log</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If Trye, log the evolution of the cost.</li>
+<li><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, print statistics about the surface.</li>
 </ul>
 </td>
 </tr>
@@ -970,10 +973,10 @@ Use the <a class="reference internal" href="#trisurface.TriSurface.check" title=
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
-<li><strong>max_edges</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Stop the refining process if the number of edges exceeds this value.</li>
-<li><strong>min_cost</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Stop the refining process if the cost of refining an edge is smaller.</li>
-<li><strong>log</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, log the evolution of the cost.</li>
-<li><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, print statistics about the surface.</li>
+<li><strong>max_edges</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Stop the refining process if the number of edges exceeds this value.</li>
+<li><strong>min_cost</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Stop the refining process if the cost of refining an edge is smaller.</li>
+<li><strong>log</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, log the evolution of the cost.</li>
+<li><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, print statistics about the surface.</li>
 </ul>
 </td>
 </tr>
@@ -994,9 +997,9 @@ Use the <a class="reference internal" href="#trisurface.TriSurface.check" title=
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
-<li><strong>lambda_value</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Laplacian filter parameter.</li>
-<li><strong>iterations</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Number of iterations.</li>
-<li><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, print statistics about the surface.</li>
+<li><strong>lambda_value</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Laplacian filter parameter.</li>
+<li><strong>iterations</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Number of iterations.</li>
+<li><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, print statistics about the surface.</li>
 </ul>
 </td>
 </tr>
@@ -1005,6 +1008,66 @@ Use the <a class="reference internal" href="#trisurface.TriSurface.check" title=
 <div class="admonition seealso">
 <p class="first admonition-title">See also</p>
 <p class="last"><a class="reference internal" href="#trisurface.TriSurface.smoothLowPass" title="trisurface.TriSurface.smoothLowPass"><code class="xref py py-meth docutils literal notranslate"><span class="pre">smoothLowPass()</span></code></a>, <a class="reference internal" href="#trisurface.TriSurface.smoothLaplaceHC" title="trisurface.TriSurface.smoothLaplaceHC"><code class="xref py py-meth docutils literal notranslate"><span class="pre">smoothLaplaceHC()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="trisurface.TriSurface.gts_set">
+<code class="descname">gts_set</code><span class="sig-paren">(</span><em>surf, op, prop=[1, 1, 2, 2], check=False, verbose=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.gts_set"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.gts_set" title="Permalink to this definition">¶</a></dt>
+<dd><p>Perform a boolean operation with another surface.</p>
+<p>Boolean operations between surfaces are a basic operation in
+free surface modeling. Both surfaces should be closed orientable
+non-intersecting manifolds. Use the <a class="reference internal" href="#trisurface.TriSurface.check" title="trisurface.TriSurface.check"><code class="xref py py-meth docutils literal notranslate"><span class="pre">check()</span></code></a> method to find out.</p>
+<p>Following is a list of defined operations, where surface 1 relates to
+<cite>self</cite> and surface 2 to the <cite>surf</cite> argument. For simplicity, the
+operations are identified by a short string.</p>
+<p>Basic operations:</p>
+<p>‘i’ : the part of surface 1 inside surface 2
+‘o’ : the part of surface 1 outside surface 2
+‘2i’ : the part of surface 2 inside surface 1
+‘2o’ : the part od surface 2 outside surface 1</p>
+<p>These surface are manifolds, but may be closed or not.
+From these basic parts, the following set operation can be constructed.
+These are mathematical set operation on the volumes in side the
+surfaces, and result in closed surfaces:</p>
+<p>‘+’ : the union of surfaces 1 and 2
+‘*’ : the intersection of surfaces 1 and 2
+‘-‘ : the difference of surface 1 minus surface 2
+‘2-‘ :  the difference of surface 2 minus surface 1
+‘^’ : the symmetric difference of the surfaces (equal to ‘-‘ + ‘2-‘)</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>surf</strong> (<a class="reference internal" href="#trisurface.TriSurface" title="trisurface.TriSurface"><em>TriSurface</em></a>) – Another TriSurface that is a closed manifold surface.</li>
+<li><strong>op</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a><em> or </em><em>list of str</em>) – The operation(s) to perform: one of the operations specified
+above, or a list of such operations. A special value ‘a’ will
+return the full list of 9 surfaces in the above order.</li>
+<li><strong>prop</strong> (<em>list of int</em>) – A list of 4 integer values that will be set as props on the
+four base surfaces, to facilitate identification of the parts
+of the result(s). The default value will give prop values 1 or
+2 depending on the original surface the parts belonged to.
+Specifying None or an empty list will return surfaces without
+props.</li>
+<li><strong>check</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, a check is done that the surfaces are not self-intersecting;
+if one of them is, the set of self-intersecting faces is written
+(as a GtsSurface) on standard output</li>
+<li><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, print statistics about the surface.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><a class="reference internal" href="#trisurface.TriSurface" title="trisurface.TriSurface"><code class="xref py py-class docutils literal notranslate"><span class="pre">TriSurface</span></code></a> or list thereof – A single manifold surface, or a list of such surfaces, corresponding
+to the specified oppetaion(s). The base operation may not be closed.
+The set operations always are closed.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">This method uses the external command ‘gtsset’ and will not run if
+it is not installed (available from pyformex/extras).</p>
 </div>
 </dd></dl>
 
@@ -1026,10 +1089,10 @@ union(‘+’), difference(‘-‘) or intersection(‘*’).</p>
 <li><strong>surf</strong> (<a class="reference internal" href="#trisurface.TriSurface" title="trisurface.TriSurface"><em>TriSurface</em></a>) – Another TriSurface that is a closed manifold surface.</li>
 <li><strong>op</strong> (<em>'+'</em><em>, </em><em>'-'</em><em> or </em><em>'*'</em>) – The boolean operation to perform: union(‘+’), difference(‘-‘)
 or intersection(‘*’).</li>
-<li><strong>check</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, a check is done that the surfaces are not self-intersecting;
+<li><strong>check</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, a check is done that the surfaces are not self-intersecting;
 if one of them is, the set of self-intersecting faces is written
 (as a GtsSurface) on standard output</li>
-<li><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, print statistics about the surface.</li>
+<li><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, print statistics about the surface.</li>
 </ul>
 </td>
 </tr>
@@ -1060,10 +1123,10 @@ Use the <a class="reference internal" href="#trisurface.TriSurface.check" title=
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>surf</strong> (<a class="reference internal" href="#trisurface.TriSurface" title="trisurface.TriSurface"><em>TriSurface</em></a>) – A closed manifold surface.</li>
-<li><strong>check</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, a check is made that the surfaces are not self-intersecting;
+<li><strong>check</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, a check is made that the surfaces are not self-intersecting;
 if one of them is, the set of self-intersecting faces is written
 (as a GtsSurface) on standard output</li>
-<li><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, statistics about the surface are printed on stdout.</li>
+<li><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, statistics about the surface are printed on stdout.</li>
 </ul>
 </td>
 </tr>
@@ -1085,14 +1148,14 @@ intersection curve(s).</p>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>pts</strong> (<em>:term_`coords_like`</em>) – The points to check agains the surface.</li>
-<li><strong>method`</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – <p>Method to be used for the detection. Depending on
+<li><strong>method`</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – <p>Method to be used for the detection. Depending on
 the software you have installed the following are possible:</p>
 <ul>
 <li>’gts’: provided by pyformex-extra (default)</li>
 <li>’vtk’: provided by python-vtk (slower)</li>
 </ul>
 </li>
-<li><strong>tol</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Tolerance on equality of floating point values.</li>
+<li><strong>tol</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Tolerance on equality of floating point values.</li>
 </ul>
 </td>
 </tr>
@@ -1122,16 +1185,16 @@ parameters and return value.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> or </em><em>(</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em>)</em>) – Resolution, i.e. number of voxel cells to use along the three axes.
+<li><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> or </em><em>(</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>)</em>) – Resolution, i.e. number of voxel cells to use along the three axes.
 If a single int is specified, the number of cells will be adapted
 according to the surface’s <code class="xref py py-meth docutils literal notranslate"><span class="pre">sizes()</span></code> (as the voxel cells are
 always cubes). The specified number of voxels will be used along the
 largest direction.</li>
-<li><strong>bbox</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a><em> or </em><em>(</em><em>point</em><em>,</em><em>point</em><em>)</em>) – Defines the bounding box of the volume that needs to be voxelized.
+<li><strong>bbox</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em> or </em><em>(</em><em>point</em><em>,</em><em>point</em><em>)</em>) – Defines the bounding box of the volume that needs to be voxelized.
 A float specifies a relative amount to add to the surface’s bounding
 box. Note that this defines the bounding box of the centers of the
 voxels.</li>
-<li><strong>return_formex</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, also returns a Formex with the centers of the voxels.</li>
+<li><strong>return_formex</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, also returns a Formex with the centers of the voxels.</li>
 </ul>
 </td>
 </tr>
@@ -1165,12 +1228,12 @@ manifold.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>quality</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – The quality of the output tetrahedral mesh. The value is a
+<li><strong>quality</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – The quality of the output tetrahedral mesh. The value is a
 constraint on the circumradius-to-shortest-edge ratio. The
 default (2.0) already provides a high quality mesh. Providing
 a larger value will reduce quality but increase speed. With
 quality=None, no quality constraint will be imposed.</li>
-<li><strong>volume</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a><em>, </em><em>optional</em>) – If provided, applies a maximum tetrahedron volume constraint.</li>
+<li><strong>volume</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em>, </em><em>optional</em>) – If provided, applies a maximum tetrahedron volume constraint.</li>
 <li><strong>filename</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – Specifies where the intermediate files will be stored.
 The default will use a temporary directory which will be destroyed
 after return. If the path of an existing directory is provided,
@@ -1185,7 +1248,7 @@ file name as base. Existing files will be silently overwritten.</li>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>Mesh</em> – A tetrahedral Mesh (eltype=’tet4’) filling the input surface,
 provided the <a class="reference internal" href="plugins.tetgen.html#plugins.tetgen.tetMesh" title="plugins.tetgen.tetMesh"><code class="xref py py-func docutils literal notranslate"><span class="pre">tetMesh()</span></code></a> function finished
-succesfully.</p>
+successfully.</p>
 </td>
 </tr>
 </tbody>
@@ -1195,6 +1258,17 @@ succesfully.</p>
 <dl class="method">
 <dt id="trisurface.TriSurface.webgl">
 <code class="descname">webgl</code><span class="sig-paren">(</span><em>name</em>, <em>caption=None</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.webgl" title="Permalink to this definition">¶</a></dt>
+<dd><p>Create a WebGL model of a surface</p>
+<ul class="simple">
+<li><cite>S</cite>: TriSurface</li>
+<li><cite>name</cite>: basename of the output files</li>
+<li><cite>caption</cite>: text to use as caption</li>
+</ul>
+</dd></dl>
+
+<dl class="method">
+<dt id="trisurface.TriSurface.surface2webgl">
+<code class="descname">surface2webgl</code><span class="sig-paren">(</span><em>name</em>, <em>caption=None</em><span class="sig-paren">)</span><a class="headerlink" href="#trisurface.TriSurface.surface2webgl" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create a WebGL model of a surface</p>
 <ul class="simple">
 <li><cite>S</cite>: TriSurface</li>
@@ -1242,59 +1316,6 @@ This is: [adj0, adj1, …, adjj, … , adjn] with n=nsteps.</p>
 </dd></dl>
 
 <dl class="function">
-<dt id="trisurface.stlConvert">
-<code class="descclassname">trisurface.</code><code class="descname">stlConvert</code><span class="sig-paren">(</span><em>stlname</em>, <em>outname=None</em>, <em>binary=False</em>, <em>options='-d'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#stlConvert"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.stlConvert" title="Permalink to this definition">¶</a></dt>
-<dd><p>Convert an .stl file to .off or .gts or binary .stl format.</p>
-<table class="docutils field-list" frame="void" rules="none">
-<col class="field-name" />
-<col class="field-body" />
-<tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>stlname</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – Name of an existing .stl file (either ascii or binary).</li>
-<li><strong>outname</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a><em> or </em><a class="reference internal" href="path.html#path.Path" title="path.Path"><em>Path</em></a>) – Name or suffix of the output file. The suffix defines the format
-and should be one of ‘.off’, ‘.gts’, ‘.stl’, ‘.stla’, or .stlb’.
-If a suffix only is given (other than ‘.stl’), then the outname
-will be constructed by changing the suffix of the input <code class="docutils literal notranslate"><span class="pre">stlname</span></code>.
-If not specified, the suffix of the configuration variable
-‘surface/stlread’ is used.</li>
-<li><strong>binary</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – Only used if the extension of <code class="docutils literal notranslate"><span class="pre">outname</span></code> is ‘.stl’. Defines whether
-the output format is a binary or ascii STL format.</li>
-<li><strong>options</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – </li>
-</ul>
-</td>
-</tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><ul class="simple">
-<li><strong>outname</strong> (<em>Path</em>) – The name of the output file.</li>
-<li><strong>status</strong> (<em>int</em>) – The exit status (0 if succesfull) of the conversion program.</li>
-<li><strong>stdout</strong> (<em>str</em>) – The output of running the conversion program or a
-‘file is already up to date’ message.</li>
-</ul>
-</p>
-</td>
-</tr>
-</tbody>
-</table>
-<p class="rubric">Notes</p>
-<p>If the outname file exists and its mtime is more recent than the stlname,
-the outname file is considered up to date and the conversion program will
-not be run.</p>
-<p>The conversion program will be choosen depending on the extension.
-This uses the external commands ‘admesh’ or ‘stl2gts’.</p>
-</dd></dl>
-
-<dl class="function">
-<dt id="trisurface.read_stl">
-<code class="descclassname">trisurface.</code><code class="descname">read_stl</code><span class="sig-paren">(</span><em>fn</em>, <em>intermediate=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#read_stl"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.read_stl" title="Permalink to this definition">¶</a></dt>
-<dd><p>Read a surface from .stl file.</p>
-<p>This is done by first coverting the .stl to .gts or .off format.
-The name of the intermediate file may be specified. If not, it will be
-generated by changing the extension of fn to ‘.gts’ or ‘.off’ depending
-on the setting of the ‘surface/stlread’ config setting.</p>
-<p>Return a coords,edges,faces or a coords,elems tuple, depending on the
-intermediate format.</p>
-</dd></dl>
-
-<dl class="function">
 <dt id="trisurface.curvature">
 <code class="descclassname">trisurface.</code><code class="descname">curvature</code><span class="sig-paren">(</span><em>coords</em>, <em>elems</em>, <em>edges</em>, <em>neighbours=1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#curvature"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.curvature" title="Permalink to this definition">¶</a></dt>
 <dd><p>Calculate curvature parameters at the nodes.</p>
@@ -1326,7 +1347,7 @@ in the specified order form a closed polyline,</li>
 border line.</li>
 </ul>
 </li>
-<li><strong>method</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – <p>Specifies the algorithm to be used to fill the polygon. Currently
+<li><strong>method</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – <p>Specifies the algorithm to be used to fill the polygon. Currently
 available are:</p>
 <ul>
 <li>’radial’: this method adds a central point and connects all border
@@ -1385,7 +1406,7 @@ can use the same point coordinate array as the input object.</p>
         <li class="right" >
           <a href="software.html" title="26. software — Detecting and checking installed software"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1393,7 +1414,7 @@ can use the same point coordinate array as the input object.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jul 03, 2019.
+      Last updated on Nov 12, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

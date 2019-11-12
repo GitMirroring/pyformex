@@ -1403,6 +1403,7 @@ def fmtSurface(prop):
     <BLANKLINE>
 
     Use different identifiers for the different elements in the surface
+
     >>> p = PDB.Prop(name='mysurf', set=[0,1,2,6], surftype='element',
     ... label=['S1','S2','S1','S3'])
     >>> print(fmtSurface(p))
@@ -1550,7 +1551,8 @@ def fmtContact(prop):
       orientation of the tangential slip directions for the slave, resp.
       master surface. They are strings with the name of defined orientations.
 
-    Examples:
+    Examples
+    --------
     >>> PDB = PropertyDB()
     >>> p1 = PDB.Prop(contact='pair',include=('s1','m1'),interaction='i1')
     >>> print(fmtContact(p1))
@@ -1736,7 +1738,7 @@ def fmtConstraint(prop):
 def fmtInitialConditions(prop):
     """Format initial conditions
 
-   The following keys in the property record are required:
+    The following keys in the property record are required:
 
     - type
     - nodes

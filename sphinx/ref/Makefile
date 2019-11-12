@@ -39,9 +39,9 @@ COREMODULES= adjacency apps arraytools attributes \
   script simple software timer track trisurface utils varray
 # sendmail currently fails
 GUIMODULES= $(addprefix gui., \
-  appMenu colorscale draw \
-  image imageViewer menu \
-  toolbar viewport widgets \
+  appMenu colorscale draw drawlock guifunc guimain \
+  image imageViewer menu pyconsole signals\
+  toolbar viewport views widgets \
   )
 # DO NOT ADD matrix HERE
 OPENGLMODULES= $(addprefix opengl., \

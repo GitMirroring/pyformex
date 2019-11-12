@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>60. plugins.imagearray — Convert bitmap images into numpy arrays. &#8212; pyFormex 1.2.0-r1 documentation</title>
+    <title>65. plugins.imagearray — Convert bitmap images into numpy arrays. &#8212; pyFormex 1.1.99-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -43,8 +43,8 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="61. plugins.isopar — Isoparametric transformations" href="plugins.isopar.html" />
-    <link rel="prev" title="59. plugins.flavia —" href="plugins.flavia.html" />
+    <link rel="next" title="66. plugins.isopar — Isoparametric transformations" href="plugins.isopar.html" />
+    <link rel="prev" title="64. plugins.flavia —" href="plugins.flavia.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -66,12 +66,12 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="plugins.isopar.html" title="61. plugins.isopar — Isoparametric transformations"
+          <a href="plugins.isopar.html" title="66. plugins.isopar — Isoparametric transformations"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="plugins.flavia.html" title="59. plugins.flavia —"
+          <a href="plugins.flavia.html" title="64. plugins.flavia —"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -83,19 +83,18 @@
 
   <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">60. <code class="docutils literal notranslate"><span class="pre">plugins.imagearray</span></code> — Convert bitmap images into numpy arrays.</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-plugins-imagearray">60.1. Classes defined in module plugins.imagearray</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-plugins-imagearray">60.2. Functions defined in module plugins.imagearray</a></li>
+<li><a class="reference internal" href="#">65. <code class="docutils literal notranslate"><span class="pre">plugins.imagearray</span></code> — Convert bitmap images into numpy arrays.</a><ul>
+<li><a class="reference internal" href="#functions-defined-in-module-plugins-imagearray">65.1. Functions defined in module plugins.imagearray</a></li>
 </ul>
 </li>
 </ul>
 
   <h4>Previous topic</h4>
   <p class="topless"><a href="plugins.flavia.html"
-                        title="previous chapter">59. <code class="docutils literal notranslate"><span class="pre">plugins.flavia</span></code> —</a></p>
+                        title="previous chapter">64. <code class="docutils literal notranslate"><span class="pre">plugins.flavia</span></code> —</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="plugins.isopar.html"
-                        title="next chapter">61. <code class="docutils literal notranslate"><span class="pre">plugins.isopar</span></code> — Isoparametric transformations</a></p>
+                        title="next chapter">66. <code class="docutils literal notranslate"><span class="pre">plugins.isopar</span></code> — Isoparametric transformations</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -118,124 +117,14 @@
           <div class="body" role="main">
             
   <div class="section" id="module-plugins.imagearray">
-<span id="plugins-imagearray-convert-bitmap-images-into-numpy-arrays"></span><span id="sec-ref-plugins-imagearray"></span><h1>60. <a class="reference internal" href="#module-plugins.imagearray" title="plugins.imagearray: Convert bitmap images into numpy arrays."><code class="xref py py-mod docutils literal notranslate"><span class="pre">plugins.imagearray</span></code></a> — Convert bitmap images into numpy arrays.<a class="headerlink" href="#module-plugins.imagearray" title="Permalink to this headline">¶</a></h1>
+<span id="plugins-imagearray-convert-bitmap-images-into-numpy-arrays"></span><span id="sec-ref-plugins-imagearray"></span><h1>65. <a class="reference internal" href="#module-plugins.imagearray" title="plugins.imagearray: Convert bitmap images into numpy arrays."><code class="xref py py-mod docutils literal notranslate"><span class="pre">plugins.imagearray</span></code></a> — Convert bitmap images into numpy arrays.<a class="headerlink" href="#module-plugins.imagearray" title="Permalink to this headline">¶</a></h1>
 <p>This module contains functions to convert bitmap images into numpy
 arrays and vice versa. There are functions to read image from file
 into arrays, and to save image arrays to files. There is even a class
 that reads a full stack of Dicom images into a 3D numpy array.</p>
 <p>Some of this code was based on ideas found on the PyQwt mailing list.</p>
-<div class="section" id="classes-defined-in-module-plugins-imagearray">
-<h2>60.1. Classes defined in module plugins.imagearray<a class="headerlink" href="#classes-defined-in-module-plugins-imagearray" title="Permalink to this headline">¶</a></h2>
-<dl class="class">
-<dt id="plugins.imagearray.DicomStack">
-<em class="property">class </em><code class="descclassname">plugins.imagearray.</code><code class="descname">DicomStack</code><span class="sig-paren">(</span><em>files</em>, <em>zsort=True</em>, <em>reverse=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#DicomStack"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.DicomStack" title="Permalink to this definition">¶</a></dt>
-<dd><p>A stack of DICOM images.</p>
-<div class="admonition note">
-<p class="first admonition-title">Note</p>
-<p class="last">This class is only available if you have pydicom installed.</p>
-</div>
-<p>The DicomStack class stores a collection of DICOM images
-and provides conversion to ndarray.</p>
-<p>The DicomStack is initialized by a list of file names.
-All input files are scanned for DICOM image data and
-non-DICOM files are skipped.
-From the DICOM files, the pixel and slice spacing are read,
-as well as the origin.
-The DICOM files are sorted in order of ascending origin_z value.</p>
-<p>While reading the DICOM files, the following attributes are set:</p>
-<ul class="simple">
-<li><cite>files</cite>: a list of the valid DICOM files, in order of ascending
-z-value.</li>
-<li><cite>pixel_spacing</cite>: a dict with an (x,y) pixel spacing tuple as key
-and a list of indices of the matching images as value.</li>
-<li><cite>slice_thickness</cite>: a list of the slice thicknesses of the
-images, in the same order as <cite>files</cite>.</li>
-<li><cite>xy_origin</cite>: a dict with an (x,y) position the pixel (0,0) as key
-and a list of indices of the matching images as value.</li>
-<li><cite>z_origin</cite>: a list of the z positions of the images,
-in the same order as <cite>files</cite>.</li>
-<li><cite>rejected</cite>: list of rejected files.</li>
-</ul>
-<dl class="class">
-<dt id="plugins.imagearray.DicomStack.Object">
-<em class="property">class </em><code class="descname">Object</code><a class="reference internal" href="../_modules/plugins/imagearray.html#DicomStack.Object"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.DicomStack.Object" title="Permalink to this definition">¶</a></dt>
-<dd><p>_A dummy object to allow attributes</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="plugins.imagearray.DicomStack.nfiles">
-<code class="descname">nfiles</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#DicomStack.nfiles"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.DicomStack.nfiles" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the number of accepted files.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="plugins.imagearray.DicomStack.files">
-<code class="descname">files</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#DicomStack.files"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.DicomStack.files" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the list of accepted filenames</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="plugins.imagearray.DicomStack.rejected">
-<code class="descname">rejected</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#DicomStack.rejected"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.DicomStack.rejected" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the list of rejected filenames</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="plugins.imagearray.DicomStack.pspacing">
-<code class="descname">pspacing</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#DicomStack.pspacing"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.DicomStack.pspacing" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the pixel spacing and slice thickness.</p>
-<p>Return the pixel spacing (x,y) and the slice thickness (z)
-in the accepted images.</p>
-<p>Returns: a float array of shape (nfiles,3).</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="plugins.imagearray.DicomStack.origin">
-<code class="descname">origin</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#DicomStack.origin"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.DicomStack.origin" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the origin of all accepted images.</p>
-<p>Return the world position of the pixel (0,0) in all accepted images.</p>
-<p>Returns: a float array of shape (nfiles,3).</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="plugins.imagearray.DicomStack.zvalues">
-<code class="descname">zvalues</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#DicomStack.zvalues"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.DicomStack.zvalues" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the zvalue of all accepted images.</p>
-<p>The zvalue is the z value of the origin of the image.</p>
-<p>Returns: a float array of shape (nfiles).</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="plugins.imagearray.DicomStack.zspacing">
-<code class="descname">zspacing</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#DicomStack.zspacing"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.DicomStack.zspacing" title="Permalink to this definition">¶</a></dt>
-<dd><p>Check for constant slice spacing.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="plugins.imagearray.DicomStack.spacing">
-<code class="descname">spacing</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#DicomStack.spacing"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.DicomStack.spacing" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return uniform spacing parameters, if uniform.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="plugins.imagearray.DicomStack.image">
-<code class="descname">image</code><span class="sig-paren">(</span><em>i</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#DicomStack.image"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.DicomStack.image" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the image at index i</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="plugins.imagearray.DicomStack.pixar">
-<code class="descname">pixar</code><span class="sig-paren">(</span><em>raw=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#DicomStack.pixar"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.DicomStack.pixar" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the DicomStack as an array</p>
-<p>Returns all images in a single array. This is only succesful
-if all accepted images have the same size.</p>
-</dd></dl>
-
-</dd></dl>
-
-</div>
 <div class="section" id="functions-defined-in-module-plugins-imagearray">
-<h2>60.2. Functions defined in module plugins.imagearray<a class="headerlink" href="#functions-defined-in-module-plugins-imagearray" title="Permalink to this headline">¶</a></h2>
+<h2>65.1. Functions defined in module plugins.imagearray<a class="headerlink" href="#functions-defined-in-module-plugins-imagearray" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="plugins.imagearray.image2array">
 <code class="descclassname">plugins.imagearray.</code><code class="descname">image2array</code><span class="sig-paren">(</span><em>filename</em>, <em>mode=None</em>, <em>flip=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#image2array"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.image2array" title="Permalink to this definition">¶</a></dt>
@@ -246,13 +135,13 @@ if all accepted images have the same size.</p>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
 <li><strong>filename</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – The name of the file containing the image.</li>
-<li><strong>mode</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a><em>, </em><em>optional</em>) – If provided, the image will be converted to the specified mode.
+<li><strong>mode</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a><em>, </em><em>optional</em>) – If provided, the image will be converted to the specified mode.
 The mode is a string defining the color channels to be returned.
 Typical values are ‘1’ (black/white), ‘L’ (grayscale),
 ‘LA’ (gray with alpha), ‘RGB’ (three colors),
 ‘RGBA’ (three colors plus alpha).
 Default is to return the image as it is stored.</li>
-<li><strong>flip</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, the vertical axis will be inverted. This is the default,
+<li><strong>flip</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, the vertical axis will be inverted. This is the default,
 because image scanlines are stored from top to bottom, while opengl
 uses a vertical axis running from bottom to top. Set this to False
 when using images as fonts in <code class="xref py py-class docutils literal notranslate"><span class="pre">FontTexture</span></code>, because the
@@ -263,6 +152,12 @@ storage.</li>
 </tr>
 </tbody>
 </table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">im</span> <span class="o">=</span> <span class="n">image2array</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;datadir&#39;</span><span class="p">]</span> <span class="o">/</span> <span class="s1">&#39;butterfly.png&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">im</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(419, 420, 3)</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="function">
@@ -296,8 +191,8 @@ the RGB color data.</li>
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>image</strong> (<a class="reference internal" href="../glossary.html#term-qimage-like"><span class="xref std std-term">qimage_like</span></a>) – QImage, or data that can be converted to a QImage, e.g. the name of
 a raster image file.</li>
-<li><strong>w</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em>, </em><em>optional</em>) – If provided and &gt;0, the image will be resized to this width.</li>
-<li><strong>h</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em>, </em><em>optional</em>) – If provided and &gt;0, the image will be resized to this height.</li>
+<li><strong>w</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>, </em><em>optional</em>) – If provided and &gt;0, the image will be resized to this width.</li>
+<li><strong>h</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>, </em><em>optional</em>) – If provided and &gt;0, the image will be resized to this height.</li>
 </ul>
 </td>
 </tr>
@@ -311,7 +206,7 @@ a raster image file.</li>
 <dl class="function">
 <dt id="plugins.imagearray.qimage2numpy">
 <code class="descclassname">plugins.imagearray.</code><code class="descname">qimage2numpy</code><span class="sig-paren">(</span><em>image</em>, <em>resize=(0</em>, <em>0)</em>, <em>order='RGBA'</em>, <em>flip=True</em>, <em>indexed=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#qimage2numpy"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.qimage2numpy" title="Permalink to this definition">¶</a></dt>
-<dd><p>Transform a QImage to a <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>.</p>
+<dd><p>Transform a QImage to a <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.17)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>.</p>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
 <col class="field-body" />
@@ -323,17 +218,17 @@ The image can be a full color image or an indexed type. Only 32bit
 and 8bit images are currently supported.</li>
 <li><strong>resize</strong> (<em>tuple of ints</em>) – A tuple of two integers (width,height). Positive value will
 force the image to be resized to this value.</li>
-<li><strong>order</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – String with a permutation/subset of the characters ‘RGBA’, defining
+<li><strong>order</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – String with a permutation/subset of the characters ‘RGBA’, defining
 the order in which the colors are returned. Default is RGBA, so that
 result[…,0] gives the red component. Note however that QImage stores
 in ARGB order. You may also specify a subset of the ‘RGBA’ characters,
 in which case you will only get some of the color components. An often
 used value is ‘RGB’ to get the colors without the alpha value.</li>
-<li><strong>flip</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, the image scanlines are flipped upside down.
+<li><strong>flip</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, the image scanlines are flipped upside down.
 This is practical because image files are usually stored in top down
 order, while OpenGL uses an upwards positive direction, requiring a
 flip to show the image upright.</li>
-<li><strong>indexed</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a><em> or </em><em>None.</em>) – <p>If True, the result will be an indexed image where each pixel color
+<li><strong>indexed</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em> or </em><em>None.</em>) – <p>If True, the result will be an indexed image where each pixel color
 is an index into a color table. Non-indexed image data will be
 converted.</p>
 <p>If False, the result will be a full color array specifying the color
@@ -511,8 +406,8 @@ so we go through a conversion to a numpy array and back.</p>
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
 <li><strong>a</strong> (<em>int array</em>) – Int array (height,width) with values in the range 0..255. These are
 the grey values of the pixels.</li>
-<li><strong>f</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – Name of the file to write the image to.</li>
-<li><strong>flip</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True (default), the vertical axis is flipped, so that images are
+<li><strong>f</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – Name of the file to write the image to.</li>
+<li><strong>flip</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True (default), the vertical axis is flipped, so that images are
 stored starting at the top. If your data already have the vertical axis
 downwards, use flip=False.</li>
 </ul>
@@ -525,28 +420,6 @@ downwards, use flip=False.</li>
 <p class="last">This stores the image as an RGB image with equal values for all
 three color components.</p>
 </div>
-</dd></dl>
-
-<dl class="function">
-<dt id="plugins.imagearray.dicom2numpy">
-<code class="descclassname">plugins.imagearray.</code><code class="descname">dicom2numpy</code><span class="sig-paren">(</span><em>files</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#dicom2numpy"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.dicom2numpy" title="Permalink to this definition">¶</a></dt>
-<dd><p>Easy conversion of a set of dicom images to a numpy array.</p>
-<table class="docutils field-list" frame="void" rules="none">
-<col class="field-name" />
-<col class="field-body" />
-<tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>files</strong> (list of <a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – List of file names containing the subsequent DICOM images
-in the stack.
-The file names should be in the correct order.</td>
-</tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><ul class="simple">
-<li><strong>pixar</strong> (<em>int array (nfiles, height, width)</em>) – Pixel array with the nfiles images.</li>
-<li><em>spacing</em></li>
-</ul>
-</td>
-</tr>
-</tbody>
-</table>
 </dd></dl>
 
 </div>
@@ -569,12 +442,12 @@ The file names should be in the correct order.</td>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="plugins.isopar.html" title="61. plugins.isopar — Isoparametric transformations"
+          <a href="plugins.isopar.html" title="66. plugins.isopar — Isoparametric transformations"
              >next</a> |</li>
         <li class="right" >
-          <a href="plugins.flavia.html" title="59. plugins.flavia —"
+          <a href="plugins.flavia.html" title="64. plugins.flavia —"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -582,7 +455,7 @@ The file names should be in the correct order.</td>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jul 03, 2019.
+      Last updated on Nov 12, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>elements &#8212; pyFormex 1.2.0-r1 documentation</title>
+    <title>elements &#8212; pyFormex 1.1.99-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -135,13 +135,18 @@
 <span class="sd">data holders in the :class:`Mesh` model.</span>
 <span class="sd">&quot;&quot;&quot;</span>
 
+<span class="c1">#flake8: noqa</span>
+
 <span class="kn">import</span> <span class="nn">re</span>
+<span class="kn">from</span> <span class="nn">collections</span> <span class="k">import</span> <span class="n">OrderedDict</span>
+
 <span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">arraytools</span> <span class="k">as</span> <span class="n">at</span>
 <span class="kn">from</span> <span class="nn">pyformex.coords</span> <span class="k">import</span> <span class="n">Coords</span>
 <span class="kn">from</span> <span class="nn">pyformex.connectivity</span> <span class="k">import</span> <span class="n">Connectivity</span>
-<span class="kn">from</span> <span class="nn">collections</span> <span class="k">import</span> <span class="n">OrderedDict</span>
+<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">simple</span>
+<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
 
 
 <div class="viewcode-block" id="ElementType"><a class="viewcode-back" href="../ref/elements.html#elements.ElementType">[docs]</a><span class="k">class</span> <span class="nc">ElementType</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
@@ -150,7 +155,7 @@
 <span class="sd">    ElementType instances store all data that define a particular geometrical</span>
 <span class="sd">    entity type and that can not be derived from the plexitude.</span>
 <span class="sd">    The class is mostly a storage of provided (and sanitized) data.</span>
-<span class="sd">    All succesfully created elements are stored in the class-owned</span>
+<span class="sd">    All successfully created elements are stored in the class-owned</span>
 <span class="sd">    :attr:`register`, from where they can be looked up by their name.</span>
 
 
@@ -198,7 +203,7 @@
 <span class="sd">        If the element contains faces of different plexitudes, they</span>
 <span class="sd">        should be specified with the highest plexitude and degenerate</span>
 <span class="sd">        elements should be used for the lower plexitude faces.</span>
-<span class="sd">    *kargs: keyword arguments</span>
+<span class="sd">    **kargs: keyword arguments</span>
 <span class="sd">        Other keyword arguments are stored in the ElementType as is.</span>
 <span class="sd">        These can also be set after initialization by direct assignment</span>
 <span class="sd">        to the instance&#39;s attribute. Below are some predefined values</span>
@@ -466,7 +471,8 @@
     <span class="c1"># - getAlignedCoords(): return coords between 0 ad 1 and aligned on 0 in all</span>
     <span class="c1">#   directions</span>
 
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">name</span><span class="p">,</span> <span class="n">doc</span><span class="p">,</span> <span class="n">ndim</span><span class="p">,</span> <span class="n">vertices</span><span class="p">,</span> <span class="n">edges</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">faces</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">doc</span><span class="p">,</span> <span class="n">ndim</span><span class="p">,</span> <span class="n">vertices</span><span class="p">,</span> <span class="n">edges</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">faces</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                 <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="n">name</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="n">capitalize</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">ElementType</span><span class="o">.</span><span class="n">register</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Element type </span><span class="si">%s</span><span class="s2"> already exists&quot;</span> <span class="o">%</span> <span class="n">name</span><span class="p">)</span>
@@ -474,7 +480,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_name</span> <span class="o">=</span> <span class="n">name</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">doc</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">ndim</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">):</span>
-           <span class="bp">self</span><span class="o">.</span><span class="n">ndim</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">ndim</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">ndim</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">ndim</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;ndim should be in range(4)&quot;</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">vertices</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">vertices</span><span class="p">)</span>
@@ -487,7 +493,6 @@
         <span class="c1"># sanitize these valid options</span>
         <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;drawgl2edges&#39;</span><span class="p">,</span> <span class="s1">&#39;drawgl2faces&#39;</span><span class="p">]:</span>
             <span class="k">if</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">kargs</span><span class="p">:</span>
-                <span class="c1">#print(kargs[a])</span>
                 <span class="n">D</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sanitize</span><span class="p">(</span><span class="n">kargs</span><span class="p">[</span><span class="n">a</span><span class="p">])</span>
                 <span class="k">del</span> <span class="n">kargs</span><span class="p">[</span><span class="n">a</span><span class="p">]</span>
         <span class="c1"># reject these obsolete options</span>
@@ -500,17 +505,17 @@
 
         <span class="c1"># register the element</span>
         <span class="n">ElementType</span><span class="o">.</span><span class="n">register</span><span class="p">[</span><span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">()]</span> <span class="o">=</span> <span class="bp">self</span>
-        <span class="c1">#print(self)</span>
 
-    <span class="c1"># TODO: remove this: just specify an Elems ?</span>
-    <span class="k">def</span> <span class="nf">_sanitize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">ent</span><span class="p">):</span>
+
+    <span class="k">def</span> <span class="nf">_sanitize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ent</span><span class="p">):</span>
+        <span class="c1"># TODO: remove this: just specify an Elems ?</span>
         <span class="c1"># input is Elems or Connectivity or (table,eltype)</span>
         <span class="c1"># output is Elems</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ent</span><span class="p">,</span> <span class="n">Elems</span><span class="p">):</span>
             <span class="k">return</span> <span class="n">ent</span>
         <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ent</span><span class="p">,</span> <span class="n">Connectivity</span><span class="p">):</span>
             <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">ent</span><span class="p">,</span> <span class="s1">&#39;eltype&#39;</span><span class="p">):</span>
-                <span class="k">return</span> <span class="n">Elems</span><span class="p">(</span><span class="n">ent</span><span class="p">,</span><span class="n">ent</span><span class="o">.</span><span class="n">eltype</span><span class="p">)</span>
+                <span class="k">return</span> <span class="n">Elems</span><span class="p">(</span><span class="n">ent</span><span class="p">,</span> <span class="n">ent</span><span class="o">.</span><span class="n">eltype</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Connectivity should have an element type&quot;</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
@@ -603,19 +608,19 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">getEntities</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span></div>
 
 <div class="viewcode-block" id="ElementType.getElement"><a class="viewcode-back" href="../ref/elements.html#elements.ElementType.getElement">[docs]</a>    <span class="k">def</span> <span class="nf">getElement</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Return the element connectivity: the entity od level self.ndim&quot;&quot;&quot;</span>
+        <span class="sd">&quot;&quot;&quot;Return the element connectivity: the entity of level self.ndim&quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">getEntities</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ndim</span><span class="p">)</span></div>
 
 <div class="viewcode-block" id="ElementType.getDrawFaces"><a class="viewcode-back" href="../ref/elements.html#elements.ElementType.getDrawFaces">[docs]</a>    <span class="k">def</span> <span class="nf">getDrawFaces</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">quadratic</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the local connectivity for drawing the element&#39;s faces&quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;drawgl2faces&#39;</span><span class="p">):</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">drawgl2faces</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getFaces</span><span class="p">()</span><span class="c1">#.reduceDegenerate()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">drawgl2faces</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getFaces</span><span class="p">()</span>  <span class="c1"># .reduceDegenerate()</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">drawgl2faces</span></div>
 
 <div class="viewcode-block" id="ElementType.getDrawEdges"><a class="viewcode-back" href="../ref/elements.html#elements.ElementType.getDrawEdges">[docs]</a>    <span class="k">def</span> <span class="nf">getDrawEdges</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">quadratic</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the local connectivity for drawing the element&#39;s edges&quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;drawgl2edges&#39;</span><span class="p">):</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">drawgl2edges</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getEdges</span><span class="p">()</span><span class="c1">#.reduceDegenerate()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">drawgl2edges</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getEdges</span><span class="p">()</span>  <span class="c1"># .reduceDegenerate()</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">drawgl2edges</span></div>
 
 <div class="viewcode-block" id="ElementType.toMesh"><a class="viewcode-back" href="../ref/elements.html#elements.ElementType.toMesh">[docs]</a>    <span class="k">def</span> <span class="nf">toMesh</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -747,7 +752,7 @@
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">eltype</span><span class="p">,</span> <span class="n">ElementType</span><span class="p">):</span>
             <span class="k">return</span> <span class="n">eltype</span>
 
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">eltype</span><span class="p">,</span><span class="nb">str</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">eltype</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
             <span class="n">eltype</span> <span class="o">=</span> <span class="n">eltype</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
             <span class="k">if</span> <span class="n">eltype</span> <span class="ow">in</span> <span class="n">ElementType</span><span class="o">.</span><span class="n">register</span><span class="p">:</span>
                 <span class="k">return</span> <span class="n">ElementType</span><span class="o">.</span><span class="n">register</span><span class="p">[</span><span class="n">eltype</span><span class="p">]</span>
@@ -842,17 +847,17 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">def</span> <span class="nf">__new__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">eltype</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Create a new Elems&quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="n">Connectivity</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">Connectivity</span><span class="p">):</span>
             <span class="n">data</span> <span class="o">=</span> <span class="n">Connectivity</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">data</span><span class="p">,</span> <span class="n">eltype</span><span class="o">=</span><span class="n">eltype</span><span class="p">)</span>
         <span class="k">try</span><span class="p">:</span>
-            <span class="n">eltype</span> <span class="o">=</span> <span class="n">ElementType</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">eltype</span><span class="p">,</span><span class="n">data</span><span class="o">.</span><span class="n">nplex</span><span class="p">())</span>
+            <span class="n">eltype</span> <span class="o">=</span> <span class="n">ElementType</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">eltype</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">nplex</span><span class="p">())</span>
         <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Not a valid eltype: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">eltype</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">eltype</span><span class="p">,</span> <span class="n">ElementType</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Not a valid eltype: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">eltype</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">eltype</span><span class="o">.</span><span class="n">nplex</span><span class="p">()</span> <span class="o">!=</span> <span class="n">data</span><span class="o">.</span><span class="n">nplex</span><span class="p">():</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Data plexitude (</span><span class="si">%s</span><span class="s2">) != eltype plexitude (</span><span class="si">%s</span><span class="s2">)&quot;</span> <span class="o">%</span>
-                             <span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">nplex</span><span class="p">(),</span><span class="n">eltype</span><span class="o">.</span><span class="n">nplex</span><span class="p">()))</span>
+                             <span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">nplex</span><span class="p">(),</span> <span class="n">eltype</span><span class="o">.</span><span class="n">nplex</span><span class="p">()))</span>
         <span class="n">data</span><span class="o">.</span><span class="n">eltype</span> <span class="o">=</span> <span class="n">eltype</span>
         <span class="k">return</span> <span class="n">data</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 
@@ -860,7 +865,7 @@
     <span class="k">def</span> <span class="nf">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;String representation of an Elems&quot;&quot;&quot;</span>
         <span class="n">res</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="o">.</span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
-        <span class="n">res</span> <span class="o">=</span> <span class="n">res</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;)&#39;</span><span class="p">,</span> <span class="s2">&quot;, eltype=</span><span class="si">%s</span><span class="s2">)&quot;</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">eltype</span><span class="o">.</span><span class="n">_name</span><span class="p">)</span>
+        <span class="n">res</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="s2">&quot;[)]$&quot;</span><span class="p">,</span> <span class="n">f</span><span class="s2">&quot;, eltype=</span><span class="si">{self.eltype._name}</span><span class="s2">)&quot;</span><span class="p">,</span> <span class="n">res</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">res</span>
 
 
@@ -880,7 +885,7 @@
 <span class="sd">            ``(self.nelems*selector.nelems,selector.nplex)``.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">sel</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">eltype</span><span class="o">.</span><span class="n">getEntities</span><span class="p">(</span><span class="n">level</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">Elems</span><span class="p">(</span><span class="n">sel</span><span class="p">,</span><span class="n">sel</span><span class="o">.</span><span class="n">eltype</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="n">Elems</span><span class="p">(</span><span class="n">sel</span><span class="p">,</span> <span class="n">sel</span><span class="o">.</span><span class="n">eltype</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Elems.selectNodes"><a class="viewcode-back" href="../ref/elements.html#elements.Elems.selectNodes">[docs]</a>    <span class="k">def</span> <span class="nf">selectNodes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">selector</span><span class="p">):</span>
@@ -918,7 +923,7 @@
             <span class="n">selector</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">levelSelector</span><span class="p">(</span><span class="n">selector</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">selector</span> <span class="o">=</span> <span class="n">Connectivity</span><span class="p">(</span><span class="n">selector</span><span class="p">)</span>
-        <span class="n">lo</span> <span class="o">=</span> <span class="n">Connectivity</span><span class="o">.</span><span class="n">selectNodes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">selector</span><span class="p">)</span>
+        <span class="n">lo</span> <span class="o">=</span> <span class="n">Connectivity</span><span class="o">.</span><span class="n">selectNodes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">selector</span><span class="p">)</span>
         <span class="n">clas</span> <span class="o">=</span> <span class="n">Elems</span> <span class="k">if</span> <span class="n">lo</span><span class="o">.</span><span class="n">eltype</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">Connectivity</span>
         <span class="k">return</span> <span class="n">clas</span><span class="p">(</span><span class="n">lo</span><span class="p">,</span> <span class="n">eltype</span><span class="o">=</span><span class="n">lo</span><span class="o">.</span><span class="n">eltype</span><span class="p">)</span></div>
 
@@ -988,7 +993,7 @@
             <span class="n">selector</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">levelSelector</span><span class="p">(</span><span class="n">selector</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">selector</span> <span class="o">=</span> <span class="n">Connectivity</span><span class="p">(</span><span class="n">selector</span><span class="p">)</span>
-        <span class="n">hi</span><span class="p">,</span> <span class="n">lo</span> <span class="o">=</span> <span class="n">Connectivity</span><span class="o">.</span><span class="n">insertLevel</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">selector</span><span class="p">)</span>
+        <span class="n">hi</span><span class="p">,</span> <span class="n">lo</span> <span class="o">=</span> <span class="n">Connectivity</span><span class="o">.</span><span class="n">insertLevel</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">selector</span><span class="p">)</span>
         <span class="n">lo</span><span class="o">.</span><span class="n">eltype</span> <span class="o">=</span> <span class="n">selector</span><span class="o">.</span><span class="n">eltype</span>
         <span class="k">return</span> <span class="n">hi</span><span class="p">,</span> <span class="n">lo</span></div>
 
@@ -1110,7 +1115,7 @@
                 <span class="k">try</span><span class="p">:</span>
                     <span class="n">w</span> <span class="o">=</span> <span class="p">(</span><span class="n">e</span><span class="p">[:,</span> <span class="n">cond</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]]</span> <span class="o">==</span> <span class="n">e</span><span class="p">[:,</span> <span class="n">cond</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]])</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
                     <span class="n">sel</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">w</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
-                <span class="k">except</span><span class="p">:</span>
+                <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
                     <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
                         <span class="s2">&quot;Invalid data in </span><span class="si">%s</span><span class="s2">.degenerate:</span><span class="se">\n</span><span class="si">%s</span><span class="s2"> = </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span>
                             <span class="bp">self</span><span class="o">.</span><span class="n">eltype</span><span class="p">,</span> <span class="n">totype</span><span class="p">,</span> <span class="p">(</span><span class="n">conditions</span><span class="p">,</span> <span class="n">selector</span><span class="p">)))</span>
@@ -1182,10 +1187,10 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">eltype</span><span class="p">,</span> <span class="n">reorder</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">eltype</span><span class="o">.</span><span class="n">extruded</span><span class="p">[</span><span class="n">degree</span><span class="p">]</span>
-        <span class="k">except</span><span class="p">:</span>
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
             <span class="k">try</span><span class="p">:</span>
                 <span class="n">eltype</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">eltype</span><span class="o">.</span><span class="n">name</span><span class="p">()</span>
-            <span class="k">except</span><span class="p">:</span>
+            <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
                 <span class="n">eltype</span> <span class="o">=</span> <span class="kc">None</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;I don&#39;t know how to extrude an Elems&quot;</span>
                              <span class="s2">&quot;of eltype &#39;</span><span class="si">%s</span><span class="s2">&#39; in degree </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">eltype</span><span class="p">,</span> <span class="n">degree</span><span class="p">))</span>
@@ -1194,7 +1199,71 @@
         <span class="c1"># Reorder nodes if necessary</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">reorder</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
             <span class="n">elems</span> <span class="o">=</span> <span class="n">elems</span><span class="p">[:,</span> <span class="n">reorder</span><span class="p">]</span>
-        <span class="k">return</span> <span class="n">Elems</span><span class="p">(</span><span class="n">elems</span><span class="p">,</span> <span class="n">eltype</span><span class="o">=</span><span class="n">eltype</span><span class="p">)</span></div></div>
+        <span class="k">return</span> <span class="n">Elems</span><span class="p">(</span><span class="n">elems</span><span class="p">,</span> <span class="n">eltype</span><span class="o">=</span><span class="n">eltype</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Elems.getFreeEntities"><a class="viewcode-back" href="../ref/elements.html#elements.Elems.getFreeEntities">[docs]</a>    <span class="k">def</span> <span class="nf">getFreeEntities</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">level</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">return_indices</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Return the free entities of the specified level.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        level: int</span>
+<span class="sd">            The :term:`level` of the entities to return. If negative,</span>
+<span class="sd">            it is a value relative to the level of the caller. If non-negative,</span>
+<span class="sd">            it specifies the absolute level.</span>
+<span class="sd">        return_indices: bool</span>
+<span class="sd">            If True, also returns an index array (nentities,2) for inverse</span>
+<span class="sd">            lookup of the higher entity (column 0) and its local</span>
+<span class="sd">            lower entity number (column 1).</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        :class:`~elements.Elems`</span>
+<span class="sd">            A connectivity table with the free entities of the</span>
+<span class="sd">            specified level. Free entities are entities</span>
+<span class="sd">            that are only connected to a single element.</span>
+
+<span class="sd">        See Also</span>
+<span class="sd">        --------</span>
+<span class="sd">        :meth:`Mesh.getFreeEntities`: return the free entities of a Mesh</span>
+<span class="sd">        :meth:`Mesh.getBorder`: return the border entities of a Mesh</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; elems = Elems([[0, 1, 3], [3, 2, 0]], eltype=&#39;tri3&#39;)</span>
+<span class="sd">        &gt;&gt;&gt; elems.getFreeEntities(1)</span>
+<span class="sd">        Elems([[0, 1],</span>
+<span class="sd">               [1, 3],</span>
+<span class="sd">               [3, 2],</span>
+<span class="sd">               [2, 0]], eltype=Line2)</span>
+<span class="sd">        &gt;&gt;&gt; elems.getFreeEntities(1,True)[1]</span>
+<span class="sd">        array([[0, 0],</span>
+<span class="sd">               [0, 1],</span>
+<span class="sd">               [1, 0],</span>
+<span class="sd">               [1, 1]])</span>
+
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">hi</span><span class="p">,</span> <span class="n">lo</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">insertLevel</span><span class="p">(</span><span class="n">level</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">hi</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">return_indices</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">Connectivity</span><span class="p">(),</span> <span class="p">[]</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">Connectivity</span><span class="p">()</span>
+
+        <span class="n">hiinv</span> <span class="o">=</span> <span class="n">hi</span><span class="o">.</span><span class="n">inverse</span><span class="p">()</span>
+        <span class="n">ncon</span> <span class="o">=</span> <span class="p">(</span><span class="n">hiinv</span><span class="o">&gt;=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">isbrd</span> <span class="o">=</span> <span class="p">(</span><span class="n">ncon</span><span class="o">&lt;=</span><span class="mi">1</span><span class="p">)</span>   <span class="c1"># &lt; 1 should not occur</span>
+        <span class="n">brd</span> <span class="o">=</span> <span class="n">lo</span><span class="p">[</span><span class="n">isbrd</span><span class="p">]</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">return_indices</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">brd</span>
+
+        <span class="c1"># also return indices where the border elements come from</span>
+        <span class="n">binv</span> <span class="o">=</span> <span class="n">hiinv</span><span class="p">[</span><span class="n">isbrd</span><span class="p">]</span>
+        <span class="n">enr</span> <span class="o">=</span> <span class="n">binv</span><span class="p">[</span><span class="n">binv</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">]</span>  <span class="c1"># element number</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="n">hi</span><span class="p">[</span><span class="n">enr</span><span class="p">]</span>
+        <span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">lo</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])[</span><span class="n">isbrd</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">fnr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">a</span><span class="o">==</span><span class="n">b</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>   <span class="c1"># local border part number</span>
+        <span class="k">return</span> <span class="n">brd</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">enr</span><span class="p">,</span> <span class="n">fnr</span><span class="p">])</span></div></div>
 
 
 <span class="c1">#######################################################################</span>
@@ -1290,10 +1359,10 @@
 <span class="n">Quad4</span> <span class="o">=</span> <span class="n">ElementType</span><span class="p">(</span>
     <span class="s1">&#39;quad4&#39;</span><span class="p">,</span> <span class="s2">&quot;A 4-node quadrilateral&quot;</span><span class="p">,</span>
     <span class="n">ndim</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
-    <span class="n">vertices</span> <span class="o">=</span> <span class="p">[(</span><span class="mf">0.0</span><span class="p">,</span>  <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
-                <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span>  <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
-                <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span>  <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
-                <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span>  <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+    <span class="n">vertices</span> <span class="o">=</span> <span class="p">[(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+                <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+                <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+                <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
     <span class="p">],</span>
     <span class="n">edges</span> <span class="o">=</span> <span class="n">Elems</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">)],</span> <span class="n">Line2</span><span class="p">),</span>
     <span class="n">drawgl2faces</span> <span class="o">=</span> <span class="n">Elems</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)],</span> <span class="n">Tri3</span><span class="p">),</span>
@@ -1304,8 +1373,8 @@
     <span class="n">ndim</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
     <span class="n">vertices</span> <span class="o">=</span> <span class="n">Coords</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span>
         <span class="n">Quad4</span><span class="o">.</span><span class="n">vertices</span><span class="p">,</span>
-        <span class="p">[(</span><span class="mf">0.5</span><span class="p">,</span>  <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
-         <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span>  <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+        <span class="p">[(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+         <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
         <span class="p">]]),</span>
     <span class="n">edges</span> <span class="o">=</span> <span class="n">Elems</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">)],</span> <span class="n">Line3</span><span class="p">),</span>
     <span class="nb">reversed</span> <span class="o">=</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
@@ -1323,15 +1392,16 @@
     <span class="n">ndim</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
     <span class="n">vertices</span> <span class="o">=</span> <span class="n">Coords</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span>
         <span class="n">Quad4</span><span class="o">.</span><span class="n">vertices</span><span class="p">,</span>
-        <span class="p">[(</span><span class="mf">0.5</span><span class="p">,</span>  <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
-         <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span>  <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
-         <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span>  <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
-         <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span>  <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+        <span class="p">[(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+         <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+         <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+         <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
         <span class="p">]]),</span>
     <span class="n">edges</span> <span class="o">=</span> <span class="n">Elems</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">0</span><span class="p">)],</span> <span class="n">Line3</span><span class="p">),</span>
     <span class="nb">reversed</span> <span class="o">=</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">7</span><span class="p">),</span>
-    <span class="c1"># drawfaces = [(&#39;tri3&#39;, [(0, 4, 7), (1, 5, 4), (2, 6, 5), (3, 7, 6)]), (&#39;quad4&#39;, [(4, 5, 6, 7)], )],</span>
-    <span class="c1">#drawfaces2 = [(&#39;quad8&#39;, [(0, 1, 2, 3, 4, 5, 6, 7)], )],</span>
+    <span class="c1"># drawfaces = [(&#39;tri3&#39;, [(0, 4, 7), (1, 5, 4), (2, 6, 5), (3, 7, 6)]),</span>
+    <span class="c1">#              (&#39;quad4&#39;, [(4, 5, 6, 7)], )],</span>
+    <span class="c1"># drawfaces2 = [(&#39;quad8&#39;, [(0, 1, 2, 3, 4, 5, 6, 7)], )],</span>
     <span class="n">drawgl2faces</span> <span class="o">=</span> <span class="n">Elems</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">7</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span>
                           <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">)],</span> <span class="n">Tri3</span><span class="p">),</span>
 <span class="p">)</span>
@@ -1342,7 +1412,7 @@
     <span class="n">ndim</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
     <span class="n">vertices</span> <span class="o">=</span> <span class="n">Coords</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span>
         <span class="n">Quad8</span><span class="o">.</span><span class="n">vertices</span><span class="p">,</span>
-        <span class="p">[(</span><span class="mf">0.5</span><span class="p">,</span>  <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+        <span class="p">[(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
         <span class="p">]]),</span>
     <span class="n">edges</span> <span class="o">=</span> <span class="n">Quad8</span><span class="o">.</span><span class="n">edges</span><span class="p">,</span>
     <span class="nb">reversed</span> <span class="o">=</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span>
@@ -1358,14 +1428,14 @@
     <span class="n">ndim</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
     <span class="n">vertices</span> <span class="o">=</span> <span class="n">Coords</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span>
         <span class="n">Quad4</span><span class="o">.</span><span class="n">vertices</span><span class="p">,</span>
-        <span class="p">[(</span><span class="n">e3</span><span class="p">,</span>  <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+        <span class="p">[(</span>  <span class="n">e3</span><span class="p">,</span>  <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
          <span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">e3</span><span class="p">,</span>  <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
-         <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span>   <span class="n">e3</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
-         <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mi">2</span><span class="o">*</span><span class="n">e3</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+         <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span>    <span class="n">e3</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+         <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span>  <span class="mi">2</span><span class="o">*</span><span class="n">e3</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
          <span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">e3</span><span class="p">,</span>  <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
-         <span class="p">(</span><span class="n">e3</span><span class="p">,</span>  <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
-         <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mi">2</span><span class="o">*</span><span class="n">e3</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
-         <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span>   <span class="n">e3</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+         <span class="p">(</span>  <span class="n">e3</span><span class="p">,</span>  <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+         <span class="p">(</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mi">2</span><span class="o">*</span><span class="n">e3</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+         <span class="p">(</span> <span class="mf">0.0</span><span class="p">,</span>   <span class="n">e3</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
         <span class="p">]]),</span>
     <span class="n">edges</span> <span class="o">=</span> <span class="n">Elems</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">0</span><span class="p">)],</span>
                   <span class="n">Line4</span><span class="p">),</span>
@@ -1412,12 +1482,11 @@
         <span class="p">]]),</span>
     <span class="n">edges</span> <span class="o">=</span> <span class="n">Elems</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
                    <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">3</span><span class="p">)],</span> <span class="n">Line3</span><span class="p">),</span>
-    <span class="n">faces</span> <span class="o">=</span> <span class="n">Elems</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span>
-                            <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">)])[:,</span> <span class="p">[</span>
-                                <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span>
-                                <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">)]]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">Tri3</span><span class="p">),</span>
+    <span class="n">faces</span> <span class="o">=</span> <span class="n">Elems</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span>
+                   <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">)],</span> <span class="n">Tri6</span><span class="p">),</span>
     <span class="nb">reversed</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">7</span><span class="p">),</span>
 <span class="p">)</span>
+<span class="n">Tet10</span><span class="o">.</span><span class="n">drawgl2faces</span> <span class="o">=</span> <span class="n">Tet10</span><span class="o">.</span><span class="n">faces</span><span class="o">.</span><span class="n">selectNodes</span><span class="p">(</span><span class="n">Tri6</span><span class="o">.</span><span class="n">drawgl2faces</span><span class="p">)</span>
 <span class="n">Tet10</span><span class="o">.</span><span class="n">drawgl2edges</span> <span class="o">=</span> <span class="n">Tet10</span><span class="o">.</span><span class="n">edges</span><span class="o">.</span><span class="n">selectNodes</span><span class="p">(</span><span class="n">Line3</span><span class="o">.</span><span class="n">drawgl2faces</span><span class="p">)</span>
 
 <span class="n">Tet14</span> <span class="o">=</span> <span class="n">ElementType</span><span class="p">(</span>
@@ -1431,12 +1500,11 @@
          <span class="p">(</span><span class="n">e3</span><span class="p">,</span> <span class="n">e3</span><span class="p">,</span> <span class="n">e3</span><span class="p">),</span>
         <span class="p">]]),</span>
     <span class="n">edges</span> <span class="o">=</span> <span class="n">Tet10</span><span class="o">.</span><span class="n">edges</span><span class="p">,</span>
-    <span class="n">faces</span> <span class="o">=</span> <span class="n">Elems</span><span class="p">(</span>
-        <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">11</span><span class="p">),</span>
-                  <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">13</span><span class="p">)])[:,</span> <span class="p">[</span>
-                      <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span>
-                      <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">)]]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">Tri3</span><span class="p">),</span>
+    <span class="n">faces</span> <span class="o">=</span> <span class="n">Tet10</span><span class="o">.</span><span class="n">faces</span><span class="p">,</span>  <span class="c1"># We do not have a Tri7 yet!</span>
+    <span class="c1"># faces = Elems([(0, 2, 1, 5, 7, 4, 10), (0, 1, 3, 4, 9, 6, 11),</span>
+    <span class="c1">#                (0, 3, 2, 6, 8, 5, 12), (1, 2, 3, 2, 7, 8, 13)]), Tri7)</span>
     <span class="nb">reversed</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">13</span><span class="p">),</span>
+    <span class="n">drawgl2faces</span> <span class="o">=</span> <span class="n">Tet10</span><span class="o">.</span><span class="n">drawgl2faces</span><span class="p">,</span>
     <span class="n">drawgl2edges</span> <span class="o">=</span> <span class="n">Tet10</span><span class="o">.</span><span class="n">drawgl2edges</span><span class="p">,</span>
 <span class="p">)</span>
 
@@ -1447,10 +1515,11 @@
         <span class="n">Tet14</span><span class="o">.</span><span class="n">vertices</span><span class="p">,</span>
         <span class="p">[(</span><span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">),</span>
         <span class="p">]]),</span>
-    <span class="n">edges</span> <span class="o">=</span> <span class="n">Tet10</span><span class="o">.</span><span class="n">edges</span><span class="p">,</span>
+    <span class="n">edges</span> <span class="o">=</span> <span class="n">Tet14</span><span class="o">.</span><span class="n">edges</span><span class="p">,</span>
     <span class="n">faces</span> <span class="o">=</span> <span class="n">Tet14</span><span class="o">.</span><span class="n">faces</span><span class="p">,</span>
     <span class="nb">reversed</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">13</span><span class="p">,</span> <span class="mi">14</span><span class="p">),</span>
-    <span class="n">drawgl2edges</span> <span class="o">=</span> <span class="n">Tet10</span><span class="o">.</span><span class="n">drawgl2edges</span><span class="p">,</span>
+    <span class="n">drawgl2faces</span> <span class="o">=</span> <span class="n">Tet14</span><span class="o">.</span><span class="n">drawgl2faces</span><span class="p">,</span>
+    <span class="n">drawgl2edges</span> <span class="o">=</span> <span class="n">Tet14</span><span class="o">.</span><span class="n">drawgl2edges</span><span class="p">,</span>
 <span class="p">)</span>
 
 <span class="c1">###############</span>
@@ -1558,13 +1627,12 @@
 <span class="c1"># THIS ELEMENT USES A REGULAR NODE NUMBERING!!</span>
 <span class="c1"># WE MIGHT SWITCH OTHER ELEMENTS TO THIS REGULAR SCHEME TOO</span>
 <span class="c1"># AND ADD THE RENUMBERING TO THE FE OUTPUT MODULES</span>
-<span class="kn">from</span> <span class="nn">pyformex.simple</span> <span class="k">import</span> <span class="n">regularGrid</span>
 <span class="n">Hex27</span> <span class="o">=</span> <span class="n">ElementType</span><span class="p">(</span>
     <span class="s1">&#39;hex27&#39;</span><span class="p">,</span> <span class="s2">&quot;A 27-node hexahedron&quot;</span><span class="p">,</span>
     <span class="n">ndim</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span>
     <span class="c1"># !! Add swapaxes=False to silence warning</span>
-    <span class="n">vertices</span> <span class="o">=</span> <span class="n">regularGrid</span><span class="p">([</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>
-                           <span class="n">swapaxes</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
+    <span class="n">vertices</span> <span class="o">=</span> <span class="n">simple</span><span class="o">.</span><span class="n">regularGrid</span><span class="p">([</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>
+                                  <span class="n">swapaxes</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
     <span class="n">edges</span> <span class="o">=</span> <span class="n">Elems</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="mi">19</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="p">(</span><span class="mi">24</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">26</span><span class="p">),</span>
                   <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="mi">21</span><span class="p">,</span> <span class="mi">24</span><span class="p">),</span> <span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">23</span><span class="p">,</span> <span class="mi">26</span><span class="p">),</span>
                    <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">18</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">24</span><span class="p">),</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">17</span><span class="p">,</span> <span class="mi">26</span><span class="p">)],</span> <span class="n">Line3</span><span class="p">),</span>
@@ -1862,7 +1930,7 @@
     <span class="mi">2</span><span class="p">:</span> <span class="p">(</span><span class="n">Hex20</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">17</span><span class="p">,</span> <span class="mi">18</span><span class="p">,</span> <span class="mi">19</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span>
                 <span class="mi">20</span><span class="p">,</span> <span class="mi">21</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">23</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">11</span><span class="p">])}</span>
 <span class="c1"># BV: If Quad9 would be numbered consecutively, extrusion would be as easy as</span>
-<span class="c1">#Quad9.extruded = { 2: (Hex27, [] }</span>
+<span class="c1"># Quad9.extruded = { 2: (Hex27, [] }</span>
 <span class="n">Quad9</span><span class="o">.</span><span class="n">extruded</span> <span class="o">=</span> <span class="p">{</span><span class="mi">2</span><span class="p">:</span> <span class="p">(</span><span class="n">Hex27</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span>
                               <span class="mi">9</span><span class="p">,</span> <span class="mi">13</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">17</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span>
                               <span class="mi">18</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">19</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">26</span><span class="p">,</span> <span class="mi">23</span><span class="p">,</span> <span class="mi">21</span><span class="p">,</span> <span class="mi">24</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="p">])}</span>
@@ -1907,7 +1975,6 @@
 <span class="p">}</span>
 
 
-<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
 <span class="nd">@utils</span><span class="o">.</span><span class="n">deprecated_by</span><span class="p">(</span><span class="s2">&quot;elementType&quot;</span><span class="p">,</span><span class="s2">&quot;ElementType.get&quot;</span><span class="p">)</span>
 <span class="k">def</span> <span class="nf">elementType</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
     <span class="k">return</span> <span class="n">ElementType</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
@@ -1930,7 +1997,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -1938,7 +2005,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jul 03, 2019.
+      Last updated on Nov 12, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

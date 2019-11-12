@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>attributes &#8212; pyFormex 1.2.0-r1 documentation</title>
+    <title>attributes &#8212; pyFormex 1.1.99-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -126,7 +126,6 @@
 <span class="sd">&quot;&quot;&quot;</span>
 
 <span class="kn">from</span> <span class="nn">pyformex.mydict</span> <span class="k">import</span> <span class="n">Dict</span>
-<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
 
 
 <div class="viewcode-block" id="Attributes"><a class="viewcode-back" href="../ref/attributes.html#attributes.Attributes">[docs]</a><span class="k">class</span> <span class="nc">Attributes</span><span class="p">(</span><span class="n">Dict</span><span class="p">):</span>
@@ -171,15 +170,15 @@
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; A = Attributes()</span>
 <span class="sd">    &gt;&gt;&gt; A</span>
-<span class="sd">    Dict({})</span>
+<span class="sd">    Attributes({})</span>
 <span class="sd">    &gt;&gt;&gt; A(color=&#39;red&#39;,alpha=0.7,ontop=True)</span>
 <span class="sd">    &gt;&gt;&gt; A</span>
-<span class="sd">    Dict({&#39;color&#39;: &#39;red&#39;, &#39;alpha&#39;: 0.7, &#39;ontop&#39;: True})</span>
+<span class="sd">    Attributes({&#39;color&#39;: &#39;red&#39;, &#39;alpha&#39;: 0.7, &#39;ontop&#39;: True})</span>
 <span class="sd">    &gt;&gt;&gt; A[&#39;alpha&#39;] = 0.8</span>
 <span class="sd">    &gt;&gt;&gt; A.color = &#39;blue&#39;</span>
 <span class="sd">    &gt;&gt;&gt; A.ontop = None       # remove &#39;ontop&#39;</span>
 <span class="sd">    &gt;&gt;&gt; A</span>
-<span class="sd">    Dict({&#39;color&#39;: &#39;blue&#39;, &#39;alpha&#39;: 0.8})</span>
+<span class="sd">    Attributes({&#39;color&#39;: &#39;blue&#39;, &#39;alpha&#39;: 0.8})</span>
 <span class="sd">    &gt;&gt;&gt; A = Attributes({&#39;alpha&#39;: 0.8, &#39;color&#39;: &#39;blue&#39;})</span>
 <span class="sd">    &gt;&gt;&gt; A.ontop is None</span>
 <span class="sd">    True</span>
@@ -188,25 +187,25 @@
 
 <span class="sd">    &gt;&gt;&gt; B = Attributes(default_factory=A, color=&#39;green&#39;)</span>
 <span class="sd">    &gt;&gt;&gt; B</span>
-<span class="sd">    Dict({&#39;color&#39;: &#39;green&#39;})</span>
+<span class="sd">    Attributes({&#39;color&#39;: &#39;green&#39;})</span>
 <span class="sd">    &gt;&gt;&gt; B.color, B.alpha      # alpha found in A</span>
 <span class="sd">    (&#39;green&#39;, 0.8)</span>
 <span class="sd">    &gt;&gt;&gt; A.clear()</span>
 <span class="sd">    &gt;&gt;&gt; A</span>
-<span class="sd">    Dict({})</span>
+<span class="sd">    Attributes({})</span>
 <span class="sd">    &gt;&gt;&gt; A[&#39;alpha&#39;], A.alpha, A(&#39;alpha&#39;)     # all mechanisms still working</span>
 <span class="sd">    (None, None, None)</span>
 <span class="sd">    &gt;&gt;&gt; B[&#39;alpha&#39;], B.alpha, B(&#39;alpha&#39;)</span>
 <span class="sd">    (None, None, None)</span>
 <span class="sd">    &gt;&gt;&gt; B(color=None,alpha=1.0)            # remove and change in 1 operation</span>
 <span class="sd">    &gt;&gt;&gt; B</span>
-<span class="sd">    Dict({&#39;alpha&#39;: 1.0})</span>
+<span class="sd">    Attributes({&#39;alpha&#39;: 1.0})</span>
 <span class="sd">    &gt;&gt;&gt; B.update(color=None)     # update can be used to enter None values.</span>
 <span class="sd">    &gt;&gt;&gt; B</span>
-<span class="sd">    Dict({&#39;alpha&#39;: 1.0, &#39;color&#39;: None})</span>
+<span class="sd">    Attributes({&#39;alpha&#39;: 1.0, &#39;color&#39;: None})</span>
 <span class="sd">    &gt;&gt;&gt; B[&#39;alpha&#39;] = None</span>
 <span class="sd">    &gt;&gt;&gt; B</span>
-<span class="sd">    Dict({&#39;color&#39;: None})</span>
+<span class="sd">    Attributes({&#39;color&#39;: None})</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
     <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">default_factory</span><span class="o">=</span><span class="n">Dict</span><span class="o">.</span><span class="n">returnNone</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
@@ -234,11 +233,8 @@
         <span class="k">else</span><span class="p">:</span>
             <span class="n">Dict</span><span class="o">.</span><span class="fm">__setitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
 
-    <span class="fm">__setattr__</span> <span class="o">=</span> <span class="fm">__setitem__</span>
+    <span class="fm">__setattr__</span> <span class="o">=</span> <span class="fm">__setitem__</span></div>
 
-
-    <span class="k">def</span> <span class="nf">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">f</span><span class="s2">&quot;</span><span class="si">{self.__class__}</span><span class="s2"> @{id(self)}&quot;</span></div>
 
 <span class="c1"># End</span>
 </pre></div>
@@ -258,7 +254,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -266,7 +262,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jul 03, 2019.
+      Last updated on Nov 12, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

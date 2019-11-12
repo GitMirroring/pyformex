@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>25. simple — Predefined geometries with a simple shape. &#8212; pyFormex 1.2.0-r1 documentation</title>
+    <title>25. simple — Predefined geometries with a simple shape. &#8212; pyFormex 1.1.99-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="project.html" title="24. project — project.py"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -129,7 +129,7 @@ contents.</p>
 <code class="descclassname">simple.</code><code class="descname">shape</code><span class="sig-paren">(</span><em>name</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/simple.html#shape"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#simple.shape" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a Formex with one of the predefined named shapes.</p>
 <p>This is a convenience function returning a plex-2 Formex constructed
-from one of the patterns defined in the simple.Pattern dictionary.
+from one of the patterns defined in the Pattern dictionary.
 Currently, the following pattern names are defined:
 ‘line’, ‘angle’, ‘square’, ‘plus’, ‘cross’, ‘diamond’, ‘rtriangle’, ‘cube’,
 ‘star’, ‘star3d’.
@@ -140,6 +140,19 @@ See the Pattern example.</p>
 <dt id="simple.randomPoints">
 <code class="descclassname">simple.</code><code class="descname">randomPoints</code><span class="sig-paren">(</span><em>n, bbox=[[0.0, 0.0, 0.0], [1.0, 1.0, 1.0]]</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/simple.html#randomPoints"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#simple.randomPoints" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create n random points in a specified bbox.</p>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">randomPoints</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">X</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(10, 3)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">X</span> <span class="o">&gt;=</span> <span class="mf">0.</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">(),</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">X</span> <span class="o">&lt;=</span> <span class="mf">1.</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<span class="go">(True, True)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">randomPoints</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="n">bbox</span><span class="o">=</span><span class="p">[[</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">],[</span><span class="mf">2.</span><span class="p">,</span><span class="mf">2.</span><span class="p">,</span><span class="mf">2.</span><span class="p">]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">X</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(15, 3)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">X</span> <span class="o">&gt;=</span> <span class="mf">1.</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">(),</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">X</span> <span class="o">&lt;=</span> <span class="mf">2.</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<span class="go">(True, True)</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="function">
@@ -237,7 +250,7 @@ Each face of the cube is represented by two triangles.</p>
 
 <dl class="function">
 <dt id="simple.circle">
-<code class="descclassname">simple.</code><code class="descname">circle</code><span class="sig-paren">(</span><em>a1=2.0</em>, <em>a2=0.0</em>, <em>a3=360.0</em>, <em>r=None</em>, <em>n=None</em>, <em>c=None</em>, <em>eltype='line2'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/simple.html#circle"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#simple.circle" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">simple.</code><code class="descname">circle</code><span class="sig-paren">(</span><em>a1=2.0</em>, <em>a2=0.0</em>, <em>a3=360.0</em>, <em>r=None</em>, <em>n=None</em>, <em>c=None</em>, <em>eltype='line2'</em>, <em>angle_spec=0.017453292519943295</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/simple.html#circle"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#simple.circle" title="Permalink to this definition">¶</a></dt>
 <dd><p>A polygonal approximation of a circle or arc.</p>
 <p>All points generated by this function lie on a circle with unit radius at
 the origin in the x-y-plane.</p>
@@ -265,6 +278,45 @@ in 3D space:</p>
 <li><cite>n</cite>: the normal on the plane of the circle</li>
 <li><cite>c</cite>: the center of the circle</li>
 </ul>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">circle</span><span class="p">(</span><span class="mf">90.</span><span class="p">,</span> <span class="mf">90.</span><span class="p">)</span><span class="o">.</span><span class="n">coords</span>
+<span class="go">Coords([[[ 1.,  0.,  0.],</span>
+<span class="go">         [ 0.,  1.,  0.]],</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="go">        [[ 0.,  1.,  0.],</span>
+<span class="go">         [-1.,  0.,  0.]],</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="go">        [[-1.,  0.,  0.],</span>
+<span class="go">         [-0., -1.,  0.]],</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="go">        [[-0., -1.,  0.],</span>
+<span class="go">         [ 1., -0.,  0.]]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">circle</span><span class="p">(</span><span class="mf">90.</span><span class="p">,</span> <span class="mf">45.</span><span class="p">)</span><span class="o">.</span><span class="n">coords</span>
+<span class="go">Coords([[[ 1.  ,  0.  ,  0.  ],</span>
+<span class="go">         [ 0.  ,  1.  ,  0.  ]],</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="go">        [[ 0.71,  0.71,  0.  ],</span>
+<span class="go">         [-0.71,  0.71,  0.  ]],</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="go">        [[ 0.  ,  1.  ,  0.  ],</span>
+<span class="go">         [-1.  ,  0.  ,  0.  ]],</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="go">        [[-0.71,  0.71,  0.  ],</span>
+<span class="go">         [-0.71, -0.71,  0.  ]],</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="go">        [[-1.  ,  0.  ,  0.  ],</span>
+<span class="go">         [-0.  , -1.  ,  0.  ]],</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="go">        [[-0.71, -0.71,  0.  ],</span>
+<span class="go">         [ 0.71, -0.71,  0.  ]],</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="go">        [[-0.  , -1.  ,  0.  ],</span>
+<span class="go">         [ 1.  , -0.  ,  0.  ]],</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="go">        [[ 0.71, -0.71,  0.  ],</span>
+<span class="go">         [ 0.71,  0.71,  0.  ]]])</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="function">
@@ -498,7 +550,7 @@ The default is the global axes.</p>
         <li class="right" >
           <a href="project.html" title="24. project — project.py"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -506,7 +558,7 @@ The default is the global axes.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jul 03, 2019.
+      Last updated on Nov 12, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

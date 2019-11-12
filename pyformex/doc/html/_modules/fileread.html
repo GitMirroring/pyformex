@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>fileread &#8212; pyFormex 1.2.0-r1 documentation</title>
+    <title>fileread &#8212; pyFormex 1.1.99-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -119,26 +119,470 @@
 <span class="c1">##  along with this program.  If not, see http://www.gnu.org/licenses/.</span>
 <span class="c1">##</span>
 
-<span class="sd">&quot;&quot;&quot;Read geometry from file in a whole number of formats.</span>
+<span class="sd">&quot;&quot;&quot;Read geometry from files in a number of formats.</span>
 
 <span class="sd">This module defines basic routines to read geometrical data</span>
 <span class="sd">from a file and the specialized importers to read files in a number of</span>
 <span class="sd">well known standardized formats.</span>
-
-<span class="sd">The basic routines are very versatile as well as optimized (using the version</span>
-<span class="sd">in the pyFormex C-library) and allow to easily create new exporters for</span>
-<span class="sd">other formats.</span>
 <span class="sd">&quot;&quot;&quot;</span>
+
+<span class="kn">import</span> <span class="nn">re</span>
 
 <span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 
 <span class="kn">import</span> <span class="nn">pyformex</span> <span class="k">as</span> <span class="nn">pf</span>
-<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">Path</span>
 <span class="kn">import</span> <span class="nn">pyformex.arraytools</span> <span class="k">as</span> <span class="nn">at</span>
+<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
+<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">Path</span>
 <span class="kn">from</span> <span class="nn">pyformex.connectivity</span> <span class="k">import</span> <span class="n">Connectivity</span>
 <span class="kn">from</span> <span class="nn">pyformex.coords</span> <span class="k">import</span> <span class="n">Coords</span>
 <span class="kn">from</span> <span class="nn">pyformex.mesh</span> <span class="k">import</span> <span class="n">Mesh</span>
-<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;readOFF&#39;</span><span class="p">,</span> <span class="s1">&#39;readGTS&#39;</span><span class="p">,</span> <span class="s1">&#39;readSTL&#39;</span><span class="p">]</span>
+
+
+<div class="viewcode-block" id="readOFF"><a class="viewcode-back" href="../ref/fileread.html#fileread.readOFF">[docs]</a><span class="k">def</span> <span class="nf">readOFF</span><span class="p">(</span><span class="n">fn</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Read a surface mesh from an OFF file.</span>
+
+<span class="sd">    Note</span>
+<span class="sd">    ----</span>
+<span class="sd">    All the faces in the file should have 3 vertices.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    fn: :term:`path_like`</span>
+<span class="sd">        The name of a file in OFF format, commonly having a suffix &#39;.off&#39;.</span>
+<span class="sd">        If the name ends with &#39;.off.gz&#39; or &#39;.off.bz2&#39;, then the file will</span>
+<span class="sd">        transparently be uncompressed during reading.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    coords: float array (ncoords, 3)</span>
+<span class="sd">        The coordinates of all vertices.</span>
+<span class="sd">    elems: int array (nelems,3)</span>
+<span class="sd">        The element connectivity table.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from .filewrite import writeOFF</span>
+<span class="sd">    &gt;&gt;&gt; f = Path(&#39;test_filewrite.off&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; M = Mesh(eltype=&#39;quad4&#39;).convert(&#39;tri3-u&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; writeOFF(f, M)</span>
+<span class="sd">    &gt;&gt;&gt; coords, elems = readOFF(f)</span>
+<span class="sd">    &gt;&gt;&gt; print(coords)</span>
+<span class="sd">    [[ 0.  0.  0.]</span>
+<span class="sd">     [ 1.  0.  0.]</span>
+<span class="sd">     [ 1.  1.  0.]</span>
+<span class="sd">     [ 0.  1.  0.]]</span>
+<span class="sd">    &gt;&gt;&gt; print(elems)</span>
+<span class="sd">    [[0 1 2]</span>
+<span class="sd">     [2 3 0]]</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">fn</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">verbose</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">f</span><span class="s2">&quot;Read OFF file {fn.absolute()}&quot;</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">utils</span><span class="o">.</span><span class="n">File</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fil</span><span class="p">:</span>
+        <span class="n">head</span> <span class="o">=</span> <span class="n">fil</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">head</span> <span class="o">!=</span> <span class="s2">&quot;OFF&quot;</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;</span><span class="si">{fn}</span><span class="s2"> is not an OFF file!&quot;</span><span class="p">)</span>
+        <span class="n">nnodes</span><span class="p">,</span> <span class="n">nelems</span><span class="p">,</span> <span class="n">nedges</span> <span class="o">=</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">fil</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">()]</span>
+        <span class="n">nodes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fromfile</span><span class="p">(</span><span class="n">file</span><span class="o">=</span><span class="n">fil</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">at</span><span class="o">.</span><span class="n">Float</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="mi">3</span> <span class="o">*</span> <span class="n">nnodes</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">)</span>
+        <span class="c1"># elems have number of vertices + 3 vertex numbers</span>
+        <span class="n">elems</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fromfile</span><span class="p">(</span><span class="n">file</span><span class="o">=</span><span class="n">fil</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="mi">4</span> <span class="o">*</span> <span class="n">nelems</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">)</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">verbose</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">f</span><span class="s2">&quot;Got </span><span class="si">{nnodes}</span><span class="s2"> nodes and </span><span class="si">{nelems}</span><span class="s2"> elems&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">nodes</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)),</span> <span class="n">elems</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">))[:,</span> <span class="mi">1</span><span class="p">:]</span></div>
+
+
+<div class="viewcode-block" id="readGTS"><a class="viewcode-back" href="../ref/fileread.html#fileread.readGTS">[docs]</a><span class="k">def</span> <span class="nf">readGTS</span><span class="p">(</span><span class="n">fn</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Read a surface mesh from a GTS file.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    fn: :term:`path_like`</span>
+<span class="sd">        The name of a file in GTS format, commonly having a suffix &#39;.gts&#39;.</span>
+<span class="sd">        If the name ends with &#39;.gts.gz&#39; or &#39;.gts.bz2&#39;, then the file will</span>
+<span class="sd">        transparently be uncompressed during reading.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    coords: float array (ncoords, 3)</span>
+<span class="sd">        The coordinates of all vertices.</span>
+<span class="sd">    edges: int array (nedges,2)</span>
+<span class="sd">        The edges to nodes connectivity table.</span>
+<span class="sd">    faces: int array (nfaces,2)</span>
+<span class="sd">        The faces to edges connectivity table.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from .filewrite import writeGTS</span>
+<span class="sd">    &gt;&gt;&gt; f = Path(&#39;test_filewrite.gts&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; M = Mesh(eltype=&#39;quad4&#39;).convert(&#39;tri3-u&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; writeGTS(f, M.toSurface())</span>
+<span class="sd">    &gt;&gt;&gt; coords, edges, faces = readGTS(f)</span>
+<span class="sd">    &gt;&gt;&gt; print(coords)</span>
+<span class="sd">    [[ 0.  0.  0.]</span>
+<span class="sd">     [ 1.  0.  0.]</span>
+<span class="sd">     [ 1.  1.  0.]</span>
+<span class="sd">     [ 0.  1.  0.]]</span>
+<span class="sd">    &gt;&gt;&gt; print(edges)</span>
+<span class="sd">    [[0 1]</span>
+<span class="sd">     [1 2]</span>
+<span class="sd">     [2 0]</span>
+<span class="sd">     [2 3]</span>
+<span class="sd">     [3 0]]</span>
+<span class="sd">    &gt;&gt;&gt; print(faces)</span>
+<span class="sd">    [[0 1 2]</span>
+<span class="sd">     [3 4 2]]</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">fn</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">verbose</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">f</span><span class="s2">&quot;Read GTS file {fn.absolute()}&quot;</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">utils</span><span class="o">.</span><span class="n">File</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fil</span><span class="p">:</span>
+        <span class="n">header</span> <span class="o">=</span> <span class="n">fil</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+        <span class="n">ncoords</span><span class="p">,</span> <span class="n">nedges</span><span class="p">,</span> <span class="n">nfaces</span> <span class="o">=</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">header</span><span class="p">[:</span><span class="mi">3</span><span class="p">]]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">header</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">7</span> <span class="ow">and</span> <span class="n">header</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">&#39;Binary&#39;</span><span class="p">):</span>
+            <span class="n">sep</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="s2">&quot;We can not read binary GTS format yet. &quot;</span>
+                <span class="s2">&quot;See https://savannah.nongnu.org/bugs/index.php?38608. &quot;</span>
+                <span class="s2">&quot;Maybe you should recompile the extra/gts commands.&quot;</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">sep</span> <span class="o">=</span> <span class="s1">&#39; &#39;</span>
+        <span class="n">coords</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fromfile</span><span class="p">(</span>
+            <span class="n">fil</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">at</span><span class="o">.</span><span class="n">Float</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="mi">3</span> <span class="o">*</span> <span class="n">ncoords</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="n">sep</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+        <span class="n">edges</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fromfile</span><span class="p">(</span>
+            <span class="n">fil</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="mi">2</span> <span class="o">*</span> <span class="n">nedges</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
+        <span class="n">faces</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fromfile</span><span class="p">(</span>
+            <span class="n">fil</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="mi">3</span> <span class="o">*</span> <span class="n">nfaces</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">verbose</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">f</span><span class="s2">&quot;Got </span><span class="si">{ncoords}</span><span class="s2"> coords, </span><span class="si">{nedges}</span><span class="s2"> edges, </span><span class="si">{nfaces}</span><span class="s2"> faces&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">coords</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">ncoords</span> <span class="ow">or</span> \
+       <span class="n">edges</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">nedges</span> <span class="ow">or</span> \
+       <span class="n">faces</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">nfaces</span><span class="p">:</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">verbose</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;Error reading GTS file! Result may be incomplete.&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">coords</span><span class="p">,</span> <span class="n">edges</span><span class="p">,</span> <span class="n">faces</span></div>
+
+
+<div class="viewcode-block" id="readSTL"><a class="viewcode-back" href="../ref/fileread.html#fileread.readSTL">[docs]</a><span class="k">def</span> <span class="nf">readSTL</span><span class="p">(</span><span class="n">fn</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Read a surface mesh from an STL file.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    fn: :term:`path_like`</span>
+<span class="sd">        The name of a file in STL format, commonly having a suffix &#39;.stl&#39;.</span>
+<span class="sd">        If the name ends with &#39;.gz&#39; or &#39;.bz2&#39;, then the file will</span>
+<span class="sd">        transparently be uncompressed during reading.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    coords: float array (ncoords, 3)</span>
+<span class="sd">        The coordinates of all vertices.</span>
+<span class="sd">    edges: int array (nedges,2)</span>
+<span class="sd">        The edges to nodes connectivity table.</span>
+<span class="sd">    faces: int array (nfaces,2)</span>
+<span class="sd">        The faces to edges connectivity table.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    STL files come in ascii and binary formats. As there is no simple</span>
+<span class="sd">    way to detect the format, a binary read is tried first, and if</span>
+<span class="sd">    unsuccessful, the ascii read is tried next.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from .filewrite import writeSTL</span>
+<span class="sd">    &gt;&gt;&gt; f = Path(&#39;test_filewrite.stl&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; M = Mesh(eltype=&#39;quad4&#39;).convert(&#39;tri3-u&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; writeSTL(f, M.toFormex().coords, binary=True, color=[255,0,0,128])</span>
+<span class="sd">    &gt;&gt;&gt; coords, normals, color = readSTL(f)</span>
+<span class="sd">    &gt;&gt;&gt; print(coords)</span>
+<span class="sd">    [[[ 0.  0.  0.]</span>
+<span class="sd">      [ 1.  0.  0.]</span>
+<span class="sd">      [ 1.  1.  0.]]</span>
+<span class="sd">    &lt;BLANKLINE&gt;</span>
+<span class="sd">     [[ 1.  1.  0.]</span>
+<span class="sd">      [ 0.  1.  0.]</span>
+<span class="sd">      [ 0.  0.  0.]]]</span>
+<span class="sd">    &gt;&gt;&gt; print(normals)</span>
+<span class="sd">    [[ 0.  0.  1.]</span>
+<span class="sd">     [ 0.  0.  1.]]</span>
+<span class="sd">    &gt;&gt;&gt; print(color)</span>
+<span class="sd">    (1.0, 0.0, 0.0)</span>
+<span class="sd">    &gt;&gt;&gt; writeSTL(f, M.toFormex().coords, binary=False)</span>
+<span class="sd">    &gt;&gt;&gt; coords, normals, color = readSTL(f)</span>
+<span class="sd">    &gt;&gt;&gt; print(coords)</span>
+<span class="sd">    [[[ 0.  0.  0.]</span>
+<span class="sd">      [ 1.  0.  0.]</span>
+<span class="sd">      [ 1.  1.  0.]]</span>
+<span class="sd">    &lt;BLANKLINE&gt;</span>
+<span class="sd">     [[ 1.  1.  0.]</span>
+<span class="sd">      [ 0.  1.  0.]</span>
+<span class="sd">      [ 0.  0.  0.]]]</span>
+<span class="sd">    &gt;&gt;&gt; print(normals)</span>
+<span class="sd">    [[ 0.  0.  1.]</span>
+<span class="sd">     [ 0.  0.  1.]]</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">fn</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">verbose</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">f</span><span class="s2">&quot;Read STL file {fn.absolute()}&quot;</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">utils</span><span class="o">.</span><span class="n">File</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="s1">&#39;rb&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fil</span><span class="p">:</span>
+        <span class="n">head</span> <span class="o">=</span> <span class="n">fil</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+        <span class="n">asc</span> <span class="o">=</span> <span class="n">head</span><span class="p">[:</span><span class="mi">5</span><span class="p">]</span> <span class="o">==</span> <span class="sa">b</span><span class="s1">&#39;solid&#39;</span>
+        <span class="n">fil</span><span class="o">.</span><span class="n">seek</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">verbose</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">f</span><span class="s2">&quot;Reading {&#39;ascii&#39; if asc else &#39;binary&#39;} STL file&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">asc</span><span class="p">:</span>
+            <span class="n">coords</span><span class="p">,</span> <span class="n">normals</span> <span class="o">=</span> <span class="n">read_stl_asc</span><span class="p">(</span><span class="n">fil</span><span class="p">)</span>
+            <span class="n">color</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">coords</span><span class="p">,</span> <span class="n">normals</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="n">read_stl_bin</span><span class="p">(</span><span class="n">fil</span><span class="p">)</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">verbose</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">f</span><span class="s2">&quot;Got </span><span class="si">{coords.shape[0]}</span><span class="s2"> triangles&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">coords</span><span class="p">,</span> <span class="n">normals</span><span class="p">,</span> <span class="n">color</span></div>
+
+
+<div class="viewcode-block" id="read_stl_bin"><a class="viewcode-back" href="../ref/fileread.html#fileread.read_stl_bin">[docs]</a><span class="k">def</span> <span class="nf">read_stl_bin</span><span class="p">(</span><span class="n">fil</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Read a binary STL file.</span>
+
+<span class="sd">    Note</span>
+<span class="sd">    ----</span>
+<span class="sd">    This is a low level routine for use in readSTL. It is not intended</span>
+<span class="sd">    to be used directly.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    fil: open file</span>
+<span class="sd">        File opened in binary read mode, holding binary STL data.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    coords: Coords (ntri,3,3)</span>
+<span class="sd">        A Coords with ntri triangles. Each triangle consists of 3 vertices.</span>
+<span class="sd">    normals: Coords (ntri,3)</span>
+<span class="sd">        A Coords with ntri vectors: the outer normals on the triangles.</span>
+<span class="sd">    color: None | float array (3,)</span>
+<span class="sd">        If the STL file header contained a color in Materialise (TM) format,</span>
+<span class="sd">        the RGB color components are returned as OpenGL color components.</span>
+<span class="sd">        The alpha value is currently not returned.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">def</span> <span class="nf">addTriangle</span><span class="p">(</span><span class="n">i</span><span class="p">):</span>
+        <span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fromfile</span><span class="p">(</span><span class="n">file</span><span class="o">=</span><span class="n">fil</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">at</span><span class="o">.</span><span class="n">Float</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+        <span class="n">fil</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+
+    <span class="n">head</span> <span class="o">=</span> <span class="n">fil</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="n">head</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="sa">b</span><span class="s1">&#39;COLOR=&#39;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">i</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">i</span> <span class="o">&lt;=</span> <span class="mi">70</span><span class="p">:</span>
+        <span class="n">color</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fromstring</span><span class="p">(</span><span class="n">head</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">6</span><span class="p">:</span><span class="n">i</span> <span class="o">+</span> <span class="mi">10</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">color</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="n">ntri</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fromfile</span><span class="p">(</span><span class="n">file</span><span class="o">=</span><span class="n">fil</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">at</span><span class="o">.</span><span class="n">Int</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">ntri</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">at</span><span class="o">.</span><span class="n">Float</span><span class="p">)</span>
+    <span class="c1"># nbytes = 12*4 + 2</span>
+    <span class="p">[</span><span class="n">addTriangle</span><span class="p">(</span><span class="n">it</span><span class="p">)</span> <span class="k">for</span> <span class="n">it</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">ntri</span><span class="p">)]</span>
+    <span class="n">normals</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">x</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">])</span>
+    <span class="n">coords</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">x</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">:])</span>
+    <span class="k">if</span> <span class="n">color</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="kn">from</span> <span class="nn">pyformex.opengl.colors</span> <span class="k">import</span> <span class="n">GLcolor</span>
+        <span class="n">color</span> <span class="o">=</span> <span class="n">GLcolor</span><span class="p">(</span><span class="n">color</span><span class="p">[:</span><span class="mi">3</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">coords</span><span class="p">,</span> <span class="n">normals</span><span class="p">,</span> <span class="n">color</span></div>
+
+
+<div class="viewcode-block" id="read_stl_asc"><a class="viewcode-back" href="../ref/fileread.html#fileread.read_stl_asc">[docs]</a><span class="k">def</span> <span class="nf">read_stl_asc</span><span class="p">(</span><span class="n">fil</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Read an ascii STL file.</span>
+
+<span class="sd">    Note</span>
+<span class="sd">    ----</span>
+<span class="sd">    This is a low level routine for use in readSTL. It is not intended</span>
+<span class="sd">    to be used directly.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    fil: open file</span>
+<span class="sd">        File opened in binary read mode, holding ascii STL data.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    coords: Coords (ntri,3,3)</span>
+<span class="sd">        A Coords with ntri triangles. Each triangle consists of 3 vertices.</span>
+<span class="sd">    normals: Coords (ntri,3)</span>
+<span class="sd">        A Coords with ntri vectors: the outer normals on the triangles.</span>
+
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># different line modes and the corresponding re&#39;s</span>
+    <span class="n">solid</span><span class="p">,</span> <span class="n">facet</span><span class="p">,</span> <span class="n">outer</span><span class="p">,</span> <span class="n">vertex</span><span class="p">,</span> <span class="n">endloop</span><span class="p">,</span> <span class="n">endfacet</span><span class="p">,</span> <span class="n">endsolid</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
+    <span class="n">re_solid</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;\s*solid\s+.*&quot;</span><span class="p">)</span>
+    <span class="n">re_facet</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;\s*facet\s+normal\s+(?P&lt;data&gt;.*)&quot;</span><span class="p">)</span>
+    <span class="n">re_outer</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;\s*outer\s+loop\s*&quot;</span><span class="p">)</span>
+    <span class="n">re_vertex</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;\s*vertex\s+(?P&lt;data&gt;.*)&quot;</span><span class="p">)</span>
+    <span class="n">re_endloop</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;\s*endloop\s*&quot;</span><span class="p">)</span>
+    <span class="n">re_endfacet</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;\s*endfacet\s*&quot;</span><span class="p">)</span>
+    <span class="n">re_endsolid</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;\s*endsolid\s*&quot;</span><span class="p">)</span>
+    <span class="n">re_expect</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">solid</span><span class="p">:</span> <span class="n">re_solid</span><span class="p">,</span>
+        <span class="n">facet</span><span class="p">:</span> <span class="n">re_facet</span><span class="p">,</span>
+        <span class="n">outer</span><span class="p">:</span> <span class="n">re_outer</span><span class="p">,</span>
+        <span class="n">vertex</span><span class="p">:</span> <span class="n">re_vertex</span><span class="p">,</span>
+        <span class="n">endloop</span><span class="p">:</span> <span class="n">re_endloop</span><span class="p">,</span>
+        <span class="n">endfacet</span><span class="p">:</span> <span class="n">re_endfacet</span><span class="p">,</span>
+    <span class="p">}</span>
+
+    <span class="c1"># place to store the results</span>
+    <span class="n">normals</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">coords</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">def</span> <span class="nf">getdata</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Get 3 floats from a string&quot;&quot;&quot;</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">s</span><span class="o">.</span><span class="n">split</span><span class="p">()]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">3</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Expected 3 float values&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">data</span>
+
+    <span class="n">mode</span> <span class="o">=</span> <span class="n">solid</span>
+    <span class="n">facets</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">nverts</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">fil</span><span class="p">:</span>
+        <span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="n">m</span> <span class="o">=</span> <span class="n">re_expect</span><span class="p">[</span><span class="n">mode</span><span class="p">]</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">m</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="n">facet</span> <span class="ow">and</span> <span class="n">re_endsolid</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">line</span><span class="p">):</span>
+                <span class="c1"># We reached the end</span>
+                <span class="k">break</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Invalid input on line </span><span class="si">{count}</span><span class="s2">:</span><span class="se">\n</span><span class="si">{line}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="n">vertex</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">data</span> <span class="o">=</span> <span class="n">getdata</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+            <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Data error in line </span><span class="si">{count}</span><span class="s2">: </span><span class="se">\n</span><span class="si">{line}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">nverts</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="n">coords</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">nverts</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+                <span class="n">mode</span> <span class="o">=</span> <span class="n">endloop</span>
+        <span class="k">elif</span> <span class="n">mode</span> <span class="o">==</span> <span class="n">facet</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">data</span> <span class="o">=</span> <span class="n">getdata</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+            <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Data error in line </span><span class="si">{count}</span><span class="s2">: </span><span class="se">\n</span><span class="si">{line}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">normals</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+            <span class="n">mode</span> <span class="o">=</span> <span class="n">outer</span>
+        <span class="k">elif</span> <span class="n">mode</span> <span class="o">==</span> <span class="n">outer</span><span class="p">:</span>
+            <span class="n">nverts</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="n">mode</span> <span class="o">=</span> <span class="n">vertex</span>
+        <span class="k">elif</span> <span class="n">mode</span> <span class="o">==</span> <span class="n">endloop</span><span class="p">:</span>
+            <span class="n">mode</span> <span class="o">=</span> <span class="n">endfacet</span>
+        <span class="k">elif</span> <span class="n">mode</span> <span class="o">==</span> <span class="n">endfacet</span><span class="p">:</span>
+            <span class="n">facets</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="n">mode</span> <span class="o">=</span> <span class="n">facet</span>
+        <span class="k">elif</span> <span class="n">mode</span> <span class="o">==</span> <span class="n">solid</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">count</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;&#39;solid&#39; found on line </span><span class="si">{count}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">mode</span> <span class="o">=</span> <span class="n">facet</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Invalid input on line </span><span class="si">{count}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="n">coords</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">coords</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+    <span class="n">normals</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">normals</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">coords</span><span class="p">,</span> <span class="n">normals</span></div>
+
+
+<div class="viewcode-block" id="read_stl_cvt"><a class="viewcode-back" href="../ref/fileread.html#fileread.read_stl_cvt">[docs]</a><span class="k">def</span> <span class="nf">read_stl_cvt</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">intermediate</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Read a surface from .stl file.</span>
+
+<span class="sd">    This is done by first coverting the .stl to .gts or .off format.</span>
+<span class="sd">    The name of the intermediate file may be specified. If not, it will be</span>
+<span class="sd">    generated by changing the extension of fn to &#39;.gts&#39; or &#39;.off&#39; depending</span>
+<span class="sd">    on the setting of the &#39;surface/stlread&#39; config setting.</span>
+
+<span class="sd">    Return a coords,edges,faces or a coords,elems tuple, depending on the</span>
+<span class="sd">    intermediate format.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">ofn</span><span class="p">,</span> <span class="n">sta</span><span class="p">,</span> <span class="n">out</span> <span class="o">=</span> <span class="n">stlConvert</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">intermediate</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">sta</span><span class="p">:</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Error during conversion of file &#39;</span><span class="si">%s</span><span class="s2">&#39; to &#39;</span><span class="si">%s</span><span class="s2">&#39;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">ofn</span><span class="p">))</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">()</span>
+
+    <span class="n">ftype</span><span class="p">,</span> <span class="n">compr</span> <span class="o">=</span> <span class="n">ofn</span><span class="o">.</span><span class="n">ftype_compr</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">ftype</span> <span class="o">==</span> <span class="s1">&#39;off&#39;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">readOFF</span><span class="p">(</span><span class="n">ofn</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">ftype</span> <span class="o">==</span> <span class="s1">&#39;gts&#39;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">readGTS</span><span class="p">(</span><span class="n">ofn</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="stlConvert"><a class="viewcode-back" href="../ref/fileread.html#fileread.stlConvert">[docs]</a><span class="k">def</span> <span class="nf">stlConvert</span><span class="p">(</span><span class="n">stlname</span><span class="p">,</span> <span class="n">outname</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">binary</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="s1">&#39;-d&#39;</span><span class="p">):</span>
+    <span class="c1"># TODO: this should unzip compressed input files and zip compressed output</span>
+    <span class="sd">&quot;&quot;&quot;Convert an .stl file to .off or .gts or binary .stl format.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    stlname: :term:`path_like`</span>
+<span class="sd">        Name of an existing .stl file (either ascii or binary).</span>
+<span class="sd">    outname: str or Path</span>
+<span class="sd">        Name or suffix of the output file. The suffix defines the format</span>
+<span class="sd">        and should be one of &#39;.off&#39;, &#39;.gts&#39;, &#39;.stl&#39;, &#39;.stla&#39;, or .stlb&#39;.</span>
+<span class="sd">        If a suffix only is given (other than &#39;.stl&#39;), then the outname</span>
+<span class="sd">        will be constructed by changing the suffix of the input ``stlname``.</span>
+<span class="sd">        If not specified, the suffix of the configuration variable</span>
+<span class="sd">        &#39;surface/stlread&#39; is used.</span>
+<span class="sd">    binary: bool</span>
+<span class="sd">        Only used if the extension of ``outname`` is &#39;.stl&#39;. Defines whether</span>
+<span class="sd">        the output format is a binary or ascii STL format.</span>
+<span class="sd">    options: str</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    outname: Path</span>
+<span class="sd">        The name of the output file.</span>
+<span class="sd">    status: int</span>
+<span class="sd">        The exit status (0 if successful) of the conversion program.</span>
+<span class="sd">    stdout: str</span>
+<span class="sd">        The output of running the conversion program or a</span>
+<span class="sd">        &#39;file is already up to date&#39; message.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    If the outname file exists and its mtime is more recent than the stlname,</span>
+<span class="sd">    the outname file is considered up to date and the conversion program will</span>
+<span class="sd">    not be run.</span>
+
+<span class="sd">    The conversion program will be choosen depending on the extension.</span>
+<span class="sd">    This uses the external commands &#39;admesh&#39; or &#39;stl2gts&#39;.</span>
+
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">stlname</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">stlname</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">outname</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">outname</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;surface/stlread&#39;</span><span class="p">]</span>
+    <span class="n">outname</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">outname</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">outname</span><span class="o">.</span><span class="n">suffix</span> <span class="o">==</span> <span class="s1">&#39;&#39;</span> <span class="ow">and</span> <span class="n">outname</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">):</span>
+        <span class="c1"># It is considered as a suffix only</span>
+        <span class="n">outname</span> <span class="o">=</span> <span class="n">stlname</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="n">outname</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">outname</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span> <span class="o">==</span> <span class="n">stlname</span><span class="o">.</span><span class="n">resolve</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;stlname and outname resolve to the same file&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">outname</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span> <span class="ow">and</span> <span class="n">stlname</span><span class="o">.</span><span class="n">mtime</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">outname</span><span class="o">.</span><span class="n">mtime</span><span class="p">():</span>
+        <span class="k">return</span> <span class="n">outname</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;File &#39;</span><span class="si">%s</span><span class="s2">&#39; seems to be up to date&quot;</span> <span class="o">%</span> <span class="n">outname</span>
+
+    <span class="n">ftype</span> <span class="o">=</span> <span class="n">outname</span><span class="o">.</span><span class="n">ftype</span>
+    <span class="k">if</span> <span class="n">ftype</span> <span class="o">==</span> <span class="s1">&#39;stl&#39;</span> <span class="ow">and</span> <span class="n">binary</span><span class="p">:</span>
+        <span class="n">ftype</span> <span class="o">=</span> <span class="s1">&#39;stlb&#39;</span>
+
+    <span class="k">if</span> <span class="n">ftype</span> <span class="o">==</span> <span class="s1">&#39;off&#39;</span><span class="p">:</span>
+        <span class="n">utils</span><span class="o">.</span><span class="n">External</span><span class="o">.</span><span class="n">has</span><span class="p">(</span><span class="s1">&#39;admesh&#39;</span><span class="p">)</span>
+        <span class="n">cmd</span> <span class="o">=</span> <span class="s2">&quot;admesh </span><span class="si">%s</span><span class="s2"> --write-off &#39;</span><span class="si">%s</span><span class="s2">&#39; &#39;</span><span class="si">%s</span><span class="s2">&#39;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">options</span><span class="p">,</span> <span class="n">outname</span><span class="p">,</span> <span class="n">stlname</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">ftype</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;stl&#39;</span><span class="p">,</span> <span class="s1">&#39;stla&#39;</span><span class="p">]:</span>
+        <span class="n">utils</span><span class="o">.</span><span class="n">External</span><span class="o">.</span><span class="n">has</span><span class="p">(</span><span class="s1">&#39;admesh&#39;</span><span class="p">)</span>
+        <span class="n">cmd</span> <span class="o">=</span> <span class="s2">&quot;admesh </span><span class="si">%s</span><span class="s2"> -a &#39;</span><span class="si">%s</span><span class="s2">&#39; &#39;</span><span class="si">%s</span><span class="s2">&#39;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">options</span><span class="p">,</span> <span class="n">outname</span><span class="p">,</span> <span class="n">stlname</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">ftype</span> <span class="o">==</span> <span class="s1">&#39;stlb&#39;</span><span class="p">:</span>
+        <span class="n">utils</span><span class="o">.</span><span class="n">External</span><span class="o">.</span><span class="n">has</span><span class="p">(</span><span class="s1">&#39;admesh&#39;</span><span class="p">)</span>
+        <span class="n">cmd</span> <span class="o">=</span> <span class="s2">&quot;admesh </span><span class="si">%s</span><span class="s2"> -b &#39;</span><span class="si">%s</span><span class="s2">&#39; &#39;</span><span class="si">%s</span><span class="s2">&#39;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">options</span><span class="p">,</span> <span class="n">outname</span><span class="p">,</span> <span class="n">stlname</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">ftype</span> <span class="o">==</span> <span class="s1">&#39;gts&#39;</span><span class="p">:</span>
+        <span class="n">cmd</span> <span class="o">=</span> <span class="s2">&quot;stl2gts &lt; &#39;</span><span class="si">%s</span><span class="s2">&#39; &gt; &#39;</span><span class="si">%s</span><span class="s2">&#39;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">stlname</span><span class="p">,</span> <span class="n">outname</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">outname</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;Can not convert file &#39;</span><span class="si">%s</span><span class="s2">&#39; to &#39;</span><span class="si">%s</span><span class="s2">&#39;&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">stlname</span><span class="p">,</span> <span class="n">outname</span><span class="p">)</span>
+
+    <span class="n">P</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">shell</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">outname</span><span class="p">,</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span><span class="p">,</span> <span class="n">P</span><span class="o">.</span><span class="n">out</span></div>
+
 
 <span class="c1"># Global variables used by some funnctions</span>
 <span class="n">filename</span> <span class="o">=</span> <span class="kc">None</span>
@@ -185,9 +629,9 @@
 
 <span class="sd">    Returns a dict:</span>
 
-<span class="sd">    - `coords`: a Coords with all nodes</span>
-<span class="sd">    - `elems`: a list of Connectivities</span>
-<span class="sd">    - `esets`: a list of element sets</span>
+<span class="sd">    - &#39;coords&#39;: a Coords with all nodes</span>
+<span class="sd">    - &#39;elems&#39;: a list of Connectivities</span>
+<span class="sd">    - &#39;esets&#39;: a list of element sets</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">d</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="n">fil</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">)</span>
@@ -266,108 +710,9 @@
             <span class="p">]</span>
             <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;ELEM TYPES: </span><span class="si">%s</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="p">[</span><span class="n">e</span><span class="o">.</span><span class="n">eltype</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">elems</span><span class="p">])</span>
             <span class="n">fem</span><span class="p">[</span><span class="n">part</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">]]</span> <span class="o">=</span> <span class="n">fe</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span> <span class="n">elems</span><span class="p">)</span>
-        <span class="k">except</span><span class="p">:</span>
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
             <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Skipping part </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">part</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">])</span>
     <span class="k">return</span> <span class="n">fem</span></div>
-
-
-<div class="viewcode-block" id="read_off"><a class="viewcode-back" href="../ref/fileread.html#fileread.read_off">[docs]</a><span class="k">def</span> <span class="nf">read_off</span><span class="p">(</span><span class="n">fn</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Read an OFF surface mesh.</span>
-
-<span class="sd">    The mesh should consist of only triangles!</span>
-<span class="sd">    Returns a nodes,elems tuple.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Reading .OFF </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">fn</span><span class="p">)</span>
-    <span class="k">with</span> <span class="n">utils</span><span class="o">.</span><span class="n">File</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fil</span><span class="p">:</span>
-        <span class="n">head</span> <span class="o">=</span> <span class="n">fil</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
-        <span class="k">if</span> <span class="n">head</span> <span class="o">!=</span> <span class="s2">&quot;OFF&quot;</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2"> is not an OFF file!&quot;</span> <span class="o">%</span> <span class="n">fn</span><span class="p">)</span>
-            <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span>
-        <span class="n">nnodes</span><span class="p">,</span> <span class="n">nelems</span><span class="p">,</span> <span class="n">nedges</span> <span class="o">=</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">fil</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">()]</span>
-        <span class="n">nodes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fromfile</span><span class="p">(</span><span class="n">file</span><span class="o">=</span><span class="n">fil</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">at</span><span class="o">.</span><span class="n">Float</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="mi">3</span> <span class="o">*</span> <span class="n">nnodes</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">)</span>
-        <span class="c1"># elems have number of vertices + 3 vertex numbers</span>
-        <span class="n">elems</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fromfile</span><span class="p">(</span><span class="n">file</span><span class="o">=</span><span class="n">fil</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="mi">4</span> <span class="o">*</span> <span class="n">nelems</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Read </span><span class="si">%d</span><span class="s2"> nodes and </span><span class="si">%d</span><span class="s2"> elems&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">nnodes</span><span class="p">,</span> <span class="n">nelems</span><span class="p">))</span>
-    <span class="k">return</span> <span class="n">nodes</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)),</span> <span class="n">elems</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">))[:,</span> <span class="mi">1</span><span class="p">:]</span></div>
-
-
-<div class="viewcode-block" id="read_gts"><a class="viewcode-back" href="../ref/fileread.html#fileread.read_gts">[docs]</a><span class="k">def</span> <span class="nf">read_gts</span><span class="p">(</span><span class="n">fn</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Read a GTS surface mesh.</span>
-
-<span class="sd">    Return a coords,edges,faces tuple.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Reading GTS file </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">fn</span><span class="p">)</span>
-    <span class="k">with</span> <span class="n">utils</span><span class="o">.</span><span class="n">File</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fil</span><span class="p">:</span>
-        <span class="n">header</span> <span class="o">=</span> <span class="n">fil</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
-        <span class="n">ncoords</span><span class="p">,</span> <span class="n">nedges</span><span class="p">,</span> <span class="n">nfaces</span> <span class="o">=</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">header</span><span class="p">[:</span><span class="mi">3</span><span class="p">]]</span>
-        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">header</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">7</span> <span class="ow">and</span> <span class="n">header</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">&#39;Binary&#39;</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
-                <span class="s2">&quot;We can not read binary GTS format yet. See https://savannah.nongnu.org/bugs/index.php?38608. Maybe you should recompile the extra/gts commands.&quot;</span>
-            <span class="p">)</span>
-            <span class="n">sep</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">sep</span> <span class="o">=</span> <span class="s1">&#39; &#39;</span>
-        <span class="n">coords</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fromfile</span><span class="p">(</span>
-            <span class="n">fil</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">at</span><span class="o">.</span><span class="n">Float</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="mi">3</span> <span class="o">*</span> <span class="n">ncoords</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="n">sep</span>
-        <span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
-        <span class="n">edges</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fromfile</span><span class="p">(</span>
-            <span class="n">fil</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="mi">2</span> <span class="o">*</span> <span class="n">nedges</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span>
-        <span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
-        <span class="n">faces</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fromfile</span><span class="p">(</span>
-            <span class="n">fil</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="mi">3</span> <span class="o">*</span> <span class="n">nfaces</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span>
-        <span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Read </span><span class="si">%d</span><span class="s2"> coords, </span><span class="si">%d</span><span class="s2"> edges, </span><span class="si">%d</span><span class="s2"> faces&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">ncoords</span><span class="p">,</span> <span class="n">nedges</span><span class="p">,</span> <span class="n">nfaces</span><span class="p">))</span>
-    <span class="k">if</span> <span class="n">coords</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">ncoords</span> <span class="ow">or</span> \
-       <span class="n">edges</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">nedges</span> <span class="ow">or</span> \
-       <span class="n">faces</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">nfaces</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Error while reading GTS file: the file is probably incorrect!&quot;</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">coords</span><span class="p">,</span> <span class="n">edges</span><span class="p">,</span> <span class="n">faces</span></div>
-
-
-<div class="viewcode-block" id="read_stl_bin"><a class="viewcode-back" href="../ref/fileread.html#fileread.read_stl_bin">[docs]</a><span class="k">def</span> <span class="nf">read_stl_bin</span><span class="p">(</span><span class="n">fn</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Read a binary stl.</span>
-
-<span class="sd">    Parameters</span>
-<span class="sd">    ----------</span>
-<span class="sd">    fn: str</span>
-<span class="sd">        Name of the file to read, holding binary STL data.</span>
-
-<span class="sd">    Returns</span>
-<span class="sd">    -------</span>
-<span class="sd">    Coords (ntri,4,3)</span>
-<span class="sd">        A Coords with ntri triangles. Each triangle consists of 4</span>
-<span class="sd">        items: the first one is the normal, the other three are the</span>
-<span class="sd">        coordinates of the vertices.</span>
-
-<span class="sd">    &quot;&quot;&quot;</span>
-
-    <span class="k">def</span> <span class="nf">addTriangle</span><span class="p">(</span><span class="n">i</span><span class="p">):</span>
-        <span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fromfile</span><span class="p">(</span><span class="n">file</span><span class="o">=</span><span class="n">fil</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">at</span><span class="o">.</span><span class="n">Float</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
-        <span class="n">fil</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
-
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Reading binary .STL </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">fn</span><span class="p">)</span>
-    <span class="n">fil</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="s1">&#39;rb&#39;</span><span class="p">)</span>
-    <span class="n">head</span> <span class="o">=</span> <span class="n">fil</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">head</span><span class="p">[:</span><span class="mi">5</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;solid&#39;</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2"> looks like an ASCII STL file!&quot;</span> <span class="o">%</span> <span class="n">fn</span><span class="p">)</span>
-    <span class="n">i</span> <span class="o">=</span> <span class="n">head</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s1">&#39;COLOR=&#39;</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">i</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">i</span> <span class="o">&lt;=</span> <span class="mi">70</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;HAS COLOR&quot;</span><span class="p">)</span>
-        <span class="n">color</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fromstring</span><span class="p">(</span><span class="n">head</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">6</span><span class="p">:</span><span class="n">i</span> <span class="o">+</span> <span class="mi">10</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">color</span> <span class="o">=</span> <span class="kc">None</span>
-
-    <span class="n">ntri</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fromfile</span><span class="p">(</span><span class="n">file</span><span class="o">=</span><span class="n">fil</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">at</span><span class="o">.</span><span class="n">Int</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Number of triangles: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">ntri</span><span class="p">)</span>
-    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">ntri</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">at</span><span class="o">.</span><span class="n">Float</span><span class="p">)</span>
-    <span class="c1">#nbytes = 12*4 + 2</span>
-    <span class="p">[</span><span class="n">addTriangle</span><span class="p">(</span><span class="n">it</span><span class="p">)</span> <span class="k">for</span> <span class="n">it</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">ntri</span><span class="p">)]</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Finished reading binary stl&quot;</span><span class="p">)</span>
-    <span class="n">x</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">color</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="kn">from</span> <span class="nn">pyformex.opengl.colors</span> <span class="k">import</span> <span class="n">GLcolor</span>
-        <span class="n">color</span> <span class="o">=</span> <span class="n">GLcolor</span><span class="p">(</span><span class="n">color</span><span class="p">[:</span><span class="mi">3</span><span class="p">])</span>
-    <span class="k">return</span> <span class="n">x</span><span class="p">,</span> <span class="n">color</span></div>
 
 
 <div class="viewcode-block" id="read_gambit_neutral"><a class="viewcode-back" href="../ref/fileread.html#fileread.read_gambit_neutral">[docs]</a><span class="k">def</span> <span class="nf">read_gambit_neutral</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;tri&#39;</span><span class="p">):</span>
@@ -399,9 +744,9 @@
     <span class="k">return</span> <span class="n">nodes</span><span class="p">,</span> <span class="n">elems</span> <span class="o">-</span> <span class="mi">1</span></div>
 
 
-<span class="c1">#TODO: deprecate this</span>
 <span class="k">def</span> <span class="nf">read_gambit_neutral_hex</span><span class="p">(</span><span class="n">fn</span><span class="p">):</span>
-    <span class="k">return</span> <span class="n">read_gambit_neutral_hex</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;hex&#39;</span><span class="p">)</span>
+    <span class="c1"># TODO: deprecate this</span>
+    <span class="k">return</span> <span class="n">read_gambit_neutral</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;hex&#39;</span><span class="p">)</span>
 
 
 <span class="c1"># End</span>
@@ -422,7 +767,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -430,7 +775,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jul 03, 2019.
+      Last updated on Nov 12, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

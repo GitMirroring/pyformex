@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>30. attributes — Attributes &#8212; pyFormex 1.2.0-r1 documentation</title>
+    <title>30. attributes — Attributes &#8212; pyFormex 1.1.99-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="varray.html" title="29. varray — Working with variable width tables."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -153,15 +153,15 @@ classes.</p>
 <p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">A</span> <span class="o">=</span> <span class="n">Attributes</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">A</span>
-<span class="go">Dict({})</span>
+<span class="go">Attributes({})</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">A</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s1">&#39;red&#39;</span><span class="p">,</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span><span class="n">ontop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">A</span>
-<span class="go">Dict({&#39;color&#39;: &#39;red&#39;, &#39;alpha&#39;: 0.7, &#39;ontop&#39;: True})</span>
+<span class="go">Attributes({&#39;color&#39;: &#39;red&#39;, &#39;alpha&#39;: 0.7, &#39;ontop&#39;: True})</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">A</span><span class="p">[</span><span class="s1">&#39;alpha&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.8</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">A</span><span class="o">.</span><span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;blue&#39;</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">A</span><span class="o">.</span><span class="n">ontop</span> <span class="o">=</span> <span class="kc">None</span>       <span class="c1"># remove &#39;ontop&#39;</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">A</span>
-<span class="go">Dict({&#39;color&#39;: &#39;blue&#39;, &#39;alpha&#39;: 0.8})</span>
+<span class="go">Attributes({&#39;color&#39;: &#39;blue&#39;, &#39;alpha&#39;: 0.8})</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">A</span> <span class="o">=</span> <span class="n">Attributes</span><span class="p">({</span><span class="s1">&#39;alpha&#39;</span><span class="p">:</span> <span class="mf">0.8</span><span class="p">,</span> <span class="s1">&#39;color&#39;</span><span class="p">:</span> <span class="s1">&#39;blue&#39;</span><span class="p">})</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">A</span><span class="o">.</span><span class="n">ontop</span> <span class="ow">is</span> <span class="kc">None</span>
 <span class="go">True</span>
@@ -170,25 +170,25 @@ classes.</p>
 <p>Create another Attributes with A as default, override color:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">B</span> <span class="o">=</span> <span class="n">Attributes</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="n">A</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;green&#39;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">B</span>
-<span class="go">Dict({&#39;color&#39;: &#39;green&#39;})</span>
+<span class="go">Attributes({&#39;color&#39;: &#39;green&#39;})</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">B</span><span class="o">.</span><span class="n">color</span><span class="p">,</span> <span class="n">B</span><span class="o">.</span><span class="n">alpha</span>      <span class="c1"># alpha found in A</span>
 <span class="go">(&#39;green&#39;, 0.8)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">A</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">A</span>
-<span class="go">Dict({})</span>
+<span class="go">Attributes({})</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">A</span><span class="p">[</span><span class="s1">&#39;alpha&#39;</span><span class="p">],</span> <span class="n">A</span><span class="o">.</span><span class="n">alpha</span><span class="p">,</span> <span class="n">A</span><span class="p">(</span><span class="s1">&#39;alpha&#39;</span><span class="p">)</span>     <span class="c1"># all mechanisms still working</span>
 <span class="go">(None, None, None)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">B</span><span class="p">[</span><span class="s1">&#39;alpha&#39;</span><span class="p">],</span> <span class="n">B</span><span class="o">.</span><span class="n">alpha</span><span class="p">,</span> <span class="n">B</span><span class="p">(</span><span class="s1">&#39;alpha&#39;</span><span class="p">)</span>
 <span class="go">(None, None, None)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">B</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>            <span class="c1"># remove and change in 1 operation</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">B</span>
-<span class="go">Dict({&#39;alpha&#39;: 1.0})</span>
+<span class="go">Attributes({&#39;alpha&#39;: 1.0})</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">B</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>     <span class="c1"># update can be used to enter None values.</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">B</span>
-<span class="go">Dict({&#39;alpha&#39;: 1.0, &#39;color&#39;: None})</span>
+<span class="go">Attributes({&#39;alpha&#39;: 1.0, &#39;color&#39;: None})</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">B</span><span class="p">[</span><span class="s1">&#39;alpha&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">B</span>
-<span class="go">Dict({&#39;color&#39;: None})</span>
+<span class="go">Attributes({&#39;color&#39;: None})</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -217,7 +217,7 @@ classes.</p>
         <li class="right" >
           <a href="varray.html" title="29. varray — Working with variable width tables."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -225,7 +225,7 @@ classes.</p>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jul 03, 2019.
+      Last updated on Nov 12, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

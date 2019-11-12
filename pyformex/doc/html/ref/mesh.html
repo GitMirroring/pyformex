@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>3. mesh — Finite element meshes in pyFormex. &#8212; pyFormex 1.2.0-r1 documentation</title>
+    <title>3. mesh — Finite element meshes in pyFormex. &#8212; pyFormex 1.1.99-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="formex.html" title="2. formex — Formex algebra in Python"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -505,13 +505,6 @@ of node j of element i.</p>
 </dd></dl>
 
 <dl class="method">
-<dt id="mesh.Mesh.ndim">
-<code class="descname">ndim</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.ndim"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.ndim" title="Permalink to this definition">¶</a></dt>
-<dd><p>Returns the dimensionality of the global coordinate space.
-Currently, this always returns 3.</p>
-</dd></dl>
-
-<dl class="method">
 <dt id="mesh.Mesh.level">
 <code class="descname">level</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.level"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.level" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the level of the elements in the Mesh.</p>
@@ -693,7 +686,7 @@ TriSurface.</p>
 eltype ‘tri3’, the resulting TriSurface is fully equivalent.
 Otherwise, a triangular approximation is returned.</td>
 </tr>
-<tr class="field-even field"><th class="field-name">Raises:</th><td class="field-body"><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.7)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a> – If the Mesh can not be converted to a TriSurface.</td>
+<tr class="field-even field"><th class="field-name">Raises:</th><td class="field-body"><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.8)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a> – If the Mesh can not be converted to a TriSurface.</td>
 </tr>
 </tbody>
 </table>
@@ -770,13 +763,13 @@ the 1-axis.</td>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>level</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – The <a class="reference internal" href="../glossary.html#term-level"><span class="xref std std-term">level</span></a> of the entities to return. If negative,
+<li><strong>level</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – The <a class="reference internal" href="../glossary.html#term-level"><span class="xref std std-term">level</span></a> of the entities to return. If negative,
 it is a value relative to the level of the caller. If non-negative,
 it specifies the absolute level. Thus, for a Mesh with a 3D
 element type, getLowerEntities(-1) returns the faces, while for a
 2D element type, it returns the edges.
 For both meshes however, getLowerEntities(+1) returns the edges.</li>
-<li><strong>unique</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, return only the unique entities.</li>
+<li><strong>unique</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, return only the unique entities.</li>
 </ul>
 </td>
 </tr>
@@ -858,7 +851,7 @@ value is None.</p>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><em>int array</em> – The sorted node numbers that are actually used in the connectivity
 table.
-For a compacted Mesh, it is equal to <code class="docutils literal notranslate"><span class="pre">arange(self.nelems)</span></code>.</td>
+For a compacted Mesh, it is equal to <code class="docutils literal notranslate"><span class="pre">np.arange(self.nelems)</span></code>.</td>
 </tr>
 </tbody>
 </table>
@@ -968,10 +961,10 @@ and the returned element to edge connectivity in the attributes
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>level</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – The <a class="reference internal" href="../glossary.html#term-level"><span class="xref std std-term">level</span></a> of the entities to return. If negative,
+<li><strong>level</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – The <a class="reference internal" href="../glossary.html#term-level"><span class="xref std std-term">level</span></a> of the entities to return. If negative,
 it is a value relative to the level of the caller. If non-negative,
 it specifies the absolute level.</li>
-<li><strong>return_indices</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, also returns an index array (nentities,2) for inverse
+<li><strong>return_indices</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, also returns an index array (nentities,2) for inverse
 lookup of the higher entity (column 0) and its local
 lower entity number (column 1).</li>
 </ul>
@@ -1029,10 +1022,10 @@ that are only connected to a single element.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>level</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – The <a class="reference internal" href="../glossary.html#term-level"><span class="xref std std-term">level</span></a> of the entities to return. If negative,
+<li><strong>level</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – The <a class="reference internal" href="../glossary.html#term-level"><span class="xref std std-term">level</span></a> of the entities to return. If negative,
 it is a value relative to the level of the caller. If non-negative,
 it specifies the absolute level.</li>
-<li><strong>compact</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True (default), the returned Mesh will be compacted. If False,
+<li><strong>compact</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True (default), the returned Mesh will be compacted. If False,
 the returned Mesh will contain all the nodes present in the
 input Mesh.</li>
 </ul>
@@ -1064,7 +1057,7 @@ the property of the element to which they belong.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>compact</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True (default), the returned Mesh will be compacted. If False,
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>compact</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True (default), the returned Mesh will be compacted. If False,
 the returned Mesh will contain all the nodes present in the
 input Mesh.</td>
 </tr>
@@ -1094,7 +1087,7 @@ the property of the element to which they belong.</td>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>return_indices</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, also returns an index array (nentities,2) for inverse
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>return_indices</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, also returns an index array (nentities,2) for inverse
 lookup of the higher entity (column 0) and its local
 lower entity number (column 1).</td>
 </tr>
@@ -1128,7 +1121,7 @@ that are only connected to a single element.</td>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>compact</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True (default), the returned Mesh will be compacted. If False,
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>compact</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True (default), the returned Mesh will be compacted. If False,
 the returned Mesh will contain all the nodes present in the
 input Mesh.</td>
 </tr>
@@ -1154,7 +1147,7 @@ the property of the element to which they belong.</td>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>compact</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True (default), the returned Mesh will be compacted. If False,
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>compact</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True (default), the returned Mesh will be compacted. If False,
 the returned Mesh will contain all the nodes present in the
 input Mesh.</td>
 </tr>
@@ -1212,7 +1205,7 @@ border of the Mesh.</td>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>nodal</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, all elements connected to a border node are removed.
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>nodal</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, all elements connected to a border node are removed.
 The default will only remove the elements returned by
 <a class="reference internal" href="#mesh.Mesh.getBorderElems" title="mesh.Mesh.getBorderElems"><code class="xref py py-meth docutils literal notranslate"><span class="pre">getBorderElems()</span></code></a>.</td>
 </tr>
@@ -1233,7 +1226,7 @@ The default will only remove the elements returned by
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>entities</strong> (int or int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – The indices of the lower entities to which connection should
 exist.</li>
-<li><strong>level</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – The <a class="reference internal" href="../glossary.html#term-level"><span class="xref std std-term">level</span></a> of the entities to which connection should
+<li><strong>level</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – The <a class="reference internal" href="../glossary.html#term-level"><span class="xref std std-term">level</span></a> of the entities to which connection should
 exist. If negative, it is a value relative to the level of the
 caller. If non-negative, it specifies the absolute level.
 Default is 0 (nodes).</li>
@@ -1259,7 +1252,7 @@ least one of the specified lower entities.</p>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>elements</strong> (int or int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Element numbers to find the adjacent elements for.</li>
-<li><strong>level</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – The <a class="reference internal" href="../glossary.html#term-level"><span class="xref std std-term">level</span></a> of the entities used to define adjacency.
+<li><strong>level</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – The <a class="reference internal" href="../glossary.html#term-level"><span class="xref std std-term">level</span></a> of the entities used to define adjacency.
 If negative, it is a value relative to the level of the
 caller. If non-negative, it specifies the absolute level.
 Default is 0 (nodes).</li>
@@ -1287,7 +1280,7 @@ of connections.</p>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>elements</strong> (int or int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Element number(s) from where to start the walk.</li>
-<li><strong>level</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – The <a class="reference internal" href="../glossary.html#term-level"><span class="xref std std-term">level</span></a> of the entities used to define connections.
+<li><strong>level</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – The <a class="reference internal" href="../glossary.html#term-level"><span class="xref std std-term">level</span></a> of the entities used to define connections.
 If negative, it is a value relative to the level of the
 caller. If non-negative, it specifies the absolute level.
 Default is 0 (nodes).</li>
@@ -1314,11 +1307,11 @@ entity of the specified level.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>level</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Hierarchic level of the geometric items connecting two elements:
+<li><strong>level</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Hierarchic level of the geometric items connecting two elements:
 0 = node, 1 = edge, 2 = face. Only values of a lower hierarchy than
 the level of the Mesh itself make sense. Default is to consider
 nodes as the connection between elements.</li>
-<li><strong>diflevel</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em>, </em><em>optional</em>) – If &gt;= level, and smaller than the level of the Mesh itself,
+<li><strong>diflevel</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>, </em><em>optional</em>) – If &gt;= level, and smaller than the level of the Mesh itself,
 elements that have a connection of this level are removed.
 Thus, in a Mesh with volume elements, self.adjacency(0,1) gives the
 adjacency of elements by a node but not by an edge.</li>
@@ -1347,15 +1340,15 @@ level is ‘point’.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>level</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Hierarchy of the geometric items connecting two elements:
+<li><strong>level</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Hierarchy of the geometric items connecting two elements:
 0 = node, 1 = edge, 2 = face. Only values of a lower hierarchy than
 the elements of the Mesh itself make sense. There are no
 connections on the upper level.</li>
-<li><strong>startat</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> or </em><em>list of ints</em>) – Initial element number(s) in the front.</li>
-<li><strong>frontinc</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Increment for the front number on each frontal step.</li>
-<li><strong>partinc</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Increment for the front number when the front gets empty and
+<li><strong>startat</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> or </em><em>list of ints</em>) – Initial element number(s) in the front.</li>
+<li><strong>frontinc</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Increment for the front number on each frontal step.</li>
+<li><strong>partinc</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Increment for the front number when the front gets empty and
 a new part is started.</li>
-<li><strong>maxval</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Maximum frontal value. If negative (default) the walk will
+<li><strong>maxval</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Maximum frontal value. If negative (default) the walk will
 continue until all elements have been reached. If non-negative,
 walking will stop as soon as the frontal value reaches this
 maximum.</li>
@@ -1419,17 +1412,17 @@ the other element without leaving the Mesh.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>sort</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a><em>, </em><em>optional</em>) – One of ‘number’ (default), ‘length’, ‘area’, ‘volume’. Defines
+<li><strong>sort</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a><em>, </em><em>optional</em>) – One of ‘number’ (default), ‘length’, ‘area’, ‘volume’. Defines
 the weights to be used in sorting the parts. Specifying another
 string will leave the parts unsorted.</li>
-<li><strong>level</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em>, </em><em>optional</em>) – Hierarchy of the geometric items connecting two elements:
+<li><strong>level</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>, </em><em>optional</em>) – Hierarchy of the geometric items connecting two elements:
 0 = node, 1 = edge, 2 = face. Only values of a lower hierarchy than
 the elements of the Mesh itself make sense. There are no
 connections on the upper level.</li>
-<li><strong>startat</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> or </em><em>list of ints</em><em>, </em><em>optional</em>) – Initial element number(s) in the front. Beware: if you specify
+<li><strong>startat</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> or </em><em>list of ints</em><em>, </em><em>optional</em>) – Initial element number(s) in the front. Beware: if you specify
 unconnected elements, their parts will be returned as a single
 part.</li>
-<li><strong>nparts</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em>, </em><em>optional</em>) – Maximum number of parts to detect. If negative, the procedure
+<li><strong>nparts</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>, </em><em>optional</em>) – Maximum number of parts to detect. If negative, the procedure
 continues until all elements have been attributed to some part.</li>
 </ul>
 </td>
@@ -1490,14 +1483,14 @@ of elements.</td>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>sel</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> or </em><em>list of ints</em>) – Initial element number(s) in the selection.</li>
-<li><strong>mode</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – <p>Specifies how a single frontal step is done:</p>
+<li><strong>sel</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> or </em><em>list of ints</em>) – Initial element number(s) in the selection.</li>
+<li><strong>mode</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – <p>Specifies how a single frontal step is done:</p>
 <ul>
 <li>’node’ : add all elements that have a node in common,</li>
 <li>’edge’ : add all elements that have an edge in common.</li>
 </ul>
 </li>
-<li><strong>nsteps</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Number of frontal steps to undertake.</li>
+<li><strong>nsteps</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Number of frontal steps to undertake.</li>
 </ul>
 </td>
 </tr>
@@ -1528,7 +1521,7 @@ The order in which the edge numbers are given is irrelevant though.</p>
 the partitioning curve(s). In this case the edge numbers will be
 determined by matching the edges centroids on the level-2 Mesh.</p>
 </li>
-<li><strong>sort</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – <p>Defines how the resulting parts are sorted (by assigning them
+<li><strong>sort</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – <p>Defines how the resulting parts are sorted (by assigning them
 increasing part numbers). The following sort criteria are currently
 defined (any other value will return the parts unsorted):</p>
 <ul>
@@ -1714,7 +1707,7 @@ a compacter scheme.</p>
 <p>If return_index is True, also returns an index specifying the
 index of the new nodes in the old node scheme.</p>
 <p class="rubric">Examples</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">arange</span><span class="p">(</span><span class="mi">5</span><span class="p">)])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">5</span><span class="p">)])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">M</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">x</span><span class="p">,[[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">4</span><span class="p">],[</span><span class="mi">4</span><span class="p">,</span><span class="mi">2</span><span class="p">]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">M</span><span class="p">,</span><span class="n">ind</span> <span class="o">=</span> <span class="n">M</span><span class="o">.</span><span class="n">compact</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">coords</span><span class="p">)</span>
@@ -1847,17 +1840,9 @@ The new element type should be set to correct value.</p>
 
 <dl class="method">
 <dt id="mesh.Mesh.hits">
-<code class="descname">hits</code><span class="sig-paren">(</span><em>entities</em>, <em>level</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.hits"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.hits" title="Permalink to this definition">¶</a></dt>
+<code class="descname">hits</code><span class="sig-paren">(</span><em>entities</em>, <em>level=0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mesh.html#Mesh.hits"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mesh.Mesh.hits" title="Permalink to this definition">¶</a></dt>
 <dd><p>Count the lower entities from a list connected to the elements.</p>
-<p><cite>entities</cite>: a single number or a list/array of entities
-<cite>level</cite>: 0 or 1 or 2 if entities are nodes or edges or faces, respectively.</p>
-<p>The numbering of the entities corresponds to self.insertLevel(level).
-Returns an (nelems,) shaped int array with the number of the
-entities from the list that are contained in each of the elements.
-This method can be used in selector expressions like:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">hits</span><span class="p">(</span><span class="n">entities</span><span class="p">,</span><span class="n">level</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
-</pre></div>
-</div>
+<p><cite>entities</cite>: a single number or a list/array of entities</p>
 </dd></dl>
 
 <dl class="method">
@@ -1911,9 +1896,9 @@ of the elements.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
-<li><strong>dir</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>)</em>) – Global axis direction of the reflection (default 0 or x-axis).</li>
-<li><strong>pos</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Offset of the mirror plane from origin (default 0.0)</li>
-<li><strong>reverse</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a><em>,</em><em>optional</em>) – If True (default), the <a class="reference internal" href="#mesh.Mesh.reverse" title="mesh.Mesh.reverse"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reverse()</span></code></a> method is called after
+<li><strong>dir</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>)</em>) – Global axis direction of the reflection (default 0 or x-axis).</li>
+<li><strong>pos</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Offset of the mirror plane from origin (default 0.0)</li>
+<li><strong>reverse</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>,</em><em>optional</em>) – If True (default), the <a class="reference internal" href="#mesh.Mesh.reverse" title="mesh.Mesh.reverse"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reverse()</span></code></a> method is called after
 the reflection to undo the element reversal caused by the
 reflection of its coordinates. This has in most cases
 the desired effect. If not, the user can set this to False
@@ -1937,12 +1922,12 @@ Thus, 3D elements can only be converted to 3D elements.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>totype</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a><em> or </em><a class="reference internal" href="elements.html#elements.ElementType" title="elements.ElementType"><em>ElementType</em></a>) – The name or type of the target element to which to convert.</li>
-<li><strong>fuse</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, the resulting Mesh will be run through <a class="reference internal" href="#mesh.Mesh.fuse" title="mesh.Mesh.fuse"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fuse()</span></code></a>
+<li><strong>totype</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a><em> or </em><a class="reference internal" href="elements.html#elements.ElementType" title="elements.ElementType"><em>ElementType</em></a>) – The name or type of the target element to which to convert.</li>
+<li><strong>fuse</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, the resulting Mesh will be run through <a class="reference internal" href="#mesh.Mesh.fuse" title="mesh.Mesh.fuse"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fuse()</span></code></a>
 before returning. If False, no fuse will be done.
 The default (None) will is a smart mode: a fuse will be
 applied if new nodes were added during the conversion.</li>
-<li><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, intermediate steps during the conversion will
+<li><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, intermediate steps during the conversion will
 be reported.</li>
 </ul>
 </td>
@@ -1951,7 +1936,7 @@ be reported.</li>
 the same geometry (possibly approximatively) as the original Mesh.</p>
 </td>
 </tr>
-<tr class="field-odd field"><th class="field-name">Raises:</th><td class="field-body"><p class="first last"><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.7)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a> – If the Mesh can not be transformed to the specified eltype.</p>
+<tr class="field-odd field"><th class="field-name">Raises:</th><td class="field-body"><p class="first last"><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.8)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a> – If the Mesh can not be transformed to the specified eltype.</p>
 </td>
 </tr>
 </tbody>
@@ -2016,7 +2001,7 @@ the number of divisions along the first, resp. second and the third
 parametric direction of the element</li>
 </ul>
 </li>
-<li><strong>fuse</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a><em>, </em><em>optional</em>) – If True (default), the resulting Mesh is completely fused.
+<li><strong>fuse</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>, </em><em>optional</em>) – If True (default), the resulting Mesh is completely fused.
 If False, the Mesh is only fused over each individual
 element of the original Mesh.</li>
 </ul>
@@ -2031,7 +2016,16 @@ smaller elements of the same type.</p>
 <div class="admonition note">
 <p class="first admonition-title">Note</p>
 <p class="last">This is currently only implemented for Meshes of type ‘tri3’
-and ‘quad4’ and ‘hex8’ and for the derived class ‘TriSurface’.</p>
+‘quad4’ and ‘hex8’ and for the derived class ‘TriSurface’.</p>
+</div>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">M</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;quad4&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">subdivide</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">M</span><span class="p">)</span>
+<span class="go">Mesh: nnodes: 18, nelems: 10, nplex: 4, level: 2, eltype: quad4</span>
+<span class="go">  BBox: [ 0.  0.  0.], [ 1.  1.  0.]</span>
+<span class="go">  Size: [ 1.  1.  0.]</span>
+<span class="go">  Area: 1.0</span>
+</pre></div>
 </div>
 </dd></dl>
 
@@ -2053,7 +2047,7 @@ If a string, it is an element name and only transforms to this
 element type will be considered.
 If False, no reduction of the degenerate elements will be
 attempted.</li>
-<li><strong>return_indices</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, also returns the element indices in the original
+<li><strong>return_indices</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, also returns the element indices in the original
 Mesh for all of the elements in the derived Meshes.</li>
 </ul>
 </td>
@@ -2129,7 +2123,7 @@ elements for the new element type</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>permutations</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.7)"><em>str</em></a>) – Defines which permutations of the nodes are allowed while still
+<li><strong>permutations</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – Defines which permutations of the nodes are allowed while still
 considering the elements duplicates. Possible values are:</li>
 <li><strong>'none'</strong> (<em>-</em>) – must have the same value at every position in order to be considered
 duplicates;</li>
@@ -2154,7 +2148,7 @@ duplicates;</li>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>order</strong> (int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> or str) – <p>If an array, it is an index with length equal to the number of
-nodes. It should be a permutation of <code class="docutils literal notranslate"><span class="pre">arange(self.nnodes())</span></code>.
+nodes. It should be a permutation of <code class="docutils literal notranslate"><span class="pre">np.arange(self.nnodes())</span></code>.
 The index specifies the node number that should come at this
 position. Thus, the order values are the old node numbers on
 the new node number positions.</p>
@@ -2184,7 +2178,7 @@ differently.</td>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>order</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> or str) – <p>If an array, it is a permutation of the numbers in
-<code class="docutils literal notranslate"><span class="pre">arange(self.nelems())</span></code>, specifying the requested order of
+<code class="docutils literal notranslate"><span class="pre">np.arange(self.nelems())</span></code>, specifying the requested order of
 the elements.</p>
 <p><code class="docutils literal notranslate"><span class="pre">order</span></code> can also be one of the following predefined strings:</p>
 <ul class="simple">
@@ -2214,7 +2208,7 @@ or faces, as specified in level.</p>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
 <li><strong>startat</strong> (int or <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, int.) – The starting element number(s).</li>
-<li><strong>level</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Specifies how elements can be reached: via node (0), edge (1)
+<li><strong>level</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Specifies how elements can be reached: via node (0), edge (1)
 or face (2).</li>
 <li><strong>mask</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, bool or int) – Flags the elements that are considered walkable. It is an int array
 with the walkable element numbers, or a bool array flagging the
@@ -2255,7 +2249,7 @@ parameter, the coords of <cite>self</cite> are not used. In many cases
 however <cite>self</cite> or <cite>self.coords</cite> will be one of the items in
 the specified <cite>coordslist</cite>.</p>
 </li>
-<li><strong>degree</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – <p>The degree of the connection. Currently only degree 1 and 2
+<li><strong>degree</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – <p>The degree of the connection. Currently only degree 1 and 2
 are supported:</p>
 <ul>
 <li>If degree is 1, every Coords from the <cite>coordslist</cite>
@@ -2270,7 +2264,7 @@ as a single Mesh.</p>
 </li>
 </ul>
 </li>
-<li><strong>loop</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, the connections with loop around the list and
+<li><strong>loop</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, the connections with loop around the list and
 connect back to the first. This is accomplished by adding the first
 Coords item back at the end of the list.</li>
 <li><strong>div</strong> (<a class="reference internal" href="../glossary.html#term-seed"><span class="xref std std-term">seed</span></a>) – <p>This parameter can only be used for degree==1.</p>
@@ -2321,7 +2315,7 @@ elements. It can be anything that is acceptable as input for
 <a class="reference internal" href="arraytools.html#arraytools.smartSeed" title="arraytools.smartSeed"><code class="xref py py-func docutils literal notranslate"><span class="pre">smartSeed()</span></code></a>.</li>
 <li><strong>dir</strong> (int (0,1,2) or float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – The direction of the extrusion: either a global axis
 number or a direction vector.</li>
-<li><strong>length</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – The length of the extrusion, measured along the direction <code class="docutils literal notranslate"><span class="pre">dir</span></code>.</li>
+<li><strong>length</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – The length of the extrusion, measured along the direction <code class="docutils literal notranslate"><span class="pre">dir</span></code>.</li>
 </ul>
 </td>
 </tr>
@@ -2341,7 +2335,7 @@ by <code class="docutils literal notranslate"><span class="pre">smartSeed(div)</
 </dl>
 </div>
 <p class="rubric">Examples</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">M</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">Formex</span><span class="p">(</span><span class="n">origin</span><span class="p">()))</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">M</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">Formex</span><span class="p">([</span><span class="mi">0</span><span class="p">]))</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">M</span><span class="p">)</span>
 <span class="go">Mesh: nnodes: 4, nelems: 3, nplex: 2, level: 1, eltype: line2</span>
 <span class="go">  BBox: [ 0.  0.  0.], [ 3.  0.  0.]</span>
@@ -2361,14 +2355,14 @@ by <code class="docutils literal notranslate"><span class="pre">smartSeed(div)</
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Number of circumferential steps</li>
+<li><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Number of circumferential steps</li>
 <li><strong>axis</strong> (int (0,1,2) or float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – The direction of the rotation axis:
 either one of 0,1,2 for a global axis, or a vector with
 3 components for a general direction.</li>
-<li><strong>angle</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – The total angle (in degrees) of the revolve operation.</li>
+<li><strong>angle</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – The total angle (in degrees) of the revolve operation.</li>
 <li><strong>around</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – If provided, it specifies a point on the rotation axis. If not,
 the rotation axis goes through the origin of the global axes.</li>
-<li><strong>loop</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, the end of the revolution will be connected back to the
+<li><strong>loop</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, the end of the revolution will be connected back to the
 start.</li>
 <li><strong>eltype</strong> (str of <code class="xref py py-class docutils literal notranslate"><span class="pre">ElementType</span></code>, optional.) – The final element type. If specified, and it does not match the
 natural extruded element type, a final conversion to this target
@@ -2443,14 +2437,14 @@ increasing shrinkage.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
-<li><strong>iterations</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – The number of iterations of the smoothing algorithm to perform.</li>
-<li><strong>lamb</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Lambda value for the lowpass filter.</li>
-<li><strong>k</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – k-value for the lowpass filter.
+<li><strong>iterations</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – The number of iterations of the smoothing algorithm to perform.</li>
+<li><strong>lamb</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Lambda value for the lowpass filter.</li>
+<li><strong>k</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – k-value for the lowpass filter.
 Values of k higher than the default can reduce shrinkage
 (up to a point where the mesh expands again), but will result
 in less smoothing per iteration.</li>
-<li><strong>edg</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, the algorithm tries to smooth the outer border of the
-mesh seperately to reduce mesh shrinkage.</li>
+<li><strong>edg</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, the algorithm tries to smooth the outer border of the
+mesh separately to reduce mesh shrinkage.</li>
 <li><strong>exclnod</strong> (<em>list of int | 'border' | 'inner'</em>) – A list of node indices to exclude from the smoothing and thus
 retaining their position.
 If set to ‘border’, all nodes on the border of the mesh will
@@ -2484,7 +2478,7 @@ nodes will be exluded from smoothing.</p>
 <li><strong>meshes</strong> (<em>list of Mesh</em>) – A list of Meshes all having the same plexitude.
 Meshes without plexitude are silently ignored: this allow empty
 Meshes to be appear in the list.</li>
-<li><strong>fuse</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True, the resulting concatenation will be fused.</li>
+<li><strong>fuse</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, the resulting concatenation will be fused.</li>
 <li><strong>*kargs</strong> – Optional extra parameters for the <a class="reference internal" href="#mesh.Mesh.fuse" title="mesh.Mesh.fuse"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fuse()</span></code></a> operation.</li>
 </ul>
 </td>
@@ -2498,6 +2492,33 @@ will be assigned property 0.
 If all meshes are without properties, so will be the result.</p>
 <p>This is a class method, and should be invoked as follows:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Mesh</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">mesh0</span><span class="p">,</span><span class="n">mesh1</span><span class="p">,</span><span class="n">mesh2</span><span class="p">])</span>
+</pre></div>
+</div>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">M0</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;quad4&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">M1</span> <span class="o">=</span> <span class="n">M0</span><span class="o">.</span><span class="n">trl</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mf">1.</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">M</span> <span class="o">=</span> <span class="n">Mesh</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">M0</span><span class="p">,</span><span class="n">M1</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">coords</span><span class="p">)</span>
+<span class="go">[[ 0.  0.  0.]</span>
+<span class="go"> [ 0.  1.  0.]</span>
+<span class="go"> [ 1.  0.  0.]</span>
+<span class="go"> [ 1.  1.  0.]</span>
+<span class="go"> [ 2.  0.  0.]</span>
+<span class="go"> [ 2.  1.  0.]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">elems</span><span class="p">)</span>
+<span class="go">[[0 2 3 1]</span>
+<span class="go"> [2 4 5 3]]</span>
+</pre></div>
+</div>
+<p>Concatenate Meshes using the same Coords block</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">M0</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span> <span class="n">M</span><span class="o">.</span><span class="n">elems</span><span class="p">[:</span><span class="mi">1</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">M1</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span> <span class="n">M</span><span class="o">.</span><span class="n">elems</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">M2</span> <span class="o">=</span> <span class="n">Mesh</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">M0</span><span class="p">,</span><span class="n">M1</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">id</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">coords</span><span class="p">)</span> <span class="o">==</span> <span class="nb">id</span><span class="p">(</span><span class="n">M2</span><span class="o">.</span><span class="n">coords</span><span class="p">)</span>
+<span class="go">False</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">M2</span> <span class="o">=</span> <span class="n">Mesh</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">M0</span><span class="p">,</span><span class="n">M1</span><span class="p">],</span> <span class="n">fuse</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">id</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">coords</span><span class="p">)</span> <span class="o">==</span> <span class="nb">id</span><span class="p">(</span><span class="n">M2</span><span class="o">.</span><span class="n">coords</span><span class="p">)</span>
+<span class="go">True</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -2523,7 +2544,7 @@ or zero and/or the distance to the <cite>max</cite> plane is negative or zero.</
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>nodes</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em>, </em><em>list of ints</em><em> or </em><em>string</em>) – <p>Specifies which points of the elements are taken into account
+<li><strong>nodes</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>, </em><em>list of ints</em><em> or </em><em>string</em>) – <p>Specifies which points of the elements are taken into account
 in the tests. It should be one of the following:</p>
 <ul>
 <li>a single node index (smaller than self.nplex()),</li>
@@ -2537,19 +2558,19 @@ fall completely between these planes.</p>
 <li><strong>dir</strong> (a single int or a float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – The direction in which to measure distances. If an int, it is
 one of the global axes (0,1,2). Else it is a vector with 3
 components. The default direction is the global x-axis.</li>
-<li><strong>min</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a><em> or </em><em>point-like</em><em>, </em><em>optional</em>) – Position of the minimal clipping plane.
+<li><strong>min</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em> or </em><em>point-like</em><em>, </em><em>optional</em>) – Position of the minimal clipping plane.
 If <cite>dir</cite> is an int, this is a single float giving the coordinate
 along the specified global axis. If <cite>dir</cite> is a vector, this must
 be a point and the minimal clipping plane is defined by this point
 and the normal vector <cite>dir</cite>. If not provided, there is no clipping
 at the minimal side.</li>
-<li><strong>max</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a><em> or </em><em>point-like.</em>) – Position of the maximal clipping plane.
+<li><strong>max</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em> or </em><em>point-like.</em>) – Position of the maximal clipping plane.
 If <cite>dir</cite> is an int, this is a single float giving the coordinate
 along the specified global axis. If <cite>dir</cite> is a vector, this must
 be a point and the maximal clipping plane is defined by this point
 and the normal vector <cite>dir</cite>. If not provided, there is no clipping
 at the maximal side.</li>
-<li><strong>atol</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Tolerance value added to the tests to account for accuracy
+<li><strong>atol</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Tolerance value added to the tests to account for accuracy
 and rounding errors.
 A <cite>min</cite> test will be ok if the point’s distance from the
 <cite>min</cite> clipping plane is <cite>&gt; -atol</cite> and/or the distance from the
@@ -2562,7 +2583,7 @@ clipping planes.</li>
 pass the test(s). The return value can directly be used as an
 index in <code class="xref py py-meth docutils literal notranslate"><span class="pre">select()</span></code> or <cite>cselect</cite> to obtain a <a class="reference internal" href="#mesh.Mesh" title="mesh.Mesh"><code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code></a>
 with the elements satisfying the test or not. Or you can use
-<code class="docutils literal notranslate"><span class="pre">where(result)[0]</span></code> to get the indices of the elements passing
+<code class="docutils literal notranslate"><span class="pre">np.where(result)[0]</span></code> to get the indices of the elements passing
 the test.</p>
 </td>
 </tr>
@@ -2646,10 +2667,10 @@ surface first, before calling this method.</p>
 All other Mesh types are converted to one of these before computing
 the level volumes. Conversion may result in approximation of the
 results. If conversion can not be performed, None is returned.</p>
-<p>If succesful, returns an (nelems,) float array with the level
+<p>If successful, returns an (nelems,) float array with the level
 volumes of the elements.
 Returns None if the Mesh level is 0, or the conversion to the
-level’s base element was unsuccesful.</p>
+level’s base element was unsuccessful.</p>
 <p>Note that for level-3 Meshes, negative volumes will be returned
 for elements having a reversed node ordering.</p>
 </dd></dl>
@@ -2662,7 +2683,7 @@ for elements having a reversed node ordering.</p>
 eltypes, a conversion to ‘line2’ is done before computing the lengths.
 This may produce an exact result, an approximated result or no result
 (if the conversion fails).</p>
-<p>If succesful, returns an (nelems,) float array with the lengths.
+<p>If successful, returns an (nelems,) float array with the lengths.
 Returns None if the Mesh level is not 1, or the conversion to ‘line2’
 does not succeed.</p>
 </dd></dl>
@@ -2675,7 +2696,7 @@ does not succeed.</p>
 eltypes, a conversion to ‘tri3’ is done before computing the areas.
 This may produce an exact result, an approximate result or no result
 (if the conversion fails).</p>
-<p>If succesful, returns an (nelems,) float array with the areas.
+<p>If successful, returns an (nelems,) float array with the areas.
 Returns None if the Mesh level is not 2, or the conversion to ‘tri3’
 does not succeed.</p>
 </dd></dl>
@@ -2753,7 +2774,7 @@ merged set.</p>
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>nodes</strong> (<em>list of Coords</em>) – A list of Coords objects, all having the same shape, except
 possibly for their first dimension.</li>
-<li><strong>fuse</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a><em>, </em><em>optional</em>) – If True (default), coincident (or very close) points are fused
+<li><strong>fuse</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>, </em><em>optional</em>) – If True (default), coincident (or very close) points are fused
 into a single point. If False, a simple concatenation will result.</li>
 <li><strong>**kargs</strong> – Keyword arguments that are passed to the fuse operation.</li>
 </ul>
@@ -2804,7 +2825,7 @@ of its nodes in the merged output Coords.</li>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>meshes</strong> (<em>list of Mesh instances</em>) – The Meshes to be merged.</li>
-<li><strong>fuse</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.7)"><em>bool</em></a>) – If True (default), coinciding nodes will be fused to single nodes.
+<li><strong>fuse</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True (default), coinciding nodes will be fused to single nodes.
 If set False, all original nodes are retained, only renumbered.</li>
 <li><strong>**kargs</strong> (other parameters to pass to the <a class="reference internal" href="#mesh.mergeNodes" title="mesh.mergeNodes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">mergeNodes()</span></code></a> method.) – </li>
 </ul>
@@ -2820,6 +2841,12 @@ but with numbers referring to the new (single) coords array.</li>
 </tr>
 </tbody>
 </table>
+<p class="rubric">Notes</p>
+<p>This method cleverly detects if the input Meshes use the same
+coords block, and will not concatenate and fuse these. The fuse parameter
+still might change the single coords. If you want to make sure that the
+coords remains unaltered, either fuse the Meshes in advance, or use the
+fuse=False argument. See Examples in <a class="reference internal" href="#mesh.Mesh.concatenate" title="mesh.Mesh.concatenate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Mesh.concatenate()</span></code></a>.</p>
 </dd></dl>
 
 <dl class="function">
@@ -2834,7 +2861,7 @@ but with numbers referring to the new (single) coords array.</li>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>seed0</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> or </em><em>list of floats</em>) – The subdivisions along the first parametric direction of the element.
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>seed0</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> or </em><em>list of floats</em>) – The subdivisions along the first parametric direction of the element.
 If an int, the subdivisions will be equally spaced between 0 and 1</td>
 </tr>
 </tbody>
@@ -2893,9 +2920,9 @@ If an int, the subdivisions will be equally spaced between 0 and 1</td>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
-<li><strong>seed0</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> or </em><em>list of floats</em>) – Subdivisions along the first parametric direction of the element.
+<li><strong>seed0</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> or </em><em>list of floats</em>) – Subdivisions along the first parametric direction of the element.
 If an int, the subdivisions are equally spaced between  0 and 1.</li>
-<li><strong>seed1</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em> or </em><em>list of floats</em>) – Subdivisions along the second parametric direction of the element.
+<li><strong>seed1</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> or </em><em>list of floats</em>) – Subdivisions along the second parametric direction of the element.
 If an int, the subdivisions are equally spaced between  0 and 1.</li>
 <li><strong>is equivalent with ~arraytools.gridpoints</strong><strong>(</strong><strong>seed0</strong><strong>, </strong><strong>seed1</strong><strong>)</strong><strong></strong> (<em>This</em>) – </li>
 </ul>
@@ -2960,7 +2987,7 @@ If an int, the subdivisions are equally spaced between  0 and 1.</li>
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>seed0</strong> (<a class="reference internal" href="../glossary.html#term-seed"><span class="xref std std-term">seed</span></a>) – Seed for the elements along the parametric direction 0.</li>
 <li><strong>seed1</strong> (<a class="reference internal" href="../glossary.html#term-seed"><span class="xref std std-term">seed</span></a>) – Seed for the elements along the parametric direction 1.</li>
-<li><strong>roll</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a><em>, </em><em>optional</em>) – If provided, the set of axis direction are rolled this number of
+<li><strong>roll</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>, </em><em>optional</em>) – If provided, the set of axis direction are rolled this number of
 positions, allowing the quadgrid to be created in the (x,y), (y,z)
 or (z,x) plane.</li>
 </ul>
@@ -2985,8 +3012,8 @@ direction 1.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>L</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – The length of the rectangle.</li>
-<li><strong>W</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – The width of the rectangle.</li>
+<li><strong>L</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – The length of the rectangle.</li>
+<li><strong>W</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – The width of the rectangle.</li>
 <li><strong>nl</strong> (<a class="reference internal" href="../glossary.html#term-seed"><span class="xref std std-term">seed</span></a>) – The element seed along the length.</li>
 <li><strong>nw</strong> (<a class="reference internal" href="../glossary.html#term-seed"><span class="xref std std-term">seed</span></a>) – The element seed along the width.</li>
 </ul>
@@ -3013,9 +3040,9 @@ direction 1.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>L</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Length of the (quarter) rectangle.</li>
-<li><strong>W</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Width of the (quarter) rectangle.</li>
-<li><strong>r</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.7)"><em>float</em></a>) – Radius of the hole.</li>
+<li><strong>L</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Length of the (quarter) rectangle.</li>
+<li><strong>W</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Width of the (quarter) rectangle.</li>
+<li><strong>r</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Radius of the hole.</li>
 <li><strong>nr</strong> (<a class="reference internal" href="../glossary.html#term-seed"><span class="xref std std-term">seed</span></a>) – The element seed in radial direction.</li>
 <li><strong>nl</strong> (<a class="reference internal" href="../glossary.html#term-seed"><span class="xref std std-term">seed</span></a>) – The element seed in tangential direction along L.</li>
 <li><strong>nw</strong> (<a class="reference internal" href="../glossary.html#term-seed"><span class="xref std std-term">seed</span></a>, optional) – The element seed in tangential direction along W.
@@ -3041,8 +3068,8 @@ domain with a central hole.</p>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>x</strong> (<a class="reference internal" href="coords.html#coords.Coords" title="coords.Coords"><em>Coords</em></a><em>(</em><em>4</em><em>,</em><em>3</em><em>)</em>) – The four corners of the mesh, in anti-clockwise order.</li>
-<li><strong>n1</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – The number of elements along the sides x0-x1 and x2-x3.</li>
-<li><strong>n2</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – The number of elements along the sides x1-x2 and x3-x4.</li>
+<li><strong>n1</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – The number of elements along the sides x0-x1 and x2-x3.</li>
+<li><strong>n2</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – The number of elements along the sides x1-x2 and x3-x4.</li>
 </ul>
 </td>
 </tr>
@@ -3120,8 +3147,8 @@ and n2 elements perpendicular to the curve.</li>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>n1</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Number of elements along the edges 01 and 23</li>
-<li><strong>n2</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.7)"><em>int</em></a>) – Number of elements along the edges 12 and 30</li>
+<li><strong>n1</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Number of elements along the edges 01 and 23</li>
+<li><strong>n2</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Number of elements along the edges 12 and 30</li>
 </ul>
 </td>
 </tr>
@@ -3200,7 +3227,7 @@ conversion algorithm.</td>
         <li class="right" >
           <a href="formex.html" title="2. formex — Formex algebra in Python"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -3208,7 +3235,7 @@ conversion algorithm.</td>
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jul 03, 2019.
+      Last updated on Nov 12, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

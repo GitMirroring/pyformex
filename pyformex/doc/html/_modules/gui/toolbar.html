@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>gui.toolbar &#8212; pyFormex 1.2.0-r1 documentation</title>
+    <title>gui.toolbar &#8212; pyFormex 1.1.99-r1 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -226,8 +226,8 @@
                 <span class="p">[</span><span class="s2">&quot;Translate up&quot;</span><span class="p">,</span> <span class="s2">&quot;up&quot;</span><span class="p">,</span> <span class="n">Camera</span><span class="o">.</span><span class="n">panUp</span><span class="p">],</span>
                 <span class="p">[</span><span class="s2">&quot;Zoom Out&quot;</span><span class="p">,</span> <span class="s2">&quot;zoomout&quot;</span><span class="p">,</span> <span class="n">Camera</span><span class="o">.</span><span class="n">dollyOut</span><span class="p">],</span>
                 <span class="p">[</span><span class="s2">&quot;Zoom In&quot;</span><span class="p">,</span> <span class="s2">&quot;zoomin&quot;</span><span class="p">,</span> <span class="n">Camera</span><span class="o">.</span><span class="n">dollyIn</span><span class="p">],</span>
-                <span class="p">[</span><span class="s2">&quot;Zoom Rectangle&quot;</span><span class="p">,</span> <span class="s2">&quot;zoomrect&quot;</span><span class="p">,</span> <span class="n">Camera</span><span class="o">.</span><span class="n">zoomRectangle</span><span class="p">,</span> <span class="kc">False</span><span class="p">],</span>
                 <span class="p">[</span><span class="s2">&quot;Zoom All&quot;</span><span class="p">,</span> <span class="s2">&quot;zoomall&quot;</span><span class="p">,</span> <span class="n">Camera</span><span class="o">.</span><span class="n">zoomAll</span><span class="p">,</span> <span class="kc">False</span><span class="p">],</span>
+                <span class="p">[</span><span class="s2">&quot;Zoom Rectangle&quot;</span><span class="p">,</span> <span class="s2">&quot;zoomrect&quot;</span><span class="p">,</span> <span class="n">Camera</span><span class="o">.</span><span class="n">zoomRectangle</span><span class="p">,</span> <span class="kc">False</span><span class="p">],</span>
                 <span class="p">]</span>
     <span class="k">for</span> <span class="n">but</span> <span class="ow">in</span> <span class="n">buttons</span><span class="p">:</span>
         <span class="n">icon</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">pyformexIcon</span><span class="p">(</span><span class="n">but</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
@@ -378,7 +378,7 @@
     <span class="k">global</span> <span class="n">light_button</span>
     <span class="n">light_button</span> <span class="o">=</span> <span class="n">addButton</span><span class="p">(</span><span class="n">toolbar</span><span class="p">,</span> <span class="s1">&#39;Toggle Lights&#39;</span><span class="p">,</span>
                              <span class="s1">&#39;lamp-on&#39;</span><span class="p">,</span> <span class="n">toggleLight</span><span class="p">,</span> <span class="n">icon0</span><span class="o">=</span><span class="s1">&#39;lamp&#39;</span><span class="p">,</span>
-                             <span class="n">toggle</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">checked</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                             <span class="n">toggle</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">checked</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
 <span class="k">def</span> <span class="nf">toggleLight</span><span class="p">(</span><span class="n">state</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="n">toggleButton</span><span class="p">(</span><span class="s1">&#39;lighting&#39;</span><span class="p">,</span> <span class="n">state</span><span class="p">)</span>
@@ -533,7 +533,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.2.0-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -541,7 +541,7 @@
     <span class="left">
         &copy; Copyright 2004-2019, Benedict Verhegghe.
     </span>
-      Last updated on Jul 03, 2019.
+      Last updated on Nov 12, 2019.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
