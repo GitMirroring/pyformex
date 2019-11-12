@@ -860,6 +860,7 @@ def moduleList(package='all'):
     dirlen = len(directory)
     if dirlen > 0:
         dirlen += 1
+    # Retain only .py files and convert to Python pkg.module format
     modules = [fn[dirlen:].replace('.py', '').replace('/', '.')
                for fn in files if fn.endswith('.py')]
     if package == 'core':
@@ -880,7 +881,6 @@ def moduleList(package='all'):
                 modules[i] = 'pyformex'
             else:
                 modules[i] = m[:-9]
-
     return modules
 
 

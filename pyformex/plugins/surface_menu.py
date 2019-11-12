@@ -42,8 +42,6 @@ from pyformex.plugins.objects import DrawableObjects
 from pyformex.plugins.tools import Plane
 from pyformex.opengl.decors import ColorLegend
 
-print("IMPORTS DONE")
-
 _name_ = '_surface_menu_'
 ##################### selection and annotations ##########################
 

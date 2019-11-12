@@ -39,6 +39,12 @@ Note
 import warnings
 
 import numpy as np
+
+# NOTE: this overrides the Python builtin function abs. This is no
+# problem because np.abs works just like abs on a simple values and arrays.
+# But do not be tempted to override Python's sum with np.sum, because
+# these work very differently on multidimensional arrays and have other
+# optional arguments.
 from numpy import (pi, sin, cos, tan, arcsin, arccos, arctan,  # noqa: F401
                    arctan2, sqrt, abs)
 

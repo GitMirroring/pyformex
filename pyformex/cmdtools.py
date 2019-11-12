@@ -221,7 +221,7 @@ def list_modules(pkgs=['all']):
 
     Notes
     -----
-    This implements the `pyformex --list_modules` functionality.
+    This implements the ``pyformex --listmodules`` functionality.
 
     """
     modules = []
@@ -309,18 +309,32 @@ def run_doctest(modules):
             todo.extend(utils.moduleList(mod.replace('.', '')))
         else:
             todo.append(mod)
-    for m in ['pyformexrc']:
-        if m in todo:
-            todo.remove(m)
+
+    # Temporary hack moving 'software' module to the end,
+    # as it causes failures for some other modules
+    m = 'software'
+    if m in todo:
+        todo.remove(m)
+        todo.append(m)
+
     pf.debug(f"Final list of modules to test: {todo}", pf.DEBUG.DOCTEST)
+    # Now perform the tests
+    FAILED, failed, attempted = 0, 0, 0
     for m in todo:
         try:
             result = doctest_module(m)
+            failed += result.failed
+            attempted += result.attempted
         except Exception as e:
-            result = "FAIL"
-            pf.debug(f"Failed because: {e}", pf.DEBUG.DOCTEST)
+            result = f"FAIL\n  Failed because: {e}"
+            FAILED += 1
 
         print(f"Module {m}: {result}")
+
+    if len(todo) > 1:
+        print('-'*60)
+        print(f"Totals: attempted={attempted} tests, failed={failed} tests, "
+              f"FAILED={FAILED} modules")
 
 
 def doctest_module(module):
@@ -337,9 +351,7 @@ def doctest_module(module):
     import doctest
     import warnings
     import importlib
-    # Note that a non-empty fromlist is needed to make the
-    # __import__ function always return the imported module
-    # even if a dotted path is specified
+
     if not module.startswith('pyformex'):
         module = 'pyformex.' + module
     mod = importlib.import_module(module)
@@ -350,7 +362,6 @@ def doctest_module(module):
         pf.debug(f"Running doctests on {mod}", pf.DEBUG.DOCTEST)
         return doctest.testmod(
             mod, optionflags=doctest.NORMALIZE_WHITESPACE | doctest.ELLIPSIS)
-
 
 def migrateUserConfig():
     """Migrate the user preferences in $HOME/.config
