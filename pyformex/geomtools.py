@@ -1615,52 +1615,129 @@ def projectionVOP(A, n):
 
 
 def baryCoords(S, P):
-    """Compute the barycentric coordinates of points  P wrt. simplexes S.
+    """Compute the barycentric coordinates of points P wrt. simplexes S.
 
-    S is a (nel,nplex,3) shaped array of n-simplexes (n=nplex-1):
-    - 1-simplex: line segment
-    - 2-simplex: triangle
-    - 3-simplex: tetrahedron
-    P is a (npts,3), (npts,nel,3) or (npts,1,3) shaped array of points.
+    An n-simplex is a geometrical structure defined by n+1 vertices and
+    bordered by the convex hull of those vertices. In practice it is
+    either:
 
-    The return value is a (nplex,npts,nel) shaped array of barycentric coordinates.
+    - 1-simplex: line segment (nplex=2)
+    - 2-simplex: triangle (nplex=3)
+    - 3-simplex: tetrahedron (nplex=4)
+
+    Parameters
+    ----------
+    S: :term:`coords_like`(nel,nplex,3)
+        A set of nel n-simplexes (n=nplex-1). If a 2d array is passed,
+        a first axis with length 1 will be added.
+    P: :term:`coords_like` (npts,3), (npts,1,3) or (npts,nel,3)
+        A set of points. If a 2d array is passed, a first axis with
+        length 1 will be inserted.
+
+    Returns
+    -------
+    float array (npts, nel, nplex)
+        The barycentric coordinates of the points with respect to the
+        simplexes.
+
+    Examples
+    --------
+    >>> S = Coords('.1.6.4').reshape(3,2,3)
+    >>> P = Coords([[0,0,0],[0.2,0.2,0],[0.5,0.5,0],[0.5,0.7,0]])
+    >>> baryCoords(S,P)
+    array([[[ 1. ,  0. ],
+            [ 0.5,  0.5],
+            [ 0. ,  1. ]],
+    <BLANKLINE>
+           [[ 0.8,  0.2],
+            [ 0.5,  0.5],
+            [ 0.2,  0.8]],
+    <BLANKLINE>
+           [[ 0.5,  0.5],
+            [ 0.5,  0.5],
+            [ 0.5,  0.5]],
+    <BLANKLINE>
+           [[ 0.5,  0.5],
+            [ 0.4,  0.6],
+            [ 0.7,  0.3]]])
+    >>> baryCoords(S,P[0])
+    array([[[ 1. ,  0. ],
+            [ 0.5,  0.5],
+            [ 0. ,  1. ]]])
+    >>> S1 = Coords('016').reshape(1,3,3)
+    >>> baryCoords(S1,P)
+    array([[[ 1. ,  0. ,  0. ]],
+    <BLANKLINE>
+           [[ 0.6,  0.2,  0.2]],
+    <BLANKLINE>
+           [[ 0. ,  0.5,  0.5]],
+    <BLANKLINE>
+           [[-0.2,  0.5,  0.7]]])
     """
-    if S.ndim != 3:
-        raise ValueError(
-            f"S should be a 3-dim array, got shape {S.shape}")
-    if P.ndim == 2:
-        P = P.reshape(-1, 1, 3)
-    elif P.shape[1] != S.shape[0] and P.shape[1] != 1:
+    S = at.checkArray(S, shape=(-1,-1,3), kind='f', allow='i', addaxis=True)
+    P = at.checkArray(P, kind='f', allow='i')
+    if P.ndim < 3:
+        P = P.reshape(-1,1,3)
+    if (P.shape[1] != 1) and (P.shape[1] != S.shape[0]):
         raise ValueError(
             "Second dimension of P should be first dimension of S or 1.")
     S = S.transpose(1, 0, 2)  # (nplex,nel,3)
     vp = P - S[0]
-    vs = S[1:] - S[:1]
+    vs = S[1:] - S[0]
     A = at.dotpr(vs[:, np.newaxis], vs[np.newaxis])  # (nplex-1,nplex-1,nel)
     b = at.dotpr(vp[np.newaxis], vs[:, np.newaxis])  # (nplex-1,npts,nel)
     t = at.solveMany(A, b)
-    t0 = (1.-t.sum(0))
-    t0 = t0[np.newaxis]
-    t = np.row_stack([t0, t])
-    return t
+    t0 = (1. - t.sum(0))[np.newaxis]
+    t = np.row_stack([t0, t])     # nplex, npts, nel
+    return t.transpose((1,2,0))   # npts, nel, nplex
 
 
-def insideSimplex(BC, bound=True):
+def insideSimplex(BC, atol=0.):
+    # TODO: change parameters to same as baryCoords
     """Check if points are in simplexes.
 
     BC is an array of barycentric coordinates (along the first axis),
     which sum up to one.
     If bound = True, a point lying on the boundary is considered to
     be inside the simplex.
+
+    Examples
+    --------
+    >>> S = Coords('.1.6.4').reshape(3,2,3)
+    >>> P = Coords([[0.2,0.2,0],[0.5,0.5,0],[0.5,0.7,0],[0.5,1.2,0]])
+    >>> insideSimplex(baryCoords(S,P))
+    array([[ True,  True,  True],
+           [ True,  True,  True],
+           [ True,  True,  True],
+           [ True,  True, False]])
+    >>> T = Coords('132.14').reshape(2,3,3)
+    >>> insideSimplex(baryCoords(T,P))
+    array([[ True, False],
+           [ True,  True],
+           [False,  True],
+           [False, False]])
     """
-    if bound:
-        return (BC >= 0.).all(0)
-    else:
-        return (BC > 0.).all(0)
+    return (BC >= atol).all(axis=-1)
 
 
+def insideLine(v, v0, v1, atol, method='segment'):
+    """
+    Check points inside a segments or a ray
 
-def insideTriangle(x, P, method='bary'):
+    if method=='segment' check points inside segments v0,v1
+    if method=='ray' check points inside ray v0->v1
+    """
+    if method=='segment':
+        ir=at.length(v-v0)+ at.length(v-v1)< at.length(v1-v0)+atol
+    if method=='ray':
+        # equivalent to ir0 = at.length(at.normalize(v-v0)-m)<atol
+        ir0 = at.dotpr(v-v0, at.normalize(v1-v0))>0
+        ir1 = at.length(v-v0)<atol  # point close to the ray's end
+        ir=ir0+ir1
+    return ir
+
+
+def insideTriangle(x, P, atol=1.e-5):
     """Checks whether the points P are inside triangles x.
 
     x is a Coords array with shape (ntri,3,3) representing ntri triangles.
@@ -1671,17 +1748,7 @@ def insideTriangle(x, P, method='bary'):
 
     Returns an array with (npts,ntri) bool values.
     """
-    if method == 'bary':
-        return insideSimplex(baryCoords(x, P))
-    else:
-        # Older, slower algorithm
-        # TODO: This can be removed?
-        xP = x[np.newaxis, ...] - P[:, :, np.newaxis, :]
-        xx = [np.cross(xP[:, :, i], xP[:, :, j]) for (i, j) in ((0, 1), (1, 2), (2, 0))]
-        xy = (xx[0]*xx[1]).sum(axis=-1)
-        yz = (xx[1]*xx[2]).sum(axis=-1)
-        d = np.dstack([xy, yz])
-        return (d > 0).all(axis=-1)
+    return insideSimplex(baryCoords(x, P))
 
 
 ############# things that need fixing or be removed ##############

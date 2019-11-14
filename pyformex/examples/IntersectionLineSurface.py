@@ -54,9 +54,9 @@ def run():
     L0 = Coords(R.reshape(-1, 3)).trl([-2., -1./2, -1./2]).fuse()[0]
     L1 = L0.trl([4., 0., 0.])
 
-    P, X = S.intersectionWithLines(q=L0, q2=L1, method='line',  atol=1e-5)
+    P, X = S.intersectionWithLines(L0, L1, method='line',  atol=1e-5)
 
-    # Retrieving the index of the points and the correspending lines and hit triangles
+    # Retrieve the index of the points and the corresponding lines and hit triangles
     id_pts = X[:, 0]
     id_intersected_line = X[:, 1]
     id_hit_triangle = X[:, 2]
@@ -69,7 +69,8 @@ def run():
 
 
     colors = ['red', 'green', 'blue', 'cyan']
-    [draw(Formex([[p0, p1]]), color=c, linewidth=2, alpha=0.7) for p0, p1, c in zip(L0, L1, colors)]
+    [draw(Formex([[p0, p1]]), color=c, linewidth=2, alpha=0.7)
+     for p0, p1, c in zip(L0, L1, colors)]
 
     id=0
     for icolor, nhits in enumerate(Nhitsxline):

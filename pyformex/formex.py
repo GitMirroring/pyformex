@@ -38,6 +38,9 @@ from pyformex import arraytools as at
 from pyformex.coords import Coords, origin, pattern, xpattern
 from pyformex.geometry import Geometry
 
+__all__ = [ 'Formex', 'connect' ]
+
+
 ###########################################################################
 ##
 ##   Formex class

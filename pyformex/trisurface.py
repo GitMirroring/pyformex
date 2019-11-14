@@ -43,6 +43,8 @@ from pyformex.mesh import Mesh
 from pyformex.formex import Formex
 from pyformex.geometry import Geometry
 
+__all__ = ['TriSurface', 'fillBorder']
+
 #
 # gts commands used:
 #   in Debian package: stl2gts gts2stl gtscheck
@@ -50,11 +52,8 @@ from pyformex.geometry import Geometry
 #
 
 
-#
-# TODO: the following functions have to be checked for their need
-# and opportunity, and replaced by more general infrastrucuture
-#
-def adjacencyArrays(elems, nsteps=1):
+# TODO: check if we can replace this with frontwalks
+def _adjacencyArrays(elems, nsteps=1):
     """Create adjacency arrays for 2-node elements.
 
     elems is a (nr,2) shaped integer array.
@@ -66,7 +65,7 @@ def adjacencyArrays(elems, nsteps=1):
 
     Examples
 
-    >>> for a in adjacencyArrays([[0,1],[1,2],[2,3],[3,4],[4,0]],3):
+    >>> for a in _adjacencyArrays([[0,1],[1,2],[2,3],[3,4],[4,0]],3):
     ...     print(a)
     [[0]
      [1]
@@ -86,8 +85,6 @@ def adjacencyArrays(elems, nsteps=1):
     []
 
     """
-    # deprecation withdrawn because still needed
-    # utils.warn("depr_adjacencyArrays")
     elems = Connectivity(elems)
     if len(elems.shape) != 2 or elems.shape[1] != 2:
         raise ValueError("""Expected a set of 2-node elements.""")
@@ -116,231 +113,6 @@ def adjacencyArrays(elems, nsteps=1):
         adj.append(nodes)
         step += 1
     return adj
-
-
-
-def curvature(coords, elems, edges, neighbours=1):
-    """Calculate curvature parameters at the nodes.
-
-    Algorithms based on Dong and Wang 2005; Koenderink and Van Doorn 1992.
-    This uses the nodes that are connected to the node via a shortest
-    path of 'neighbours' edges.
-    Eight values are returned: the Gaussian and mean curvature, the
-    shape index, the curvedness, the principal curvatures and the
-    principal directions.
-    """
-    # calculate n-ring neighbourhood of the nodes (n=neighbours)
-    adj = adjacencyArrays(edges, nsteps=neighbours)[-1]
-    adjNotOk = adj<0
-    # for nodes that have less than three adjacent nodes, remove the adjacencies
-    adjNotOk[(adj>=0).sum(-1) <= 2] = True
-    # calculate unit length average normals at the nodes p
-    # a weight 1/|gi-p| could be used (gi=center of the face fi)
-    p = coords
-    n = geomtools.averageNormals(coords, elems, atNodes=True)
-    # double-precision: this will allow us to check the sign of the angles
-    # BV: why is double precision needed to check a sign???
-    p = p.astype(np.float64)
-    n = n.astype(np.float64)
-    vp = p[adj] - p[:, np.newaxis]
-    vn = n[adj] - n[:, np.newaxis]
-    # where adjNotOk, set vectors = [0.,0.,0.]
-    # this will result in NaN values
-    vp[adjNotOk] = 0.
-    vn[adjNotOk] = 0.
-    # calculate unit length projection of vp onto the tangent plane
-    t = geomtools.projectionVOP(vp, n[:, np.newaxis])
-    t = at.normalize(t)
-    # calculate normal curvature
-    with np.errstate(divide='ignore', invalid='ignore'):
-        k = at.dotpr(vp, vn) / at.dotpr(vp, vp)
-    # calculate maximum normal curvature and corresponding coordinate system
-    try:
-        imax = np.nanargmax(k, -1)
-        kmax = k[np.arange(len(k)), imax]
-        tmax = t[np.arange(len(k)), imax]
-    except Exception:  # bug with numpy.nanargmax: cannot convert float NaN to integer
-        kmax = np.resize(np.NaN, (k.shape[0]))
-        tmax = np.resize(np.NaN, (t.shape[0], 3))
-        w = ~(np.isnan(k).all(1))
-        imax = np.nanargmax(k[w], -1)
-        kmax[w] = k[w, imax]
-        tmax[w] = t[w, imax]
-    tmax1 = tmax
-    tmax2 = np.cross(n, tmax1)
-    tmax2 = at.normalize(tmax2)
-    # calculate angles (tmax1,t)
-    theta, rot = geomtools.rotationAngle(
-        np.repeat(tmax1[:, np.newaxis], t.shape[1], 1),
-        t, angle_spec=at.RAD)
-    theta = theta.reshape(t.shape[:2])
-    rot = rot.reshape(t.shape)
-    # check the sign of the angles
-    d = at.dotpr(rot, n[:, np.newaxis])/(
-        # divide by length for round-off errors
-        at.length(rot)*at.length(n)[:, np.newaxis])
-    cw = np.isclose(d, [-1.])
-    theta[cw] = -theta[cw]
-    # calculate coefficients
-    a = kmax
-    a11 = np.nansum(np.cos(theta)**2*np.sin(theta)**2, -1)
-    a12 = np.nansum(np.cos(theta)*np.sin(theta)**3, -1)
-    a22 = np.nansum(np.sin(theta)**4, -1)
-    a13 = np.nansum((k-a[:, np.newaxis] * np.cos(theta)**2)
-                    * np.cos(theta)*np.sin(theta), -1)
-    a23 = np.nansum((k-a[:, np.newaxis]*np.cos(theta)**2)*np.sin(theta)**2, -1)
-    denom = (a11*a22-a12**2)
-    b = (a13*a22-a23*a12)/denom
-    c = (a11*a23-a12*a13)/denom
-    # calculate the Gaussian and mean curvature
-    K = a*c-b**2/4
-    H = (a+c)/2
-    # calculate the principal curvatures and principal directions
-    k1 = H+np.sqrt(H**2-K)
-    k2 = H-np.sqrt(H**2-K)
-    theta0 = 0.5*np.arcsin(b/(k2-k1))
-    w = np.apply_along_axis(np.isclose, 0, -b, 2*(k2-k1)*np.cos(theta0)*np.sin(theta0))
-    theta0[w] = np.pi-theta0[w]
-    e1 = np.cos(theta0)[:, np.newaxis]*tmax1 +np.sin(theta0)[:, np.newaxis]*tmax2
-    e2 = np.cos(theta0)[:, np.newaxis]*tmax2 -np.sin(theta0)[:, np.newaxis]*tmax1
-    # calculate the shape index and curvedness
-    S = 2./np.pi * np.arctan((k1+k2)/(k1-k2))
-    C = np.square((k1**2 + k2**2) / 2)
-    return K, H, S, C, k1, k2, e1, e2
-
-
-############################################################################
-
-
-def fillBorder(border, method='radial', dir=None):
-    """Create a triangulated surface inside a given closed polygonal line.
-
-    Parameters
-    ----------
-    border: :class:`PolyLine`, :class:`Mesh` or :class:`Coords`
-        A closed polygonal line that forms the border of the triangulated
-        surface to be created. The polygon does not have to be planar.
-        The line can be provided as one of the following:
-
-        - a closed PolyLine,
-        - a 2-plex Mesh, with a Connectivity table such that the elements
-          in the specified order form a closed polyline,
-        - a simple Coords holding the subsequent vertices of the polygonal
-          border line.
-    method: str
-        Specifies the algorithm to be used to fill the polygon. Currently
-        available are:
-
-        - 'radial': this method adds a central point and connects all border
-          segments with the center to create triangles.
-        - 'border': this method creates subsequent triangles by connecting the
-          endpoints of two consecutive border segments and thus works its way
-          inwards until the hole is closed. Triangles are created at the line
-          segments that form the smallest angle.
-
-        See also Notes below.
-
-    Returns
-    -------
-    TriSurface
-        A TriSurface filling the hole inside the border.
-
-    Notes
-    -----
-    The 'radial' method produces nice results if the border is relative smooth,
-    nearly convex and nearly planar. It adds an extra point though, which may
-    be unwanted. On irregular 3D borders there is a high change that the
-    resulting TriSurface contains intersecting triangles.
-
-    The 'border' method is slower on large borders, does not introduce any
-    new point and has a better chance of avoiding intersecting triangles
-    on irregular 3D borders.
-
-    The resulting surface can be checked for intersecting triangles with the
-    :meth:`check` method.
-
-    Because the 'border' does not create any new points, the returned surface
-    can use the same point coordinate array as the input object.
-    """
-    from pyformex.plugins.curve import PolyLine
-    if isinstance(border, Mesh) and border.nplex()==2:
-        if method == 'radial':
-            border = border.compact()
-        coords = border.coords
-        elems = border.elems[:, 0]
-    elif isinstance(border, PolyLine):
-        coords = border.coords
-        elems = None
-    elif isinstance(border, Coords):
-        coords = border.reshape(-1, 3)
-        elems = None
-    else:
-        raise ValueError("Expected a 2-plex Mesh, "
-                         "a PolyLine or a Coords array as first argument")
-
-    if elems is None:
-        elems = np.arange(coords.shape[0])
-
-    n = elems.shape[0]
-    if n < 3:
-        raise ValueError("Expected at least 3 points.")
-
-    if method == 'radial':
-        coords = Coords.concatenate([coords, coords.center()])
-        elems = np.column_stack([elems, np.roll(elems, -1),
-                                 n*np.ones(elems.shape[0], dtype=at.Int)])
-
-    elif method == 'border':
-        # creating elems array at once (more efficient than appending)
-        tri = -np.ones((n-2, 3), dtype=at.Int)
-        # compute all internal angles
-        x = coords[elems]
-        e = np.arange(n)
-        v = np.roll(x, -1, axis=0) - x
-        v = at.normalize(v)
-        c = at.vectorPairCosAngle(np.roll(v, 1, axis=0), v)
-        # loop in order of smallest angles
-        itri = 0
-        while n > 3:
-            # find minimal angle
-            j = c.argmin()
-            i = (j - 1) % n
-            k = (j + 1) % n
-            tri[itri] = [e[i], e[j], e[k]]
-            # remove the point j of triangle i,j,k
-            # recompute adjacent angles of edge i,k
-            ii = (i-1) % n
-            v1 = at.normalize([v[e[ii]], x[e[k]] - x[e[i]]])
-            v2 = at.normalize([x[e[k]] - x[e[i]], v[e[k]]])
-            cnew = at.vectorPairCosAngle(v1, v2)
-            c = np.roll(np.concatenate([cnew, np.roll(c, 1-j)[3:]]), j-1)
-            e = np.roll(np.roll(e, -j)[1:], j)
-            n -= 1
-            itri += 1
-        tri[itri] = e
-        elems = elems[tri]
-
-    elif method == 'planar':
-        from pyformex.plugins import polygon
-        x = coords[elems]
-        e = np.arange(x.shape[0])
-
-        if dir is None:
-            dir = geomtools.smallestDirection(x)
-
-        X, C, A, a = polygon.projected(x, dir)
-        P = polygon.Polygon(X)
-        if P.area() < 0.0:
-            P = P.reverse()
-            e = at.reverseAxis(e, 0)
-        S = P.fill()
-        e = e[S.elems]
-        elems = elems[e]
-
-    else:
-        raise ValueError("Strategy should be either 'radial', 'border' or 'planar'")
-
-    return TriSurface(coords, elems)
 
 
 ############################################################################
@@ -600,7 +372,7 @@ class TriSurface(Mesh):
         elif ftype in ['vtp', 'vtk'] and not compr:
             return read_vtk_surface(fn)
         else:
-            raise "Unknown TriSurface type, cannot read file %s" % fn
+            raise f"Unknown TriSurface type, cannot read file {fn}"
         return TriSurface(*data)
 
 
@@ -622,12 +394,12 @@ class TriSurface(Mesh):
         if compr and ftype in ['smesh', 'vtp', 'vtk']:
             raise ValueError("Compressed surface export is not active (yet)")
 
-        print("Writing surface to file %s (%s)" % (fname, ftype))
+        print(f"Writing surface to file {fname} ({ftype})")
         if ftype == 'pgf':
             Geometry.write(self, fname)
         elif ftype == 'gts':
             filewrite.writeGTS(fname, self)
-            print("Wrote %s vertices, %s edges, %s faces" % self.shape())
+            print("Wrote {} vertices, {} edges, {} faces".format(*self.shape()))
         elif ftype in ['stl', 'stla', 'stlb', 'off', 'smesh', 'vtp', 'vtk']:
             if ftype in ['stl', 'stla']:
                 filewrite.writeSTL(fname, self.coords[self.elems], binary=False)
@@ -642,9 +414,9 @@ class TriSurface(Mesh):
             elif ftype == 'vtp' or ftype == 'vtk':
                 from pyformex.plugins import vtk_itf
                 vtk_itf.writeVTP(fname, self, checkMesh=False)
-            print("Wrote %s vertices, %s elems" % (self.ncoords(), self.nelems()))
+            print(f"Wrote {self.ncoords()} vertices, {self.nelems()} elems")
         else:
-            print("Cannot save TriSurface as file %s" % fname)
+            print(f"Cannot save TriSurface as file {fname}")
 
     ####################### TriSurface Data ######################
 
@@ -744,15 +516,95 @@ class TriSurface(Mesh):
 
 
     def curvature(self, neighbours=1):
-        """Return the curvature parameters at the nodes.
+        """Calculate curvature parameters at the nodes.
 
+        Algorithms based on Dong and Wang 2005; Koenderink and Van Doorn 1992.
         This uses the nodes that are connected to the node via a shortest
         path of 'neighbours' edges.
         Eight values are returned: the Gaussian and mean curvature, the
         shape index, the curvedness, the principal curvatures and the
         principal directions.
         """
-        curv = curvature(self.coords, self.elems, self.getEdges(), neighbours=neighbours)
+        # calculate n-ring neighbourhood of the nodes (n=neighbours)
+        adj = _adjacencyArrays(self.getEdges(), nsteps=neighbours)[-1]
+        adjNotOk = adj<0
+        # remove the nodes that have less than three adjacent nodes,
+        adjNotOk[(adj>=0).sum(-1) <= 2] = True
+        # calculate unit length average normals at the nodes p
+        # a weight 1/|gi-p| could be used (gi=center of the face fi)
+        p = self.coords
+        n = geomtools.averageNormals(self.coords, self.elems, atNodes=True)
+        # double-precision: this will allow us to check the sign of the angles
+        # BV: why is double precision needed to check a sign???
+        p = p.astype(np.float64)
+        n = n.astype(np.float64)
+        vp = p[adj] - p[:, np.newaxis]
+        vn = n[adj] - n[:, np.newaxis]
+        # where adjNotOk, set vectors = [0.,0.,0.]
+        # this will result in NaN values
+        vp[adjNotOk] = 0.
+        vn[adjNotOk] = 0.
+        # calculate unit length projection of vp onto the tangent plane
+        t = geomtools.projectionVOP(vp, n[:, np.newaxis])
+        t = at.normalize(t)
+        # calculate normal curvature
+        with np.errstate(divide='ignore', invalid='ignore'):
+            k = at.dotpr(vp, vn) / at.dotpr(vp, vp)
+        # calculate maximum normal curvature and corresponding coordinate system
+        try:
+            imax = np.nanargmax(k, -1)
+            kmax = k[np.arange(len(k)), imax]
+            tmax = t[np.arange(len(k)), imax]
+        except Exception:
+            # bug with numpy.nanargmax: cannot convert float NaN to integer
+            kmax = np.resize(np.NaN, (k.shape[0]))
+            tmax = np.resize(np.NaN, (t.shape[0], 3))
+            w = ~(np.isnan(k).all(1))
+            imax = np.nanargmax(k[w], -1)
+            kmax[w] = k[w, imax]
+            tmax[w] = t[w, imax]
+        tmax1 = tmax
+        tmax2 = np.cross(n, tmax1)
+        tmax2 = at.normalize(tmax2)
+        # calculate angles (tmax1,t)
+        theta, rot = geomtools.rotationAngle(
+            np.repeat(tmax1[:, np.newaxis], t.shape[1], 1),
+            t, angle_spec=at.RAD)
+        theta = theta.reshape(t.shape[:2])
+        rot = rot.reshape(t.shape)
+        # check the sign of the angles
+        d = at.dotpr(rot, n[:, np.newaxis])/(
+            # divide by length for round-off errors
+            at.length(rot)*at.length(n)[:, np.newaxis])
+        cw = np.isclose(d, [-1.])
+        theta[cw] = -theta[cw]
+        # calculate coefficients
+        a = kmax
+        a11 = np.nansum(np.cos(theta)**2*np.sin(theta)**2, -1)
+        a12 = np.nansum(np.cos(theta)*np.sin(theta)**3, -1)
+        a22 = np.nansum(np.sin(theta)**4, -1)
+        a13 = np.nansum((k-a[:, np.newaxis] * np.cos(theta)**2)
+                        * np.cos(theta)*np.sin(theta), -1)
+        a23 = np.nansum((k-a[:, np.newaxis]*np.cos(theta)**2)*np.sin(theta)**2, -1)
+        denom = (a11*a22-a12**2)
+        b = (a13*a22-a23*a12)/denom
+        c = (a11*a23-a12*a13)/denom
+        # calculate the Gaussian and mean curvature
+        K = a*c-b**2/4
+        H = (a+c)/2
+        # calculate the principal curvatures and principal directions
+        k1 = H+np.sqrt(H**2-K)
+        k2 = H-np.sqrt(H**2-K)
+        theta0 = 0.5*np.arcsin(b/(k2-k1))
+        w = np.apply_along_axis(np.isclose, 0, -b, 2*(k2-k1)*np.cos(theta0)*np.sin(theta0))
+        theta0[w] = np.pi-theta0[w]
+        e1 = np.cos(theta0)[:, np.newaxis]*tmax1 +np.sin(theta0)[:, np.newaxis]*tmax2
+        e2 = np.cos(theta0)[:, np.newaxis]*tmax2 -np.sin(theta0)[:, np.newaxis]*tmax1
+        # calculate the shape index and curvedness
+        S = 2./np.pi * np.arctan((k1+k2)/(k1-k2))
+        C = np.square((k1**2 + k2**2) / 2)
+        return K, H, S, C, k1, k2, e1, e2
+
         return curv
 
 
@@ -858,7 +710,7 @@ class TriSurface(Mesh):
         S = self.removeDuplicate()
         non_manifold_edges = self.nonManifoldEdges()
         while non_manifold_edges.any():
-            print("# nonmanifold edges: %s" % len(non_manifold_edges))
+            print(f"# nonmanifold edges: {len(non_manifold_edges)}")
             maxcon = S.nEdgeConnected().max()
             wmax = np.where(S.nEdgeConnected()==maxcon)[0]
             S = S.collapseEdge(wmax[0])
@@ -1125,12 +977,12 @@ Quality: {qual.min()} .. {qual.max()}
             if closed:
                 volume = self.volume()
 
-            s += """Angle between adjacent facets: min: %s; mean: %s; max: %s
-""" % (angles.min(), angles.mean(), angles.max())
+            s += (f"Angle between adjacent facets: min: {angles.min()}; "
+                  f"mean: {angles.mean()}; max: {angles.max()}\n")
 
-        s += "Total area: %s; " % area
+        s += f"Total area: {area}; "
         if manifold and closed:
-            s += "Enclosed volume: %s" % volume
+            s += f"Enclosed volume: {volume}"
         else:
             s += "No volume (not a closed manifold!)"
         return s
@@ -1154,7 +1006,7 @@ Quality: {qual.min()} .. {qual.max()}
         ind, dist = geomtools.closest(X, self.coords, return_dist=True)
         if return_points:
             points = self.coords[ind]
-        print("Vertex distance: %s seconds" % t.seconds(True))
+        print(f"Vertex distance: {t.seconds(True)} seconds")
 
         # distance from edges
         Ep = self.coords[self.getEdges()]
@@ -1165,7 +1017,7 @@ Quality: {qual.min()} .. {qual.max()}
             dist[okE[closer]] = distE[closer]
             if return_points:
                 points[okE[closer]] = res[2][closer]
-        print("Edge distance: %s seconds" % t.seconds(True))
+        print(f"Edge distance: {t.seconds(True)} seconds")
 
         # distance from faces
         Fp = self.coords[self.elems]
@@ -1176,7 +1028,7 @@ Quality: {qual.min()} .. {qual.max()}
             dist[okF[closer]] = distF[closer]
             if return_points:
                 points[okF[closer]] = res[2][closer]
-        print("Face distance: %s seconds" % t.seconds(True))
+        print(f"Face distance: {t.seconds(True)} seconds")
 
         if return_points:
             return dist, points
@@ -1210,17 +1062,22 @@ Quality: {qual.min()} .. {qual.max()}
     def collapseEdge(self, edg):
         """Collapse an edge in a TriSurface.
 
-        Collapsing an edge removes all the triangles connected to the edge
-        and replaces the two vertices by a single one, placed at the center
-        of the edge. Triangles only having one of the edge vertices, will
-        all be connected to the new vertex.
+        Collapsing an edge removes the triangles connected to the edge
+        and replaces the two vertices of the edge with a single one,
+        placed at the center of the edge.
+        Triangles connected to one of the edge vertices, will
+        become connected to the new vertex.
 
-        Parameters:
+        Parameters
+        ----------
+        edg: int
+            The index of the edg to be removed. This is an index in the
+            array of edges as returned by :meth:`getElemEdges`.
 
-        - `edg`: the index of the edg to be removed. This is an index in the
-          array of edges as returned by :meth:`getElemEdges`.
-
-        Returns a TriSurface with the specified edge number removed.
+        Returns
+        -------
+        TriSurface
+            An almost equivalent surface with the specified edge removed.
         """
         # remove the elements connected to the collapsing edge
         invee = self.getElemEdges().inverse()
@@ -1232,6 +1089,8 @@ Quality: {qual.min()} .. {qual.max()}
         if prop is not None:
             prop = prop[keep]
         # replace the first node with the mean of the two
+        # TODO: If one vertex is on the border and the other is not,
+        # use the border vertex coordinates instead of the mean
         node0, node1 = self.edges[edg]
         elems[elems==node1] = node0
         coords = self.coords.copy()
@@ -1382,24 +1241,36 @@ Quality: {qual.min()} .. {qual.max()}
     def cutWithPlane1(self, p, n, side='', return_intersection=False, atol=0.):
         """Cut a surface with a plane.
 
-        Cuts the surface with a plane defined by a point p and normal n.
+        Cut the surface with a plane defined by a point p and normal n.
 
-        Parameters:
 
-        - `p`: float, shape (3,): a point in the cutting plane
-        - `n`: float, shape (3,): the normal vector to the plane
-        - `side`: '', '+' or '-': selector of the returned parts. Default
-          is to return a tuple of two surfaces, with the parts at the positive,
-          resp. negative side of the plane as defined by the normal vector.
-          If a '+' or '-' is specified, only the corresponding part is returned.
+        .. warning:: This is experimental and may not work correctly.
 
-        Returns:
+        Parameters
+        ----------
+        p: float :term:`aaray_like` (3,)
+            A point in the cutting plane.
+        n: float :term:`aaray_like` (3,)
+            The normal vector to the cutting plane.
+        side: '' | '+' | '-'
+            Selects the returned parts. Default ('') is to return a tuple
+            of two surfaces, with the parts at the positive,
+            resp. negative side of the plane, as defined by the normal vector.
+            If a '+' or '-' is specified, only the corresponding part
+            is returned.
 
-        A tuple of two TriSurfaces, or a single TriSurface,
-        depending on the value of `side`. The returned surfaces will have
-        their normals fixed wherever possible. Property values will be set
-        containing the triangle number of the original surface from which
-        the elements resulted.
+        Returns
+        -------
+        Spos: TriSurface, optional
+            The part of the surfacec at the positive side of thr plane (p,n).
+            Only returned if side is '' or  '+'.
+        Sneg: TriSurface, optional
+            The part of the surfacec at the negative side of thr plane (p,n).
+            Only returned if side is '' or  '-'.
+
+        The returned surfaces have their normals fixed wherever possible.
+        Prop values are set containing the triangle number in the
+        original surface from which the elements resulted.
         """
         def finalize(Sp, Sn, I):
             # Result
@@ -1417,7 +1288,6 @@ Quality: {qual.min()} .. {qual.max()}
             else:
                 res = tuple(res)
             return res
-
 
         from pyformex.formex import _sane_side, _select_side
         side = _sane_side(side)
@@ -1623,18 +1493,11 @@ Quality: {qual.min()} .. {qual.max()}
     def cutWithPlane(self, *args, **kargs):
         """Cut a surface with a plane or a set of planes.
 
-        Cuts the surface with one or more plane and returns either one side
-        or both.
-
-        Parameters:
-
-        - `p`,`n`: a point and normal vector defining the cutting plane.
-          p and n can be sequences of points and vector,
-          allowing to cut with multiple planes.
-          Both p and n have shape (3) or (npoints,3).
-
+        Cut the surface with one or more plane and returns either one side
+        or both. This uses a conversion to a 3-plex Formex to do the
+        cutting, and then converts the results back to TriSurfaces.
         The parameters are the same as in :meth:`Formex.CutWithPlane`.
-        The returned surface will have its normals fixed wherever possible.
+        The returned surface(s) will have its normals fixed wherever possible.
         """
         F = self.toFormex()
         R = F.cutWithPlane(*args, **kargs)
@@ -1644,58 +1507,70 @@ Quality: {qual.min()} .. {qual.max()}
             return TriSurface(R).fixNormals()
 
 
-    def intersectionWithLines(self, q, q2, method='line', atol=1.e-5):
-        """Intersects a surface with lines.
+    def intersectionWithLines(self, p, p1, method='line', atol=1.e-5):
+        # TODO: add an optional argument return_index to return the index
+        #       move to geomtools
+        #       put index rows in order of intersection points
+        """Compute the intersection points with a set of lines.
 
-        Parameters:
-
-        - `q`,`q2`: (...,3) shaped arrays of points, defining
-          a set of lines.
-        - `method`: a string (line, segment or ray) defining if the line
-          is either a full-line or a line-segment (q-q2) or a line-ray (q->q2)
-        - `atol` : detected intersection points on the border edges (otherwise
-          geomtools.insideTriangle could fail)
+        Parameters
+        ----------
+        p: :term:`coords_like` (nlines,3)
+            A first point for each of the lines to intersect.
+        p1 :term:`coords_like` (nlines,3)
+            The second point defining the lines to intersect.
+        method: 'line' | 'segment' | ' ray'
+            Define whether the points ``p`` and ``p1`` define an infinitely
+            long line, a finite segment p-p1 or a half infinite ray (p->p1).
+        atol : float
+            Tolerance to be used in deciding whether an intersection point on
+            a border edge is inside the surface or not.
 
         Returns
         -------
-        - a fused set of intersection points (Coords)
-        - a (1,3) array with the indices of intersection point, line and
-          triangle
+        X: Coords (nipts, 3)
+            A fused set of intersection points
+        ind: int array (nipts, 3)
+            An array identifying the related intersection points, lines and
+            triangle.
 
-        If a line is laying (parallel) on a triangle it will not generate
+        Notes
+        -----
+        A line laying in the plane of a triangle does not generate
         intersections.
-        There is a similar function in geomtools.intersectionPointsLWT but
-        this one seems faster.
+
+        This method is faster than the similar function
+        :func:`geomtools.intersectionPointsLWT`.
+
+        Examples
+        -------
+        >>> T = Formex('3:.12.34').toSurface()
+        >>> L = Coords([[[0.,0.,0.], [0.,0.,1.]],
+        ...             [[0.5,0.5,0.5], [0.5,0.5,1.]],
+        ...             [[0.2,0.7,0.0], [0.2,0.7,1.]],
+        ...             ])
+        >>> P,X = T.intersectionWithLines(L[:,0,:], L[:,1,:])
+        >>> print(P)
+        [[ 0.5  0.5  0. ]
+         [ 0.2  0.7  0. ]]
+        >>> print(X)
+        [[0 1 0]
+         [0 1 1]
+         [1 2 1]]
         """
-        def insideLine(v, v0, v1, atol, method='segment'):
-            """
-            Check points inside a segments or a ray
-
-            if method=='segment' check points inside segments v0,v1
-            if method=='ray' check points inside ray v0->v1
-            """
-            if method=='segment':
-                ir=at.length(v-v0)+ at.length(v-v1)< at.length(v1-v0)+atol
-            if method=='ray':
-                # equivalent to ir0 = at.length(at.normalize(v-v0)-m)<atol
-                ir0 = at.dotpr(v-v0, at.normalize(v1-v0))>0
-                ir1 = at.length(v-v0)<atol  # point close to the ray's end
-                ir=ir0+ir1
-            return ir
-
         # triangles' bounding sphere
         r, C, n = geomtools.triangleBoundingCircle(self.coords[self.elems])
-        m = at.normalize(q2-q)
+        m = at.normalize(p1-p)
         # detect candidate lines/triangles (slow part)
-        ip = geomtools.pointNearLine(C, q, m, r, -1)
+        ip = geomtools.pointNearLine(C, p, m, r, -1)
         il = [[i] * len(ip[i]) for i in range(len(ip))]
         t, l = np.concatenate(ip), np.concatenate(il).astype(at.Int)
         # intersect candidate lines/triangles
-        p = geomtools.intersectionPointsLWP(
-            q[l], m[l], C[t], self.areaNormals()[1][t], mode='pair')
+        P = geomtools.intersectionPointsLWP(
+            p[l], m[l], C[t], self.areaNormals()[1][t], mode='pair')
         # remove nan/inf (lines parallel to triangles)
-        prl = np.where(np.sum(np.isinf(p) + np.isnan(p), axis=1)>0)[0]
-        i1 = at.complement(prl, len(p))
+        prl = np.where(np.sum(np.isinf(P) + np.isnan(P), axis=1)>0)[0]
+        i1 = at.complement(prl, len(P))
         if len(i1)==0:
             return Coords(), []
         #
@@ -1705,16 +1580,16 @@ Quality: {qual.min()} .. {qual.max()}
         #
         # atol: insideTriangle sometimes fails on border!!
         xt = self.select(t).toFormex().shrink(1.+atol)[:]
-        xt, xp, xl = xt[i1], p[i1], l[i1]
+        xt, xp, xl = xt[i1], P[i1], l[i1]
         # remove intersections outside triangles
         i2 = geomtools.insideTriangle(xt, xp[np.newaxis, ...]).reshape(-1)
         i = i1[i2]
         if method != 'line':
             xp, xl = xp[i2], xl[i2]
-            i3 = insideLine(xp, q[xl], q2[xl], atol, method)
+            i3 = geomtools.insideLine(xp, p[xl], p1[xl], atol, method)
             i = i[i3]
-        p, j = p[i].fuse()
-        return p, np.column_stack([j, l[i], t[i]])
+        P, j = P[i].fuse()
+        return P, np.column_stack([j, l[i], t[i]])
 
 
     def intersectionWithPlane(self, p, n, atol=0., sort='number'):
@@ -1895,7 +1770,7 @@ Quality: {qual.min()} .. {qual.max()}
         method = method.lower()
 
         # find adjacency
-        adj = adjacencyArrays(self.getEdges(), nsteps=neighbourhood)[1:]
+        adj = _adjacencyArrays(self.getEdges(), nsteps=neighbourhood)[1:]
         adj = np.column_stack(adj)
         # find interior vertices
         bound_edges = self.borderEdgeNrs()
@@ -2058,11 +1933,11 @@ Quality: {qual.min()} .. {qual.max()}
         with utils.TempDir() as tmpdir:
             tmp = tmpdir / 'surface.stl'
             tmp1 = tmpdir / 'surface.off'
-            print("Writing temp file %s" % tmp)
+            print(f"Writing temp file {tmp}")
             self.write(tmp, 'stl')
-            print("Fixing surface while converting to OFF format %s" % tmp1)
+            print(f"Fixing surface while converting to OFF format {tmp1}")
             fileread.stlConvert(tmp, tmp1)
-            print("Reading result from %s" % tmp1)
+            print(f"Reading result from {tmp1}")
             S = TriSurface.read(tmp1)
             S.setProp(self.prop)
             if outwards and S.isClosedManifold() and S.volume() < 0.:
@@ -2128,7 +2003,7 @@ Quality: {qual.min()} .. {qual.max()}
                 print("The surface is an orientable manifold "
                       "but is self-intersecting")
                 tmp = tmpdir / 'intersect.gts'
-                print("Writing temp file %s" % tmp)
+                print(f"Writing temp file {tmp}")
                 with open(tmp, 'w') as fil:
                     fil.write(P.out)
                 res = TriSurface.read(tmp)
@@ -2153,12 +2028,12 @@ Quality: {qual.min()} .. {qual.max()}
         """
         with utils.TempDir() as tmpdir:
             tmp = tmpdir / 'surface.gts'
-            print("Writing surface to file %s" % tmp)
+            print(f"Writing surface to file {tmp}")
             self.write(tmp, 'gts')
-            cmd = 'gtssplit -v %s' % base
+            cmd = f"gtssplit -v {base}"
             if verbose:
                 cmd += ' -v'
-            print("Splitting with command\n %s" % cmd)
+            print(f"Splitting with command\n {cmd}")
             P = utils.command(cmd, stdin=tmp, shell=True)
             if P.sta or verbose:
                 print(P.out)
@@ -2211,34 +2086,34 @@ Quality: {qual.min()} .. {qual.max()}
             min_edges = self.nedges() // 2
         cmd = 'gtscoarsen'
         if min_edges:
-            cmd += ' -n %d' % min_edges
+            cmd += f" -n {min_edges}"
         if max_cost:
-            cmd += ' -c %f' % max_cost
+            cmd += f" -c {max_cost}"
         if mid_vertex:
-            cmd += ' -m'
+            cmd += " -m"
         if length_cost:
-            cmd += ' -l'
+            cmd += " -l"
         if max_fold:
-            cmd += ' -f %f' % max_fold
-        cmd += ' -w %f' % volume_weight
-        cmd += ' -b %f' % boundary_weight
-        cmd += ' -s %f' % shape_weight
+            cmd += f" -f {max_fold}"
+        cmd += f" -w {volume_weight}"
+        cmd += f" -b {boundary_weight}"
+        cmd += f" -s {shape_weight}"
         if progressive:
-            cmd += ' -p'
+            cmd += " -p"
         if log:
-            cmd += ' -L'
+            cmd += " -L"
         if verbose:
-            cmd += ' -v'
+            cmd += " -v"
         with utils.TempDir() as tmpdir:
-            tmp = tmpdir / 'surface.gts'
-            tmp1 = tmpdir / 'surface1.gts'
-            print("Writing temp file %s" % tmp)
-            self.write(tmp, 'gts')
-            print("Coarsening with command\n %s" % cmd)
+            tmp = tmpdir / "surface.gts"
+            tmp1 = tmpdir / "surface1.gts"
+            print(f"Writing temp file {tmp}")
+            self.write(tmp, "gts")
+            print(f"Coarsening with command\n {cmd}")
             P = utils.command(cmd, stdin=tmp, stdout=tmp1)
             if P.sta or verbose:
                 print(P.out)
-            print("Reading coarsened model from %s" % tmp1)
+            print(f"Reading coarsened model from {tmp1}")
             S = TriSurface.read(tmp1)
             return S
 
@@ -2266,25 +2141,25 @@ Quality: {qual.min()} .. {qual.max()}
         """
         if max_edges is None and min_cost is None:
             max_edges = self.nedges() * 2
-        cmd = 'gtsrefine'
+        cmd = "gtsrefine"
         if max_edges:
-            cmd += ' -n %d' % max_edges
+            cmd += f" -n {max_edges}"
         if min_cost:
-            cmd += ' -c %f' % min_cost
+            cmd += f" -c {min_cost}"
         if log:
-            cmd += ' -L'
+            cmd += " -L"
         if verbose:
-            cmd += ' -v'
+            cmd += " -v"
         with utils.TempDir() as tmpdir:
-            tmp = tmpdir / 'surface.gts'
-            tmp1 = tmpdir / 'surface1.gts'
-            print("Writing temp file %s" % tmp)
-            self.write(tmp, 'gts')
-            print("Refining with command\n %s" % cmd)
+            tmp = tmpdir / "surface.gts"
+            tmp1 = tmpdir / "surface1.gts"
+            print(f"Writing temp file {tmp}")
+            self.write(tmp, "gts")
+            print(f"Refining with command\n {cmd}")
             P = utils.command(cmd, stdin=tmp, stdout=tmp1)
             if P.sta or verbose:
                 print(P.out)
-            print("Reading refined model from %s" % tmp1)
+            print(f"Reading refined model from {tmp1}")
             S = TriSurface.read(tmp1)
             return S
 
@@ -2312,22 +2187,22 @@ Quality: {qual.min()} .. {qual.max()}
         smoothLaplaceHC
 
         """
-        cmd = 'gtssmooth'
-#        if fold_smoothing:
-#            cmd += ' -f %s' % fold_smoothing
-        cmd += ' %s %s' % (lambda_value, iterations)
+        cmd = "gtssmooth"
+        # if fold_smoothing:
+        #     cmd += f" -f {fold_smoothing}"
+        cmd += f" {lambda_value} {iterations}"
         if verbose:
-            cmd += ' -v'
+            cmd += " -v"
         with utils.TempDir() as tmpdir:
-            tmp = tmpdir / 'surface.gts'
-            tmp1 = tmpdir / 'surface1.gts'
-            print("Writing temp file %s" % tmp)
-            self.write(tmp, 'gts')
-            print("Smoothing with command\n %s" % cmd)
+            tmp = tmpdir / "surface.gts"
+            tmp1 = tmpdir / "surface1.gts"
+            print(f"Writing temp file {tmp}")
+            self.write(tmp, "gts")
+            print(f"Smoothing with command\n {cmd}")
             P = utils.command(cmd, stdin=tmp, stdout=tmp1)
             if P.sta or verbose:
                 print(P.out)
-            print("Reading smoothed model from %s" % tmp1)
+            print(f"Reading smoothed model from {tmp1}")
             S = TriSurface.read(tmp1)
             return S
 
@@ -2659,7 +2534,7 @@ Quality: {qual.min()} .. {qual.max()}
             elif filename.parent.exists():
                 fn = filename.with_suffix('.off')
             else:
-                raise ValueError("Invalid filename specified: %s" % filename)
+                raise ValueError(f"Invalid filename specified: {filename}")
         self.write(fn)
         res = tetgen.tetMesh(fn, quality, volume)
         return res['tetgen.ele']
@@ -2674,6 +2549,141 @@ Quality: {qual.min()} .. {qual.max()}
     @utils.deprecated_by('TriSurface.facetArea', 'TriSurface.areas')
     def facetArea(self):
         return self.areas()
+
+
+
+############################################################################
+
+
+def fillBorder(border, method='radial', dir=None):
+    """Create a triangulated surface inside a given closed polygonal line.
+
+    Parameters
+    ----------
+    border: :class:`PolyLine`, :class:`Mesh` or :class:`Coords`
+        A closed polygonal line that forms the border of the triangulated
+        surface to be created. The polygon does not have to be planar.
+        The line can be provided as one of the following:
+
+        - a closed PolyLine,
+        - a 2-plex Mesh, with a Connectivity table such that the elements
+          in the specified order form a closed polyline,
+        - a simple Coords holding the subsequent vertices of the polygonal
+          border line.
+    method: str
+        Specifies the algorithm to be used to fill the polygon. Currently
+        available are:
+
+        - 'radial': this method adds a central point and connects all border
+          segments with the center to create triangles.
+        - 'border': this method creates subsequent triangles by connecting the
+          endpoints of two consecutive border segments and thus works its way
+          inwards until the hole is closed. Triangles are created at the line
+          segments that form the smallest angle.
+
+        See also Notes below.
+
+    Returns
+    -------
+    TriSurface
+        A TriSurface filling the hole inside the border.
+
+    Notes
+    -----
+    The 'radial' method produces nice results if the border is relative smooth,
+    nearly convex and nearly planar. It adds an extra point though, which may
+    be unwanted. On irregular 3D borders there is a high change that the
+    resulting TriSurface contains intersecting triangles.
+
+    The 'border' method is slower on large borders, does not introduce any
+    new point and has a better chance of avoiding intersecting triangles
+    on irregular 3D borders.
+
+    The resulting surface can be checked for intersecting triangles with the
+    :meth:`check` method.
+
+    Because the 'border' does not create any new points, the returned surface
+    can use the same point coordinate array as the input object.
+    """
+    from pyformex.plugins.curve import PolyLine
+    if isinstance(border, Mesh) and border.nplex()==2:
+        if method == 'radial':
+            border = border.compact()
+        coords = border.coords
+        elems = border.elems[:, 0]
+    elif isinstance(border, PolyLine):
+        coords = border.coords
+        elems = None
+    elif isinstance(border, Coords):
+        coords = border.reshape(-1, 3)
+        elems = None
+    else:
+        raise ValueError("Expected a 2-plex Mesh, "
+                         "a PolyLine or a Coords array as first argument")
+
+    if elems is None:
+        elems = np.arange(coords.shape[0])
+
+    n = elems.shape[0]
+    if n < 3:
+        raise ValueError("Expected at least 3 points.")
+
+    if method == 'radial':
+        coords = Coords.concatenate([coords, coords.center()])
+        elems = np.column_stack([elems, np.roll(elems, -1),
+                                 n*np.ones(elems.shape[0], dtype=at.Int)])
+
+    elif method == 'border':
+        # creating elems array at once (more efficient than appending)
+        tri = -np.ones((n-2, 3), dtype=at.Int)
+        # compute all internal angles
+        x = coords[elems]
+        e = np.arange(n)
+        v = np.roll(x, -1, axis=0) - x
+        v = at.normalize(v)
+        c = at.vectorPairCosAngle(np.roll(v, 1, axis=0), v)
+        # loop in order of smallest angles
+        itri = 0
+        while n > 3:
+            # find minimal angle
+            j = c.argmin()
+            i = (j - 1) % n
+            k = (j + 1) % n
+            tri[itri] = [e[i], e[j], e[k]]
+            # remove the point j of triangle i,j,k
+            # recompute adjacent angles of edge i,k
+            ii = (i-1) % n
+            v1 = at.normalize([v[e[ii]], x[e[k]] - x[e[i]]])
+            v2 = at.normalize([x[e[k]] - x[e[i]], v[e[k]]])
+            cnew = at.vectorPairCosAngle(v1, v2)
+            c = np.roll(np.concatenate([cnew, np.roll(c, 1-j)[3:]]), j-1)
+            e = np.roll(np.roll(e, -j)[1:], j)
+            n -= 1
+            itri += 1
+        tri[itri] = e
+        elems = elems[tri]
+
+    elif method == 'planar':
+        from pyformex.plugins import polygon
+        x = coords[elems]
+        e = np.arange(x.shape[0])
+
+        if dir is None:
+            dir = geomtools.smallestDirection(x)
+
+        X, C, A, a = polygon.projected(x, dir)
+        P = polygon.Polygon(X)
+        if P.area() < 0.0:
+            P = P.reverse()
+            e = at.reverseAxis(e, 0)
+        S = P.fill()
+        e = e[S.elems]
+        elems = elems[e]
+
+    else:
+        raise ValueError("Strategy should be either 'radial', 'border' or 'planar'")
+
+    return TriSurface(coords, elems)
 
 
 ##########################################################################
