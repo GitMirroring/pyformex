@@ -376,7 +376,7 @@ def checkArray(a, shape=None, kind=None, allow=None, size=None, ndim=None,
             if a.ndim != ndim:
                 if addaxis and a.ndim < ndim:
                     while a.ndim < ndim:
-                        a = addAxis(a, axis=0)
+                        a = np.expand_dims(a, axis=0)
                 else:
                     raise ValueError("Nonmatching ndim")
         if shape is not None:
@@ -487,50 +487,10 @@ def checkUniqueNumbers(nrs, nmin=0, nmax=None):
 #########################
 
 
-def addAxis(a, axis, warn=True):
-    """Add an additional axis with length 1 to an array.
-
-    Parameters
-    ----------
-    a: :term:`array_like`
-        The array in wich to add an extra axis.
-    axis: int
-        Position in the expanded array where the new axis is created.
-        Should be in the range [-a.ndim,a.ndim].
-
-    Returns
-    -------
-    array
-        Same type and data as `a`, but shape has one extra axis with length 1
-        in the specified position.
-
-    Note
-    ----
-    This function is now equivalent to numpy.expand_dims. If a negative value
-    is specified, a warning will be issued because of broken compatibility
-    with older pyFormex versions (<= 1.0.4).
-
-    Examples
-    --------
-    >>> A = np.array([[1,2,3],[4,5,6]])
-    >>> addAxis(A,0)
-    array([[[1, 2, 3],
-            [4, 5, 6]]])
-    >>> addAxis(A,1)
-    array([[[1, 2, 3]],
-    <BLANKLINE>
-           [[4, 5, 6]]])
-    >>> addAxis(A,-1)
-    array([[[1],
-            [2],
-            [3]],
-    <BLANKLINE>
-           [[4],
-            [5],
-            [6]]])
-    """
-    if warn and axis < 0:
-        warnings.warn('warn_addAxis_changed')
+# Deprecated
+def addAxis(a, axis, **kargs):
+    warnings.warn("The use of arraytools.addAxis is deprecated. Please use "
+                  "numpy.expand_dims instead.")
     return np.expand_dims(a, axis)
 
 
@@ -765,7 +725,7 @@ def multiplex(a, n, axis, warn=True):
     """
     if warn and axis < 0:
         warnings.warn('warn_multiplex_changed')
-    return addAxis(a, axis, warn=False).repeat(n, axis=axis)
+    return np.expand_dims(a, axis).repeat(n, axis=axis)
 
 
 def repeatValues(a, n):
@@ -1016,8 +976,8 @@ def stretch(a, min=None, max=None, axis=None):
     amin = a.min(axis=axis)
     amax = a.max(axis=axis)
     if axis is not None:
-        amin = addAxis(amin, axis)
-        amax = addAxis(amax, axis)
+        amin = np.expand_dims(amin, axis)
+        amax = np.expand_dims(amax, axis)
     sc = amax-amin
     if atype.kind == 'i':
         sc = sc.astype(Float)
@@ -2609,8 +2569,8 @@ def solveMany(A, b, direct=True):
         raise ValueError("A(%s) and b(%s) have incompatible shape" % (A.shape, b.shape))
 
     if ndof < 4 and direct:
-        A = addAxis(A, 2)
-        b = addAxis(b, 1)
+        A = np.expand_dims(A, 2)
+        b = np.expand_dims(b, 1)
 
         if ndof == 1:
             x = b[0]/A[0, 0]
