@@ -277,7 +277,7 @@ def checkBroadcast(shape1, shape2):
 
 
 def checkArray(a, shape=None, kind=None, allow=None, size=None, ndim=None,
-               bcast=None, subok=False):
+               bcast=None, subok=False, addaxis=False):
     """Check that an array a has the correct shape, type and/or size.
 
     Parameters
@@ -288,7 +288,8 @@ def checkArray(a, shape=None, kind=None, allow=None, size=None, ndim=None,
     shape: tuple of ints, optional
         If provided, the shape of the array should match this value
         along each axis for which a nonzero value is specified. The
-        length of the shape tuple should also match.
+        length of the shape tuple should also match (unless addaxis=True
+        is provided, see below).
     kind: dtype.kind character code, optional
         If provided, the array's dtype.kind should match this value,
         or one of the values in ``allow``, if provided.
@@ -299,7 +300,8 @@ def checkArray(a, shape=None, kind=None, allow=None, size=None, ndim=None,
     size: int, optional
         If provided, the total array size should match this value.
     ndim: int, optional
-        If provided, the array should have precisely ``ndim`` dimensions.
+        If provided the input array should have exactly ``ndim`` dimensions
+        (unless addaxis=True is provided, see below).
     bcast: tuple of ints, optional
         If provided, the array's shape should be broadcast comaptible with
         the specified shape.
@@ -307,6 +309,13 @@ def checkArray(a, shape=None, kind=None, allow=None, size=None, ndim=None,
         If True, the returned array is of the same class as the input array
         ``a``, if possible. If False (default), the returned array is always
         of the base type numpy.ndarray.
+    addaxis: bool, optional
+        If False (default), and either ndim or shape are specified,
+        the input array should have precisely the number of dimensions
+        specified by ndim or the length of shape.
+        If True, an input array with less dimensions will automatically
+        be transformed by adding length 1 axes at the start of the shape
+        tuple until the correct dimension is reached.
 
     Returns
     -------
@@ -351,15 +360,30 @@ def checkArray(a, shape=None, kind=None, allow=None, size=None, ndim=None,
     array([1, 2])
     >>> checkArray([[1,2],[3,4]],bcast=(3,1,2))
     array([[1, 2], [3, 4]])
+    >>> checkArray([[1,2],[3,4]],ndim=3,addaxis=True)
+    array([[[1, 2],
+            [3, 4]]])
+    >>> checkArray([[1,2],[3,4]],shape=(-1,-1,2),addaxis=True)
+    array([[[1, 2],
+            [3, 4]]])
 
     """
     try:
         a = np.asanyarray(a) if subok else np.asarray(a)
+        if ndim is None and shape is not None:
+            ndim = len(shape)
+        if ndim is not None:
+            if a.ndim != ndim:
+                if addaxis and a.ndim < ndim:
+                    while a.ndim < ndim:
+                        a = addAxis(a, axis=0)
+                else:
+                    raise ValueError("Nonmatching ndim")
         if shape is not None:
             shape = np.asarray(shape)
             w = np.where(shape >= 0)[0]
             if (np.asarray(a.shape)[w] != shape[w]).any():
-                raise ValueError
+                raise ValueError("Nonmatching shape")
         if kind is not None:
             if a.dtype.kind != kind:
                 if allow is not None and a.dtype.kind in allow:
@@ -368,7 +392,7 @@ def checkArray(a, shape=None, kind=None, allow=None, size=None, ndim=None,
                     elif kind == 'i':
                         a = a.astype(Int)
                 else:
-                    raise ValueError
+                    raise ValueError("Nonmatching kind")
             if kind == 'f':
                 # FORCE TO float32, otherwise we break some opengl function
                 # e.g. setTriade
@@ -377,16 +401,13 @@ def checkArray(a, shape=None, kind=None, allow=None, size=None, ndim=None,
                 a = a.astype(Float)
         if size is not None:
             if a.size != size:
-                raise ValueError
-        if ndim is not None:
-            if a.ndim != ndim:
-                raise ValueError
+                raise ValueError("Nonmatching size")
         if bcast is not None:
             checkBroadcast(a.shape, bcast)
         return a
-    except ValueError:
+    except ValueError as e:
         raise ValueError(
-            "Invalid array\n  Expected: "
+            f"Invalid array: {e}\n  Expected: "
             f"shape {shape}, kind {kind}, size {size}, ndim {ndim}\n  Got:"
             f"shape {a.shape}, kind {a.dtype.kind}, size {a.size}, ndim {a.ndim}")
 
