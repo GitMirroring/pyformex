@@ -1558,38 +1558,8 @@ Quality: {qual.min()} .. {qual.max()}
          [0 1 1]
          [1 2 1]]
         """
-        # triangles' bounding sphere
-        r, C, n = geomtools.triangleBoundingCircle(self.coords[self.elems])
-        m = at.normalize(p1-p)
-        # detect candidate lines/triangles (slow part)
-        ip = geomtools.pointNearLine(C, p, m, r, -1)
-        il = [[i] * len(ip[i]) for i in range(len(ip))]
-        t, l = np.concatenate(ip), np.concatenate(il).astype(at.Int)
-        # intersect candidate lines/triangles
-        P = geomtools.intersectionPointsLWP(
-            p[l], m[l], C[t], self.areaNormals()[1][t], mode='pair')
-        # remove nan/inf (lines parallel to triangles)
-        prl = np.where(np.sum(np.isinf(P) + np.isnan(P), axis=1)>0)[0]
-        i1 = at.complement(prl, len(P))
-        if len(i1)==0:
-            return Coords(), []
-        #
-        # TODO
-        # The use of shrink here is not a good technique!!!
-        # Better is to include a tolerance in geomtools.insideTriangle
-        #
-        # atol: insideTriangle sometimes fails on border!!
-        xt = self.select(t).toFormex().shrink(1.+atol)[:]
-        xt, xp, xl = xt[i1], P[i1], l[i1]
-        # remove intersections outside triangles
-        i2 = geomtools.insideTriangle(xt, xp[np.newaxis, ...]).reshape(-1)
-        i = i1[i2]
-        if method != 'line':
-            xp, xl = xp[i2], xl[i2]
-            i3 = geomtools.insideLine(xp, p[xl], p1[xl], atol, method)
-            i = i[i3]
-        P, j = P[i].fuse()
-        return P, np.column_stack([j, l[i], t[i]])
+        return geomtools.intersectLineWithTriangle(
+            self.coords[self.elems], p, p1, method=method, atol=atol)
 
 
     def intersectionWithPlane(self, p, n, atol=0., sort='number'):

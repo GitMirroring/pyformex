@@ -349,6 +349,92 @@ def intersectLineWithPlane(q, m, p, n, mode='all', times=False):
         return pointsAtLines(q, m, t)
 
 
+def intersectLineWithTriangle(S, p, p1, method='line', atol=1.e-5):
+    # TODO: add an optional argument return_index to return the index
+    #       put index rows in order of intersection points
+    """Compute the intersection points with a set of lines.
+
+    Parameters
+    ----------
+    S: :term:`coords_like` (ntri,3,3)
+        The coordinates of the three vertices of ntri triangles.
+    p: :term:`coords_like` (nlines,3)
+        A first point for each of the lines to intersect.
+    p1 :term:`coords_like` (nlines,3)
+        The second point defining the lines to intersect.
+    method: 'line' | 'segment' | ' ray'
+        Define whether the points ``p`` and ``p1`` define an infinitely
+        long line, a finite segment p-p1 or a half infinite ray (p->p1).
+    atol : float
+        Tolerance to be used in deciding whether an intersection point on
+        a border edge is inside the surface or not.
+
+    Returns
+    -------
+    X: Coords (nipts, 3)
+        A fused set of intersection points
+    ind: int array (nipts, 3)
+        An array identifying the related intersection points, lines and
+        triangle.
+
+    Notes
+    -----
+    A line laying in the plane of a triangle does not generate
+    intersections.
+
+    This method is faster than the similar function
+    :func:`intersectionPointsLWT`.
+
+    Examples
+    -------
+    >>> T = Formex('3:.12.34').toSurface()
+    >>> L = Coords([[[0.,0.,0.], [0.,0.,1.]],
+    ...             [[0.5,0.5,0.5], [0.5,0.5,1.]],
+    ...             [[0.2,0.7,0.0], [0.2,0.7,1.]],
+    ...             ])
+    >>> P,X = T.intersectionWithLines(L[:,0,:], L[:,1,:])
+    >>> print(P)
+    [[ 0.5  0.5  0. ]
+     [ 0.2  0.7  0. ]]
+    >>> print(X)
+    [[0 1 0]
+     [0 1 1]
+     [1 2 1]]
+    """
+    # triangles' bounding sphere
+    r, C, n = triangleBoundingCircle(S)
+    m = at.normalize(p1-p)
+    # detect candidate lines/triangles (slow part)
+    ip = pointNearLine(C, p, m, r, -1)
+    il = [[i] * len(ip[i]) for i in range(len(ip))]
+    t, l = np.concatenate(ip), np.concatenate(il).astype(at.Int)
+    # intersect candidate lines/triangles
+    P = intersectionPointsLWP(
+        p[l], m[l], C[t], areaNormals(S)[1][t], mode='pair')
+    # remove nan/inf (lines parallel to triangles)
+    prl = np.where(np.sum(np.isinf(P) + np.isnan(P), axis=1)>0)[0]
+    i1 = at.complement(prl, len(P))
+    if len(i1)==0:
+        return Coords(), []
+    #
+    # TODO
+    # The use of shrink here is not a good technique!!!
+    # Better is to include a tolerance in insideTriangle
+    #
+    # atol: insideTriangle sometimes fails on border!!
+    xt = Formex(S[t]).shrink(1.+atol)[:]
+    xt, xp, xl = xt[i1], P[i1], l[i1]
+    # remove intersections outside triangles
+    i2 = insideTriangle(xt, xp[np.newaxis, ...]).reshape(-1)
+    i = i1[i2]
+    if method != 'line':
+        xp, xl = xp[i2], xl[i2]
+        i3 = insideLine(xp, p[xl], p1[xl], atol, method)
+        i = i[i3]
+    P, j = P[i].fuse()
+    return P, np.column_stack([j, l[i], t[i]])
+
+
 def intersectionTimesLWP(q, m, p, n, mode='all'):
     return intersectLineWithPlane(q, m, p, n, mode, times=True)
 
@@ -908,16 +994,25 @@ def pointNearLine(X, p, n, atol, nproc=1):
 
     Finds the points from X that are closer than atol to any of the lines (p,n).
 
-    Parameters:
+    Parameters
+    ----------
+    X: :term:`coords_like` (npts,3)
+        An array of points.
+    p: :term:`coords_like` (nlines,3)
+        An array of points which together with n define the lines.
+    n: :term:`coords_like` (nlines,3)
+        An array of direction vectors which together with p define the lines.
+    atol: float or float array (npts,)
+        A global or pointwise tolerance to be used in determining close points.
 
-    - `X`: a (nx,3) shaped array of points.
-    - `p`, `n`: (np,3) shaped arrays of points and vectors defining `np` lines.
-    - `atol`: float or (nx,) shaped float array of pointwise tolerances
+    Returns
+    -------
+    list of int arrays
+        An index array for each of the lines, holding the indices of the points
+        that are close to that line.
 
-    Returns a list of arrays with sorted point indices for each of the lines.
-
-    Example:
-
+    Examples
+    --------
     >>> X = Coords([[0.,1.,0.],[3.,0.,0.],[4.,3.,0.]])
     >>> p,n = [[2.,0.,0.],[0.,1.,0.]], [[0.,3.,0.],[1.,0.,0.]]
     >>> print(pointNearLine(X,p,n,1.5))
