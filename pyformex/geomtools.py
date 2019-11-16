@@ -1787,32 +1787,55 @@ def baryCoords(S, P):
     return t.transpose((1,2,0))   # npts, nel, nplex
 
 
-def insideSimplex(BC, atol=0.):
-    # TODO: change parameters to same as baryCoords
-    """Check if points are in simplexes.
+def insideSimplex(S, P, atol=0.):
+    """Check which points P are inside the simplexes S.
 
-    BC is an array of barycentric coordinates (along the first axis),
-    which sum up to one.
-    If bound = True, a point lying on the boundary is considered to
-    be inside the simplex.
+    An n-simplex is a geometrical structure defined by n+1 vertices and
+    bordered by the convex hull of those vertices. In practice it is
+    either:
+
+    - 1-simplex: line segment (nplex=2)
+    - 2-simplex: triangle (nplex=3)
+    - 3-simplex: tetrahedron (nplex=4)
+
+    A 3d point is 'inside' a simplex of a lower order if its projection
+    on that simplex falls within the simplex.
+
+    Parameters
+    ----------
+    S: :term:`coords_like`(nel,nplex,3)
+        A set of nel n-simplexes (n=nplex-1). If a 2d array is passed,
+        a first axis with length 1 will be added.
+    P: :term:`coords_like` (npts,3), (npts,1,3) or (npts,nel,3)
+        A set of points. If a 2d array is passed, a first axis with
+        length 1 will be inserted.
+    atol: float, olptional
+        If provided, points which are falling outside the simplex within
+        this tolerance (in parametric space), are also reported as inside.
+
+    Returns
+    -------
+    bool array (ntps, nel)
+        The array holds True where the points fall inside the simplex,
+        to the accuracy atol.
 
     Examples
     --------
     >>> S = Coords('.1.6.4').reshape(3,2,3)
     >>> P = Coords([[0.2,0.2,0],[0.5,0.5,0],[0.5,0.7,0],[0.5,1.2,0]])
-    >>> insideSimplex(baryCoords(S,P))
+    >>> insideSimplex(S,P)
     array([[ True,  True,  True],
            [ True,  True,  True],
            [ True,  True,  True],
            [ True,  True, False]])
     >>> T = Coords('132.14').reshape(2,3,3)
-    >>> insideSimplex(baryCoords(T,P))
+    >>> insideSimplex(T,P)
     array([[ True, False],
            [ True,  True],
            [False,  True],
            [False, False]])
     """
-    return (BC >= atol).all(axis=-1)
+    return (baryCoords(S, P) >= atol).all(axis=-1)
 
 
 def insideLine(v, v0, v1, atol, method='segment'):
@@ -1832,18 +1855,7 @@ def insideLine(v, v0, v1, atol, method='segment'):
     return ir
 
 
-def insideTriangle(x, P, atol=1.e-5):
-    """Checks whether the points P are inside triangles x.
-
-    x is a Coords array with shape (ntri,3,3) representing ntri triangles.
-    P is a Coords array with shape (npts,ntri,3) representing npts points
-    in each of the ntri planes of the triangles.
-    This function checks whether the points of P fall inside the corresponding
-    triangles.
-
-    Returns an array with (npts,ntri) bool values.
-    """
-    return insideSimplex(baryCoords(x, P))
+insideTriangle = insideSimplex
 
 
 ############# things that need fixing or be removed ##############
