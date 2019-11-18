@@ -1780,8 +1780,9 @@ def baryCoords(S, P):
     vp = P - S[0]
     vs = S[1:] - S[0]
     A = at.dotpr(vs[:, np.newaxis], vs[np.newaxis])  # (nplex-1,nplex-1,nel)
-    b = at.dotpr(vp[np.newaxis], vs[:, np.newaxis])  # (nplex-1,npts,nel)
-    t = at.solveMany(A, b)
+    B = at.dotpr(vp[np.newaxis], vs[:, np.newaxis])  # (nplex-1,npts,nel)
+    t = at.solveMany(A.transpose(2,0,1), B.transpose(2,0,1))
+    t = t.transpose(1,2,0)
     t0 = (1. - t.sum(0))[np.newaxis]
     t = np.row_stack([t0, t])     # nplex, npts, nel
     return t.transpose((1,2,0))   # npts, nel, nplex

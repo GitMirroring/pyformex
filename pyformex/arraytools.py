@@ -2540,57 +2540,78 @@ def horner(a, u):
     return c
 
 
-def solveMany(A, b, direct=True):
+def solveMany(A, B):
     """Solve many systems of linear equations.
 
     Parameters
     ----------
-    A: (ndof,ndof,nsys) shaped float array
+    A: float :term:`array_like` (nsys,ndof,ndof)
         Coefficient matrices for nsys systems of ndof linear equations
         in ndof unknowns.
-    b: (ndof,nrhs,nsys) shaped float array
-        Right hand sides for each of the nsys systems of linear equations.
+    B: float :term:`array_like` (nsys,ndof,nrhs)
+        Right hand sides for the nsys systems of linear equations in ndof
+        unkn owns.
         Each of the nsys systems is solved simultaneously for nrhs right
         hand sides.
-    direct: bool
-        If True (default), systems with ndof=1, 2 or 3 are
-        solved with a (faster) direct method instead of using the general
-        linear equation solver.
 
     Returns
     -------
-    x: float array with same shape as `b`
-        The set of values ``x[:,i,j]`` that solve the systems of linear
-        equations A[:,:,j].x[:,i,j] = b[:,i,j].
+    X: float array (nsys,ndof,nrhs)
+        The set of values X(nsys,ndof,nrhs) that solve the systems of linear
+        equations A @ X = B, where @ is the Python matrix multiplication
+        operator. Thus for each set of submatrices A[i], B[i], X[i], the
+        normal matrix multiplication holds: A[i] . X[i] = B[i].
 
+
+    Notes
+    -----
+    For values of ndof >= 4, a general linear system soultion method is used.
+    For values 1, 2 or 3 however, a direct solution method is used which is
+    much faster.
+
+    Examples
+    --------
+    This example creates random systems and random values for the variables,
+    then computes the right hand sides, and solves the equations. Finally
+    the found solution is compared with the original values of the unknowns.
+
+    >>> def solveRandom(nsys, ndof, nrhs):
+    ...     A = np.random.rand(nsys, ndof, ndof)
+    ...     X = np.random.rand(nsys, ndof, nrhs)
+    ...     B = np.stack([np.dot(a,x) for a,x in zip(A,X)])
+    ...     Y = solveMany(A,B)
+    ...     return np.allclose(X,Y,atol=1.e-4)
+    >>> nsys, nrhs = 100, 10
+    >>> print([solveRandom(nsys,ndof,nrhs) for ndof in [1,2,3,4]])
+    [True, True, True, True]
     """
-    ndof, nrhs, nsys = b.shape
-    if A.shape[:2] != (ndof, ndof) or A.shape[2] != nsys:
-        raise ValueError("A(%s) and b(%s) have incompatible shape" % (A.shape, b.shape))
+    B = checkArray(B, ndim=3, kind='f', allow='i')
+    nsys, ndof, nrhs = B.shape
+    A = checkArray(A, shape=(nsys,ndof,ndof), kind='f', allow='i')
 
-    if ndof < 4 and direct:
-        A = np.expand_dims(A, 2)
-        b = np.expand_dims(b, 1)
-
+    if ndof < 4:
         if ndof == 1:
-            x = b[0]/A[0, 0]
+            X = B / A
 
-        elif ndof == 2:
-            denom = np.cross(A[:, 0], A[:, 1], axis=0)
-            As = np.roll(A, -1, axis=1)
-            As[:, 1] *= -1.
-            x = np.cross(b, As, axis=0) / denom
+        else:
+            AA = np.expand_dims(A,3)
+            BB = np.expand_dims(B,2)
+            if ndof == 2:
+                N = np.cross(AA[:, :, 0], AA[:, :, 1], axis=1)
+                AS = np.roll(AA, -1, axis=2)
+                AS[:, :, 1] *= -1.
+                X = np.cross(BB, AS, axis=1) / N[:,np.newaxis]
 
-        elif ndof == 3:
-            C = np.cross(np.roll(A, -1, axis=1), np.roll(A, -2, axis=1), axis=0)
-            denom = dotpr(A[:, 0], C[:, 0], axis=0)
-            x = dotpr(b, C, axis=0) / denom
+            elif ndof == 3:
+                C = np.cross(np.roll(AA, -1, axis=2),
+                             np.roll(AA, -2, axis=2), axis=1)
+                N = dotpr(AA[:, :, 0], C[:, :, 0], axis=1)
+                X = dotpr(BB, C, axis=1) / N[:,np.newaxis]
 
     else:
-        x = np.dstack([np.linalg.solve(A[:, :, i], b[:, :, i])
-                       for i in range(nsys)])
+       X = np.stack([np.linalg.solve(A[i], B[i]) for i in range(nsys)])
 
-    return x
+    return X
 
 
 def cubicEquation(a, b, c, d):
