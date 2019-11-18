@@ -352,6 +352,7 @@ def intersectLineWithPlane(q, m, p, n, mode='all', times=False):
 def intersectLineWithTriangle(S, p, p1, method='line', atol=1.e-5):
     # TODO: add an optional argument return_index to return the index
     #       put index rows in order of intersection points
+    #       change parameters p, p1 to single L (nlines,2,3) ???
     """Compute the intersection points with a set of lines.
 
     Parameters
@@ -409,23 +410,16 @@ def intersectLineWithTriangle(S, p, p1, method='line', atol=1.e-5):
     il = [[i] * len(ip[i]) for i in range(len(ip))]
     t, l = np.concatenate(ip), np.concatenate(il).astype(at.Int)
     # intersect candidate lines/triangles
-    P = intersectionPointsLWP(
-        p[l], m[l], C[t], areaNormals(S)[1][t], mode='pair')
+    P = intersectLineWithPlane(p[l], m[l], C[t], areaNormals(S)[1][t],
+                               mode='pair')
     # remove nan/inf (lines parallel to triangles)
-    prl = np.where(np.sum(np.isinf(P) + np.isnan(P), axis=1)>0)[0]
-    i1 = at.complement(prl, len(P))
+    i1 = np.where(~(np.isnan(P).any(axis=-1) + np.isinf(P).any(axis=-1)))[0]
     if len(i1)==0:
         return Coords(), []
-    #
-    # TODO
-    # The use of shrink here is not a good technique!!!
-    # Better is to include a tolerance in insideTriangle
-    #
-    # atol: insideTriangle sometimes fails on border!!
-    xt = Formex(S[t]).shrink(1.+atol)[:]
+    xt = S[t]
     xt, xp, xl = xt[i1], P[i1], l[i1]
     # remove intersections outside triangles
-    i2 = insideTriangle(xt, xp[np.newaxis, ...]).reshape(-1)
+    i2 = insideTriangle(xt, xp[:, np.newaxis], atol=atol).reshape(-1)
     i = i1[i2]
     if method != 'line':
         xp, xl = xp[i2], xl[i2]
@@ -435,10 +429,12 @@ def intersectLineWithTriangle(S, p, p1, method='line', atol=1.e-5):
     return P, np.column_stack([j, l[i], t[i]])
 
 
+@utils.deprecated_by('geomtools.intersectionTimesLWP', 'geomtools.intersectLineWithPlane')
 def intersectionTimesLWP(q, m, p, n, mode='all'):
     return intersectLineWithPlane(q, m, p, n, mode, times=True)
 
 
+@utils.deprecated_by('geomtools.intersectionPointsLWP', 'geomtools.intersectLineWithPlane')
 def intersectionPointsLWP(q, m, p, n, mode='all'):
     return intersectLineWithPlane(q, m, p, n, mode)
 
@@ -464,7 +460,7 @@ def intersectionTimesSWP(S, p, n, mode='all'):
     """
     q0 = S[..., 0, :]
     q1 = S[..., 1, :]
-    return intersectionTimesLWP(q0, q1-q0, p, n, mode)
+    return intersectLineWithPlane(q0, q1-q0, p, n, mode, times=True)
 
 
 def intersectionSWP(S, p, n, mode='all', return_all=False, atol=0.):
@@ -564,7 +560,7 @@ def intersectionTimesLWT(q, m, F, mode='all'):
       such that the intersection points are given q+tm.
     """
     Fn = np.cross(F[..., 1, :]-F[..., 0, :], F[..., 2, :]-F[..., 1, :])
-    return intersectionTimesLWP(q, m, F[..., 0, :], Fn, mode)
+    return intersectLineWithPlane(q, m, F[..., 0, :], Fn, mode, times=True)
 
 
 def intersectionPointsLWT(q, m, F, mode='all', return_all=False):
@@ -1710,7 +1706,7 @@ def projectionVOP(A, n):
 
 
 def baryCoords(S, P):
-    """Compute the barycentric coordinates of points P wrt. simplexes S.
+    """Compute the barycentric coordinates of points wrt. simplexes.
 
     An n-simplex is a geometrical structure defined by n+1 vertices and
     bordered by the convex hull of those vertices. In practice it is
@@ -1720,72 +1716,69 @@ def baryCoords(S, P):
     - 2-simplex: triangle (nplex=3)
     - 3-simplex: tetrahedron (nplex=4)
 
+    The barycentric coordinates of a 3d point with respect to a simplex
+    of a lower order are the barycentric coordinates of the projection
+    of that point on the simplex.
+
     Parameters
     ----------
-    S: :term:`coords_like`(nel,nplex,3)
-        A set of nel n-simplexes (n=nplex-1). If a 2d array is passed,
-        a first axis with length 1 will be added.
-    P: :term:`coords_like` (npts,3), (npts,1,3) or (npts,nel,3)
-        A set of points. If a 2d array is passed, a first axis with
-        length 1 will be inserted.
+    S: :term:`coords_like` (nel, nplex, 3)
+        A set of nel n-simplexes (n=nplex-1).
+    P: :term:`coords_like` (nel, npts, 3) or (1, npts, 3)
+        A set of npts points (for each of the simplexes in S) for which
+        the barycentric coordinates are to be computed. If the shape is
+        (1,npts,3), the same points are used with each of the simplexes.
 
     Returns
     -------
-    float array (npts, nel, nplex)
+    float array (nel, npts, nplex)
         The barycentric coordinates of the points with respect to the
         simplexes.
+
+    See Also
+    --------
+    insideSimplex: test if a (projection) point falls within a simplex
 
     Examples
     --------
     >>> S = Coords('.1.6.4').reshape(3,2,3)
-    >>> P = Coords([[0,0,0],[0.2,0.2,0],[0.5,0.5,0],[0.5,0.7,0]])
+    >>> P = Coords([[[0,0,0],[0.2,0.2,0],[0.5,0.5,0],[0.5,0.7,0]]])
     >>> baryCoords(S,P)
     array([[[ 1. ,  0. ],
-            [ 0.5,  0.5],
-            [ 0. ,  1. ]],
-    <BLANKLINE>
-           [[ 0.8,  0.2],
-            [ 0.5,  0.5],
-            [ 0.2,  0.8]],
-    <BLANKLINE>
-           [[ 0.5,  0.5],
+            [ 0.8,  0.2],
             [ 0.5,  0.5],
             [ 0.5,  0.5]],
     <BLANKLINE>
            [[ 0.5,  0.5],
-            [ 0.4,  0.6],
-            [ 0.7,  0.3]]])
-    >>> baryCoords(S,P[0])
-    array([[[ 1. ,  0. ],
             [ 0.5,  0.5],
-            [ 0. ,  1. ]]])
+            [ 0.5,  0.5],
+            [ 0.4,  0.6]],
+    <BLANKLINE>
+           [[ 0. ,  1. ],
+            [ 0.2,  0.8],
+            [ 0.5,  0.5],
+            [ 0.7,  0.3]]])
     >>> S1 = Coords('016').reshape(1,3,3)
     >>> baryCoords(S1,P)
-    array([[[ 1. ,  0. ,  0. ]],
-    <BLANKLINE>
-           [[ 0.6,  0.2,  0.2]],
-    <BLANKLINE>
-           [[ 0. ,  0.5,  0.5]],
-    <BLANKLINE>
-           [[-0.2,  0.5,  0.7]]])
+    array([[[ 1. ,  0. ,  0. ],
+            [ 0.6,  0.2,  0.2],
+            [ 0. ,  0.5,  0.5],
+            [-0.2,  0.5,  0.7]]])
     """
-    S = at.checkArray(S, shape=(-1,-1,3), kind='f', allow='i', addaxis=True)
-    P = at.checkArray(P, kind='f', allow='i')
-    if P.ndim < 3:
-        P = P.reshape(-1,1,3)
-    if (P.shape[1] != 1) and (P.shape[1] != S.shape[0]):
+    S = at.checkArray(S, shape=(-1,-1,3), kind='f', allow='i')
+    P = at.checkArray(P, shape=(-1,-1,3), kind='f', allow='i')
+    if not (P.shape[0] == 1 or P.shape[0] == S.shape[0]):
         raise ValueError(
-            "Second dimension of P should be first dimension of S or 1.")
-    S = S.transpose(1, 0, 2)  # (nplex,nel,3)
-    vp = P - S[0]
-    vs = S[1:] - S[0]
-    A = at.dotpr(vs[:, np.newaxis], vs[np.newaxis])  # (nplex-1,nplex-1,nel)
-    B = at.dotpr(vp[np.newaxis], vs[:, np.newaxis])  # (nplex-1,npts,nel)
-    t = at.solveMany(A.transpose(2,0,1), B.transpose(2,0,1))
-    t = t.transpose(1,2,0)
-    t0 = (1. - t.sum(0))[np.newaxis]
-    t = np.row_stack([t0, t])     # nplex, npts, nel
-    return t.transpose((1,2,0))   # npts, nel, nplex
+            "First dimension of P should 1 or equal to S.shape[0]")
+    vs = S[:,1:] - S[:,:1]
+    vp = P - S[:,:1]
+    A = at.dotpr(vs[:, :, np.newaxis], vs[:, np.newaxis])
+    B = at.dotpr(vp[:, :, np.newaxis], vs[:, np.newaxis])
+    # TODO: We could change axis order in solveMany to avoid transposing here
+    t = at.solveMany(A, B.transpose(0,2,1)).transpose(0,2,1)
+    t0 = (1. - t.sum(axis=-1))[:,:,np.newaxis]
+    t = np.concatenate([t0, t], axis=-1)
+    return t
 
 
 def insideSimplex(S, P, atol=0.):
@@ -1800,43 +1793,49 @@ def insideSimplex(S, P, atol=0.):
     - 3-simplex: tetrahedron (nplex=4)
 
     A 3d point is 'inside' a simplex of a lower order if its projection
-    on that simplex falls within the simplex.
+    on that simplex falls within the simplex. This is satisfied iff
+    all the barycentric coordinates of the point with respect to the
+    simplex are in the range [0.0, 1.0].
 
     Parameters
     ----------
-    S: :term:`coords_like`(nel,nplex,3)
-        A set of nel n-simplexes (n=nplex-1). If a 2d array is passed,
-        a first axis with length 1 will be added.
-    P: :term:`coords_like` (npts,3), (npts,1,3) or (npts,nel,3)
-        A set of points. If a 2d array is passed, a first axis with
-        length 1 will be inserted.
-    atol: float, olptional
+    S: :term:`coords_like` (nel, nplex, 3)
+        A set of nel n-simplexes (n=nplex-1).
+    P: :term:`coords_like` (nel, npts, 3) or (1, npts, 3)
+        A set of npts points that have to be tested against the nel
+        simplexes. If the shape is (1,npts,3), the same points are
+        tested against each of the simplexes. With a shape (nel, npts, 3)
+        each simplex has its own set of points to be tested.
+    atol: float, optional
         If provided, points which are falling outside the simplex within
         this tolerance (in parametric space), are also reported as inside.
 
     Returns
     -------
-    bool array (ntps, nel)
-        The array holds True where the points fall inside the simplex,
-        to the accuracy atol.
+    bool array (nel, npts)
+        The array holds True where the (projection of the) points fall
+        inside the simplex, to the accuracy atol.
+
+    See Also
+    --------
+    baryCoords: compute the barycentric coordiantes of the points
 
     Examples
     --------
     >>> S = Coords('.1.6.4').reshape(3,2,3)
-    >>> P = Coords([[0.2,0.2,0],[0.5,0.5,0],[0.5,0.7,0],[0.5,1.2,0]])
+    >>> P = Coords([[[0.2,0.2,0],[0.5,0.5,0],[0.5,0.7,0],[0.5,1.2,0]]])
     >>> insideSimplex(S,P)
-    array([[ True,  True,  True],
-           [ True,  True,  True],
-           [ True,  True,  True],
-           [ True,  True, False]])
+    array([[ True,  True,  True,  True],
+           [ True,  True,  True,  True],
+           [ True,  True,  True, False]])
     >>> T = Coords('132.14').reshape(2,3,3)
     >>> insideSimplex(T,P)
-    array([[ True, False],
-           [ True,  True],
-           [False,  True],
-           [False, False]])
+    array([[ True,  True, False, False],
+           [False,  True,  True, False]])
     """
-    return (baryCoords(S, P) >= atol).all(axis=-1)
+    # Note: If all bc are >= 0, they are also guaranteed to be all
+    #       <= 1.0, since their sum is 1.0
+    return (baryCoords(S, P) >= -atol).all(axis=-1)
 
 
 def insideLine(v, v0, v1, atol, method='segment'):
