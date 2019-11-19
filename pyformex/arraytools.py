@@ -368,48 +368,46 @@ def checkArray(a, shape=None, kind=None, allow=None, size=None, ndim=None,
             [3, 4]]])
 
     """
-    try:
-        a = np.asanyarray(a) if subok else np.asarray(a)
-        if ndim is None and shape is not None:
-            ndim = len(shape)
-        if ndim is not None:
-            if a.ndim != ndim:
-                if addaxis and a.ndim < ndim:
-                    while a.ndim < ndim:
-                        a = np.expand_dims(a, axis=0)
-                else:
-                    raise ValueError("Nonmatching ndim")
-        if shape is not None:
-            shape = np.asarray(shape)
-            w = np.where(shape >= 0)[0]
-            if (np.asarray(a.shape)[w] != shape[w]).any():
-                raise ValueError("Nonmatching shape")
-        if kind is not None:
-            if a.dtype.kind != kind:
-                if allow is not None and a.dtype.kind in allow:
-                    if kind == 'f':
-                        a = a.astype(Float)
-                    elif kind == 'i':
-                        a = a.astype(Int)
-                else:
-                    raise ValueError("Nonmatching kind")
-            if kind == 'f':
-                # FORCE TO float32, otherwise we break some opengl function
-                # e.g. setTriade
-                # Leave this until we have a proper dtype==Float checking
-                # everywhere
-                a = a.astype(Float)
-        if size is not None:
-            if a.size != size:
-                raise ValueError("Nonmatching size")
-        if bcast is not None:
-            checkBroadcast(a.shape, bcast)
-        return a
-    except ValueError as e:
-        raise ValueError(
-            f"Invalid array: {e}\n  Expected: "
-            f"shape {shape}, kind {kind}, size {size}, ndim {ndim}\n  Got:"
-            f"shape {a.shape}, kind {a.dtype.kind}, size {a.size}, ndim {a.ndim}")
+    a = np.asanyarray(a) if subok else np.asarray(a)
+    if ndim is None and shape is not None:
+        ndim = len(shape)
+    if ndim is not None:
+        if a.ndim != ndim:
+            if addaxis and a.ndim < ndim:
+                while a.ndim < ndim:
+                    a = np.expand_dims(a, axis=0)
+            else:
+                raise ValueError(
+                    f"Nonmatching ndim: expected {ndim}, got {a.ndim}")
+    if size is not None:
+        if a.size != size:
+            raise ValueError(
+                f"Nonmatching size: expected {size}, got {a.size}")
+    if shape is not None:
+        shape = np.asarray(shape)
+        w = np.where(shape >= 0)[0]
+        if (np.asarray(a.shape)[w] != shape[w]).any():
+            raise ValueError(
+                f"Nonmatching shape: expected {shape}, got {a.shape}")
+    if kind is not None:
+        if a.dtype.kind != kind:
+            if allow is not None and a.dtype.kind in allow:
+                if kind == 'f':
+                    a = a.astype(Float)
+                elif kind == 'i':
+                    a = a.astype(Int)
+            else:
+                raise ValueError(
+                    f"Nonmatching kind: expected {kind}, got {a.dtype.kind}")
+        if kind == 'f':
+            # FORCE TO float32, otherwise we break some opengl function
+            # e.g. setTriade
+            # Leave this until we have a proper dtype==Float checking
+            # everywhere
+            a = a.astype(Float)
+    if bcast is not None:
+        checkBroadcast(a.shape, bcast)
+    return a
 
 
 def checkArray1D(a, kind=None, allow=None, size=None):
@@ -1794,7 +1792,7 @@ def parallel(A, B, axis=-1):
         axis.
     axis: int
         Axis of A and B in which direction the vectors are layed out.
-        Default is the last axis. A and B should have the same length
+        Default is the last axis. A and B should have the same dimension
         along this axis.
 
     Returns
@@ -2581,7 +2579,7 @@ def solveMany(A, B):
     ...     B = np.stack([np.dot(a,x) for a,x in zip(A,X)])
     ...     Y = solveMany(A,B)
     ...     return np.allclose(X,Y,atol=1.e-4)
-    >>> nsys, nrhs = 100, 10
+    >>> nsys, nrhs = 20, 10
     >>> print([solveRandom(nsys,ndof,nrhs) for ndof in [1,2,3,4]])
     [True, True, True, True]
     """
