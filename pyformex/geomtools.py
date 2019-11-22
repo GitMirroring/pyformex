@@ -1,4 +1,4 @@
-#
+ #
 ##
 ##  This file is part of pyFormex 1.0.7  (Mon Jun 17 12:20:39 CEST 2019)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -39,6 +39,14 @@ Renamed functions::
     intersectionPointsLWP    -> intersectLineWithPlane
     intersectionTimesLWP     -> intersectLineWithPlane
 
+    intersectionTimesPOP     -> projectPointOnPlane
+    intersectionPointsPOP    -> projectPointOnPlane
+    intersectionTimesPOL     -> projectPointOnLine
+    intersectionPointsPOL    -> projectPointOnLine
+
+    distancesPFL             -> distanceFromLine
+    distancesPFS             -> distanceFromLine
+
 
 Planned renaming of functions::
 
@@ -68,12 +76,12 @@ Planned renaming of functions::
 
     pointsAtLines            -> pointOnLine
     pointsAtSegments         -> pointOnSegment
-    intersectionTimesSWP     -> remove or intersectLineWithLineTimes2
-    intersectionSWP          -> intersectSegmentWithPlaneTimes
+    intersectionTimesSWP     -> remove or intersectLineWithLine
+    intersectionSWP          -> intersectSegmentWithPlane
     intersectionPointsSWP    -> intersectSegmentWithPlane
-    intersectionTimesLWT     -> intersectLineWithTriangleTimes
+    intersectionTimesLWT     -> intersectLineWithTriangle
     intersectionPointsLWT    -> intersectLineWithTriangle
-    intersectionTimesSWT     -> intersectSegmentWithTriangleTimes
+    intersectionTimesSWT     -> intersectSegmentWithTriangle
     intersectionPointsSWT    -> intersectSegmentWithTriangle
     intersectionPointsPWP    -> intersectThreePlanes
     intersectionLinesPWP     -> intersectTwoPlanes (or intersectPlaneWithPlane)
@@ -349,7 +357,7 @@ def intersectLineWithPlane(q, m, p, n, mode='all', times=False):
         return pointsAtLines(q, m, t)
 
 
-def intersectLineWithTriangle(S, p, p1, method='line', atol=1.e-5):
+def intersectLineWithTriangle(T, p, p1, method='line', atol=1.e-5):
     # TODO: add an optional argument return_index to return the index
     #       put index rows in order of intersection points
     #       change parameters p, p1 to single L (nlines,2,3) ???
@@ -357,7 +365,7 @@ def intersectLineWithTriangle(S, p, p1, method='line', atol=1.e-5):
 
     Parameters
     ----------
-    S: :term:`coords_like` (ntri,3,3)
+    T: :term:`coords_like` (ntri,3,3)
         The coordinates of the three vertices of ntri triangles.
     p: :term:`coords_like` (nlines,3)
         A first point for each of the lines to intersect.
@@ -388,55 +396,71 @@ def intersectLineWithTriangle(S, p, p1, method='line', atol=1.e-5):
 
     Examples
     -------
-    >>> T = Formex('3:.12.34').toSurface()
+    >>> T = Formex('3:.12.34').coords
     >>> L = Coords([[[0.,0.,0.], [0.,0.,1.]],
     ...             [[0.5,0.5,0.5], [0.5,0.5,1.]],
-    ...             [[0.2,0.7,0.0], [0.2,0.7,1.]],
+    ...             [[0.2,0.7,0.5], [0.2,0.8,0.5]],
+    ...             [[0.2,0.7,0.5], [0.2,0.7,0.2]],
     ...             ])
-    >>> P,X = T.intersectionWithLines(L[:,0,:], L[:,1,:])
+    >>> P, ind = intersectLineWithTriangle(T, L[:,0,:], L[:,1,:])
     >>> print(P)
-    [[ 0.5  0.5  0. ]
+    [[ 0.   0.   0. ]
+     [ 0.5  0.5  0. ]
      [ 0.2  0.7  0. ]]
-    >>> print(X)
-    [[0 1 0]
-     [0 1 1]
-     [1 2 1]]
+    >>> print(ind)
+    [[0 0 0]
+     [0 0 1]
+     [1 1 0]
+     [1 1 1]
+     [2 3 1]]
+    >>> P, ind = intersectLineWithTriangle(T, L[:,0,:], L[:,1,:],
+    ...          method='ray')
+    >>> print(P)
+    [[ 0.   0.   0. ]
+     [ 0.2  0.7  0. ]]
+    >>> print(ind)
+    [[0 0 0]
+     [0 0 1]
+     [1 3 1]]
+    >>> P, ind = intersectLineWithTriangle(T, L[:,0,:], L[:,1,:],
+    ...          method='segment')
+    >>> print(P)
+    [[ 0.  0.  0.]]
+    >>> print(ind)
+    [[0 0 0]
+     [0 0 1]]
     """
-    # triangles' bounding sphere
-    r, C, n = triangleBoundingCircle(S)
-    m = at.normalize(p1-p)
-    # detect candidate lines/triangles (slow part)
-    ip = pointNearLine(C, p, m, r, -1)
-    il = [[i] * len(ip[i]) for i in range(len(ip))]
-    t, l = np.concatenate(ip), np.concatenate(il).astype(at.Int)
+    # line vectors
+    m = p1-p
+    # triangle bounding spheres
+    r, C, n = triangleBoundingCircle(T)
+    # detect candidate lines/triangles
+    # For a line to intersect a triangle, the distance of the center
+    # of the triangle to the line should not be more than the radius
+    # This is a lengthy procedure, so use multiprocessing
+    it = pointNearLine(C, p, m, r+atol, -1)
+    il = np.concatenate([np.full_like(iti,i) for i,iti in enumerate(it)])
+    it = np.concatenate(it)
     # intersect candidate lines/triangles
-    P = intersectLineWithPlane(p[l], m[l], C[t], areaNormals(S)[1][t],
+    P = intersectLineWithPlane(p[il], m[il], C[it], areaNormals(T)[1][it],
                                mode='pair')
     # remove nan/inf (lines parallel to triangles)
     i1 = np.where(~(np.isnan(P).any(axis=-1) + np.isinf(P).any(axis=-1)))[0]
     if len(i1)==0:
         return Coords(), []
-    xt = S[t]
-    xt, xp, xl = xt[i1], P[i1], l[i1]
+    xt, xp, jl = T[it][i1], P[i1], il[i1]
     # remove intersections outside triangles
     i2 = insideTriangle(xt, xp[:, np.newaxis], atol=atol).reshape(-1)
     i = i1[i2]
-    if method != 'line':
-        xp, xl = xp[i2], xl[i2]
-        i3 = insideLine(xp, p[xl], p1[xl], atol, method)
+    if method in ['ray', 'segment']:
+        xp, jl = xp[i2], jl[i2]
+        if method == 'ray':
+            i3 = insideRay(p[jl], p1[jl] - p[jl], xp, atol)
+        elif method == 'segment':
+            i3 = insideSegment(p[jl], p1[jl], xp, atol)
         i = i[i3]
     P, j = P[i].fuse()
-    return P, np.column_stack([j, l[i], t[i]])
-
-
-@utils.deprecated_by('geomtools.intersectionTimesLWP', 'geomtools.intersectLineWithPlane')
-def intersectionTimesLWP(q, m, p, n, mode='all'):
-    return intersectLineWithPlane(q, m, p, n, mode, times=True)
-
-
-@utils.deprecated_by('geomtools.intersectionPointsLWP', 'geomtools.intersectLineWithPlane')
-def intersectionPointsLWP(q, m, p, n, mode='all'):
-    return intersectLineWithPlane(q, m, p, n, mode)
+    return P, np.column_stack([j, il[i], it[i]])
 
 
 def intersectionTimesSWP(S, p, n, mode='all'):
@@ -773,11 +797,6 @@ def intersectionSphereSphere(R, r, d):
 
 ########## projection #############################################
 
-    ## intersectionTimesPOP     -> projectPointOnPlaneTimes
-    ## intersectionPointsPOP    -> projectPointOnPlane
-    ## intersectionTimesPOL     -> projectPointOnLineTimes
-    ## intersectionPointsPOL    -> projectPointOnLine
-
 
 def projectPointOnPlane(X, p, n, mode='all'):
     """Return the projection of points X on planes (p,n).
@@ -931,11 +950,8 @@ def projectPointOnLineTimes(X, p, n, mode='all'):
 
 #################### distance ##############################
 
-#   distancesPFL             -> distanceFromLine
-#   distancesPFS             -> distanceFromLine
 
 # TODO: we should extend the method of Coords.distanceFromLine
-
 def distanceFromLine(X, lines, mode='all'):
     """Return the distance of points X from lines (p,n).
 
@@ -1697,7 +1713,7 @@ def projectionVOV(A, B):
 
 
 def projectionVOP(A, n):
-    """Return the projection of vector of A on plane of B."""
+    """Return the projection of vector of A on a plane with normal n"""
     Aperp = projectionVOV(A, n)
     return A-Aperp
 
@@ -1833,32 +1849,118 @@ def insideSimplex(S, P, atol=0.):
     array([[ True,  True, False, False],
            [False,  True,  True, False]])
     """
-    # Note: If all bc are >= 0, they are also guaranteed to be all
-    #       <= 1.0, since their sum is 1.0
+    # If all bc are >= 0, they are also guaranteed to be all <= 1.0,
+    # since their sum is 1.0
     return (baryCoords(S, P) >= -atol).all(axis=-1)
-
-
-def insideLine(v, v0, v1, atol, method='segment'):
-    """
-    Check points inside a segments or a ray
-
-    if method=='segment' check points inside segments v0,v1
-    if method=='ray' check points inside ray v0->v1
-    """
-    if method=='segment':
-        ir=at.length(v-v0)+ at.length(v-v1)< at.length(v1-v0)+atol
-    if method=='ray':
-        # equivalent to ir0 = at.length(at.normalize(v-v0)-m)<atol
-        ir0 = at.dotpr(v-v0, at.normalize(v1-v0))>0
-        ir1 = at.length(v-v0)<atol  # point close to the ray's end
-        ir=ir0+ir1
-    return ir
 
 
 insideTriangle = insideSimplex
 
 
-############# things that need fixing or be removed ##############
+def insideSegment(Q, Q1, P, atol=0.):
+    """Check if projections of points are inside line segments
+
+    Checks which projections of points P on the line segments Q-Q1
+    are within the line segments.
+
+    Parameters
+    ----------
+    Q: :term:`array_like` (nseg, 3)
+        First point of ``nseg`` line segments.
+    Q1: :term:`array_like` (nseg, 3)
+        Second point of ``nseg`` line segments.
+    P: :term:`array_like` (nseg, 3)
+        The points to test against the segments. The testing is done
+        by pair: one point for each segment. The test pertains to the
+        projection of the point on the line containing the segment.
+    atol: float, optional
+        If provided, points which are falling outside the segment but within
+        this tolerance are also reported as inside.
+
+    Returns
+    -------
+    bool array (nseg)
+        The array holds True where the (projection of the) point falls
+        inside the corresponding segemnt, within the accuracy ``atol``.
+
+    Notes
+    -----
+    On large data sets this is (slightly) more efficient than the
+    equivalent::
+
+        S = np.stack([Q, Q1], axis=1)
+        P = P[:,np.newaxis]
+        t = geomtools.insideSimplex(S,P).reshape(-1)
+
+    See Also
+    --------
+    insideSimplex: a general test of (projection of) points inside simplexes
+    insideRay: a similar test for points on a half-line (ray)
+
+    Examples
+    --------
+    >>> nseg = 13
+    >>> Q = Coords(np.random.rand(nseg,3))
+    >>> Q1 = Coords(np.random.rand(nseg,3))
+    >>> u = at.uniformParamValues(nseg-1, -0.1, 1.1).reshape(-1,1,1)
+    >>> P = Q[:,np.newaxis] * (1.-u) + Q1[:, np.newaxis] * u
+    >>> P = P.reshape(nseg,3)
+    >>> insideSegment(Q, Q1, P, atol=1.e-5)
+    array([False,  True,  True,  True,  True,  True,  True,  True,  True,
+            True,  True,  True, False])
+    >>> insideRay(Q, Q1-Q, P, atol=1.e-5)
+    array([False,  True,  True,  True,  True,  True,  True,  True,  True,
+            True,  True,  True,  True])
+    """
+    v = Q1-Q
+    L = at.length(v)
+    Lp = at.projection(P-Q, v)
+    return (Lp >= -atol) * (Lp <= L + atol)
+
+
+def insideRay(Q, v, P, atol=0.):
+    """Check if projections of points are inside rays (half-lines).
+
+    Checks which projections of points P on the line (Q,v)
+    are within the positive half-lines (rays).
+
+    Parameters
+    ----------
+    Q: :term:`array_like` (nlines, 3)
+        Starting point of ``nlines`` rays (half-lines).
+    v: :term:`array_like` (nlines, 3)
+        Direction vectors of ``nlines`` rays (half-lines).
+    P: :term:`array_like` (nlines, 3)
+        The points to test against the rays. The testing is done
+        by pair: one point for each segment. The test pertains to the
+        projection of the point on the line containing the ray.
+    atol: float, optional
+        If provided, points which are falling outside the ray but within
+        this tolerance are also reported as inside.
+
+    Returns
+    -------
+    bool array (nseg)
+        The array holds True where the (projection of the) point falls
+        inside the corresponding ray, within the accuracy ``atol``.
+
+    Notes
+    -----
+    On large data sets this is (slightly) more efficient than the
+    equivalent::
+
+        S = np.stack([Q, Q+v], axis=1)
+        P = P[:,np.newaxis]
+        B = geomtools.baryCoords(S,P).reshape(-1,2)
+        t = where(B[:,1] >= atol)
+
+    See Also
+    --------
+    insideSimplex: a general test of (projection of) points inside simplexes
+    insideRay: a similar test for points on a half-line (ray)
+    """
+    Lp = at.projection(P-Q, v)
+    return (Lp >= -atol)
 
 
 # End

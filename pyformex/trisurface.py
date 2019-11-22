@@ -1508,9 +1508,6 @@ Quality: {qual.min()} .. {qual.max()}
 
 
     def intersectionWithLines(self, p, p1, method='line', atol=1.e-5):
-        # TODO: add an optional argument return_index to return the index
-        #       move to geomtools
-        #       put index rows in order of intersection points
         """Compute the intersection points with a set of lines.
 
         Parameters
@@ -1551,12 +1548,15 @@ Quality: {qual.min()} .. {qual.max()}
         ...             ])
         >>> P,X = T.intersectionWithLines(L[:,0,:], L[:,1,:])
         >>> print(P)
-        [[ 0.5  0.5  0. ]
+        [[ 0.   0.   0. ]
+         [ 0.5  0.5  0. ]
          [ 0.2  0.7  0. ]]
         >>> print(X)
-        [[0 1 0]
-         [0 1 1]
-         [1 2 1]]
+        [[0 0 0]
+         [0 0 1]
+         [1 1 0]
+         [1 1 1]
+         [2 2 1]]
         """
         return geomtools.intersectLineWithTriangle(
             self.coords[self.elems], p, p1, method=method, atol=atol)
