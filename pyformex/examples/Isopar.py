@@ -60,7 +60,7 @@ def run():
     res = askItems([
         _I('geometry', '3D', itemtype='radio', choices=['1D', '2D', '3D']),
         _I('transformation', '3D', itemtype='radio', choices=['1D', '2D', '3D']),
-        _I('Show trf points', False),
+        _I('Show trf points', True),
         ])
     if not res:
         return
@@ -86,12 +86,9 @@ def run():
         tol = 0.01
         d = x1.distanceFromPoint(x1[0])
         w = where((d > 0.5+tol) * (d < 1.0 - tol))[0]
-        # avoid error messages during projection
-        errh = np.seterr(all='ignore')
         x1[w] = x1.projectOnSphere(0.5)[w]
         w = where(d > 1.+tol)[0]
         x1[w] = x1.projectOnSphere(1.)[w]
-        np.seterr(**errh)
 
     clear()
     if sdim == 1:
@@ -119,11 +116,12 @@ def run():
 
     if res['Show trf points']:
         print('This is the set of nodes in natural coordinates')
-        draw(x0, color=blue, nolights=True)
+        draw(x0, color=blue, nolights=True, marksize=5)
+        drawNumbers(x0, color=blue)
+        pause()
         print('This is the set of nodes in cartesian coordinates')
-        draw(x1, color=red, nolights=True)
-        drawNumbers(x1, color=red)
-        drawNumbers(x1)
+        draw(x1, color=yellow, nolights=True, marksize=10)
+        drawNumbers(x1, color=yellow)
         pause()
 
     G=F.isopar(eltype.name(), x1.points(), x0.points())

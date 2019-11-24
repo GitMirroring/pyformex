@@ -157,7 +157,7 @@ def pointsAtLines(q, m, t):
     Returns a Coords array with the points at parameter values t.
     """
     t = t[..., np.newaxis]
-    return Coords(q+t*m)
+    return Coords(q + t*m)
 
 
 def pointsAtSegments(S, t):
@@ -279,14 +279,13 @@ def intersectLineWithLine(q1, m1, q2, m2, mode='all', times=False):
     dot11 = dot11[..., np.newaxis]
     dot22 = dot22[..., np.newaxis]
     dot12 = dot12[..., np.newaxis]
-    errh = np.seterr(divide='ignore', invalid='ignore')
-    t1 = at.dotpr(q12, m2*dot12-m1*dot22) / denom
-    t2 = at.dotpr(q12, m2*dot11-m1*dot12) / denom
-    np.seterr(**errh)
-    if times:
-        return t1, t2
-    else:
-        return pointsAtLines(q1, m1, t1), pointsAtLines(q2, m2, t2)
+    with np.errstate(divide='ignore', over='ignore', under='ignore'):
+        t1 = at.dotpr(q12, m2*dot12-m1*dot22) / denom
+        t2 = at.dotpr(q12, m2*dot11-m1*dot12) / denom
+        if times:
+            return t1, t2
+        else:
+            return pointsAtLines(q1, m1, t1), pointsAtLines(q2, m2, t2)
 
 
 def intersectLineWithPlane(q, m, p, n, mode='all', times=False):
@@ -341,12 +340,11 @@ def intersectLineWithPlane(q, m, p, n, mode='all', times=False):
     p = at.checkArray(p, (-1, 3), 'f', 'i')
     n = at.checkArray(n, (-1, 3), 'f', 'i')
 
-    errh = np.seterr(divide='ignore', invalid='ignore')
-    if mode == 'all':
-        t = (at.dotpr(p, n) - np.inner(q, n)) / np.inner(m, n)
-    elif mode == 'pair':
-        t = at.dotpr(n, p-q) / at.dotpr(m, n)
-    np.seterr(**errh)
+    with np.errstate(divide='ignore', invalid='ignore'):
+        if mode == 'all':
+            t = (at.dotpr(p, n) - np.inner(q, n)) / np.inner(m, n)
+        elif mode == 'pair':
+            t = at.dotpr(n, p-q) / at.dotpr(m, n)
 
     if times:
         return t

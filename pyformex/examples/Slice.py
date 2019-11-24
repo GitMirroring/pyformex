@@ -70,18 +70,17 @@ def run():
     t = -0.3
     bb[0] = (1.0-t)*bb[0] + t*bb[1]
     draw(S, bbox=bb, view='front')
-    return
+    #return
 
     try:
         P, n, t = askSlices(S.bbox())
     except Exception:
         return
 
-    a = t/len(P)
+    a = t / len(P)
 
     F = S.toFormex()
     G = []
-    old = np.seterr(all='ignore')
     setDrawOptions({'bbox': None})
 
     clear()
@@ -92,18 +91,15 @@ def run():
             F1.setProp(i)
         G = [g.rot(a, around=p) for g in G]
         G.append(F1)
-        #clear()
         B = draw([F, G])
         if A:
             undraw(A)
         A = B
 
-    np.seterr(**old)
-
     x = pf.canvas.width()//2
     y = pf.canvas.height() - 40
     T = drawText("No animals got hurt during the making of this movie!", (x, y), size=18, gravity='C')
-    for i in range(10):
+    for i in range(8):
         sleep(0.3)
         undecorate(T)
         sleep(0.3)

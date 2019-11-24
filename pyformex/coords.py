@@ -3120,18 +3120,22 @@ class Coords(np.ndarray):
         radius: float, optional
             The radius of the sphere, default 1.
         center: float :term:`array_like` (3,), optional
-            The center of the sphere. This point should not be part
-            the the Coords. The default is the origin of the global axes.
+            The center of the sphere.
+            The default is the origin of the global axes.
 
         Returns
         -------
         Coords
-            A Coords with the input points projected on the specified sphere.
+            A Coords with the input points projected from the center
+            of the sphere onto its surface.
 
         Notes
         -----
-        This is a central projection from the center of the sphere. If you
-        want a parallel projection on a spherical surface, you can use
+        Points coinciding with the center of the sphere are returned
+        unchanged.
+
+        This is a central projection from the center of the sphere.
+        For a parallel projection on a spherical surface, use
         :meth:`map`. See the Examples there.
 
         Examples
@@ -3148,12 +3152,10 @@ class Coords(np.ndarray):
 
         """
         d = self.distanceFromPoint(center)
-        s = radius / d
-        f = self - center
-        for i in range(3):
-            f[..., i] *= s
-        f += center
-        return f
+        with np.errstate(all='ignore'):
+            s = radius / d
+            x = (self - center) * s[..., np.newaxis] + center
+        return x
 
 
     def projectOnCylinder(self, radius=1., dir=0, center=[0., 0., 0.]):
@@ -3567,12 +3569,11 @@ class Coords(np.ndarray):
             nboxes = max(1, nnod // ppb)  # ideal total number of boxes
             vol = esz.prod()
             # avoid error message on the global sz/nx calculation
-            errh = np.seterr(all='ignore')
-            # set ideal box size, but not smaller than minsize
-            boxsz = max(minsize, (vol/nboxes) ** (1./esz.shape[0]))
-            nx = (sz/boxsz).astype(np.int32)
-            dx = np.where(nx>0, sz/nx, boxsz)
-            np.seterr(**errh)
+            with np.errstate(all='ignore'):
+                # set ideal box size, but not smaller than minsize
+                boxsz = max(minsize, (vol/nboxes) ** (1./esz.shape[0]))
+                nx = (sz/boxsz).astype(np.int32)
+                dx = np.where(nx>0, sz/nx, boxsz)
 
         # perform the origin shift and adjust nx to make sure we enclose all
         ox = lo - dx*shift

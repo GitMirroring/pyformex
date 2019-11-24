@@ -1531,11 +1531,10 @@ maxprop  = %s
         This function is especially suited to create circular domains where
         all bars have nearly same length. See the Diamatic example.
         """
-        errh = np.seterr(divide='ignore', invalid='ignore')  # ignore division errors
-        res = self.map(lambda x, y, z:
-                       [np.where(x>0, x-y*y/(x+x), 0),
-                        np.where(x>0, y*np.sqrt(4*x*x-y*y)/(x+x), y), 0])
-        np.seterr(**errh)  # reactivate division errors
+        with np.errstate(divide='ignore', invalid='ignore'):
+            res = self.map(lambda x, y, z:
+                           [np.where(x>0, x-y*y/(x+x), 0),
+                            np.where(x>0, y*np.sqrt(4*x*x-y*y)/(x+x), y), 0])
         return res
 
     #######################################################################
@@ -2830,10 +2829,9 @@ def _cutElements3AtPlane(F, p, n, newprops=None, side='', atol=0.):
 
     from pyformex.geomtools import intersectionSWP
     C = [connect([F, F], nodid=ax) for ax in [[0, 1], [1, 2], [2, 0]]]
-    errh = np.seterr(divide='ignore', invalid='ignore')
-    res = [intersectionSWP(Ci.coords, p, n, mode='pair',
-                           return_all=True, atol=atol) for Ci in C]
-    np.seterr(**errh)
+    with np.errstate(divide='ignore', invalid='ignore'):
+        res = [intersectionSWP(Ci.coords, p, n, mode='pair',
+                               return_all=True, atol=atol) for Ci in C]
     t = np.column_stack([r[0] for r in res])
     P = np.stack([r[1] for r in res], axis=1)
     del res
