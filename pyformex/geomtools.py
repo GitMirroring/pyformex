@@ -29,7 +29,7 @@ such as points, lines, planes, vectors, segments, triangles, circles.
 The operations include intersection, projection, distance computing.
 
 Many of the functions in this module are exported as methods on the
-Coords and Geometry classes and subclasses.
+:class:`Coords` and the :class:`Geometry` derived classes.
 
 
 Renamed functions::
@@ -104,25 +104,122 @@ from pyformex.coords import Coords
 from pyformex.formex import Formex
 
 
-# TODO: this needs docstrings and doctests
+class Lines(object):
+    """A collection of lines, half-lines(rays) or segments.
 
-class Line(object):
-    def __init__(self, P, n=None):
-        if n is None:
-            if isinstance(P, Line):
-                self.data = P.data
-                return
-            elif not isinstance(P, tuple):
-                P = at.checkArray(P, shape=(-1, 2, 3))
-                P[:, 1, :] -= P[:, 0, :]
-                self.data = P
-                return
-            elif isinstance(P, tuple):
-                P, n = P
-        P = at.checkArray(P, shape=(-1, 3))
-        n = at.checkArray(n, shape=(P.shape[0], 3))
-        self.data = np.stack([P, n], axis=1)
+    This class is intended as a common interface for a collection of
+    lines, half-lines or segments. Many functions in the geomtools
+    module operate on lines (or rays, or segments). Sometimes these
+    are specified by two points, while in other case they need to be
+    specified by one point and a vector.
+    Also the user might store his line data in one of these two ways,
+    and it is annoying and not effective to have to convert between
+    these two multiple times.
 
+    Then this class comes as a help. It is a lightweight class that
+    can store lines, rays or segments. The class itself does not
+    discriminate between these: the user is responsible for the
+    interpretation. This is further complicated by the fact that the
+    data structure of a vector is the same as that of a point.
+
+    In what follows, a line can mean any of:
+
+    - a full twosided infinite line,
+    - a ray starting at some point and infinite in one direction,
+    - a finite straight segment between two points.
+
+    A Lines instance can be initialized by any of the following data:
+
+    - a :term:`coords_like` object with shape (nlines, 2, 3),
+      containing the coordinates of two points on each of the
+      ``nlines`` lines. This is the natural way to specify segments,
+      but it can be used for infinite lines and rays as well.
+    - a tuple of two :term:`coords_like` objects, each with shape
+      (nlines, 2, 3). The first contains a point on each of the lines,
+      the second is a vector along the line. The vectors do not need
+      to be unit length vectors. They typically will not be if this
+      method is used to specify segments.
+    - another Lines instance. In this case a shallow copy of the Lines
+      is created, sharing its data with the input Lines.
+      This is a convenience allowing the user to pass raw data as well
+      as data already converted to a Lines instance in places where
+      line data are expected.
+
+    Parameters
+    ----------
+    data: :term:`coords_like` | tuple | Lines
+        A :term:`coords_like` argument should have a shape (nlines,2,3)
+        and defines ``nlines`` lines by the coordinates of two points
+        on each of the lines.
+
+        A tuple should contain two (nlines,3) shaped :term:`coords_like`
+        structures. The first holds a point on the lines, the second
+        a vector along the lines.
+
+        If a Lines instance is specified as data, a shallow copy sharing
+        the same data is created.
+
+    Attributes
+    ----------
+    p: array (nlines,3)
+        The first point of the Lines.
+    n: array (nlines,3)
+        The vector from the first to the second point.
+    coords: Coords (nlines, 2, 3)
+        A :class:`Coords` containing the first and second point on
+        the lines.
+
+    Examples
+    --------
+    Create Lines from two points.
+
+    >>> L = Lines([[[2.,0.,0.],[2.,3.,0.]], [[0.,1.,0.],[1.,1.,0.]]])
+    >>> print(L.data)
+    [[[ 2.  0.  0.]
+      [ 0.  3.  0.]]
+    <BLANKLINE>
+     [[ 0.  1.  0.]
+      [ 1.  0.  0.]]]
+    >>> print(L.p)
+    [[ 2.  0.  0.]
+     [ 0.  1.  0.]]
+    >>> print(L.n)
+    [[ 0.  3.  0.]
+     [ 1.  0.  0.]]
+    >>> L.coords
+    Coords([[[ 2.,  0.,  0.],
+             [ 2.,  3.,  0.]],
+    <BLANKLINE>
+            [[ 0.,  1.,  0.],
+             [ 1.,  1.,  0.]]])
+
+    Create the same Lines from one point and a vector.
+
+    >>> M = Lines(([[2.,0.,0.],[0.,1.,0.]], [[0.,3.,0.],[1.,0.,0.]]))
+    >>> print((M.data == L.data).all())
+    True
+    >>> print(id(M.data) == id(L.data))
+    False
+
+    Create a shallow copy.
+
+    >>> M = Lines(L)
+    >>> print((M.data == L.data).all())
+    True
+    >>> print(id(M.data) == id(L.data))
+    True
+    """
+    def __init__(self, data):
+        if isinstance(data, Lines):
+            self.data = data.data
+        elif isinstance(data, tuple):
+            P = at.checkArray(data[0], shape=(-1, 3))
+            n = at.checkArray(data[1], shape=(P.shape[0], 3))
+            self.data = np.stack([P, n], axis=1)
+        else: # should have shape (nlines,2,3)
+            P = at.checkArray(data, shape=(-1, 2, 3))
+            P[:, 1, :] -= P[:, 0, :]
+            self.data = P
 
     @property
     def p(self):
@@ -132,29 +229,43 @@ class Line(object):
     def n(self):
         return self.data[:, 1, :]
 
-    def toFormex(self):
+    @property
+    def coords(self):
         P = self.data.copy()
         P[:, 1, :] += P[:, 0, :]
-        return Formex(P)
+        return Coords(P)
+
+    def toFormex(self):
+        # This allows drawing as segments
+        """Convert a Lines to a 2-plex Formex"""
+        return Formex(self.coords)
 
 
-class Plane(object):
+class Planes(object):
     def __init__(self, P, n):
         self.coords = Coords.concatenate([P, at.normalize(n)])
 
 
+#################### low level functions ###############################
+
+# TODO: Make these into Lines methods?
+
 def pointsAtLines(q, m, t):
     """Return the points of lines (q,m) at parameter values t.
 
-    Parameters:
+    Parameters
+    ----------
+    q, m: :term:`coords_like` (...,3)
+        Arrays of points and vectors, defining a single line or a set of lines.
+        The vectors do not need to have unit length.
+    t: :term:`array_like`
+        Array with parameter values, broadcast compatible with `q` and `m`.
+        Parametric value 0 is at point q, parametric value 1 is at q+m.
 
-    - `q`,`m`: (...,3) shaped arrays of points and vectors, defining
-      a single line or a set of lines. The vectors do not need to
-      have unit length.
-    - `t`: array of parameter values, broadcast compatible with `q` and `m`.
-      Parametric value 0 is at point q, parametric value 1 ia at q+m.
-
-    Returns a Coords array with the points at parameter values t.
+    Returns
+    -------
+    Coords:
+        A Coords array with the points at parameter values t.
     """
     t = t[..., np.newaxis]
     return Coords(q + t*m)
@@ -953,37 +1064,42 @@ def projectPointOnLineTimes(X, p, n, mode='all'):
 def distanceFromLine(X, lines, mode='all'):
     """Return the distance of points X from lines (p,n).
 
-    Parameters:
+    Parameters
+    ----------
+    X: :term:`coords_like` (nx,3)
+        A collection of points.
+    lines: :term:`line_like`
+        One of the following definitions of the line(s):
 
-    - `X`: a (nx,3) shaped array of points.
-    - `lines`: one of the following definitions of the line(s):
+        - a tuple (p,n), where both p and n are (np,3) shaped arrays of
+          respectively points and vectors defining `np` lines;
+        - an (np,2,3) shaped array containing two points of each line.
 
-      - a tuple (p,n), where both p and n are (np,3) shaped arrays of
-        respectively points and vectors defining `np` lines;
-      - an (np,2,3) shaped array containing two points of each line.
-
-    - `mode`: 'all' or 'pair:
-
-      - if 'all', the distance of all points to all lines is computed;
+    mode: 'all' or 'pair:
+        If 'all', the distance of all points to all lines is computed;
         `nx` and `np` can be different.
-      - if 'pair': `nx` and `np` should be equal (or 1) and the distance
+        If 'pair': `nx` and `np` should be equal (or 1) and the distance
         of pairs of point and line are computed (using broadcasting for
         length 1 data).
 
-    Returns a float array of size (nx,np) for mode 'all', or size (nx)
-    for mode 'pair'.
+    Returns
+    -------
+    float array
+        A float array of size (nx,np) for mode 'all', or size (nx)
+        for mode 'pair', with the distances between the points and
+        the lines.
 
-    Example:
-
+    Examples
+    --------
     >>> X = Coords([[0.,1.,0.],[3.,0.,0.],[4.,3.,0.]])
-    >>> L = Line([[2.,0.,0.],[0.,1.,0.]], [[0.,3.,0.],[1.,0.,0.]])
+    >>> L = Lines(([[2.,0.,0.],[0.,1.,0.]], [[0.,3.,0.],[1.,0.,0.]]))
     >>> print(distanceFromLine(X,L))
     [[ 2. 0.]
      [ 1. 1.]
      [ 2. 2.]]
     >>> print(distanceFromLine(X[:2],L,mode='pair'))
     [ 2. 1.]
-    >>> L = Line([[[2.,0.,0.],[2.,2.,0.]], [[0.,1.,0.],[1.,1.,0.]]])
+    >>> L = Lines(([[[2.,0.,0.],[2.,2.,0.]], [[0.,1.,0.],[1.,1.,0.]]]))
     >>> print(distanceFromLine(X,L))
     [[ 2. 0.]
      [ 1. 1.]
@@ -991,9 +1107,10 @@ def distanceFromLine(X, lines, mode='all'):
     >>> print(distanceFromLine(X[:2],L,mode='pair'))
     [ 2. 1.]
     """
-    lines = Line(lines)
+    lines = Lines(lines)
     if mode == 'all':
-        return np.column_stack(X.distanceFromLine(p, n) for p, n in zip(lines.p, lines.n))
+        return np.column_stack(X.distanceFromLine(p, n)
+                               for p, n in zip(lines.p, lines.n))
     else:
         Y = projectPointOnLine(X, lines.p, lines.n, mode)
         return at.length(Y-X)

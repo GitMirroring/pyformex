@@ -1248,9 +1248,9 @@ Quality: {qual.min()} .. {qual.max()}
 
         Parameters
         ----------
-        p: float :term:`aaray_like` (3,)
+        p: float :term:`array_like` (3,)
             A point in the cutting plane.
-        n: float :term:`aaray_like` (3,)
+        n: float :term:`array_like` (3,)
             The normal vector to the cutting plane.
         side: '' | '+' | '-'
             Selects the returned parts. Default ('') is to return a tuple

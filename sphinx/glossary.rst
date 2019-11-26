@@ -68,6 +68,12 @@ Glossary
         level 2. Lines (including face edges) are level 1. Finally, points
         are level 0.
 
+    line_like
+        An object that can be used to initialize a :class:`Lines` instance.
+        This includes a (...,2,3) shaped array containing two points on the
+        lines, or a tuple of (...,3) shaped arrays containing one point and
+        a direction vector.
+
     mapping
         A container object that supports arbitrary key lookups. Examples
 	include Python's dict, defaultdict, OrderedDict and pyFormex's
