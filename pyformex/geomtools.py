@@ -1,4 +1,4 @@
- #
+#
 ##
 ##  This file is part of pyFormex 1.0.7  (Mon Jun 17 12:20:39 CEST 2019)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -159,6 +159,10 @@ class Lines(object):
         If a Lines instance is specified as data, a shallow copy sharing
         the same data is created.
 
+
+    A Lines instance has the following attributes (onbly the first two are
+    actually stored):
+
     Attributes
     ----------
     p: array (nlines,3)
@@ -166,20 +170,13 @@ class Lines(object):
     n: array (nlines,3)
         The vector from the first to the second point.
     coords: Coords (nlines, 2, 3)
-        A :class:`Coords` containing the first and second point on
-        the lines.
+        A :class:`~coords.Coords` containing both points on the lines.
 
     Examples
     --------
     Create Lines from two points.
 
     >>> L = Lines([[[2.,0.,0.],[2.,3.,0.]], [[0.,1.,0.],[1.,1.,0.]]])
-    >>> print(L.data)
-    [[[ 2.  0.  0.]
-      [ 0.  3.  0.]]
-    <BLANKLINE>
-     [[ 0.  1.  0.]
-      [ 1.  0.  0.]]]
     >>> print(L.p)
     [[ 2.  0.  0.]
      [ 0.  1.  0.]]
@@ -196,54 +193,62 @@ class Lines(object):
     Create the same Lines from one point and a vector.
 
     >>> M = Lines(([[2.,0.,0.],[0.,1.,0.]], [[0.,3.,0.],[1.,0.,0.]]))
-    >>> print((M.data == L.data).all())
+    >>> print((M.p == L.p).all() and (M.n == L.n).all())
     True
-    >>> print(id(M.data) == id(L.data))
+    >>> print(id(M.p) == id(L.p) and id(M.n) == id(L.n))
     False
 
     Create a shallow copy.
 
     >>> M = Lines(L)
-    >>> print((M.data == L.data).all())
+    >>> print((M.p == L.p).all() and (M.n == L.n).all())
     True
-    >>> print(id(M.data) == id(L.data))
+    >>> print(id(M.p) == id(L.p) and id(M.n) == id(L.n))
     True
+
     """
+
+    _exclude_members_ = ['coords']
+
     def __init__(self, data):
+        """Initialize the Lines instance."""
         if isinstance(data, Lines):
-            self.data = data.data
+            self.p, self.n = data.p, data.n
         elif isinstance(data, tuple):
-            P = at.checkArray(data[0], shape=(-1, 3))
-            n = at.checkArray(data[1], shape=(P.shape[0], 3))
-            self.data = np.stack([P, n], axis=1)
+            p = at.checkArray(data[0], shape=(-1, 3))
+            n = at.checkArray(data[1], shape=(p.shape[0], 3))
+            self.p, self.n = p, n
         else: # should have shape (nlines,2,3)
             P = at.checkArray(data, shape=(-1, 2, 3))
-            P[:, 1, :] -= P[:, 0, :]
-            self.data = P
-
-    @property
-    def p(self):
-        return self.data[:, 0, :]
-
-    @property
-    def n(self):
-        return self.data[:, 1, :]
+            self.p, self.n = P[:, 0], P[:, 1] - P[:, 0]
 
     @property
     def coords(self):
-        P = self.data.copy()
-        P[:, 1, :] += P[:, 0, :]
-        return Coords(P)
+        """Return the start and end points."""
+        return Coords(np.stack([self.p, self.p+self.n], axis=1))
 
     def toFormex(self):
-        # This allows drawing as segments
-        """Convert a Lines to a 2-plex Formex"""
+        # This allows drawing the Lines (as segments)
+        """Convert a Lines to a 2-plex Formex.
+
+        Returns
+        -------
+        :Formex (nlines, 2, 3)
+            A plex-2 Formex representing the Lines.
+
+        Notes
+        -----
+        When drawn, the Lines will always be represented as straight line
+        segments, even if they represent infinitely long lines.
+
+        Examples
+        --------
+        >>> L = Lines([[[2.,0.,0.],[2.,3.,0.]], [[0.,1.,0.],[1.,1.,0.]]])
+        >>> print(L.toFormex())
+        {[2.0,0.0,0.0; 2.0,3.0,0.0], [0.0,1.0,0.0; 1.0,1.0,0.0]}
+
+        """
         return Formex(self.coords)
-
-
-class Planes(object):
-    def __init__(self, P, n):
-        self.coords = Coords.concatenate([P, at.normalize(n)])
 
 
 #################### low level functions ###############################
@@ -255,17 +260,21 @@ def pointsAtLines(q, m, t):
 
     Parameters
     ----------
-    q, m: :term:`coords_like` (...,3)
-        Arrays of points and vectors, defining a single line or a set of lines.
+    q: float array (..., 3)
+        Array with (starting) points of a collection of lines.
+    m: float array (..., 3)
+        Array with vectors along the lines, broadcast compatible with q.
         The vectors do not need to have unit length.
-    t: :term:`array_like`
-        Array with parameter values, broadcast compatible with `q` and `m`.
-        Parametric value 0 is at point q, parametric value 1 is at q+m.
+    t: float array
+        Array with parameter values, broadcast compatible with q[...]
+        and m[...].
+        Parametric value 0 is at point q, parametric value 1 is at q + m.
 
     Returns
     -------
     Coords:
         A Coords array with the points at parameter values t.
+
     """
     t = t[..., np.newaxis]
     return Coords(q + t*m)
@@ -274,13 +283,19 @@ def pointsAtLines(q, m, t):
 def pointsAtSegments(S, t):
     """Return the points of line segments S at parameter values t.
 
-    Parameters:
+    Parameters
+    ----------
+    S: float array (..., 2, 3)
+        A collection of line segments defined by two points.
+    t: float array
+        Array with parameter values, broadcast compatible with S[...].
+        Parametric value 0 is at point 0, parametric value 1 is at point 1.
 
-    - `S`: (...,2,3) shaped array, defining a single line segment or
-      a set of line segments.
-    - `t`: array of parameter values, broadcast compatible with `S`.
+    Returns
+    -------
+    Coords:
+        A Coords array with the points at parameter values t.
 
-    Returns an array with the points at parameter values t.
     """
     q0 = S[..., 0, :]
     q1 = S[..., 1, :]
@@ -290,42 +305,61 @@ def pointsAtSegments(S, t):
 ################## intersection #######################
 
 def intersectLineWithLine(q1, m1, q2, m2, mode='all', times=False):
-    """Find the common perpendicular of lines (q1,m1) and lines (q2,m2)
+    """Find the common perpendicular of lines (q1,m1) and lines (q2,m2).
 
     Return the intersection points of lines (q1,m1) and lines (q2,m2)
     with the perpendiculars between them. For intersecting lines, the
     corresponding points will coincide.
 
-    Parameters:
+    Parameters
+    ----------
+    q1: float array (nq1, 3)
+        Points on the first set of lines.
+    m1: float array (nq1, 3)
+        Direction vectors of the first set of lines.
+    q2: float array (nq2, 3)
+        Points on the second set of lines.
+    m2: float array (nq2, 3)
+        Direction vectors of the second set of lines.
+    mode: 'all' | 'pair'
+        If 'all', the intersection of all lines (q1,m1) with all lines
+        (q2,m2) is computed; nq1 and nq2 can be different.
+        If 'pair', nq1 and nq2 should be equal (or 1) and the
+        intersection of pairs of lines is computed (using broadcasting
+        for length 1 data).
+    times: bool
+        If True, return the parameter values of the intersection
+        points instead of the coordinates (see Notes).
 
-    - `qi`,`mi` (i=1,2): (nqi,3) shaped arrays of points and vectors defining
-      nqi lines.
-    - `mode`: 'all' or 'pair:
+    Returns
+    -------
+    ar1: float array
+        The intersection points of the common perpendiculars with the first
+        set of lines. See Notes.
+    ar2: float array
+        The intersection points of the common perpendiculars with the second
+        set of lines. See Notes.
 
-      - if 'all', the interesection of all lines q1,m1 with all lines q2,m2
-        is computed; `nq1` and `nq2` can be different.
-      - if 'pair': `nq1` and `nq2` should be equal (or 1) and the intersection
-        of pairs of lines are computed (using broadcasting for
-        length 1 data).
-    - `times`: bool: if True, returns the parameter values of the
-      intersection points instead of the intersection points themselves.
 
-    Returns two Coords arrays with the intersection points on lines (q1,m1)
-    and (q2,m2) respectively (or, if `times` is True, two float arrays
-    with the parameter values of these points).
-    The size of the Coords arrays is (nq1,nq2,3) for mode 'all' and (nq1,3)
-    for mode 'pair'. With `times` True, the size of the returned parameter
-    arrays is (nq1,nq2,3) for mode 'all' and size (nq1,3) for mode 'pair'.
+    Notes
+    -----
+    By default (``times=False``) the returned arrays are the coordinates of
+    the points, with shape (nq1,nq2,3) for mode 'all' and (nq1,3) for
+    mode 'pair'.
+    With ``times=True`` the return values are the parameter values of the
+    intersection points, and the size opf the arrays is (nq1,nq2) for
+    mode 'all' and (nq1,) for mode 'pair'.
 
-    Note: taking the intersection of two parallel lines will result in
-    nan values. These are not removed from the result. The user can do
-    it if he so wishes.
+    The coordinates of a point with parameter value t on a line (q,m)
+    are given by ``q + t * m``.
 
-    Example:
+    The intersection of two parallel lines results in NAN-values. These are
+    not removed from the result. The user has to do it himself if needed.
 
+    Examples
+    --------
     >>> q,m = [[0,0,0],[0,0,1],[0,0,3]], [[1,0,0],[1,1,0],[0,1,0]]
     >>> p,n = [[2.,0.,0.],[0.,0.,0.]], [[0.,1.,0.],[0.,0.,1.]]
-
     >>> x1,x2 = intersectLineWithLine(q,m,p,n)
     >>> print(x1)
     [[[  2.  0.  0.]
@@ -400,7 +434,7 @@ def intersectLineWithLine(q1, m1, q2, m2, mode='all', times=False):
 
 
 def intersectLineWithPlane(q, m, p, n, mode='all', times=False):
-    """Find the intersection of lines (q,m) and planes (p,n)
+    """Find the intersection of lines (q,m) and planes (p,n).
 
     Return the intersection points of lines (q,m) and planes (p,n).
 
@@ -445,6 +479,7 @@ def intersectLineWithPlane(q, m, p, n, mode='all', times=False):
     >>> print(x)
     [[ 2. 0. 0.]
      [ 0. 3. 0.]]
+
     """
     q = at.checkArray(q, (-1, 3), 'f', 'i')
     m = at.checkArray(m, (-1, 3), 'f', 'i')
@@ -478,12 +513,12 @@ def intersectLineWithTriangle(T, p, p1, method='line', atol=1.e-5):
         The coordinates of the three vertices of ntri triangles.
     p: :term:`coords_like` (nlines,3)
         A first point for each of the lines to intersect.
-    p1 :term:`coords_like` (nlines,3)
+    p1: :term:`coords_like` (nlines,3)
         The second point defining the lines to intersect.
     method: 'line' | 'segment' | ' ray'
         Define whether the points ``p`` and ``p1`` define an infinitely
         long line, a finite segment p-p1 or a half infinite ray (p->p1).
-    atol : float
+    atol: float
         Tolerance to be used in deciding whether an intersection point on
         a border edge is inside the surface or not.
 
@@ -538,6 +573,7 @@ def intersectLineWithTriangle(T, p, p1, method='line', atol=1.e-5):
     >>> print(ind)
     [[0 0 0]
      [0 0 1]]
+
     """
     # line vectors
     m = p1-p
@@ -590,6 +626,7 @@ def intersectionTimesSWP(S, p, n, mode='all'):
     Returns a (nS,np) shaped (`mode=all`) array of parameter values t,
     such that the intersection points are given by
     `(1-t)*S[...,0,:] + t*S[...,1,:]`.
+
     """
     q0 = S[..., 0, :]
     q1 = S[..., 1, :]
@@ -626,6 +663,7 @@ def intersectionSWP(S, p, n, mode='all', return_all=False, atol=0.):
     - `x`: the intersection points themselves (n,3).
     - `wl`: (n,) line indices corresponding with the returned intersections.
     - `wp`: (n,) plane indices corresponding with the returned intersections
+
     """
     S = np.asanyarray(S).reshape(-1, 2, 3)
     p = np.asanyarray(p).reshape(-1, 3)
@@ -668,6 +706,7 @@ def intersectionPointsSWP(S, p, n, mode='all', return_all=False, atol=0.):
     values. It is equivalent to::
 
       intersectionSWP(S,p,n,mode,return_all)[1:]
+
     """
     res = intersectionSWP(S, p, n, mode, return_all, atol)
     if return_all:
@@ -691,6 +730,7 @@ def intersectionTimesLWT(q, m, F, mode='all'):
 
     Returns a (nq,nF) shaped (`mode=all`) array of parameter values t,
       such that the intersection points are given q+tm.
+
     """
     Fn = np.cross(F[..., 1, :]-F[..., 0, :], F[..., 2, :]-F[..., 1, :])
     return intersectLineWithPlane(q, m, F[..., 0, :], Fn, mode, times=True)
@@ -715,6 +755,7 @@ def intersectionPointsLWT(q, m, F, mode='all', return_all=False):
       If `return_all==True`, a (nq,nF,3) shaped (`mode=all`) array of
       intersection points, else, a tuple of intersection points with shape (n,3)
       and line and plane indices with shape (n), where n <= nq*nF.
+
     """
     q = np.asanyarray(q).reshape(-1, 3)
     m = np.asanyarray(m).reshape(-1, 3)
@@ -771,6 +812,7 @@ def intersectionTimesSWT(S, F, mode='all'):
     Returns a (nS,nF) shaped (`mode=all`) array of parameter values t,
     such that the intersection points are given by
     `(1-t)*S[...,0,:] + t*S[...,1,:]`.
+
     """
     Fn = np.cross(F[..., 1, :]-F[..., 0, :], F[..., 2, :]-F[..., 1, :])
     return intersectionTimesSWP(S, F[..., 0, :], Fn, mode)
@@ -796,8 +838,8 @@ def intersectionPointsSWT(S, F, mode='all', return_all=False):
       If `return_all==True`, a (nS,nF,3) shaped (`mode=all`) array of
       intersection points, else, a tuple of intersection points with shape (n,3)
       and line and plane indices with shape (n), where n <= nS*nF.
-    """
 
+    """
     S = np.asanyarray(S).reshape(-1, 2, 3)
     F = np.asanyarray(F).reshape(-1, 3, 3)
     if not return_all:
@@ -843,6 +885,7 @@ def intersectionPointsPWP(p1, n1, p2, n2, p3, n3, mode='all'):
       all planes (p2,n2) and (p3,n3) or `pair` for pairwise intersections.
 
     Returns a (np1,np2,np3,3) shaped (`mode=all`) array of intersection points.
+
     """
     if mode == 'all':
         p1 = np.asanyarray(p1).reshape(-1, 1, 1, 3)
@@ -875,6 +918,7 @@ def intersectionLinesPWP(p1, n1, p2, n2, mode='all'):
     Returns a tuple of (np1,np2,3) shaped (`mode=all`) arrays of intersection
     points q and vectors m, such that the intersection lines are given by
     ``q+t*m``.
+
     """
     if mode == 'all':
         p1 = np.asanyarray(p1).reshape(-1, 1, 3)
@@ -894,6 +938,7 @@ def intersectionSphereSphere(R, r, d):
     its center on the segment connecting the two sphere centers at a distance
     x from the first sphere, and having a radius y. The return value is a
     tuple x,y.
+
     """
     if d > R+r:
         raise ValueError("d (%s) should not be larger than R+r (%s)" % (d, R+r))
@@ -1106,6 +1151,7 @@ def distanceFromLine(X, lines, mode='all'):
      [ 2. 2.]]
     >>> print(distanceFromLine(X[:2],L,mode='pair'))
     [ 2. 1.]
+
     """
     lines = Lines(lines)
     if mode == 'all':
@@ -1146,6 +1192,7 @@ def pointNearLine(X, p, n, atol, nproc=1):
     [array([1]), array([0, 1])]
     >>> print(pointNearLine(X,p,n,1.5,2))
     [array([1]), array([0, 1])]
+
     """
     if at.isFloat(atol):
         atol = [atol]*len(X)
@@ -1175,6 +1222,7 @@ def faceDistance(X, Fp, return_points=False):
     - OKdist is an array with the shortest distances for these points;
     - OKpoints is an array with the closest footpoints for these points
       and is only returned if return_points = True.
+
     """
     if not Fp.shape[1] == 3:
         raise ValueError("Currently this function only works for triangular faces.")
@@ -1220,6 +1268,7 @@ def edgeDistance(X, Ep, return_points=False):
     - OKdist is an array with the shortest distances for these points;
     - OKpoints is an array with the closest footpoints for these points
       and is only returned if return_points = True.
+
     """
     # Compute vectors along the edges
     En = Ep[:, 1] - Ep[:, 0]
@@ -1260,6 +1309,7 @@ def vertexDistance(X, Vp, return_points=False):
     - OKdist is an array with the shortest distances for the points;
     - OKpoints is an array with the closest vertices for the points
       and is only returned if return_points = True.
+
     """
     # Compute the distances
     dist = at.length(X[:, np.newaxis]-Vp)
@@ -1283,6 +1333,7 @@ def areaNormals(x):
 
     Returns a tuple (areas,normals) with the areas and the normals of the
     triangles. The area is always positive. The normal vectors are normalized.
+
     """
     x = x.reshape(-1, 3, 3)
     area, normals = at.vectorPairAreaNormals(x[:, 1]-x[:, 0], x[:, 2]-x[:, 1])
@@ -1300,6 +1351,7 @@ def degenerate(area, normals):
     normal has a nan (not-a-number) value.
 
     Returns a list of the degenerate element numbers as a sorted array.
+
     """
     return np.unique(np.concatenate([np.where(area<=0)[0],
                                      np.where(np.isnan(normals))[0]]))
@@ -1352,6 +1404,7 @@ def levelVolumes(x):
 
     For any other value of nplex, raises an error.
     If successful, returns an (nelems,) shaped float array.
+
     """
     nplex = x.shape[1]
     if nplex == 2:
@@ -1385,13 +1438,14 @@ def inertialDirections(x):
 
 
 def smallestDirection(x, method='inertia', return_size=False):
-    """Return the direction of the smallest dimension of a Coords
+    """Return the direction of the smallest dimension of a Coords.
 
     - `x`: a Coords-like array
     - `method`: one of 'inertia' or 'random'
     - return_size: if True and `method` is 'inertia', a tuple of a direction
       vector and the size  along that direction and the cross directions;
       else, only return the direction vector.
+
     """
     x = x.reshape(-1, 3)
     if method == 'inertia':
@@ -1429,6 +1483,7 @@ def largestDirection(x, return_size=False):
     - return_size: if True and `method` is 'inertia', a tuple of a direction
       vector and the size  along that direction and the cross directions;
       else, only return the direction vector.
+
     """
     x = x.reshape(-1, 3)
     N, sizes = inertialDirections(x)
@@ -1438,9 +1493,9 @@ def largestDirection(x, return_size=False):
         return N[2]
 
 
-# todo: add parameter mode = 'all' or 'pair'
+# TODO: add parameter mode = 'all' or 'pair'
 def distance(X, Y):
-    """Returns the distance of all points of X to those of Y.
+    """Return the distance of all points of X to those of Y.
 
     Parameters:
 
@@ -1449,6 +1504,7 @@ def distance(X, Y):
 
     Returns an (nX,nT) shaped array with the distances between all points of
     X and Y.
+
     """
     X = np.asarray(X).reshape(-1, 3)
     Y = np.asarray(Y).reshape(-1, 3)
@@ -1474,6 +1530,7 @@ def closest(X, Y=None, return_dist=False):
       points of X
     - `dist`: (nX,) float array with the distance of the closest point. This
       is equal to length(X-Y[ind]). It is only returned if return_dist is True.
+
     """
     if Y is None:
         dist = distance(X, X)   # Compute all distances
@@ -1498,6 +1555,7 @@ def closestPair(X, Y):
 
     Returns a tuple (i,j,d) where i,j are the indices in X,Y identifying
     the closest points, and d is the distance between them.
+
     """
     dist = distance(X, Y)   # Compute all distances
     ind = dist.argmin()     # Locate the smallest distances
@@ -1523,6 +1581,7 @@ def projectedArea(x, dir):
     figure inside the polygon. If the polygon is nonplanar however, the area
     inside the polygon is not defined. The projected area in a specified
     direction is, since the projected polygon is a planar one.
+
     """
     if x.shape[0] < 3:
         return 0.0
@@ -1543,6 +1602,7 @@ def polygonNormals(x):
 
     The return value is an (nel,nplex,3) array with the unit normals on the
     two edges ending in each point.
+
     """
     if x.shape[1] < 3:
         # raise ValueError("Cannot compute normals for plex-2 elements"
@@ -1570,6 +1630,7 @@ def averageNormals(coords, elems, atNodes=False, treshold=None):
     unit normals in all points of all elements.
     If atNodes == True, a more compact array with the unique averages
     at the nodes is returned.
+
     """
     if treshold is not None:
         # TODO: AVERAGE NORMALS THRESHOLD IS NOT IMPLEMENTED!
@@ -1584,7 +1645,7 @@ def averageNormals(coords, elems, atNodes=False, treshold=None):
 
 
 def triangleInCircle(x):
-    """Compute the incircles of the triangles x
+    """Compute the incircles of the triangles x.
 
     The incircle of a triangle is the largest circle that can be inscribed
     in the triangle.
@@ -1604,6 +1665,7 @@ def triangleInCircle(x):
     [ 0.5]
     >>> print(center)
     [[ 0. 0. 0.]]
+
     """
     at.checkArray(x, shape=(-1, 3, 3))
     # Edge vectors
@@ -1623,7 +1685,7 @@ def triangleInCircle(x):
 
 
 def triangleCircumCircle(x, bounding=False):
-    """Compute the circumcircles of the triangles x
+    """Compute the circumcircles of the triangles x.
 
     x is a Coords array with shape (ntri,3,3) representing ntri triangles.
 
@@ -1631,6 +1693,7 @@ def triangleCircumCircle(x, bounding=False):
     circles going through the vertices of each triangle.
 
     If bounding=True, this returns the triangle bounding circle.
+
     """
     at.checkArray(x, shape=(-1, 3, 3))
     # Edge vectors
@@ -1662,7 +1725,7 @@ def triangleCircumCircle(x, bounding=False):
 
 
 def triangleBoundingCircle(x):
-    """Compute the bounding circles of the triangles x
+    """Compute the bounding circles of the triangles x.
 
     The bounding circle is the smallest circle in the plane of the triangle
     such that all vertices of the triangle are on or inside the circle.
@@ -1674,17 +1737,19 @@ def triangleBoundingCircle(x):
 
     Returns a tuple r,C,n with the radii, Center and unit normals of the
     bounding circles.
+
     """
     return triangleCircumCircle(x, bounding=True)
 
 
 def triangleObtuse(x):
-    """Checks for obtuse triangles
+    """Check for obtuse triangles.
 
     x is a Coords array with shape (ntri,3,3) representing ntri triangles.
 
     Returns an (ntri) array of True/False values indicating whether the
     triangles are obtuse.
+
     """
     at.checkArray(x, shape=(-1, 3, 3))
     # Edge vectors
@@ -1697,9 +1762,10 @@ def triangleObtuse(x):
 
 @utils.deprecated_by('geomtools.lineIntersection', 'geomtools.intersectLineWithLine')
 def lineIntersection(P0, N0, P1, N1):
-    """Finds the intersection of 2 (sets of) lines.
+    """Find the intersection of 2 (sets of) lines.
 
     This relies on the lines being pairwise coplanar.
+
     """
     Y0, Y1 = intersectLineWithLine(P0, N0, P1, N1, mode='pair')
     return Y0
@@ -1714,6 +1780,7 @@ def displaceLines(A, N, C, d):
     All line elements of F are translated in the plane (line,C)
     over a distance d in the direction of the point C.
     Returns a new set of lines (A,N).
+
     """
     v = at.normalize(N)
     w = C - A
@@ -1739,6 +1806,7 @@ def segmentOrientation(vertices, vertices2=None, point=None):
     positively around the point.
 
     Returns an array with +1/-1 for positive/negative oriented segments.
+
     """
     if vertices2 is None:
         vertices2 = np.roll(vertices, -1, axis=0)
@@ -1764,6 +1832,7 @@ def rotationAngle(A, B, m=None, angle_spec=at.DEG):
     angle is then the angle between the planes formed by the axis and the
     vectors.
     Specify angle_spec=RAD to get the angles in radians.
+
     """
     A = np.asarray(A).reshape(-1, 3)
     B = np.asarray(B).reshape(-1, 3)
@@ -1803,6 +1872,7 @@ def anyPerpendicularVector(A):
 
     The returned vector is always a vector in the x,y plane. If the original
     is the z-axis, the result is the x-axis.
+
     """
     A = np.asarray(A).reshape(-1, 3)
     x, y, z = np.hsplit(A, [1, 2])
@@ -1828,7 +1898,7 @@ def projectionVOV(A, B):
 
 
 def projectionVOP(A, n):
-    """Return the projection of vector of A on a plane with normal n"""
+    """Return the projection of vector of A on a plane with normal n."""
     Aperp = projectionVOV(A, n)
     return A-Aperp
 
@@ -1895,6 +1965,7 @@ def baryCoords(S, P):
             [ 0.6,  0.2,  0.2],
             [ 0. ,  0.5,  0.5],
             [-0.2,  0.5,  0.7]]])
+
     """
     S = at.checkArray(S, shape=(-1,-1,3), kind='f', allow='i')
     P = at.checkArray(P, shape=(-1,-1,3), kind='f', allow='i')
@@ -1963,6 +2034,7 @@ def insideSimplex(S, P, atol=0.):
     >>> insideSimplex(T,P)
     array([[ True,  True, False, False],
            [False,  True,  True, False]])
+
     """
     # If all bc are >= 0, they are also guaranteed to be all <= 1.0,
     # since their sum is 1.0
@@ -1973,7 +2045,7 @@ insideTriangle = insideSimplex
 
 
 def insideSegment(Q, Q1, P, atol=0.):
-    """Check if projections of points are inside line segments
+    """Check if projections of points are inside line segments.
 
     Checks which projections of points P on the line segments Q-Q1
     are within the line segments.
@@ -2026,6 +2098,7 @@ def insideSegment(Q, Q1, P, atol=0.):
     >>> insideRay(Q, Q1-Q, P, atol=1.e-5)
     array([False,  True,  True,  True,  True,  True,  True,  True,  True,
             True,  True,  True,  True])
+
     """
     v = Q1-Q
     L = at.length(v)
@@ -2073,6 +2146,7 @@ def insideRay(Q, v, P, atol=0.):
     --------
     insideSimplex: a general test of (projection of) points inside simplexes
     insideRay: a similar test for points on a half-line (ray)
+
     """
     Lp = at.projection(P-Q, v)
     return (Lp >= -atol)
