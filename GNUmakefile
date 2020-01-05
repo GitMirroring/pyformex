@@ -110,16 +110,14 @@ STATICSTAMPABLE= Description History HOWTO-dev.rst add_Id \
 	create_revision_graph install-pyformex-svn-desktop-link \
 	pyformex-viewer searchpy sloc.py slocstats.awk \
 	user/Makefile $(wildcard user/*.rst) \
-	website/Makefile $(wildcard website/scripts/*.py) \
-	$(wildcard website/src/examples/*.txt)
+	website/Makefile $(wildcard website/scripts/*.py)
 
 STATICDIRS= pyformex/data/README pyformex/icons/README \
 	pyformex/lib/README \
 	pyformex/doc/html/README \
 	screenshots/README \
 	sphinx/images/README sphinx/static/scripts/README \
-	website/README website/images/README website/src/README \
-	website/src/examples/README
+	website/README website/images/README
 
 STAMP= stamp
 VERSIONSTRING= __version__ = ".*"
@@ -233,6 +231,7 @@ Stamp.staticdir: Stamp.template
 	${STAMP} -t$< header='The files in this directory are part of pyFormex.' -s$@
 
 stampstaticdirs: Stamp.staticdir
+	touch ${STATICDIRS}
 	${STAMP} -t$< -i ${STATICDIRS}
 
 

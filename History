@@ -23,6 +23,7 @@
 ##
 
 
+2019-06 BV: Removed support for Python 2.7 from the master branch.
 
 2019-02 BV: Released pyFormex 1.0.5. First official release of the 1.0 branch.
 

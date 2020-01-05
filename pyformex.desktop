@@ -3,5 +3,5 @@ Type=Application
 Exec=pyformex --redirect
 Icon=pyformex-64x64.xpm
 Name=pyFormex
-GenericName=pyFormex 3D Geometry Designer
-Comment=pyFormex is a program to design, manipulate and operate on 3D geometrical structures.
+GenericName=pyFormex 3D Geometry Creator
+Comment=pyFormex is a programming framework to create, transform and export 3D geometries.
