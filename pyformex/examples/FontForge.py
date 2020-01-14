@@ -26,7 +26,7 @@
 This example demonstrates the use of FontForge library to render text. To be
 able to run it, you need to have the FontForge library and its Python bindings
 installed. On Debian GNU/Linux you can achieve this by installing the package
-'python-fontforge'.
+'python3-fontforge'.
 
 """
 
@@ -248,7 +248,7 @@ try:
         global fonts
 
         if not fonts:
-            fonts =  [f for f in my_fonts if f.exists()] + utils.listAllFonts()
+            fonts =  [f for f in my_fonts if f.exists()] + utils.listFonts()
 
         print("There are %s fonts" % len(fonts))
         print("There are %s monospaced fonts" % len(utils.listMonoFonts()))
@@ -280,7 +280,6 @@ try:
         if res['fill'] == 'None':
             del res['fill']
 
-
         show(**res)
 
 
@@ -289,11 +288,11 @@ except ImportError:
 
     def run():
 
-        warning("""\
-I could not import Python3 bindings for fontforge.
-If you want to run this example, first make sure
-that you have fontforge and the proper Python
-bindings, and then try again.""")
+        warning("I could not import fontforge. "
+                "To run this example, first make sure that you have "
+                "fontforge and the proper Python bindings. "
+                "E.g.: on Debian/Ubuntu, install 'python3-fontforge'."
+                )
 
 except Exception:
     raise

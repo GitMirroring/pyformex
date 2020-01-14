@@ -2186,14 +2186,24 @@ class DictDiff():
 """)
 
 
-def listAllFonts():
-    """List all fonts known to the system.
+def listFonts(mono=False):
+    """List the fonts known to the system.
 
-    Returns a sorted list of path names to all the font files
-    found on the system.
+    Parameters
+    ----------
+    mono: bool
+        If True, only returns the monospace fonts. Default is to return all
+        fonts.
 
-    This uses fontconfig and will produce a warning if fontconfig is not
-    installed.
+    Returns
+    -------
+    list of :class:`Path`
+        A list of the font files found on the system.
+
+    Notes
+    -----
+    This uses the 'fc-list' command from the fontconfig package and will
+    produce a warning if fontconfig is not installed.
     """
     cmd = "fc-list : file | sed 's|.*file=||;s|:||'"
     P = system(cmd, shell=True)
@@ -2205,6 +2215,8 @@ def listAllFonts():
         fonts = sorted([Path(f.strip()) for f in P.out.split('\n')])
         if len(fonts[0]) <= 1:
             fonts = fonts[1:]
+    if mono:
+        fonts = [f for f in fonts if is_valid_mono_font(f)]
     return fonts
 
 
@@ -2229,21 +2241,29 @@ def is_valid_mono_font(fontfile):
         ft.Face(fontfile).is_fixed_width
 
 
-def listMonoFonts():
-    """List all monospace font files found on the system."""
-    fonts = [f for f in listAllFonts() if is_valid_mono_font(f)]
-    return sorted(fonts)
-
-
 def defaultMonoFont():
     """Return a default monospace font for the system."""
-    fonts = listMonoFonts()
+    fonts = listFonts(mono=True)
     if not fonts:
         raise ValueError("I could not find any monospace font file on your system")
     for f in fonts:
         if f.endswith('DejaVuSansMono.ttf'):
             return f
     return fonts[0]
+
+
+@deprecated_by('utils.listAllFonts','utils.listFonts')
+def listAllFonts():
+    return listFonts()
+
+def listMonoFonts():
+    """List only the monospace fonts
+
+    See Also
+    --------
+    listFonts
+    """
+    return listFonts(mono=True)
 
 
 ###########################################################################

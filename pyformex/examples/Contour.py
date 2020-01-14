@@ -48,13 +48,12 @@ class FontOutline(object):
 
     """
     def __init__(self, filename, size):
-        """Initialize a FontTexture"""
-        #Geometry.__init__(self)
-        print("Creating FontTexture(%s) in size %s" % (filename, size))
+        """Initialize a FontOutline"""
+        print("Creating FontOutline(%s) in size %s" % (filename, size))
         face = ft.Face(str(filename))
         face.set_char_size(int(size*64))
-        if not face.is_fixed_width:
-            raise RuntimeError("Font is not monospace")
+        # if not face.is_fixed_width:
+        #     raise RuntimeError("Font is not monospace")
         self.face = face
 
     def outline(self, c):
@@ -73,7 +72,8 @@ def pointsToContour(points, tags):
         if elem:
             elem.append(i)
             if len(elem) > 4:
-                raise ValueError("Too many points (%s) in stroke %s" % (len(elem), len(elems)))
+                raise ValueError(
+                    f"Too many points ({len(elem)}) in stroke {len(elems)}")
             elems.append(elem)
 
     for i, t in enumerate(tags):
@@ -98,15 +98,12 @@ def outlineToCurve(outline):
     return out
 
 
-def drawChar(c):
+def drawChar(font, c):
     clear()
     CO = font.outline(c)
     O = outlineToCurve(CO)
     C = O[0]
-    print("nparts: %s" % C.nparts)
-    print(C.stroke((C.nparts)-1))
-    draw(O, clear=True)
-    #draw(C.approx())
+    draw(O.approx(chordal=0.001), clear=True)
     X = Coords(CO.points)
     draw(X)
     drawNumbers(X)
@@ -114,7 +111,7 @@ def drawChar(c):
 
 def callback(item):
     c = item.value()
-    drawChar(c)
+    drawChar(font, c)
 
 def setFont(default):
     global font
@@ -122,7 +119,7 @@ def setFont(default):
 
 
 def run():
-    fonts = utils.listMonoFonts()
+    fonts = utils.listMonoFonts() + [ pf.cfg['datadir'] / 'blippok.ttf' ]
     default = utils.defaultMonoFont()
     setFont(default)
 
@@ -136,7 +133,7 @@ def run():
     default = res['font']
     setFont(default)
     c = res['char']
-    drawChar(c)
+    drawChar(font, c)
 
 
 if __name__ == '__draw__':
