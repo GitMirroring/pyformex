@@ -673,8 +673,8 @@ class Varray(object):
         equal if they have the same number of rows and all rows contain the
         same numbers, independent of their order.
 
-        Example:
-
+        Examples
+        --------
         >>> a = Varray([[0,1],[2,0],[1,2],[4]])
         >>> b = a.inverse()
         >>> c = b.inverse()
@@ -716,39 +716,65 @@ class Varray(object):
 def inverseIndex(ind, sort=False, expand=False):
     """Create the inverse of a 2D index array.
 
-    Parameters:
+    Parameters
+    ----------
+    ind: :class:`Varray` or 2-dim int :term:`array-like`.
+        The input index table. If a 2-dim array, only non-negative values
+        are significant and negative values are silently ignored (like in
+        the creation of a :class:`Varray`. A Varray only has non-negative
+        values.
+    sort: bool.
+        If True, the values on each row of the returned index are sorted.
+        The default (False) will leave the values in the order obtained
+        by the algorithm, which depends on Python/numpy sorting.
+    expand: bool.
+        If True, an :class:`numpy.ndarray` is returned, else a Varray.
 
-    - `ind`: a Varray or a 2D index array. A 2D index array is a 2D integer
-      array where only nonnegative values are significant and negative
-      values are silently ignored.
-      While in most cases all values in a row are unique, this is not a
-      requirement. Degenerate elements may have the same node number
-      appearing multiple times in the same row.
-    - `sort`: bool. If True, rows are sorted.
-    - `expand`: bool. If True, an :class:`numpy.ndarray` is returned.
+    Returns
+    -------
+    inv: :class:`Varray` or :class:`numpy.ndarray`
+        The inverse index, as a Varray (default) or as an ndarray
+        (if expand=True). Each row ``i`` of the inverse index contains the
+        numbers of the rows of the input in which a value ``i`` appeared.
+        With ``sort=True``, the values on each row are sorted.
 
-    Returns the inverse index, as a Varray (default) or as an ndarray (if
-    expand is True). If sort is True, rows are sorted.
+    Note
+    ----
+    If the same value occurs multiple times on the same row, the reverse
+    index will also contain repeated row numbers for that value.
 
-    Example:
-
-      >>> a = inverseIndex([[0,1],[0,2],[1,2],[0,3]])
-      >>> print(a)
-      Varray (4,3)
-        [0 1 3]
-        [0 2]
-        [1 2]
-        [3]
-      <BLANKLINE>
+    Examples
+    --------
+    >>> a = inverseIndex([[0,1],[0,2],[1,2],[0,3]])
+    >>> print(a)
+    Varray (4,3)
+      [0 1 3]
+      [0 2]
+      [1 2]
+      [3]
+    <BLANKLINE>
+    >>> a = inverseIndex([[-1,0,1],[0,2,-1],[2,1,1],[3,-2,0]])
+    >>> print(a)
+    Varray (4,3)
+      [0 1 3]
+      [0 2 2]
+      [1 2]
+      [3]
+    <BLANKLINE>
     """
     if isinstance(ind, Varray):
         ind = ind.toArray()
-    ind = at.checkArray(ind, ndim=2, kind='i')
-    b = np.resize(np.arange(ind.shape[0]), ind.shape[::-1])
-    c = np.stack([ind, b.transpose()]).reshape(2, -1)
-    s = c[0].argsort()
-    t = c[0][s]
-    u = c[1][s]
+    else:
+        ind = at.checkArray(ind, ndim=2, kind='i')
+    # We now have an int 2-dim array
+    # Create a row index for each value of ind and flatten the input
+    nrows, ncols = ind.shape
+    ind = ind.ravel()
+    row = np.arange(nrows).repeat(ncols)
+    s = ind.argsort()
+    t = ind[s]
+    u = row[s]
+    # Now search for the start of every row number
     v = t.searchsorted(np.arange(t.max() + 1))
     if v[0] > 0:
         # There were negative numbers: remove them
@@ -756,6 +782,8 @@ def inverseIndex(ind, sort=False, expand=False):
         v -= v[0]
     va = Varray(u, v)
     if sort:
+        # TODO: this could probably be removed, if Python3/numpy guarantee
+        #       stable sorting
         va.sort()
     if expand:
         return va.toArray()
