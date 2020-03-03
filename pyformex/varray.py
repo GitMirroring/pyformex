@@ -320,6 +320,11 @@ class Varray(object):
         self._row = 0
 
 
+    def copy(self):
+        """Return a deep copy of the Varray"""
+        return Varray(self.data.copy(), self.ind.copy())
+
+
     # Attributes computed ad hoc, because cheap(er)
 
 
@@ -613,8 +618,21 @@ class Varray(object):
 
         See also :meth:`sorted` for sorting the rows without
         changing the original.
+
+        Examples
+        --------
+        >>> va = Varray([[0],[2,1],[4,0,2],[0,2]])
+        >>> va.sort()
+        >>> print(va)
+        Varray (4,3)
+          [0]
+          [1 2]
+          [0 2 4]
+          [0 2]
+        <BLANKLINE>
         """
-        (row.sort() for row in self)
+        for row in self:
+            row.sort()
 
 
     def toArray(self):
