@@ -680,7 +680,7 @@ class Varray(object):
         return [r.tolist() for r in self]
 
 
-    def inverse(self, expand=False):
+    def inverse(self, sort=True, expand=False):
         """Return the inverse of a Varray.
 
         The inverse of a Varray is again a Varray. Values k on a row i will
@@ -690,6 +690,14 @@ class Varray(object):
         The inverse of the inverse is equal to the original. Two Varrays are
         equal if they have the same number of rows and all rows contain the
         same numbers, independent of their order.
+
+        Parameters
+        ----------
+        sort: bool
+            If True (default), the values on each row of the returned index
+            are sorted.
+            The default (False) will leave the values in the order obtained
+            by the algorithm, which depends on Python/numpy sorting.
 
         Examples
         --------
@@ -714,8 +722,35 @@ class Varray(object):
           [1 2]
           [4]
         <BLANKLINE>
+        >>> a = Varray([[-1,0,1],[0,2,-1],[2,1,1],[3,-2,0]])
+        >>> print(a.inverse())
+        Varray (4,3)
+          [0 1 3]
+          [0 2 2]
+          [1 2]
+          [3]
+        <BLANKLINE>
         """
-        return inverseIndex(self, expand=expand)
+        nrows, ncols = self.shape
+        # Create a row index for each value of the data
+        row = np.arange(nrows).repeat(self.lengths)
+        s = self.data.argsort()
+        t = self.data[s]
+        u = row[s]
+        # Now search for the start of every row number
+        v = t.searchsorted(np.arange(t.max() + 1))
+        if v[0] > 0:
+            # There were negative numbers: remove them
+            u = u[v[0]:]
+            v -= v[0]
+        va = Varray(u, v)
+        if sort:
+            # TODO: this could be avoide by using a stable
+            # sort algorithm above
+            va.sort()
+        if expand:
+            va = va.toArray()
+        return va
 
 
     def __repr__(self):
