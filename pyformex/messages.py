@@ -71,7 +71,7 @@ You can convert your scripts automatically with the command::
 
 """
 
-future_Connectivity_inverse = "The default behavior of Connectivity.inverse will change in future. To retain the old behavior, you should now explicitely add the 'expand=True' parameter."
+warn_Connectivity_inverse = "The default behavior of Connectivity.inverse has changed. It now returns a Varray by default. To get the old return value (a -1 padded array), you can either add the 'expand=True' parameter or (preferably) explicitely convert the returned Varray:  conn.inverse().toArray()."
 
 warn_clip_changed = "The clip and cclip methods have changed. If the selector contains negative numbers, these will be selected as in the (c)select methods."
 warn_coords_match_changed = "The Coords.match function has changed. The argument 'clean' has been removed. The behavior with clean=True can be obtained with the hasMatch method"

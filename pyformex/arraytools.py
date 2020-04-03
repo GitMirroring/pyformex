@@ -3320,7 +3320,7 @@ def equalRows(a, permutations='none'):
     - ``V.col(0)`` gives the indices of the unique rows.
     - ``complement(V.col(0),len(a))`` gives the indices of duplicate rows.
     - ``V.col(0)[V.lengths==1]`` gives the indices of rows without duplicate.
-    - ``Va.inverse(expand=True).reshape(-1)`` returns an index into the unique
+    - ``Va.inverse().data`` gives an index into the unique
       rows for each of the rows of ``a``.
 
     See Also
@@ -3435,7 +3435,7 @@ def uniqueRowsIndex(a, permutations='none'):
 
     """
     Va = equalRows(a, permutations=permutations)
-    return Va.col(0), Va.inverse(expand=True).reshape(-1)
+    return Va.col(0), Va.inverse().data
 
 
 def argNearestValue(values, target):

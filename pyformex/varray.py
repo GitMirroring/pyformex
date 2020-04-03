@@ -697,7 +697,15 @@ class Varray(object):
             If True (default), the values on each row of the returned index
             are sorted.
             The default (False) will leave the values in the order obtained
-            by the algorithm, which depends on Python/numpy sorting.
+            by the algorithm, which depends on Python/numpy sorting, and
+            usually turns out to be sorted as well.
+
+        Returns
+        -------
+        :class:`Varray`
+        The inverse index, as a Varray (default).
+        Each row ``i`` of the inverse contains the numbers of the rows of the
+        input in which a value ``i`` appeared. The rows are sorted by default.
 
         Examples
         --------

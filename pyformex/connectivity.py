@@ -671,26 +671,21 @@ class Connectivity(np.ndarray):
                [-1,  1,  2]])
         >>> Connectivity([[0,1,2],[0,1,4],[0,4,2]]).inverse(expand=False)
         Varray([[0, 1, 2], [0, 1], [0, 2], [], [1, 2]])
+        >>> Connectivity().inverse()
+        Varray([])
         """
         if expand is None:
-            utils.warn("future_Connectivity_inverse", uplevel=1)
-            expand = True
-
-        if not expand:
-            # Return Varray
-            # TODO: store the compact inverse
-            # TODO: do we store both or just the compact/expanded
-            # TODO: use a flag for the stored inverse format?
-            return Varray(self).inverse()
+            utils.warn("warn_Connectivity_inverse", uplevel=1)
+            expand = False
 
         if self.inv is None or self.flags.writeable:
-            if self.size > 0:
-                self.inv = at.inverseIndex(self)
-            else:
-                self.inv = Connectivity()
+            self.inv = Varray(self).inverse()
             self.flags.writeable = False
-            #self.inv.flags.writeable = False
-        return self.inv
+
+        if expand:
+            return self.inv.toArray()
+        else:
+            return self.inv
 
 
     def nParents(self):
@@ -708,8 +703,7 @@ class Connectivity(np.ndarray):
         >>> Connectivity([[0,1,2],[0,1,4],[0,4,2]]).nParents()
         array([3, 2, 2, 0, 2])
         """
-        r = self.inverse(expand=True)
-        return (r>=0).sum(axis=1)
+        return self.inverse(expand=False).lengths
 
 
     def connectedTo(self, nodes, return_ncon=False):
@@ -1020,7 +1014,7 @@ class Connectivity(np.ndarray):
         p = -np.ones((self.nelems()), dtype=at.Int)
 
         # Compute inverse once, then lock array
-        self.inv = self.inverse(expand=True)
+        self.inverse(expand=True)
 
         # Remember current elements front
         elems = np.clip(np.asarray(startat), 0, self.nelems())
