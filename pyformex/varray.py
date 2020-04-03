@@ -732,22 +732,26 @@ class Varray(object):
         <BLANKLINE>
         """
         nrows, ncols = self.shape
-        # Create a row index for each value of the data
-        row = np.arange(nrows).repeat(self.lengths)
-        s = self.data.argsort()
-        t = self.data[s]
-        u = row[s]
-        # Now search for the start of every row number
-        v = t.searchsorted(np.arange(t.max() + 1))
-        if v[0] > 0:
-            # There were negative numbers: remove them
-            u = u[v[0]:]
-            v -= v[0]
-        va = Varray(u, v)
-        if sort:
-            # TODO: this could be avoide by using a stable
-            # sort algorithm above
-            va.sort()
+        if nrows <= 0:
+            # allow inverse of empty Varray
+            va = Varray()
+        else:
+            # Create a row index for each value of the data
+            row = np.arange(nrows).repeat(self.lengths)
+            s = self.data.argsort()
+            t = self.data[s]
+            u = row[s]
+            # Now search for the start of every row number
+            v = t.searchsorted(np.arange(t.max() + 1))
+            if v[0] > 0:
+                # There were negative numbers: remove them
+                u = u[v[0]:]
+                v -= v[0]
+            va = Varray(u, v)
+            if sort:
+                # TODO: this could be avoided by using a stable
+                # sort algorithm above
+                va.sort()
         if expand:
             va = va.toArray()
         return va
@@ -815,32 +819,33 @@ def inverseIndex(ind, sort=False, expand=False):
       [3]
     <BLANKLINE>
     """
-    if isinstance(ind, Varray):
-        ind = ind.toArray()
-    else:
-        ind = at.checkArray(ind, ndim=2, kind='i')
-    # We now have an int 2-dim array
-    # Create a row index for each value of ind and flatten the input
-    nrows, ncols = ind.shape
-    ind = ind.ravel()
-    row = np.arange(nrows).repeat(ncols)
-    s = ind.argsort()
-    t = ind[s]
-    u = row[s]
-    # Now search for the start of every row number
-    v = t.searchsorted(np.arange(t.max() + 1))
-    if v[0] > 0:
-        # There were negative numbers: remove them
-        u = u[v[0]:]
-        v -= v[0]
-    va = Varray(u, v)
-    if sort:
-        # TODO: this could probably be removed, if Python3/numpy guarantee
-        #       stable sorting
-        va.sort()
-    if expand:
-        return va.toArray()
-    return va
+    return Varray(ind).inverse(sort=sort, expand=expand)
+    # if isinstance(ind, Varray):
+    #     ind = ind.toArray()
+    # else:
+    #     ind = at.checkArray(ind, ndim=2, kind='i')
+    # # We now have an int 2-dim array
+    # # Create a row index for each value of ind and flatten the input
+    # nrows, ncols = ind.shape
+    # ind = ind.ravel()
+    # row = np.arange(nrows).repeat(ncols)
+    # s = ind.argsort()
+    # t = ind[s]
+    # u = row[s]
+    # # Now search for the start of every row number
+    # v = t.searchsorted(np.arange(t.max() + 1))
+    # if v[0] > 0:
+    #     # There were negative numbers: remove them
+    #     u = u[v[0]:]
+    #     v -= v[0]
+    # va = Varray(u, v)
+    # if sort:
+    #     # TODO: this could probably be removed, if Python3/numpy guarantee
+    #     #       stable sorting
+    #     va.sort()
+    # if expand:
+    #     return va.toArray()
+    # return va
 
 
 # End
