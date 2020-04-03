@@ -92,12 +92,12 @@ def filterWarning(message, module='', category='U', action='ignore'):
     warnings.filterwarnings(action, message, category, module)
 
 
-def warn(message, level=UserWarning, stacklevel=3, data=None):
+def warn(message, level=UserWarning, stacklevel=3, uplevel=0, data=None):
     import warnings
     from pyformex import messages
     # pass the data into the message
     messages._message_data = data
-    warnings.warn(message, level, stacklevel)
+    warnings.warn(message, level, stacklevel+uplevel)
 
 
 def deprec(message, stacklevel=4, data=None):
