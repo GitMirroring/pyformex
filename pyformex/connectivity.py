@@ -37,6 +37,7 @@ import numpy as np
 
 from pyformex import utils
 from pyformex import arraytools as at
+from pyformex.varray import Varray
 from pyformex.adjacency import Adjacency
 
 
@@ -680,11 +681,11 @@ class Connectivity(np.ndarray):
             # TODO: store the compact inverse
             # TODO: do we store both or just the compact/expanded
             # TODO: use a flag for the stored inverse format?
-            return at.inverseIndex(self, expand=expand)
+            return Varray(self).inverse()
 
         if self.inv is None or self.flags.writeable:
             if self.size > 0:
-                self.inv = at.inverseIndex(self, expand=expand)
+                self.inv = at.inverseIndex(self)
             else:
                 self.inv = Connectivity()
             self.flags.writeable = False

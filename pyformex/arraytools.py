@@ -2966,7 +2966,7 @@ def subsets(a):
 
     The inverse of ``ind`` can be used to restore A from val.
 
-    >>> inv = inverseIndex(ind).reshape(-1)
+    >>> inv = ind.inverse().data
     >>> print(inv)
     [0 1 3 2 1 3 2 3 2 2]
     >>> (val[inv] == A).all()
@@ -3501,20 +3501,41 @@ def nearestValue(values, target):
     return values[argNearestValue(values, target)]
 
 
-def inverseIndex(a, sort=True, expand=True):
-    """Create the inverse of a 2D index array.
+def inverseIndex(a, sort=True):
+    """Create the inverse of a 2D-index array.
 
-    A 2D index array is a 2D integer array where only the nonnegative values.
+    A 2D-index array is a 2D integer array where only the nonnegative values.
     are relevant. Negative values are flagging a non-existent element. This
     allows for rows with different number of entries.
     While in most practical cases all (non-negative) values in a row are
     unique, this is not a requirement.
 
+    Parameters
+    ----------
+    a: :term:`varray-like`.
+        The input index table. This can be anything that is acceptable as
+        data for the Varray constructor.
+    sort: bool.
+        If True, the values on each row of the returned index are sorted.
+        The default (False) will leave the values in the order obtained
+        by the algorithm, which depends on Python/numpy sorting.
+
+    Returns
+    -------
+    inv: :class:`numpy.ndarray`
+        The inverse index as an array. Each row ``i`` of the inverse index
+        contains the numbers of the rows of the input in which a value ``i``
+        appeared, and padded with -1 values to make all rows equal length.
+        With ``sort=True``, the values on each row are guaranteed to be sorted.
+
+    See also
+    --------
+    Varray.inverse   Return the inverse as a Varray
+
     Note
     ----
-    This function is a wrapper around :func:`varray.inverseIndex` with
-    other default values for the optional arguments. See there for parameters
-    and return values.
+    If the same value occurs multiple times on the same row of the input,
+    the inverse index will also contain repeated row numbers for that value.
 
     Examples
     --------
@@ -3531,26 +3552,13 @@ def inverseIndex(a, sort=True, expand=True):
      [-1  1  2]
      [-1 -1  3]]
 
-    We can use :class:`varray.Varray` to get rid of the -1 entries:
-
-    >>> inv1 = inverseIndex([[0,1],[0,2],[1,2],[0,3]],expand=False)
-    >>> print(inv1)
-    Varray (4,3)
-      [0 1 3]
-      [0 2]
-      [1 2]
-      [3]
-    <BLANKLINE>
-
-    In both cases, the inverse of the inverse returns the original:
+    The inverse of the inverse returns the original:
 
     >>> (inverseIndex(inv) == A).all()
     True
-    >>> (inverseIndex(inv1) == A).all()
-    True
     """
     from pyformex import varray
-    return varray.inverseIndex(a, sort=sort, expand=expand)
+    return varray.Varray(a).inverse(sort=sort).toArray()
 
 
 def findFirst(target, values):
@@ -3596,7 +3604,7 @@ def findFirst(target, values):
     from pyformex import varray
     target = checkArray1D(target, kind='i').reshape(-1, 1)
     values = checkArray1D(values, kind='i')
-    inv = varray.inverseIndex(target, sort=True)
+    inv = varray.Varray(target).inverse(sort=True)
     return np.array([inv[i][0] if i < inv.nrows and len(inv[i]) > 0 else -1
                      for i in values])
 

@@ -110,4 +110,8 @@ Glossary
         ant optionally one or two end attractors, or a sorted list of float
         values in the range 0.0 to 1.0.
 
+    varray_like
+        Any data that are acceptable as input for the :class:`~varray.Varray`
+	constructor.
+
 .. End
