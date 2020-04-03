@@ -799,7 +799,7 @@ class TriSurface(Mesh):
         elem_edges and edges attributes.
         """
         # get connections of edges to faces
-        conn = self.getElemEdges().inverse()
+        conn = self.getElemEdges().inverse(expand=True)
         ## # BV: The following gives the same results, but does not
         ## #     guarantee the edges attribute to be set
         ## conn1 = self.edgeConnections()
@@ -851,7 +851,7 @@ class TriSurface(Mesh):
         Should this check be done?
         """
         # get connections of edges to faces
-        conn = self.getElemEdges().inverse()
+        conn = self.getElemEdges().inverse(expand=True)
         if conn.shape[1] > 2:
             raise RuntimeError("The TriSurface is not a manifold")
         # get normals on all faces
@@ -1080,7 +1080,7 @@ Quality: {qual.min()} .. {qual.max()}
             An almost equivalent surface with the specified edge removed.
         """
         # remove the elements connected to the collapsing edge
-        invee = self.getElemEdges().inverse()
+        invee = self.getElemEdges().inverse(expand=True)
         els = invee[edg]
         els = els[els>=0]
         keep = at.complement(els, n=self.nelems())

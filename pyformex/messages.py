@@ -71,6 +71,8 @@ You can convert your scripts automatically with the command::
 
 """
 
+future_Connectivity_inverse = "The default behavior of Connectivity.inverse will change in future. To retain the old behavior, you should now explicitely add the 'expand=True' parameter."
+
 warn_clip_changed = "The clip and cclip methods have changed. If the selector contains negative numbers, these will be selected as in the (c)select methods."
 warn_coords_match_changed = "The Coords.match function has changed. The argument 'clean' has been removed. The behavior with clean=True can be obtained with the hasMatch method"
 warn_curve_approx = "Curve.approx has been changed. It is now an alias for Curve.approximate. To get the same results as with the old ndiv parameter, you can still specify ndiv as a keyword parameter. The old parameter ntot should be replaced with nseg."

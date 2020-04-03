@@ -327,7 +327,7 @@ def doubleSpinEdges(self, return_mask=False):
     spin2, mask = doubleSpinEdges(S, True)
     draw(Mesh(S.coords, S.getEdges()[mask][spin2]), color='blue', linewidth=4)
     """
-    conn = self.getElemEdges().inverse()
+    conn = self.getElemEdges().inverse(expand=True)
     conn2 = (conn >= 0).sum(axis=-1) == 2
     conn = conn[conn2]  # remove border edges
     e2 = self.getEdges()[conn2]
@@ -342,7 +342,7 @@ def doubleSpinEdges(self, return_mask=False):
 def frontWalkEdge(self, maskedge, **kargs):
     """Front walk over elems connected by edges not in maskedge"""
     adj = self.adjacency(level=1)
-    cadj = self.getElemEdges().inverse()[maskedge]
+    cadj = self.getElemEdges().inverse(expand=True)[maskedge]
     cadj = concatenate([cadj, cadj[:, ::-1]])
     cpos = adj[cadj[:, 0]] == cadj[:, 1].reshape(-1, 1)
     adj[cadj[:, 0], where(cpos)[1]]=-1

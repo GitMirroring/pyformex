@@ -651,7 +651,7 @@ class Connectivity(np.ndarray):
         return elems, nodes
 
 
-    def inverse(self, expand=True):
+    def inverse(self, expand=None):
         """Return the inverse index of a Connectivity table.
 
         Returns
@@ -662,7 +662,7 @@ class Connectivity(np.ndarray):
 
         Examples
         --------
-        >>> Connectivity([[0,1,2],[0,1,4],[0,4,2]]).inverse()
+        >>> Connectivity([[0,1,2],[0,1,4],[0,4,2]]).inverse(expand=True)
         array([[ 0,  1,  2],
                [-1,  0,  1],
                [-1,  0,  2],
@@ -671,15 +671,24 @@ class Connectivity(np.ndarray):
         >>> Connectivity([[0,1,2],[0,1,4],[0,4,2]]).inverse(expand=False)
         Varray([[0, 1, 2], [0, 1], [0, 2], [], [1, 2]])
         """
+        if expand is None:
+            utils.warn("future_Connectivity_inverse", uplevel=1)
+            expand = True
+
         if not expand:
-            # we should not store the inverse
+            # Return Varray
+            # TODO: store the compact inverse
+            # TODO: do we store both or just the compact/expanded
+            # TODO: use a flag for the stored inverse format?
             return at.inverseIndex(self, expand=expand)
+
         if self.inv is None or self.flags.writeable:
             if self.size > 0:
                 self.inv = at.inverseIndex(self, expand=expand)
             else:
                 self.inv = Connectivity()
             self.flags.writeable = False
+            #self.inv.flags.writeable = False
         return self.inv
 
 
@@ -698,7 +707,7 @@ class Connectivity(np.ndarray):
         >>> Connectivity([[0,1,2],[0,1,4],[0,4,2]]).nParents()
         array([3, 2, 2, 0, 2])
         """
-        r = self.inverse()
+        r = self.inverse(expand=True)
         return (r>=0).sum(axis=1)
 
 
@@ -732,7 +741,7 @@ class Connectivity(np.ndarray):
         """
         nodes = at.checkArray1D(nodes, kind='i')
         nodes = np.intersect1d(nodes, self)  # remove unconnected nodes
-        inv = self.inverse()
+        inv = self.inverse(expand=True)
         ad = inv[nodes]
         ad = ad[ad>=0]
         # We now have a list of all individual attachements to any of the nodes,
@@ -851,11 +860,13 @@ class Connectivity(np.ndarray):
             # We already computed it
             return adj
 
-
-        inv = self.inverse()
+        inv = self.inverse(expand=True)
         if kind == 'e':
             if mask is not None:
                 mask = at.complement(mask, inv.shape[0])
+                # BEWARE! Need to make a copy here to avoid
+                # destroying the stored full inv
+                #inv = inv.copy()
                 inv[mask] = -1
             if self.size <= 4000000:
                 # do in one step
@@ -940,7 +951,7 @@ class Connectivity(np.ndarray):
         nels = els.shape[0]
         if nels <= 0:
             return np.array([], dtype=at.Int)
-        inv = self.inverse()
+        inv = self.inverse(expand=True)
         # print(inv)
         if mask is not None:
             mask = at.complement(mask, inv.shape[0])
@@ -1008,7 +1019,7 @@ class Connectivity(np.ndarray):
         p = -np.ones((self.nelems()), dtype=at.Int)
 
         # Compute inverse once, then lock array
-        self.inv = self.inverse()
+        self.inv = self.inverse(expand=True)
 
         # Remember current elements front
         elems = np.clip(np.asarray(startat), 0, self.nelems())

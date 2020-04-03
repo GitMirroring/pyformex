@@ -1153,7 +1153,7 @@ class Elems(Connectivity):
             else:
                 return Connectivity()
 
-        hiinv = hi.inverse()
+        hiinv = hi.inverse(expand=True)
         ncon = (hiinv>=0).sum(axis=1)
         isbrd = (ncon<=1)   # < 1 should not occur
         brd = lo[isbrd]

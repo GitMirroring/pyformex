@@ -215,7 +215,7 @@ def removeTriangles(elems):
     Triangles appearing in the centerline are removed by this function.
     Both input and output are the connectivity of the centerline.
     """
-    rev = Connectivity(elems).inverse()
+    rev = Connectivity(elems).inverse(expand=True)
     if rev.shape[1] > 2:
         w =  where(rev[:, -3] != -1)[0]
         for i in w:

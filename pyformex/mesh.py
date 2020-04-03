@@ -1132,28 +1132,6 @@ class Mesh(Geometry):
 
         return self.elems.getFreeEntities(level, return_indices)
 
-        # hi, lo = self.elems.insertLevel(level)
-        # if hi.size == 0:
-        #     if return_indices:
-        #         return Connectivity(), []
-        #     else:
-        #         return Connectivity()
-        #
-        # hiinv = hi.inverse()
-        # ncon = (hiinv>=0).sum(axis=1)
-        # isbrd = (ncon<=1)   # < 1 should not occur
-        # brd = lo[isbrd]
-        # if not return_indices:
-        #     return brd
-        #
-        # # also return indices where the border elements come from
-        # binv = hiinv[isbrd]
-        # enr = binv[binv >= 0]  # element number
-        # a = hi[enr]
-        # b = np.arange(lo.shape[0])[isbrd].reshape(-1, 1)
-        # fnr = where(a==b)[1]   # local border part number
-        # return brd, np.column_stack([enr, fnr])
-
 
     def getFreeEntitiesMesh(self, level=-1, compact=True):
         """Return a Mesh with lower entities.
@@ -1749,7 +1727,7 @@ class Mesh(Geometry):
     def nodeConnections(self):
         """Find and store the elems connected to nodes."""
         if self.conn is None:
-            self.conn = self.elems.inverse()
+            self.conn = self.elems.inverse(expand=True)
         return self.conn
 
 
@@ -1761,7 +1739,7 @@ class Mesh(Geometry):
     def edgeConnections(self):
         """Find and store the elems connected to edges."""
         if self.econn is None:
-            self.econn = self.getElemEdges().inverse()
+            self.econn = self.getElemEdges().inverse(expand=True)
         return self.econn
 
 
@@ -1958,7 +1936,7 @@ class Mesh(Geometry):
 
         sel = self.elType().getEntities(level)
         hi, lo = self.elems.insertLevel(sel)
-        hiinv = hi.inverse()
+        hiinv = hi.inverse(expand=True)
         fm = Mesh(self.coords, lo)
         sel1 = mesh.elType().getEntities(level)
         mesh = Mesh(mesh.coords, mesh.elems.insertLevel(sel1)[1])
