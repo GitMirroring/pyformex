@@ -295,7 +295,6 @@ def playScript(scr, name=None, filename=None, argv=[], encoding=None):
     when the script is started.
     If filename is specified, set the global variable __file__ to it.
     """
-    utils.warn('print_function')
     global starttime
     global exitrequested
 

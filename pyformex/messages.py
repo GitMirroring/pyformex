@@ -51,26 +51,6 @@ def getMessage(msg):
         msg = msg % _message_data
     return msg
 
-
-print_function = """..
-
-print is now a function
------------------------
-This version of pyFormex enforces scripts to use the print function rather than
-the print statement. This means that you should not use::
-
-  print something
-
-but rather::
-
-  print(something)
-
-You can convert your scripts automatically with the command::
-
-  2to3 -f print -wn SCRIPTFILE
-
-"""
-
 warn_Connectivity_inverse = "The default behavior of Connectivity.inverse has changed. It now returns a Varray by default. To get the old return value (a -1 padded array), you can either add the 'expand=True' parameter or (preferably) explicitely convert the returned Varray:  conn.inverse().toArray()."
 
 warn_clip_changed = "The clip and cclip methods have changed. If the selector contains negative numbers, these will be selected as in the (c)select methods."
