@@ -64,35 +64,129 @@ RE_digits = re.compile(r'(\d+)')
 
 ######### WARNINGS ##############
 
-_warn_category = {'W': Warning, 'U': UserWarning, 'F': FutureWarning,
-                  'D': DeprecationWarning}
+def rev_lookup(dictionary, value, default=None):
+    """Reverse lookup in a dict
+
+    Lookup a value in a dict, and return its key (the first match).
+
+    Parameters
+    ----------
+    dictionary: dict
+        The dict in which to lookup a value
+    value: anything
+        The value to lookup in the dict
+    default: anything
+        The key to return if the value was not found
+
+    Returns
+    -------
+    key: anything
+        The first key in the dict whose value matches the given ``value``,
+        or ``default`` if no match was found.
+    """
+    for key, val in dictionary.items():
+        if val==value:
+            return key
+    return default
 
 
-def saveWarningFilter(message, module='', category=UserWarning):
-    pf.debug(f"Save {category.__name__} '{message}' '{module}'",
-             pf.DEBUG.WARNING)
-    cat = inverseDict(_warn_category).get(category, 'U')
-    oldfilters = pf.prefcfg['warnings/filters']
-    newfilters = oldfilters + [(str(message), '', cat)]
-    pf.prefcfg.update({'filters': newfilters}, name='warnings')
-    pf.debug(f"Warning filters: {pf.prefcfg['warnings/filters']}",
-             pf.DEBUG.WARNING)
+def warningCategory(category):
+    """Return a warning category and its alias
+
+    The input can be a category or an alias. Returns both as a tuple
+    (alias, category).
+    Invalid values return the default category ('W', Warning).
+    """
+    _warn_category = {'W': Warning, 'U': UserWarning, 'F': FutureWarning}
+    if category in _warn_category:
+        alias = category
+    else:
+        alias = rev_lookup(_warn_category, category, 'W')
+    return alias, _warn_category[alias]
 
 
-def filterWarning(message, module='', category='U', action='ignore'):
+def warningAction(action):
+    """Return a warning action and its alias
+
+    The input can be an action string or an alias. Returns both as a tuple
+    (alias, action).
+    Invalid values return the default action ('i', 'ignore').
+    """
+    _warn_action = {'d': 'default', 'i': 'ignore', 'a': 'always',
+                    'o': 'once', 'e': 'error'}
+    if action in _warn_action:
+        alias = action
+    else:
+        alias = rev_lookup(_warn_action, action, 'i')
+    return alias, _warn_action[alias]
+
+
+def filterWarning(message, module='', category='U', action='i', save=False):
     """Add a warning message to the warnings filter.
 
     category can be a Warning subclass or a key in the _warn_category dict
+
+    If save is True, the filter is saved in the user settings for future
+    sessions.
     """
     import warnings
-    if not isinstance(category, Warning):
-        category = _warn_category.get(category, Warning)
+    message = str(message)
+    if message.isidentifier() or len(message) < 40:
+        # Avoid short messages hiding longer ones starting with
+        # the same string. This is because Python filters test whether
+        # the message starts with the given re.
+        message = message + '$'
+    c, category = warningCategory(category)
+    a, action = warningAction(action)
     pf.debug(f"Warning filter: {action} {category.__name__} '{message}' "
              f"from module '{module}'", pf.DEBUG.WARNING)
     warnings.filterwarnings(action, message, category, module)
 
+    if save:
+        filters = pf.prefcfg['warnings/filters']
+        newfilter = (message, '', c)
+        if action != 'i':
+            newfilter = (*newfilter, a)
+        filters.add(newfilter)
+        pf.debug(f"Saved warning filters: {pf.prefcfg['warnings/filters']}",
+             pf.DEBUG.WARNING)
 
-def warn(message, level=UserWarning, stacklevel=3, uplevel=0, data=None):
+
+_saved_warnings = None
+
+def resetWarningFilters():
+    """Reset the warning filters
+
+    Reset the warning filters to the Python defaults plus the ones
+    listed in the 'warnings/filters' configuration variable.
+    """
+    # global _saved_warnings
+    # import copy
+    # if _saved_warnings is None:
+    #     _saved_warnings = copy.copy(warnings.filters)
+    if pf.cfg['warnings/reset']:
+        warnings.resetwarnings()
+    #else:
+    #    warnings.filters = _saved_warnings
+
+    pf.debug(
+        "Current warning filters: %s" % pf.cfg['warnings/filters'],
+        pf.DEBUG.WARNING
+    )
+    # We always add the refcfg filters, to avoid having to store them
+    a = set(pf.prefcfg['warnings/filters'])
+    b = set(pf.refcfg['warnings/filters'])
+    for w in a | b:
+        try:
+            filterWarning(*w)
+        except Exception:
+            pf.debug(
+                "Error while processing warning filter: %s" % w,
+                pf.DEBUG.WARNING
+            )
+
+
+def warn(message, level=UserWarning, stacklevel=2, uplevel=0, data=None):
     import warnings
     from pyformex import messages
     # pass the data into the message
@@ -2270,7 +2364,8 @@ def listMonoFonts():
 
 
 def execFile(f, *args, **kargs):
-    return exec(compile(open(f, 'r').read(), f, 'exec'), *args, **kargs)
+    with open(f, 'r') as fil:
+        return exec(compile(fil.read(), f, 'exec'), *args, **kargs)
 
 
 def procInfo():
@@ -2399,9 +2494,11 @@ def totalMemSize(o, handlers={}, verbose=False):
     return sizeof(o)
 
 
-# THis is not a good way of computing memory usage
+# TODO: this is not a good way of computing memory usage
 def vmSize():
-    return int(os.popen('ps h o vsize %s' % os.getpid()).read().strip())
+    return 0
+    # raise RuntimeError("From utils.vmSize")
+    # return int(os.popen('ps h o vsize %s' % os.getpid()).read().strip())
 
 
 def memUsed():

@@ -1453,18 +1453,18 @@ pyFormex comes with ABSOLUTELY NO WARRANTY. This is free software, and you are w
         This feature can be turned off by setting
         cfg['warnings/popup'] = False
         """
+        message = str(message)
+        # NOTE: the following will expand our short message identifier
+        # with the expanded message text from messages.py
         full_message = warnings.formatwarning(message, category, filename, lineno, line)
         print(full_message)
-        res, check = draw.showMessage(full_message, level='warning', check="Do not show this warning anymore in future sessions")
-        if check[0]:
-            utils.filterWarning(str(message), category=category)
-            utils.saveWarningFilter(str(message), category=category)
+        res, check = draw.showMessage(full_message, level='warning', check="Do not show this warning anymore in this and future sessions")
+        utils.filterWarning(message, category=category, save=check[0])
 
     if pf.cfg['warnings/popup']:
         warnings.showwarning = show_warning
 
 
-    #print = draw.message
     pf.warning = draw.warning
     pf.error = draw.error
 

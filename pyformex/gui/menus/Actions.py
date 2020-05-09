@@ -41,13 +41,6 @@ from pyformex.gui import (
 from collections import OrderedDict
 
 
-def resetWarnings():
-    """Reset the warning filters to the default."""
-    del pf.prefcfg['warnings/filters']
-    print("This will only become effective in your future sessions!")
-    print("FILTERS:", pf.prefcfg['warnings/filters'])
-
-
 # The menu actions can be simply function names instead of strings, if the
 # functions have already been defined here.
 
@@ -121,7 +114,6 @@ MenuData = (_('&Actions'), [
     ("---", None),
     ## (_('&Reset Picking Mode'),resetPick),
     (_('&Reset GUI'), draw.resetGUI),
-    (_('&Reset Warning Filters'), resetWarnings),
     (_('&Force Finish Script'), script.force_finish),
     (_('&Unload Current App'), unloadCurrentApp),
     ## (_('&Execute single statement'),command),

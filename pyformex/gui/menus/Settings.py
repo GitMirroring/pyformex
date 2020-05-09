@@ -594,6 +594,16 @@ def setOptions():
                 pf.GUI.board.redirect(pf.options.redirect)
 
 
+def resetWarnings():
+    """Reset the warning filters to the default."""
+    if draw.warning('This will remove all your warning filters and return them to factory defaults. This may only become effective in your next session.', actions=['Cancel', 'OK']) == 'OK':
+        del pf.prefcfg['warnings/filters']
+        # There should never be such a value, but just in case:
+        del pf.cfg['warnings/filters']
+        # Reload the filters here to activate the new setting
+        utils.resetWarningFilters()
+
+
 def resetDefaults():
     if draw.warning('This will reset all the current pyFormex settings to your stored defaults.', actions=['Cancel', 'OK']) == 'OK':
         pf.cfg.clear()
@@ -735,6 +745,7 @@ MenuData = (_('&Settings'), [
     (_('&Options'), setOptions),
     (_('&Draw Wait'), setDrawWait),
     (_('&Rendering Params'), setRendering),
+    (_('&Reset Warning Filters'), resetWarnings),
     (_('&Reset to My Defaults'), resetDefaults),
     (_('&Reset to Factory Defaults'), resetFactory),
     ('---', None),

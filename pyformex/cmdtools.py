@@ -36,6 +36,7 @@ Furthermore it contains some functions for handling the user preferences.
 
 import sys
 import os
+import warnings
 
 import pyformex as pf
 from pyformex import Path
@@ -349,7 +350,6 @@ def doctest_module(module):
         can be omitted.
     """
     import doctest
-    import warnings
     import importlib
 
     if not module.startswith('pyformex'):
@@ -363,6 +363,7 @@ def doctest_module(module):
         return doctest.testmod(
             mod, optionflags=doctest.NORMALIZE_WHITESPACE | doctest.ELLIPSIS)
 
+
 def migrateUserConfig():
     """Migrate the user preferences in $HOME/.config
 
@@ -372,18 +373,39 @@ def migrateUserConfig():
     pass
 
 
+def _sanitize_warnings_filters(c):
+    """Sanitize the 'warnings/filters' setting.
+
+    The setting should be a set (to avoid doubles) and not contain
+    DeprecationWarnings.
+    Returns the corrected setting, possibly None.
+    """
+    if isinstance(c, set):
+        # Accept as is
+        pass
+    elif isinstance(c, list):
+        # Remove the obsolete filters
+         c = set(f for f in c if isinstance(f, tuple) and
+                 not (len(f) > 2 and filt[2] == 'D'))
+         print(c)
+    else:
+        # Remove the setting
+        c = None
+    return c
+
+
 def apply_config_changes(cfg):
     """Apply incompatible changes in the configuration
 
     cfg is the user configuration that is to be saved.
     """
     # Safety checks
-    if not isinstance(cfg['warnings/filters'], list):
-        cfg['warnings/filters'] = []
-
-    for filt in cfg['warnings/filters']:
-        if len(filt) > 2 and filt[2] == 'D':
-            cfg['warnings/filters'].remove(filt)
+    # Warning filters
+    if 'warnings' in cfg and 'filters' in cfg['warnings']:
+        # We need to check if the cfg really owns the setting
+        print('Sanitizing settings')
+        c = _sanitize_warnings_filters(cfg['warnings/filters'])
+        cfg['warnings/filters'] = c
 
     # Adhoc changes
     if isinstance(cfg['gui/dynazoom'], str):
@@ -476,6 +498,11 @@ def savePreferences():
     # """)
     #     return
 
+    # Do not store the refcfg warning filters: we add them on startup
+    a = set(pf.prefcfg['warnings/filters'])
+    b = set(pf.refcfg['warnings/filters'])
+    pf.prefcfg['warnings/filters'] = a-b
+
     # Currently erroroneously processed, therefore not saved
     del pf.prefcfg['render/light0']
     del pf.prefcfg['render/light1']
@@ -496,27 +523,16 @@ def savePreferences():
     return res == "Saved"
 
 
-def filterWarnings():
-    pf.debug(
-        "Current warning filters: %s" % pf.cfg['warnings/filters'],
-        pf.DEBUG.WARNING
-    )
-    try:
-        for w in pf.cfg['warnings/filters']:
-            utils.filterWarning(*w)
-    except Exception:
-        pf.debug(
-            "Error while processing warning filters: %s" %
-            pf.cfg['warnings/filters'], pf.DEBUG.WARNING
-        )
-
 
 def activateWarningFilters():
     """Activate the warning filters
 
+    First time activation of the warning filters and customized
+    warning formatting.
     """
     from pyformex import messages
-    filterWarnings()
+
+    utils.resetWarningFilters()
 
     def _format_warning(message, category, filename, lineno, line=None):
         """Replace the default warnings.formatwarning
@@ -537,12 +553,6 @@ pyFormex Warning
             message += "%s\n" % line
         return message
 
-    import warnings
-    # if pf.cfg['warnings/deprec']:
-    # activate DeprecationWarning (since 2.7 default is ignore)
-    # warnings.simplefilter('default', DeprecationWarning)
-    # TODO: DeprecationWarning should be replaced with FutureWarning
-    # pass
 
     if pf.cfg['warnings/nice']:
         warnings.formatwarning = _format_warning
