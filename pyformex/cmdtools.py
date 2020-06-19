@@ -385,9 +385,8 @@ def _sanitize_warnings_filters(c):
         pass
     elif isinstance(c, list):
         # Remove the obsolete filters
-         c = set(f for f in c if isinstance(f, tuple) and
-                 not (len(f) > 2 and filt[2] == 'D'))
-         print(c)
+        c = set(f for f in c if isinstance(f, tuple) and
+                not (len(f) > 2 and f[2] == 'D'))
     else:
         # Remove the setting
         c = None
