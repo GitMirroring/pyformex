@@ -4159,7 +4159,8 @@ class Coords(np.ndarray):
         Notes
         -----
         This uses SciPy to compute the convex hull. You need to have
-        SciPy version 0.12.0 or higher.
+        SciPy version 0.12.0 or higher. On Debian/Ubuntu-likes install
+        package 'python3-scipy'.
 
         See also example ConvexHull.
 
