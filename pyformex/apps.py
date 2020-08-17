@@ -98,7 +98,13 @@ def setAppDirs():
                     sys.path.remove(parent)
         print('SYSPATH IS NOW:', sys.path)
 
-    pf.appdirs = [AppDir(i[1], i[0]) for i in pf.cfg['appdirs']]
+    pf.appdirs = []
+    for p in pf.cfg['appdirs']:
+        try:
+            pf.appdirs.append(AppDir(p[1], p[0]))
+        except:
+            # Silently skip invalid paths
+            pf.debug(f"Invalid appdir path: {p}", pf.DEBUG.CONFIG)
     for p in pf.appdirs:
         pf.debug(str(p), pf.DEBUG.CONFIG)
 
@@ -114,7 +120,10 @@ def checkAppdir(d):
     """
     d = Path(d)
     if not d.exists():
-        os.makedirs(str(d))
+        try:
+            os.makedirs(str(d))
+        except Exception:
+            pass
 
     initfile = d / '__init__.py'
     if not initfile.exists():
