@@ -243,7 +243,7 @@ def readSplines():
     fn = getcfg('datadir') / 'splines.pgf'
     obj = readGeomFile(fn)
     T = obj.values()
-    print("Number of curve: %s" % len(T))
+    print("Number of curves: %s" % len(T))
     print("Curve lengths: %s" % [len(Si.coords) for Si in T])
     return T
 

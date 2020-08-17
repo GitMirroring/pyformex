@@ -1822,7 +1822,6 @@ Quality: {qual.min()} .. {qual.max()}
         return self
 
 
-
     def similarity(self, S):
         """Compute the similarity with another TriSurface.
 
@@ -1830,7 +1829,7 @@ Quality: {qual.min()} .. {qual.max()}
         enclosed by two TriSurfaces. Both the calling and the passed
         TriSurface should be closed manifolds (see :meth:`isClosedManifold`).
 
-        Returns a tuple a tuple (jaccard, dice, overlap).
+        Returns a tuple (jaccard, dice, overlap).
         If A and B are two closed manifolds, VA and VB are their respective
         volumes, VC is the volume of the intersection of A and B, and VD is
         the volume of the union of A and B, then the following similarity
