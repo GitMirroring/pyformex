@@ -106,7 +106,7 @@ else:
             We want to use the calpy interpolation facilities without
             having to set up a full model for calpy processing.
             This class just sets the necessary data to make the
-            interpolation methods (GP2NOdes, NodalAcc, NodalAvg) work.
+            interpolation methods (GP2Nodes, NodalAcc, NodalAvg) work.
 
             Parameters:
 

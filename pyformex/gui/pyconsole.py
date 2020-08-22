@@ -178,7 +178,6 @@ parent=None):
 
 
     def runCommand(self):
-        #print("runcommand")
         command = self.getCommand()
         self.addToHistory(command)
 

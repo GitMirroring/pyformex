@@ -25,44 +25,55 @@
 
 """Framework for multi-processing in pyFormex
 
-This module contains some functions to perform multiprocessing inside
-pyFormex in a unified way.
+This module contains some functions to perform multiprocessing
+in pyFormex in a unified way.
 
 """
+import multiprocessing as mp
+import numpy as np
 
 import pyformex as pf
 from pyformex.arraytools import splitar
-
-from multiprocessing import Pool, cpu_count, Process, Queue
-import numpy as np
 
 
 def splitArgs(args, mask=None, nproc=-1, close=False):
     """Split data blocks over multiple processors.
 
-    Parameters:
+    Parameters
+    ----------
+    args: list or tuple of :term:`array_like`
+        A sequence of data blocks that may need to be split for parallel
+        processing over multiple processors. Splitting is done along the
+        first dimension, which should therefore be the same for all arrays
+        in the sequence that need to be split.
+    mask: list or tuple of bool
+        If provided, this flags the items in ``args`` that should be split.
+        The list should have the same length as ``args``.
+        If not provided, all array type items in ``args`` will be split.
+    nproc: int
+        Intended number of processors. If negative (default), it is set equal
+        to the number of processors detected on the host machine.
+    close: bool
+        If True, the elements where the arrays are split are included in both
+        blocks delimited by the element. Thus splitting an array [1, 2, 3]
+        in two results in [1, 2] and [2, 3], while the default split would
+        be [1, 2] and [3].
 
-    - `args`: a list or tuple of data blocks. All items in the list
-      that need to be split should be arrays with the same first dimension.
-    - `mask`: list of bool, with same length as `args`. It flags which
-      items in the `args` list are to be split. If not specified,
-      all array type items will be split.
-    - `nproc`: number of processors intended. If negative (default),
-      it is set equal to the number of processors detected.
-    - `close`: bool. If True, the elements where the arrays are
-      split are included in both blocks delimited by the element.
+    Returns
+    -------
+    list of tuples.
+        The list contains ``nproc`` tuples and each tuple contains the same
+        number of items as the input ``args`` and in the same order, whereby
+        the (nonmasked) arrays are replaced by a slice of the array along
+        its first axis, and the masked and non-array items are replicated
+        as is.
 
-    Returns a list of `nproc` tuples. Each tuple contains the same
-    number of items as the input `args` and in the same order, whereby
-    the (nonmasked) arrays are replaced by a slice of the array along
-    its first axis, and the masked and non-array items are replicated
-    as is.
+    See Also
+    --------
+    arraytools.splitar: the low level function used to do the splitting
 
-    This function uses :meth:`arraytools.splitar` for the splitting
-    of the arrays.
-
-    Example:
-
+    Examples
+    --------
     >>> splitArgs([np.arange(5),'abcde'],nproc=3)
     [(array([0, 1]), 'abcde'), (array([2]), 'abcde'), (array([3, 4]), 'abcde')]
     >>> for i in splitArgs([np.eye(5),'=>',np.arange(5)],nproc=3):
@@ -82,7 +93,7 @@ def splitArgs(args, mask=None, nproc=-1, close=False):
 
     """
     if nproc < 0:
-        nproc = cpu_count()
+        nproc = mp.cpu_count()
     if mask is None:
         mask = [isinstance(a, np.ndarray) for a in args]
     split = [
@@ -95,7 +106,21 @@ def splitArgs(args, mask=None, nproc=-1, close=False):
 def dofunc(arg):
     """Helper function for the multitask function.
 
-    It expects a tuple with (function,args) as single argument.
+    Parameters
+    ----------
+    arg: tuple (func, *args)
+        The first item of the tuple is a callable. The remaining
+        items are its arguments.
+
+    Returns
+    -------
+    The value of the callable when passed the remaining items as arguments.
+
+    Examples
+    --------
+    >>> dofunc((max,(2, 5, 3)))
+    5
+
     """
     func, args = arg
     return func(*args)
@@ -106,23 +131,30 @@ def multitask(tasks, nproc=-1):
 
     Runs a number of tasks in parallel over a number of subprocesses.
 
-    Parameters:
-
-    - `tasks` : a list of (function,args) tuples, where function is a
-      callable and args is a tuple with the arguments to be passed to the
-      function.
-    - ` nproc`: the number of subprocesses to be started. This may be
+    Parameters
+    ----------
+    tasks: list of (func, *args) tuples
+        Each task consists of a callable first item and one
+        or more extra items that are passed as arguments to the callable.
+    nproc: the number of subprocesses to be started. This may be
       different from the number of tasks to run: processes finishing a
       task will pick up a next one. There is no benefit in starting more
       processes than the number of tasks or the number of processing units
-      available. The default will set `nproc` to the minimum of these two
+      available. The default will set ``nproc`` to the minimum of these two
       values.
+
+    Examples
+    --------
+    >>> task1 = (int.__add__, (2, 3))
+    >>> task2 = (int.__mul__, (2, 3))
+    >>> multitask((task1, task2))
+    [5, 6]
+
     """
     if nproc < 0:
-        nproc = min(len(tasks), cpu_count())
+        nproc = min(len(tasks), mp.cpu_count())
 
     pf.debug("Multiprocessing using %s processors" % nproc, pf.DEBUG.MULTI)
-    #    if pf.scriptMode == 'script':
     if __name__ == '__draw__':
         if pf.warning(
             """..
@@ -139,74 +171,11 @@ application in 'app' mode. Multiprocessing runs fine in 'app' mode.
         ) == 'Cancel':
             return
 
-    pool = Pool(nproc)
+    pool = mp.Pool(nproc)
     res = pool.map(dofunc, tasks)
     pool.close()
     return res
 
-
-### Following is an alternative using Queues
-
-
-def worker(input, output):
-    """Helper function for the multitask function.
-
-    This is the function executed by any of the processes started
-    by the multitask function. It takes tuples (function,args) from
-    the input queue, computes the results of the call function(args),
-    and pushes these results on the output queue.
-
-    Parameters:
-
-    - `input`: Queue holding the tasks to be performed
-    - `output`: Queue where the results are to be delivered
-    """
-    for func, args in iter(input.get, 'STOP'):
-        result = func(*args)
-        output.put(result)
-
-
-def multitask2(tasks, nproc=-1):
-    """Perform tasks in parallel.
-
-    Runs a number of tasks in parallel over a number of subprocesses.
-
-    Parameters:
-
-    - `tasks` : a list of (function,args) tuples, where function is a
-      callable and args is a tuple with the arguments to be passed to the
-      function.
-    - ` nproc`: the number of subprocesses to be started. This may be
-      different from the number of tasks to run: processes finishing a
-      task will pick up a next one. There is no benefit in starting more
-      processes than the number of tasks or the number of processing units
-      available. The default will set `nproc` to the minimum of these two
-      values.
-    """
-    if nproc < 0:
-        nproc = min(len(tasks), cpu_count())
-
-    # Create queues
-    task_queue = Queue()
-    done_queue = Queue()
-
-    # Submit tasks
-    for task in tasks:
-        task_queue.put(task)
-
-    # Start worker processes
-    for i in range(nproc):
-        Process(target=worker, args=(task_queue, done_queue)).start()
-
-    # Get results
-    res = [done_queue.get() for i in range(len(tasks))]
-
-    # Tell child processes to stop
-    for i in range(nproc):
-        task_queue.put('STOP')
-
-    # Return result
-    return res
 
 
 # End
