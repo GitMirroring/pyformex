@@ -30,6 +30,7 @@ in pyFormex in a unified way.
 
 """
 import multiprocessing as mp
+from multiprocessing import cpu_count
 import numpy as np
 
 import pyformex as pf
