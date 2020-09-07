@@ -484,7 +484,7 @@ def stlConvert(stlname, outname=None, binary=False, options='-d'):
         return outname, 1, "Can not convert file '%s' to '%s'" % (stlname, outname)
 
     P = utils.command(cmd, shell=True)
-    return outname, P.sta, P.out
+    return outname, P.returncode, P.stdout
 
 
 # Global variables used by some funnctions
@@ -576,8 +576,8 @@ def convertInp(fn):
     cmd = 'cd %s;%s %s' % (fn.parent, converter, fn.name)
     print(cmd)
     P = utils.command(cmd, shell=True)
-    print(P.out)
-    print(P.err)
+    print(P.stdout)
+    print(P.stderr)
 
 
 def readInpFile(filename):

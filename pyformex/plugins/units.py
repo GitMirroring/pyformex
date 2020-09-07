@@ -61,9 +61,9 @@ def convertUnits(From, To):
 
     """
     P = utils.system('units \"%s\" \"%s\"' % (From, To))
-    if P.sta:
+    if P.returncode:
         raise RuntimeError('Could not convert units from \"%s\" to \"%s\"' % (From, To))
-    return str(P.out.split()[1])
+    return str(P.stdout.split()[1])
 
 
 class UnitsSystem(object):

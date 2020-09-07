@@ -51,6 +51,27 @@ def getMessage(msg):
         msg = msg % _message_data
     return msg
 
+
+system_command = """..
+
+utils.system and utils.command have changed!
+--------------------------------------------
+The functions for executing external commands (utils.system and
+utils.command) have changed:
+
+- the `raise_error` argument has been renamed to `check`.
+- in case of `wait=True` (which is the default), the following attributes
+  of the return value P have been renamed:
+
+  - P.out: becomes P.stdout
+  - P.err: becomes P.stderr
+  - P.sta: becomes P.returncode
+
+The old names are still available, but using them will cause this warning.
+They will be removed in future though, so users are urged to change them
+asap.
+"""
+
 warn_Connectivity_inverse = "The default behavior of Connectivity.inverse has changed. It now returns a Varray by default. To get the old return value (a -1 padded array), you can either add the 'expand=True' parameter or (preferably) explicitely convert the returned Varray:  conn.inverse().toArray()."
 
 warn_clip_changed = "The clip and cclip methods have changed. If the selector contains negative numbers, these will be selected as in the (c)select methods."

@@ -402,7 +402,7 @@ def apply_config_changes(cfg):
     # Warning filters
     if 'warnings' in cfg and 'filters' in cfg['warnings']:
         # We need to check if the cfg really owns the setting
-        print('Sanitizing settings')
+        pf.debug('Sanitizing settings', pf.DEBUG.CONFIG)
         c = _sanitize_warnings_filters(cfg['warnings/filters'])
         cfg['warnings/filters'] = c
 

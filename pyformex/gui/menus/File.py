@@ -29,7 +29,8 @@ from gettext import gettext as _
 
 import pyformex as pf
 from pyformex import Path
-from pyformex import utils, project
+from pyformex import utils
+from pyformex import project
 
 from .Settings import updateSettings
 from .. import widgets, draw, image
@@ -39,7 +40,8 @@ from ..draw import _I, _G, busyCursor
 ##################### handle project files ##########################
 
 
-def openProject(fn=None, exist=False, access=['wr', 'rw', 'w', 'r'], default=None):
+def openProject(fn=None, exist=False, access=['wr', 'rw', 'w', 'r'],
+                default=None):
     """Open a (new or old) Project file.
 
     A dialog is presented to ask the user for a Project file name and the
@@ -645,7 +647,7 @@ def recordSession(stop=0):
     print("Recording your session to file %s" % fn)
     x, y, w, h = pf.GUI.XGeometry()
     cmd = "recordmydesktop -x %s -y %s --width %s --height %s --no-frame -o %s" % (x, y, w, h, fn)
-    P = utils.system(cmd, wait=False)
+    P = utils.system(cmd, wait=False, verbose=True)
     print("Recording pid = %s" % P.pid)
     #
     # TODO: this should be replaced with storing the process P

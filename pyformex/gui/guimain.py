@@ -33,6 +33,7 @@ import warnings
 
 import pyformex as pf
 from pyformex import Path
+from pyformex import process
 from pyformex import utils
 from pyformex import software
 
@@ -1143,10 +1144,10 @@ def xwininfo(windowid=None, name=None):
     else:
         raise ValueError("Either windowid or name have to be specified")
 
-    P = utils.system(cmd % args)
+    P = process.run(cmd % args)
     res = {}
-    if not P.sta:
-        for line in P.out.split('\n'):
+    if not P.returncode:
+        for line in P.stdout.split('\n'):
             s = line.split(':')
             if len(s) < 2:
                 s = s[0].strip().split(' ')
@@ -1179,8 +1180,8 @@ def pidofxwin(windowid):
     #
     # We need a new shell here, otherwise we get a 127 exit.
     #
-    P = utils.system("xprop -id '%s' _NET_WM_PID" % windowid, shell=True)
-    m = re.match(r"_NET_WM_PID\(.*\)\s*=\s*(?P<pid>\d+)", P.out)
+    P = process.run("xprop -id '%s' _NET_WM_PID" % windowid, shell=True)
+    m = re.match(r"_NET_WM_PID\(.*\)\s*=\s*(?P<pid>\d+)", P.stdout)
     if m:
         pid = m.group('pid')
         return int(pid)
@@ -1194,9 +1195,9 @@ def windowExists(windowname):
     On X-Window systems, we can use the xwininfo command to find out whether
     a window with the specified name exists.
     """
-    P = utils.system('xwininfo -name "%s" > /dev/null 2>&1' % windowname,
+    P = process.run('xwininfo -name "%s" > /dev/null 2>&1' % windowname,
                      shell=True)
-    return P.sta == 0
+    return P.returncode == 0
 
 
 def findOldProcesses(max=16):
@@ -1554,9 +1555,9 @@ pyFormex comes with ABSOLUTELY NO WARRANTY. This is free software, and you are w
     pf.GUI.update()
 
     if pf.cfg['gui/fortune']:
-        P = utils.system(pf.cfg['fortune'])
-        if P.sta == 0:
-            draw.showInfo(P.out)
+        P = process.run(pf.cfg['fortune'])
+        if P.returncode == 0:
+            draw.showInfo(P.stdout)
 
     # display startup warning
     if pf.cfg['gui/startup_warning']:

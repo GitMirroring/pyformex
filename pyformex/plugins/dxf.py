@@ -82,8 +82,8 @@ def readDXF(filename):
         cmd = 'pyformex-dxfparser %s 2>/dev/null' % filename
         print(cmd)
         P = utils.command(cmd, shell=True)
-        if P.sta==0:
-            return P.out
+        if P.returncode==0:
+            return P.stdout
         else:
             return ''
     else:

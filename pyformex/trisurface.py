@@ -701,7 +701,7 @@ class TriSurface(Mesh):
     def removeNonManifold(self):
         """Remove the non-manifold edges.
 
-        Removes the non-manifold edges by iteratively applying two
+        Removes the non-manifold edges by iteratively applying
         :meth:`removeDuplicate` and :meth:`collapseEdge` until no edge
         has more than two connected triangles.
 
@@ -1959,29 +1959,29 @@ Quality: {qual.min()} .. {qual.max()}
             self.write(tmp, 'gts')
             P = utils.system("gtscheck -v", stdin=tmp)
             if verbose:
-                print(P.sta)
-            if P.sta == 0:
+                print(P.returncode)
+            if P.returncode == 0:
                 print("The surface is an orientable "
                       "non self-intersecting manifold")
                 res = None
-            elif P.sta==2:
+            elif P.returncode==2:
                 print("The surface is not an orientable manifold "
                       "(this may be due to badly oriented normals)")
                 res = None
-            elif P.sta==3:
+            elif P.returncode==3:
                 print("The surface is an orientable manifold "
                       "but is self-intersecting")
                 tmp = tmpdir / 'intersect.gts'
                 print(f"Writing temp file {tmp}")
                 with open(tmp, 'w') as fil:
-                    fil.write(P.out)
+                    fil.write(P.stdout)
                 res = TriSurface.read(tmp)
                 if matched:
                     res = self.matchCentroids(res)
             else:
                 print("Status of gtscheck not understood")
                 res = None
-            return P.sta, res
+            return P.returncode, res
 
 
     def split(self, base, verbose=False):
@@ -2004,8 +2004,8 @@ Quality: {qual.min()} .. {qual.max()}
                 cmd += ' -v'
             print(f"Splitting with command\n {cmd}")
             P = utils.command(cmd, stdin=tmp, shell=True)
-            if P.sta or verbose:
-                print(P.out)
+            if P.returncode or verbose:
+                print(P.stdout)
             #
             # TODO: WE SHOULD READ THESE FILES BACK !!!
             #
@@ -2080,8 +2080,8 @@ Quality: {qual.min()} .. {qual.max()}
             self.write(tmp, "gts")
             print(f"Coarsening with command\n {cmd}")
             P = utils.command(cmd, stdin=tmp, stdout=tmp1)
-            if P.sta or verbose:
-                print(P.out)
+            if P.returncode or verbose:
+                print(P.stdout)
             print(f"Reading coarsened model from {tmp1}")
             S = TriSurface.read(tmp1)
             return S
@@ -2126,8 +2126,8 @@ Quality: {qual.min()} .. {qual.max()}
             self.write(tmp, "gts")
             print(f"Refining with command\n {cmd}")
             P = utils.command(cmd, stdin=tmp, stdout=tmp1)
-            if P.sta or verbose:
-                print(P.out)
+            if P.returncode or verbose:
+                print(P.stdout)
             print(f"Reading refined model from {tmp1}")
             S = TriSurface.read(tmp1)
             return S
@@ -2169,8 +2169,8 @@ Quality: {qual.min()} .. {qual.max()}
             self.write(tmp, "gts")
             print(f"Smoothing with command\n {cmd}")
             P = utils.command(cmd, stdin=tmp, stdout=tmp1)
-            if P.sta or verbose:
-                print(P.out)
+            if P.returncode or verbose:
+                print(P.stdout)
             print(f"Reading smoothed model from {tmp1}")
             S = TriSurface.read(tmp1)
             return S

@@ -415,8 +415,8 @@ def animateScenes(scenes, count=1, sleeptime=None):
 ##             post = fn.with_suffix('.post')
 ##             cmd = "%s/lib/postabq %s > %s" % (pf.cfg['pyformexdir'],fn,post)
 ##             P = utils.command(cmd,shell=True)
-##             if P.sta:
-##                 print(P.out)
+##             if P.returncode:
+##                 print(P.stdout)
 
 
 

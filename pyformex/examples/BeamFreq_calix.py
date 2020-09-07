@@ -166,7 +166,7 @@ stop
 
         if verbose:
             # show calix output
-            showText(P.out)
+            showText(P.stdout)
             showFile('temp.res')
             showFile('test.out')
 

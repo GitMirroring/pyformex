@@ -430,7 +430,7 @@ tetgen is a quality tetrahedral mesh generator and a 3D Delaunay triangulator. S
 
     if Path(fn).exists():
         P = utils.command('tetgen -z%s %s' % (options, fn))
-        return P.sta
+        return P.returncode
 
 
 def readTetgen(fn):
@@ -521,8 +521,8 @@ def tetgenConvexHull(pts):
         fn = tmpdir / 'convexhull.node'
         writeNodes(fn, coords=pts, offset=0)
         P = utils.command('tetgen %s' % fn)
-        if P.sta:
-            print(P.out)
+        if P.returncode:
+            print(P.stdout)
             raise RuntimeError("Error occurred in tetgen command")
         tetmesh = readTetgen(fn.with_suffix('.1.ele'))['tetgen.ele']
         convexhull = TriSurface(tetmesh.getBorderMesh())
@@ -543,8 +543,8 @@ def checkSelfIntersectionsWithTetgen(self, verbose=False):
         options = '-V' if verbose else ''
         cmd = "tetgen -d %s %s" % (options, fn)
         P = utils.command(cmd)
-        print(P.out)
-        return asarray([int(l.split(' ')[0]) for l in P.out.split('acet #')[1:]]).reshape(-1, 2)-1
+        print(P.stdout)
+        return asarray([int(l.split(' ')[0]) for l in P.stdout.split('acet #')[1:]]).reshape(-1, 2)-1
 
 
 def tetMesh(surfacefile, quality=2.0, volume=None, outputdir=None):

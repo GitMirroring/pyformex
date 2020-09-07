@@ -34,6 +34,7 @@ from contextlib import contextmanager
 
 import pyformex as pf
 from pyformex import arraytools as at
+from pyformex import process
 from pyformex import utils
 from pyformex import coords
 from pyformex import Path
@@ -292,7 +293,7 @@ def editFile(fn, exist=False):
         fn = Path(fn)
         if exist and not fn.exists():
             return
-        utils.system('%s %s' % (pf.cfg['editor'], fn), wait=False)
+        process.start([pf.cfg['editor'], fn])
     else:
         warning('No known editor was found or configured')
 
@@ -398,6 +399,7 @@ def askFile(cur=None, filter='all', exist=True, multi=False, compr=False,
     _dialog_result = w.result()  # Accepted, rejected or timeout
     if res:
         fn = res.fn
+        print("Original: {fn}")
         if not exist and not multi:
             # Check and force extension for single new file
             filtr = w.selectedNameFilter()
@@ -407,7 +409,7 @@ def askFile(cur=None, filter='all', exist=True, multi=False, compr=False,
             ok = fn.filetype() in okext
             if not ok:
                 print(f"Got filename {fn}")
-                res.fn = fn = fn.with_suffix(okext[0])
+                res.fn = fn = fn.with_suffix('.'+okext[0])
 
         if fn and change:
             if multi:

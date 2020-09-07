@@ -260,7 +260,7 @@ def run():
             elif cmd == 'abaqus':
                 cmd == "abaqus job=%s" % job
             P = utils.command("ccx -i %s" % job)
-            print(P.out)
+            print(P.stdout)
 
             if ack('Create the result database?'):
                 DB = ccxdat.createResultDB(FEM)

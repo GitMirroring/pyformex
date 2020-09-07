@@ -50,7 +50,6 @@ def help(page=None):
         browser = pf.cfg['browser']
     else:
         browser = pf.cfg['viewer']
-    print([browser, page])
     utils.system([browser, page], wait=False)
 
 
@@ -277,15 +276,15 @@ def DevLinksMenuData():
 def install_external(pkgdir, prgname):
     extdir = pf.cfg['pyformexdir'] / 'extra' / pkgdir
     P = utils.system("cd %s; make && gksu make install" % str(extdir), shell=True)
-    if P.sta:
-        info = P.out
+    if P.returncode:
+        info = P.stdout
     else:
         if utils.External.has(prgname, force=True):
             info = "Succesfully installed %s" % pkgdir
         else:
             info ="You should now restart pyFormex!"
     draw.showInfo(info)
-    return P.sta
+    return P.returncode
 
 def install_dxfparser():
     install_external('dxfparser', 'pyformex-dxfparser')

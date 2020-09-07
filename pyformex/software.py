@@ -36,6 +36,7 @@ from collections import OrderedDict
 from importlib import import_module
 
 import pyformex as pf
+from pyformex import process
 
 
 class Software():
@@ -429,11 +430,8 @@ Module('pil', modname='PIL')
 Module('pydicom')
 Module('pyformex')
 Module('pyopengl', modname='OpenGL')
-Module('pyqt4', modname='PyQt4.QtCore', attr='QT_VERSION_STR')
-Module('pyqt4gl', modname='PyQt4.QtOpenGL', attr=('PyQt4.QtCore', 'QT_VERSION_STR'))
 Module('pyqt5', modname='PyQt5.QtCore', attr='PYQT_VERSION_STR')
 Module('pyqt5gl', modname='PyQt5.QtOpenGL', attr=('PyQt5.QtCore', 'PYQT_VERSION_STR'))
-Module('pyside', modname='PySide')
 Module('pyside2', modname='PySide2')
 Module('scipy')
 Module('vtk', modname='pyformex.vtk_light', attr='VTK_VERSION')
@@ -510,20 +508,19 @@ class External(Software):
         As a side effect, the detected version string is stored for later
         reuse. Thus subsequent tests will not try to re-detect.
         """
-        from pyformex import utils
-
         pf.debug(f"Check {self.name}\n{self.command}", pf.DEBUG.DETECT)
-        P = utils.system(self.command)
-        pf.debug(f"Status:\n{P.sta}\nStdout:\n{P.out}\nStderr:\n{P.err}",
+        P = process.run(self.command)
+        pf.debug(f"returncode: {P.returncode}\n"
+                 f"stdout:\n{P.stdout}\nstderr:\n{P.stderr}",
                  pf.DEBUG.DETECT)
         version = ''
         # Some programs write their version to stderr, others to stdout
         # So we have to try both
         m = None
-        if P.out:
-            m = re.match(self.regex, P.out)
-        if m is None and P.err:
-            m = re.match(self.regex, P.err)
+        if P.stdout:
+            m = re.match(self.regex, P.stdout)
+        if m is None and P.stderr:
+            m = re.match(self.regex, P.stderr)
         if m:
             version = str(m.group(1))
 

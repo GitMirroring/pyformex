@@ -99,7 +99,10 @@ def printModules():
 
 
 def printLastCommand():
-    print(utils.lastCommandReport())
+    """Print a nice report of the outcome of the last command"""
+    print('=' * 8 + " LAST COMMAND REPORT " + '=' * 21)
+    print(utils.last_command)
+    print('=' * 50)
 
 
 MenuData = (_('&Actions'), [

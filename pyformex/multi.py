@@ -109,13 +109,15 @@ def dofunc(arg):
 
     Parameters
     ----------
-    arg: tuple (func, *args)
+    arg: tuple
         The first item of the tuple is a callable. The remaining
         items are its arguments.
 
     Returns
     -------
-    The value of the callable when passed the remaining items as arguments.
+    object
+        The value of the callable when passed the remaining items as
+        arguments.
 
     Examples
     --------
@@ -134,15 +136,16 @@ def multitask(tasks, nproc=-1):
 
     Parameters
     ----------
-    tasks: list of (func, *args) tuples
-        Each task consists of a callable first item and one
-        or more extra items that are passed as arguments to the callable.
-    nproc: the number of subprocesses to be started. This may be
-      different from the number of tasks to run: processes finishing a
-      task will pick up a next one. There is no benefit in starting more
-      processes than the number of tasks or the number of processing units
-      available. The default will set ``nproc`` to the minimum of these two
-      values.
+    tasks: list of tuples
+        Each task in the list is a tuple where the first item is a callable
+        and the other items are the arguments to be passed to the callable.
+    nproc: int
+        The number of subprocesses to be started. This may be
+        different from the number of tasks to run: processes finishing a
+        task will pick up a next one. There is no benefit in starting more
+        processes than the number of tasks or the number of processing units
+        available. The default will set ``nproc`` to the minimum of these two
+        values.
 
     Examples
     --------

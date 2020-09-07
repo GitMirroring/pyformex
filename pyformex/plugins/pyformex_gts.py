@@ -174,10 +174,10 @@ def gtsset(self, surf, op, filt='', ext='', curve=False, check=False, verbose=Fa
         print("Performing boolean operation")
         cmd = f"cd {tmpdir} && gtsset {options} {op} {tmp} {tmp1} {filt}"
         P = utils.system(cmd, stdout=open(tmp2, 'w'), shell=True, verbose=verbose)
-        if P.sta or verbose:
-            print(P.out)
-        if P.sta:
-            print(P.err)
+        if P.returncode or verbose:
+            print(P.stdout)
+        if P.returncode:
+            print(P.stderr)
             return None
         if curve:
             res = read_gts_intersectioncurve(tmp2)
@@ -216,9 +216,9 @@ def gtsinside(self, pts, dir=0):
         #print("Performing inside testing")
         cmd = "gtsinside %s %s" % (tmp, tmp1)
         P = utils.command(cmd, stdout=open(tmp2, 'w'))
-        if P.sta:
+        if P.returncode:
             #print("An error occurred during the testing.\nSee file %s for more details." % tmp2)
-            print(P.out)
+            print(P.stdout)
             return None
         #print("Reading results from %s" % tmp2)
         ind = fromfile(tmp2, sep=' ', dtype=Int)

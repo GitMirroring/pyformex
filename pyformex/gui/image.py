@@ -304,11 +304,11 @@ def save_window_rect(filename, format, quality=-1, window='root', crop=None):
     # splitting the command line.
     # TODO: utils should probably be changed to strip quotes after splitting
     P = utils.command(cmd, shell=True)
-    if P.sta:   # He, isn't this standard with utils.command?
-        print(P.sta)
-        print(P.err)
-        print(P.out)
-    return P.sta
+    if P.returncode:   # He, isn't this standard with utils.command?
+        print(P.returncode)
+        print(P.stderr)
+        print(P.stdout)
+    return P.returncode
 
 
 #### USER FUNCTIONS ################
@@ -542,7 +542,7 @@ def createMovie(files, encoder='convert', outfn='output', **kargs):
         pf.debug(cmd, pf.DEBUG.IMAGE)
     P = utils.command(cmd)
     print("Created file %s" % outfile.resolve())
-    return P.sta
+    return P.returncode
 
 
 def saveMovie(filename, format, windowname=None):
@@ -561,7 +561,7 @@ def saveMovie(filename, format, windowname=None):
     cmd = "xvidcap --fps 5 --window %s --file %s" % (windowid, filename)
     pf.debug(cmd, pf.DEBUG.IMAGE)
     P = utils.command(cmd)
-    return P.sta
+    return P.returncode
 
 
 initialize()

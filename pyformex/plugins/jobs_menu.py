@@ -108,10 +108,10 @@ def getRemoteDirs(host, userdir):
     """
     cmd = "ssh %s 'cd %s;ls -F|egrep \".*/\"'" % (host, userdir)
     P = utils.command(cmd, shell=True)
-    if P.sta:
+    if P.returncode:
         dirs = []
     else:
-        dirs = [j.strip('/') for j in P.out.split('\n')]
+        dirs = [j.strip('/') for j in P.stdout.split('\n')]
     return dirs
 
 
@@ -123,9 +123,9 @@ def getRemoteDirs(host, userdir):
 ##     """
 ##     cmd = "ssh %s 'cd %s;ls -F'" % (host,userdir)
 ##     P = utils.command(cmd,shell=True)
-##     if P.sta:
-##         P.out = ''
-##     dirs = P.out.split('\n')
+##     if P.returncode:
+##         P.stdout = ''
+##     dirs = P.stdout.split('\n')
 ##     dirs = [ j.strip('/') for j in dirs ]
 ##     return dirs
 
@@ -138,7 +138,7 @@ def transferFiles(host, userdir, files, targetdir):
     files = ['%s:%s/%s' % (host, userdir.rstrip('/'), f) for f in files]
     cmd = "scp %s %s" % (' '.join(files), targetdir)
     P = utils.command(cmd)
-    return P.sta
+    return P.returncode
 
 
 def rsyncFiles(srcdir, tgtdir, include=['*'], exclude=[], exclude_first=False, rsh='ssh -q', chmod='ug+rwX,o-rwx', opts='-rv'):
@@ -210,18 +210,18 @@ def submitJob(srcdir, tgtdir, include=[], delete_old=True):
     """
     if delete_old:
         P = rsyncFiles(srcdir, tgtdir, include=[], exclude=['*'], exclude_first=True, opts=' -rv --delete --delete-excluded')
-        if P.sta:
+        if P.returncode:
             pf.warning("Could not delete old files from request folder!")
 
     if include:
         P = rsyncFiles(srcdir, tgtdir, include=include, exclude=['*'])
     else:
         P = rsyncFiles(srcdir, tgtdir, exclude=['*.request'], include=include, exclude_first=True)
-    if P.sta:
-        print(P.out)
+    if P.returncode:
+        print(P.stdout)
     else:
         P = rsyncFiles(srcdir, tgtdir, include=['*.request'], exclude=['*'])
-    if P.sta:
+    if P.returncode:
         pf.warning("Some error occurred during file transfer!")
 
 
@@ -248,8 +248,8 @@ def remoteCommand(host=None, command=None):
 
     if host and command:
         P = utils.command(['ssh', host, command])
-        print(P.out)
-        return P.sta
+        print(P.stdout)
+        return P.returncode
 
 
 def runLocalProcessor(filename='', processor='abaqus'):
@@ -272,7 +272,7 @@ def runLocalProcessor(filename='', processor='abaqus'):
         cmd = cmd.replace('$C', cpus)
         cmd = "cd %s;%s" % (dirname, cmd)
         P = utils.command(cmd, shell=True)
-        print(P.out)
+        print(P.stdout)
 
 
 def runLocalAbaqus(filename=''):
@@ -331,7 +331,7 @@ def killClusterJob(jobname=None):
         print(host)
         print(cmd)
         P = utils.command(['ssh', host, "%s" % cmd])
-        print(P.out)
+        print(P.stdout)
 
 
 the_host = None

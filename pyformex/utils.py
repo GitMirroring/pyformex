@@ -49,7 +49,7 @@ from collections import OrderedDict
 
 import pyformex as pf
 from pyformex import Path
-from pyformex.process import Process
+from pyformex import process
 
 # These are here to re-export them as utils functions
 from pyformex.software import Module, External    # noqa: F401
@@ -264,151 +264,113 @@ def deprecated_future():
 ## Running external commands ##
 ###############################
 
-# Here are some pyFormex specific additions on top of the Process class
-
-# The process of the last run command
+# Store the outcome of the last command
 last_command = None
 
+def system(args, *, wait=True, verbose=False, **kargs):
+    """Execute a command through the operating system.
 
-def system(cmd, timeout=None, wait=True, verbose=False, raise_error=False,
-           **kargs):
-    """Execute an external command.
+    This is a wrapper around the process.run and process.start functions,
+    aimed particularly at the pyFormex GUI user:
 
-    This and the more user oriented :func:`command` are the
-    prefered ways to execute external commands from inside pyFormex.
+    - there is a common interface for both functions,
+    - the `verbose` option provides effortless extra feedback,
+    - the outcome of the last command is saved for later consultation.
 
     Parameters
     ----------
-    cmd: str
-        The command to be executed
-    timeout: float, optional
-        If specified and > 0.0, the command will time out and be terminated
-        or killed after the specified number of seconds.
+    args: string or sequence of program arguments.
+        The command to be executed. It is passed together with `**kargs`
+        to process.run or process.start.
     wait: bool
-        If True (default), the caller waits for the process to terminate.
-        Setting this value to False will allow the caller to continue
-        immediately, but it will not be able to retrieve the standard output
-        and standard error of the process.
+        If True (default) the command is executed by process.run, waiting
+        for the outcome. If False, the command is executed by process.start,
+        returning immediately and not waiting for the result
     verbose: bool
-        If True, some extra informative messages are printed:
-
-        - the command that will be run,
-        - an occurring timeout condition,
-        - in case of a nonzero exit, the full stdout, exit status and stderr.
-
-    raise_error: bool.
-        If True, and verbose is True, and the command fails to execute or
-        returns with a nonzero return code other than one cause by a timeout,
-        an error is raised.
-    kargs: optional keyword parameters
-        Additional parameters that are passed to the Popen constructor.
-        See the Python documentation for full info.
-        Some often used parameters are below.
-    shell: bool
-        The default (False) is to run the command as a subprocess. This
-        has limitations however, as it will only accept parameters that
-        are processed by that command. Typically, you can not use
-        composite commands, I/O redirection, glob expansions.
-
-        With ``shell=True``, the command is run in a new shell.
-        The ``cmd`` should then be specified exactly as it would be
-        entered in a shell, and can contain anything the shell will accept.
-    stdout: open file object
-        If specified, the standard output of the command will
-        be written to that file.
-    stdin: open file object
-        If specified, the standard input of the command will
-        be read from that file.
+        If True, the command and (in case of failure, timeout or error exit)
+        a report of its outcome, are written to stdout.
+    **kargs: keyword arguments
+        Any keyword arguments accepted by :func:`process.run` (if `wait`
+        is True) or :func:`process.start` (if `wait` is False).
+        See the Python documentation for :func:`subprocess.run` for full info.
 
     Returns
     -------
-    :class:`Process` object.
-        The Process used to run the command. This gives access to all
-        its info, like the exit code, stdout and stderr, and whether the command
-        timed out or not. See :class:`Process` for more info.
+    :class:`DoneProcess` or subprocess.Popen
+        If `wait` is True, returns a :class:`DoneProcess` with the ourcome of
+        the command.
+        If `wait` is False, returns a subprocess.Popen which can be used to
+        communicate with the started subprocess.
 
-    Notes
-    -----
-    The returned Process is also saved as the global variable
-    :attr:`last_command` to allow checking the outcome of the command
-    from other places but the caller.
+    See Also
+    --------
+    process.run: run a command and wait for its outcome
+    process.start: start a subprocess but do not wait for its outcome
+    command: call :func:`system` with some other defaults
+
+    Examples
+    --------
+    >>> P = system("pwd")
+    >>> P.stdout.strip('\\n') == os.getcwd()
+    True
+
+    >>> P = system('true')
+    >>> P
+    DoneProcess(args=['true'], returncode=0, stdout='', stderr='')
+    >>> P = system('false', capture_output=False)
+    >>> P
+    DoneProcess(args=['false'], returncode=1)
+    >>> P = system('False', verbose=True)
+    Running command: False
+    DoneProcess report
+    args: ['False']
+    Command failed to run!
+    returncode: 127
+    <BLANKLINE>
+
+    >>> P = system("sleep 5", timeout=1, verbose=True)
+    Running command: sleep 5
+    DoneProcess report
+    args: ['sleep', '5']
+    returncode: -1
+    timedout: True
+    <BLANKLINE>
+
     """
     global last_command
-    if verbose:
-        print(f"Running command: {cmd}")
-    last_command = P = Process(cmd, timeout, wait, **kargs)
-    if verbose:
-        if P.timedout:
-            print(f"Command terminated due to timeout ({timeout}s)")
 
-        elif P.failed:
-            print("The subprocess failed to start, probably because the "
-                  "executable does not exist or is not in your current PATH.")
-            if raise_error:
-                raise RuntimeError(f"Error while executing command:\n  {cmd}")
+    # TODO: REMOVE
+    if 'raise_error' in kargs:
+        # Warn about deprecated param
+        warn('system_command', uplevel=1)
+        if 'raise_error' in kargs:
+            v = kargs.pop('raise_error')
+            if 'check' not in kargs:
+                kargs['check'] = v
 
-        elif P.sta != 0:
-            print(P.out)
-            print(f"Command exited with an error (exitcode {P.sta})")
-            print(P.err)
-            if raise_error:
-                raise RuntimeError(f"Error while executing command:\n  {cmd}")
+    if verbose:
+        print(f"Running command: {args}")
+
+    if wait:
+        # run command and wait for result
+        last_command = P = process.run(args, **kargs)
+        if verbose and (P.failed or P.timedout or P.returncode != 0):
+            print(P)
+
+    else:
+        # just start the subprocess
+        P = process.start(args, **kargs)
+
     return P
 
 
-def command(cmd, verbose=True, raise_error=True, **kargs):
+def command(cmd, verbose=True, check=True, **kargs):
     """Run an external command in a user friendly way.
 
     This is equivalent with the :func:`system` function but has
-    verbose=True and raise_error=True options on by default.
+    verbose=True and check=True options on by default.
     """
-    pf.debug(f"Command: {cmd}", pf.DEBUG.INFO)
-    return system(cmd, verbose=verbose, raise_error=raise_error, **kargs)
-
-
-def lastCommandReport():
-    """Produce a report about the last run external command.
-
-    Returns
-    -------
-    str
-        An extensive report about the last run command, including
-        output and error messages.
-
-    Notes
-    -----
-    This is mostly useful in interactive work, to find out
-    why a command failed.
-    """
-    P = last_command
-    if P is None:
-        return 'No external command has been run yet'
-    s = "=" * 8 + " LAST COMMAND REPORT "
-    s += "=" * (50-len(s)) + "\n"
-    s += f"     cmd: {P.cmd}\n"
-    shell = P.kargs.get('shell', False)
-    if shell:
-        s += f"   shell: {shell}\n"
-    s += f"  status: {P.sta}\n"
-    for p in ['stdin', 'stdout', 'stderr']:
-        a = P.kargs.get(p, None)
-        name = a.name if isFile(a) else ''
-        txt = None
-        if p[3:] in ['out', 'err']:
-            txt = getattr(P, p[3:])
-            if txt is None and isFile(a):
-                try:
-                    txt = open(a.name, 'r').read(2000)
-                except Exception:
-                    pass
-        if name or txt:
-            s += f"{p:8}: {name}\n"
-            if txt:
-                s += txt
-    if P.timeout:
-        s += f" timeout: P.timeout ({P.timedout})\n"
-    s += "=" * 50 + "\n"
-    return s
+    return system(cmd, verbose=verbose, check=check, **kargs)
 
 
 def killProcesses(pids, signal=15):
@@ -941,8 +903,8 @@ def grepSource(pattern, options='', relative=True):
     files = sourceFiles(relative=relative, extended=extended, symlinks=False)
     cmd = f"grep {options} '{pattern}' {' '.join(files)}"
     P = system(cmd, verbose=True)
-    if not P.sta:
-        return P.out
+    if not P.returncode:
+        return P.stdout
 
 
 def moduleList(package='all'):
@@ -1711,8 +1673,8 @@ def timeEval(s, glob=None):
 def countLines(fn):
     """Return the number of lines in a text file."""
     P = system(["wc", fn])
-    if P.sta == 0:
-        return int(P.out.split()[0])
+    if P.returncode == 0:
+        return int(P.stdout.split()[0])
     else:
         return 0
 
@@ -2301,12 +2263,12 @@ def listFonts(mono=False):
     """
     cmd = "fc-list : file | sed 's|.*file=||;s|:||'"
     P = system(cmd, shell=True)
-    if P.sta:
+    if P.returncode:
         warning("fc-list could not find your font files.\n"
                 "Maybe you do not have fontconfig installed?")
         fonts = []
     else:
-        fonts = sorted([Path(f.strip()) for f in P.out.split('\n')])
+        fonts = sorted([Path(f.strip()) for f in P.stdout.split('\n')])
         if len(fonts[0]) <= 1:
             fonts = fonts[1:]
     if mono:
@@ -2400,7 +2362,7 @@ def memory_report(keys=None):
     gc.collect()
     P = system('cat /proc/meminfo')
     res = {}
-    for line in str(P.out).split('\n'):
+    for line in str(P.stdout).split('\n'):
         try:
             k, v = line.split(':')
             k = k.strip()
@@ -2521,7 +2483,7 @@ is_pyFormex = is_script
 @deprecated_by('utils.runCommand', 'utils.command')
 def runCommand(cmd, timeout=None, shell=True, **kargs):
     P = command(cmd, timeout=timeout, shell=shell, **kargs)
-    return P.sta, P.out.rstrip('\n')
+    return P.returncode, P.stdout.rstrip('\n')
 
 @deprecated_by('utils.removeTree', 'Path.removeTree')
 def removeTree(path, top=True):

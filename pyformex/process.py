@@ -21,204 +21,356 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-"""A class for executing external commands.
+"""Executing external commands.
 
-This is a wrapper around the standard Python :class:`subprocess.Popen` class
+This module provides some functions for executing external commands in
+a subprocess. They are based on the standard Python :mod:`subprocess`
+module, but provide some practical enhancements.
+
+Contents:
+
+- :class:`DoneProcess` is a class to hold information about a terminated
+  process.
+- :func:`run` runs a command in a subprocess and waits for it to finish.
+  Returns a :class:`DoneProcess` about the outcome.
+- :func:`start` starts a subprocess and does not wait for it.
+  Returns a subprocess.Popen instance that can be used to communicate
+  with the process.
+
+This module can be used independently from pyFormex.
 """
 
-import time
 import subprocess
-import threading
 import shlex
 import os
 
 
-class Process(subprocess.Popen):
-    """A subprocess for running an external command.
+class DoneProcess(subprocess.CompletedProcess):
+    """A class to return the outcome of a subprocess.
 
-    This is a subclass of Python's :class:`subprocess.Popen` class, providing
-    some extra functionality:
+    This is a subclass of :class:`subprocess.CompletedProcess` with some
+    extra attributes.
 
-    - It stores the specified command
+    Attributes
+    ----------
+    args: str or sequence of arguments
+        The args that were used to create the subprocess.
+    returncode: int
+        The exit code of the subprocess. Typical a 0 means it ran
+        succesfully. If the subprocess fails to start, the value
+        is 127. Other non-zero values can be returned by the child
+        process to flag some error condition.
+    stdout: str or bytes or None
+        The standard output captured from the child process.
+    stderr: str or bytes or None
+        The error output captured from the child process.
+    failed: bool
+        True if the child process failed to start, e.g. due to a
+        non-existing or non-loadable executable. The returncode
+        will be 127 in this case.
+    timedout: bool
+        True if the child process exited due to a timeout condition.
 
-    - If a string is passed as command and shell is False, the string is
+    """
+    def __init__(self, args, returncode, failed=False, timedout=False,
+                 **kargs):
+        super().__init__(args, returncode, **kargs)
+        self.failed = failed
+        self.timedout = timedout
+
+    def __repr__(self):
+        """Textual representation of the DoneProcess
+
+        This only shows the non-default values.
+        """
+        s = super().__repr__()
+        i = s.rfind(')')
+        s = [ s[:i], s[i:] ]
+        if self.failed:
+            s.insert(-1, f", failed={self.failed!r}")
+        if self.timedout:
+            s.insert(-1, f", timedout={self.timedout!r}")
+        return ''.join(s)
+
+
+    def __str__(self):
+        """User-friendly full tectual representation
+
+        Returns
+        -------
+        str
+            An extensive report about the last run command, including
+            output and error messages.
+
+        Notes
+        -----
+        This is mostly useful in interactive work, to find out
+        why a command failed.
+        """
+        s = f"DoneProcess report\nargs: {self.args}\n"
+        if self.failed:
+            s += f"Command failed to run!\n"
+        s += f"returncode: {self.returncode}\n"
+        for atr in ['stdout', 'stderr']:
+            val = getattr(self, atr)
+            if val is not None:
+                s += f"{atr}:\n{val}"
+                if s[-1] != '\n':
+                    s += '\n'
+        if self.timedout:
+            s += f"timedout: {self.timedout}\n"
+        return s
+
+
+    # TODO: REMOVE THESE. THEY ARE FOR COMPATIBILITY ONLY
+    def warning(self):
+        from pyformex import utils
+        utils.warn('system_command', uplevel=2)
+
+    @property
+    def out(self):
+        self.warning()
+        return self.stdout
+
+    @property
+    def err(self):
+        self.warning()
+        return self.stderr
+
+    @property
+    def sta(self):
+        self.warning()
+        return self.returncode
+
+    # TODO: REMOVE until here
+
+
+def run(args, *, capture_output=True, encoding='utf-8', **kargs):
+    """Execute a command through the operating system.
+
+    Run an external command and wait for its termination.
+    This uses Python3's :func:`subprocess.run` with the following
+    enhancements:
+
+    - If a string is passed as `args` and `shell` is False, the string is
       automatically tokenized into an args list.
 
-    - stdout and stderr default to subprocess.PIPE instead of None.
+    - The output of the command is captured by default.
+
+    - The `encoding` is set to 'utf-8' by default, so that stdout
+      and stderr return as strings.
 
     - stdin, stdout and stderr can be file names. They will be replaced
       with the opened files (in mode 'r' for stdin, 'w' for the others).
 
-    - After the command has terminated, the Process instance has three
-      attributes sta, out and err, providing the return code, standard
-      output and standard error of the command.
+    - If `shell` is True and no executable is specified, it defaults
+      to the value of the 'SHELL' environment variable, or '/bin/sh/' if
+      that doesn't exist.
 
-    - If 'shell=True' is specified, and no executable is specified, it sets
-      executable to the value of the environment variable 'SHELL'.
+    - All exceptions are captured by default and can be detected from
+      the return value.
 
-    Parameters:
+    Only the new and changed parameters are described here. Except for
+    the first (`args`), all parameters should be specified by keyword.
 
-    - `cmd`: string or args list. If a string, it is the command as it should
-      entered in a shell. If an args list, args[0] is the executable to run
-      and the remainder are the arguments to be passed.
-    - `timeout`: float. If > 0.0, the subprocess will be terminated
-      or killed after this number of seconds have passed.
-    - `wait`: bool. If True (default), the caller waits for the Process
-      to terminate. Setting this value to False will allow the caller to
-      continue, but it will not be able to retrieve the standard output
-      and standard error of the process.
+    Parameters
+    ----------
+    args: string or sequence of program arguments.
+        If a string is provided and `shell` is False (default), the string is
+        split into a sequence of program arguments using :func:`shlex.split`.
+    capture_output: bool
+        If True (default), both stdout and stderr are captured and available
+        from the returned :class:`DoneProcess`. Specifying any of `stdout` or
+        `stderr` values will however override the capture_output setting.
+    encoding: string or None
+        The captured stdout and stderr are returned as strings by default.
+        Specifying None will return them as bytes.
+    shell: bool
+        Default is False. If True, the command will be run in a new shell.
+        This uses more resources and may pose a security risk.
+        Unless you need some shell functionality (parameter expansion,
+        compound commands, pipes), the advised way to
+        execute a command is to use the default False.
+    executable: string
+        The full path name of the program to be executed.
+        This can be used to specify the real executable if the
+        program specified in `args` is not in your PATH, or,
+        when `shell` is True, if you want to use shell other than
+        the default: the value of the 'SHELL' environment variable,
+        or '/bin/sh/'.
+    timeout: int
+        If provided, this is the maximum number of seconds the process is
+        allowed to run. If a timeout condition occurs, the
+        subprocess.TimeoutExpired exception is caught and an attribute
+        timedout=True is set in the return value.
+    check: bool
+        Defauls is False. If True, an exception will be raised when
+        the command did not terminate with a 0 returncode or another
+        error condition occurred.
+    **kargs: keyword arguments
+        Any keyword arguments accepted by :func:`subprocess.run` (and
+        thus also :class:`subprocess.Popen`) can be specified.
+        See the Python documentation for :func:`subprocess.run` for full info.
 
-    Any other parameters are passed to the :class:`subprocess.Popen`
-    initialization. See the Python documentation for details.
-    Some interesting ones:
+    Returns
+    -------
+    :class:`DoneProcess`
+        An object collecting all relevant info about the
+        finished subprocess. See :class:`DoneProcess`.
 
-    - `shell`: bool. Default False. If True, the command will be run in a
-      new shell. This may cause problems with killing the command and also
-      poses a security risk.
-    - `executable`: string. The full path name of the program to be executed.
-      This can be used to specify the real executable if the program specified
-      in `cmd` is not in your PATH, or, with `shell == True`, if you want
-      to use another shell than the default. Note that Process uses a default
-      shell equal to the SHELL variable, while Python uses `/bin/sh` by default.
-    - `stdout`, `stderr`: Standard output and error output. See Python docs
-      for subprocess.Popen. Here, they default to PIPE, allowing the caller
-      to grab the output of the command. Set them to an open file object to
-      redirect output to that file.
-
+    See Also
+    --------
+    start: start a subprocess but do not wait for its outcome
 
     Examples
     --------
-    >>> P = Process("pwd",0,True)
-    >>> P.out.strip('\\n') == os.getcwd()
+    >>> P = run("pwd")
+    >>> P.stdout.strip('\\n') == os.getcwd()
     True
-    >>> P = Process("echo 'This is stderr' > /dev/stderr",0,True,shell=True)
-    >>> P.err
+
+    >>> P = run("echo 'This is stderr' > /dev/stderr", shell=True)
+    >>> P.stderr
     'This is stderr\\n'
+
+    >>> P = run('false')
+    >>> P
+    DoneProcess(args=['false'], returncode=1, stdout='', stderr='')
+
+    >>> P = run('false', capture_output=False)
+    >>> P
+    DoneProcess(args=['false'], returncode=1)
+    >>> P.stdout is None
+    True
+
+    >>> P = run('False')
+    >>> P
+    DoneProcess(args=['False'], returncode=127, failed=True)
+
+    >>> P = run("sleep 5", timeout=1)
+    >>> P
+    DoneProcess(args=['sleep', '5'], returncode=-1, timedout=True)
+    >>> print(P)
+    DoneProcess report
+    args: ['sleep', '5']
+    returncode: -1
+    timedout: True
+    <BLANKLINE>
+
     """
+    shell = bool(kargs.get('shell', False))
+    if isinstance(args, str) and shell is False:
+        # Tokenize the command line
+        args = shlex.split(args)
+    if shell and 'executable' not in kargs:
+        kargs['executable'] = os.environ.get('SHELL', '/bin/sh')
+    if not 'stdout' in kargs and not 'stderr' in kargs:
+        kargs['capture_output'] = capture_output
+    if encoding:
+        kargs['encoding'] = encoding
+    check = kargs.get('check', False)
+    # TODO: NEED TO CAPTURE open ERRORS ?
+    for f in ['stdin', 'stdout', 'stderr']:
+        if f in kargs and isinstance(kargs[f], str):
+            if f[-1] == 'n':
+                mode = 'r'
+            else:
+                mode = 'w'
+            kargs[f] = open(kargs[f], mode)
 
-    gracetime = 2
+    try:
+        P = subprocess.run(args, **kargs)
+        P = DoneProcess(**P.__dict__)
+    except OSError:
+        if check:
+            raise
+        P = DoneProcess(args, 127, failed=True)
+    except subprocess.TimeoutExpired:
+        if check:
+            raise
+        P = DoneProcess(args, -1, timedout=True)
 
-    def __init__(self, cmd, timeout, wait, **kargs):
-
-        self.cmd = cmd
-
-        shell = bool(kargs.get('shell', False))
-        if isinstance(cmd, str) and shell is False:
-            # Tokenize the command line
-            cmd = shlex.split(cmd)
-
-        if shell and 'executable' not in kargs:
-            kargs['executable'] = os.environ['SHELL']
-
-        for f in ['stdin', 'stdout', 'stderr']:
-            if f not in kargs or kargs[f] is None:
-                kargs[f] = subprocess.PIPE
-            elif f in kargs and isinstance(kargs[f], str):
-                if f.endswith('in'):
-                    mode = 'r'
-                else:
-                    mode = 'w'
-                kargs[f] = open(kargs[f], mode)
-        self.kargs = kargs
-
-        try:
-            self.failed = False
-            subprocess.Popen.__init__(self, cmd, **kargs)
-        except Exception:
-            self.failed = True
-            # Set a return code to mark the process finished
-            self.returncode = 127
-            # This is also the bash shell exit code on nonexistent executable
-
-        self.out = self.err = None
-        self.timeout = self.timedout = False
-
-        # Finally, run the process
-        self._run(timeout, wait)
+    return P
 
 
-    @property
-    def sta(self):
-        return self.returncode
+def start(args, *, verbose=False, **kargs):
+    """Start a subprocess for running an external command.
+
+    This creates a subprocess using Python3's :class:`subprocess.Popen`
+    running the command specified by `args`. This function has some
+    practical enhancements over subprocess.Popen:
+
+    - If the command is passed as a string and shell is False, the string is
+      automatically tokenized into an args list.
+
+    - The `verbose` option will print feedback.
+
+    - If `shell` = True is specified, and no `executable` is provided,
+      the shell will default to the value in the user's SHELL environment
+      variable, or '/bin/sh' it that isn't set
+
+    Note
+    ----
+    This function will immediately return after creating the subprocess
+    and thus not wait for the command to terminate, nor return its
+    outcome. The user if fully responsible for handling the communication
+    with the process, its termination, and the capture of its outcome.
+    If you just want to wait for the command to finish, and capture
+    its output, use :func:`system` instead.
+
+    Parameters
+    ----------
+    args: string or sequence of program arguments.
+        If a string is provided, it is the command as it should be entered
+        in a shell. If it is an args list, args[0] is the executable to run
+        and the remainder of args are the arguments to be passed to it.
+
+        If a string is provided and `shell` is False (default), the string is
+        split into a sequence of program arguments using :func:`shlex.split`.
+    verbose: bool
+        If True, the command is written to stdout.
+    shell: bool.
+        If True, the command will be run in a new shell.
+        This uses more resources, may cause problems with killing
+        the command and may pose a security risk.
+        Unless you need some shell functionality (parameter expansion,
+        compound commands, pipes), the advised way to
+        execute a command is to use the default False.
+    executable: string.
+        The full path name of the program to be executed.
+        This can be used to specify the real executable if the
+        program specified in `args` is not in your PATH, or,
+        when `shell` is True, if you want to use shell other than
+        the default: the value of the 'SHELL' environment variable,
+        or '/bin/sh/'.
+    **kargs: keyword arguments
+        Any other keyword arguments accepted by :class:`subprocess.Popen`.
+        See the Python documentation for :class:`subprocess.Popen` for full info.
+
+    See Also
+    --------
+    run: start a subprocess and wait for its outcome
+
+    Examples
+    --------
+    >>> P = start("sleep 10")
+    >>> P.poll() is None
+    True
+    """
+    shell = bool(kargs.get('shell', False))
+    if isinstance(args, str) and shell is False:
+        # Tokenize the command line
+        args = shlex.split(args)
+    if shell and 'executable' not in kargs:
+        kargs['executable'] = os.environ['SHELL']
+
+    return subprocess.Popen(args, **kargs)
 
 
-    def _run(self, timeout=None, wait=True):
-        """Run a Process, optionally with timeout.
-
-        Parameters:
-
-        - `timeout`: float. If > 0.0, the subprocess will be terminated
-          or killed after this number of seconds have passed.
-
-        On return, the following attributes of the Process are set:
-
-        - `sta`: alias for the Popen.returncode (0 for normal exit, -15
-          for terminated, -9 for killed, 127 if command can not be run).
-        - `out`,`err`: the stdout and stderr as returned by the
-          Popen.communicate method.
-        - `timedout`: True if a timeout was specified and the process timed
-          out, otherwise False.
-        """
-        # Catch errors from popen: Command can not be run
-        if self.failed:
-            return
-
-        self.timeout = timeout
-        self.timedout = False
-        if timeout and float(timeout) > 0.0:
-            # Start a timer to terminate the subprocess
-            t = threading.Timer(timeout, Process.terminate_on_timeout, [self])
-            t.start()
-        else:
-            t = None
-
-        if wait:
-            # Wait for the process to finish and retrieve its stdout/stdin
-            out, err = self.communicate()
-            # Ensure we always get strings
-            if isinstance(out, bytes):
-                out = out.decode(encoding='UTF-8')
-            if isinstance(err, bytes):
-                err = err.decode(encoding='UTF-8')
-            self.out, self.err = out, err
-
-        if t:
-            # Cancel the timer if one was started
-            t.cancel()
-
-
-    def terminate_on_timeout(self):
-        """Terminate or kill a Process, and set the timeout flag
-
-        This method is primarily intended to be called by the timeout
-        mechanism. It sets the timedout attribute of the Process to True,
-        and then calls its terminate_or_kill method.
-        """
-        self.timedout = True
-        self.terminate_or_kill()
-
-
-    def terminate_or_kill(self):
-        """Terminate or kill a Process
-
-        This is like Popen.terminate, but adds a check to see if the
-        process really terminated, and if not kills it.
-
-        Sets the returncode of the process to -15(terminate) or -9(kill).
-
-        This does not do anything if the process was already stopped.
-        """
-        if self.poll() is None:
-            # Process is still running: terminate it
-            self.terminate()
-            # Wait a bit before checking
-            time.sleep(0.1)
-            if self.poll() is None:
-                # Give the process some more time to terminate
-                time.sleep(Process.gracetime)
-                if self.poll() is None:
-                    # Kill the unwilling process
-                    self.kill()
-
+if __name__ == "__main__":
+    print("This is process.py")
+    P = run("pwd", verbose=True, shell=True)
+    print(P)
+    P = run("ls -l", stdout="filelist.txt")
+    print(P)
 
 ### End

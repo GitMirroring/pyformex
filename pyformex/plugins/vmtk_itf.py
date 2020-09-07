@@ -148,8 +148,8 @@ def centerline(self, seedselector='pickpoint', sourcepoints=[],
 
     for c in cmds:
         P = utils.command(c)
-        if P.sta:
-            print("An error occurred during the centerline computing\n %s"%P.out)
+        if P.returncode:
+            print("An error occurred during the centerline computing\n %s"%P.stdout)
             return None
 
     datatmp = readVTKObject(tmp2, samePlex=0)
@@ -184,9 +184,9 @@ def distance2centerlines(S):
 
     P = utils.command(cmd)
 
-    if P.sta:
+    if P.returncode:
         print("An error occurred during the distance calculation.")
-        print(P.out)
+        print(P.stdout)
         return None
     from pyformex.plugins.vtk_itf import readVTKObject
     [coords, cells, polys, lines, verts], fielddata, celldata, pointdata = readVTKObject(tmp1)
@@ -311,9 +311,9 @@ def remesh(self, elementsizemode='edgelength', edgelength=None, area=None,
     print("Remeshing with command\n %s" % cmd)
     P = utils.command(cmd)
     os.remove(tmp)
-    if P.sta:
+    if P.returncode:
         print("An error occurred during the remeshing.")
-        print(P.out)
+        print(P.stdout)
         return None
     [coords, cells, polys, lines, verts], fielddata, celldata, pointdata = readVTKObject(tmp1)
     S = TriSurface(coords, polys)
@@ -346,9 +346,9 @@ def vmtkDistanceOfSurface(self, S, tryfixsign=True):
     P = utils.command(cmd)
     os.remove(tmp)
     os.remove(tmp1)
-    if P.sta:
+    if P.returncode:
         print("An error occurred during the distance calculation.")
-        print(P.out)
+        print(P.stdout)
         return None
     from pyformex.plugins.vtk_itf import readVTKObject
     [coords, cells, polys, lines, verts], fielddata, celldata, pointdata = readVTKObject(tmp2)

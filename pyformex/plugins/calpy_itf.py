@@ -52,8 +52,8 @@ def detect(trypaths=None):
     calpy = calpy.split('-')[0]  # trim the version trailer
     if utils.External.check('calpy', '0.3.4-rev3') >= 0:
         P = utils.command('calpy3 --whereami')
-        if not P.sta:
-            path = P.out.splitlines()[0]
+        if not P.returncode:
+            path = P.stdout.splitlines()[0]
             pf.debug("I found calpy in %s" % path)
     if not path:
         if trypaths is None:

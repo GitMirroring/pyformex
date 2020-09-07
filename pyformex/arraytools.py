@@ -3512,7 +3512,7 @@ def inverseIndex(a, sort=True):
 
     Parameters
     ----------
-    a: :term:`varray-like`.
+    a: :term:`varray_like`.
         The input index table. This can be anything that is acceptable as
         data for the Varray constructor.
     sort: bool.

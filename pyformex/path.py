@@ -499,8 +499,9 @@ class Path(str):
         Parameters
         ----------
         suffix: str
-            Suffix to replace the last component's suffix. The replacement
-            string does not need to start with a dot. See Examples.
+            Suffix to replace the last component's :meth:`suffix`.
+            The replacement string will normally start with a dot.
+            If it doesn't, not dot is added. See Examples.
 
         Returns
         -------
@@ -512,8 +513,8 @@ class Path(str):
         --------
         >>> Path('data/testrun.inp').with_suffix('.cfg')
         Path('data/testrun.cfg')
-        >>> Path('data/testrun.inp').with_suffix('_bis.inp')
-        Path('data/testrun_bis.inp')
+        >>> Path('data/testrun.inp').with_suffix('_1.inp')
+        Path('data/testrun_1.inp')
         """
         return Path(os.path.splitext(self)[0] + suffix)
 
