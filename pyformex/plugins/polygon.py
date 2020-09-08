@@ -160,7 +160,7 @@ class Polygon(Geometry):
         """
         #print("AREA(self) %s" % self.area())
         # creating elems array at once (more efficient than appending)
-        from pyformex.gui.draw import draw, pause, undraw
+        #from pyformex.gui.draw import draw, pause, undraw, drawNumbers
         from pyformex.geomtools import insideTriangle
         x = self.coords
         n = x.shape[0]
@@ -170,6 +170,8 @@ class Polygon(Geometry):
         c = self.internalAngles()
         # loop in order of smallest angles
         itri = 0
+        #draw(x)
+        #drawNumbers(x)
         while n > 3:
             #print("ANGLES",c)
             # try minimal angle
@@ -197,7 +199,7 @@ class Polygon(Geometry):
                 cnew = cn[1:3]
                 reme = roll(e, -j)[2:-1]
                 T = x[newtri].reshape(1, 3, 3)
-                P = x[reme].reshape(-1, 1, 3)
+                P = x[reme].reshape(1, -1, 3)
                 check = insideTriangle(T, P)
                 if not check.any():
                     # Triangle is ok
@@ -236,7 +238,6 @@ class Polygon(Geometry):
 
 
 if __name__ == '__draw__':
-
 
     def randomPL(n=5, r=0.7, noise=0.0):
         x = randomNoise((n), r*3., 3.)
