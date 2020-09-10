@@ -374,10 +374,27 @@ class ElementType(object):
     # - getAlignedCoords(): return coords between 0 ad 1 and aligned on 0 in all
     #   directions
 
+
+    def __new__(clas, *args, **kargs):
+        """Create a new ElementType instance"""
+        # This is here to make sure that all 'ElementType' instances have a
+        # _name, even when they are created by unpickling (which does
+        # not call __init__). This helps in solving some problems with
+        # reading back old pickles, which stored the full ElementType
+        # with all its data. Newer versions now only store the
+        # name of the ElementType.
+        # TODO: We should probably convert the ElementType instances
+        # to singleton classes. That would have avoided these problems,
+        # as classes are always pickled by name.
+        instance = super().__new__(clas)
+        instance._name = "no_name"
+        return instance
+
+
     def __init__(self, name, doc, ndim, vertices, edges=None, faces=None,
                  **kargs):
         name = name.capitalize()
-        if name in ElementType.register:
+        if name.lower() in ElementType.register:
             raise ValueError("Element type %s already exists" % name)
 
         self._name = name
@@ -770,6 +787,23 @@ class Elems(Connectivity):
         res = np.ndarray.__repr__(self)
         res = re.sub("[)]$", f", eltype={self.eltype._name})", res)
         return res
+
+
+    def __setstate__(self, state):
+        """Allow an Elems to be properly unpickled"""
+        # An Elems is pickled like a Connectivity, with the
+        # ElementType's name as eltype.
+        # After unpickling, the eltype should be converted
+        # to an ElementType.
+        Connectivity.__setstate__(self, state)
+        if isinstance(self.eltype, str):
+            self.eltype = ElementType.get(self.eltype)
+        else:
+            # This is a FIX for old pickles that stored full ElementType data
+            name = self.eltype.__dict__.get('_name', None)
+            if name == 'no_name':
+                name = None
+            self.eltype = ElementType.get(name, self.shape[1])
 
 
     def levelSelector(self, level):

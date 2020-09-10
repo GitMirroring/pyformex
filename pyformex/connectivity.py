@@ -198,7 +198,7 @@ class Connectivity(np.ndarray):
         # Get the pickled ndarray state (as a list, so we can change it)
         object_state = list(np.ndarray.__reduce__(self))
         # Define our own state with the extra attributes we added
-        subclass_state = (self.eltype, None)
+        subclass_state = (str(self.eltype), None)
         # Store both in place of the original ndarray state
         object_state[2] = (object_state[2], subclass_state)
         return tuple(object_state)
