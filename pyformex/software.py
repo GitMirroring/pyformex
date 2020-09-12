@@ -548,8 +548,8 @@ External('vmtk', "bash -c 'type -p vmtk'", r'(\S+)')
 
 
 def Libraries():
-    from pyformex.lib import accelerated
-    return [m.__name__ for m in accelerated]
+    from pyformex import lib
+    return [m.__name__ for m in lib.accelerated]
 
 
 def Shaders():

@@ -23,7 +23,16 @@
 ##
 
 #
-# Makefile for creating pyFormex releases
+# GNUmakefile
+#
+# This is a makefile for creating pyFormex releases
+# This is the makefile for maintenance tasks of pyFormex.
+# There is another makefile (called Makefile) which is used to
+# build pyFormex for packaging.
+# With GNU make, GNUmakefile takes precedence on Makefile, thus
+# make without specifying the makefile will use this one.
+# The releases do not contain this file, thus the Makefile for
+# building will be used.
 #
 
 include RELEASE
@@ -119,6 +128,7 @@ STATICDIRS= pyformex/data/README pyformex/icons/README \
 	sphinx/images/README sphinx/static/scripts/README \
 	website/README website/images/README
 
+PYTHON= python3
 STAMP= stamp
 VERSIONSTRING= __version__ = ".*"
 NEWVERSIONSTRING= __version__ = "${RELEASE}"
@@ -151,15 +161,9 @@ clean:
 distclean: clean
 	find . \( -name '*.so' -or -name '*.pyc' \)
 
-# Create the C library
-lib:
-	python setup.py build_ext
-	find build -name '*.so' -exec mv {} pyformex/lib \;
-	rm -rf build
-
-# Create the C library for Python3
+# Create the C accelerated libraries
 lib3:
-	python3 setup.py build_ext
+	${PYTHON} setup.py build_ext
 	find build -name '*.so' -exec mv {} pyformex/lib \;
 	rm -rf build
 
@@ -178,12 +182,12 @@ showversion:
 
 # Bump the version: use BEFORE creating release
 bumpversion:
-	python3 release.py bumpversion
+	${PYTHON} release.py bumpversion
 	make version
 
 # Bump the release: use AFTER creating .tar.gz
 bumprelease:
-	python3 release.py bumprelease
+	${PYTHON} release.py bumprelease
 	make version
 
 # Fix version in the source files after changing RELEASE file
@@ -260,8 +264,8 @@ ${PKGDIR}/${PKGVER}: RELEASE
 
 sdist:
 	@echo "Creating ${PKGDIR}/${PKGVER}"
-	python setup.py sdist --no-defaults | tee makedist.log
-	python manifest_check.py
+	${PYTHON} setup.py sdist --no-defaults | tee makedist.log
+	${PYTHON} manifest_check.py
 
 ${PKGDIR}/${PKGVER}.sig: ${PKGDIR}/${PKGVER}
 	cd ${PKGDIR}; gpg -b ${PKGVER}
@@ -294,10 +298,10 @@ pub: ${PUBDIR}/${PKGVER}.sig
 
 # Register with the python package index
 register:
-	python setup.py register
+	${PYTHON} setup.py register
 
 upload:
-	python setup.py sdist upload --show-response
+	${PYTHON} setup.py sdist upload --show-response
 
 # Tag the release in the git repository
 tag:

@@ -26,7 +26,6 @@
 // This module is partly inspired by the Nurbs toolbox Python port by
 // Runar Tenfjord (http://www.aria.uklinux.net/nurbs.php3)
 //
-
 #include "Python.h"
 #define NPY_NO_DEPRECATED_API NPY_1_7_API_VERSION
 #include "numpy/arrayobject.h"
@@ -2620,7 +2619,7 @@ static PyMethodDef extension_methods[] =
 /* Initialize the module */
 static struct PyModuleDef moduledef = {
         PyModuleDef_HEAD_INIT,
-        "misc_",   // module name
+        "nurbs_",   // module name
         NULL,      // module doc
         -1,        //sizeof(struct module_state),
         extension_methods,

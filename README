@@ -1,5 +1,5 @@
 ..  -*- rst -*-
-  
+
 ..
   This file is part of pyFormex 1.0.7  (Mon Jun 17 12:20:39 CEST 2019)
   pyFormex is a tool for generating, manipulating and transforming 3D
@@ -8,26 +8,26 @@
   Project page:  http://savannah.nongnu.org/projects/pyformex/
   Copyright 2004-2019 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)
   Distributed under the GNU General Public License version 3 or later.
-  
+
   This program is free software: you can redistribute it and/or modify
   it under the terms of the GNU General Public License as published by
   the Free Software Foundation, either version 3 of the License, or
   (at your option) any later version.
-  
+
   This program is distributed in the hope that it will be useful,
   but WITHOUT ANY WARRANTY; without even the implied warranty of
   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   GNU General Public License for more details.
-  
+
   You should have received a copy of the GNU General Public License
   along with this program.  If not, see http://www.gnu.org/licenses/.
-  
-  
+
+
 What is pyFormex?
 =================
 pyFormex is a tool for generating, manipulating and transforming large
 geometrical models of 3D structures by sequences of mathematical
-transformations. Thanks to a powerful (Python based) scripting language,
+transformations. Thanks to a powerful (Python3 based) scripting language,
 pyFormex is very well suited for the automated design of spatial frame
 structures. It provides a wide range of operations on surface meshes,
 like STL type triangulated surfaces. There are provisions to import medical
@@ -57,12 +57,12 @@ Prerequisites
 -------------
 Essential:
 
-- python: http://www.python.org  (version 2.4 or higher; 2.7 recommended)
-- numpy: /http://numpy.scipy.org/ (version 1.0 or higher; 1.1 recommended)
-- PIL: https://python-pillow.org/ (python-pil)
-- Qt4: http://www.trolltech.com/products/qt
+- python: http://python.org  (version 3.6 or higher; 3.7 recommended)
+- numpy: http://numpy.org (version 1.10 or higher; 1.12 recommended)
+- PIL: http://python-pillow.org (python3-pil)
+- Qt5: http://qt-project.org
+- PySide2: http://wiki.qt.io/Qt_for_Python
 - PyOpenGL: http://pyopengl.sourceforge.net/
-- PySide: http://www.pyside.org/
 - admesh
 - libgts
 
@@ -70,11 +70,11 @@ To compile the acceleration library (highly recommended!), you will also
 need the appropriate Python and OpenGL header files, GNU make and the GNU
 compiler gcc.
 
-Further, we recommend to install the following for extended functionality:
+Furthermore, we recommend to install the following for extended functionality:
 
-- python-gnuplot
-- python-doc
-- python-scipy
+- python3-gnuplot
+- python3-doc
+- python3-scipy
 - units
 - imagemagick
 - tetgen
@@ -86,23 +86,23 @@ an install script is provided in this distribution.
 
 - calpy
 - pygl2ps
-- gts apps
+- some gts apps
 
 
 Easy way to install prerequisites on Debian GNU/Linux or Ubuntu
 ---------------------------------------------------------------
 On Debian systems (and Debian-derivatives like Ubuntu) you can install
-all basic prerequisites and their dependencies with the command::
+all basic prerequisites and recommended packages and all their dependencies
+with the following command::
 
-  apt-get install python-numpy python-opengl python-pyside python-pil
-
-If you want to compile the acceleration library (which is highly recommended) you also need the header files::
-
-  apt-get install make gcc python-dev libgl1-mesa-dev libglu1-mesa-dev
-
-Install the extras::
-
-  apt-get install python-gnuplot python-doc python-scipy units imagemagick admesh
+  (sudo) apt install \
+    make gcc\
+    python3-numpy python3-scipy python3-pil python3-opengl \
+    python3-pyside2.qtcore python3-pyside2.qtgui python3-pyside2.qtwidgets \
+    python3-pyside2.qtopengl \
+    python3-matplotlib python3-pydicom python3-docutils python3-sphinx \
+    python3-dev libglu1-mesa-dev libfreetype6-dev \
+    libgts-dev libgts-bin admesh tetgen units libdxflib-dev
 
 
 Howto install pyFormex:
@@ -124,7 +124,7 @@ Go to the created pyformex directory::
 
 Then do (with sudo or as root)::
 
-  (sudo) python setup.py install
+  (sudo) python3 setup.py install
 
 to build pyFormex and some extra utilitites, and install everything
 under /usr/local.
@@ -134,8 +134,8 @@ under /usr/local.
 If you wish, you can first build everything, and only then do the
 installation. Building does not require root privileges::
 
-  python setup.py build
-  (sudo) python setup.py install
+  python3 setup.py build
+  (sudo) python3 setup.py install
 
 After successful installation of pyFormex, you may also want to build
 and install some extra binaries that are often used by pyFormex. To do so,
@@ -144,9 +144,8 @@ enter the commands (still from the pyFormex unpacking directory)::
    make -C pyformex/extra build
    (sudo) make -C pyformex/extra install
 
-While pyFormex program is build in a subdirectory `build`, the extra
-utilities are build in their own `pyformex/extra` subdirectories.
-
+While pyFormex program is built in a subdirectory `build`, the extra
+utilities are built in their own `pyformex/extra` subdirectories.
 
 After installation you can remove the whole directory where you unpacked
 the tarball and built pyFormex.

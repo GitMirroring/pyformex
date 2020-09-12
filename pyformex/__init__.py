@@ -239,10 +239,11 @@ if installtype in 'SG':
 
     msg = checkLibraries()
     if msg:
-        # Try rebyuilding
+        print(msg)
         print("Rebuilding pyFormex libraries, please wait")
         target = 'lib3'
         cmd = "cd %s/..; make %s" % (pyformexdir, target)
+        print(f"Running command: {cmd}")
         os.system(cmd)
         msg = checkLibraries()
 

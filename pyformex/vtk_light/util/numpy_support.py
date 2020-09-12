@@ -237,9 +237,9 @@ def vtk_to_numpy(vtk_array):
         result.shape = shape
     except ValueError:
         if shape[0] == 0:
-           # Refer to https://github.com/numpy/numpy/issues/2536 .
-           # For empty array, reshape fails. Create the empty array explicitly
-           # if that happens.
-	   result = numpy.empty(shape, dtype=dtype)
+            # Refer to https://github.com/numpy/numpy/issues/2536 .
+            # For empty array, reshape fails. Create the empty array explicitly
+            # if that happens.
+            result = numpy.empty(shape, dtype=dtype)
         else: raise
     return result

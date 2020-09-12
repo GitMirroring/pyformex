@@ -34,13 +34,13 @@ misc = nurbs = None
 accelerated = []
 
 
-def checkVersion(lib):
-    pf.debug("Succesfully loaded the pyFormex compiled library %s" % lib.__name__, pf.DEBUG.LIB)
-    pf.debug("  Library version is %s" % lib.__version__, pf.DEBUG.LIB)
-    if not lib.__version__ == pf.__version__:
+def checkVersion(module):
+    pf.debug("Succesfully loaded the pyFormex compiled module %s" % module.__name__, pf.DEBUG.LIB)
+    pf.debug("  Module version is %s" % module.__version__, pf.DEBUG.LIB)
+    if not module.__version__ == pf.__version__:
         target = 'lib3'
-        raise RuntimeError("Incorrect acceleration library version (have %s, required %s)\nIf you are running pyFormex directly from sources, this might mean you have to run 'make %s' in the top directory of your pyFormex source tree.\nElse, this probably means pyFormex was not correctly installed." % (lib.__version__, pf.__version__, target))
-    accelerated.append(lib)
+        raise RuntimeError("Incorrect acceleration module version (have %s, required %s)\nIf you are running pyFormex directly from sources, this might mean you have to run 'make %s' in the top directory of your pyFormex source tree.\nElse, this probably means pyFormex was not correctly installed." % (module.__version__, pf.__version__, target))
+    accelerated.append(module)
 
 
 accelerate = gui = False
@@ -81,6 +81,5 @@ pf.debug(nurbs, pf.DEBUG.LIB)
 
 # make sure we could at least import one version
 assert(misc is not None)
-
 
 # End

@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 ##
 ##  This file is part of pyFormex 0.8.6  (Mon Jan 16 21:15:46 CET 2012)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
@@ -56,7 +56,7 @@ def get_manifest_files():
 
 
 def printfiles(files):
-    print '  '+'\n  '.join(files)
+    print('  '+'\n  '.join(files))
 
 
 def filterFileStatus(status,files):
@@ -75,14 +75,14 @@ def checkFileStatus(status):
 
     for st in check:
         if st in status:
-            print '\n'+check[st]+':'
+            print('\n'+check[st]+':')
             printfiles(status[st])
 
 
 if __name__ == '__main__':
 
     files = get_manifest_files()
-    print "Checking %s manifest files" % len(files)
+    print("Checking %s manifest files" % len(files))
 
     repo = gitRepo()
     status = gitFileStatus(repo)

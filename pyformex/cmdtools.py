@@ -43,7 +43,7 @@ from pyformex import Path
 from pyformex import utils
 from pyformex import software
 
-# Note: none of the above should import numpy
+# Note: This module and all of the above should NOT import numpy
 
 ###########################  main  ################################
 
@@ -73,6 +73,18 @@ def remove_pyFormex(pyformexdir, executable):
 ############ ERROR!
 The --remove option can only be executed from the pyformex command.
 Use the command: pyformex --remove.
+"""
+        )
+        return
+
+    if os.getcwd() == pyformexdir.parent:
+        print(f"pyFormex loaded from: {pyformexdir}")
+        print(f"Your current working directory: {os.getcwd()}")
+        print(
+            """
+############ ERROR!
+The --remove option can not be used when you're inside the directory
+containing the pyformex package. Go to another working directory first.
 """
         )
         return
@@ -124,15 +136,15 @@ The 'pyformex --remove' command should be executed from outside the source.
     script = bindir / 'pyformex'
     print("script = %s" % script)
 
-    #
-    # TEST FOR OTHER PYTHON VERSION
+    # This Python version
     this = '3'
     other = ''
 
     scripts = [script] + glob.glob(script + '-*')
     gtsexe = ['gtscoarsen', 'gtsinside', 'gtsrefine', 'gtsset', 'gtssmooth']
     scripts += [bindir / g for g in gtsexe]
-    scripts = [p for p in scripts if p.exists()]
+    scripts = [ Path(p) for p in scripts ]
+    scripts = [ p for p in scripts if p.exists() ]
     datadir = prefixdir / 'share'
     data = [
         datadir / 'man/man1' / f for f in [
@@ -148,7 +160,8 @@ The 'pyformex --remove' command should be executed from outside the source.
             'pixmaps/pyformex.xpm',
         ]
     ]
-    data = [p for p in data if p.exists()]
+    data = [ Path(p) for p in data ]
+    data = [ p for p in data if p.exists() ]
     other_files = scripts + data
 
     do_other = 'REMOVE'
@@ -175,22 +188,18 @@ unless you re-install it.
 
     s = input("Are you sure you want to remove pyFormex? yes/NO: ")
     if s == 'yes':
-        print("Removing pyformex tree: %s" % pyformexdir)
+        print(f"Removing pyformex tree: {pyformexdir}")
         pyformexdir.removeTree()
         if egginfo.exists():
             egginfo.unlink()
 
         if other == '':
-            print("Removing other files: %s" % other_files)
             for f in other_files:
-                if f.exists():
-                    print("Removing %s" % f)
-                    try:
-                        Path(f).unlink()
-                    except Exception:
-                        print("Could not remove %s" % f)
-                else:
-                    print("No such file: %s" % f)
+                print(f"Removing {f}")
+                try:
+                    Path(f).unlink()
+                except Exception:
+                    print(f"Could not remove {f}")
 
         print("\nBye, bye! I won't be back until you reinstall me!")
     elif s.startswith('y') or s.startswith('Y'):

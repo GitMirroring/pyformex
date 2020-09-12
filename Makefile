@@ -21,19 +21,25 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
+
 #
-# Makefile for installing a complete pyFormex from source tarball
+# Makefile
 #
+# This is a makefile for installing a complete pyFormex from source releases.
+# Just run make in the unpacked tarball.
+#
+
+PYTHON= python3
 
 .PHONY: build install
 
-
 build:
-	python setup.py build
+	${PYTHON} setup.py build
 	make -C pyformex/extra build
 
 install:
-	python setup.py install
+	${PYTHON} setup.py install
 	make -C pyformex/extra install
+
 
 # End
