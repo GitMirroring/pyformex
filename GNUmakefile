@@ -1,11 +1,11 @@
 #
 ##
-##  This file is part of pyFormex 1.0.5  (Thu Jun 21 13:57:46 CEST 2018)
+##  This file is part of pyFormex 2.0  (Mon Sep 14 12:29:05 CEST 2020)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: http://pyformex.org
 ##  Project page:  http://savannah.nongnu.org/projects/pyformex/
-##  Copyright 2004-2018 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)
+##  Copyright 2004-2020 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)
 ##  Distributed under the GNU General Public License version 3 or later.
 ##
 ##  This program is free software: you can redistribute it and/or modify
@@ -97,11 +97,9 @@ DOCSOURCE= \
 
 EXECUTABLE= ${PYFORMEXDIR}/pyformex ${PYFORMEXDIR}/sendmail.py \
 	${BINDIR}/read_abq_inp.awk \
-	pyformex-viewer \
-	${SPHINXDIR}/py2rst.py
+	pyformex-viewer
 
-
-OTHERSTAMPABLE= README Makefile ReleaseNotes \
+OTHERSTAMPABLE= README GNUmakefile Makefile ReleaseNotes \
 	manifest.py setup.py \
 	${PYFORMEXDIR}/pyformexrc \
 	${EXAMPLEDATA} \
@@ -219,7 +217,7 @@ Stamp.stamp: Stamp.template RELEASE
 	${STAMP} -t$< header="This file is part of pyFormex ${VERSION}  ($$(env LANG=C date))" -s$@
 
 stampall: Stamp.stamp
-	${STAMP} -p -t$< -i ${STAMPABLE}
+	${STAMP} -v -p -t$< -i ${STAMPABLE}
 
 
 printstampable:

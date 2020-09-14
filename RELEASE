@@ -1,8 +1,8 @@
 # pyFormex version
-VERSION=1.1.99
+VERSION=2.0
 
 # version for public documentation directory
-DOCVERSION=1.2
+DOCVERSION=2.0
 
 # For an official release, the RELEASE should be equal to VERSION
 # During development release should be equal to VERSION plus a tail
@@ -14,4 +14,4 @@ DOCVERSION=1.2
 # Use 'make bumpversion' to increase VERSION x.x.? BEFORE creating release.
 # The development versions are numbered LAST_RELEASED_VERSION-r?
 # and get the VERSION is only upgraded on release.
-RELEASE=${VERSION}-r1
+RELEASE=${VERSION}

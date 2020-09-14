@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 ##
-##  This file is part of pyFormex 1.0.7  (Mon Jun 17 12:20:39 CEST 2019)
+##  This file is part of pyFormex 2.0  (Mon Sep 14 12:29:05 CEST 2020)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: http://pyformex.org
 ##  Project page:  http://savannah.nongnu.org/projects/pyformex/
-##  Copyright 2004-2019 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)
+##  Copyright 2004-2020 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)
 ##  Distributed under the GNU General Public License version 3 or later.
 ##
 ##  This program is free software: you can redistribute it and/or modify
@@ -97,24 +97,22 @@ def listTree(path,listdirs=False,topdown=True,sorted=True,excludedirs=[],exclude
     return filelist
 
 
-#NON_MANIFEST = [ f.strip('\n') for f in open('NONMANIFEST').readlines() ]
-
 
 # pyFormex documentation (installed in the pyformex tree)
 DOC_FILES = listTree(
     'pyformex/doc/html',
     excludedirs=['.svn'],
-    ) + listTree(
-    'pyformex/doc',
-    excludedirs=['.svn','dutch','html'],
-    includefiles=[
-        'README',
-        'Description',
-        'COPYING',
-        'ReleaseNotes',
-        'p3.rst',
-        ],
     )
+# + listTree(
+#     'pyformex/doc',
+#     excludedirs=['.svn','dutch','html'],
+#     includefiles=[
+#         'README',
+#         'Description',
+#         'COPYING',
+#         'ReleaseNotes',
+#         ],
+#     )
 
 
 # pyFormex data files (installed in the pyformex tree)
@@ -161,7 +159,6 @@ EXTRA_FILES = listTree(
     includedirs=[
         'calpy',
         'dxfparser',
-###        'freetype-py',  now included in pyformex
         'gts',
         'postabq',
         'pygl2ps',
@@ -180,7 +177,6 @@ EXTRA_FILES = listTree(
         '.*\.py$',
         '.*\.1$',
         '.*\.pc$',
-#        'freetype-py-0.4.1.tar.gz',
         ],
     )
 
@@ -203,15 +199,15 @@ DIST_FILES = [
     'README',
     'COPYING',
     'Description',
-#    'Makefile',
+    'Makefile',
     'ReleaseNotes',
     'manifest.py',
-    'p3.rst',
     'setup.py',
     'setup.cfg',
     ] + \
     listTree('pyformex',
-             includedirs=['gui','menus','plugins','opengl','fe','appsdir','scripts'],
+             includedirs=['gui','menus','plugins','opengl',
+                          'fe','appsdir','scripts'],
              includefiles=['.*\.py$','pyformex(rc)?$','pyformex.conf$'],
              excludefiles=['core.py','curvetools.py','backports.py'],
              ) + \

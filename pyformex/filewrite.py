@@ -1,11 +1,11 @@
 #
 ##
-##  This file is part of pyFormex 1.0.7  (Mon Jun 17 12:20:39 CEST 2019)
+##  This file is part of pyFormex 2.0  (Mon Sep 14 12:29:05 CEST 2020)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: http://pyformex.org
 ##  Project page:  http://savannah.nongnu.org/projects/pyformex/
-##  Copyright 2004-2019 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)
+##  Copyright 2004-2020 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)
 ##  Distributed under the GNU General Public License version 3 or later.
 ##
 ##  This program is free software: you can redistribute it and/or modify
@@ -447,10 +447,6 @@ def write_stl_bin(fil, x, color=None):
         color = at.checkArray(color, shape=(4,),
                               kind='u', allow='i').astype(np.uint8)
 
-    def addTriangle(i):
-        x[i].tofile(fil)
-        fil.write(b'\x00\x00')
-
     ver = pf.fullVersion().encode('latin1')
     if len(ver) > 50:
         ver = ver[:50]
@@ -465,7 +461,9 @@ def write_stl_bin(fil, x, color=None):
     ntri = x.shape[0]
     np.array(ntri).astype(np.int32).tofile(fil)
     x = x.astype(np.float32)
-    [addTriangle(i) for i in range(ntri)]
+    for i in range(ntri):
+        x[i].tofile(fil)
+        fil.write(b'\x00\x00')
 
 
 def write_stl_asc(fil, x):
