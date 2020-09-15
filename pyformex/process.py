@@ -34,7 +34,7 @@ Contents:
 - :func:`run` runs a command in a subprocess and waits for it to finish.
   Returns a :class:`DoneProcess` about the outcome.
 - :func:`start` starts a subprocess and does not wait for it.
-  Returns a subprocess.Popen instance that can be used to communicate
+  Returns a :class:`subprocess.Popen` instance that can be used to communicate
   with the process.
 
 This module can be used independently from pyFormex.
@@ -120,29 +120,6 @@ class DoneProcess(subprocess.CompletedProcess):
         if self.timedout:
             s += f"timedout: {self.timedout}\n"
         return s
-
-
-    # TODO: REMOVE THESE. THEY ARE FOR COMPATIBILITY ONLY
-    def warning(self):
-        from pyformex import utils
-        utils.warn('system_command', uplevel=2)
-
-    @property
-    def out(self):
-        self.warning()
-        return self.stdout
-
-    @property
-    def err(self):
-        self.warning()
-        return self.stderr
-
-    @property
-    def sta(self):
-        self.warning()
-        return self.returncode
-
-    # TODO: REMOVE until here
 
 
 def run(args, *, capture_output=True, encoding='utf-8', **kargs):
@@ -345,6 +322,12 @@ def start(args, *, verbose=False, **kargs):
     **kargs: keyword arguments
         Any other keyword arguments accepted by :class:`subprocess.Popen`.
         See the Python documentation for :class:`subprocess.Popen` for full info.
+
+    Returns
+    -------
+    :class:`subprocess.Popen`
+        A :class:`subprocess.Popen` instance that can be used to communicate
+        with the started subprocess.
 
     See Also
     --------

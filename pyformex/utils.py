@@ -29,14 +29,51 @@ is imported in the environment where scripts and apps are executed, so
 that users can always call the utils functions without explicitely
 importing the module.
 
+Module attributes
+~~~~~~~~~~~~~~~~~
+
 Attributes
 ----------
 FileTypes: OrderedDict
     A collection of :class:`FileType` records. Each FileType instance holds
     the definition of a file type, and is accessible from this dict with a
-    simple mnemonic key. See :func:`fileDescription` for the list of built-in
-    file types: these are the ones that are in use by pyFormex. But users
-    can add theur own definitions too.
+    simple mnemonic key. These are the ones that are commonly used in
+    pyFormex.  But users can add their own definitions too, just by creating
+    an instance of :class:`FileType`.
+
+Examples
+--------
+>>> for k,v in FileTypes.items(): print(f"{k} = '{v}'")
+all = 'All files (*)'
+ccx = 'CalCuliX files (*.dat *.inp)'
+dcm = 'DICOM images (*.dcm)'
+dxf = 'AutoCAD DXF files (*.dxf)'
+dxftext = 'Converted AutoCAD files (*.dxftext)'
+flavia = 'flavia results (*.flavia.msh *.flavia.res)'
+gts = 'GTS files (*.gts)'
+gz = 'Compressed files (*.gz *.bz2)'
+html = 'Web pages (*.html)'
+icon = 'Icons (*.xpm)'
+img = 'Images (*.png *.jpg *.jpeg *.eps *.gif *.bmp)'
+inp = 'Abaqus or CalCuliX input files (*.inp)'
+neu = 'Gambit Neutral files (*.neu)'
+obj = 'Wavefront OBJ files (*.obj)'
+off = 'Geomview object files (*.off)'
+pgf = 'pyFormex geometry files (*.pgf)'
+ply = 'Stanford Polygon File Format files (*.ply)'
+png = 'PNG images (*.png)'
+postproc = 'Postproc scripts (*.post.py)'
+pyformex = 'pyFormex scripts (*.py *.pye)'
+pyf = 'pyFormex projects (*.pyf)'
+pzf = 'pyFormex zip files (*.pzf)'
+smesh = 'Tetgen surface mesh files (*.smesh)'
+stl = 'STL files (*.stl)'
+stlb = 'Binary STL files (*.stl)'
+surface = 'Surface models (*.off *.gts *.stl)'
+tetsurf = 'Tetgen surface (*.smesh)'
+tetgen = 'Tetgen files (*.poly *.smesh *.ele *.face *.edge *.node *.neigh)'
+vtk = 'VTK types (*.vtk *.vtp)'
+vtp = 'vtkPolyData file (*.vtp)'
 
 """
 
@@ -55,7 +92,7 @@ from pyformex import process
 from pyformex.software import Module, External    # noqa: F401
 from pyformex.config import formatDict            # noqa: F401
 
-_exclude_members_ = ['runCommand']
+#_exclude_members_ = ['runCommand']
 
 shuffle = random.shuffle
 
@@ -267,6 +304,33 @@ def deprecated_future():
 # Store the outcome of the last command
 last_command = None
 
+# TODO: REMOVE THIS SOON. IT WAS FOR COMPATIBILITY ONLY
+def _add_old_attributes_with_warning():
+
+    @property
+    def out(self):
+        warn('system_command', uplevel=2)
+        return self.stdout
+
+    @property
+    def err(self):
+        warn('system_command', uplevel=2)
+        return self.stderr
+
+    @property
+    def sta(self):
+        warn('system_command', uplevel=2)
+        return self.returncode
+
+    process.DoneProcess.out = out
+    process.DoneProcess.err = err
+    process.DoneProcess.sta = sta
+
+if not pf.sphinx:
+    _add_old_attributes_with_warning()
+# REMOVE UNTIL HERE
+
+
 def system(args, *, wait=True, verbose=False, **kargs):
     """Execute a command through the operating system.
 
@@ -461,6 +525,10 @@ class FileType:
         of suffixes is allowed. If None are provided, all files will match
         the file type.
 
+    See Also
+    --------
+    FileTypes: the set of FileType's knownd by pyFormex
+
     """
     def __init__(self, key, text, *suffixes):
         self.text = text
@@ -629,40 +697,6 @@ def fileDescription(ftype, compr=False):
     '*.inp'
     >>> fileDescription('pgf',compr=True)
     'pyFormex geometry files (*.pgf *.pgf.gz *.pgf.bz2)'
-
-    This lists all known types in pyFormex:
-
-    >>> for k,v in FileTypes.items(): print(f"{k} = '{v}'")
-    all = 'All files (*)'
-    ccx = 'CalCuliX files (*.dat *.inp)'
-    dcm = 'DICOM images (*.dcm)'
-    dxf = 'AutoCAD DXF files (*.dxf)'
-    dxftext = 'Converted AutoCAD files (*.dxftext)'
-    flavia = 'flavia results (*.flavia.msh *.flavia.res)'
-    gts = 'GTS files (*.gts)'
-    gz = 'Compressed files (*.gz *.bz2)'
-    html = 'Web pages (*.html)'
-    icon = 'Icons (*.xpm)'
-    img = 'Images (*.png *.jpg *.jpeg *.eps *.gif *.bmp)'
-    inp = 'Abaqus or CalCuliX input files (*.inp)'
-    neu = 'Gambit Neutral files (*.neu)'
-    obj = 'Wavefront OBJ files (*.obj)'
-    off = 'Geomview object files (*.off)'
-    pgf = 'pyFormex geometry files (*.pgf)'
-    ply = 'Stanford Polygon File Format files (*.ply)'
-    png = 'PNG images (*.png)'
-    postproc = 'Postproc scripts (*.post.py)'
-    pyformex = 'pyFormex scripts (*.py *.pye)'
-    pyf = 'pyFormex projects (*.pyf)'
-    pzf = 'pyFormex zip files (*.pzf)'
-    smesh = 'Tetgen surface mesh files (*.smesh)'
-    stl = 'STL files (*.stl)'
-    stlb = 'Binary STL files (*.stl)'
-    surface = 'Surface models (*.off *.gts *.stl)'
-    tetsurf = 'Tetgen surface (*.smesh)'
-    tetgen = 'Tetgen files (*.poly *.smesh *.ele *.face *.edge *.node *.neigh)'
-    vtk = 'VTK types (*.vtk *.vtp)'
-    vtp = 'vtkPolyData file (*.vtp)'
 
     """
     if isinstance(ftype, list):

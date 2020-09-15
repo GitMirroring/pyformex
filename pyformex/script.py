@@ -40,6 +40,9 @@ from pyformex import geomfile
 from pyformex import utils
 from pyformex.geometry import Geometry
 
+from pyformex.utils import system, command
+
+
 ######################### Exceptions #########################################
 
 
@@ -213,10 +216,6 @@ def warning(message):
 
 def showInfo(message):
     print("pyFormex Info: "+message)
-
-
-system = utils.system
-command = utils.command
 
 
 ########################### PLAYING SCRIPTS ##############################

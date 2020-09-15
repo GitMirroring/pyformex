@@ -202,7 +202,8 @@ def save_canvas(canvas, fn, fmt=None, quality=-1, size=None, alpha=False):
 
     return sta
 
-initialize()
+# initialize()
+
 
 if gl2ps:
 
@@ -563,8 +564,8 @@ def saveMovie(filename, format, windowname=None):
     P = utils.command(cmd)
     return P.returncode
 
-
-initialize()
+if not pf.sphinx:
+    initialize()
 
 
 ### End
