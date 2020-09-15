@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>multi &#8212; pyFormex 1.1.99-r1 documentation</title>
+    <title>multi &#8212; pyFormex 2.0 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,12 +97,12 @@
   <h1>Source code for multi</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 1.0.7  (Mon Jun 17 12:20:39 CEST 2019)</span>
+<span class="c1">##  This file is part of pyFormex 2.0  (Mon Sep 14 12:29:05 CEST 2020)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
 <span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
-<span class="c1">##  Copyright 2004-2019 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Copyright 2004-2020 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
 <span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
 <span class="c1">##</span>
 <span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
@@ -122,44 +122,56 @@
 
 <span class="sd">&quot;&quot;&quot;Framework for multi-processing in pyFormex</span>
 
-<span class="sd">This module contains some functions to perform multiprocessing inside</span>
-<span class="sd">pyFormex in a unified way.</span>
+<span class="sd">This module contains some functions to perform multiprocessing</span>
+<span class="sd">in pyFormex in a unified way.</span>
 
 <span class="sd">&quot;&quot;&quot;</span>
+<span class="kn">import</span> <span class="nn">multiprocessing</span> <span class="k">as</span> <span class="nn">mp</span>
+<span class="kn">from</span> <span class="nn">multiprocessing</span> <span class="k">import</span> <span class="n">cpu_count</span>
+<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 
 <span class="kn">import</span> <span class="nn">pyformex</span> <span class="k">as</span> <span class="nn">pf</span>
 <span class="kn">from</span> <span class="nn">pyformex.arraytools</span> <span class="k">import</span> <span class="n">splitar</span>
-
-<span class="kn">from</span> <span class="nn">multiprocessing</span> <span class="k">import</span> <span class="n">Pool</span><span class="p">,</span> <span class="n">cpu_count</span><span class="p">,</span> <span class="n">Process</span><span class="p">,</span> <span class="n">Queue</span>
-<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 
 
 <div class="viewcode-block" id="splitArgs"><a class="viewcode-back" href="../ref/multi.html#multi.splitArgs">[docs]</a><span class="k">def</span> <span class="nf">splitArgs</span><span class="p">(</span><span class="n">args</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">nproc</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">close</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Split data blocks over multiple processors.</span>
 
-<span class="sd">    Parameters:</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    args: list or tuple of :term:`array_like`</span>
+<span class="sd">        A sequence of data blocks that may need to be split for parallel</span>
+<span class="sd">        processing over multiple processors. Splitting is done along the</span>
+<span class="sd">        first dimension, which should therefore be the same for all arrays</span>
+<span class="sd">        in the sequence that need to be split.</span>
+<span class="sd">    mask: list or tuple of bool</span>
+<span class="sd">        If provided, this flags the items in ``args`` that should be split.</span>
+<span class="sd">        The list should have the same length as ``args``.</span>
+<span class="sd">        If not provided, all array type items in ``args`` will be split.</span>
+<span class="sd">    nproc: int</span>
+<span class="sd">        Intended number of processors. If negative (default), it is set equal</span>
+<span class="sd">        to the number of processors detected on the host machine.</span>
+<span class="sd">    close: bool</span>
+<span class="sd">        If True, the elements where the arrays are split are included in both</span>
+<span class="sd">        blocks delimited by the element. Thus splitting an array [1, 2, 3]</span>
+<span class="sd">        in two results in [1, 2] and [2, 3], while the default split would</span>
+<span class="sd">        be [1, 2] and [3].</span>
 
-<span class="sd">    - `args`: a list or tuple of data blocks. All items in the list</span>
-<span class="sd">      that need to be split should be arrays with the same first dimension.</span>
-<span class="sd">    - `mask`: list of bool, with same length as `args`. It flags which</span>
-<span class="sd">      items in the `args` list are to be split. If not specified,</span>
-<span class="sd">      all array type items will be split.</span>
-<span class="sd">    - `nproc`: number of processors intended. If negative (default),</span>
-<span class="sd">      it is set equal to the number of processors detected.</span>
-<span class="sd">    - `close`: bool. If True, the elements where the arrays are</span>
-<span class="sd">      split are included in both blocks delimited by the element.</span>
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    list of tuples.</span>
+<span class="sd">        The list contains ``nproc`` tuples and each tuple contains the same</span>
+<span class="sd">        number of items as the input ``args`` and in the same order, whereby</span>
+<span class="sd">        the (nonmasked) arrays are replaced by a slice of the array along</span>
+<span class="sd">        its first axis, and the masked and non-array items are replicated</span>
+<span class="sd">        as is.</span>
 
-<span class="sd">    Returns a list of `nproc` tuples. Each tuple contains the same</span>
-<span class="sd">    number of items as the input `args` and in the same order, whereby</span>
-<span class="sd">    the (nonmasked) arrays are replaced by a slice of the array along</span>
-<span class="sd">    its first axis, and the masked and non-array items are replicated</span>
-<span class="sd">    as is.</span>
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    arraytools.splitar: the low level function used to do the splitting</span>
 
-<span class="sd">    This function uses :meth:`arraytools.splitar` for the splitting</span>
-<span class="sd">    of the arrays.</span>
-
-<span class="sd">    Example:</span>
-
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; splitArgs([np.arange(5),&#39;abcde&#39;],nproc=3)</span>
 <span class="sd">    [(array([0, 1]), &#39;abcde&#39;), (array([2]), &#39;abcde&#39;), (array([3, 4]), &#39;abcde&#39;)]</span>
 <span class="sd">    &gt;&gt;&gt; for i in splitArgs([np.eye(5),&#39;=&gt;&#39;,np.arange(5)],nproc=3):</span>
@@ -179,7 +191,7 @@
 
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="n">nproc</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="n">nproc</span> <span class="o">=</span> <span class="n">cpu_count</span><span class="p">()</span>
+        <span class="n">nproc</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">cpu_count</span><span class="p">()</span>
     <span class="k">if</span> <span class="n">mask</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">mask</span> <span class="o">=</span> <span class="p">[</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">args</span><span class="p">]</span>
     <span class="n">split</span> <span class="o">=</span> <span class="p">[</span>
@@ -192,7 +204,23 @@
 <div class="viewcode-block" id="dofunc"><a class="viewcode-back" href="../ref/multi.html#multi.dofunc">[docs]</a><span class="k">def</span> <span class="nf">dofunc</span><span class="p">(</span><span class="n">arg</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Helper function for the multitask function.</span>
 
-<span class="sd">    It expects a tuple with (function,args) as single argument.</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    arg: tuple</span>
+<span class="sd">        The first item of the tuple is a callable. The remaining</span>
+<span class="sd">        items are its arguments.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    object</span>
+<span class="sd">        The value of the callable when passed the remaining items as</span>
+<span class="sd">        arguments.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; dofunc((max,(2, 5, 3)))</span>
+<span class="sd">    5</span>
+
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">func</span><span class="p">,</span> <span class="n">args</span> <span class="o">=</span> <span class="n">arg</span>
     <span class="k">return</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">)</span></div>
@@ -203,23 +231,31 @@
 
 <span class="sd">    Runs a number of tasks in parallel over a number of subprocesses.</span>
 
-<span class="sd">    Parameters:</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    tasks: list of tuples</span>
+<span class="sd">        Each task in the list is a tuple where the first item is a callable</span>
+<span class="sd">        and the other items are the arguments to be passed to the callable.</span>
+<span class="sd">    nproc: int</span>
+<span class="sd">        The number of subprocesses to be started. This may be</span>
+<span class="sd">        different from the number of tasks to run: processes finishing a</span>
+<span class="sd">        task will pick up a next one. There is no benefit in starting more</span>
+<span class="sd">        processes than the number of tasks or the number of processing units</span>
+<span class="sd">        available. The default will set ``nproc`` to the minimum of these two</span>
+<span class="sd">        values.</span>
 
-<span class="sd">    - `tasks` : a list of (function,args) tuples, where function is a</span>
-<span class="sd">      callable and args is a tuple with the arguments to be passed to the</span>
-<span class="sd">      function.</span>
-<span class="sd">    - ` nproc`: the number of subprocesses to be started. This may be</span>
-<span class="sd">      different from the number of tasks to run: processes finishing a</span>
-<span class="sd">      task will pick up a next one. There is no benefit in starting more</span>
-<span class="sd">      processes than the number of tasks or the number of processing units</span>
-<span class="sd">      available. The default will set `nproc` to the minimum of these two</span>
-<span class="sd">      values.</span>
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; task1 = (int.__add__, (2, 3))</span>
+<span class="sd">    &gt;&gt;&gt; task2 = (int.__mul__, (2, 3))</span>
+<span class="sd">    &gt;&gt;&gt; multitask((task1, task2))</span>
+<span class="sd">    [5, 6]</span>
+
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="n">nproc</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="n">nproc</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">tasks</span><span class="p">),</span> <span class="n">cpu_count</span><span class="p">())</span>
+        <span class="n">nproc</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">tasks</span><span class="p">),</span> <span class="n">mp</span><span class="o">.</span><span class="n">cpu_count</span><span class="p">())</span>
 
     <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Multiprocessing using </span><span class="si">%s</span><span class="s2"> processors&quot;</span> <span class="o">%</span> <span class="n">nproc</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">MULTI</span><span class="p">)</span>
-    <span class="c1">#    if pf.scriptMode == &#39;script&#39;:</span>
     <span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__draw__&#39;</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
             <span class="sd">&quot;&quot;&quot;..</span>
@@ -236,74 +272,11 @@
         <span class="p">)</span> <span class="o">==</span> <span class="s1">&#39;Cancel&#39;</span><span class="p">:</span>
             <span class="k">return</span>
 
-    <span class="n">pool</span> <span class="o">=</span> <span class="n">Pool</span><span class="p">(</span><span class="n">nproc</span><span class="p">)</span>
+    <span class="n">pool</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">Pool</span><span class="p">(</span><span class="n">nproc</span><span class="p">)</span>
     <span class="n">res</span> <span class="o">=</span> <span class="n">pool</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">dofunc</span><span class="p">,</span> <span class="n">tasks</span><span class="p">)</span>
     <span class="n">pool</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
     <span class="k">return</span> <span class="n">res</span></div>
 
-
-<span class="c1">### Following is an alternative using Queues</span>
-
-
-<div class="viewcode-block" id="worker"><a class="viewcode-back" href="../ref/multi.html#multi.worker">[docs]</a><span class="k">def</span> <span class="nf">worker</span><span class="p">(</span><span class="nb">input</span><span class="p">,</span> <span class="n">output</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Helper function for the multitask function.</span>
-
-<span class="sd">    This is the function executed by any of the processes started</span>
-<span class="sd">    by the multitask function. It takes tuples (function,args) from</span>
-<span class="sd">    the input queue, computes the results of the call function(args),</span>
-<span class="sd">    and pushes these results on the output queue.</span>
-
-<span class="sd">    Parameters:</span>
-
-<span class="sd">    - `input`: Queue holding the tasks to be performed</span>
-<span class="sd">    - `output`: Queue where the results are to be delivered</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">for</span> <span class="n">func</span><span class="p">,</span> <span class="n">args</span> <span class="ow">in</span> <span class="nb">iter</span><span class="p">(</span><span class="nb">input</span><span class="o">.</span><span class="n">get</span><span class="p">,</span> <span class="s1">&#39;STOP&#39;</span><span class="p">):</span>
-        <span class="n">result</span> <span class="o">=</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">)</span>
-        <span class="n">output</span><span class="o">.</span><span class="n">put</span><span class="p">(</span><span class="n">result</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="multitask2"><a class="viewcode-back" href="../ref/multi.html#multi.multitask2">[docs]</a><span class="k">def</span> <span class="nf">multitask2</span><span class="p">(</span><span class="n">tasks</span><span class="p">,</span> <span class="n">nproc</span><span class="o">=-</span><span class="mi">1</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Perform tasks in parallel.</span>
-
-<span class="sd">    Runs a number of tasks in parallel over a number of subprocesses.</span>
-
-<span class="sd">    Parameters:</span>
-
-<span class="sd">    - `tasks` : a list of (function,args) tuples, where function is a</span>
-<span class="sd">      callable and args is a tuple with the arguments to be passed to the</span>
-<span class="sd">      function.</span>
-<span class="sd">    - ` nproc`: the number of subprocesses to be started. This may be</span>
-<span class="sd">      different from the number of tasks to run: processes finishing a</span>
-<span class="sd">      task will pick up a next one. There is no benefit in starting more</span>
-<span class="sd">      processes than the number of tasks or the number of processing units</span>
-<span class="sd">      available. The default will set `nproc` to the minimum of these two</span>
-<span class="sd">      values.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">nproc</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="n">nproc</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">tasks</span><span class="p">),</span> <span class="n">cpu_count</span><span class="p">())</span>
-
-    <span class="c1"># Create queues</span>
-    <span class="n">task_queue</span> <span class="o">=</span> <span class="n">Queue</span><span class="p">()</span>
-    <span class="n">done_queue</span> <span class="o">=</span> <span class="n">Queue</span><span class="p">()</span>
-
-    <span class="c1"># Submit tasks</span>
-    <span class="k">for</span> <span class="n">task</span> <span class="ow">in</span> <span class="n">tasks</span><span class="p">:</span>
-        <span class="n">task_queue</span><span class="o">.</span><span class="n">put</span><span class="p">(</span><span class="n">task</span><span class="p">)</span>
-
-    <span class="c1"># Start worker processes</span>
-    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nproc</span><span class="p">):</span>
-        <span class="n">Process</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">worker</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="n">task_queue</span><span class="p">,</span> <span class="n">done_queue</span><span class="p">))</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
-
-    <span class="c1"># Get results</span>
-    <span class="n">res</span> <span class="o">=</span> <span class="p">[</span><span class="n">done_queue</span><span class="o">.</span><span class="n">get</span><span class="p">()</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">tasks</span><span class="p">))]</span>
-
-    <span class="c1"># Tell child processes to stop</span>
-    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nproc</span><span class="p">):</span>
-        <span class="n">task_queue</span><span class="o">.</span><span class="n">put</span><span class="p">(</span><span class="s1">&#39;STOP&#39;</span><span class="p">)</span>
-
-    <span class="c1"># Return result</span>
-    <span class="k">return</span> <span class="n">res</span></div>
 
 
 <span class="c1"># End</span>
@@ -324,15 +297,15 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
-        &copy; Copyright 2004-2019, Benedict Verhegghe.
+        &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Nov 12, 2019.
+      Last updated on Sep 15, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

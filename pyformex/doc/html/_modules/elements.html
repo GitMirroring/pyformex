@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>elements &#8212; pyFormex 1.1.99-r1 documentation</title>
+    <title>elements &#8212; pyFormex 2.0 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,12 +97,12 @@
   <h1>Source code for elements</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 1.0.7  (Mon Jun 17 12:20:39 CEST 2019)</span>
+<span class="c1">##  This file is part of pyFormex 2.0  (Mon Sep 14 12:29:05 CEST 2020)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
 <span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
-<span class="c1">##  Copyright 2004-2019 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Copyright 2004-2020 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
 <span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
 <span class="c1">##</span>
 <span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
@@ -471,10 +471,27 @@
     <span class="c1"># - getAlignedCoords(): return coords between 0 ad 1 and aligned on 0 in all</span>
     <span class="c1">#   directions</span>
 
+
+    <span class="k">def</span> <span class="nf">__new__</span><span class="p">(</span><span class="n">clas</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Create a new ElementType instance&quot;&quot;&quot;</span>
+        <span class="c1"># This is here to make sure that all &#39;ElementType&#39; instances have a</span>
+        <span class="c1"># _name, even when they are created by unpickling (which does</span>
+        <span class="c1"># not call __init__). This helps in solving some problems with</span>
+        <span class="c1"># reading back old pickles, which stored the full ElementType</span>
+        <span class="c1"># with all its data. Newer versions now only store the</span>
+        <span class="c1"># name of the ElementType.</span>
+        <span class="c1"># TODO: We should probably convert the ElementType instances</span>
+        <span class="c1"># to singleton classes. That would have avoided these problems,</span>
+        <span class="c1"># as classes are always pickled by name.</span>
+        <span class="n">instance</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="n">clas</span><span class="p">)</span>
+        <span class="n">instance</span><span class="o">.</span><span class="n">_name</span> <span class="o">=</span> <span class="s2">&quot;no_name&quot;</span>
+        <span class="k">return</span> <span class="n">instance</span>
+
+
     <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">doc</span><span class="p">,</span> <span class="n">ndim</span><span class="p">,</span> <span class="n">vertices</span><span class="p">,</span> <span class="n">edges</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">faces</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
                  <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="n">name</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="n">capitalize</span><span class="p">()</span>
-        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">ElementType</span><span class="o">.</span><span class="n">register</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="n">ElementType</span><span class="o">.</span><span class="n">register</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Element type </span><span class="si">%s</span><span class="s2"> already exists&quot;</span> <span class="o">%</span> <span class="n">name</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_name</span> <span class="o">=</span> <span class="n">name</span>
@@ -869,6 +886,23 @@
         <span class="k">return</span> <span class="n">res</span>
 
 
+    <span class="k">def</span> <span class="nf">__setstate__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Allow an Elems to be properly unpickled&quot;&quot;&quot;</span>
+        <span class="c1"># An Elems is pickled like a Connectivity, with the</span>
+        <span class="c1"># ElementType&#39;s name as eltype.</span>
+        <span class="c1"># After unpickling, the eltype should be converted</span>
+        <span class="c1"># to an ElementType.</span>
+        <span class="n">Connectivity</span><span class="o">.</span><span class="n">__setstate__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">eltype</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">eltype</span> <span class="o">=</span> <span class="n">ElementType</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">eltype</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># This is a FIX for old pickles that stored full ElementType data</span>
+            <span class="n">name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">eltype</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;_name&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s1">&#39;no_name&#39;</span><span class="p">:</span>
+                <span class="n">name</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">eltype</span> <span class="o">=</span> <span class="n">ElementType</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+
+
 <div class="viewcode-block" id="Elems.levelSelector"><a class="viewcode-back" href="../ref/elements.html#elements.Elems.levelSelector">[docs]</a>    <span class="k">def</span> <span class="nf">levelSelector</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">level</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return a selector for lower level entities.</span>
 
@@ -1250,7 +1284,7 @@
             <span class="k">else</span><span class="p">:</span>
                 <span class="k">return</span> <span class="n">Connectivity</span><span class="p">()</span>
 
-        <span class="n">hiinv</span> <span class="o">=</span> <span class="n">hi</span><span class="o">.</span><span class="n">inverse</span><span class="p">()</span>
+        <span class="n">hiinv</span> <span class="o">=</span> <span class="n">hi</span><span class="o">.</span><span class="n">inverse</span><span class="p">(</span><span class="n">expand</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="n">ncon</span> <span class="o">=</span> <span class="p">(</span><span class="n">hiinv</span><span class="o">&gt;=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
         <span class="n">isbrd</span> <span class="o">=</span> <span class="p">(</span><span class="n">ncon</span><span class="o">&lt;=</span><span class="mi">1</span><span class="p">)</span>   <span class="c1"># &lt; 1 should not occur</span>
         <span class="n">brd</span> <span class="o">=</span> <span class="n">lo</span><span class="p">[</span><span class="n">isbrd</span><span class="p">]</span>
@@ -1997,15 +2031,15 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
-        &copy; Copyright 2004-2019, Benedict Verhegghe.
+        &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Nov 12, 2019.
+      Last updated on Sep 15, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

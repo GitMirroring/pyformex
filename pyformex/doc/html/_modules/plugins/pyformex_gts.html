@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>plugins.pyformex_gts &#8212; pyFormex 1.1.99-r1 documentation</title>
+    <title>plugins.pyformex_gts &#8212; pyFormex 2.0 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.0 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,12 +97,12 @@
   <h1>Source code for plugins.pyformex_gts</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 1.0.7  (Mon Jun 17 12:20:39 CEST 2019)</span>
+<span class="c1">##  This file is part of pyFormex 2.0  (Mon Sep 14 12:29:05 CEST 2020)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
 <span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
-<span class="c1">##  Copyright 2004-2019 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Copyright 2004-2020 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
 <span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
 <span class="c1">##</span>
 <span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
@@ -271,10 +271,10 @@
         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Performing boolean operation&quot;</span><span class="p">)</span>
         <span class="n">cmd</span> <span class="o">=</span> <span class="n">f</span><span class="s2">&quot;cd </span><span class="si">{tmpdir}</span><span class="s2"> &amp;&amp; gtsset </span><span class="si">{options}</span><span class="s2"> </span><span class="si">{op}</span><span class="s2"> </span><span class="si">{tmp}</span><span class="s2"> </span><span class="si">{tmp1}</span><span class="s2"> </span><span class="si">{filt}</span><span class="s2">&quot;</span>
         <span class="n">P</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">system</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">stdout</span><span class="o">=</span><span class="nb">open</span><span class="p">(</span><span class="n">tmp2</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">),</span> <span class="n">shell</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="n">verbose</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span> <span class="ow">or</span> <span class="n">verbose</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">out</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">err</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">returncode</span> <span class="ow">or</span> <span class="n">verbose</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">stdout</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">returncode</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span>
             <span class="k">return</span> <span class="kc">None</span>
         <span class="k">if</span> <span class="n">curve</span><span class="p">:</span>
             <span class="n">res</span> <span class="o">=</span> <span class="n">read_gts_intersectioncurve</span><span class="p">(</span><span class="n">tmp2</span><span class="p">)</span>
@@ -313,9 +313,9 @@
         <span class="c1">#print(&quot;Performing inside testing&quot;)</span>
         <span class="n">cmd</span> <span class="o">=</span> <span class="s2">&quot;gtsinside </span><span class="si">%s</span><span class="s2"> </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">tmp</span><span class="p">,</span> <span class="n">tmp1</span><span class="p">)</span>
         <span class="n">P</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">stdout</span><span class="o">=</span><span class="nb">open</span><span class="p">(</span><span class="n">tmp2</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">))</span>
-        <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">returncode</span><span class="p">:</span>
             <span class="c1">#print(&quot;An error occurred during the testing.\nSee file %s for more details.&quot; % tmp2)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">out</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">stdout</span><span class="p">)</span>
             <span class="k">return</span> <span class="kc">None</span>
         <span class="c1">#print(&quot;Reading results from %s&quot; % tmp2)</span>
         <span class="n">ind</span> <span class="o">=</span> <span class="n">fromfile</span><span class="p">(</span><span class="n">tmp2</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">Int</span><span class="p">)</span>
@@ -390,15 +390,15 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.0 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
-        &copy; Copyright 2004-2019, Benedict Verhegghe.
+        &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Nov 12, 2019.
+      Last updated on Sep 15, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

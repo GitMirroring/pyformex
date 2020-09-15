@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>plugins.polygon &#8212; pyFormex 1.1.99-r1 documentation</title>
+    <title>plugins.polygon &#8212; pyFormex 2.0 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.0 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,12 +97,12 @@
   <h1>Source code for plugins.polygon</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 1.0.7  (Mon Jun 17 12:20:39 CEST 2019)</span>
+<span class="c1">##  This file is part of pyFormex 2.0  (Mon Sep 14 12:29:05 CEST 2020)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
 <span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
-<span class="c1">##  Copyright 2004-2019 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Copyright 2004-2020 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
 <span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
 <span class="c1">##</span>
 <span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
@@ -257,7 +257,7 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="c1">#print(&quot;AREA(self) %s&quot; % self.area())</span>
         <span class="c1"># creating elems array at once (more efficient than appending)</span>
-        <span class="kn">from</span> <span class="nn">pyformex.gui.draw</span> <span class="k">import</span> <span class="n">draw</span><span class="p">,</span> <span class="n">pause</span><span class="p">,</span> <span class="n">undraw</span>
+        <span class="c1">#from pyformex.gui.draw import draw, pause, undraw, drawNumbers</span>
         <span class="kn">from</span> <span class="nn">pyformex.geomtools</span> <span class="k">import</span> <span class="n">insideTriangle</span>
         <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span>
         <span class="n">n</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
@@ -267,6 +267,8 @@
         <span class="n">c</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">internalAngles</span><span class="p">()</span>
         <span class="c1"># loop in order of smallest angles</span>
         <span class="n">itri</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="c1">#draw(x)</span>
+        <span class="c1">#drawNumbers(x)</span>
         <span class="k">while</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">3</span><span class="p">:</span>
             <span class="c1">#print(&quot;ANGLES&quot;,c)</span>
             <span class="c1"># try minimal angle</span>
@@ -294,7 +296,7 @@
                 <span class="n">cnew</span> <span class="o">=</span> <span class="n">cn</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">]</span>
                 <span class="n">reme</span> <span class="o">=</span> <span class="n">roll</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="o">-</span><span class="n">j</span><span class="p">)[</span><span class="mi">2</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
                 <span class="n">T</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="n">newtri</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
-                <span class="n">P</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="n">reme</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+                <span class="n">P</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="n">reme</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
                 <span class="n">check</span> <span class="o">=</span> <span class="n">insideTriangle</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="n">P</span><span class="p">)</span>
                 <span class="k">if</span> <span class="ow">not</span> <span class="n">check</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
                     <span class="c1"># Triangle is ok</span>
@@ -333,7 +335,6 @@
 
 
 <span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__draw__&#39;</span><span class="p">:</span>
-
 
     <span class="k">def</span> <span class="nf">randomPL</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">noise</span><span class="o">=</span><span class="mf">0.0</span><span class="p">):</span>
         <span class="n">x</span> <span class="o">=</span> <span class="n">randomNoise</span><span class="p">((</span><span class="n">n</span><span class="p">),</span> <span class="n">r</span><span class="o">*</span><span class="mf">3.</span><span class="p">,</span> <span class="mf">3.</span><span class="p">)</span>
@@ -417,15 +418,15 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.0 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
-        &copy; Copyright 2004-2019, Benedict Verhegghe.
+        &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Nov 12, 2019.
+      Last updated on Sep 15, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>coords &#8212; pyFormex 1.1.99-r1 documentation</title>
+    <title>coords &#8212; pyFormex 2.0 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,12 +97,12 @@
   <h1>Source code for coords</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 1.0.7  (Mon Jun 17 12:20:39 CEST 2019)</span>
+<span class="c1">##  This file is part of pyFormex 2.0  (Mon Sep 14 12:29:05 CEST 2020)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
 <span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
-<span class="c1">##  Copyright 2004-2019 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Copyright 2004-2020 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
 <span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
 <span class="c1">##</span>
 <span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
@@ -3217,18 +3217,22 @@
 <span class="sd">        radius: float, optional</span>
 <span class="sd">            The radius of the sphere, default 1.</span>
 <span class="sd">        center: float :term:`array_like` (3,), optional</span>
-<span class="sd">            The center of the sphere. This point should not be part</span>
-<span class="sd">            the the Coords. The default is the origin of the global axes.</span>
+<span class="sd">            The center of the sphere.</span>
+<span class="sd">            The default is the origin of the global axes.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        Coords</span>
-<span class="sd">            A Coords with the input points projected on the specified sphere.</span>
+<span class="sd">            A Coords with the input points projected from the center</span>
+<span class="sd">            of the sphere onto its surface.</span>
 
 <span class="sd">        Notes</span>
 <span class="sd">        -----</span>
-<span class="sd">        This is a central projection from the center of the sphere. If you</span>
-<span class="sd">        want a parallel projection on a spherical surface, you can use</span>
+<span class="sd">        Points coinciding with the center of the sphere are returned</span>
+<span class="sd">        unchanged.</span>
+
+<span class="sd">        This is a central projection from the center of the sphere.</span>
+<span class="sd">        For a parallel projection on a spherical surface, use</span>
 <span class="sd">        :meth:`map`. See the Examples there.</span>
 
 <span class="sd">        Examples</span>
@@ -3245,12 +3249,10 @@
 
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">d</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">distanceFromPoint</span><span class="p">(</span><span class="n">center</span><span class="p">)</span>
-        <span class="n">s</span> <span class="o">=</span> <span class="n">radius</span> <span class="o">/</span> <span class="n">d</span>
-        <span class="n">f</span> <span class="o">=</span> <span class="bp">self</span> <span class="o">-</span> <span class="n">center</span>
-        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
-            <span class="n">f</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span> <span class="o">*=</span> <span class="n">s</span>
-        <span class="n">f</span> <span class="o">+=</span> <span class="n">center</span>
-        <span class="k">return</span> <span class="n">f</span></div>
+        <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="nb">all</span><span class="o">=</span><span class="s1">&#39;ignore&#39;</span><span class="p">):</span>
+            <span class="n">s</span> <span class="o">=</span> <span class="n">radius</span> <span class="o">/</span> <span class="n">d</span>
+            <span class="n">x</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span> <span class="o">-</span> <span class="n">center</span><span class="p">)</span> <span class="o">*</span> <span class="n">s</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span> <span class="o">+</span> <span class="n">center</span>
+        <span class="k">return</span> <span class="n">x</span></div>
 
 
 <div class="viewcode-block" id="Coords.projectOnCylinder"><a class="viewcode-back" href="../ref/coords.html#coords.Coords.projectOnCylinder">[docs]</a>    <span class="k">def</span> <span class="nf">projectOnCylinder</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1.</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="p">[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">]):</span>
@@ -3664,12 +3666,11 @@
             <span class="n">nboxes</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">nnod</span> <span class="o">//</span> <span class="n">ppb</span><span class="p">)</span>  <span class="c1"># ideal total number of boxes</span>
             <span class="n">vol</span> <span class="o">=</span> <span class="n">esz</span><span class="o">.</span><span class="n">prod</span><span class="p">()</span>
             <span class="c1"># avoid error message on the global sz/nx calculation</span>
-            <span class="n">errh</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">seterr</span><span class="p">(</span><span class="nb">all</span><span class="o">=</span><span class="s1">&#39;ignore&#39;</span><span class="p">)</span>
-            <span class="c1"># set ideal box size, but not smaller than minsize</span>
-            <span class="n">boxsz</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">minsize</span><span class="p">,</span> <span class="p">(</span><span class="n">vol</span><span class="o">/</span><span class="n">nboxes</span><span class="p">)</span> <span class="o">**</span> <span class="p">(</span><span class="mf">1.</span><span class="o">/</span><span class="n">esz</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
-            <span class="n">nx</span> <span class="o">=</span> <span class="p">(</span><span class="n">sz</span><span class="o">/</span><span class="n">boxsz</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
-            <span class="n">dx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">nx</span><span class="o">&gt;</span><span class="mi">0</span><span class="p">,</span> <span class="n">sz</span><span class="o">/</span><span class="n">nx</span><span class="p">,</span> <span class="n">boxsz</span><span class="p">)</span>
-            <span class="n">np</span><span class="o">.</span><span class="n">seterr</span><span class="p">(</span><span class="o">**</span><span class="n">errh</span><span class="p">)</span>
+            <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="nb">all</span><span class="o">=</span><span class="s1">&#39;ignore&#39;</span><span class="p">):</span>
+                <span class="c1"># set ideal box size, but not smaller than minsize</span>
+                <span class="n">boxsz</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">minsize</span><span class="p">,</span> <span class="p">(</span><span class="n">vol</span><span class="o">/</span><span class="n">nboxes</span><span class="p">)</span> <span class="o">**</span> <span class="p">(</span><span class="mf">1.</span><span class="o">/</span><span class="n">esz</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+                <span class="n">nx</span> <span class="o">=</span> <span class="p">(</span><span class="n">sz</span><span class="o">/</span><span class="n">boxsz</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+                <span class="n">dx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">nx</span><span class="o">&gt;</span><span class="mi">0</span><span class="p">,</span> <span class="n">sz</span><span class="o">/</span><span class="n">nx</span><span class="p">,</span> <span class="n">boxsz</span><span class="p">)</span>
 
         <span class="c1"># perform the origin shift and adjust nx to make sure we enclose all</span>
         <span class="n">ox</span> <span class="o">=</span> <span class="n">lo</span> <span class="o">-</span> <span class="n">dx</span><span class="o">*</span><span class="n">shift</span>
@@ -4255,7 +4256,8 @@
 <span class="sd">        Notes</span>
 <span class="sd">        -----</span>
 <span class="sd">        This uses SciPy to compute the convex hull. You need to have</span>
-<span class="sd">        SciPy version 0.12.0 or higher.</span>
+<span class="sd">        SciPy version 0.12.0 or higher. On Debian/Ubuntu-likes install</span>
+<span class="sd">        package &#39;python3-scipy&#39;.</span>
 
 <span class="sd">        See also example ConvexHull.</span>
 
@@ -4696,15 +4698,15 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
-        &copy; Copyright 2004-2019, Benedict Verhegghe.
+        &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Nov 12, 2019.
+      Last updated on Sep 15, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

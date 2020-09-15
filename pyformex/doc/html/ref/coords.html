@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>1. coords — A structured collection of 3D coordinates. &#8212; pyFormex 1.1.99-r1 documentation</title>
+    <title>1. coords — A structured collection of 3D coordinates. &#8212; pyFormex 2.0 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="../refman.html" title="pyFormex reference manual"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -144,7 +144,7 @@ It is used by other classes, such as <a class="reference internal" href="formex.
 capabilities. Applications will mostly use the higher level
 classes, which have more elaborated consistency checking
 and error handling.</p>
-<p><a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> is implemented as a subclass of <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.17)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>,
+<p><a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> is implemented as a subclass of <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.19)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>,
 and thus inherits all its methods and atttributes.
 The last axis of the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> however always has a length equal
 to 3. Each set of 3 values along the last axis are the coordinates (in a
@@ -189,7 +189,7 @@ coordinates of the points.</p>
 <code class="xref py py-data docutils literal notranslate"><span class="pre">numpy.float32</span></code>).</li>
 <li><strong>copy</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, the data are copied. The default setting will try to use
 the original data if possible, e.g. if <cite>data</cite> is a correctly shaped and
-typed <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.17)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>.</li>
+typed <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.19)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>.</li>
 </ul>
 </td>
 </tr>
@@ -474,7 +474,7 @@ sequences, ome for each of the three coordinates.</td>
 <dt id="coords.Coords.pshape">
 <code class="descname">pshape</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/coords.html#Coords.pshape"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#coords.Coords.pshape" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the points shape of the <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> object.</p>
-<p>This is the shape of the <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.17)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a> with the last axis
+<p>This is the shape of the <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.19)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a> with the last axis
 removed.</p>
 <div class="admonition note">
 <p class="first admonition-title">Note</p>
@@ -2766,7 +2766,7 @@ by those along axes <cite>j</cite>.</p>
 <p class="first admonition-title">Warning</p>
 <p class="last">Coords.swapAxes merely changes the order of the elements
 along the last axis of the ndarray.
-This is quite different from <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.ndarray.swapaxes.html#numpy.ndarray.swapaxes" title="(in NumPy v1.17)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">numpy.ndarray.swapaxes()</span></code></a>,
+This is quite different from <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.swapaxes.html#numpy.ndarray.swapaxes" title="(in NumPy v1.19)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">numpy.ndarray.swapaxes()</span></code></a>,
 which is inherited  by the Coords class. The latter method
 interchanges the array axes of the ndarray, and will not yield
 a valid Coords object if the interchange involves the last axis.</p>
@@ -2885,19 +2885,22 @@ This will project each point on its individual plane.</p>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>radius</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em>, </em><em>optional</em>) – The radius of the sphere, default 1.</li>
-<li><strong>center</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,), optional) – The center of the sphere. This point should not be part
-the the Coords. The default is the origin of the global axes.</li>
+<li><strong>center</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,), optional) – The center of the sphere.
+The default is the origin of the global axes.</li>
 </ul>
 </td>
 </tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>Coords</em> – A Coords with the input points projected on the specified sphere.</p>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>Coords</em> – A Coords with the input points projected from the center
+of the sphere onto its surface.</p>
 </td>
 </tr>
 </tbody>
 </table>
 <p class="rubric">Notes</p>
-<p>This is a central projection from the center of the sphere. If you
-want a parallel projection on a spherical surface, you can use
+<p>Points coinciding with the center of the sphere are returned
+unchanged.</p>
+<p>This is a central projection from the center of the sphere.
+For a parallel projection on a spherical surface, use
 <a class="reference internal" href="#coords.Coords.map" title="coords.Coords.map"><code class="xref py py-meth docutils literal notranslate"><span class="pre">map()</span></code></a>. See the Examples there.</p>
 <p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">([[</span><span class="n">x</span><span class="p">,</span><span class="n">x</span><span class="p">,</span><span class="mf">1.</span><span class="p">]</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">4</span><span class="p">)])</span>
@@ -3445,7 +3448,7 @@ but the first axis.</p>
 </tbody>
 </table>
 <p class="rubric">Notes</p>
-<p>This is comparable to <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.append.html#numpy.append" title="(in NumPy v1.17)"><code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.append()</span></code></a>, but the result
+<p>This is comparable to <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.append.html#numpy.append" title="(in NumPy v1.19)"><code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.append()</span></code></a>, but the result
 is a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> object, the default axis is the first one
 instead of the last, and it is a method rather than a function.</p>
 <div class="admonition seealso">
@@ -3491,7 +3494,7 @@ concatenation along the last axis is attempted.</td>
 <p>This is a class method. It is commonly invoked as
 <code class="docutils literal notranslate"><span class="pre">Coords.concatenate</span></code>, and if used as a method on a Coords object,
 that object will not be included in the list.</p>
-<p>It is like <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.concatenate.html#numpy.concatenate" title="(in NumPy v1.17)"><code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.concatenate()</span></code></a> (which it uses internally),
+<p>It is like <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.concatenate.html#numpy.concatenate" title="(in NumPy v1.19)"><code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.concatenate()</span></code></a> (which it uses internally),
 but makes sure to return <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> object, and sets the first
 axis as default instead of the last (which would not make sense).</p>
 <div class="admonition seealso">
@@ -3534,7 +3537,7 @@ axis as default instead of the last (which would not make sense).</p>
 <dt id="coords.Coords.fromstring">
 <em class="property">classmethod </em><code class="descname">fromstring</code><span class="sig-paren">(</span><em>s</em>, <em>sep=' '</em>, <em>ndim=3</em>, <em>count=-1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/coords.html#Coords.fromstring"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#coords.Coords.fromstring" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> object with data from a string.</p>
-<p>This uses <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.fromstring.html#numpy.fromstring" title="(in NumPy v1.17)"><code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.fromstring()</span></code></a> to read coordinates from a
+<p>This uses <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.fromstring.html#numpy.fromstring" title="(in NumPy v1.19)"><code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.fromstring()</span></code></a> to read coordinates from a
 string and creates a Coords object from them.</p>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
@@ -3583,7 +3586,7 @@ be used.</p>
 <dt id="coords.Coords.fromfile">
 <em class="property">classmethod </em><code class="descname">fromfile</code><span class="sig-paren">(</span><em>fil</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/coords.html#Coords.fromfile"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#coords.Coords.fromfile" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read a <a class="reference internal" href="#coords.Coords" title="coords.Coords"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code></a> from file.</p>
-<p>This uses <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.fromfile.html#numpy.fromfile" title="(in NumPy v1.17)"><code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.fromfile()</span></code></a> to read coordinates from a file
+<p>This uses <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.fromfile.html#numpy.fromfile" title="(in NumPy v1.19)"><code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.fromfile()</span></code></a> to read coordinates from a file
 and create a Coords. Coordinates X, Y and Z for subsequent points
 are read from the file. The total number of coordinates on the file
 should be a multiple of 3.</p>
@@ -3593,7 +3596,7 @@ should be a multiple of 3.</p>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>fil</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a><em> or </em><em>file</em>) – If str, it is a file name. An open file object can also be passed</li>
-<li><strong>**kargs</strong> – Arguments to be passed to <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.fromfile.html#numpy.fromfile" title="(in NumPy v1.17)"><code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.fromfile()</span></code></a>.</li>
+<li><strong>**kargs</strong> – Arguments to be passed to <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.fromfile.html#numpy.fromfile" title="(in NumPy v1.19)"><code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.fromfile()</span></code></a>.</li>
 </ul>
 </td>
 </tr>
@@ -3706,7 +3709,8 @@ direction for the 2D version.</p>
 </table>
 <p class="rubric">Notes</p>
 <p>This uses SciPy to compute the convex hull. You need to have
-SciPy version 0.12.0 or higher.</p>
+SciPy version 0.12.0 or higher. On Debian/Ubuntu-likes install
+package ‘python3-scipy’.</p>
 <p>See also example ConvexHull.</p>
 </dd></dl>
 
@@ -4235,15 +4239,15 @@ juxtaposing them.</li>
         <li class="right" >
           <a href="../refman.html" title="pyFormex reference manual"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
-        &copy; Copyright 2004-2019, Benedict Verhegghe.
+        &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Nov 12, 2019.
+      Last updated on Sep 15, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

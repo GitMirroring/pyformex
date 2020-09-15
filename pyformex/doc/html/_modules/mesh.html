@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>mesh &#8212; pyFormex 1.1.99-r1 documentation</title>
+    <title>mesh &#8212; pyFormex 2.0 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,12 +97,12 @@
   <h1>Source code for mesh</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 1.0.7  (Mon Jun 17 12:20:39 CEST 2019)</span>
+<span class="c1">##  This file is part of pyFormex 2.0  (Mon Sep 14 12:29:05 CEST 2020)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
 <span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
-<span class="c1">##  Copyright 2004-2019 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Copyright 2004-2020 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
 <span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
 <span class="c1">##</span>
 <span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
@@ -1229,28 +1229,6 @@
 
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="o">.</span><span class="n">getFreeEntities</span><span class="p">(</span><span class="n">level</span><span class="p">,</span> <span class="n">return_indices</span><span class="p">)</span></div>
 
-        <span class="c1"># hi, lo = self.elems.insertLevel(level)</span>
-        <span class="c1"># if hi.size == 0:</span>
-        <span class="c1">#     if return_indices:</span>
-        <span class="c1">#         return Connectivity(), []</span>
-        <span class="c1">#     else:</span>
-        <span class="c1">#         return Connectivity()</span>
-        <span class="c1">#</span>
-        <span class="c1"># hiinv = hi.inverse()</span>
-        <span class="c1"># ncon = (hiinv&gt;=0).sum(axis=1)</span>
-        <span class="c1"># isbrd = (ncon&lt;=1)   # &lt; 1 should not occur</span>
-        <span class="c1"># brd = lo[isbrd]</span>
-        <span class="c1"># if not return_indices:</span>
-        <span class="c1">#     return brd</span>
-        <span class="c1">#</span>
-        <span class="c1"># # also return indices where the border elements come from</span>
-        <span class="c1"># binv = hiinv[isbrd]</span>
-        <span class="c1"># enr = binv[binv &gt;= 0]  # element number</span>
-        <span class="c1"># a = hi[enr]</span>
-        <span class="c1"># b = np.arange(lo.shape[0])[isbrd].reshape(-1, 1)</span>
-        <span class="c1"># fnr = where(a==b)[1]   # local border part number</span>
-        <span class="c1"># return brd, np.column_stack([enr, fnr])</span>
-
 
 <div class="viewcode-block" id="Mesh.getFreeEntitiesMesh"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.getFreeEntitiesMesh">[docs]</a>    <span class="k">def</span> <span class="nf">getFreeEntitiesMesh</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">level</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">compact</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return a Mesh with lower entities.</span>
@@ -1846,7 +1824,7 @@
 <div class="viewcode-block" id="Mesh.nodeConnections"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.nodeConnections">[docs]</a>    <span class="k">def</span> <span class="nf">nodeConnections</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Find and store the elems connected to nodes.&quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">conn</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">conn</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="o">.</span><span class="n">inverse</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">conn</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="o">.</span><span class="n">inverse</span><span class="p">(</span><span class="n">expand</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">conn</span></div>
 
 
@@ -1858,7 +1836,7 @@
 <div class="viewcode-block" id="Mesh.edgeConnections"><a class="viewcode-back" href="../ref/mesh.html#mesh.Mesh.edgeConnections">[docs]</a>    <span class="k">def</span> <span class="nf">edgeConnections</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Find and store the elems connected to edges.&quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">econn</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">econn</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getElemEdges</span><span class="p">()</span><span class="o">.</span><span class="n">inverse</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">econn</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getElemEdges</span><span class="p">()</span><span class="o">.</span><span class="n">inverse</span><span class="p">(</span><span class="n">expand</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">econn</span></div>
 
 
@@ -2055,7 +2033,7 @@
 
         <span class="n">sel</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">elType</span><span class="p">()</span><span class="o">.</span><span class="n">getEntities</span><span class="p">(</span><span class="n">level</span><span class="p">)</span>
         <span class="n">hi</span><span class="p">,</span> <span class="n">lo</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="o">.</span><span class="n">insertLevel</span><span class="p">(</span><span class="n">sel</span><span class="p">)</span>
-        <span class="n">hiinv</span> <span class="o">=</span> <span class="n">hi</span><span class="o">.</span><span class="n">inverse</span><span class="p">()</span>
+        <span class="n">hiinv</span> <span class="o">=</span> <span class="n">hi</span><span class="o">.</span><span class="n">inverse</span><span class="p">(</span><span class="n">expand</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="n">fm</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span> <span class="n">lo</span><span class="p">)</span>
         <span class="n">sel1</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">elType</span><span class="p">()</span><span class="o">.</span><span class="n">getEntities</span><span class="p">(</span><span class="n">level</span><span class="p">)</span>
         <span class="n">mesh</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span> <span class="n">mesh</span><span class="o">.</span><span class="n">elems</span><span class="o">.</span><span class="n">insertLevel</span><span class="p">(</span><span class="n">sel1</span><span class="p">)[</span><span class="mi">1</span><span class="p">])</span>
@@ -4290,15 +4268,15 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
-        &copy; Copyright 2004-2019, Benedict Verhegghe.
+        &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Nov 12, 2019.
+      Last updated on Sep 15, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

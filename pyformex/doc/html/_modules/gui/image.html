@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>gui.image &#8212; pyFormex 1.1.99-r1 documentation</title>
+    <title>gui.image &#8212; pyFormex 2.0 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.0 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,12 +97,12 @@
   <h1>Source code for gui.image</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 1.0.7  (Mon Jun 17 12:20:39 CEST 2019)</span>
+<span class="c1">##  This file is part of pyFormex 2.0  (Mon Sep 14 12:29:05 CEST 2020)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
 <span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
-<span class="c1">##  Copyright 2004-2019 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Copyright 2004-2020 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
 <span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
 <span class="c1">##</span>
 <span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
@@ -299,7 +299,8 @@
 
     <span class="k">return</span> <span class="n">sta</span></div>
 
-<span class="n">initialize</span><span class="p">()</span>
+<span class="c1"># initialize()</span>
+
 
 <span class="k">if</span> <span class="n">gl2ps</span><span class="p">:</span>
 
@@ -401,11 +402,11 @@
     <span class="c1"># splitting the command line.</span>
     <span class="c1"># TODO: utils should probably be changed to strip quotes after splitting</span>
     <span class="n">P</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">shell</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span><span class="p">:</span>   <span class="c1"># He, isn&#39;t this standard with utils.command?</span>
-        <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">sta</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">err</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">out</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span></div>
+    <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">returncode</span><span class="p">:</span>   <span class="c1"># He, isn&#39;t this standard with utils.command?</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">returncode</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">stdout</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">P</span><span class="o">.</span><span class="n">returncode</span></div>
 
 
 <span class="c1">#### USER FUNCTIONS ################</span>
@@ -639,7 +640,7 @@
         <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">IMAGE</span><span class="p">)</span>
     <span class="n">P</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="n">cmd</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Created file </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">outfile</span><span class="o">.</span><span class="n">resolve</span><span class="p">())</span>
-    <span class="k">return</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span></div>
+    <span class="k">return</span> <span class="n">P</span><span class="o">.</span><span class="n">returncode</span></div>
 
 
 <div class="viewcode-block" id="saveMovie"><a class="viewcode-back" href="../../ref/gui.image.html#gui.image.saveMovie">[docs]</a><span class="k">def</span> <span class="nf">saveMovie</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="nb">format</span><span class="p">,</span> <span class="n">windowname</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
@@ -658,10 +659,10 @@
     <span class="n">cmd</span> <span class="o">=</span> <span class="s2">&quot;xvidcap --fps 5 --window </span><span class="si">%s</span><span class="s2"> --file </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">windowid</span><span class="p">,</span> <span class="n">filename</span><span class="p">)</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">IMAGE</span><span class="p">)</span>
     <span class="n">P</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="n">cmd</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span></div>
+    <span class="k">return</span> <span class="n">P</span><span class="o">.</span><span class="n">returncode</span></div>
 
-
-<span class="n">initialize</span><span class="p">()</span>
+<span class="k">if</span> <span class="ow">not</span> <span class="n">pf</span><span class="o">.</span><span class="n">sphinx</span><span class="p">:</span>
+    <span class="n">initialize</span><span class="p">()</span>
 
 
 <span class="c1">### End</span>
@@ -682,15 +683,15 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.0 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
-        &copy; Copyright 2004-2019, Benedict Verhegghe.
+        &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Nov 12, 2019.
+      Last updated on Sep 15, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

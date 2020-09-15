@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>4. arraytools — A collection of numerical utilities. &#8212; pyFormex 1.1.99-r1 documentation</title>
+    <title>4. arraytools — A collection of numerical utilities. &#8212; pyFormex 2.0 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="mesh.html" title="3. mesh — Finite element meshes in pyFormex."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -375,7 +375,7 @@ of both arrays has the same length, or one of the shapes has a length
 
 <dl class="function">
 <dt id="arraytools.checkArray">
-<code class="descclassname">arraytools.</code><code class="descname">checkArray</code><span class="sig-paren">(</span><em>a</em>, <em>shape=None</em>, <em>kind=None</em>, <em>allow=None</em>, <em>size=None</em>, <em>ndim=None</em>, <em>bcast=None</em>, <em>subok=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/arraytools.html#checkArray"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#arraytools.checkArray" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">arraytools.</code><code class="descname">checkArray</code><span class="sig-paren">(</span><em>a</em>, <em>shape=None</em>, <em>kind=None</em>, <em>allow=None</em>, <em>size=None</em>, <em>ndim=None</em>, <em>bcast=None</em>, <em>subok=False</em>, <em>addaxis=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/arraytools.html#checkArray"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#arraytools.checkArray" title="Permalink to this definition">¶</a></dt>
 <dd><p>Check that an array a has the correct shape, type and/or size.</p>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
@@ -386,19 +386,27 @@ of both arrays has the same length, or one of the shapes has a length
 that can be converted into a numpy array.</li>
 <li><strong>shape</strong> (<em>tuple of ints</em><em>, </em><em>optional</em>) – If provided, the shape of the array should match this value
 along each axis for which a nonzero value is specified. The
-length of the shape tuple should also match.</li>
+length of the shape tuple should also match (unless addaxis=True
+is provided, see below).</li>
 <li><strong>kind</strong> (<em>dtype.kind character code</em><em>, </em><em>optional</em>) – If provided, the array’s dtype.kind should match this value,
 or one of the values in <code class="docutils literal notranslate"><span class="pre">allow</span></code>, if provided.</li>
 <li><strong>allow</strong> (<em>string of dtype.kind character codes</em><em>, </em><em>optional</em>) – If provided, and <code class="docutils literal notranslate"><span class="pre">kind</span></code> is also specified, any of the specified
 array types will also be accepted if it is convertible to the
 specified <code class="docutils literal notranslate"><span class="pre">kind</span></code>. See also Notes below.</li>
 <li><strong>size</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>, </em><em>optional</em>) – If provided, the total array size should match this value.</li>
-<li><strong>ndim</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>, </em><em>optional</em>) – If provided, the array should have precisely <code class="docutils literal notranslate"><span class="pre">ndim</span></code> dimensions.</li>
+<li><strong>ndim</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>, </em><em>optional</em>) – If provided the input array should have exactly <code class="docutils literal notranslate"><span class="pre">ndim</span></code> dimensions
+(unless addaxis=True is provided, see below).</li>
 <li><strong>bcast</strong> (<em>tuple of ints</em><em>, </em><em>optional</em>) – If provided, the array’s shape should be broadcast comaptible with
 the specified shape.</li>
 <li><strong>subok</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, the returned array is of the same class as the input array
 <code class="docutils literal notranslate"><span class="pre">a</span></code>, if possible. If False (default), the returned array is always
 of the base type numpy.ndarray.</li>
+<li><strong>addaxis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>, </em><em>optional</em>) – If False (default), and either ndim or shape are specified,
+the input array should have precisely the number of dimensions
+specified by ndim or the length of shape.
+If True, an input array with less dimensions will automatically
+be transformed by adding length 1 axes at the start of the shape
+tuple until the correct dimension is reached.</li>
 </ul>
 </td>
 </tr>
@@ -440,6 +448,12 @@ integer input but return float32 output.</p>
 <span class="go">array([1, 2])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">checkArray</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">]],</span><span class="n">bcast</span><span class="o">=</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">))</span>
 <span class="go">array([[1, 2], [3, 4]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">checkArray</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">]],</span><span class="n">ndim</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span><span class="n">addaxis</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="go">array([[[1, 2],</span>
+<span class="go">        [3, 4]]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">checkArray</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">]],</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">),</span><span class="n">addaxis</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="go">array([[[1, 2],</span>
+<span class="go">        [3, 4]]])</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -500,54 +514,6 @@ the specified limmits.</p>
 <span class="go">array([0, 1, 2, 5, 7])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">checkUniqueNumbers</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">7</span><span class="p">,</span><span class="o">-</span><span class="mi">2</span><span class="p">],</span><span class="n">nmin</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 <span class="go">array([-2, 0, 1, 5, 7])</span>
-</pre></div>
-</div>
-</dd></dl>
-
-<dl class="function">
-<dt id="arraytools.addAxis">
-<code class="descclassname">arraytools.</code><code class="descname">addAxis</code><span class="sig-paren">(</span><em>a</em>, <em>axis</em>, <em>warn=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/arraytools.html#addAxis"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#arraytools.addAxis" title="Permalink to this definition">¶</a></dt>
-<dd><p>Add an additional axis with length 1 to an array.</p>
-<table class="docutils field-list" frame="void" rules="none">
-<col class="field-name" />
-<col class="field-body" />
-<tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>a</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – The array in wich to add an extra axis.</li>
-<li><strong>axis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Position in the expanded array where the new axis is created.
-Should be in the range [-a.ndim,a.ndim].</li>
-</ul>
-</td>
-</tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>array</em> – Same type and data as <cite>a</cite>, but shape has one extra axis with length 1
-in the specified position.</p>
-</td>
-</tr>
-</tbody>
-</table>
-<div class="admonition note">
-<p class="first admonition-title">Note</p>
-<p class="last">This function is now equivalent to numpy.expand_dims. If a negative value
-is specified, a warning will be issued because of broken compatibility
-with older pyFormex versions (&lt;= 1.0.4).</p>
-</div>
-<p class="rubric">Examples</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">]])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">addAxis</span><span class="p">(</span><span class="n">A</span><span class="p">,</span><span class="mi">0</span><span class="p">)</span>
-<span class="go">array([[[1, 2, 3],</span>
-<span class="go">        [4, 5, 6]]])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">addAxis</span><span class="p">(</span><span class="n">A</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
-<span class="go">array([[[1, 2, 3]],</span>
-<span class="go">&lt;BLANKLINE&gt;</span>
-<span class="go">       [[4, 5, 6]]])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">addAxis</span><span class="p">(</span><span class="n">A</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
-<span class="go">array([[[1],</span>
-<span class="go">        [2],</span>
-<span class="go">        [3]],</span>
-<span class="go">&lt;BLANKLINE&gt;</span>
-<span class="go">       [[4],</span>
-<span class="go">        [5],</span>
-<span class="go">        [6]]])</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1059,7 +1025,7 @@ for uint types. See also the examples below.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>a</strong> (<em>array</em>) – Any <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.17)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a> object.</td>
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>a</strong> (<em>array</em>) – Any <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.19)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a> object.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><ul class="simple">
 <li><em>The string representation of the array as created by its</em></li>
@@ -1146,7 +1112,7 @@ string as separator between the elements.</li>
 <dt id="arraytools.readArray">
 <code class="descclassname">arraytools.</code><code class="descname">readArray</code><span class="sig-paren">(</span><em>fil</em>, <em>dtype</em>, <em>shape</em>, <em>sep=' '</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/arraytools.html#readArray"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#arraytools.readArray" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read data for an array with known size and type from an open file.</p>
-<p>This uses <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.fromfile.html#numpy.fromfile" title="(in NumPy v1.17)"><code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.fromfile()</span></code></a> to read an array with known shape and
+<p>This uses <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.fromfile.html#numpy.fromfile" title="(in NumPy v1.19)"><code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.fromfile()</span></code></a> to read an array with known shape and
 data type from an open file.</p>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
@@ -1751,7 +1717,7 @@ on the directions of the corresponding vectors of B.</p>
 <li><strong>B</strong> (<em>A</em><em>,</em>) – Broadcast compatible arrays containing vectors in the direction of
 axis.</li>
 <li><strong>axis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Axis of A and B in which direction the vectors are layed out.
-Default is the last axis. A and B should have the same length
+Default is the last axis. A and B should have the same dimension
 along this axis.</li>
 </ul>
 </td>
@@ -2444,30 +2410,49 @@ parameter values.</p>
 
 <dl class="function">
 <dt id="arraytools.solveMany">
-<code class="descclassname">arraytools.</code><code class="descname">solveMany</code><span class="sig-paren">(</span><em>A</em>, <em>b</em>, <em>direct=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/arraytools.html#solveMany"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#arraytools.solveMany" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">arraytools.</code><code class="descname">solveMany</code><span class="sig-paren">(</span><em>A</em>, <em>B</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/arraytools.html#solveMany"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#arraytools.solveMany" title="Permalink to this definition">¶</a></dt>
 <dd><p>Solve many systems of linear equations.</p>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>A</strong> (<em>(</em><em>ndof</em><em>,</em><em>ndof</em><em>,</em><em>nsys</em><em>) </em><em>shaped float array</em>) – Coefficient matrices for nsys systems of ndof linear equations
+<li><strong>A</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (nsys,ndof,ndof)) – Coefficient matrices for nsys systems of ndof linear equations
 in ndof unknowns.</li>
-<li><strong>b</strong> (<em>(</em><em>ndof</em><em>,</em><em>nrhs</em><em>,</em><em>nsys</em><em>) </em><em>shaped float array</em>) – Right hand sides for each of the nsys systems of linear equations.
+<li><strong>B</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (nsys,ndof,nrhs)) – Right hand sides for the nsys systems of linear equations in ndof
+unkn owns.
 Each of the nsys systems is solved simultaneously for nrhs right
 hand sides.</li>
-<li><strong>direct</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True (default), systems with ndof=1, 2 or 3 are
-solved with a (faster) direct method instead of using the general
-linear equation solver.</li>
 </ul>
 </td>
 </tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><strong>x</strong> (float array with same shape as <cite>b</cite>) – The set of values <code class="docutils literal notranslate"><span class="pre">x[:,i,j]</span></code> that solve the systems of linear
-equations A[:,:,j].x[:,i,j] = b[:,i,j].</p>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><strong>X</strong> (<em>float array (nsys,ndof,nrhs)</em>) – The set of values X(nsys,ndof,nrhs) that solve the systems of linear
+equations A &#64; X = B, where &#64; is the Python matrix multiplication
+operator. Thus for each set of submatrices A[i], B[i], X[i], the
+normal matrix multiplication holds: A[i] . X[i] = B[i].</p>
 </td>
 </tr>
 </tbody>
 </table>
+<p class="rubric">Notes</p>
+<p>For values of ndof &gt;= 4, a general linear system soultion method is used.
+For values 1, 2 or 3 however, a direct solution method is used which is
+much faster.</p>
+<p class="rubric">Examples</p>
+<p>This example creates random systems and random values for the variables,
+then computes the right hand sides, and solves the equations. Finally
+the found solution is compared with the original values of the unknowns.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">solveRandom</span><span class="p">(</span><span class="n">nsys</span><span class="p">,</span> <span class="n">ndof</span><span class="p">,</span> <span class="n">nrhs</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">nsys</span><span class="p">,</span> <span class="n">ndof</span><span class="p">,</span> <span class="n">ndof</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">nsys</span><span class="p">,</span> <span class="n">ndof</span><span class="p">,</span> <span class="n">nrhs</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">B</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span><span class="n">x</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">A</span><span class="p">,</span><span class="n">X</span><span class="p">)])</span>
+<span class="gp">... </span>    <span class="n">Y</span> <span class="o">=</span> <span class="n">solveMany</span><span class="p">(</span><span class="n">A</span><span class="p">,</span><span class="n">B</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">X</span><span class="p">,</span><span class="n">Y</span><span class="p">,</span><span class="n">atol</span><span class="o">=</span><span class="mf">1.e-4</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">nsys</span><span class="p">,</span> <span class="n">nrhs</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">5</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">([</span><span class="n">solveRandom</span><span class="p">(</span><span class="n">nsys</span><span class="p">,</span><span class="n">ndof</span><span class="p">,</span><span class="n">nrhs</span><span class="p">)</span> <span class="k">for</span> <span class="n">ndof</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">]])</span>
+<span class="go">[True, True, True, True]</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="function">
@@ -2746,7 +2731,7 @@ the corresponding value in <code class="docutils literal notranslate"><span clas
 </pre></div>
 </div>
 <p>The inverse of <code class="docutils literal notranslate"><span class="pre">ind</span></code> can be used to restore A from val.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">inv</span> <span class="o">=</span> <span class="n">inverseIndex</span><span class="p">(</span><span class="n">ind</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">inv</span> <span class="o">=</span> <span class="n">ind</span><span class="o">.</span><span class="n">inverse</span><span class="p">()</span><span class="o">.</span><span class="n">data</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">inv</span><span class="p">)</span>
 <span class="go">[0 1 3 2 1 3 2 3 2 2]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="p">(</span><span class="n">val</span><span class="p">[</span><span class="n">inv</span><span class="p">]</span> <span class="o">==</span> <span class="n">A</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
@@ -3049,7 +3034,7 @@ sorted and the rows are sorted according to their first element.</td>
 <li><code class="docutils literal notranslate"><span class="pre">V.col(0)</span></code> gives the indices of the unique rows.</li>
 <li><code class="docutils literal notranslate"><span class="pre">complement(V.col(0),len(a))</span></code> gives the indices of duplicate rows.</li>
 <li><code class="docutils literal notranslate"><span class="pre">V.col(0)[V.lengths==1]</span></code> gives the indices of rows without duplicate.</li>
-<li><code class="docutils literal notranslate"><span class="pre">Va.inverse(expand=True).reshape(-1)</span></code> returns an index into the unique
+<li><code class="docutils literal notranslate"><span class="pre">Va.inverse().data</span></code> gives an index into the unique
 rows for each of the rows of <code class="docutils literal notranslate"><span class="pre">a</span></code>.</li>
 </ul>
 <div class="admonition seealso">
@@ -3242,18 +3227,42 @@ the target value.</p>
 
 <dl class="function">
 <dt id="arraytools.inverseIndex">
-<code class="descclassname">arraytools.</code><code class="descname">inverseIndex</code><span class="sig-paren">(</span><em>a</em>, <em>sort=True</em>, <em>expand=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/arraytools.html#inverseIndex"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#arraytools.inverseIndex" title="Permalink to this definition">¶</a></dt>
-<dd><p>Create the inverse of a 2D index array.</p>
-<p>A 2D index array is a 2D integer array where only the nonnegative values.
+<code class="descclassname">arraytools.</code><code class="descname">inverseIndex</code><span class="sig-paren">(</span><em>a</em>, <em>sort=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/arraytools.html#inverseIndex"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#arraytools.inverseIndex" title="Permalink to this definition">¶</a></dt>
+<dd><p>Create the inverse of a 2D-index array.</p>
+<p>A 2D-index array is a 2D integer array where only the nonnegative values.
 are relevant. Negative values are flagging a non-existent element. This
 allows for rows with different number of entries.
 While in most practical cases all (non-negative) values in a row are
 unique, this is not a requirement.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>a</strong> (<a class="reference internal" href="../glossary.html#term-varray-like"><span class="xref std std-term">varray_like</span></a>.) – The input index table. This can be anything that is acceptable as
+data for the Varray constructor.</li>
+<li><strong>sort</strong> (<em>bool.</em>) – If True, the values on each row of the returned index are sorted.
+The default (False) will leave the values in the order obtained
+by the algorithm, which depends on Python/numpy sorting.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><strong>inv</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.19)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – The inverse index as an array. Each row <code class="docutils literal notranslate"><span class="pre">i</span></code> of the inverse index
+contains the numbers of the rows of the input in which a value <code class="docutils literal notranslate"><span class="pre">i</span></code>
+appeared, and padded with -1 values to make all rows equal length.
+With <code class="docutils literal notranslate"><span class="pre">sort=True</span></code>, the values on each row are guaranteed to be sorted.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<p class="last"><code class="xref py py-func docutils literal notranslate"><span class="pre">Varray.inverse()</span></code></p>
+</div>
 <div class="admonition note">
 <p class="first admonition-title">Note</p>
-<p class="last">This function is a wrapper around <a class="reference internal" href="varray.html#varray.inverseIndex" title="varray.inverseIndex"><code class="xref py py-func docutils literal notranslate"><span class="pre">varray.inverseIndex()</span></code></a> with
-other default values for the optional arguments. See there for parameters
-and return values.</p>
+<p class="last">If the same value occurs multiple times on the same row of the input,
+the inverse index will also contain repeated row numbers for that value.</p>
 </div>
 <p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">]])</span>
@@ -3270,21 +3279,8 @@ and return values.</p>
 <span class="go"> [-1 -1  3]]</span>
 </pre></div>
 </div>
-<p>We can use <a class="reference internal" href="varray.html#varray.Varray" title="varray.Varray"><code class="xref py py-class docutils literal notranslate"><span class="pre">varray.Varray</span></code></a> to get rid of the -1 entries:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">inv1</span> <span class="o">=</span> <span class="n">inverseIndex</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">]],</span><span class="n">expand</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">inv1</span><span class="p">)</span>
-<span class="go">Varray (4,3)</span>
-<span class="go">  [0 1 3]</span>
-<span class="go">  [0 2]</span>
-<span class="go">  [1 2]</span>
-<span class="go">  [3]</span>
-<span class="go">&lt;BLANKLINE&gt;</span>
-</pre></div>
-</div>
-<p>In both cases, the inverse of the inverse returns the original:</p>
+<p>The inverse of the inverse returns the original:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="p">(</span><span class="n">inverseIndex</span><span class="p">(</span><span class="n">inv</span><span class="p">)</span> <span class="o">==</span> <span class="n">A</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
-<span class="go">True</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="p">(</span><span class="n">inverseIndex</span><span class="p">(</span><span class="n">inv1</span><span class="p">)</span> <span class="o">==</span> <span class="n">A</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
 <span class="go">True</span>
 </pre></div>
 </div>
@@ -3691,7 +3687,7 @@ as the input array.</td>
 <dd>determinant of (3,3) matrices</dd>
 <dt><a class="reference internal" href="#arraytools.det4" title="arraytools.det4"><code class="xref py py-func docutils literal notranslate"><span class="pre">det4()</span></code></a></dt>
 <dd>determinant of (4,4) matrices</dd>
-<dt><a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.linalg.det.html#numpy.linalg.det" title="(in NumPy v1.17)"><code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.linalg.det()</span></code></a></dt>
+<dt><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.linalg.det.html#numpy.linalg.det" title="(in NumPy v1.19)"><code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.linalg.det()</span></code></a></dt>
 <dd>determinant of any size matrix</dd>
 </dl>
 </div>
@@ -3730,7 +3726,7 @@ as the input array.</td>
 <dd>determinant of (2,2) matrices</dd>
 <dt><a class="reference internal" href="#arraytools.det4" title="arraytools.det4"><code class="xref py py-func docutils literal notranslate"><span class="pre">det4()</span></code></a></dt>
 <dd>determinant of (4,4) matrices</dd>
-<dt><a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.linalg.det.html#numpy.linalg.det" title="(in NumPy v1.17)"><code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.linalg.det()</span></code></a></dt>
+<dt><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.linalg.det.html#numpy.linalg.det" title="(in NumPy v1.19)"><code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.linalg.det()</span></code></a></dt>
 <dd>determinant of any size matrix</dd>
 </dl>
 </div>
@@ -3770,7 +3766,7 @@ as the input array.</td>
 <dd>determinant of (2,2) matrices</dd>
 <dt><a class="reference internal" href="#arraytools.det3" title="arraytools.det3"><code class="xref py py-func docutils literal notranslate"><span class="pre">det3()</span></code></a></dt>
 <dd>determinant of (3,3) matrices</dd>
-<dt><a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.linalg.det.html#numpy.linalg.det" title="(in NumPy v1.17)"><code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.linalg.det()</span></code></a></dt>
+<dt><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.linalg.det.html#numpy.linalg.det" title="(in NumPy v1.19)"><code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.linalg.det()</span></code></a></dt>
 <dd>determinant of any size matrix</dd>
 </dl>
 </div>
@@ -4498,15 +4494,15 @@ is the Python built-in string converter.</li>
         <li class="right" >
           <a href="mesh.html" title="3. mesh — Finite element meshes in pyFormex."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
-        &copy; Copyright 2004-2019, Benedict Verhegghe.
+        &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Nov 12, 2019.
+      Last updated on Sep 15, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

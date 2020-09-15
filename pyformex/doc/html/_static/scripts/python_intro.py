@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python
 """Python intro
 
 A short introduction to some aspects of the Python programming language

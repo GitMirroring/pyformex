@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>28. utils — A collection of miscellaneous utility functions. &#8212; pyFormex 1.1.99-r1 documentation</title>
+    <title>28. utils — A collection of miscellaneous utility functions. &#8212; pyFormex 2.0 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="trisurface.html" title="27. trisurface — Operations on triangulated surfaces."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -84,8 +84,9 @@
   <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
 <li><a class="reference internal" href="#">28. <code class="docutils literal notranslate"><span class="pre">utils</span></code> — A collection of miscellaneous utility functions.</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-utils">28.1. Classes defined in module utils</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-utils">28.2. Functions defined in module utils</a></li>
+<li><a class="reference internal" href="#module-attributes">28.1. Module attributes</a></li>
+<li><a class="reference internal" href="#classes-defined-in-module-utils">28.2. Classes defined in module utils</a></li>
+<li><a class="reference internal" href="#functions-defined-in-module-utils">28.3. Functions defined in module utils</a></li>
 </ul>
 </li>
 </ul>
@@ -124,14 +125,16 @@ Because there are so many and they are so widely used, the utils module
 is imported in the environment where scripts and apps are executed, so
 that users can always call the utils functions without explicitely
 importing the module.</p>
+<div class="section" id="module-attributes">
+<h2>28.1. Module attributes<a class="headerlink" href="#module-attributes" title="Permalink to this headline">¶</a></h2>
 <dl class="attribute">
 <dt id="utils.FileTypes">
 <code class="descclassname">utils.</code><code class="descname">FileTypes</code><a class="headerlink" href="#utils.FileTypes" title="Permalink to this definition">¶</a></dt>
 <dd><p>A collection of <a class="reference internal" href="#utils.FileType" title="utils.FileType"><code class="xref py py-class docutils literal notranslate"><span class="pre">FileType</span></code></a> records. Each FileType instance holds
 the definition of a file type, and is accessible from this dict with a
-simple mnemonic key. See <a class="reference internal" href="#utils.fileDescription" title="utils.fileDescription"><code class="xref py py-func docutils literal notranslate"><span class="pre">fileDescription()</span></code></a> for the list of built-in
-file types: these are the ones that are in use by pyFormex. But users
-can add theur own definitions too.</p>
+simple mnemonic key. These are the ones that are commonly used in
+pyFormex.  But users can add their own definitions too, just by creating
+an instance of <a class="reference internal" href="#utils.FileType" title="utils.FileType"><code class="xref py py-class docutils literal notranslate"><span class="pre">FileType</span></code></a>.</p>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
 <col class="field-body" />
@@ -142,8 +145,43 @@ can add theur own definitions too.</p>
 </table>
 </dd></dl>
 
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">k</span><span class="p">,</span><span class="n">v</span> <span class="ow">in</span> <span class="n">FileTypes</span><span class="o">.</span><span class="n">items</span><span class="p">():</span> <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;</span><span class="si">{k}</span><span class="s2"> = &#39;</span><span class="si">{v}</span><span class="s2">&#39;&quot;</span><span class="p">)</span>
+<span class="go">all = &#39;All files (*)&#39;</span>
+<span class="go">ccx = &#39;CalCuliX files (*.dat *.inp)&#39;</span>
+<span class="go">dcm = &#39;DICOM images (*.dcm)&#39;</span>
+<span class="go">dxf = &#39;AutoCAD DXF files (*.dxf)&#39;</span>
+<span class="go">dxftext = &#39;Converted AutoCAD files (*.dxftext)&#39;</span>
+<span class="go">flavia = &#39;flavia results (*.flavia.msh *.flavia.res)&#39;</span>
+<span class="go">gts = &#39;GTS files (*.gts)&#39;</span>
+<span class="go">gz = &#39;Compressed files (*.gz *.bz2)&#39;</span>
+<span class="go">html = &#39;Web pages (*.html)&#39;</span>
+<span class="go">icon = &#39;Icons (*.xpm)&#39;</span>
+<span class="go">img = &#39;Images (*.png *.jpg *.jpeg *.eps *.gif *.bmp)&#39;</span>
+<span class="go">inp = &#39;Abaqus or CalCuliX input files (*.inp)&#39;</span>
+<span class="go">neu = &#39;Gambit Neutral files (*.neu)&#39;</span>
+<span class="go">obj = &#39;Wavefront OBJ files (*.obj)&#39;</span>
+<span class="go">off = &#39;Geomview object files (*.off)&#39;</span>
+<span class="go">pgf = &#39;pyFormex geometry files (*.pgf)&#39;</span>
+<span class="go">ply = &#39;Stanford Polygon File Format files (*.ply)&#39;</span>
+<span class="go">png = &#39;PNG images (*.png)&#39;</span>
+<span class="go">postproc = &#39;Postproc scripts (*.post.py)&#39;</span>
+<span class="go">pyformex = &#39;pyFormex scripts (*.py *.pye)&#39;</span>
+<span class="go">pyf = &#39;pyFormex projects (*.pyf)&#39;</span>
+<span class="go">pzf = &#39;pyFormex zip files (*.pzf)&#39;</span>
+<span class="go">smesh = &#39;Tetgen surface mesh files (*.smesh)&#39;</span>
+<span class="go">stl = &#39;STL files (*.stl)&#39;</span>
+<span class="go">stlb = &#39;Binary STL files (*.stl)&#39;</span>
+<span class="go">surface = &#39;Surface models (*.off *.gts *.stl)&#39;</span>
+<span class="go">tetsurf = &#39;Tetgen surface (*.smesh)&#39;</span>
+<span class="go">tetgen = &#39;Tetgen files (*.poly *.smesh *.ele *.face *.edge *.node *.neigh)&#39;</span>
+<span class="go">vtk = &#39;VTK types (*.vtk *.vtp)&#39;</span>
+<span class="go">vtp = &#39;vtkPolyData file (*.vtp)&#39;</span>
+</pre></div>
+</div>
+</div>
 <div class="section" id="classes-defined-in-module-utils">
-<h2>28.1. Classes defined in module utils<a class="headerlink" href="#classes-defined-in-module-utils" title="Permalink to this headline">¶</a></h2>
+<h2>28.2. Classes defined in module utils<a class="headerlink" href="#classes-defined-in-module-utils" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="utils.FileType">
 <em class="property">class </em><code class="descclassname">utils.</code><code class="descname">FileType</code><span class="sig-paren">(</span><em>key</em>, <em>text</em>, <em>*suffixes</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#FileType"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.FileType" title="Permalink to this definition">¶</a></dt>
@@ -166,6 +204,13 @@ the file type.</li>
 </tr>
 </tbody>
 </table>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><a class="reference internal" href="#utils.FileTypes" title="utils.FileTypes"><code class="xref py py-class docutils literal notranslate"><span class="pre">FileTypes</span></code></a></dt>
+<dd>the set of FileType’s knownd by pyFormex</dd>
+</dl>
+</div>
 <dl class="method">
 <dt id="utils.FileType.suffixes">
 <code class="descname">suffixes</code><span class="sig-paren">(</span><em>compr=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#FileType.suffixes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.FileType.suffixes" title="Permalink to this definition">¶</a></dt>
@@ -527,12 +572,64 @@ UNIX-like shell command to select all the generated file names.</p>
 
 </div>
 <div class="section" id="functions-defined-in-module-utils">
-<h2>28.2. Functions defined in module utils<a class="headerlink" href="#functions-defined-in-module-utils" title="Permalink to this headline">¶</a></h2>
+<h2>28.3. Functions defined in module utils<a class="headerlink" href="#functions-defined-in-module-utils" title="Permalink to this headline">¶</a></h2>
+<dl class="function">
+<dt id="utils.rev_lookup">
+<code class="descclassname">utils.</code><code class="descname">rev_lookup</code><span class="sig-paren">(</span><em>dictionary</em>, <em>value</em>, <em>default=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#rev_lookup"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.rev_lookup" title="Permalink to this definition">¶</a></dt>
+<dd><p>Reverse lookup in a dict</p>
+<p>Lookup a value in a dict, and return its key (the first match).</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>dictionary</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.8)"><em>dict</em></a>) – The dict in which to lookup a value</li>
+<li><strong>value</strong> (<em>anything</em>) – The value to lookup in the dict</li>
+<li><strong>default</strong> (<em>anything</em>) – The key to return if the value was not found</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><strong>key</strong> (<em>anything</em>) – The first key in the dict whose value matches the given <code class="docutils literal notranslate"><span class="pre">value</span></code>,
+or <code class="docutils literal notranslate"><span class="pre">default</span></code> if no match was found.</p>
+</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="function">
+<dt id="utils.warningCategory">
+<code class="descclassname">utils.</code><code class="descname">warningCategory</code><span class="sig-paren">(</span><em>category</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#warningCategory"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.warningCategory" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return a warning category and its alias</p>
+<p>The input can be a category or an alias. Returns both as a tuple
+(alias, category).
+Invalid values return the default category (‘W’, Warning).</p>
+</dd></dl>
+
+<dl class="function">
+<dt id="utils.warningAction">
+<code class="descclassname">utils.</code><code class="descname">warningAction</code><span class="sig-paren">(</span><em>action</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#warningAction"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.warningAction" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return a warning action and its alias</p>
+<p>The input can be an action string or an alias. Returns both as a tuple
+(alias, action).
+Invalid values return the default action (‘i’, ‘ignore’).</p>
+</dd></dl>
+
 <dl class="function">
 <dt id="utils.filterWarning">
-<code class="descclassname">utils.</code><code class="descname">filterWarning</code><span class="sig-paren">(</span><em>message</em>, <em>module=''</em>, <em>category='U'</em>, <em>action='ignore'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#filterWarning"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.filterWarning" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">filterWarning</code><span class="sig-paren">(</span><em>message</em>, <em>module=''</em>, <em>category='U'</em>, <em>action='i'</em>, <em>save=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#filterWarning"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.filterWarning" title="Permalink to this definition">¶</a></dt>
 <dd><p>Add a warning message to the warnings filter.</p>
 <p>category can be a Warning subclass or a key in the _warn_category dict</p>
+<p>If save is True, the filter is saved in the user settings for future
+sessions.</p>
+</dd></dl>
+
+<dl class="function">
+<dt id="utils.resetWarningFilters">
+<code class="descclassname">utils.</code><code class="descname">resetWarningFilters</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#resetWarningFilters"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.resetWarningFilters" title="Permalink to this definition">¶</a></dt>
+<dd><p>Reset the warning filters</p>
+<p>Reset the warning filters to the Python defaults plus the ones
+listed in the ‘warnings/filters’ configuration variable.</p>
 </dd></dl>
 
 <dl class="function">
@@ -577,87 +674,90 @@ at the first execution of <cite>old</cite>.</p>
 
 <dl class="function">
 <dt id="utils.system">
-<code class="descclassname">utils.</code><code class="descname">system</code><span class="sig-paren">(</span><em>cmd</em>, <em>timeout=None</em>, <em>wait=True</em>, <em>verbose=False</em>, <em>raise_error=False</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#system"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.system" title="Permalink to this definition">¶</a></dt>
-<dd><p>Execute an external command.</p>
-<p>This and the more user oriented <a class="reference internal" href="#utils.command" title="utils.command"><code class="xref py py-func docutils literal notranslate"><span class="pre">command()</span></code></a> are the
-prefered ways to execute external commands from inside pyFormex.</p>
+<code class="descclassname">utils.</code><code class="descname">system</code><span class="sig-paren">(</span><em>args</em>, <em>*</em>, <em>wait=True</em>, <em>verbose=False</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#system"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.system" title="Permalink to this definition">¶</a></dt>
+<dd><p>Execute a command through the operating system.</p>
+<p>This is a wrapper around the process.run and process.start functions,
+aimed particularly at the pyFormex GUI user:</p>
+<ul class="simple">
+<li>there is a common interface for both functions,</li>
+<li>the <cite>verbose</cite> option provides effortless extra feedback,</li>
+<li>the outcome of the last command is saved for later consultation.</li>
+</ul>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>cmd</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – The command to be executed</li>
-<li><strong>timeout</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em>, </em><em>optional</em>) – If specified and &gt; 0.0, the command will time out and be terminated
-or killed after the specified number of seconds.</li>
-<li><strong>wait</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True (default), the caller waits for the process to terminate.
-Setting this value to False will allow the caller to continue
-immediately, but it will not be able to retrieve the standard output
-and standard error of the process.</li>
-<li><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – <p>If True, some extra informative messages are printed:</p>
-<ul>
-<li>the command that will be run,</li>
-<li>an occurring timeout condition,</li>
-<li>in case of a nonzero exit, the full stdout, exit status and stderr.</li>
-</ul>
-</li>
-<li><strong>raise_error</strong> (<em>bool.</em>) – If True, and verbose is True, and the command fails to execute or
-returns with a nonzero return code other than one cause by a timeout,
-an error is raised.</li>
-<li><strong>kargs</strong> (<em>optional keyword parameters</em>) – Additional parameters that are passed to the Popen constructor.
-See the Python documentation for full info.
-Some often used parameters are below.</li>
-<li><strong>shell</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – <p>The default (False) is to run the command as a subprocess. This
-has limitations however, as it will only accept parameters that
-are processed by that command. Typically, you can not use
-composite commands, I/O redirection, glob expansions.</p>
-<p>With <code class="docutils literal notranslate"><span class="pre">shell=True</span></code>, the command is run in a new shell.
-The <code class="docutils literal notranslate"><span class="pre">cmd</span></code> should then be specified exactly as it would be
-entered in a shell, and can contain anything the shell will accept.</p>
-</li>
-<li><strong>stdout</strong> (<em>open file object</em>) – If specified, the standard output of the command will
-be written to that file.</li>
-<li><strong>stdin</strong> (<em>open file object</em>) – If specified, the standard input of the command will
-be read from that file.</li>
+<li><strong>args</strong> (<em>string</em><em> or </em><em>sequence of program arguments.</em>) – The command to be executed. It is passed together with <cite>**kargs</cite>
+to process.run or process.start.</li>
+<li><strong>wait</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True (default) the command is executed by process.run, waiting
+for the outcome. If False, the command is executed by process.start,
+returning immediately and not waiting for the result</li>
+<li><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, the command and (in case of failure, timeout or error exit)
+a report of its outcome, are written to stdout.</li>
+<li><strong>**kargs</strong> (<em>keyword arguments</em>) – Any keyword arguments accepted by <a class="reference internal" href="process.html#process.run" title="process.run"><code class="xref py py-func docutils literal notranslate"><span class="pre">process.run()</span></code></a> (if <cite>wait</cite>
+is True) or <a class="reference internal" href="process.html#process.start" title="process.start"><code class="xref py py-func docutils literal notranslate"><span class="pre">process.start()</span></code></a> (if <cite>wait</cite> is False).
+See the Python documentation for <a class="reference external" href="https://docs.python.org/3/library/subprocess.html#subprocess.run" title="(in Python v3.8)"><code class="xref py py-func docutils literal notranslate"><span class="pre">subprocess.run()</span></code></a> for full info.</li>
 </ul>
 </td>
 </tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><code class="xref py py-class docutils literal notranslate"><span class="pre">Process</span></code> object. – The Process used to run the command. This gives access to all
-its info, like the exit code, stdout and stderr, and whether the command
-timed out or not. See <code class="xref py py-class docutils literal notranslate"><span class="pre">Process</span></code> for more info.</p>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><code class="xref py py-class docutils literal notranslate"><span class="pre">DoneProcess</span></code> or subprocess.Popen – If <cite>wait</cite> is True, returns a <code class="xref py py-class docutils literal notranslate"><span class="pre">DoneProcess</span></code> with the ourcome of
+the command.
+If <cite>wait</cite> is False, returns a subprocess.Popen which can be used to
+communicate with the started subprocess.</p>
 </td>
 </tr>
 </tbody>
 </table>
-<p class="rubric">Notes</p>
-<p>The returned Process is also saved as the global variable
-<code class="xref py py-attr docutils literal notranslate"><span class="pre">last_command</span></code> to allow checking the outcome of the command
-from other places but the caller.</p>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><a class="reference internal" href="process.html#process.run" title="process.run"><code class="xref py py-func docutils literal notranslate"><span class="pre">process.run()</span></code></a></dt>
+<dd>run a command and wait for its outcome</dd>
+<dt><a class="reference internal" href="process.html#process.start" title="process.start"><code class="xref py py-func docutils literal notranslate"><span class="pre">process.start()</span></code></a></dt>
+<dd>start a subprocess but do not wait for its outcome</dd>
+<dt><a class="reference internal" href="#utils.command" title="utils.command"><code class="xref py py-func docutils literal notranslate"><span class="pre">command()</span></code></a></dt>
+<dd>call <a class="reference internal" href="#utils.system" title="utils.system"><code class="xref py py-func docutils literal notranslate"><span class="pre">system()</span></code></a> with some other defaults</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">P</span> <span class="o">=</span> <span class="n">system</span><span class="p">(</span><span class="s2">&quot;pwd&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">P</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span> <span class="o">==</span> <span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">()</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">P</span> <span class="o">=</span> <span class="n">system</span><span class="p">(</span><span class="s1">&#39;true&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">P</span>
+<span class="go">DoneProcess(args=[&#39;true&#39;], returncode=0, stdout=&#39;&#39;, stderr=&#39;&#39;)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">P</span> <span class="o">=</span> <span class="n">system</span><span class="p">(</span><span class="s1">&#39;false&#39;</span><span class="p">,</span> <span class="n">capture_output</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">P</span>
+<span class="go">DoneProcess(args=[&#39;false&#39;], returncode=1)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">P</span> <span class="o">=</span> <span class="n">system</span><span class="p">(</span><span class="s1">&#39;False&#39;</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="go">Running command: False</span>
+<span class="go">DoneProcess report</span>
+<span class="go">args: [&#39;False&#39;]</span>
+<span class="go">Command failed to run!</span>
+<span class="go">returncode: 127</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">P</span> <span class="o">=</span> <span class="n">system</span><span class="p">(</span><span class="s2">&quot;sleep 5&quot;</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="go">Running command: sleep 5</span>
+<span class="go">DoneProcess report</span>
+<span class="go">args: [&#39;sleep&#39;, &#39;5&#39;]</span>
+<span class="go">returncode: -1</span>
+<span class="go">timedout: True</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="function">
 <dt id="utils.command">
-<code class="descclassname">utils.</code><code class="descname">command</code><span class="sig-paren">(</span><em>cmd</em>, <em>verbose=True</em>, <em>raise_error=True</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#command"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.command" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">utils.</code><code class="descname">command</code><span class="sig-paren">(</span><em>cmd</em>, <em>verbose=True</em>, <em>check=True</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#command"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.command" title="Permalink to this definition">¶</a></dt>
 <dd><p>Run an external command in a user friendly way.</p>
 <p>This is equivalent with the <a class="reference internal" href="#utils.system" title="utils.system"><code class="xref py py-func docutils literal notranslate"><span class="pre">system()</span></code></a> function but has
-verbose=True and raise_error=True options on by default.</p>
-</dd></dl>
-
-<dl class="function">
-<dt id="utils.lastCommandReport">
-<code class="descclassname">utils.</code><code class="descname">lastCommandReport</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#lastCommandReport"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.lastCommandReport" title="Permalink to this definition">¶</a></dt>
-<dd><p>Produce a report about the last run external command.</p>
-<table class="docutils field-list" frame="void" rules="none">
-<col class="field-name" />
-<col class="field-body" />
-<tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><em>str</em> – An extensive report about the last run command, including
-output and error messages.</td>
-</tr>
-</tbody>
-</table>
-<p class="rubric">Notes</p>
-<p>This is mostly useful in interactive work, to find out
-why a command failed.</p>
+verbose=True and check=True options on by default.</p>
 </dd></dl>
 
 <dl class="function">
@@ -768,40 +868,6 @@ his filters himself.</li>
 <span class="go">&#39;*.inp&#39;</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">fileDescription</span><span class="p">(</span><span class="s1">&#39;pgf&#39;</span><span class="p">,</span><span class="n">compr</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="go">&#39;pyFormex geometry files (*.pgf *.pgf.gz *.pgf.bz2)&#39;</span>
-</pre></div>
-</div>
-<p>This lists all known types in pyFormex:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">k</span><span class="p">,</span><span class="n">v</span> <span class="ow">in</span> <span class="n">FileTypes</span><span class="o">.</span><span class="n">items</span><span class="p">():</span> <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;</span><span class="si">{k}</span><span class="s2"> = &#39;</span><span class="si">{v}</span><span class="s2">&#39;&quot;</span><span class="p">)</span>
-<span class="go">all = &#39;All files (*)&#39;</span>
-<span class="go">ccx = &#39;CalCuliX files (*.dat *.inp)&#39;</span>
-<span class="go">dcm = &#39;DICOM images (*.dcm)&#39;</span>
-<span class="go">dxf = &#39;AutoCAD DXF files (*.dxf)&#39;</span>
-<span class="go">dxftext = &#39;Converted AutoCAD files (*.dxftext)&#39;</span>
-<span class="go">flavia = &#39;flavia results (*.flavia.msh *.flavia.res)&#39;</span>
-<span class="go">gts = &#39;GTS files (*.gts)&#39;</span>
-<span class="go">gz = &#39;Compressed files (*.gz *.bz2)&#39;</span>
-<span class="go">html = &#39;Web pages (*.html)&#39;</span>
-<span class="go">icon = &#39;Icons (*.xpm)&#39;</span>
-<span class="go">img = &#39;Images (*.png *.jpg *.jpeg *.eps *.gif *.bmp)&#39;</span>
-<span class="go">inp = &#39;Abaqus or CalCuliX input files (*.inp)&#39;</span>
-<span class="go">neu = &#39;Gambit Neutral files (*.neu)&#39;</span>
-<span class="go">obj = &#39;Wavefront OBJ files (*.obj)&#39;</span>
-<span class="go">off = &#39;Geomview object files (*.off)&#39;</span>
-<span class="go">pgf = &#39;pyFormex geometry files (*.pgf)&#39;</span>
-<span class="go">ply = &#39;Stanford Polygon File Format files (*.ply)&#39;</span>
-<span class="go">png = &#39;PNG images (*.png)&#39;</span>
-<span class="go">postproc = &#39;Postproc scripts (*.post.py)&#39;</span>
-<span class="go">pyformex = &#39;pyFormex scripts (*.py *.pye)&#39;</span>
-<span class="go">pyf = &#39;pyFormex projects (*.pyf)&#39;</span>
-<span class="go">pzf = &#39;pyFormex zip files (*.pzf)&#39;</span>
-<span class="go">smesh = &#39;Tetgen surface mesh files (*.smesh)&#39;</span>
-<span class="go">stl = &#39;STL files (*.stl)&#39;</span>
-<span class="go">stlb = &#39;Binary STL files (*.stl)&#39;</span>
-<span class="go">surface = &#39;Surface models (*.off *.gts *.stl)&#39;</span>
-<span class="go">tetsurf = &#39;Tetgen surface (*.smesh)&#39;</span>
-<span class="go">tetgen = &#39;Tetgen files (*.poly *.smesh *.ele *.face *.edge *.node *.neigh)&#39;</span>
-<span class="go">vtk = &#39;VTK types (*.vtk *.vtp)&#39;</span>
-<span class="go">vtp = &#39;vtkPolyData file (*.vtp)&#39;</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1679,13 +1745,23 @@ printing of some special key values.</p>
 </dd></dl>
 
 <dl class="function">
-<dt id="utils.listAllFonts">
-<code class="descclassname">utils.</code><code class="descname">listAllFonts</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#listAllFonts"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.listAllFonts" title="Permalink to this definition">¶</a></dt>
-<dd><p>List all fonts known to the system.</p>
-<p>Returns a sorted list of path names to all the font files
-found on the system.</p>
-<p>This uses fontconfig and will produce a warning if fontconfig is not
-installed.</p>
+<dt id="utils.listFonts">
+<code class="descclassname">utils.</code><code class="descname">listFonts</code><span class="sig-paren">(</span><em>mono=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#listFonts"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.listFonts" title="Permalink to this definition">¶</a></dt>
+<dd><p>List the fonts known to the system.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>mono</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, only returns the monospace fonts. Default is to return all
+fonts.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body">list of <code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code> – A list of the font files found on the system.</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Notes</p>
+<p>This uses the ‘fc-list’ command from the fontconfig package and will
+produce a warning if fontconfig is not installed.</p>
 </dd></dl>
 
 <dl class="function">
@@ -1707,15 +1783,19 @@ configuration variable.</td>
 </dd></dl>
 
 <dl class="function">
-<dt id="utils.listMonoFonts">
-<code class="descclassname">utils.</code><code class="descname">listMonoFonts</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#listMonoFonts"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.listMonoFonts" title="Permalink to this definition">¶</a></dt>
-<dd><p>List all monospace font files found on the system.</p>
-</dd></dl>
-
-<dl class="function">
 <dt id="utils.defaultMonoFont">
 <code class="descclassname">utils.</code><code class="descname">defaultMonoFont</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#defaultMonoFont"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.defaultMonoFont" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a default monospace font for the system.</p>
+</dd></dl>
+
+<dl class="function">
+<dt id="utils.listMonoFonts">
+<code class="descclassname">utils.</code><code class="descname">listMonoFonts</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#listMonoFonts"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.listMonoFonts" title="Permalink to this definition">¶</a></dt>
+<dd><p>List only the monospace fonts</p>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<p class="last"><a class="reference internal" href="#utils.listFonts" title="utils.listFonts"><code class="xref py py-func docutils literal notranslate"><span class="pre">listFonts()</span></code></a></p>
+</div>
 </dd></dl>
 
 <dl class="function">
@@ -1779,15 +1859,15 @@ To search other containers, add handlers to iterate over their contents:</p>
         <li class="right" >
           <a href="trisurface.html" title="27. trisurface — Operations on triangulated surfaces."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
-        &copy; Copyright 2004-2019, Benedict Verhegghe.
+        &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Nov 12, 2019.
+      Last updated on Sep 15, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

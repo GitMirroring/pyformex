@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>70. plugins.nurbs — Using NURBS in pyFormex. &#8212; pyFormex 1.1.99-r1 documentation</title>
+    <title>70. plugins.nurbs — Using NURBS in pyFormex. &#8212; pyFormex 2.0 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="plugins.neu_exp.html" title="69. plugins.neu_exp — Gambit neutral file exporter."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -133,7 +133,7 @@ homogeneous coordinates. The class <a class="reference internal" href="#plugins.
 functions and conversion to and from cartesian coordinates.
 Through the conversion, all other pyFormex functions, such as
 transformations, are available.</p>
-<p><a class="reference internal" href="#plugins.nurbs.Coords4" title="plugins.nurbs.Coords4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords4</span></code></a> is implemented as a float type <a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.17)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>
+<p><a class="reference internal" href="#plugins.nurbs.Coords4" title="plugins.nurbs.Coords4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords4</span></code></a> is implemented as a float type <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.19)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>
 whose last axis has a length equal to 4.
 Each set of 4 values (x,y,z,w) along the last axis represents a
 single point in 3D space. The cartesian coordinates of the point
@@ -145,7 +145,7 @@ values in the resulting object.</p>
 responsibility of the user to keep this consistent throughout the
 lifetime of the object.</p>
 <p>Just like <code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code>, the class <a class="reference internal" href="#plugins.nurbs.Coords4" title="plugins.nurbs.Coords4"><code class="xref py py-class docutils literal notranslate"><span class="pre">Coords4</span></code></a> is derived from
-<a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.17)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>.</p>
+<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.19)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>.</p>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
 <col class="field-body" />
@@ -166,7 +166,7 @@ is used, or the default <code class="xref py py-data docutils literal notranslat
 <code class="xref py py-data docutils literal notranslate"><span class="pre">numpy.float32</span></code>).</li>
 <li><strong>copy</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>, </em><em>optional</em>) – If <code class="docutils literal notranslate"><span class="pre">True</span></code>, the data are copied. By default, the original data
 are used if possible, e.g. if a correctly shaped and typed
-<a class="reference external" href="https://docs.scipy.org/doc/numpy/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.17)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a> is provided.</li>
+<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.19)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a> is provided.</li>
 </ul>
 </td>
 </tr>
@@ -1101,15 +1101,15 @@ if <cite>d3</cite> was provided.</li>
         <li class="right" >
           <a href="plugins.neu_exp.html" title="69. plugins.neu_exp — Gambit neutral file exporter."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
-        &copy; Copyright 2004-2019, Benedict Verhegghe.
+        &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Nov 12, 2019.
+      Last updated on Sep 15, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

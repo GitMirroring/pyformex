@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>software &#8212; pyFormex 1.1.99-r1 documentation</title>
+    <title>software &#8212; pyFormex 2.0 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,12 +97,12 @@
   <h1>Source code for software</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 1.0.7  (Mon Jun 17 12:20:39 CEST 2019)</span>
+<span class="c1">##  This file is part of pyFormex 2.0  (Mon Sep 14 12:29:05 CEST 2020)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
 <span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
-<span class="c1">##  Copyright 2004-2019 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Copyright 2004-2020 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
 <span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
 <span class="c1">##</span>
 <span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
@@ -133,6 +133,7 @@
 <span class="kn">from</span> <span class="nn">importlib</span> <span class="k">import</span> <span class="n">import_module</span>
 
 <span class="kn">import</span> <span class="nn">pyformex</span> <span class="k">as</span> <span class="nn">pf</span>
+<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">process</span>
 
 
 <div class="viewcode-block" id="Software"><a class="viewcode-back" href="../ref/software.html#software.Software">[docs]</a><span class="k">class</span> <span class="nc">Software</span><span class="p">():</span>
@@ -522,15 +523,12 @@
 <span class="c1"># Module(&#39;ipython-qt&#39;, modname=&#39;IPython.frontend.qt&#39;,)</span>
 <span class="n">Module</span><span class="p">(</span><span class="s1">&#39;matplotlib&#39;</span><span class="p">)</span>
 <span class="n">Module</span><span class="p">(</span><span class="s1">&#39;numpy&#39;</span><span class="p">)</span>
-<span class="n">Module</span><span class="p">(</span><span class="s1">&#39;pil&#39;</span><span class="p">,</span> <span class="n">modname</span><span class="o">=</span><span class="s1">&#39;PIL&#39;</span><span class="p">,</span> <span class="n">attr</span><span class="o">=</span><span class="s1">&#39;VERSION&#39;</span><span class="p">)</span>
+<span class="n">Module</span><span class="p">(</span><span class="s1">&#39;pil&#39;</span><span class="p">,</span> <span class="n">modname</span><span class="o">=</span><span class="s1">&#39;PIL&#39;</span><span class="p">)</span>
 <span class="n">Module</span><span class="p">(</span><span class="s1">&#39;pydicom&#39;</span><span class="p">)</span>
 <span class="n">Module</span><span class="p">(</span><span class="s1">&#39;pyformex&#39;</span><span class="p">)</span>
 <span class="n">Module</span><span class="p">(</span><span class="s1">&#39;pyopengl&#39;</span><span class="p">,</span> <span class="n">modname</span><span class="o">=</span><span class="s1">&#39;OpenGL&#39;</span><span class="p">)</span>
-<span class="n">Module</span><span class="p">(</span><span class="s1">&#39;pyqt4&#39;</span><span class="p">,</span> <span class="n">modname</span><span class="o">=</span><span class="s1">&#39;PyQt4.QtCore&#39;</span><span class="p">,</span> <span class="n">attr</span><span class="o">=</span><span class="s1">&#39;QT_VERSION_STR&#39;</span><span class="p">)</span>
-<span class="n">Module</span><span class="p">(</span><span class="s1">&#39;pyqt4gl&#39;</span><span class="p">,</span> <span class="n">modname</span><span class="o">=</span><span class="s1">&#39;PyQt4.QtOpenGL&#39;</span><span class="p">,</span> <span class="n">attr</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;PyQt4.QtCore&#39;</span><span class="p">,</span> <span class="s1">&#39;QT_VERSION_STR&#39;</span><span class="p">))</span>
 <span class="n">Module</span><span class="p">(</span><span class="s1">&#39;pyqt5&#39;</span><span class="p">,</span> <span class="n">modname</span><span class="o">=</span><span class="s1">&#39;PyQt5.QtCore&#39;</span><span class="p">,</span> <span class="n">attr</span><span class="o">=</span><span class="s1">&#39;PYQT_VERSION_STR&#39;</span><span class="p">)</span>
 <span class="n">Module</span><span class="p">(</span><span class="s1">&#39;pyqt5gl&#39;</span><span class="p">,</span> <span class="n">modname</span><span class="o">=</span><span class="s1">&#39;PyQt5.QtOpenGL&#39;</span><span class="p">,</span> <span class="n">attr</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;PyQt5.QtCore&#39;</span><span class="p">,</span> <span class="s1">&#39;PYQT_VERSION_STR&#39;</span><span class="p">))</span>
-<span class="n">Module</span><span class="p">(</span><span class="s1">&#39;pyside&#39;</span><span class="p">,</span> <span class="n">modname</span><span class="o">=</span><span class="s1">&#39;PySide&#39;</span><span class="p">)</span>
 <span class="n">Module</span><span class="p">(</span><span class="s1">&#39;pyside2&#39;</span><span class="p">,</span> <span class="n">modname</span><span class="o">=</span><span class="s1">&#39;PySide2&#39;</span><span class="p">)</span>
 <span class="n">Module</span><span class="p">(</span><span class="s1">&#39;scipy&#39;</span><span class="p">)</span>
 <span class="n">Module</span><span class="p">(</span><span class="s1">&#39;vtk&#39;</span><span class="p">,</span> <span class="n">modname</span><span class="o">=</span><span class="s1">&#39;pyformex.vtk_light&#39;</span><span class="p">,</span> <span class="n">attr</span><span class="o">=</span><span class="s1">&#39;VTK_VERSION&#39;</span><span class="p">)</span>
@@ -607,20 +605,19 @@
 <span class="sd">        As a side effect, the detected version string is stored for later</span>
 <span class="sd">        reuse. Thus subsequent tests will not try to re-detect.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
-
         <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Check </span><span class="si">{self.name}</span><span class="se">\n</span><span class="si">{self.command}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">DETECT</span><span class="p">)</span>
-        <span class="n">P</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">system</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">command</span><span class="p">)</span>
-        <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Status:</span><span class="se">\n</span><span class="si">{P.sta}</span><span class="se">\n</span><span class="s2">Stdout:</span><span class="se">\n</span><span class="si">{P.out}</span><span class="se">\n</span><span class="s2">Stderr:</span><span class="se">\n</span><span class="si">{P.err}</span><span class="s2">&quot;</span><span class="p">,</span>
+        <span class="n">P</span> <span class="o">=</span> <span class="n">process</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">command</span><span class="p">)</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;returncode: </span><span class="si">{P.returncode}</span><span class="se">\n</span><span class="s2">&quot;</span>
+                 <span class="n">f</span><span class="s2">&quot;stdout:</span><span class="se">\n</span><span class="si">{P.stdout}</span><span class="se">\n</span><span class="s2">stderr:</span><span class="se">\n</span><span class="si">{P.stderr}</span><span class="s2">&quot;</span><span class="p">,</span>
                  <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">DETECT</span><span class="p">)</span>
         <span class="n">version</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span>
         <span class="c1"># Some programs write their version to stderr, others to stdout</span>
         <span class="c1"># So we have to try both</span>
         <span class="n">m</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">out</span><span class="p">:</span>
-            <span class="n">m</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">regex</span><span class="p">,</span> <span class="n">P</span><span class="o">.</span><span class="n">out</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">m</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">P</span><span class="o">.</span><span class="n">err</span><span class="p">:</span>
-            <span class="n">m</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">regex</span><span class="p">,</span> <span class="n">P</span><span class="o">.</span><span class="n">err</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">stdout</span><span class="p">:</span>
+            <span class="n">m</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">regex</span><span class="p">,</span> <span class="n">P</span><span class="o">.</span><span class="n">stdout</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">m</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">P</span><span class="o">.</span><span class="n">stderr</span><span class="p">:</span>
+            <span class="n">m</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">regex</span><span class="p">,</span> <span class="n">P</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">m</span><span class="p">:</span>
             <span class="n">version</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
 
@@ -648,8 +645,8 @@
 
 
 <span class="k">def</span> <span class="nf">Libraries</span><span class="p">():</span>
-    <span class="kn">from</span> <span class="nn">pyformex.lib</span> <span class="k">import</span> <span class="n">accelerated</span>
-    <span class="k">return</span> <span class="p">[</span><span class="n">m</span><span class="o">.</span><span class="vm">__name__</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">accelerated</span><span class="p">]</span>
+    <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">lib</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">m</span><span class="o">.</span><span class="vm">__name__</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">lib</span><span class="o">.</span><span class="n">accelerated</span><span class="p">]</span>
 
 
 <div class="viewcode-block" id="Shaders"><a class="viewcode-back" href="../ref/software.html#software.Shaders">[docs]</a><span class="k">def</span> <span class="nf">Shaders</span><span class="p">():</span>
@@ -973,15 +970,15 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
-        &copy; Copyright 2004-2019, Benedict Verhegghe.
+        &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Nov 12, 2019.
+      Last updated on Sep 15, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

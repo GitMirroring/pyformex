@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>27. trisurface — Operations on triangulated surfaces. &#8212; pyFormex 1.1.99-r1 documentation</title>
+    <title>27. trisurface — Operations on triangulated surfaces. &#8212; pyFormex 2.0 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="software.html" title="26. software — Detecting and checking installed software"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -311,8 +311,9 @@ inertia, the principal moments of inertia and the inertia tensor.</p>
 <dl class="method">
 <dt id="trisurface.TriSurface.curvature">
 <code class="descname">curvature</code><span class="sig-paren">(</span><em>neighbours=1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.curvature"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.curvature" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the curvature parameters at the nodes.</p>
-<p>This uses the nodes that are connected to the node via a shortest
+<dd><p>Calculate curvature parameters at the nodes.</p>
+<p>Algorithms based on Dong and Wang 2005; Koenderink and Van Doorn 1992.
+This uses the nodes that are connected to the node via a shortest
 path of ‘neighbours’ edges.
 Eight values are returned: the Gaussian and mean curvature, the
 shape index, the curvedness, the principal curvatures and the
@@ -400,7 +401,7 @@ two faces.</p>
 <dt id="trisurface.TriSurface.removeNonManifold">
 <code class="descname">removeNonManifold</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.removeNonManifold"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.removeNonManifold" title="Permalink to this definition">¶</a></dt>
 <dd><p>Remove the non-manifold edges.</p>
-<p>Removes the non-manifold edges by iteratively applying two
+<p>Removes the non-manifold edges by iteratively applying
 <code class="xref py py-meth docutils literal notranslate"><span class="pre">removeDuplicate()</span></code> and <a class="reference internal" href="#trisurface.TriSurface.collapseEdge" title="trisurface.TriSurface.collapseEdge"><code class="xref py py-meth docutils literal notranslate"><span class="pre">collapseEdge()</span></code></a> until no edge
 has more than two connected triangles.</p>
 <p>Returns the reduced surface.</p>
@@ -574,16 +575,22 @@ or use the <code class="xref py py-meth docutils literal notranslate"><span clas
 <dt id="trisurface.TriSurface.collapseEdge">
 <code class="descname">collapseEdge</code><span class="sig-paren">(</span><em>edg</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.collapseEdge"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.collapseEdge" title="Permalink to this definition">¶</a></dt>
 <dd><p>Collapse an edge in a TriSurface.</p>
-<p>Collapsing an edge removes all the triangles connected to the edge
-and replaces the two vertices by a single one, placed at the center
-of the edge. Triangles only having one of the edge vertices, will
-all be connected to the new vertex.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>edg</cite>: the index of the edg to be removed. This is an index in the
-array of edges as returned by <a class="reference internal" href="#trisurface.TriSurface.getElemEdges" title="trisurface.TriSurface.getElemEdges"><code class="xref py py-meth docutils literal notranslate"><span class="pre">getElemEdges()</span></code></a>.</li>
-</ul>
-<p>Returns a TriSurface with the specified edge number removed.</p>
+<p>Collapsing an edge removes the triangles connected to the edge
+and replaces the two vertices of the edge with a single one,
+placed at the center of the edge.
+Triangles connected to one of the edge vertices, will
+become connected to the new vertex.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>edg</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – The index of the edg to be removed. This is an index in the
+array of edges as returned by <a class="reference internal" href="#trisurface.TriSurface.getElemEdges" title="trisurface.TriSurface.getElemEdges"><code class="xref py py-meth docutils literal notranslate"><span class="pre">getElemEdges()</span></code></a>.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>TriSurface</em> – An almost equivalent surface with the specified edge removed.</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="method">
@@ -694,39 +701,51 @@ method first to remove those elements.</p>
 <dt id="trisurface.TriSurface.cutWithPlane1">
 <code class="descname">cutWithPlane1</code><span class="sig-paren">(</span><em>p</em>, <em>n</em>, <em>side=''</em>, <em>return_intersection=False</em>, <em>atol=0.0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.cutWithPlane1"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.cutWithPlane1" title="Permalink to this definition">¶</a></dt>
 <dd><p>Cut a surface with a plane.</p>
-<p>Cuts the surface with a plane defined by a point p and normal n.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>p</cite>: float, shape (3,): a point in the cutting plane</li>
-<li><cite>n</cite>: float, shape (3,): the normal vector to the plane</li>
-<li><cite>side</cite>: ‘’, ‘+’ or ‘-‘: selector of the returned parts. Default
-is to return a tuple of two surfaces, with the parts at the positive,
-resp. negative side of the plane as defined by the normal vector.
-If a ‘+’ or ‘-‘ is specified, only the corresponding part is returned.</li>
+<p>Cut the surface with a plane defined by a point p and normal n.</p>
+<div class="admonition warning">
+<p class="first admonition-title">Warning</p>
+<p class="last">This is experimental and may not work correctly.</p>
+</div>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>p</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – A point in the cutting plane.</li>
+<li><strong>n</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – The normal vector to the cutting plane.</li>
+<li><strong>side</strong> (<em>'' | '+' | '-'</em>) – Selects the returned parts. Default (‘’) is to return a tuple
+of two surfaces, with the parts at the positive,
+resp. negative side of the plane, as defined by the normal vector.
+If a ‘+’ or ‘-‘ is specified, only the corresponding part
+is returned.</li>
 </ul>
-<p>Returns:</p>
-<p>A tuple of two TriSurfaces, or a single TriSurface,
-depending on the value of <cite>side</cite>. The returned surfaces will have
-their normals fixed wherever possible. Property values will be set
-containing the triangle number of the original surface from which
-the elements resulted.</p>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><ul class="simple">
+<li><strong>Spos</strong> (<em>TriSurface, optional</em>) – The part of the surfacec at the positive side of thr plane (p,n).
+Only returned if side is ‘’ or  ‘+’.</li>
+<li><strong>Sneg</strong> (<em>TriSurface, optional</em>) – The part of the surfacec at the negative side of thr plane (p,n).
+Only returned if side is ‘’ or  ‘-‘.</li>
+<li><em>The returned surfaces have their normals fixed wherever possible.</em></li>
+<li><em>Prop values are set containing the triangle number in the</em></li>
+<li><em>original surface from which the elements resulted.</em></li>
+</ul>
+</p>
+</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.cutWithPlane">
 <code class="descname">cutWithPlane</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.cutWithPlane"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.cutWithPlane" title="Permalink to this definition">¶</a></dt>
 <dd><p>Cut a surface with a plane or a set of planes.</p>
-<p>Cuts the surface with one or more plane and returns either one side
-or both.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>p</cite>,`n`: a point and normal vector defining the cutting plane.
-p and n can be sequences of points and vector,
-allowing to cut with multiple planes.
-Both p and n have shape (3) or (npoints,3).</li>
-</ul>
-<p>The parameters are the same as in <code class="xref py py-meth docutils literal notranslate"><span class="pre">Formex.CutWithPlane()</span></code>.
-The returned surface will have its normals fixed wherever possible.</p>
+<p>Cut the surface with one or more plane and returns either one side
+or both. This uses a conversion to a 3-plex Formex to do the
+cutting, and then converts the results back to TriSurfaces.
+The parameters are the same as in <code class="xref py py-meth docutils literal notranslate"><span class="pre">Formex.CutWithPlane()</span></code>.
+The returned surface(s) will have its normals fixed wherever possible.</p>
 </dd></dl>
 
 <dl class="method">
@@ -825,7 +844,7 @@ an edge is smaller</li>
 <p>Compute a quantitative measure of the similarity of the volumes
 enclosed by two TriSurfaces. Both the calling and the passed
 TriSurface should be closed manifolds (see <a class="reference internal" href="#trisurface.TriSurface.isClosedManifold" title="trisurface.TriSurface.isClosedManifold"><code class="xref py py-meth docutils literal notranslate"><span class="pre">isClosedManifold()</span></code></a>).</p>
-<p>Returns a tuple a tuple (jaccard, dice, overlap).
+<p>Returns a tuple (jaccard, dice, overlap).
 If A and B are two closed manifolds, VA and VB are their respective
 volumes, VC is the volume of the intersection of A and B, and VD is
 the volume of the union of A and B, then the following similarity
@@ -1283,51 +1302,6 @@ successfully.</p>
 <div class="section" id="functions-defined-in-module-trisurface">
 <h2>27.2. Functions defined in module trisurface<a class="headerlink" href="#functions-defined-in-module-trisurface" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
-<dt id="trisurface.adjacencyArrays">
-<code class="descclassname">trisurface.</code><code class="descname">adjacencyArrays</code><span class="sig-paren">(</span><em>elems</em>, <em>nsteps=1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#adjacencyArrays"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.adjacencyArrays" title="Permalink to this definition">¶</a></dt>
-<dd><p>Create adjacency arrays for 2-node elements.</p>
-<p>elems is a (nr,2) shaped integer array.
-The result is a list of adjacency arrays, where row i of adjacency array j
-holds a sorted list of the nodes that are connected to node i via a shortest
-path of j elements, padded with -1 values to create an equal list length
-for all nodes.
-This is: [adj0, adj1, …, adjj, … , adjn] with n=nsteps.</p>
-<p>Examples</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">adjacencyArrays</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">],[</span><span class="mi">4</span><span class="p">,</span><span class="mi">0</span><span class="p">]],</span><span class="mi">3</span><span class="p">):</span>
-<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
-<span class="go">[[0]</span>
-<span class="go"> [1]</span>
-<span class="go"> [2]</span>
-<span class="go"> [3]</span>
-<span class="go"> [4]]</span>
-<span class="go">[[1 4]</span>
-<span class="go"> [0 2]</span>
-<span class="go"> [1 3]</span>
-<span class="go"> [2 4]</span>
-<span class="go"> [0 3]]</span>
-<span class="go">[[2 3]</span>
-<span class="go"> [3 4]</span>
-<span class="go"> [0 4]</span>
-<span class="go"> [0 1]</span>
-<span class="go"> [1 2]]</span>
-<span class="go">[]</span>
-</pre></div>
-</div>
-</dd></dl>
-
-<dl class="function">
-<dt id="trisurface.curvature">
-<code class="descclassname">trisurface.</code><code class="descname">curvature</code><span class="sig-paren">(</span><em>coords</em>, <em>elems</em>, <em>edges</em>, <em>neighbours=1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#curvature"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.curvature" title="Permalink to this definition">¶</a></dt>
-<dd><p>Calculate curvature parameters at the nodes.</p>
-<p>Algorithms based on Dong and Wang 2005; Koenderink and Van Doorn 1992.
-This uses the nodes that are connected to the node via a shortest
-path of ‘neighbours’ edges.
-Eight values are returned: the Gaussian and mean curvature, the
-shape index, the curvedness, the principal curvatures and the
-principal directions.</p>
-</dd></dl>
-
-<dl class="function">
 <dt id="trisurface.fillBorder">
 <code class="descclassname">trisurface.</code><code class="descname">fillBorder</code><span class="sig-paren">(</span><em>border</em>, <em>method='radial'</em>, <em>dir=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#fillBorder"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.fillBorder" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create a triangulated surface inside a given closed polygonal line.</p>
@@ -1406,15 +1380,15 @@ can use the same point coordinate array as the input object.</p>
         <li class="right" >
           <a href="software.html" title="26. software — Detecting and checking installed software"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
-        &copy; Copyright 2004-2019, Benedict Verhegghe.
+        &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Nov 12, 2019.
+      Last updated on Sep 15, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

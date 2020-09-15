@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>arraytools &#8212; pyFormex 1.1.99-r1 documentation</title>
+    <title>arraytools &#8212; pyFormex 2.0 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,12 +97,12 @@
   <h1>Source code for arraytools</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 1.0.7  (Mon Jun 17 12:20:39 CEST 2019)</span>
+<span class="c1">##  This file is part of pyFormex 2.0  (Mon Sep 14 12:29:05 CEST 2020)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
 <span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
-<span class="c1">##  Copyright 2004-2019 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Copyright 2004-2020 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
 <span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
 <span class="c1">##</span>
 <span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
@@ -374,7 +374,7 @@
 
 
 <div class="viewcode-block" id="checkArray"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.checkArray">[docs]</a><span class="k">def</span> <span class="nf">checkArray</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">allow</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ndim</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-               <span class="n">bcast</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">subok</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+               <span class="n">bcast</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">subok</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">addaxis</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Check that an array a has the correct shape, type and/or size.</span>
 
 <span class="sd">    Parameters</span>
@@ -385,7 +385,8 @@
 <span class="sd">    shape: tuple of ints, optional</span>
 <span class="sd">        If provided, the shape of the array should match this value</span>
 <span class="sd">        along each axis for which a nonzero value is specified. The</span>
-<span class="sd">        length of the shape tuple should also match.</span>
+<span class="sd">        length of the shape tuple should also match (unless addaxis=True</span>
+<span class="sd">        is provided, see below).</span>
 <span class="sd">    kind: dtype.kind character code, optional</span>
 <span class="sd">        If provided, the array&#39;s dtype.kind should match this value,</span>
 <span class="sd">        or one of the values in ``allow``, if provided.</span>
@@ -396,7 +397,8 @@
 <span class="sd">    size: int, optional</span>
 <span class="sd">        If provided, the total array size should match this value.</span>
 <span class="sd">    ndim: int, optional</span>
-<span class="sd">        If provided, the array should have precisely ``ndim`` dimensions.</span>
+<span class="sd">        If provided the input array should have exactly ``ndim`` dimensions</span>
+<span class="sd">        (unless addaxis=True is provided, see below).</span>
 <span class="sd">    bcast: tuple of ints, optional</span>
 <span class="sd">        If provided, the array&#39;s shape should be broadcast comaptible with</span>
 <span class="sd">        the specified shape.</span>
@@ -404,6 +406,13 @@
 <span class="sd">        If True, the returned array is of the same class as the input array</span>
 <span class="sd">        ``a``, if possible. If False (default), the returned array is always</span>
 <span class="sd">        of the base type numpy.ndarray.</span>
+<span class="sd">    addaxis: bool, optional</span>
+<span class="sd">        If False (default), and either ndim or shape are specified,</span>
+<span class="sd">        the input array should have precisely the number of dimensions</span>
+<span class="sd">        specified by ndim or the length of shape.</span>
+<span class="sd">        If True, an input array with less dimensions will automatically</span>
+<span class="sd">        be transformed by adding length 1 axes at the start of the shape</span>
+<span class="sd">        tuple until the correct dimension is reached.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -448,44 +457,54 @@
 <span class="sd">    array([1, 2])</span>
 <span class="sd">    &gt;&gt;&gt; checkArray([[1,2],[3,4]],bcast=(3,1,2))</span>
 <span class="sd">    array([[1, 2], [3, 4]])</span>
+<span class="sd">    &gt;&gt;&gt; checkArray([[1,2],[3,4]],ndim=3,addaxis=True)</span>
+<span class="sd">    array([[[1, 2],</span>
+<span class="sd">            [3, 4]]])</span>
+<span class="sd">    &gt;&gt;&gt; checkArray([[1,2],[3,4]],shape=(-1,-1,2),addaxis=True)</span>
+<span class="sd">    array([[[1, 2],</span>
+<span class="sd">            [3, 4]]])</span>
 
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asanyarray</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="k">if</span> <span class="n">subok</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">shape</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">shape</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span>
-            <span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">shape</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
-            <span class="k">if</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">shape</span><span class="p">)[</span><span class="n">w</span><span class="p">]</span> <span class="o">!=</span> <span class="n">shape</span><span class="p">[</span><span class="n">w</span><span class="p">])</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span>
-        <span class="k">if</span> <span class="n">kind</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">a</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">kind</span> <span class="o">!=</span> <span class="n">kind</span><span class="p">:</span>
-                <span class="k">if</span> <span class="n">allow</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">a</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">kind</span> <span class="ow">in</span> <span class="n">allow</span><span class="p">:</span>
-                    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s1">&#39;f&#39;</span><span class="p">:</span>
-                        <span class="n">a</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">Float</span><span class="p">)</span>
-                    <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="s1">&#39;i&#39;</span><span class="p">:</span>
-                        <span class="n">a</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">Int</span><span class="p">)</span>
-                <span class="k">else</span><span class="p">:</span>
-                    <span class="k">raise</span> <span class="ne">ValueError</span>
-            <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s1">&#39;f&#39;</span><span class="p">:</span>
-                <span class="c1"># FORCE TO float32, otherwise we break some opengl function</span>
-                <span class="c1"># e.g. setTriade</span>
-                <span class="c1"># Leave this until we have a proper dtype==Float checking</span>
-                <span class="c1"># everywhere</span>
-                <span class="n">a</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">Float</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">size</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">a</span><span class="o">.</span><span class="n">size</span> <span class="o">!=</span> <span class="n">size</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span>
-        <span class="k">if</span> <span class="n">ndim</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">a</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="n">ndim</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span>
-        <span class="k">if</span> <span class="n">bcast</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">checkBroadcast</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">bcast</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">a</span>
-    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-            <span class="s2">&quot;Invalid array</span><span class="se">\n</span><span class="s2">  Expected: &quot;</span>
-            <span class="n">f</span><span class="s2">&quot;shape </span><span class="si">{shape}</span><span class="s2">, kind </span><span class="si">{kind}</span><span class="s2">, size </span><span class="si">{size}</span><span class="s2">, ndim </span><span class="si">{ndim}</span><span class="se">\n</span><span class="s2">  Got:&quot;</span>
-            <span class="n">f</span><span class="s2">&quot;shape </span><span class="si">{a.shape}</span><span class="s2">, kind </span><span class="si">{a.dtype.kind}</span><span class="s2">, size </span><span class="si">{a.size}</span><span class="s2">, ndim </span><span class="si">{a.ndim}</span><span class="s2">&quot;</span><span class="p">)</span></div>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asanyarray</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="k">if</span> <span class="n">subok</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">ndim</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">shape</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">ndim</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">ndim</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">a</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="n">ndim</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">addaxis</span> <span class="ow">and</span> <span class="n">a</span><span class="o">.</span><span class="n">ndim</span> <span class="o">&lt;</span> <span class="n">ndim</span><span class="p">:</span>
+                <span class="k">while</span> <span class="n">a</span><span class="o">.</span><span class="n">ndim</span> <span class="o">&lt;</span> <span class="n">ndim</span><span class="p">:</span>
+                    <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">expand_dims</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="n">f</span><span class="s2">&quot;Nonmatching ndim: expected </span><span class="si">{ndim}</span><span class="s2">, got </span><span class="si">{a.ndim}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">size</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">a</span><span class="o">.</span><span class="n">size</span> <span class="o">!=</span> <span class="n">size</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="n">f</span><span class="s2">&quot;Nonmatching size: expected </span><span class="si">{size}</span><span class="s2">, got </span><span class="si">{a.size}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">shape</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">shape</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">shape</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">shape</span><span class="p">)[</span><span class="n">w</span><span class="p">]</span> <span class="o">!=</span> <span class="n">shape</span><span class="p">[</span><span class="n">w</span><span class="p">])</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="n">f</span><span class="s2">&quot;Nonmatching shape: expected </span><span class="si">{shape}</span><span class="s2">, got </span><span class="si">{a.shape}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">a</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">kind</span> <span class="o">!=</span> <span class="n">kind</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">allow</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">a</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">kind</span> <span class="ow">in</span> <span class="n">allow</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s1">&#39;f&#39;</span><span class="p">:</span>
+                    <span class="n">a</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">Float</span><span class="p">)</span>
+                <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="s1">&#39;i&#39;</span><span class="p">:</span>
+                    <span class="n">a</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">Int</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="n">f</span><span class="s2">&quot;Nonmatching kind: expected </span><span class="si">{kind}</span><span class="s2">, got </span><span class="si">{a.dtype.kind}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s1">&#39;f&#39;</span><span class="p">:</span>
+            <span class="c1"># FORCE TO float32, otherwise we break some opengl function</span>
+            <span class="c1"># e.g. setTriade</span>
+            <span class="c1"># Leave this until we have a proper dtype==Float checking</span>
+            <span class="c1"># everywhere</span>
+            <span class="n">a</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">Float</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">bcast</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">checkBroadcast</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">bcast</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">a</span></div>
 
 
 <div class="viewcode-block" id="checkArray1D"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.checkArray1D">[docs]</a><span class="k">def</span> <span class="nf">checkArray1D</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">allow</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
@@ -563,51 +582,11 @@
 <span class="c1">#########################</span>
 
 
-<div class="viewcode-block" id="addAxis"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.addAxis">[docs]</a><span class="k">def</span> <span class="nf">addAxis</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">axis</span><span class="p">,</span> <span class="n">warn</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Add an additional axis with length 1 to an array.</span>
-
-<span class="sd">    Parameters</span>
-<span class="sd">    ----------</span>
-<span class="sd">    a: :term:`array_like`</span>
-<span class="sd">        The array in wich to add an extra axis.</span>
-<span class="sd">    axis: int</span>
-<span class="sd">        Position in the expanded array where the new axis is created.</span>
-<span class="sd">        Should be in the range [-a.ndim,a.ndim].</span>
-
-<span class="sd">    Returns</span>
-<span class="sd">    -------</span>
-<span class="sd">    array</span>
-<span class="sd">        Same type and data as `a`, but shape has one extra axis with length 1</span>
-<span class="sd">        in the specified position.</span>
-
-<span class="sd">    Note</span>
-<span class="sd">    ----</span>
-<span class="sd">    This function is now equivalent to numpy.expand_dims. If a negative value</span>
-<span class="sd">    is specified, a warning will be issued because of broken compatibility</span>
-<span class="sd">    with older pyFormex versions (&lt;= 1.0.4).</span>
-
-<span class="sd">    Examples</span>
-<span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; A = np.array([[1,2,3],[4,5,6]])</span>
-<span class="sd">    &gt;&gt;&gt; addAxis(A,0)</span>
-<span class="sd">    array([[[1, 2, 3],</span>
-<span class="sd">            [4, 5, 6]]])</span>
-<span class="sd">    &gt;&gt;&gt; addAxis(A,1)</span>
-<span class="sd">    array([[[1, 2, 3]],</span>
-<span class="sd">    &lt;BLANKLINE&gt;</span>
-<span class="sd">           [[4, 5, 6]]])</span>
-<span class="sd">    &gt;&gt;&gt; addAxis(A,-1)</span>
-<span class="sd">    array([[[1],</span>
-<span class="sd">            [2],</span>
-<span class="sd">            [3]],</span>
-<span class="sd">    &lt;BLANKLINE&gt;</span>
-<span class="sd">           [[4],</span>
-<span class="sd">            [5],</span>
-<span class="sd">            [6]]])</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">warn</span> <span class="ow">and</span> <span class="n">axis</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s1">&#39;warn_addAxis_changed&#39;</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">expand_dims</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">axis</span><span class="p">)</span></div>
+<span class="c1"># Deprecated</span>
+<span class="k">def</span> <span class="nf">addAxis</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">axis</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+    <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">&quot;The use of arraytools.addAxis is deprecated. Please use &quot;</span>
+                  <span class="s2">&quot;numpy.expand_dims instead.&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">expand_dims</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">axis</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="growAxis"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.growAxis">[docs]</a><span class="k">def</span> <span class="nf">growAxis</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">add</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
@@ -841,7 +820,7 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="n">warn</span> <span class="ow">and</span> <span class="n">axis</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
         <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s1">&#39;warn_multiplex_changed&#39;</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">addAxis</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">axis</span><span class="p">,</span> <span class="n">warn</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">expand_dims</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">axis</span><span class="p">)</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="repeatValues"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.repeatValues">[docs]</a><span class="k">def</span> <span class="nf">repeatValues</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
@@ -1092,8 +1071,8 @@
     <span class="n">amin</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">)</span>
     <span class="n">amax</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">axis</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">amin</span> <span class="o">=</span> <span class="n">addAxis</span><span class="p">(</span><span class="n">amin</span><span class="p">,</span> <span class="n">axis</span><span class="p">)</span>
-        <span class="n">amax</span> <span class="o">=</span> <span class="n">addAxis</span><span class="p">(</span><span class="n">amax</span><span class="p">,</span> <span class="n">axis</span><span class="p">)</span>
+        <span class="n">amin</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">expand_dims</span><span class="p">(</span><span class="n">amin</span><span class="p">,</span> <span class="n">axis</span><span class="p">)</span>
+        <span class="n">amax</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">expand_dims</span><span class="p">(</span><span class="n">amax</span><span class="p">,</span> <span class="n">axis</span><span class="p">)</span>
     <span class="n">sc</span> <span class="o">=</span> <span class="n">amax</span><span class="o">-</span><span class="n">amin</span>
     <span class="k">if</span> <span class="n">atype</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="s1">&#39;i&#39;</span><span class="p">:</span>
         <span class="n">sc</span> <span class="o">=</span> <span class="n">sc</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">Float</span><span class="p">)</span>
@@ -1910,7 +1889,7 @@
 <span class="sd">        axis.</span>
 <span class="sd">    axis: int</span>
 <span class="sd">        Axis of A and B in which direction the vectors are layed out.</span>
-<span class="sd">        Default is the last axis. A and B should have the same length</span>
+<span class="sd">        Default is the last axis. A and B should have the same dimension</span>
 <span class="sd">        along this axis.</span>
 
 <span class="sd">    Returns</span>
@@ -2656,57 +2635,78 @@
     <span class="k">return</span> <span class="n">c</span></div>
 
 
-<div class="viewcode-block" id="solveMany"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.solveMany">[docs]</a><span class="k">def</span> <span class="nf">solveMany</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">direct</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<div class="viewcode-block" id="solveMany"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.solveMany">[docs]</a><span class="k">def</span> <span class="nf">solveMany</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Solve many systems of linear equations.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    A: (ndof,ndof,nsys) shaped float array</span>
+<span class="sd">    A: float :term:`array_like` (nsys,ndof,ndof)</span>
 <span class="sd">        Coefficient matrices for nsys systems of ndof linear equations</span>
 <span class="sd">        in ndof unknowns.</span>
-<span class="sd">    b: (ndof,nrhs,nsys) shaped float array</span>
-<span class="sd">        Right hand sides for each of the nsys systems of linear equations.</span>
+<span class="sd">    B: float :term:`array_like` (nsys,ndof,nrhs)</span>
+<span class="sd">        Right hand sides for the nsys systems of linear equations in ndof</span>
+<span class="sd">        unkn owns.</span>
 <span class="sd">        Each of the nsys systems is solved simultaneously for nrhs right</span>
 <span class="sd">        hand sides.</span>
-<span class="sd">    direct: bool</span>
-<span class="sd">        If True (default), systems with ndof=1, 2 or 3 are</span>
-<span class="sd">        solved with a (faster) direct method instead of using the general</span>
-<span class="sd">        linear equation solver.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
-<span class="sd">    x: float array with same shape as `b`</span>
-<span class="sd">        The set of values ``x[:,i,j]`` that solve the systems of linear</span>
-<span class="sd">        equations A[:,:,j].x[:,i,j] = b[:,i,j].</span>
+<span class="sd">    X: float array (nsys,ndof,nrhs)</span>
+<span class="sd">        The set of values X(nsys,ndof,nrhs) that solve the systems of linear</span>
+<span class="sd">        equations A @ X = B, where @ is the Python matrix multiplication</span>
+<span class="sd">        operator. Thus for each set of submatrices A[i], B[i], X[i], the</span>
+<span class="sd">        normal matrix multiplication holds: A[i] . X[i] = B[i].</span>
 
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    For values of ndof &gt;= 4, a general linear system soultion method is used.</span>
+<span class="sd">    For values 1, 2 or 3 however, a direct solution method is used which is</span>
+<span class="sd">    much faster.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    This example creates random systems and random values for the variables,</span>
+<span class="sd">    then computes the right hand sides, and solves the equations. Finally</span>
+<span class="sd">    the found solution is compared with the original values of the unknowns.</span>
+
+<span class="sd">    &gt;&gt;&gt; def solveRandom(nsys, ndof, nrhs):</span>
+<span class="sd">    ...     A = np.random.rand(nsys, ndof, ndof)</span>
+<span class="sd">    ...     X = np.random.rand(nsys, ndof, nrhs)</span>
+<span class="sd">    ...     B = np.stack([np.dot(a,x) for a,x in zip(A,X)])</span>
+<span class="sd">    ...     Y = solveMany(A,B)</span>
+<span class="sd">    ...     return np.allclose(X,Y,atol=1.e-4)</span>
+<span class="sd">    &gt;&gt;&gt; nsys, nrhs = 10, 5</span>
+<span class="sd">    &gt;&gt;&gt; print([solveRandom(nsys,ndof,nrhs) for ndof in [1,2,3,4]])</span>
+<span class="sd">    [True, True, True, True]</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">ndof</span><span class="p">,</span> <span class="n">nrhs</span><span class="p">,</span> <span class="n">nsys</span> <span class="o">=</span> <span class="n">b</span><span class="o">.</span><span class="n">shape</span>
-    <span class="k">if</span> <span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span> <span class="o">!=</span> <span class="p">(</span><span class="n">ndof</span><span class="p">,</span> <span class="n">ndof</span><span class="p">)</span> <span class="ow">or</span> <span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">!=</span> <span class="n">nsys</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;A(</span><span class="si">%s</span><span class="s2">) and b(</span><span class="si">%s</span><span class="s2">) have incompatible shape&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">b</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span>
+    <span class="n">B</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="n">ndim</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;f&#39;</span><span class="p">,</span> <span class="n">allow</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">)</span>
+    <span class="n">nsys</span><span class="p">,</span> <span class="n">ndof</span><span class="p">,</span> <span class="n">nrhs</span> <span class="o">=</span> <span class="n">B</span><span class="o">.</span><span class="n">shape</span>
+    <span class="n">A</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">nsys</span><span class="p">,</span><span class="n">ndof</span><span class="p">,</span><span class="n">ndof</span><span class="p">),</span> <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;f&#39;</span><span class="p">,</span> <span class="n">allow</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">)</span>
 
-    <span class="k">if</span> <span class="n">ndof</span> <span class="o">&lt;</span> <span class="mi">4</span> <span class="ow">and</span> <span class="n">direct</span><span class="p">:</span>
-        <span class="n">A</span> <span class="o">=</span> <span class="n">addAxis</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
-        <span class="n">b</span> <span class="o">=</span> <span class="n">addAxis</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-
+    <span class="k">if</span> <span class="n">ndof</span> <span class="o">&lt;</span> <span class="mi">4</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">ndof</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
-            <span class="n">x</span> <span class="o">=</span> <span class="n">b</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">/</span><span class="n">A</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+            <span class="n">X</span> <span class="o">=</span> <span class="n">B</span> <span class="o">/</span> <span class="n">A</span>
 
-        <span class="k">elif</span> <span class="n">ndof</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
-            <span class="n">denom</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cross</span><span class="p">(</span><span class="n">A</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">A</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-            <span class="n">As</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">roll</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-            <span class="n">As</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">*=</span> <span class="o">-</span><span class="mf">1.</span>
-            <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cross</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">As</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">/</span> <span class="n">denom</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">AA</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">expand_dims</span><span class="p">(</span><span class="n">A</span><span class="p">,</span><span class="mi">3</span><span class="p">)</span>
+            <span class="n">BB</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">expand_dims</span><span class="p">(</span><span class="n">B</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">ndof</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+                <span class="n">N</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cross</span><span class="p">(</span><span class="n">AA</span><span class="p">[:,</span> <span class="p">:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">AA</span><span class="p">[:,</span> <span class="p">:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+                <span class="n">AS</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">roll</span><span class="p">(</span><span class="n">AA</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+                <span class="n">AS</span><span class="p">[:,</span> <span class="p">:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">*=</span> <span class="o">-</span><span class="mf">1.</span>
+                <span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cross</span><span class="p">(</span><span class="n">BB</span><span class="p">,</span> <span class="n">AS</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">N</span><span class="p">[:,</span><span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span>
 
-        <span class="k">elif</span> <span class="n">ndof</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
-            <span class="n">C</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cross</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">roll</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">roll</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-            <span class="n">denom</span> <span class="o">=</span> <span class="n">dotpr</span><span class="p">(</span><span class="n">A</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">C</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-            <span class="n">x</span> <span class="o">=</span> <span class="n">dotpr</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">/</span> <span class="n">denom</span>
+            <span class="k">elif</span> <span class="n">ndof</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+                <span class="n">C</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cross</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">roll</span><span class="p">(</span><span class="n">AA</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span>
+                             <span class="n">np</span><span class="o">.</span><span class="n">roll</span><span class="p">(</span><span class="n">AA</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+                <span class="n">N</span> <span class="o">=</span> <span class="n">dotpr</span><span class="p">(</span><span class="n">AA</span><span class="p">[:,</span> <span class="p">:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">C</span><span class="p">[:,</span> <span class="p">:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+                <span class="n">X</span> <span class="o">=</span> <span class="n">dotpr</span><span class="p">(</span><span class="n">BB</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">N</span><span class="p">[:,</span><span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span>
 
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dstack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">A</span><span class="p">[:,</span> <span class="p">:,</span> <span class="n">i</span><span class="p">],</span> <span class="n">b</span><span class="p">[:,</span> <span class="p">:,</span> <span class="n">i</span><span class="p">])</span>
-                       <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nsys</span><span class="p">)])</span>
+       <span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">A</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">B</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nsys</span><span class="p">)])</span>
 
-    <span class="k">return</span> <span class="n">x</span></div>
+    <span class="k">return</span> <span class="n">X</span></div>
 
 
 <div class="viewcode-block" id="cubicEquation"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.cubicEquation">[docs]</a><span class="k">def</span> <span class="nf">cubicEquation</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">d</span><span class="p">):</span>
@@ -3063,7 +3063,7 @@
 
 <span class="sd">    The inverse of ``ind`` can be used to restore A from val.</span>
 
-<span class="sd">    &gt;&gt;&gt; inv = inverseIndex(ind).reshape(-1)</span>
+<span class="sd">    &gt;&gt;&gt; inv = ind.inverse().data</span>
 <span class="sd">    &gt;&gt;&gt; print(inv)</span>
 <span class="sd">    [0 1 3 2 1 3 2 3 2 2]</span>
 <span class="sd">    &gt;&gt;&gt; (val[inv] == A).all()</span>
@@ -3417,7 +3417,7 @@
 <span class="sd">    - ``V.col(0)`` gives the indices of the unique rows.</span>
 <span class="sd">    - ``complement(V.col(0),len(a))`` gives the indices of duplicate rows.</span>
 <span class="sd">    - ``V.col(0)[V.lengths==1]`` gives the indices of rows without duplicate.</span>
-<span class="sd">    - ``Va.inverse(expand=True).reshape(-1)`` returns an index into the unique</span>
+<span class="sd">    - ``Va.inverse().data`` gives an index into the unique</span>
 <span class="sd">      rows for each of the rows of ``a``.</span>
 
 <span class="sd">    See Also</span>
@@ -3532,7 +3532,7 @@
 
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">Va</span> <span class="o">=</span> <span class="n">equalRows</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">permutations</span><span class="o">=</span><span class="n">permutations</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">Va</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Va</span><span class="o">.</span><span class="n">inverse</span><span class="p">(</span><span class="n">expand</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">Va</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">Va</span><span class="o">.</span><span class="n">inverse</span><span class="p">()</span><span class="o">.</span><span class="n">data</span></div>
 
 
 <div class="viewcode-block" id="argNearestValue"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.argNearestValue">[docs]</a><span class="k">def</span> <span class="nf">argNearestValue</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">target</span><span class="p">):</span>
@@ -3598,20 +3598,41 @@
     <span class="k">return</span> <span class="n">values</span><span class="p">[</span><span class="n">argNearestValue</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">target</span><span class="p">)]</span></div>
 
 
-<div class="viewcode-block" id="inverseIndex"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.inverseIndex">[docs]</a><span class="k">def</span> <span class="nf">inverseIndex</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">sort</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">expand</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Create the inverse of a 2D index array.</span>
+<div class="viewcode-block" id="inverseIndex"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.inverseIndex">[docs]</a><span class="k">def</span> <span class="nf">inverseIndex</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">sort</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Create the inverse of a 2D-index array.</span>
 
-<span class="sd">    A 2D index array is a 2D integer array where only the nonnegative values.</span>
+<span class="sd">    A 2D-index array is a 2D integer array where only the nonnegative values.</span>
 <span class="sd">    are relevant. Negative values are flagging a non-existent element. This</span>
 <span class="sd">    allows for rows with different number of entries.</span>
 <span class="sd">    While in most practical cases all (non-negative) values in a row are</span>
 <span class="sd">    unique, this is not a requirement.</span>
 
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    a: :term:`varray_like`.</span>
+<span class="sd">        The input index table. This can be anything that is acceptable as</span>
+<span class="sd">        data for the Varray constructor.</span>
+<span class="sd">    sort: bool.</span>
+<span class="sd">        If True, the values on each row of the returned index are sorted.</span>
+<span class="sd">        The default (False) will leave the values in the order obtained</span>
+<span class="sd">        by the algorithm, which depends on Python/numpy sorting.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    inv: :class:`numpy.ndarray`</span>
+<span class="sd">        The inverse index as an array. Each row ``i`` of the inverse index</span>
+<span class="sd">        contains the numbers of the rows of the input in which a value ``i``</span>
+<span class="sd">        appeared, and padded with -1 values to make all rows equal length.</span>
+<span class="sd">        With ``sort=True``, the values on each row are guaranteed to be sorted.</span>
+
+<span class="sd">    See also</span>
+<span class="sd">    --------</span>
+<span class="sd">    Varray.inverse   Return the inverse as a Varray</span>
+
 <span class="sd">    Note</span>
 <span class="sd">    ----</span>
-<span class="sd">    This function is a wrapper around :func:`varray.inverseIndex` with</span>
-<span class="sd">    other default values for the optional arguments. See there for parameters</span>
-<span class="sd">    and return values.</span>
+<span class="sd">    If the same value occurs multiple times on the same row of the input,</span>
+<span class="sd">    the inverse index will also contain repeated row numbers for that value.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -3628,26 +3649,13 @@
 <span class="sd">     [-1  1  2]</span>
 <span class="sd">     [-1 -1  3]]</span>
 
-<span class="sd">    We can use :class:`varray.Varray` to get rid of the -1 entries:</span>
-
-<span class="sd">    &gt;&gt;&gt; inv1 = inverseIndex([[0,1],[0,2],[1,2],[0,3]],expand=False)</span>
-<span class="sd">    &gt;&gt;&gt; print(inv1)</span>
-<span class="sd">    Varray (4,3)</span>
-<span class="sd">      [0 1 3]</span>
-<span class="sd">      [0 2]</span>
-<span class="sd">      [1 2]</span>
-<span class="sd">      [3]</span>
-<span class="sd">    &lt;BLANKLINE&gt;</span>
-
-<span class="sd">    In both cases, the inverse of the inverse returns the original:</span>
+<span class="sd">    The inverse of the inverse returns the original:</span>
 
 <span class="sd">    &gt;&gt;&gt; (inverseIndex(inv) == A).all()</span>
 <span class="sd">    True</span>
-<span class="sd">    &gt;&gt;&gt; (inverseIndex(inv1) == A).all()</span>
-<span class="sd">    True</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">varray</span>
-    <span class="k">return</span> <span class="n">varray</span><span class="o">.</span><span class="n">inverseIndex</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">sort</span><span class="o">=</span><span class="n">sort</span><span class="p">,</span> <span class="n">expand</span><span class="o">=</span><span class="n">expand</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">varray</span><span class="o">.</span><span class="n">Varray</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="o">.</span><span class="n">inverse</span><span class="p">(</span><span class="n">sort</span><span class="o">=</span><span class="n">sort</span><span class="p">)</span><span class="o">.</span><span class="n">toArray</span><span class="p">()</span></div>
 
 
 <div class="viewcode-block" id="findFirst"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.findFirst">[docs]</a><span class="k">def</span> <span class="nf">findFirst</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">values</span><span class="p">):</span>
@@ -3693,7 +3701,7 @@
     <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">varray</span>
     <span class="n">target</span> <span class="o">=</span> <span class="n">checkArray1D</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
     <span class="n">values</span> <span class="o">=</span> <span class="n">checkArray1D</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">)</span>
-    <span class="n">inv</span> <span class="o">=</span> <span class="n">varray</span><span class="o">.</span><span class="n">inverseIndex</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">sort</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">inv</span> <span class="o">=</span> <span class="n">varray</span><span class="o">.</span><span class="n">Varray</span><span class="p">(</span><span class="n">target</span><span class="p">)</span><span class="o">.</span><span class="n">inverse</span><span class="p">(</span><span class="n">sort</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">inv</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">inv</span><span class="o">.</span><span class="n">nrows</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">inv</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="o">-</span><span class="mi">1</span>
                      <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">values</span><span class="p">])</span></div>
 
@@ -5022,15 +5030,15 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
-        &copy; Copyright 2004-2019, Benedict Verhegghe.
+        &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Nov 12, 2019.
+      Last updated on Sep 15, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

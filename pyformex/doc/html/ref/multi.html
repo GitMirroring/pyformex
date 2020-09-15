@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>22. multi — Framework for multi-processing in pyFormex &#8212; pyFormex 1.1.99-r1 documentation</title>
+    <title>22. multi — Framework for multi-processing in pyFormex &#8212; pyFormex 2.0 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="inertia.html" title="21. inertia — Compute inertia related quantities of geometrical models."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -118,34 +118,52 @@
             
   <div class="section" id="module-multi">
 <span id="multi-framework-for-multi-processing-in-pyformex"></span><span id="sec-ref-multi"></span><h1>22. <a class="reference internal" href="#module-multi" title="multi: Framework for multi-processing in pyFormex"><code class="xref py py-mod docutils literal notranslate"><span class="pre">multi</span></code></a> — Framework for multi-processing in pyFormex<a class="headerlink" href="#module-multi" title="Permalink to this headline">¶</a></h1>
-<p>This module contains some functions to perform multiprocessing inside
-pyFormex in a unified way.</p>
+<p>This module contains some functions to perform multiprocessing
+in pyFormex in a unified way.</p>
 <div class="section" id="functions-defined-in-module-multi">
 <h2>22.1. Functions defined in module multi<a class="headerlink" href="#functions-defined-in-module-multi" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="multi.splitArgs">
 <code class="descclassname">multi.</code><code class="descname">splitArgs</code><span class="sig-paren">(</span><em>args</em>, <em>mask=None</em>, <em>nproc=-1</em>, <em>close=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/multi.html#splitArgs"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#multi.splitArgs" title="Permalink to this definition">¶</a></dt>
 <dd><p>Split data blocks over multiple processors.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>args</cite>: a list or tuple of data blocks. All items in the list
-that need to be split should be arrays with the same first dimension.</li>
-<li><cite>mask</cite>: list of bool, with same length as <cite>args</cite>. It flags which
-items in the <cite>args</cite> list are to be split. If not specified,
-all array type items will be split.</li>
-<li><cite>nproc</cite>: number of processors intended. If negative (default),
-it is set equal to the number of processors detected.</li>
-<li><cite>close</cite>: bool. If True, the elements where the arrays are
-split are included in both blocks delimited by the element.</li>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>args</strong> (list or tuple of <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – A sequence of data blocks that may need to be split for parallel
+processing over multiple processors. Splitting is done along the
+first dimension, which should therefore be the same for all arrays
+in the sequence that need to be split.</li>
+<li><strong>mask</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.8)"><em>list</em></a><em> or </em><em>tuple of bool</em>) – If provided, this flags the items in <code class="docutils literal notranslate"><span class="pre">args</span></code> that should be split.
+The list should have the same length as <code class="docutils literal notranslate"><span class="pre">args</span></code>.
+If not provided, all array type items in <code class="docutils literal notranslate"><span class="pre">args</span></code> will be split.</li>
+<li><strong>nproc</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Intended number of processors. If negative (default), it is set equal
+to the number of processors detected on the host machine.</li>
+<li><strong>close</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, the elements where the arrays are split are included in both
+blocks delimited by the element. Thus splitting an array [1, 2, 3]
+in two results in [1, 2] and [2, 3], while the default split would
+be [1, 2] and [3].</li>
 </ul>
-<p>Returns a list of <cite>nproc</cite> tuples. Each tuple contains the same
-number of items as the input <cite>args</cite> and in the same order, whereby
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>list of tuples.</em> – The list contains <code class="docutils literal notranslate"><span class="pre">nproc</span></code> tuples and each tuple contains the same
+number of items as the input <code class="docutils literal notranslate"><span class="pre">args</span></code> and in the same order, whereby
 the (nonmasked) arrays are replaced by a slice of the array along
 its first axis, and the masked and non-array items are replicated
 as is.</p>
-<p>This function uses <a class="reference internal" href="arraytools.html#arraytools.splitar" title="arraytools.splitar"><code class="xref py py-meth docutils literal notranslate"><span class="pre">arraytools.splitar()</span></code></a> for the splitting
-of the arrays.</p>
-<p>Example:</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><a class="reference internal" href="arraytools.html#arraytools.splitar" title="arraytools.splitar"><code class="xref py py-func docutils literal notranslate"><span class="pre">arraytools.splitar()</span></code></a></dt>
+<dd>the low level function used to do the splitting</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">splitArgs</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span><span class="s1">&#39;abcde&#39;</span><span class="p">],</span><span class="n">nproc</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
 <span class="go">[(array([0, 1]), &#39;abcde&#39;), (array([2]), &#39;abcde&#39;), (array([3, 4]), &#39;abcde&#39;)]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">splitArgs</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span><span class="s1">&#39;=&gt;&#39;</span><span class="p">,</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">5</span><span class="p">)],</span><span class="n">nproc</span><span class="o">=</span><span class="mi">3</span><span class="p">):</span>
@@ -170,7 +188,23 @@ of the arrays.</p>
 <dt id="multi.dofunc">
 <code class="descclassname">multi.</code><code class="descname">dofunc</code><span class="sig-paren">(</span><em>arg</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/multi.html#dofunc"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#multi.dofunc" title="Permalink to this definition">¶</a></dt>
 <dd><p>Helper function for the multitask function.</p>
-<p>It expects a tuple with (function,args) as single argument.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>arg</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.8)"><em>tuple</em></a>) – The first item of the tuple is a callable. The remaining
+items are its arguments.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>object</em> – The value of the callable when passed the remaining items as
+arguments.</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">dofunc</span><span class="p">((</span><span class="nb">max</span><span class="p">,(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">)))</span>
+<span class="go">5</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="function">
@@ -178,52 +212,31 @@ of the arrays.</p>
 <code class="descclassname">multi.</code><code class="descname">multitask</code><span class="sig-paren">(</span><em>tasks</em>, <em>nproc=-1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/multi.html#multitask"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#multi.multitask" title="Permalink to this definition">¶</a></dt>
 <dd><p>Perform tasks in parallel.</p>
 <p>Runs a number of tasks in parallel over a number of subprocesses.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>tasks</cite> : a list of (function,args) tuples, where function is a
-callable and args is a tuple with the arguments to be passed to the
-function.</li>
-<li>` nproc`: the number of subprocesses to be started. This may be
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>tasks</strong> (<em>list of tuples</em>) – Each task in the list is a tuple where the first item is a callable
+and the other items are the arguments to be passed to the callable.</li>
+<li><strong>nproc</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – The number of subprocesses to be started. This may be
 different from the number of tasks to run: processes finishing a
 task will pick up a next one. There is no benefit in starting more
 processes than the number of tasks or the number of processing units
-available. The default will set <cite>nproc</cite> to the minimum of these two
+available. The default will set <code class="docutils literal notranslate"><span class="pre">nproc</span></code> to the minimum of these two
 values.</li>
 </ul>
-</dd></dl>
-
-<dl class="function">
-<dt id="multi.worker">
-<code class="descclassname">multi.</code><code class="descname">worker</code><span class="sig-paren">(</span><em>input</em>, <em>output</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/multi.html#worker"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#multi.worker" title="Permalink to this definition">¶</a></dt>
-<dd><p>Helper function for the multitask function.</p>
-<p>This is the function executed by any of the processes started
-by the multitask function. It takes tuples (function,args) from
-the input queue, computes the results of the call function(args),
-and pushes these results on the output queue.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>input</cite>: Queue holding the tasks to be performed</li>
-<li><cite>output</cite>: Queue where the results are to be delivered</li>
-</ul>
-</dd></dl>
-
-<dl class="function">
-<dt id="multi.multitask2">
-<code class="descclassname">multi.</code><code class="descname">multitask2</code><span class="sig-paren">(</span><em>tasks</em>, <em>nproc=-1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/multi.html#multitask2"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#multi.multitask2" title="Permalink to this definition">¶</a></dt>
-<dd><p>Perform tasks in parallel.</p>
-<p>Runs a number of tasks in parallel over a number of subprocesses.</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>tasks</cite> : a list of (function,args) tuples, where function is a
-callable and args is a tuple with the arguments to be passed to the
-function.</li>
-<li>` nproc`: the number of subprocesses to be started. This may be
-different from the number of tasks to run: processes finishing a
-task will pick up a next one. There is no benefit in starting more
-processes than the number of tasks or the number of processing units
-available. The default will set <cite>nproc</cite> to the minimum of these two
-values.</li>
-</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">task1</span> <span class="o">=</span> <span class="p">(</span><span class="nb">int</span><span class="o">.</span><span class="fm">__add__</span><span class="p">,</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">task2</span> <span class="o">=</span> <span class="p">(</span><span class="nb">int</span><span class="o">.</span><span class="fm">__mul__</span><span class="p">,</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">multitask</span><span class="p">((</span><span class="n">task1</span><span class="p">,</span> <span class="n">task2</span><span class="p">))</span>
+<span class="go">[5, 6]</span>
+</pre></div>
+</div>
 </dd></dl>
 
 </div>
@@ -251,15 +264,15 @@ values.</li>
         <li class="right" >
           <a href="inertia.html" title="21. inertia — Compute inertia related quantities of geometrical models."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
-        &copy; Copyright 2004-2019, Benedict Verhegghe.
+        &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Nov 12, 2019.
+      Last updated on Sep 15, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

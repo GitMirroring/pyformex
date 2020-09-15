@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>utils &#8212; pyFormex 1.1.99-r1 documentation</title>
+    <title>utils &#8212; pyFormex 2.0 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,12 +97,12 @@
   <h1>Source code for utils</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 1.0.7  (Mon Jun 17 12:20:39 CEST 2019)</span>
+<span class="c1">##  This file is part of pyFormex 2.0  (Mon Sep 14 12:29:05 CEST 2020)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
 <span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
-<span class="c1">##  Copyright 2004-2019 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Copyright 2004-2020 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
 <span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
 <span class="c1">##</span>
 <span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
@@ -126,14 +126,51 @@
 <span class="sd">that users can always call the utils functions without explicitely</span>
 <span class="sd">importing the module.</span>
 
+<span class="sd">Module attributes</span>
+<span class="sd">~~~~~~~~~~~~~~~~~</span>
+
 <span class="sd">Attributes</span>
 <span class="sd">----------</span>
 <span class="sd">FileTypes: OrderedDict</span>
 <span class="sd">    A collection of :class:`FileType` records. Each FileType instance holds</span>
 <span class="sd">    the definition of a file type, and is accessible from this dict with a</span>
-<span class="sd">    simple mnemonic key. See :func:`fileDescription` for the list of built-in</span>
-<span class="sd">    file types: these are the ones that are in use by pyFormex. But users</span>
-<span class="sd">    can add theur own definitions too.</span>
+<span class="sd">    simple mnemonic key. These are the ones that are commonly used in</span>
+<span class="sd">    pyFormex.  But users can add their own definitions too, just by creating</span>
+<span class="sd">    an instance of :class:`FileType`.</span>
+
+<span class="sd">Examples</span>
+<span class="sd">--------</span>
+<span class="sd">&gt;&gt;&gt; for k,v in FileTypes.items(): print(f&quot;{k} = &#39;{v}&#39;&quot;)</span>
+<span class="sd">all = &#39;All files (*)&#39;</span>
+<span class="sd">ccx = &#39;CalCuliX files (*.dat *.inp)&#39;</span>
+<span class="sd">dcm = &#39;DICOM images (*.dcm)&#39;</span>
+<span class="sd">dxf = &#39;AutoCAD DXF files (*.dxf)&#39;</span>
+<span class="sd">dxftext = &#39;Converted AutoCAD files (*.dxftext)&#39;</span>
+<span class="sd">flavia = &#39;flavia results (*.flavia.msh *.flavia.res)&#39;</span>
+<span class="sd">gts = &#39;GTS files (*.gts)&#39;</span>
+<span class="sd">gz = &#39;Compressed files (*.gz *.bz2)&#39;</span>
+<span class="sd">html = &#39;Web pages (*.html)&#39;</span>
+<span class="sd">icon = &#39;Icons (*.xpm)&#39;</span>
+<span class="sd">img = &#39;Images (*.png *.jpg *.jpeg *.eps *.gif *.bmp)&#39;</span>
+<span class="sd">inp = &#39;Abaqus or CalCuliX input files (*.inp)&#39;</span>
+<span class="sd">neu = &#39;Gambit Neutral files (*.neu)&#39;</span>
+<span class="sd">obj = &#39;Wavefront OBJ files (*.obj)&#39;</span>
+<span class="sd">off = &#39;Geomview object files (*.off)&#39;</span>
+<span class="sd">pgf = &#39;pyFormex geometry files (*.pgf)&#39;</span>
+<span class="sd">ply = &#39;Stanford Polygon File Format files (*.ply)&#39;</span>
+<span class="sd">png = &#39;PNG images (*.png)&#39;</span>
+<span class="sd">postproc = &#39;Postproc scripts (*.post.py)&#39;</span>
+<span class="sd">pyformex = &#39;pyFormex scripts (*.py *.pye)&#39;</span>
+<span class="sd">pyf = &#39;pyFormex projects (*.pyf)&#39;</span>
+<span class="sd">pzf = &#39;pyFormex zip files (*.pzf)&#39;</span>
+<span class="sd">smesh = &#39;Tetgen surface mesh files (*.smesh)&#39;</span>
+<span class="sd">stl = &#39;STL files (*.stl)&#39;</span>
+<span class="sd">stlb = &#39;Binary STL files (*.stl)&#39;</span>
+<span class="sd">surface = &#39;Surface models (*.off *.gts *.stl)&#39;</span>
+<span class="sd">tetsurf = &#39;Tetgen surface (*.smesh)&#39;</span>
+<span class="sd">tetgen = &#39;Tetgen files (*.poly *.smesh *.ele *.face *.edge *.node *.neigh)&#39;</span>
+<span class="sd">vtk = &#39;VTK types (*.vtk *.vtp)&#39;</span>
+<span class="sd">vtp = &#39;vtkPolyData file (*.vtp)&#39;</span>
 
 <span class="sd">&quot;&quot;&quot;</span>
 
@@ -146,13 +183,13 @@
 
 <span class="kn">import</span> <span class="nn">pyformex</span> <span class="k">as</span> <span class="nn">pf</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">Path</span>
-<span class="kn">from</span> <span class="nn">pyformex.process</span> <span class="k">import</span> <span class="n">Process</span>
+<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">process</span>
 
 <span class="c1"># These are here to re-export them as utils functions</span>
 <span class="kn">from</span> <span class="nn">pyformex.software</span> <span class="k">import</span> <span class="n">Module</span><span class="p">,</span> <span class="n">External</span>    <span class="c1"># noqa: F401</span>
 <span class="kn">from</span> <span class="nn">pyformex.config</span> <span class="k">import</span> <span class="n">formatDict</span>            <span class="c1"># noqa: F401</span>
 
-<span class="n">_exclude_members_</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;runCommand&#39;</span><span class="p">]</span>
+<span class="c1">#_exclude_members_ = [&#39;runCommand&#39;]</span>
 
 <span class="n">shuffle</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">shuffle</span>
 
@@ -161,40 +198,134 @@
 
 <span class="c1">######### WARNINGS ##############</span>
 
-<span class="n">_warn_category</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;W&#39;</span><span class="p">:</span> <span class="ne">Warning</span><span class="p">,</span> <span class="s1">&#39;U&#39;</span><span class="p">:</span> <span class="ne">UserWarning</span><span class="p">,</span> <span class="s1">&#39;F&#39;</span><span class="p">:</span> <span class="ne">FutureWarning</span><span class="p">,</span>
-                  <span class="s1">&#39;D&#39;</span><span class="p">:</span> <span class="ne">DeprecationWarning</span><span class="p">}</span>
+<div class="viewcode-block" id="rev_lookup"><a class="viewcode-back" href="../ref/utils.html#utils.rev_lookup">[docs]</a><span class="k">def</span> <span class="nf">rev_lookup</span><span class="p">(</span><span class="n">dictionary</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Reverse lookup in a dict</span>
+
+<span class="sd">    Lookup a value in a dict, and return its key (the first match).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    dictionary: dict</span>
+<span class="sd">        The dict in which to lookup a value</span>
+<span class="sd">    value: anything</span>
+<span class="sd">        The value to lookup in the dict</span>
+<span class="sd">    default: anything</span>
+<span class="sd">        The key to return if the value was not found</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    key: anything</span>
+<span class="sd">        The first key in the dict whose value matches the given ``value``,</span>
+<span class="sd">        or ``default`` if no match was found.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">val</span> <span class="ow">in</span> <span class="n">dictionary</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">val</span><span class="o">==</span><span class="n">value</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">key</span>
+    <span class="k">return</span> <span class="n">default</span></div>
 
 
-<span class="k">def</span> <span class="nf">saveWarningFilter</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="n">module</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="ne">UserWarning</span><span class="p">):</span>
-    <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Save </span><span class="si">{category.__name__}</span><span class="s2"> &#39;</span><span class="si">{message}</span><span class="s2">&#39; &#39;</span><span class="si">{module}</span><span class="s2">&#39;&quot;</span><span class="p">,</span>
-             <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">WARNING</span><span class="p">)</span>
-    <span class="n">cat</span> <span class="o">=</span> <span class="n">inverseDict</span><span class="p">(</span><span class="n">_warn_category</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">category</span><span class="p">,</span> <span class="s1">&#39;U&#39;</span><span class="p">)</span>
-    <span class="n">oldfilters</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">prefcfg</span><span class="p">[</span><span class="s1">&#39;warnings/filters&#39;</span><span class="p">]</span>
-    <span class="n">newfilters</span> <span class="o">=</span> <span class="n">oldfilters</span> <span class="o">+</span> <span class="p">[(</span><span class="nb">str</span><span class="p">(</span><span class="n">message</span><span class="p">),</span> <span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">cat</span><span class="p">)]</span>
-    <span class="n">pf</span><span class="o">.</span><span class="n">prefcfg</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s1">&#39;filters&#39;</span><span class="p">:</span> <span class="n">newfilters</span><span class="p">},</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;warnings&#39;</span><span class="p">)</span>
-    <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Warning filters: </span><span class="si">{pf.prefcfg[&#39;warnings/filters&#39;]}</span><span class="s2">&quot;</span><span class="p">,</span>
-             <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">WARNING</span><span class="p">)</span>
+<div class="viewcode-block" id="warningCategory"><a class="viewcode-back" href="../ref/utils.html#utils.warningCategory">[docs]</a><span class="k">def</span> <span class="nf">warningCategory</span><span class="p">(</span><span class="n">category</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Return a warning category and its alias</span>
+
+<span class="sd">    The input can be a category or an alias. Returns both as a tuple</span>
+<span class="sd">    (alias, category).</span>
+<span class="sd">    Invalid values return the default category (&#39;W&#39;, Warning).</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">_warn_category</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;W&#39;</span><span class="p">:</span> <span class="ne">Warning</span><span class="p">,</span> <span class="s1">&#39;U&#39;</span><span class="p">:</span> <span class="ne">UserWarning</span><span class="p">,</span> <span class="s1">&#39;F&#39;</span><span class="p">:</span> <span class="ne">FutureWarning</span><span class="p">}</span>
+    <span class="k">if</span> <span class="n">category</span> <span class="ow">in</span> <span class="n">_warn_category</span><span class="p">:</span>
+        <span class="n">alias</span> <span class="o">=</span> <span class="n">category</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">alias</span> <span class="o">=</span> <span class="n">rev_lookup</span><span class="p">(</span><span class="n">_warn_category</span><span class="p">,</span> <span class="n">category</span><span class="p">,</span> <span class="s1">&#39;W&#39;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">alias</span><span class="p">,</span> <span class="n">_warn_category</span><span class="p">[</span><span class="n">alias</span><span class="p">]</span></div>
 
 
-<div class="viewcode-block" id="filterWarning"><a class="viewcode-back" href="../ref/utils.html#utils.filterWarning">[docs]</a><span class="k">def</span> <span class="nf">filterWarning</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="n">module</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="s1">&#39;U&#39;</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s1">&#39;ignore&#39;</span><span class="p">):</span>
+<div class="viewcode-block" id="warningAction"><a class="viewcode-back" href="../ref/utils.html#utils.warningAction">[docs]</a><span class="k">def</span> <span class="nf">warningAction</span><span class="p">(</span><span class="n">action</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Return a warning action and its alias</span>
+
+<span class="sd">    The input can be an action string or an alias. Returns both as a tuple</span>
+<span class="sd">    (alias, action).</span>
+<span class="sd">    Invalid values return the default action (&#39;i&#39;, &#39;ignore&#39;).</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">_warn_action</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;d&#39;</span><span class="p">:</span> <span class="s1">&#39;default&#39;</span><span class="p">,</span> <span class="s1">&#39;i&#39;</span><span class="p">:</span> <span class="s1">&#39;ignore&#39;</span><span class="p">,</span> <span class="s1">&#39;a&#39;</span><span class="p">:</span> <span class="s1">&#39;always&#39;</span><span class="p">,</span>
+                    <span class="s1">&#39;o&#39;</span><span class="p">:</span> <span class="s1">&#39;once&#39;</span><span class="p">,</span> <span class="s1">&#39;e&#39;</span><span class="p">:</span> <span class="s1">&#39;error&#39;</span><span class="p">}</span>
+    <span class="k">if</span> <span class="n">action</span> <span class="ow">in</span> <span class="n">_warn_action</span><span class="p">:</span>
+        <span class="n">alias</span> <span class="o">=</span> <span class="n">action</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">alias</span> <span class="o">=</span> <span class="n">rev_lookup</span><span class="p">(</span><span class="n">_warn_action</span><span class="p">,</span> <span class="n">action</span><span class="p">,</span> <span class="s1">&#39;i&#39;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">alias</span><span class="p">,</span> <span class="n">_warn_action</span><span class="p">[</span><span class="n">alias</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="filterWarning"><a class="viewcode-back" href="../ref/utils.html#utils.filterWarning">[docs]</a><span class="k">def</span> <span class="nf">filterWarning</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="n">module</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="s1">&#39;U&#39;</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">,</span> <span class="n">save</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Add a warning message to the warnings filter.</span>
 
 <span class="sd">    category can be a Warning subclass or a key in the _warn_category dict</span>
+
+<span class="sd">    If save is True, the filter is saved in the user settings for future</span>
+<span class="sd">    sessions.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="kn">import</span> <span class="nn">warnings</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">category</span><span class="p">,</span> <span class="ne">Warning</span><span class="p">):</span>
-        <span class="n">category</span> <span class="o">=</span> <span class="n">_warn_category</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">category</span><span class="p">,</span> <span class="ne">Warning</span><span class="p">)</span>
+    <span class="n">message</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">message</span><span class="o">.</span><span class="n">isidentifier</span><span class="p">()</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">message</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">40</span><span class="p">:</span>
+        <span class="c1"># Avoid short messages hiding longer ones starting with</span>
+        <span class="c1"># the same string. This is because Python filters test whether</span>
+        <span class="c1"># the message starts with the given re.</span>
+        <span class="n">message</span> <span class="o">=</span> <span class="n">message</span> <span class="o">+</span> <span class="s1">&#39;$&#39;</span>
+    <span class="n">c</span><span class="p">,</span> <span class="n">category</span> <span class="o">=</span> <span class="n">warningCategory</span><span class="p">(</span><span class="n">category</span><span class="p">)</span>
+    <span class="n">a</span><span class="p">,</span> <span class="n">action</span> <span class="o">=</span> <span class="n">warningAction</span><span class="p">(</span><span class="n">action</span><span class="p">)</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Warning filter: </span><span class="si">{action}</span><span class="s2"> </span><span class="si">{category.__name__}</span><span class="s2"> &#39;</span><span class="si">{message}</span><span class="s2">&#39; &quot;</span>
              <span class="n">f</span><span class="s2">&quot;from module &#39;</span><span class="si">{module}</span><span class="s2">&#39;&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">WARNING</span><span class="p">)</span>
-    <span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="n">action</span><span class="p">,</span> <span class="n">message</span><span class="p">,</span> <span class="n">category</span><span class="p">,</span> <span class="n">module</span><span class="p">)</span></div>
+    <span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="n">action</span><span class="p">,</span> <span class="n">message</span><span class="p">,</span> <span class="n">category</span><span class="p">,</span> <span class="n">module</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">save</span><span class="p">:</span>
+        <span class="n">filters</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">prefcfg</span><span class="p">[</span><span class="s1">&#39;warnings/filters&#39;</span><span class="p">]</span>
+        <span class="n">newfilter</span> <span class="o">=</span> <span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">action</span> <span class="o">!=</span> <span class="s1">&#39;i&#39;</span><span class="p">:</span>
+            <span class="n">newfilter</span> <span class="o">=</span> <span class="p">(</span><span class="o">*</span><span class="n">newfilter</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span>
+        <span class="n">filters</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">newfilter</span><span class="p">)</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Saved warning filters: </span><span class="si">{pf.prefcfg[&#39;warnings/filters&#39;]}</span><span class="s2">&quot;</span><span class="p">,</span>
+             <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">WARNING</span><span class="p">)</span></div>
 
 
-<span class="k">def</span> <span class="nf">warn</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="ne">UserWarning</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="n">_saved_warnings</span> <span class="o">=</span> <span class="kc">None</span>
+
+<div class="viewcode-block" id="resetWarningFilters"><a class="viewcode-back" href="../ref/utils.html#utils.resetWarningFilters">[docs]</a><span class="k">def</span> <span class="nf">resetWarningFilters</span><span class="p">():</span>
+    <span class="sd">&quot;&quot;&quot;Reset the warning filters</span>
+
+<span class="sd">    Reset the warning filters to the Python defaults plus the ones</span>
+<span class="sd">    listed in the &#39;warnings/filters&#39; configuration variable.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># global _saved_warnings</span>
+    <span class="c1"># import copy</span>
+    <span class="c1"># if _saved_warnings is None:</span>
+    <span class="c1">#     _saved_warnings = copy.copy(warnings.filters)</span>
+    <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;warnings/reset&#39;</span><span class="p">]:</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">resetwarnings</span><span class="p">()</span>
+    <span class="c1">#else:</span>
+    <span class="c1">#    warnings.filters = _saved_warnings</span>
+
+    <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
+        <span class="s2">&quot;Current warning filters: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;warnings/filters&#39;</span><span class="p">],</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">WARNING</span>
+    <span class="p">)</span>
+    <span class="c1"># We always add the refcfg filters, to avoid having to store them</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">prefcfg</span><span class="p">[</span><span class="s1">&#39;warnings/filters&#39;</span><span class="p">])</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">refcfg</span><span class="p">[</span><span class="s1">&#39;warnings/filters&#39;</span><span class="p">])</span>
+    <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">a</span> <span class="o">|</span> <span class="n">b</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">filterWarning</span><span class="p">(</span><span class="o">*</span><span class="n">w</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+            <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
+                <span class="s2">&quot;Error while processing warning filter: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">w</span><span class="p">,</span>
+                <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">WARNING</span>
+            <span class="p">)</span></div>
+
+
+<span class="k">def</span> <span class="nf">warn</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="ne">UserWarning</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">uplevel</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="kn">import</span> <span class="nn">warnings</span>
     <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">messages</span>
     <span class="c1"># pass the data into the message</span>
     <span class="n">messages</span><span class="o">.</span><span class="n">_message_data</span> <span class="o">=</span> <span class="n">data</span>
-    <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">stacklevel</span><span class="p">)</span>
+    <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">+</span><span class="n">uplevel</span><span class="p">)</span>
 
 
 <span class="k">def</span> <span class="nf">deprec</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
@@ -267,151 +398,140 @@
 <span class="c1">## Running external commands ##</span>
 <span class="c1">###############################</span>
 
-<span class="c1"># Here are some pyFormex specific additions on top of the Process class</span>
-
-<span class="c1"># The process of the last run command</span>
+<span class="c1"># Store the outcome of the last command</span>
 <span class="n">last_command</span> <span class="o">=</span> <span class="kc">None</span>
 
+<span class="c1"># TODO: REMOVE THIS SOON. IT WAS FOR COMPATIBILITY ONLY</span>
+<span class="k">def</span> <span class="nf">_add_old_attributes_with_warning</span><span class="p">():</span>
 
-<div class="viewcode-block" id="system"><a class="viewcode-back" href="../ref/utils.html#utils.system">[docs]</a><span class="k">def</span> <span class="nf">system</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">wait</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">raise_error</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-           <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Execute an external command.</span>
+    <span class="nd">@property</span>
+    <span class="k">def</span> <span class="nf">out</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">warn</span><span class="p">(</span><span class="s1">&#39;system_command&#39;</span><span class="p">,</span> <span class="n">uplevel</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">stdout</span>
 
-<span class="sd">    This and the more user oriented :func:`command` are the</span>
-<span class="sd">    prefered ways to execute external commands from inside pyFormex.</span>
+    <span class="nd">@property</span>
+    <span class="k">def</span> <span class="nf">err</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">warn</span><span class="p">(</span><span class="s1">&#39;system_command&#39;</span><span class="p">,</span> <span class="n">uplevel</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">stderr</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span> <span class="nf">sta</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">warn</span><span class="p">(</span><span class="s1">&#39;system_command&#39;</span><span class="p">,</span> <span class="n">uplevel</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">returncode</span>
+
+    <span class="n">process</span><span class="o">.</span><span class="n">DoneProcess</span><span class="o">.</span><span class="n">out</span> <span class="o">=</span> <span class="n">out</span>
+    <span class="n">process</span><span class="o">.</span><span class="n">DoneProcess</span><span class="o">.</span><span class="n">err</span> <span class="o">=</span> <span class="n">err</span>
+    <span class="n">process</span><span class="o">.</span><span class="n">DoneProcess</span><span class="o">.</span><span class="n">sta</span> <span class="o">=</span> <span class="n">sta</span>
+
+<span class="k">if</span> <span class="ow">not</span> <span class="n">pf</span><span class="o">.</span><span class="n">sphinx</span><span class="p">:</span>
+    <span class="n">_add_old_attributes_with_warning</span><span class="p">()</span>
+<span class="c1"># REMOVE UNTIL HERE</span>
+
+
+<div class="viewcode-block" id="system"><a class="viewcode-back" href="../ref/utils.html#utils.system">[docs]</a><span class="k">def</span> <span class="nf">system</span><span class="p">(</span><span class="n">args</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">wait</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Execute a command through the operating system.</span>
+
+<span class="sd">    This is a wrapper around the process.run and process.start functions,</span>
+<span class="sd">    aimed particularly at the pyFormex GUI user:</span>
+
+<span class="sd">    - there is a common interface for both functions,</span>
+<span class="sd">    - the `verbose` option provides effortless extra feedback,</span>
+<span class="sd">    - the outcome of the last command is saved for later consultation.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    cmd: str</span>
-<span class="sd">        The command to be executed</span>
-<span class="sd">    timeout: float, optional</span>
-<span class="sd">        If specified and &gt; 0.0, the command will time out and be terminated</span>
-<span class="sd">        or killed after the specified number of seconds.</span>
+<span class="sd">    args: string or sequence of program arguments.</span>
+<span class="sd">        The command to be executed. It is passed together with `**kargs`</span>
+<span class="sd">        to process.run or process.start.</span>
 <span class="sd">    wait: bool</span>
-<span class="sd">        If True (default), the caller waits for the process to terminate.</span>
-<span class="sd">        Setting this value to False will allow the caller to continue</span>
-<span class="sd">        immediately, but it will not be able to retrieve the standard output</span>
-<span class="sd">        and standard error of the process.</span>
+<span class="sd">        If True (default) the command is executed by process.run, waiting</span>
+<span class="sd">        for the outcome. If False, the command is executed by process.start,</span>
+<span class="sd">        returning immediately and not waiting for the result</span>
 <span class="sd">    verbose: bool</span>
-<span class="sd">        If True, some extra informative messages are printed:</span>
-
-<span class="sd">        - the command that will be run,</span>
-<span class="sd">        - an occurring timeout condition,</span>
-<span class="sd">        - in case of a nonzero exit, the full stdout, exit status and stderr.</span>
-
-<span class="sd">    raise_error: bool.</span>
-<span class="sd">        If True, and verbose is True, and the command fails to execute or</span>
-<span class="sd">        returns with a nonzero return code other than one cause by a timeout,</span>
-<span class="sd">        an error is raised.</span>
-<span class="sd">    kargs: optional keyword parameters</span>
-<span class="sd">        Additional parameters that are passed to the Popen constructor.</span>
-<span class="sd">        See the Python documentation for full info.</span>
-<span class="sd">        Some often used parameters are below.</span>
-<span class="sd">    shell: bool</span>
-<span class="sd">        The default (False) is to run the command as a subprocess. This</span>
-<span class="sd">        has limitations however, as it will only accept parameters that</span>
-<span class="sd">        are processed by that command. Typically, you can not use</span>
-<span class="sd">        composite commands, I/O redirection, glob expansions.</span>
-
-<span class="sd">        With ``shell=True``, the command is run in a new shell.</span>
-<span class="sd">        The ``cmd`` should then be specified exactly as it would be</span>
-<span class="sd">        entered in a shell, and can contain anything the shell will accept.</span>
-<span class="sd">    stdout: open file object</span>
-<span class="sd">        If specified, the standard output of the command will</span>
-<span class="sd">        be written to that file.</span>
-<span class="sd">    stdin: open file object</span>
-<span class="sd">        If specified, the standard input of the command will</span>
-<span class="sd">        be read from that file.</span>
+<span class="sd">        If True, the command and (in case of failure, timeout or error exit)</span>
+<span class="sd">        a report of its outcome, are written to stdout.</span>
+<span class="sd">    **kargs: keyword arguments</span>
+<span class="sd">        Any keyword arguments accepted by :func:`process.run` (if `wait`</span>
+<span class="sd">        is True) or :func:`process.start` (if `wait` is False).</span>
+<span class="sd">        See the Python documentation for :func:`subprocess.run` for full info.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
-<span class="sd">    :class:`Process` object.</span>
-<span class="sd">        The Process used to run the command. This gives access to all</span>
-<span class="sd">        its info, like the exit code, stdout and stderr, and whether the command</span>
-<span class="sd">        timed out or not. See :class:`Process` for more info.</span>
+<span class="sd">    :class:`DoneProcess` or subprocess.Popen</span>
+<span class="sd">        If `wait` is True, returns a :class:`DoneProcess` with the ourcome of</span>
+<span class="sd">        the command.</span>
+<span class="sd">        If `wait` is False, returns a subprocess.Popen which can be used to</span>
+<span class="sd">        communicate with the started subprocess.</span>
 
-<span class="sd">    Notes</span>
-<span class="sd">    -----</span>
-<span class="sd">    The returned Process is also saved as the global variable</span>
-<span class="sd">    :attr:`last_command` to allow checking the outcome of the command</span>
-<span class="sd">    from other places but the caller.</span>
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    process.run: run a command and wait for its outcome</span>
+<span class="sd">    process.start: start a subprocess but do not wait for its outcome</span>
+<span class="sd">    command: call :func:`system` with some other defaults</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; P = system(&quot;pwd&quot;)</span>
+<span class="sd">    &gt;&gt;&gt; P.stdout.strip(&#39;\\n&#39;) == os.getcwd()</span>
+<span class="sd">    True</span>
+
+<span class="sd">    &gt;&gt;&gt; P = system(&#39;true&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; P</span>
+<span class="sd">    DoneProcess(args=[&#39;true&#39;], returncode=0, stdout=&#39;&#39;, stderr=&#39;&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; P = system(&#39;false&#39;, capture_output=False)</span>
+<span class="sd">    &gt;&gt;&gt; P</span>
+<span class="sd">    DoneProcess(args=[&#39;false&#39;], returncode=1)</span>
+<span class="sd">    &gt;&gt;&gt; P = system(&#39;False&#39;, verbose=True)</span>
+<span class="sd">    Running command: False</span>
+<span class="sd">    DoneProcess report</span>
+<span class="sd">    args: [&#39;False&#39;]</span>
+<span class="sd">    Command failed to run!</span>
+<span class="sd">    returncode: 127</span>
+<span class="sd">    &lt;BLANKLINE&gt;</span>
+
+<span class="sd">    &gt;&gt;&gt; P = system(&quot;sleep 5&quot;, timeout=1, verbose=True)</span>
+<span class="sd">    Running command: sleep 5</span>
+<span class="sd">    DoneProcess report</span>
+<span class="sd">    args: [&#39;sleep&#39;, &#39;5&#39;]</span>
+<span class="sd">    returncode: -1</span>
+<span class="sd">    timedout: True</span>
+<span class="sd">    &lt;BLANKLINE&gt;</span>
+
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">global</span> <span class="n">last_command</span>
-    <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Running command: </span><span class="si">{cmd}</span><span class="s2">&quot;</span><span class="p">)</span>
-    <span class="n">last_command</span> <span class="o">=</span> <span class="n">P</span> <span class="o">=</span> <span class="n">Process</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">timeout</span><span class="p">,</span> <span class="n">wait</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">timedout</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Command terminated due to timeout (</span><span class="si">{timeout}</span><span class="s2">s)&quot;</span><span class="p">)</span>
 
-        <span class="k">elif</span> <span class="n">P</span><span class="o">.</span><span class="n">failed</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;The subprocess failed to start, probably because the &quot;</span>
-                  <span class="s2">&quot;executable does not exist or is not in your current PATH.&quot;</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">raise_error</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Error while executing command:</span><span class="se">\n</span><span class="s2">  </span><span class="si">{cmd}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="c1"># TODO: REMOVE</span>
+    <span class="k">if</span> <span class="s1">&#39;raise_error&#39;</span> <span class="ow">in</span> <span class="n">kargs</span><span class="p">:</span>
+        <span class="c1"># Warn about deprecated param</span>
+        <span class="n">warn</span><span class="p">(</span><span class="s1">&#39;system_command&#39;</span><span class="p">,</span> <span class="n">uplevel</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">if</span> <span class="s1">&#39;raise_error&#39;</span> <span class="ow">in</span> <span class="n">kargs</span><span class="p">:</span>
+            <span class="n">v</span> <span class="o">=</span> <span class="n">kargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">&#39;raise_error&#39;</span><span class="p">)</span>
+            <span class="k">if</span> <span class="s1">&#39;check&#39;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kargs</span><span class="p">:</span>
+                <span class="n">kargs</span><span class="p">[</span><span class="s1">&#39;check&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">v</span>
 
-        <span class="k">elif</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">out</span><span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Command exited with an error (exitcode </span><span class="si">{P.sta}</span><span class="s2">)&quot;</span><span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">err</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">raise_error</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Error while executing command:</span><span class="se">\n</span><span class="s2">  </span><span class="si">{cmd}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Running command: </span><span class="si">{args}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">wait</span><span class="p">:</span>
+        <span class="c1"># run command and wait for result</span>
+        <span class="n">last_command</span> <span class="o">=</span> <span class="n">P</span> <span class="o">=</span> <span class="n">process</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">verbose</span> <span class="ow">and</span> <span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">failed</span> <span class="ow">or</span> <span class="n">P</span><span class="o">.</span><span class="n">timedout</span> <span class="ow">or</span> <span class="n">P</span><span class="o">.</span><span class="n">returncode</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">):</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="p">)</span>
+
+    <span class="k">else</span><span class="p">:</span>
+        <span class="c1"># just start the subprocess</span>
+        <span class="n">P</span> <span class="o">=</span> <span class="n">process</span><span class="o">.</span><span class="n">start</span><span class="p">(</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+
     <span class="k">return</span> <span class="n">P</span></div>
 
 
-<div class="viewcode-block" id="command"><a class="viewcode-back" href="../ref/utils.html#utils.command">[docs]</a><span class="k">def</span> <span class="nf">command</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">raise_error</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+<div class="viewcode-block" id="command"><a class="viewcode-back" href="../ref/utils.html#utils.command">[docs]</a><span class="k">def</span> <span class="nf">command</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Run an external command in a user friendly way.</span>
 
 <span class="sd">    This is equivalent with the :func:`system` function but has</span>
-<span class="sd">    verbose=True and raise_error=True options on by default.</span>
+<span class="sd">    verbose=True and check=True options on by default.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Command: </span><span class="si">{cmd}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">INFO</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">system</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="n">verbose</span><span class="p">,</span> <span class="n">raise_error</span><span class="o">=</span><span class="n">raise_error</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="lastCommandReport"><a class="viewcode-back" href="../ref/utils.html#utils.lastCommandReport">[docs]</a><span class="k">def</span> <span class="nf">lastCommandReport</span><span class="p">():</span>
-    <span class="sd">&quot;&quot;&quot;Produce a report about the last run external command.</span>
-
-<span class="sd">    Returns</span>
-<span class="sd">    -------</span>
-<span class="sd">    str</span>
-<span class="sd">        An extensive report about the last run command, including</span>
-<span class="sd">        output and error messages.</span>
-
-<span class="sd">    Notes</span>
-<span class="sd">    -----</span>
-<span class="sd">    This is mostly useful in interactive work, to find out</span>
-<span class="sd">    why a command failed.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">P</span> <span class="o">=</span> <span class="n">last_command</span>
-    <span class="k">if</span> <span class="n">P</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">return</span> <span class="s1">&#39;No external command has been run yet&#39;</span>
-    <span class="n">s</span> <span class="o">=</span> <span class="s2">&quot;=&quot;</span> <span class="o">*</span> <span class="mi">8</span> <span class="o">+</span> <span class="s2">&quot; LAST COMMAND REPORT &quot;</span>
-    <span class="n">s</span> <span class="o">+=</span> <span class="s2">&quot;=&quot;</span> <span class="o">*</span> <span class="p">(</span><span class="mi">50</span><span class="o">-</span><span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">))</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span>
-    <span class="n">s</span> <span class="o">+=</span> <span class="n">f</span><span class="s2">&quot;     cmd: </span><span class="si">{P.cmd}</span><span class="se">\n</span><span class="s2">&quot;</span>
-    <span class="n">shell</span> <span class="o">=</span> <span class="n">P</span><span class="o">.</span><span class="n">kargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;shell&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">shell</span><span class="p">:</span>
-        <span class="n">s</span> <span class="o">+=</span> <span class="n">f</span><span class="s2">&quot;   shell: </span><span class="si">{shell}</span><span class="se">\n</span><span class="s2">&quot;</span>
-    <span class="n">s</span> <span class="o">+=</span> <span class="n">f</span><span class="s2">&quot;  status: </span><span class="si">{P.sta}</span><span class="se">\n</span><span class="s2">&quot;</span>
-    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;stdin&#39;</span><span class="p">,</span> <span class="s1">&#39;stdout&#39;</span><span class="p">,</span> <span class="s1">&#39;stderr&#39;</span><span class="p">]:</span>
-        <span class="n">a</span> <span class="o">=</span> <span class="n">P</span><span class="o">.</span><span class="n">kargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-        <span class="n">name</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">name</span> <span class="k">if</span> <span class="n">isFile</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="k">else</span> <span class="s1">&#39;&#39;</span>
-        <span class="n">txt</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="k">if</span> <span class="n">p</span><span class="p">[</span><span class="mi">3</span><span class="p">:]</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;out&#39;</span><span class="p">,</span> <span class="s1">&#39;err&#39;</span><span class="p">]:</span>
-            <span class="n">txt</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">p</span><span class="p">[</span><span class="mi">3</span><span class="p">:])</span>
-            <span class="k">if</span> <span class="n">txt</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">isFile</span><span class="p">(</span><span class="n">a</span><span class="p">):</span>
-                <span class="k">try</span><span class="p">:</span>
-                    <span class="n">txt</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">2000</span><span class="p">)</span>
-                <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-                    <span class="k">pass</span>
-        <span class="k">if</span> <span class="n">name</span> <span class="ow">or</span> <span class="n">txt</span><span class="p">:</span>
-            <span class="n">s</span> <span class="o">+=</span> <span class="n">f</span><span class="s2">&quot;</span><span class="si">{p:8}</span><span class="s2">: </span><span class="si">{name}</span><span class="se">\n</span><span class="s2">&quot;</span>
-            <span class="k">if</span> <span class="n">txt</span><span class="p">:</span>
-                <span class="n">s</span> <span class="o">+=</span> <span class="n">txt</span>
-    <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">timeout</span><span class="p">:</span>
-        <span class="n">s</span> <span class="o">+=</span> <span class="n">f</span><span class="s2">&quot; timeout: P.timeout (</span><span class="si">{P.timedout}</span><span class="s2">)</span><span class="se">\n</span><span class="s2">&quot;</span>
-    <span class="n">s</span> <span class="o">+=</span> <span class="s2">&quot;=&quot;</span> <span class="o">*</span> <span class="mi">50</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span>
-    <span class="k">return</span> <span class="n">s</span></div>
+    <span class="k">return</span> <span class="n">system</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="n">verbose</span><span class="p">,</span> <span class="n">check</span><span class="o">=</span><span class="n">check</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="killProcesses"><a class="viewcode-back" href="../ref/utils.html#utils.killProcesses">[docs]</a><span class="k">def</span> <span class="nf">killProcesses</span><span class="p">(</span><span class="n">pids</span><span class="p">,</span> <span class="n">signal</span><span class="o">=</span><span class="mi">15</span><span class="p">):</span>
@@ -501,6 +621,10 @@
 <span class="sd">        to filter files that are supposed to be of this type. Any number</span>
 <span class="sd">        of suffixes is allowed. If None are provided, all files will match</span>
 <span class="sd">        the file type.</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    FileTypes: the set of FileType&#39;s knownd by pyFormex</span>
 
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="o">*</span><span class="n">suffixes</span><span class="p">):</span>
@@ -670,40 +794,6 @@
 <span class="sd">    &#39;*.inp&#39;</span>
 <span class="sd">    &gt;&gt;&gt; fileDescription(&#39;pgf&#39;,compr=True)</span>
 <span class="sd">    &#39;pyFormex geometry files (*.pgf *.pgf.gz *.pgf.bz2)&#39;</span>
-
-<span class="sd">    This lists all known types in pyFormex:</span>
-
-<span class="sd">    &gt;&gt;&gt; for k,v in FileTypes.items(): print(f&quot;{k} = &#39;{v}&#39;&quot;)</span>
-<span class="sd">    all = &#39;All files (*)&#39;</span>
-<span class="sd">    ccx = &#39;CalCuliX files (*.dat *.inp)&#39;</span>
-<span class="sd">    dcm = &#39;DICOM images (*.dcm)&#39;</span>
-<span class="sd">    dxf = &#39;AutoCAD DXF files (*.dxf)&#39;</span>
-<span class="sd">    dxftext = &#39;Converted AutoCAD files (*.dxftext)&#39;</span>
-<span class="sd">    flavia = &#39;flavia results (*.flavia.msh *.flavia.res)&#39;</span>
-<span class="sd">    gts = &#39;GTS files (*.gts)&#39;</span>
-<span class="sd">    gz = &#39;Compressed files (*.gz *.bz2)&#39;</span>
-<span class="sd">    html = &#39;Web pages (*.html)&#39;</span>
-<span class="sd">    icon = &#39;Icons (*.xpm)&#39;</span>
-<span class="sd">    img = &#39;Images (*.png *.jpg *.jpeg *.eps *.gif *.bmp)&#39;</span>
-<span class="sd">    inp = &#39;Abaqus or CalCuliX input files (*.inp)&#39;</span>
-<span class="sd">    neu = &#39;Gambit Neutral files (*.neu)&#39;</span>
-<span class="sd">    obj = &#39;Wavefront OBJ files (*.obj)&#39;</span>
-<span class="sd">    off = &#39;Geomview object files (*.off)&#39;</span>
-<span class="sd">    pgf = &#39;pyFormex geometry files (*.pgf)&#39;</span>
-<span class="sd">    ply = &#39;Stanford Polygon File Format files (*.ply)&#39;</span>
-<span class="sd">    png = &#39;PNG images (*.png)&#39;</span>
-<span class="sd">    postproc = &#39;Postproc scripts (*.post.py)&#39;</span>
-<span class="sd">    pyformex = &#39;pyFormex scripts (*.py *.pye)&#39;</span>
-<span class="sd">    pyf = &#39;pyFormex projects (*.pyf)&#39;</span>
-<span class="sd">    pzf = &#39;pyFormex zip files (*.pzf)&#39;</span>
-<span class="sd">    smesh = &#39;Tetgen surface mesh files (*.smesh)&#39;</span>
-<span class="sd">    stl = &#39;STL files (*.stl)&#39;</span>
-<span class="sd">    stlb = &#39;Binary STL files (*.stl)&#39;</span>
-<span class="sd">    surface = &#39;Surface models (*.off *.gts *.stl)&#39;</span>
-<span class="sd">    tetsurf = &#39;Tetgen surface (*.smesh)&#39;</span>
-<span class="sd">    tetgen = &#39;Tetgen files (*.poly *.smesh *.ele *.face *.edge *.node *.neigh)&#39;</span>
-<span class="sd">    vtk = &#39;VTK types (*.vtk *.vtp)&#39;</span>
-<span class="sd">    vtp = &#39;vtkPolyData file (*.vtp)&#39;</span>
 
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ftype</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
@@ -907,7 +997,9 @@
         <span class="n">path</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">())</span>
     <span class="n">files</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">listTree</span><span class="p">(</span>
         <span class="n">listdirs</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="nb">sorted</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">includedirs</span><span class="o">=</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;sourcedirs&#39;</span><span class="p">],</span>
-        <span class="n">includefiles</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;.*[.]py$&#39;</span><span class="p">,</span> <span class="s1">&#39;pyformexrc&#39;</span><span class="p">],</span> <span class="n">symlinks</span><span class="o">=</span><span class="n">symlinks</span><span class="p">)</span>
+        <span class="n">includefiles</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;.*[.]py$&#39;</span><span class="p">,</span> <span class="s1">&#39;pyformexrc&#39;</span><span class="p">],</span>
+        <span class="n">excludefiles</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;[.].*&#39;</span><span class="p">],</span>  <span class="c1"># exclude hidden files, like autobackups</span>
+        <span class="n">symlinks</span><span class="o">=</span><span class="n">symlinks</span><span class="p">)</span>
     <span class="c1"># Add the one file from vtk_light that is really pyFormex source</span>
     <span class="n">onemore</span> <span class="o">=</span> <span class="n">path</span> <span class="o">/</span> <span class="s2">&quot;vtk_light&quot;</span> <span class="o">/</span> <span class="s2">&quot;__init__.py&quot;</span>
     <span class="k">if</span> <span class="n">onemore</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
@@ -942,8 +1034,8 @@
     <span class="n">files</span> <span class="o">=</span> <span class="n">sourceFiles</span><span class="p">(</span><span class="n">relative</span><span class="o">=</span><span class="n">relative</span><span class="p">,</span> <span class="n">extended</span><span class="o">=</span><span class="n">extended</span><span class="p">,</span> <span class="n">symlinks</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
     <span class="n">cmd</span> <span class="o">=</span> <span class="n">f</span><span class="s2">&quot;grep </span><span class="si">{options}</span><span class="s2"> &#39;</span><span class="si">{pattern}</span><span class="s2">&#39; {&#39; &#39;.join(files)}&quot;</span>
     <span class="n">P</span> <span class="o">=</span> <span class="n">system</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">P</span><span class="o">.</span><span class="n">out</span></div>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">P</span><span class="o">.</span><span class="n">returncode</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">P</span><span class="o">.</span><span class="n">stdout</span></div>
 
 
 <div class="viewcode-block" id="moduleList"><a class="viewcode-back" href="../ref/utils.html#utils.moduleList">[docs]</a><span class="k">def</span> <span class="nf">moduleList</span><span class="p">(</span><span class="n">package</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">):</span>
@@ -1712,8 +1804,8 @@
 <div class="viewcode-block" id="countLines"><a class="viewcode-back" href="../ref/utils.html#utils.countLines">[docs]</a><span class="k">def</span> <span class="nf">countLines</span><span class="p">(</span><span class="n">fn</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Return the number of lines in a text file.&quot;&quot;&quot;</span>
     <span class="n">P</span> <span class="o">=</span> <span class="n">system</span><span class="p">([</span><span class="s2">&quot;wc&quot;</span><span class="p">,</span> <span class="n">fn</span><span class="p">])</span>
-    <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">out</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">returncode</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">return</span> <span class="mi">0</span></div>
 
@@ -2281,25 +2373,37 @@
 <span class="s2">&quot;&quot;&quot;</span><span class="p">)</span></div></div>
 
 
-<div class="viewcode-block" id="listAllFonts"><a class="viewcode-back" href="../ref/utils.html#utils.listAllFonts">[docs]</a><span class="k">def</span> <span class="nf">listAllFonts</span><span class="p">():</span>
-    <span class="sd">&quot;&quot;&quot;List all fonts known to the system.</span>
+<div class="viewcode-block" id="listFonts"><a class="viewcode-back" href="../ref/utils.html#utils.listFonts">[docs]</a><span class="k">def</span> <span class="nf">listFonts</span><span class="p">(</span><span class="n">mono</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;List the fonts known to the system.</span>
 
-<span class="sd">    Returns a sorted list of path names to all the font files</span>
-<span class="sd">    found on the system.</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    mono: bool</span>
+<span class="sd">        If True, only returns the monospace fonts. Default is to return all</span>
+<span class="sd">        fonts.</span>
 
-<span class="sd">    This uses fontconfig and will produce a warning if fontconfig is not</span>
-<span class="sd">    installed.</span>
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    list of :class:`Path`</span>
+<span class="sd">        A list of the font files found on the system.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    This uses the &#39;fc-list&#39; command from the fontconfig package and will</span>
+<span class="sd">    produce a warning if fontconfig is not installed.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">cmd</span> <span class="o">=</span> <span class="s2">&quot;fc-list : file | sed &#39;s|.*file=||;s|:||&#39;&quot;</span>
     <span class="n">P</span> <span class="o">=</span> <span class="n">system</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">shell</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">returncode</span><span class="p">:</span>
         <span class="n">warning</span><span class="p">(</span><span class="s2">&quot;fc-list could not find your font files.</span><span class="se">\n</span><span class="s2">&quot;</span>
                 <span class="s2">&quot;Maybe you do not have fontconfig installed?&quot;</span><span class="p">)</span>
         <span class="n">fonts</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">fonts</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">([</span><span class="n">Path</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">P</span><span class="o">.</span><span class="n">out</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)])</span>
+        <span class="n">fonts</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">([</span><span class="n">Path</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">P</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)])</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">fonts</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>
             <span class="n">fonts</span> <span class="o">=</span> <span class="n">fonts</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
+    <span class="k">if</span> <span class="n">mono</span><span class="p">:</span>
+        <span class="n">fonts</span> <span class="o">=</span> <span class="p">[</span><span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">fonts</span> <span class="k">if</span> <span class="n">is_valid_mono_font</span><span class="p">(</span><span class="n">f</span><span class="p">)]</span>
     <span class="k">return</span> <span class="n">fonts</span></div>
 
 
@@ -2324,15 +2428,9 @@
         <span class="n">ft</span><span class="o">.</span><span class="n">Face</span><span class="p">(</span><span class="n">fontfile</span><span class="p">)</span><span class="o">.</span><span class="n">is_fixed_width</span></div>
 
 
-<div class="viewcode-block" id="listMonoFonts"><a class="viewcode-back" href="../ref/utils.html#utils.listMonoFonts">[docs]</a><span class="k">def</span> <span class="nf">listMonoFonts</span><span class="p">():</span>
-    <span class="sd">&quot;&quot;&quot;List all monospace font files found on the system.&quot;&quot;&quot;</span>
-    <span class="n">fonts</span> <span class="o">=</span> <span class="p">[</span><span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">listAllFonts</span><span class="p">()</span> <span class="k">if</span> <span class="n">is_valid_mono_font</span><span class="p">(</span><span class="n">f</span><span class="p">)]</span>
-    <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">fonts</span><span class="p">)</span></div>
-
-
 <div class="viewcode-block" id="defaultMonoFont"><a class="viewcode-back" href="../ref/utils.html#utils.defaultMonoFont">[docs]</a><span class="k">def</span> <span class="nf">defaultMonoFont</span><span class="p">():</span>
     <span class="sd">&quot;&quot;&quot;Return a default monospace font for the system.&quot;&quot;&quot;</span>
-    <span class="n">fonts</span> <span class="o">=</span> <span class="n">listMonoFonts</span><span class="p">()</span>
+    <span class="n">fonts</span> <span class="o">=</span> <span class="n">listFonts</span><span class="p">(</span><span class="n">mono</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">fonts</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;I could not find any monospace font file on your system&quot;</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">fonts</span><span class="p">:</span>
@@ -2341,11 +2439,26 @@
     <span class="k">return</span> <span class="n">fonts</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span></div>
 
 
+<span class="nd">@deprecated_by</span><span class="p">(</span><span class="s1">&#39;utils.listAllFonts&#39;</span><span class="p">,</span><span class="s1">&#39;utils.listFonts&#39;</span><span class="p">)</span>
+<span class="k">def</span> <span class="nf">listAllFonts</span><span class="p">():</span>
+    <span class="k">return</span> <span class="n">listFonts</span><span class="p">()</span>
+
+<div class="viewcode-block" id="listMonoFonts"><a class="viewcode-back" href="../ref/utils.html#utils.listMonoFonts">[docs]</a><span class="k">def</span> <span class="nf">listMonoFonts</span><span class="p">():</span>
+    <span class="sd">&quot;&quot;&quot;List only the monospace fonts</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    listFonts</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">listFonts</span><span class="p">(</span><span class="n">mono</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+
+
 <span class="c1">###########################################################################</span>
 
 
 <span class="k">def</span> <span class="nf">execFile</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
-    <span class="k">return</span> <span class="n">exec</span><span class="p">(</span><span class="nb">compile</span><span class="p">(</span><span class="nb">open</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">read</span><span class="p">(),</span> <span class="n">f</span><span class="p">,</span> <span class="s1">&#39;exec&#39;</span><span class="p">),</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fil</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">exec</span><span class="p">(</span><span class="nb">compile</span><span class="p">(</span><span class="n">fil</span><span class="o">.</span><span class="n">read</span><span class="p">(),</span> <span class="n">f</span><span class="p">,</span> <span class="s1">&#39;exec&#39;</span><span class="p">),</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
 
 
 <span class="k">def</span> <span class="nf">procInfo</span><span class="p">():</span>
@@ -2380,7 +2493,7 @@
     <span class="n">gc</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span>
     <span class="n">P</span> <span class="o">=</span> <span class="n">system</span><span class="p">(</span><span class="s1">&#39;cat /proc/meminfo&#39;</span><span class="p">)</span>
     <span class="n">res</span> <span class="o">=</span> <span class="p">{}</span>
-    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">out</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">stdout</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">):</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;:&#39;</span><span class="p">)</span>
             <span class="n">k</span> <span class="o">=</span> <span class="n">k</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
@@ -2474,9 +2587,11 @@
     <span class="k">return</span> <span class="n">sizeof</span><span class="p">(</span><span class="n">o</span><span class="p">)</span></div>
 
 
-<span class="c1"># THis is not a good way of computing memory usage</span>
+<span class="c1"># TODO: this is not a good way of computing memory usage</span>
 <span class="k">def</span> <span class="nf">vmSize</span><span class="p">():</span>
-    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">popen</span><span class="p">(</span><span class="s1">&#39;ps h o vsize </span><span class="si">%s</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="n">os</span><span class="o">.</span><span class="n">getpid</span><span class="p">())</span><span class="o">.</span><span class="n">read</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+    <span class="k">return</span> <span class="mi">0</span>
+    <span class="c1"># raise RuntimeError(&quot;From utils.vmSize&quot;)</span>
+    <span class="c1"># return int(os.popen(&#39;ps h o vsize %s&#39; % os.getpid()).read().strip())</span>
 
 
 <span class="k">def</span> <span class="nf">memUsed</span><span class="p">():</span>
@@ -2499,7 +2614,7 @@
 <span class="nd">@deprecated_by</span><span class="p">(</span><span class="s1">&#39;utils.runCommand&#39;</span><span class="p">,</span> <span class="s1">&#39;utils.command&#39;</span><span class="p">)</span>
 <span class="k">def</span> <span class="nf">runCommand</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">shell</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
     <span class="n">P</span> <span class="o">=</span> <span class="n">command</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="n">timeout</span><span class="p">,</span> <span class="n">shell</span><span class="o">=</span><span class="n">shell</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">P</span><span class="o">.</span><span class="n">sta</span><span class="p">,</span> <span class="n">P</span><span class="o">.</span><span class="n">out</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">P</span><span class="o">.</span><span class="n">returncode</span><span class="p">,</span> <span class="n">P</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
 
 <span class="nd">@deprecated_by</span><span class="p">(</span><span class="s1">&#39;utils.removeTree&#39;</span><span class="p">,</span> <span class="s1">&#39;Path.removeTree&#39;</span><span class="p">)</span>
 <span class="k">def</span> <span class="nf">removeTree</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">top</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
@@ -2589,15 +2704,15 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
-        &copy; Copyright 2004-2019, Benedict Verhegghe.
+        &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Nov 12, 2019.
+      Last updated on Sep 15, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

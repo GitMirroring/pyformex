@@ -32,7 +32,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>Index &#8212; pyFormex 1.1.99-r1 documentation</title>
+    <title>Index &#8212; pyFormex 2.0 documentation</title>
 
     <link rel="stylesheet" href="_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
@@ -64,7 +64,7 @@
         <li class="right" >
           <a href="py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li> 
+        <li class="nav-item nav-item-0"><a href="index.html">pyFormex 2.0 documentation</a> &gt;</li> 
       </ul>
     </div>
 
@@ -232,8 +232,6 @@
 </li>
       <li><a href="ref/opengl.scene.html#opengl.scene.Scene.addAny">addAny() (opengl.scene.Scene method)</a>
 </li>
-      <li><a href="ref/arraytools.html#arraytools.addAxis">addAxis() (in module arraytools)</a>
-</li>
       <li><a href="ref/gui.toolbar.html#gui.toolbar.addButton">addButton() (in module gui.toolbar)</a>
 </li>
       <li><a href="ref/gui.toolbar.html#gui.toolbar.addCameraButtons">addCameraButtons() (in module gui.toolbar)</a>
@@ -294,8 +292,6 @@
         <li><a href="ref/mesh.html#mesh.Mesh.adjacency">(mesh.Mesh method)</a>
 </li>
       </ul></li>
-      <li><a href="ref/trisurface.html#trisurface.adjacencyArrays">adjacencyArrays() (in module trisurface)</a>
-</li>
       <li><a href="ref/connectivity.html#connectivity.Connectivity.adjacentElements">adjacentElements() (connectivity.Connectivity method)</a>
 </li>
       <li><a href="ref/mesh.html#mesh.Mesh.adjacentTo">adjacentTo() (mesh.Mesh method)</a>
@@ -330,12 +326,12 @@
 </li>
       <li><a href="ref/plugins.polygon.html#plugins.polygon.Polygon.angles">angles() (plugins.polygon.Polygon method)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="ref/gui.draw.html#gui.draw.annotate">annotate() (in module gui.draw)</a>
 </li>
       <li><a href="ref/geomtools.html#geomtools.anyPerpendicularVector">anyPerpendicularVector() (in module geomtools)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="ref/apps.html#apps.AppDir">AppDir (class in apps)</a>
 </li>
       <li><a href="ref/coords.html#coords.Coords.append">append() (coords.Coords method)</a>
@@ -415,6 +411,8 @@
 </li>
       </ul></li>
       <li><a href="ref/arraytools.html#arraytools.argNearestValue">argNearestValue() (in module arraytools)</a>
+</li>
+      <li><a href="ref/process.html#process.DoneProcess.args">args (process.DoneProcess attribute)</a>
 </li>
       <li><a href="ref/plugins.imagearray.html#plugins.imagearray.array2image">array2image() (in module plugins.imagearray)</a>
 </li>
@@ -1035,6 +1033,8 @@
       <ul>
         <li><a href="ref/geometry.html#geometry.Geometry.coords">(geometry.Geometry attribute)</a>
 </li>
+        <li><a href="ref/geomtools.html#geomtools.Lines.coords">(geomtools.Lines attribute)</a>
+</li>
         <li><a href="ref/mesh.html#mesh.Mesh.coords">(mesh.Mesh attribute)</a>
 </li>
         <li><a href="ref/coords.html#module-coords">(module)</a>
@@ -1066,6 +1066,8 @@
         <li><a href="ref/track.html#track.TrackedDict.copy">(track.TrackedDict method)</a>
 </li>
         <li><a href="ref/track.html#track.TrackedList.copy">(track.TrackedList method)</a>
+</li>
+        <li><a href="ref/varray.html#varray.Varray.copy">(varray.Varray method)</a>
 </li>
       </ul></li>
       <li><a href="ref/coords.html#coords.Coords.copyAxes">copyAxes() (coords.Coords method)</a>
@@ -1152,11 +1154,9 @@
 </li>
       <li><a href="ref/gui.viewport.html#gui.viewport.CursorShapeHandler">CursorShapeHandler (class in gui.viewport)</a>
 </li>
-      <li><a href="ref/trisurface.html#trisurface.curvature">curvature() (in module trisurface)</a>
+      <li><a href="ref/plugins.nurbs.html#plugins.nurbs.NurbsCurve.curvature">curvature() (plugins.nurbs.NurbsCurve method)</a>
 
       <ul>
-        <li><a href="ref/plugins.nurbs.html#plugins.nurbs.NurbsCurve.curvature">(plugins.nurbs.NurbsCurve method)</a>
-</li>
         <li><a href="ref/trisurface.html#trisurface.TriSurface.curvature">(trisurface.TriSurface method)</a>
 </li>
       </ul></li>
@@ -1352,10 +1352,10 @@
       </ul></li>
       <li><a href="ref/trisurface.html#trisurface.TriSurface.distanceOfPoints">distanceOfPoints() (trisurface.TriSurface method)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="ref/gui.draw.html#gui.draw.do_after">do_after() (in module gui.draw)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="ref/opengl.canvas.html#opengl.canvas.Canvas.do_alphablend">do_alphablend() (opengl.canvas.Canvas method)</a>
 </li>
       <li><a href="ref/plugins.ccxinp.html#plugins.ccxinp.do_ELEMENT">do_ELEMENT() (in module plugins.ccxinp)</a>
@@ -1387,6 +1387,8 @@
       <li><a href="ref/geomfile.html#geomfile.GeometryFile.doHeader">doHeader() (geomfile.GeometryFile method)</a>
 </li>
       <li><a href="ref/opengl.camera.html#opengl.camera.Camera.dolly">dolly() (opengl.camera.Camera method)</a>
+</li>
+      <li><a href="ref/process.html#process.DoneProcess">DoneProcess (class in process)</a>
 </li>
       <li><a href="ref/utils.html#utils.dos2unix">dos2unix() (in module utils)</a>
 </li>
@@ -1706,6 +1708,8 @@
 </li>
       <li><a href="ref/opengl.drawable.html#opengl.drawable.Actor.faces">faces (opengl.drawable.Actor attribute)</a>
 </li>
+      <li><a href="ref/process.html#process.DoneProcess.failed">failed (process.DoneProcess attribute)</a>
+</li>
       <li><a href="ref/elements.html#elements.ElementType.family">family() (elements.ElementType method)</a>
 </li>
       <li><a href="ref/opengl.drawable.html#opengl.drawable.Actor.fcoords">fcoords (opengl.drawable.Actor attribute)</a>
@@ -1868,10 +1872,10 @@
 </li>
       <li><a href="ref/plugins.fe_abq.html#plugins.fe_abq.fmtContactPair">fmtContactPair() (in module plugins.fe_abq)</a>
 </li>
-      <li><a href="ref/plugins.fe_abq.html#plugins.fe_abq.fmtDashpotSection">fmtDashpotSection() (in module plugins.fe_abq)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="ref/plugins.fe_abq.html#plugins.fe_abq.fmtDashpotSection">fmtDashpotSection() (in module plugins.fe_abq)</a>
+</li>
       <li><a href="ref/plugins.fe_abq.html#plugins.fe_abq.fmtData">fmtData() (in module plugins.fe_abq)</a>
 </li>
       <li><a href="ref/arraytools.html#arraytools.fmtData1d">fmtData1d() (in module arraytools)</a>
@@ -2592,6 +2596,10 @@
       </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="ref/geomtools.html#geomtools.insideRay">insideRay() (in module geomtools)</a>
+</li>
+      <li><a href="ref/geomtools.html#geomtools.insideSegment">insideSegment() (in module geomtools)</a>
+</li>
       <li><a href="ref/geomtools.html#geomtools.insideSimplex">insideSimplex() (in module geomtools)</a>
 </li>
       <li><a href="ref/geomtools.html#geomtools.insideTriangle">insideTriangle() (in module geomtools)</a>
@@ -2656,6 +2664,8 @@
 </li>
       <li><a href="ref/geomtools.html#geomtools.intersectLineWithPlane">intersectLineWithPlane() (in module geomtools)</a>
 </li>
+      <li><a href="ref/geomtools.html#geomtools.intersectLineWithTriangle">intersectLineWithTriangle() (in module geomtools)</a>
+</li>
       <li><a href="ref/connectivity.html#connectivity.Connectivity.inverse">inverse() (connectivity.Connectivity method)</a>
 
       <ul>
@@ -2667,11 +2677,7 @@
       <li><a href="ref/utils.html#utils.inverseDict">inverseDict() (in module utils)</a>
 </li>
       <li><a href="ref/arraytools.html#arraytools.inverseIndex">inverseIndex() (in module arraytools)</a>
-
-      <ul>
-        <li><a href="ref/varray.html#varray.inverseIndex">(in module varray)</a>
 </li>
-      </ul></li>
       <li><a href="ref/arraytools.html#arraytools.inverseUniqueIndex">inverseUniqueIndex() (in module arraytools)</a>
 </li>
       <li><a href="ref/opengl.matrix.html#opengl.matrix.Matrix4.invtransform">invtransform() (opengl.matrix.Matrix4 method)</a>
@@ -2796,8 +2802,6 @@
 </li>
       <li><a href="ref/geomtools.html#geomtools.largestDirection">largestDirection() (in module geomtools)</a>
 </li>
-      <li><a href="ref/utils.html#utils.lastCommandReport">lastCommandReport() (in module utils)</a>
-</li>
       <li><a href="ref/plugins.dxf.html#plugins.dxf.DxfExporter.layer">layer() (plugins.dxf.DxfExporter method)</a>
 </li>
       <li><a href="drawing.html#layout">layout() (built-in function)</a>
@@ -2876,18 +2880,24 @@
 </li>
       <li><a href="ref/mesh.html#mesh.line2_wts">line2_wts() (in module mesh)</a>
 </li>
+      <li><a href="glossary.html#term-line-like"><strong>line_like</strong></a>
+</li>
       <li><a href="ref/geomtools.html#geomtools.lineIntersection">lineIntersection() (in module geomtools)</a>
 </li>
-      <li><a href="ref/opengl.decors.html#opengl.decors.Lines">Lines (class in opengl.decors)</a>
+      <li><a href="ref/geomtools.html#geomtools.Lines">Lines (class in geomtools)</a>
+
+      <ul>
+        <li><a href="ref/opengl.decors.html#opengl.decors.Lines">(class in opengl.decors)</a>
 </li>
+      </ul></li>
       <li><a href="ref/gui.draw.html#gui.draw.linestipple">linestipple() (in module gui.draw)</a>
 </li>
       <li><a href="ref/gui.draw.html#gui.draw.linewidth">linewidth() (in module gui.draw)</a>
 </li>
-      <li><a href="ref/gui.viewport.html#gui.viewport.MultiCanvas.link">link() (gui.viewport.MultiCanvas method)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="ref/gui.viewport.html#gui.viewport.MultiCanvas.link">link() (gui.viewport.MultiCanvas method)</a>
+</li>
       <li><a href="drawing.html#linkViewport">linkViewport() (built-in function)</a>
 
       <ul>
@@ -2908,11 +2918,11 @@
         <li><a href="ref/plugins.objects.html#plugins.objects.Objects.listAll">(plugins.objects.Objects method)</a>
 </li>
       </ul></li>
-      <li><a href="ref/utils.html#utils.listAllFonts">listAllFonts() (in module utils)</a>
-</li>
       <li><a href="ref/connectivity.html#connectivity.Connectivity.listDegenerate">listDegenerate() (connectivity.Connectivity method)</a>
 </li>
       <li><a href="ref/connectivity.html#connectivity.Connectivity.listDuplicate">listDuplicate() (connectivity.Connectivity method)</a>
+</li>
+      <li><a href="ref/utils.html#utils.listFonts">listFonts() (in module utils)</a>
 </li>
       <li><a href="ref/utils.html#utils.listIconNames">listIconNames() (in module utils)</a>
 </li>
@@ -3152,8 +3162,6 @@
 </li>
       <li><a href="ref/multi.html#multi.multitask">multitask() (in module multi)</a>
 </li>
-      <li><a href="ref/multi.html#multi.multitask2">multitask2() (in module multi)</a>
-</li>
       <li><a href="ref/gui.draw.html#gui.draw.multiWebGL">multiWebGL() (in module gui.draw)</a>
 </li>
       <li><a href="ref/plugins.turtle.html#plugins.turtle.mv">mv() (in module plugins.turtle)</a>
@@ -3166,6 +3174,8 @@
 <h2 id="N">N</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="ref/geomtools.html#geomtools.Lines.n">n (geomtools.Lines attribute)</a>
+</li>
       <li><a href="ref/path.html#path.Path.name">name (path.Path attribute)</a>
 
       <ul>
@@ -3468,6 +3478,8 @@
 <h2 id="P">P</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="ref/geomtools.html#geomtools.Lines.p">p (geomtools.Lines attribute)</a>
+</li>
       <li><a href="ref/adjacency.html#adjacency.Adjacency.pairs">pairs() (adjacency.Adjacency method)</a>
 </li>
       <li><a href="ref/opengl.camera.html#opengl.camera.Camera.pan">pan() (opengl.camera.Camera method)</a>
@@ -3664,10 +3676,10 @@
 </li>
       <li><a href="ref/inertia.html#inertia.point_inertia">point_inertia() (in module inertia)</a>
 </li>
-      <li><a href="ref/geomtools.html#geomtools.pointNearLine">pointNearLine() (in module geomtools)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="ref/geomtools.html#geomtools.pointNearLine">pointNearLine() (in module geomtools)</a>
+</li>
       <li><a href="ref/coords.html#coords.Coords.points">points() (coords.Coords method)</a>
 
       <ul>
@@ -3785,8 +3797,6 @@
       <li><a href="ref/plugins.fe_post.html#plugins.fe_post.FeResult.printSteps">printSteps() (plugins.fe_post.FeResult method)</a>
 </li>
       <li><a href="ref/plugins.objects.html#plugins.objects.Objects.printval">printval() (plugins.objects.Objects method)</a>
-</li>
-      <li><a href="ref/process.html#process.Process">Process (class in process)</a>
 </li>
       <li><a href="ref/process.html#module-process">process (module)</a>
 </li>
@@ -4190,12 +4200,12 @@
       </ul></li>
       <li><a href="ref/opengl.scene.html#opengl.scene.Scene.removeHighlighted">removeHighlighted() (opengl.scene.Scene method)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="ref/gui.menu.html#gui.menu.BaseMenu.removeItem">removeItem() (gui.menu.BaseMenu method)</a>
 </li>
       <li><a href="ref/plugins.nurbs.html#plugins.nurbs.NurbsCurve.removeKnot">removeKnot() (plugins.nurbs.NurbsCurve method)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="ref/plugins.properties.html#plugins.properties.RemoveListItem">RemoveListItem() (in module plugins.properties)</a>
 </li>
       <li><a href="ref/trisurface.html#trisurface.TriSurface.removeNonManifold">removeNonManifold() (trisurface.TriSurface method)</a>
@@ -4326,6 +4336,8 @@
 </li>
       <li><a href="ref/opengl.canvas.html#opengl.canvas.Canvas.resetOptions">resetOptions() (opengl.canvas.Canvas method)</a>
 </li>
+      <li><a href="ref/utils.html#utils.resetWarningFilters">resetWarningFilters() (in module utils)</a>
+</li>
       <li><a href="ref/geometry.html#geometry.Geometry.resized">resized() (geometry.Geometry method)</a>
 </li>
       <li><a href="ref/plugins.imagearray.html#plugins.imagearray.resizeImage">resizeImage() (in module plugins.imagearray)</a>
@@ -4338,12 +4350,16 @@
       </ul></li>
       <li><a href="ref/plugins.fe_abq.html#plugins.fe_abq.Result">Result (class in plugins.fe_abq)</a>
 </li>
+      <li><a href="ref/process.html#process.DoneProcess.returncode">returncode (process.DoneProcess attribute)</a>
+</li>
       <li><a href="ref/mydict.html#mydict.returnNone">returnNone() (in module mydict)</a>
 
       <ul>
         <li><a href="ref/mydict.html#mydict.Dict.returnNone">(mydict.Dict static method)</a>
 </li>
       </ul></li>
+      <li><a href="ref/utils.html#utils.rev_lookup">rev_lookup() (in module utils)</a>
+</li>
       <li><a href="ref/coordsys.html#coordsys.CoordSys.reverse">reverse() (coordsys.CoordSys method)</a>
 
       <ul>
@@ -4449,7 +4465,11 @@
       <li><a href="ref/varray.html#varray.Varray.rowindex">rowindex() (varray.Varray method)</a>
 </li>
       <li><a href="ref/gui.appMenu.html#gui.appMenu.AppMenu.run">run() (gui.appMenu.AppMenu method)</a>
+
+      <ul>
+        <li><a href="ref/process.html#process.run">(in module process)</a>
 </li>
+      </ul></li>
       <li><a href="ref/cmdtools.html#cmdtools.run_doctest">run_doctest() (in module cmdtools)</a>
 </li>
       <li><a href="ref/cmdtools.html#cmdtools.run_pytest">run_pytest() (in module cmdtools)</a>
@@ -5103,7 +5123,11 @@
       <li><a href="ref/plugins.turtle.html#plugins.turtle.st">st() (in module plugins.turtle)</a>
 </li>
       <li><a href="ref/gui.drawlock.html#gui.drawlock.Repeater.start">start() (gui.drawlock.Repeater method)</a>
+
+      <ul>
+        <li><a href="ref/process.html#process.start">(in module process)</a>
 </li>
+      </ul></li>
       <li><a href="ref/gui.viewport.html#gui.viewport.QtCanvas.start_draw">start_draw() (gui.viewport.QtCanvas method)</a>
 </li>
       <li><a href="ref/gui.viewport.html#gui.viewport.QtCanvas.start_drawing">start_drawing() (gui.viewport.QtCanvas method)</a>
@@ -5125,6 +5149,10 @@
       <li><a href="ref/trisurface.html#trisurface.TriSurface.stats">stats() (trisurface.TriSurface method)</a>
 </li>
       <li><a href="ref/plugins.lima.html#plugins.lima.Lima.status">status() (plugins.lima.Lima method)</a>
+</li>
+      <li><a href="ref/process.html#process.DoneProcess.stderr">stderr (process.DoneProcess attribute)</a>
+</li>
+      <li><a href="ref/process.html#process.DoneProcess.stdout">stdout (process.DoneProcess attribute)</a>
 </li>
       <li><a href="ref/path.html#path.Path.stem">stem (path.Path attribute)</a>
 </li>
@@ -5286,10 +5314,6 @@
 </li>
       <li><a href="ref/inertia.html#inertia.Tensor.tensor">tensor (inertia.Tensor attribute)</a>
 </li>
-      <li><a href="ref/process.html#process.Process.terminate_on_timeout">terminate_on_timeout() (process.Process method)</a>
-</li>
-      <li><a href="ref/process.html#process.Process.terminate_or_kill">terminate_or_kill() (process.Process method)</a>
-</li>
       <li><a href="ref/coords.html#coords.Coords.test">test() (coords.Coords method)</a>
 
       <ul>
@@ -5333,6 +5357,8 @@
       <li><a href="ref/opengl.texture.html#opengl.texture.Texture">Texture (class in opengl.texture)</a>
 </li>
       <li><a href="ref/opengl.camera.html#opengl.camera.Camera.tilt">tilt() (opengl.camera.Camera method)</a>
+</li>
+      <li><a href="ref/process.html#process.DoneProcess.timedout">timedout (process.DoneProcess attribute)</a>
 </li>
       <li><a href="ref/gui.widgets.html#gui.widgets.InputDialog.timedOut">timedOut() (gui.widgets.InputDialog method)</a>
 </li>
@@ -5385,6 +5411,8 @@
       <li><a href="ref/elements.html#elements.ElementType.toFormex">toFormex() (elements.ElementType method)</a>
 
       <ul>
+        <li><a href="ref/geomtools.html#geomtools.Lines.toFormex">(geomtools.Lines method)</a>
+</li>
         <li><a href="ref/mesh.html#mesh.Mesh.toFormex">(mesh.Mesh method)</a>
 </li>
         <li><a href="ref/plugins.curve.html#plugins.curve.Curve.toFormex">(plugins.curve.Curve method)</a>
@@ -5712,14 +5740,16 @@
 </li>
       <li><a href="ref/varray.html#module-varray">varray (module)</a>
 </li>
+      <li><a href="glossary.html#term-varray-like"><strong>varray_like</strong></a>
+</li>
       <li><a href="ref/opengl.matrix.html#opengl.matrix.Vector4">Vector4 (class in opengl.matrix)</a>
 </li>
       <li><a href="ref/arraytools.html#arraytools.vectorPairAngle">vectorPairAngle() (in module arraytools)</a>
 </li>
-      <li><a href="ref/arraytools.html#arraytools.vectorPairArea">vectorPairArea() (in module arraytools)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="ref/arraytools.html#arraytools.vectorPairArea">vectorPairArea() (in module arraytools)</a>
+</li>
       <li><a href="ref/arraytools.html#arraytools.vectorPairAreaNormals">vectorPairAreaNormals() (in module arraytools)</a>
 </li>
       <li><a href="ref/arraytools.html#arraytools.vectorPairCosAngle">vectorPairCosAngle() (in module arraytools)</a>
@@ -5812,6 +5842,10 @@
         <li><a href="ref/utils.html#utils.warning">(in module utils)</a>
 </li>
       </ul></li>
+      <li><a href="ref/utils.html#utils.warningAction">warningAction() (in module utils)</a>
+</li>
+      <li><a href="ref/utils.html#utils.warningCategory">warningCategory() (in module utils)</a>
+</li>
       <li><a href="ref/opengl.colors.html#opengl.colors.WEBcolor">WEBcolor() (in module opengl.colors)</a>
 </li>
       <li><a href="ref/plugins.webgl.html#plugins.webgl.WebGL">WebGL (class in plugins.webgl)</a>
@@ -5845,8 +5879,6 @@
       <li><a href="ref/path.html#path.Path.with_suffix">with_suffix() (path.Path method)</a>
 </li>
       <li><a href="ref/path.html#path.Path.without_suffix">without_suffix (path.Path attribute)</a>
-</li>
-      <li><a href="ref/multi.html#multi.worker">worker() (in module multi)</a>
 </li>
       <li><a href="ref/config.html#config.Config.write">write() (config.Config method)</a>
 
@@ -6100,14 +6132,14 @@
         <li class="right" >
           <a href="py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">pyFormex 1.1.99-r1 documentation</a> &gt;</li> 
+        <li class="nav-item nav-item-0"><a href="index.html">pyFormex 2.0 documentation</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
-        &copy; Copyright 2004-2019, Benedict Verhegghe.
+        &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Nov 12, 2019.
+      Last updated on Sep 15, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
