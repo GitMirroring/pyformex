@@ -21,7 +21,7 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-"""Interactive OpenGL Canvas embedded in a Qt4 widget.
+"""Interactive OpenGL Canvas embedded in a Qt widget.
 
 This module implements user interaction with the OpenGL canvas defined in
 module :mod:`canvas`.
@@ -350,7 +350,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
     This class provides interactive functionality for the OpenGL canvas
     provided by the :class:`canvas.Canvas` class.
 
-    Interactivity is highly dependent on Qt4. Putting the interactive
+    Interactivity is highly dependent on Qt. Putting the interactive
     functions in a separate class makes it esier to use the Canvas class
     in non-interactive situations or combining it with other GUI toolsets.
 

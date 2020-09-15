@@ -37,7 +37,7 @@ from pyformex import process
 from pyformex import utils
 from pyformex import software
 
-# If we get here, either PyQt4 or PySide are imported
+# If we get here, either PySide2, PySide, PyQt5 or PyQt4 are imported
 # Check for OpenGL
 software.Module.has('pyopengl', fatal=True)
 software.Module.has('pil', fatal=True)
@@ -861,10 +861,11 @@ class Gui(QtWidgets.QMainWindow):
         e.ignore()
 
 
+    # TODO: check if this is still needed !
     def XPos(self):
         """Get the main window position from the xwininfo command.
 
-        The (Py)Qt4 position does not get updated when
+        The Qt position does not get updated when
         changing the window size from the left.
         This substitute function will find the correct position from
         the xwininfo command output.
@@ -895,6 +896,7 @@ class Gui(QtWidgets.QMainWindow):
 
         """
         pf.debug('Store current settings', pf.DEBUG.CONFIG)
+        # TODO: check if this is still needed
         # FIX QT4 BUG
         # Make sure QT4 has position right
         self.move(*self.XPos())
@@ -1267,7 +1269,7 @@ does not seem to work, use the KILL(9) signal.
 
 
 class Application(QtWidgets.QApplication):
-    """The interactive Qt4 application"""
+    """The interactive Qt application"""
 
     def __init__(self, args):
         QtWidgets.QApplication.__init__(self, args)
@@ -1299,10 +1301,10 @@ def showSplash():
 
 
 def startGUI(args):
-    """Create the QT4 application and GUI.
+    """Create the Qt application and GUI.
 
     A (possibly empty) list of command line options should be provided.
-    QT4 wil remove the recognized QT4 and X11 options.
+    Qt wil remove the recognized Qt and X11 options.
     """
     # This seems to be the only way to make sure the numeric conversion is
     # always correct
@@ -1480,15 +1482,12 @@ pyFormex comes with ABSOLUTELY NO WARRANTY. This is free software, and you are w
         pf.GUI.viewports.setCurrent(0)
         #pf.canvas = pf.GUI.viewports.current
         pf.canvas.setRenderMode(pf.cfg['draw/rendermode'])
-
-        #
-        # PYSIDE: raises (intercepted) exception on startup
-        #
         draw.reset()
 
         # set canvas background
         # (does not work before a draw.reset, do not know why)
-        pf.canvas.setBackground(color=pf.cfg['canvas/bgcolor'], image=pf.cfg['canvas/bgimage'])
+        pf.canvas.setBackground(color=pf.cfg['canvas/bgcolor'],
+                                image=pf.cfg['canvas/bgimage'])
         pf.canvas.update()
 
     # setup the status bar
@@ -1503,8 +1502,10 @@ pyFormex comes with ABSOLUTELY NO WARRANTY. This is free software, and you are w
     # Script/App menu
     if splash is not None:
         splash.showMessage("Loading script/app menu")
-    pf.GUI.scriptmenu = appMenu.createAppMenu(mode='script', parent=pf.GUI.menu, before='help')
-    pf.GUI.appmenu = appMenu.createAppMenu(parent=pf.GUI.menu, before='help')
+    pf.GUI.scriptmenu = appMenu.createAppMenu(
+        parent=pf.GUI.menu, before='help', mode='script')
+    pf.GUI.appmenu = appMenu.createAppMenu(
+        parent=pf.GUI.menu, before='help')
 
     # Create databases
     createDatabases()

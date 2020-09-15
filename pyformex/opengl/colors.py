@@ -186,6 +186,8 @@ def GLcolorA(color):
     # str or QtCore.Globalcolor: convert to QColor
     if (isinstance(col, str) or
          isinstance(col, QtCore.Qt.GlobalColor)):
+        # TODO: check if QColor may raise an exception, and remove
+        # this if not. See comment above
         try:
             col = QtGui.QColor(col)
         except Exception:

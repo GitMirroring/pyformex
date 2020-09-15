@@ -395,7 +395,7 @@ def run(args=[]):  # noqa: C901
         pf.debug(software.reportSoftware(), pf.DEBUG.INFO)
 
     #
-    # Qt4 may have changed the locale.
+    # Qt may have changed the locale.
     # Since a LC_NUMERIC setting other than C may cause lots of troubles
     # with reading and writing files (formats become incompatible!)
     # we put it back to a sane setting

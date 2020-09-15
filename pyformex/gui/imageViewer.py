@@ -48,7 +48,7 @@ class ImageViewer(QtWidgets.QMainWindow):
 
     Parameters:
 
-    - `parent`: The parent Qt4 widget (the Qt4 app in the stand alone case).
+    - `parent`: The parent Qt widget (the Qt app in the stand alone case).
     - `path`: string: the full path to the image to be initially displayed.
     """
 

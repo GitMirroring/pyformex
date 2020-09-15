@@ -47,7 +47,7 @@ from collections import OrderedDict
 def printwindow():
     pf.app.syncX()
     r = pf.GUI.frameGeometry()
-    print("Qt4 geom(w,h,x,y): %s,%s,%s,%s" % (r.width(), r.height(), r.x(), r.y()))
+    print("Qt geom(w,h,x,y): %s,%s,%s,%s" % (r.width(), r.height(), r.x(), r.y()))
     print("According to xwininfo, (x,y) is %s,%s" % pf.GUI.XPos())
 
 
@@ -132,7 +132,7 @@ MenuData = (_('&Actions'), [
     (_('&Print Bbox'), draw.printbbox),
     (_('&Print Viewport Settings'), draw.printviewportsettings),
     (_('&Print Window Geometry'), printwindow),
-    (_('&Correct the Qt4 Geometry'), moveCorrect),
+    (_('&Correct the Qt Geometry'), moveCorrect),
     (_('&Save Geometry'), saveGeometry),
     (_('&Restore Geometry'), restoreGeometry),
     (_('&Toggle Input Timeout'), toolbar.timeout),

@@ -1593,10 +1593,10 @@ class InputDialog(QtWidgets.QDialog):
 
     Overview
 
-    The pyFormex user has full access to the Qt4 framework on which the
+    The pyFormex user has full access to the Qt framework on which the
     GUI was built. Therefore he can built input dialogs as complex and
     powerful as he can imagine. However, directly dealing with the
-    Qt4 libraries requires some skills and, for simple input widgets,
+    Qt libraries requires some skills and, for simple input widgets,
     more effort than needed.
 
     The InputDialog class presents a unified system for quick and easy

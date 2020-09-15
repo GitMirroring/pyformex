@@ -66,13 +66,6 @@ def catchAndDisplay(expression):
         sys.stdout = save
 
 
-## def qappargs():
-##     """Display informeation on the Qt application arguments."""
-##     qtversion = utils.Module.has('pyqt4')
-##     qtversion = '.'.join(qtversion.split('.')[:2])
-##     link = "http://doc.trolltech.com/%s/qapplication.html#QApplication" % qtversion
-##     help(link)
-
 def opengl():
     """Display the OpenGL format description."""
     from pyformex.opengl import canvas

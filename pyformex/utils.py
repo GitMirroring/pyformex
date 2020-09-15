@@ -586,7 +586,7 @@ class FileType:
 
 
     def desc(self, compr=False):
-        """Create a filetype description compatible with QT4 Widgets.
+        """Create a filetype description compatible with Qt Widgets.
 
         Parameters
         ----------
@@ -597,7 +597,7 @@ class FileType:
         Returns
         -------
         str
-            A string that can be directly used in the Qt4 File Dialog
+            A string that can be directly used in the Qt File Dialog
             widgets to filter the selectable files. This string has the
             format::
 
