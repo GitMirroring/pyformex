@@ -29,11 +29,7 @@ Part of this code was borrowed from the TrollTech Qt examples.
 caption = "pyFormex Image Viewer"
 
 import os, sys
-sys.path.insert(0, os.path.abspath(os.path.dirname(os.path.dirname(os.path.dirname(__file__)))))
-print(sys.path)
-import pyformex
-print(pyformex.__file__)
-from pyformex.gui import QtCore, QtGui, QtWidgets, QPixmap, QImage
+from PySide2 import QtCore, QtGui, QtWidgets
 
 
 def tr(s):
@@ -84,23 +80,22 @@ class ImageViewer(QtWidgets.QMainWindow):
 
 
     def openfile(self, filename=None):
-        if filename is None:
+        if not filename:
             filename = self.filename
             if filename is None:
                 filename = QtCore.QDir.currentPath()
-            filename = QtWidgets.QFileDialog.getOpenFileName(self, tr("Open File"), filename)
+            filename = QtWidgets.QFileDialog.getOpenFileName(self, tr("Open File"), filename)[0]
             if not filename:
                 return
 
-        print(f"Filename: {filename}")
-        image = QImage(filename)
+        image = QtGui.QImage(filename)
         if image.isNull():
-            QtWidgets.QMessageBox.information(self, tr(caption), tr("Cannot load %1.").arg(filename))
+            QtWidgets.QMessageBox.information(self, tr(caption), tr("Cannot load {}".format(filename)))
             return
 
-        #print("Size %sx%s" % (image.width(),image.height()))
+        print("Size %sx%s" % (image.width(),image.height()))
         self.filename = str(filename)
-        self.image.setPixmap(QPixmap.fromImage(image))
+        self.image.setPixmap(QtGui.QPixmap.fromImage(image))
         self.scaleFactor = 1.0
 
         self.printAct.setEnabled(True)
