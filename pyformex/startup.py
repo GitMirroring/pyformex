@@ -68,6 +68,14 @@ except ImportError as e:
 # set the pyformex executable
 if len(sys.argv) > 1:
     pf.executable = pf.Path(sys.argv[1])
+    common = pf.executable.commonprefix(pf.pyformexdir)
+    if common == '/':
+        raise RuntimeError(
+            f"You started pyFormex from {pf.executable} "
+            f"but imported the pyformex package from {pf.pyformexdir}. "
+            f"This is not a normal situation! Either start the program "
+            f"from another directory, or use the pyformex/pyformex script "
+            f"if you want to use the pyformex package from {pf.pyformexdir}.")
 
 if __name__ == "__main__":
     from pyformex.main import run

@@ -534,12 +534,15 @@ def checkWorkdir():
     """
     try:
         tmpfile = utils.TempFile(dir='.')
-    except PermissionError:
-        warning("Your current working directory (%s) is not writable. Change your working directory to a path where you have write permission." % Path.cwd())
+    except (FileNotFoundError, PermissionError):
+        warning(
+            f"Your current working directory {pf.cfg['workdir']} does not exist "
+            f"or is not writable. Change your working directory to an "
+            f"existing path where you have write permission.")
         askDirname()   # this also changes the current workdir
         try:
             tmpfile = utils.TempFile(dir='.')
-        except PermissionError:
+        except (FileNotFoundError, PermissionError):
             return False
     return True
 

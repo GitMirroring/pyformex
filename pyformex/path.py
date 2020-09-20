@@ -1226,23 +1226,31 @@ class Path(str):
         else:
             return ftype, ''
 
-    @classmethod
-    def cwd(clas):
+    @staticmethod
+    def cwd():
         """
-        Return the current working directory.
+        Return the current working directory
+
+        Returns
+        -------
+        Path
+            The current working directory.
+
         """
         return Path(os.getcwd())
 
-    @classmethod
-    def home(clas):
+    @staticmethod
+    def home():
         """
         Return the user's home directory.
+
+        Returns
+        -------
+        Path
+            The user's home directory as defined by the environment
+            variable HOME.
         """
         return Path(os.environ['HOME'])
-
-    @classmethod
-    def tempdir(suffix=None, prefix=None, dir=None):
-        return tempfile.mkdtemp(suffix, prefix, dir)
 
 
 def matchAny(target, *regexps):

@@ -38,7 +38,7 @@
 
 /****************** LIBRARY VERSION AND DOCSTRING *******************/
 
-static char *__version__ = "1.1.99-r1";
+static char *__version__ = "2.0";
 static char *__doc__ = "pyformex.lib.nurbs_ module\n\
 \n\
 This module provides accelerated versions of the pyFormex NURBS\n\
@@ -2599,47 +2599,47 @@ static PyObject * surfaceDerivs(PyObject *self, PyObject *args)
 
 static PyMethodDef extension_methods[] =
 {
-	{"binomial", binomial, METH_VARARGS, binomial_doc},
-	{"horner", horner, METH_VARARGS, horner_doc},
-	{"bernstein", bernstein, METH_VARARGS, bernstein_doc},
-	{"allBernstein", allBernstein, METH_VARARGS, allBernstein_doc},
-	{"curvePoints", curvePoints, METH_VARARGS, curvePoints_doc},
-	{"curveDerivs", curveDerivs, METH_VARARGS, curveDerivs_doc},
-	{"curveKnotRefine", curveKnotRefine, METH_VARARGS, curveKnotRefine_doc},
-	{"curveDecompose", curveDecompose, METH_VARARGS, curveDecompose_doc},
-	{"curveKnotRemove", curveKnotRemove, METH_VARARGS, curveKnotRemove_doc},
-	{"curveDegreeElevate", curveDegreeElevate, METH_VARARGS, curveDegreeElevate_doc},
-	{"curveDegreeReduce", curveDegreeReduce, METH_VARARGS, curveDegreeReduce_doc},
-	{"curveGlobalInterpolationMatrix", curveGlobalInterpolationMatrix, METH_VARARGS, curveGlobalInterpolationMatrix_doc},
-	{"surfacePoints", surfacePoints, METH_VARARGS, surfacePoints_doc},
-	{"surfaceDerivs", surfaceDerivs, METH_VARARGS, surfaceDerivs_doc},
-	{NULL, NULL, 0, NULL}        /* Sentinel */
+  {"binomial", binomial, METH_VARARGS, binomial_doc},
+  {"horner", horner, METH_VARARGS, horner_doc},
+  {"bernstein", bernstein, METH_VARARGS, bernstein_doc},
+  {"allBernstein", allBernstein, METH_VARARGS, allBernstein_doc},
+  {"curvePoints", curvePoints, METH_VARARGS, curvePoints_doc},
+  {"curveDerivs", curveDerivs, METH_VARARGS, curveDerivs_doc},
+  {"curveKnotRefine", curveKnotRefine, METH_VARARGS, curveKnotRefine_doc},
+  {"curveDecompose", curveDecompose, METH_VARARGS, curveDecompose_doc},
+  {"curveKnotRemove", curveKnotRemove, METH_VARARGS, curveKnotRemove_doc},
+  {"curveDegreeElevate", curveDegreeElevate, METH_VARARGS, curveDegreeElevate_doc},
+  {"curveDegreeReduce", curveDegreeReduce, METH_VARARGS, curveDegreeReduce_doc},
+  {"curveGlobalInterpolationMatrix", curveGlobalInterpolationMatrix, METH_VARARGS, curveGlobalInterpolationMatrix_doc},
+  {"surfacePoints", surfacePoints, METH_VARARGS, surfacePoints_doc},
+  {"surfaceDerivs", surfaceDerivs, METH_VARARGS, surfaceDerivs_doc},
+  {NULL, NULL, 0, NULL}        /* Sentinel */
 };
 
 /* Initialize the module */
 static struct PyModuleDef moduledef = {
-        PyModuleDef_HEAD_INIT,
-        "nurbs_",   // module name
-        NULL,      // module doc
-        -1,        //sizeof(struct module_state),
-        extension_methods,
-        NULL,
-        NULL, //myextension_traverse,
-        NULL, //myextension_clear,
-        NULL
+  PyModuleDef_HEAD_INIT,
+  "nurbs_",   // module name
+  NULL,      // module doc
+  -1,        //sizeof(struct module_state),
+  extension_methods,
+  NULL,
+  NULL, //myextension_traverse,
+  NULL, //myextension_clear,
+  NULL
 };
 
-PyMODINIT_FUNC PyInit_nurbs_(void)
+PyObject *PyInit_nurbs_(void)
 {
-    PyObject* m;
-    m = PyModule_Create(&moduledef);
-    if (m == NULL)
-	return NULL;
-    PyModule_AddStringConstant(m,"__version__",__version__);
-    PyModule_AddStringConstant(m,"__doc__",__doc__);
-    PyModule_AddIntConstant(m,"accelerated",1);
-    import_array(); /* Get access to numpy array API */
-    return m;
+  PyObject* m;
+  m = PyModule_Create(&moduledef);
+  if (m == NULL)
+    return NULL;
+  PyModule_AddStringConstant(m,"__version__",__version__);
+  PyModule_AddStringConstant(m,"__doc__",__doc__);
+  PyModule_AddIntConstant(m,"accelerated",1);
+  import_array(); /* Get access to numpy array API */
+  return m;
 }
 
 /* End */

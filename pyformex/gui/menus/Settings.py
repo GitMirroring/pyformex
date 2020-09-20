@@ -202,7 +202,7 @@ def settings():
     guiscripts = [
         pf.cfg['webgl/guiscript'],
         #        "https://net.feops.com/public/webgl/xtk_xdat.gui.js",
-        #       (pf.cfg['datadir'] / 'xtk_xdat.js').as_uri(),
+        #       (pf.cfg['datadir'] / 'xtk_xdat.gui.js').as_uri(),
         ]
     guiscripts.append('custom')
     webgl_settings = [

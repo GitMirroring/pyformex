@@ -33,13 +33,13 @@
 Installing pyFormex
 *******************
 
-.. warning:: This document is under construction
-
 .. topic:: Abstract
 
    This document explains the different ways for obtaining a running
    pyFormex installation. You will learn how to obtain pyFormex, how
    to install it, and how to get it running.
+
+.. warning:: This document is under construction
 
 
 .. _sec:choose_installation:
@@ -47,94 +47,260 @@ Installing pyFormex
 Installing pyFormex-2.0
 =======================
 
-This installation manual is for the pyFormex 2.0 series. For older versions see `pyFormex-1.0 <http:///pyformex.nongnu.org/doc-1.0/install.html>`_ or `pyFormex-0.9 <http:///pyformex.nongnu.org/doc-0.9/install.html>`_.
+This installation manual is for the pyFormex 2.0 series. For older
+versions see `Installing pyFormex-1.0`_ or `Installing pyFormex-0.9`_.
 
-pyFormex is being developed on GNU/Linux systems, and currently only runs on Linux. On other systems you have the option of running Linux in a virtual machine, or you can boot your machine from a USB stick with a Linux Live system.
+pyFormex is being developed on GNU/Linux systems and currently only runs on
+Linux. On other systems your best option is to run Linux in a virtual machine
+or boot your machine from a USB stick with a Linux Live system.
 
-As there has not been an official release yet of pyFormex-1.0, this manual only deals with how to run pyFormex from source, and how to install one of the alpha releases.
+pyFormex is software under continuous development, and many users run
+it directly from the latest development sources. This holds a certain
+risk however, because the development version may at times become
+unstable or incompatible with previous versions and thus break your
+applications.  At regular times we therefore create official releases,
+which provide a more stable and better documented and supported
+version, together with an easy install procedure.
 
-Whether you are running pyFormex from source or from a packaged release, there are some required packages that you need to have on your Linux system. pyFormex will not run without them. Then, there are also some recommended pacakges: these are only necessary for some applications, but not for basic pyFormex.
+If you can meet the requirements for using an officially packed
+release, and you can not use the :ref:`sec:debian-packages`, this is
+the recommended way to install pyFormex. All the software packages
+needed to compile and run pyFormex can be obtained for free.
 
+To install an official pyFormex release, you need a working GNU/Linux
+system, root privileges to the system (whether through `su` or `sudo`,
+and you need to make sure that the :ref:`sec:dependencies` listed
+below are installed first on the system.
+Then preceed to :ref:`sec:official-release`.
 
-.. _sec:dependencies:
+If you need to install a new GNU/Linux system from scratch, and have
+the choice to pick any distribution, we highly recommend `Debian
+GNU/Linux`_ or derivatives.  This is because most of the pyFormex
+development is done on Debian systems, and below you'll find precise
+instructions to `install dependencies on Debian`_.  Also, the Debian software
+repositories are amongst the most comprehensive to be found on the
+Internet. Furthermore, we often provide :ref:`sec:debian-packages`
+as well, making installation really a no-brainer.
+
+Most popular GNU/Linux distributions provide appropriately packed
+recent versions of the dependencies, so that you can install them
+easily from the pacakge manager of your system. In case a package or
+version is not available for your system, you can always install it
+from source. We provide the websites where you can find the source
+packages.
+
+.. _`sec:dependencies`:
 
 Dependencies
 ============
 
-In order to run pyFormex, you need at least the following installed (and working) on your computer:
+Whether you install an official release package of pyFormex, or you run
+pyFormex from the development source tree, you need to have the following
+installed (and working) on your computer:
 
-**Python** (http://www.python.org) Version 2.7 is required. Lower
-versions are no longer supported. Development is ongoing to make
-pyFormex run on Python 3.x, but is not ready yet.  Nearly all Linux
-distributions come with Python 2.7 installed by default (or as an
-option), so this should be no problem.
+`Python`_
+  Version 3.6 or higher, 3.7 is recommended. Nearly all
+  GNU/Linux distributions come with Python installed. Some may however
+  still have Python2.x installed as the default Python. Python2.x is
+  however no longer supported by pyFormex, so you may have to install
+  the Python3 version. Usually, the Python 3.x executable is named 'python3',
+  and pyFormex expects it that way. To check your version, do::
 
-**FreeType** (https://www.freetype.org/) Used for rendering text. All
-   Linux distributions come with FreeType installed, so again here's
-   no problem.
+    python3 --version
 
-**NumPy** (http://www.numpy.org)
-   Version 1.0 or higher. NumPy is the package used for efficient
-   numerical array operations in Python and is essential for pyFormex.
+`NumPy`_
+  Version 1.10 or higher, 1.12 recommended. NumPy is the package used for
+  efficient numerical array operations in Python and is essential for pyFormex.
 
-**PIL** (https://python-pillow.org/)
-   The Python Imagaging Library. The original PIL project is no longer
-   maintained, but the pillow fork fits in nicely.
+`PIL`_
+  The Python Imaging Library from the pillow fork, used for loading and
+  saving images in lots of formats.
 
-**Qt4** (http://www.trolltech.com/products/qt)
-   The widget toolkit on which the pyFormex Graphical User Interface (GUI) was built.
+`Qt5`_ or `Qt4`_
+  Qt is the widget toolkit on which the pyFormex Graphical User
+  Interface (GUI) is built. We recommended Qt5, but the older Qt4 version
+  should also still work.
 
-**PySide** (http://www.pyside.org)
-   The Python bindings for Qt4. There is an alternative set of Python bindings
-   for Qt4: PyQt4 (http://www.riverbankcomputing.co.uk/pyqt/index.php), and you
-   can use this instead. pyFormex will detect the installed one. If you have
-   both, you can select either.
+`PySide2`_ or `PyQt5`_
+  These are Python bindings for the Qt5 libraries. We recommend Pyside2,
+  though it should not be too difficult to make PyQt5 work as well.
+  If you opted for the older Qt4 libraries instead, you should use one of
+  `PySide`_ (recommended) or `PyQt4`_. In any case, make sure you have the
+  bindings for Python3.
 
-**PyOpenGL** (http://pyopengl.sourceforge.net/)
+`PyOpenGL`_
    Python bindings for OpenGL, used for drawing and manipulating the
    3D-structures.
+admesh
+   Used to check and fix STL files. We need the binary, not the Python library.
+libgts-0.7-5
+   A library for operating on triangulated surfaces.
 
-If you only want to use the Formex data model and transformation methods and
-do not need the GUI, then NumPy is all you need. This could e.g. suffice for a
-non-interactive machine that only does the numerical processing. The install
-procedure however does not provide this option yet, so you will have to do the
-install by hand.
-Currently we recommend to install the whole package including the GUI.
-Most probably you will want to visualize your structures and for that you need the GUI anyway.
+To compile the acceleration library (highly recommended!), you will also
+need the appropriate Python and OpenGL header files, GNU make and the GNU
+compiler gcc:
 
-In order to speed up some time-critical tasks, pyFormex has an acceleration library containing some compiled C functions. In order to install and compile these, you will need a C development environment and the required header files:
+- make
+- gcc
+- python3-dev
+- libglu1-mesa-dev
 
-- GNU make
-- gcc: GNU C compiler
-- header files for Python and OpenGL (e.g. from mesa)
+Furthermore, we recommend to install the following for extended functionality:
 
-We highly recommend that you install these to allow the acceleration library to be compiled.
-
-
-
-.. _`install dependencies`:
-
-Installing dependencies on `Debian GNU/Linux`
-.............................................
-Debian/Ubuntu users can install the pyFormex dependencies from their distribution's repositories. Installing the following packages should suffice:
-``python-numpy``, ``python-pil``, ``python-opengl``, ``python-qt4``, ``python-pyside``.
-
-Also, for compiling the acceleration library, you should install
-``python-dev`` and ``libglu1-mesa-dev``. This command will do it all::
-
-  apt-get install python-numpy python-opengl python-qt4 python-pyside python-qt4-gl python-dev libglu1-mesa-dev libfreetype6-dev
+- python3-gnuplot or python3-matplotlib
+- python3-pydicom
+- python3-docutils
+- python3-scipy
+- units
+- imagemagick
+- tetgen
+- libdxflib3
 
 
-Recommends
-==========
+.. _`install dependencies on Debian`:
 
-Additionally, we recommend you to also install the Python and OpenGL header files. The install procedure needs these to compile the pyFormex acceleration library. While pyFormex can run without the library (Python versions will be substituted for all functions in the library), using the library will dramatically speed up some low level operations such as drawing, especially when working with large structures .
+Installing dependencies on Debian and alikes
+............................................
+
+On `Debian GNU/Linux`_ systems (and Debian-derivatives like Ubuntu)
+you can install all basic prerequisites and recommended packages and
+all their dependencies with the following command::
+
+  (sudo) apt install \
+    python3 make gcc \
+    python3-numpy python3-scipy python3-pil python3-opengl \
+    python3-pyside2.qtcore python3-pyside2.qtgui python3-pyside2.qtwidgets \
+    python3-pyside2.qtopengl \
+    python3-matplotlib python3-pydicom python3-docutils python3-sphinx \
+    python3-dev libglu1-mesa-dev libfreetype6-dev \
+    libgts-dev libgts-bin admesh tetgen units libdxflib-dev
 
 
-Other optional packages that might be useful are ``admesh``, ``python-scipy``,
- ``units``, ``python-vtk``.
+.. _`sec:official-release`:
+
+Install an official pyFormex release
+====================================
+
+.. _`downloading`:
+
+Download pyFormex
+.................
+
+Official pyFormex releases can be downloaded from `Releases`_.
+As of the writing of this manual, the latest release is |latest|.
+
+pyFormex is distributed in the form of a .tar.gz (tarball)
+archive. See :ref:`installation-short` for how to proceed further
+with the downloaded file.
+
+.. _`installation-short`:
+
+Install pyFormex: the short version
+...................................
+
+Once you have downloaded the tarball, unpack it with the command ::
+
+   tar xvzf pyformex-VERSION.tar.gz
+
+where you replace ``VERSION`` with the correct version from the downloaded file.
+Then go to the created pyformex directory ::
+
+   cd pyformex-VERSION
+
+and execute the following commands::
+
+   make build
+   sudo make install
+
+This will build pyFormex and install it under ``/usr/local/``. You need root
+privileges for the install step only. The executables
+are put in ``/usr/local/bin``. If all goes well, you can safely remove the
+source tree and build temporaries ::
+
+  cd ..
+  rm -rf pyformex-VERSION
+
+and you may start pyFormex with the command::
+
+  pyformex
+
+You can not start
+
+If not, or if you want more details about the install procedure, or want to
+customize the installation procedure, read on in the next section.
 
 
+.. _sec:installation-long:
+
+Install pyFormex: the long version
+..................................
+
+The 'make' commands in :ref:`installation-short` do two things. As can
+be seen from the `Makefile`, 'make build' actually executes::
+
+   python3 setup.py build
+   make -C pyformex/extra build
+
+and 'make install' executes the same two commands with 'install in place of
+'build. The first of these commands builds the Python code of pyFormex and
+compiles some acceleration libraries. The second command compiles some
+external programs that are located under `pyformex/extra`.
+
+If something goes wrong with the `make build`, or if you need to do some
+customized build/install procedures, you can use these commands separately,
+or customize the Makefile.
+
+The installation procedure installs everything into a single
+directory (default under `/usr/local/lib/Python3.x/`, and creates an executable
+`pyformex` in ``/usr/local/bin``.
+If you have xdg-utils on your system, the installation procedure will also
+install a menu and desktop starter for pyFormex.
+
+Is installation succeeded, you can use the command ::
+
+   pyformex --whereami
+
+to find out where pyFormex is installed.
+Do not try to run the pyformex command from inside the unpacked
+`pyformex-VERSION` directory though. This will fail, because it would
+use the source version Python files in that directory instead of the built
+abd installed ones.
+
+Next you can run ::
+
+   pyformex --detect
+
+to give you a list of installed and detected software that pyFormex is able to
+use as helpers. Check that you have pyFormex_installtype (R) and
+pyFormex_libraries (``pyformex.lib.misc_``, ``pyformex.lib.nurbs_``). The gts,
+gts-bin and gts-extra packages do not have a version, and just display ':'.
+
+If you have troubles with building the externals, you can build each of
+the externals separately. In each of the sub directories of `pyformex/extra`
+you can do `make build` and `sudo make install`. Actually only the
+`pyformex/extra/gts/` if of high importance. Most users can do without the
+other ones.
+
+
+
+Uninstall pyFormex
+..................
+When pyFormex is installed by the procedure above, it can be removed by
+executing the command ::
+
+   pyformex --remove
+
+and answering 'yes' to the question.  You may want to do this before
+installing a new version, especially if you install a new release of
+an already existing version.
+
+
+.. _sec:debian-packages:
+
+deb packages
+============
+Currently we have no .deb packages ready for pyFormex 2.0. When they
+become available, this documentation will be updated.
 
 
 .. End

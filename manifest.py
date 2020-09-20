@@ -101,11 +101,10 @@ def listTree(path,listdirs=False,topdown=True,sorted=True,excludedirs=[],exclude
 # pyFormex documentation (installed in the pyformex tree)
 DOC_FILES = listTree(
     'pyformex/doc/html',
-    excludedirs=['.svn'],
     )
 # + listTree(
 #     'pyformex/doc',
-#     excludedirs=['.svn','dutch','html'],
+#     excludedirs=['dutch','html'],
 #     includefiles=[
 #         'README',
 #         'Description',
@@ -118,13 +117,12 @@ DOC_FILES = listTree(
 # pyFormex data files (installed in the pyformex tree)
 DATA_FILES = listTree(
     'pyformex/data',
-    excludedirs=['.svn','benchmark','ply'],
+    excludedirs=['benchmark','ply'],
     excludefiles=['.*\.pyc','.*~$','PTAPE.*'],
     includefiles=[
         'README',
-        'template.py',
         'benedict_6\.jpg',
-        'bifurcation\.off',
+        'bifurcation\.off.gz',
         'blippo\.pgf',
         'blippok\.ttf',
         'butterfly\.png',
@@ -132,26 +130,32 @@ DATA_FILES = listTree(
         'hesperia-nieve\.prop',
         'horse\.off',
         'horse\.pgf',
+        'image_not_loaded\.png',
+        'man\.off',
+        'man\.pgf',
         'mark_cross\.png',
         'materials\.db',
         'sections\.db',
         'splines\.pgf',
         'supershape\.txt',
         'teapot\.off',
+        'template.py',
         'world\.jpg',
         'xtk_xdat\.gui\.js',
         ],
-    ) + listTree(
+) + listTree(
+    'pyformex/scripts',
+) + listTree(
     'pyformex/glsl',
     includefiles=[
         '.*\.c',
-        ],
-    ) + listTree(
+    ],
+) + listTree(
     'pyformex/fonts',
     includefiles=[
         '.*\.png',
-        ],
-    )
+    ],
+)
 
 # scripts to install extra programs
 EXTRA_FILES = listTree(
@@ -207,7 +211,7 @@ DIST_FILES = [
     ] + \
     listTree('pyformex',
              includedirs=['gui','menus','plugins','opengl',
-                          'fe','appsdir','scripts'],
+                          'fe','appsdir'],   # DO NOT ADD scripts HERE
              includefiles=['.*\.py$','pyformex(rc)?$','pyformex.conf$'],
              excludefiles=['core.py','curvetools.py','backports.py'],
              ) + \

@@ -1,0 +1,12 @@
+#!/bin/bash
+
+cd $(dirname $0)
+pwd
+mkdir -p install
+cd install
+rm -rf *
+tar xvzf ../dist/pyformex-2.0.tar.gz
+cd pyformex-2.0
+make build
+sudo make install
+cd ..

@@ -24,13 +24,16 @@
 #
 """Setup script for pyFormex
 
-To install pyFormex: python setup.py install --prefix=/usr/local
+To install pyFormex: python3 setup.py install --prefix=/usr/local
 To uninstall pyFormex: pyformex --remove
 """
-
-print(__file__)
-
 import os,sys
+
+# Detect platform
+if sys.version_info < (3, 6):
+    raise RuntimeError("Python version is %s.%s but pyFormex requires "
+                       ">= 3.6." % sys.version_info[:2])
+
 from glob import glob
 
 from distutils.command.build_py import build_py as _build_py
@@ -40,21 +43,12 @@ from distutils import filelist
 from distutils.util import get_platform
 from distutils.util import change_root, convert_path
 
-# Detect platform
-pypy = hasattr(sys, 'pypy_version_info')
-jython = sys.platform.startswith('java')
-PY2 = False
-if sys.version_info < (2, 7):
-    raise Exception("pyFormex requires Python 2.7 or higher.")
-elif sys.version_info < (3, 0):
-    PY2 = True
-
 
 # define the things to include
 import manifest
 
 # pyFormex release
-__RELEASE__ = '1.1.99-r1'
+__RELEASE__ = '2.0'
 
 # The acceleration libraries
 LIB_MODULES = [ 'misc_', 'nurbs_' ]
@@ -172,12 +166,14 @@ def run_setup(with_cext):
         'icons/*.xpm',
         'icons/pyformex*.png',
         'icons/64x64/*',
+        'fonts/*',
         'examples/apps.cat',
         'bin/*',
         'data/*',
         'glsl/*',
         'extra/Makefile',
         'extra/*/*',
+        'scripts/*',
         ]
 
     PKG_DATA += [ i[9:] for i in manifest.DOC_FILES ]
@@ -202,7 +198,7 @@ def run_setup(with_cext):
               'pyformex.opengl',
               'pyformex.plugins',
               'pyformex.appsdir',
-              'pyformex.scripts',
+#              'pyformex.scripts',  # this is not a package!
               'pyformex.examples',
               'pyformex.fe',
               'pyformex.freetype',
@@ -247,14 +243,6 @@ except ValueError:
     accel = True
 
 
-
-if pypy or jython:
-    accel = False
-    status_msgs(
-        "WARNING: C extensions are not supported on this Python platform,"
-        "I will continue without the acceleration libraries."
-    )
-
 # Try with compilation
 if accel:
     try:
@@ -275,8 +263,5 @@ else:
 # Final messages
 
 status_msgs("NOTE: You should also run the command 'make -C pyformex/extra build install' to build and install some extra executables used by pyFormex.")
-
-if PY2:
-    status_msgs("WARNING: This is a Python2 version of pyFormex.\nSupport for pyFormex on Python2 will be ended by Jan 1, 2020.\nPlease try to use the Python3 version.")
 
 # End

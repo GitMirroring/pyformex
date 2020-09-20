@@ -91,7 +91,12 @@ When you hit the button, we will ask you for a .pzf filename to save the
 model to.
 """)
 
-    fn = askNewFilename(getcfg('workdir'), 'pzf')
+    if checkWorkdir():
+        indir = pf.cfg['workdir']
+    else:
+        tmpdir = utils.TempDir()
+        indir = tmpdir.path
+    fn = askNewFilename(indir / 'saveload.pzf', 'pzf')
     if not fn:
         return
 

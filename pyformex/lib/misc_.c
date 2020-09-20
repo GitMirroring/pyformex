@@ -35,7 +35,7 @@
 
 /****************** LIBRARY VERSION AND DOCSTRING *******************/
 
-static char *__version__ = "1.1.99-r1";
+static char *__version__ = "2.0";
 static char *__doc__ = "pyformex.lib.misc_\n\
 \n\
 This module provides accelerated versions of miscellaneous pyFormex functions.\n\
@@ -1253,39 +1253,39 @@ static PyObject * isosurface(PyObject *dummy, PyObject *args)
 /********************************************************/
 /* The methods defined in this module */
 static PyMethodDef extension_methods[] = {
-    {"_fuse", coords_fuse, METH_VARARGS, "Fuse nodes."},
-    {"nodalSum", nodalSum, METH_VARARGS, "Nodal sum."},
-    {"averageDirection", averageDirection, METH_VARARGS, "Average directions."},
-    {"averageDirectionIndexed", averageDirectionIndexed, METH_VARARGS, "Average directions."},
-    {"isoline", isoline, METH_VARARGS, isoline__doc__},
-    {"isosurface", isosurface, METH_VARARGS, isosurface__doc__},
-    {NULL, NULL, 0, NULL}        /* Sentinel */
+  {"_fuse", coords_fuse, METH_VARARGS, "Fuse nodes."},
+  {"nodalSum", nodalSum, METH_VARARGS, "Nodal sum."},
+  {"averageDirection", averageDirection, METH_VARARGS, "Average directions."},
+  {"averageDirectionIndexed", averageDirectionIndexed, METH_VARARGS, "Average directions."},
+  {"isoline", isoline, METH_VARARGS, isoline__doc__},
+  {"isosurface", isosurface, METH_VARARGS, isosurface__doc__},
+  {NULL, NULL, 0, NULL}        /* Sentinel */
 };
 
 /* Initialize the module */
 static struct PyModuleDef moduledef = {
-        PyModuleDef_HEAD_INIT,
-        "misc_",   // module name
-        NULL,      // module doc
-        -1,        //sizeof(struct module_state),
-        extension_methods,
-        NULL,
-        NULL, //myextension_traverse,
-        NULL, //myextension_clear,
-        NULL
+  PyModuleDef_HEAD_INIT,
+  "misc_",   // module name
+  NULL,      // module doc
+  -1,        //sizeof(struct module_state),
+  extension_methods,
+  NULL,
+  NULL, //myextension_traverse,
+  NULL, //myextension_clear,
+  NULL
 };
 
-PyMODINIT_FUNC PyInit_misc_(void)
+PyObject *PyInit_misc_(void)
 {
-    PyObject* m;
-    m = PyModule_Create(&moduledef);
-    if (m == NULL)
-	return NULL;
-    PyModule_AddStringConstant(m,"__version__",__version__);
-    PyModule_AddStringConstant(m,"__doc__",__doc__);
-    PyModule_AddIntConstant(m,"accelerated",1);
-    import_array(); /* Get access to numpy array API */
-    return m;
+  PyObject* m;
+  m = PyModule_Create(&moduledef);
+  if (m == NULL)
+    return NULL;
+  PyModule_AddStringConstant(m,"__version__",__version__);
+  PyModule_AddStringConstant(m,"__doc__",__doc__);
+  PyModule_AddIntConstant(m,"accelerated",1);
+  import_array(); /* Get access to numpy array API */
+  return m;
 }
 
 /* End */

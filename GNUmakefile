@@ -247,7 +247,7 @@ cleandist:
 	mkdir -p ${PKGDIR}
 	rm -f ${PKGDIR}/${PKGVER}
 
-dist: cleandist manpages ${PKGDIR}/${PKGVER} clean
+dist: cleandist manpages sdist clean
 
 latest: ${PKGDIR}/${LATEST}
 
@@ -262,8 +262,8 @@ ${PKGDIR}/${PKGVER}: RELEASE
 
 sdist:
 	@echo "Creating ${PKGDIR}/${PKGVER}"
-	${PYTHON} setup.py sdist --no-defaults | tee makedist.log
-	${PYTHON} manifest_check.py
+	( ${PYTHON} setup.py sdist --no-defaults && \
+	${PYTHON} manifest_check.py ) | tee makedist.log
 
 ${PKGDIR}/${PKGVER}.sig: ${PKGDIR}/${PKGVER}
 	cd ${PKGDIR}; gpg -b ${PKGVER}
@@ -356,6 +356,15 @@ pubpdf:
 # Currently this tests only the core modules
 testall:
 	cd pyformex; for f in *.py; do pyformex --doctest $${f%.py}; done
+
+
+
+# targets that could be defined in Makefile
+
+lib:
+	python setup.py build_ext -b .
+
+
 
 
 # End

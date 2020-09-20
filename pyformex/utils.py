@@ -1095,7 +1095,8 @@ class TempDir(tempfile.TemporaryDirectory):
 
     This is a wrapper around Python's tempfile.TemporaryDirectory,
     with the following differences:
-    - the default value for prefix is set to 'pyf_',
+
+    - the default value for prefix is set to 'pyf\_',
     - it has an extra attribute '.path' returning the directory name as a Path,
     - the context manager returns a Path instead of a str.
 

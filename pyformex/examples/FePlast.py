@@ -207,7 +207,9 @@ def run():
     for face in sortedelems:
         abqface = face+1  # BEWARE: Abaqus numbers start with 1
         for step, load in zip(steps, loads):
-            PDB.elemProp(tag=step, set=sortedelems[face], name='Loaded-%s'%face, dload=ElemLoad('P%s'%(abqface), -load))
+            PDB.elemProp(
+                tag=step, set=sortedelems[face], name='Loaded-%s'%face,
+                dload=ElemLoad('P%s'%(abqface), -load))
 
     # Print the property database
     PDB.print()
@@ -237,6 +239,8 @@ def run():
 
     data = AbqData(FEM, prop=PDB, steps=simsteps, res=result, initial=['init'])
 
+    if not checkWorkdir():
+        raise RuntimeError("Can not write to current workdir")
     fn = askNewFilename(pf.cfg['workdir'] / 'feplast1.inp', filter='inp')
 
     if fn:
@@ -244,7 +248,11 @@ def run():
         if res['run']:
             cmd = {'CalculiX': 'ccx', 'Abaqus': 'abaqus'}[res['format']]
             if not utils.External.has(res['format'].lower()):
-                ans = pf.warning("I did not find the command '%s' on your system.\nIf you continue, I can prepare the model and write the input file,but not run the simulation" % cmd, actions=['Cancel', 'Continue'])
+                ans = pf.warning(
+                    "I did not find the command '%s' on your system.\n"
+                    "If you continue, I can prepare the model and write "
+                    "the input file,but not run the simulation" % cmd,
+                    actions=['Cancel', 'Continue'])
                 if ans == 'Continue':
                     cmd = None
                 else:

@@ -99,8 +99,8 @@ def array2image(ar, filename):
     filename: :term:`path_like`
         The name of the file where the image is to be saved.
     """
-    img = PIL.Image.fromarray(ar)
-    img.save(filename)
+    im = PIL.Image.fromarray(ar)
+    im.save(filename)
 
 
 def image2string(filename):

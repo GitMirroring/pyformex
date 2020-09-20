@@ -26,5 +26,5 @@
 .. common definitions for pyFormex documentation
 
 .. |pyformex| replace:: pyFormex
-.. |year| replace:: 2019
-.. |latest| replace:: 1.1.99
+.. |year| replace:: 2020
+.. |latest| replace:: 2.0

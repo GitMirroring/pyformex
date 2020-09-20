@@ -133,6 +133,13 @@ def run():
     # export to WebGL
     camera = pf.canvas.camera
     print("Camera focus: %s; eye: %s" % (camera.focus, camera.eye))
+    if not checkWorkdir():
+        # Use the user's home as a last resort for a writable directory.
+        # If you use a TempDir here, make sure to export the directory
+        # to the globals, otherwise the tempdir gets destroyed at the
+        # end of this script, and the showHTML below might crash your
+        # browser
+        chdir(Path.home())
     pwdir()
     fn = exportWebGL('Scene1',
                      title='Two spheres and a cone',

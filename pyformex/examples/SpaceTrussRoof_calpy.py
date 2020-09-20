@@ -173,7 +173,12 @@ def run():
 
     # Running calpy analysis
     print("Performing analysis: this may take some time")
-    outfile = pf.cfg['workdir'] / Path(__file__).with_suffix('.out')
+    if checkWorkdir():
+        indir = pf.cfg['workdir']
+    else:
+        tmpdir = utils.TempDir()
+        indir = tmpdir.path
+    outfile = indir / Path(__file__).with_suffix('.out')
     print("Output is written to file '%s'" % outfile.resolve())
     stdout_saved = sys.stdout
     try:
@@ -183,6 +188,8 @@ def run():
             print("# Script name: %s" % pf.scriptName)
             displ, frc = truss3d.static(M.coords, bcon, mats, matnod, loads, Echo=True)
             print("# Analysis finished on %s" % time.ctime())
+    except:
+        return
     finally:
         sys.stdout = stdout_saved
 
@@ -285,7 +292,9 @@ def run():
         optimscale = getOptimscale()
         options = ['None', 'Output File', 'Member forces', 'Deformation', 'Animated deformation']
         functions = [None, showOutput, showForces, showDeformation, showAnimatedDeformation]
-        while True:
+        cnt = 0
+        while True and cnt < 1000:
+            cnt += 1
             ans = ask("Which results do you want to see?", options)
             ind = options.index(ans)
             if ind <= 0:

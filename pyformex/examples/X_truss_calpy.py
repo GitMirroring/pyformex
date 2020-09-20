@@ -48,11 +48,11 @@ from calpy.truss3d import *
 
 
 def run():
-    if not checkWorkdir():
-        error("No writable path: I can not execute the simulation.\nCopy the script to a writable path and try running from there.")
-        return
+    # if not checkWorkdir():
+    #     error("No writable path: I can not execute the simulation.\nCopy the script to a writable path and try running from there.")
+    #     return
 
-    ###########################
+    # ###########################
 
     reset()
     clear()
@@ -133,9 +133,17 @@ def run():
 
     # Running calpy analysis
     print("Performing analysis: this may take some time")
-    # Note: __file__ is same as pf.scriptname
-    # and adding an absolute path will ignore the leading parts
-    outfile = pf.cfg['workdir'] / Path(__file__).with_suffix('.out')
+    if checkWorkdir():
+        wrkdir = pf.cfg['workdir']
+        print(f"Using workdir {wrkdir}")
+    else:
+        tmpdir = utils.TempDir()
+        wrkdir = tmpdir.path
+        print(f"Created tempdir {wrkdir}")
+    pwdir()
+    # USe a filename with same name as script
+    outfile = (wrkdir / Path(__file__).name).with_suffix('.out')
+    print(f"outfile is {outfile}")
     print("Output is written to file '%s'" % outfile.resolve())
     stdout_saved = sys.stdout
     try:
@@ -145,6 +153,8 @@ def run():
             print("# Script name: %s" % pf.scriptName)
             displ, frc = static(coords, bcon, mats, matnod, loads, Echo=True)
             print("# Analysis finished on %s" % time.ctime())
+    except:
+        return
     finally:
         sys.stdout = stdout_saved
 

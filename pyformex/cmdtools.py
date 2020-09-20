@@ -415,6 +415,11 @@ def apply_config_changes(cfg):
         c = _sanitize_warnings_filters(cfg['warnings/filters'])
         cfg['warnings/filters'] = c
 
+    # Path required
+    for p in ('workdir', ):
+        if p in cfg and not isinstance(cfg[p], Path):
+            cfg[p] = Path(p)
+
     # Adhoc changes
     if isinstance(cfg['gui/dynazoom'], str):
         cfg['gui/dynazoom'] = [cfg['gui/dynazoom'], '']
