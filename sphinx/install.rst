@@ -224,8 +224,6 @@ and you may start pyFormex with the command::
 
   pyformex
 
-You can not start
-
 If not, or if you want more details about the install procedure, or want to
 customize the installation procedure, read on in the next section.
 
@@ -235,36 +233,40 @@ customize the installation procedure, read on in the next section.
 Install pyFormex: the long version
 ..................................
 
-The 'make' commands in :ref:`installation-short` do two things. As can
-be seen from the `Makefile`, 'make build' actually executes::
+The `make` commands in :ref:`installation-short` do two things. As can
+be seen from the ``Makefile``, `make build` actually executes::
 
    python3 setup.py build
    make -C pyformex/extra build
 
-and 'make install' executes the same two commands with 'install in place of
-'build. The first of these commands builds the Python code of pyFormex and
+The first of these commands builds the Python code of pyFormex and
 compiles some acceleration libraries. The second command compiles some
-external programs that are located under `pyformex/extra`.
+external programs that are located under ``pyformex/extra``.
 
 If something goes wrong with the `make build`, or if you need to do some
 customized build/install procedures, you can use these commands separately,
-or customize the Makefile.
+or customize the ``Makefile``.
 
+As you expect, the `make install` command executes the same two commands
+as above, with `install` in place of `build`.
 The installation procedure installs everything into a single
-directory (default under `/usr/local/lib/Python3.x/`, and creates an executable
-`pyformex` in ``/usr/local/bin``.
+directory (default under a subdirectory of ``/usr/local/lib/Python3.x/``),
+and creates an executable ``pyformex`` in ``/usr/local/bin``.
 If you have xdg-utils on your system, the installation procedure will also
 install a menu and desktop starter for pyFormex.
 
-Is installation succeeded, you can use the command ::
+If installation succeeded, you can use the command ::
 
    pyformex --whereami
 
-to find out where pyFormex is installed.
-Do not try to run the pyformex command from inside the unpacked
-`pyformex-VERSION` directory though. This will fail, because it would
-use the source version Python files in that directory instead of the built
-abd installed ones.
+to find out where pyFormex is installed. If the binary install path
+``/usr/local/bin`` is not up front in your PATH settings, you may have
+to use the full path name:  ``/usr/local/bin/pyformex``.
+
+You can not run the ``pyformex`` command from inside the unpacked
+``pyformex-VERSION`` directory. This will force a failure, because
+doing so would use the Python source files in that directory instead
+of the built and installed ones.
 
 Next you can run ::
 
@@ -276,9 +278,9 @@ pyFormex_libraries (``pyformex.lib.misc_``, ``pyformex.lib.nurbs_``). The gts,
 gts-bin and gts-extra packages do not have a version, and just display ':'.
 
 If you have troubles with building the externals, you can build each of
-the externals separately. In each of the sub directories of `pyformex/extra`
+the externals separately. In each of the subdirectories of ``pyformex/extra``
 you can do `make build` and `sudo make install`. Actually only the
-`pyformex/extra/gts/` if of high importance. Most users can do without the
+``pyformex/extra/gts/`` is of high importance. Most users can do without the
 other ones.
 
 
@@ -290,9 +292,8 @@ executing the command ::
 
    pyformex --remove
 
-and answering 'yes' to the question.  You may want to do this before
-installing a new version, especially if you install a new release of
-an already existing version.
+and answering 'yes' to the question. You may want to do this before
+installing a new version.
 
 
 .. _sec:debian-packages:

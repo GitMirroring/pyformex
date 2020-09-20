@@ -631,12 +631,15 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="n">tmpfile</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">TempFile</span><span class="p">(</span><span class="nb">dir</span><span class="o">=</span><span class="s1">&#39;.&#39;</span><span class="p">)</span>
-    <span class="k">except</span> <span class="ne">PermissionError</span><span class="p">:</span>
-        <span class="n">warning</span><span class="p">(</span><span class="s2">&quot;Your current working directory (</span><span class="si">%s</span><span class="s2">) is not writable. Change your working directory to a path where you have write permission.&quot;</span> <span class="o">%</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">())</span>
+    <span class="k">except</span> <span class="p">(</span><span class="ne">FileNotFoundError</span><span class="p">,</span> <span class="ne">PermissionError</span><span class="p">):</span>
+        <span class="n">warning</span><span class="p">(</span>
+            <span class="n">f</span><span class="s2">&quot;Your current working directory </span><span class="si">{pf.cfg[&#39;workdir&#39;]}</span><span class="s2"> does not exist &quot;</span>
+            <span class="n">f</span><span class="s2">&quot;or is not writable. Change your working directory to an &quot;</span>
+            <span class="n">f</span><span class="s2">&quot;existing path where you have write permission.&quot;</span><span class="p">)</span>
         <span class="n">askDirname</span><span class="p">()</span>   <span class="c1"># this also changes the current workdir</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">tmpfile</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">TempFile</span><span class="p">(</span><span class="nb">dir</span><span class="o">=</span><span class="s1">&#39;.&#39;</span><span class="p">)</span>
-        <span class="k">except</span> <span class="ne">PermissionError</span><span class="p">:</span>
+        <span class="k">except</span> <span class="p">(</span><span class="ne">FileNotFoundError</span><span class="p">,</span> <span class="ne">PermissionError</span><span class="p">):</span>
             <span class="k">return</span> <span class="kc">False</span>
     <span class="k">return</span> <span class="kc">True</span></div>
 
@@ -2884,7 +2887,7 @@
     <span class="left">
         &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Sep 15, 2020.
+      Last updated on Sep 20, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

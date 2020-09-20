@@ -132,8 +132,8 @@
         <div class="bodywrapper">
           <div class="body" role="main">
             
-  <div class="section" id="pyformex-tutorial">
-<span id="cha-tutorial"></span><h1>pyFormex tutorial<a class="headerlink" href="#pyformex-tutorial" title="Permalink to this headline">¶</a></h1>
+  <div class="section" id="cha-tutorial">
+<span id="id1"></span><h1>pyFormex tutorial<a class="headerlink" href="#cha-tutorial" title="Permalink to this headline">¶</a></h1>
 <div class="topic">
 <p class="topic-title first">Abstract</p>
 <p>This tutorial will guide you step by step through the most important
@@ -173,7 +173,7 @@ building is illustrated in figure <a class="reference internal" href="#fig-scall
 domes were created with the same script, but with different values
 of some parameters.</li>
 </ul>
-<div class="figure align-center" id="id1">
+<div class="figure align-center" id="id2">
 <span id="fig-scallopdomes"></span><img alt="Three scallop domes" src="_images/scallopdomes.png" />
 <p class="caption"><span class="caption-text">Same script, different domes</span></p>
 </div>
@@ -185,11 +185,11 @@ will benefit from it. As everything else in pyFormex, the GUI is completely
 open and can be modified at will by the user’s application scripts,
 to provide an interface with either extended or restricted
 functionality.</li>
-<li>pyformex scripts are written in the <a class="reference external" href="http://www.python.org">Python</a> programming language.
+<li>pyformex scripts are written in the <a class="reference external" href="http://python.org">Python</a> programming language.
 This implies that the scripts are also Python-based. It is a very
 easy language to learn, and if you are interested in reading more
 about it, there are good tutorials and beginner’s guides available
-on the Python website (<a class="reference external" href="http://www.python.org/doc">http://www.python.org/doc</a>). However, if
+on the <a class="reference external" href="http://python.org/doc">Python documentation</a> website. However, if
 you’re only using Python to write pyFormex scripts, the tutorial
 you’re reading right now should be enough.</li>
 </ul>
@@ -486,9 +486,9 @@ scripting language used by pyFormex. Since the whole intent of pyFormex
 is to generate geometrical structures from scripts, you will at least
 need to have some basic knowledge of Python before you can use it for
 your own projects.</p>
-<p>The <a class="reference external" href="http://www.python.org/doc">Python documentation</a> website contains a variety of good
+<p>The <a class="reference external" href="http://python.org/doc">Python documentation</a> website contains a variety of good
 documents to introduce you. If you are new to Python, but have already
-some programming experience, the <a class="reference external" href="http://docs.python.org/tutorial">Python tutorial</a> may be a good
+some programming experience, the <a class="reference external" href="http://docs.python.org/3/tutorial">Python tutorial</a> may be a good
 starting point. Or else, you can take a look at one of the other beginners’
 guides. Stick with the Python 2.x documentation for now. Though
 pyFormex might one day use Python 3.x, we are still far off that
@@ -498,7 +498,7 @@ Python 3 first.</p>
 known as own of the easiest languages to get started with: just a few basic
 concepts suffice to produce quite powerful scripts. Most developers and users of
 pyFormex have started without any knowledge of Python.</p>
-<p>For the really impatient who do not want to go through the <a class="reference external" href="http://docs.python.org/tutorial">Python
+<p>For the really impatient who do not want to go through the <a class="reference external" href="http://docs.python.org/3/tutorial">Python
 tutorial</a> before diving into pyFormex, we have gathered hereafter
 some of the most important Python concepts, hopefully enabling you to
 continue with this tutorial.</p>
@@ -663,7 +663,7 @@ single point are stored along the last axis (2) of the <code class="xref py py-c
 points of an element are stored along the second axis (1); different elements
 are stored along the first axis (0) of the <code class="xref py py-class docutils literal notranslate"><span class="pre">Formex</span></code>. The figure
 <a class="reference internal" href="#fig-formex"><span class="std std-ref">The structure of a Formex</span></a> schematizes the structure of a <code class="xref py py-class docutils literal notranslate"><span class="pre">Formex</span></code>.</p>
-<div class="figure align-center" id="id2">
+<div class="figure align-center" id="id3">
 <span id="fig-formex"></span><img alt="The structure of a Formex" src="_images/Formex.png" />
 <p class="caption"><span class="caption-text">The structure of a Formex</span></p>
 </div>
@@ -762,7 +762,7 @@ with the default. Go back to the <code class="docutils literal notranslate"><spa
 </div>
 <p>Save the script and execute it in pyFormex. You will see the following picture
 appear in the canvas.</p>
-<div class="figure align-center" id="id3">
+<div class="figure align-center" id="id4">
 <span id="fig-parallel"></span><img alt="Two parallel lines" src="_images/parallel.png" />
 <p class="caption"><span class="caption-text">Two parallel lines</span></p>
 </div>
@@ -774,13 +774,13 @@ appear in the canvas.</p>
 <p>With the same data we have now created a 4-plex Formex with only one element.
 Execute the script again (do not forget to save it first) and you will see
 a square. Note that the draw command allows you to specify a color.</p>
-<div class="figure align-center" id="id4">
+<div class="figure align-center" id="id5">
 <span id="fig-square"></span><img alt="A square" src="_images/square.png" />
 <p class="caption"><span class="caption-text">A square.</span></p>
 </div>
 <p>But wait a minute! Does this represent a square surface, or just the four lines constituting the circumference of the square? Actually, it is a square surface, but since the pyFormex GUI by default displays in wireframe mode, unless you have changed it, you will only see the border of the square. You can make surfaces and solids get fully rendered by selecting the <span class="menuselection">Viewport ‣ Render Mode ‣ Flat</span> option or using the shortcut <img alt="button-flat" src="_images/flat.png" /> button in the toolbar.
 You will then see</p>
-<div class="figure align-center" id="id5">
+<div class="figure align-center" id="id6">
 <span id="fig-square-filled"></span><img alt="A filled square" src="_images/square_filled.png" />
 <p class="caption"><span class="caption-text">The square in smooth rendering.</span></p>
 </div>
@@ -841,7 +841,7 @@ represents a pyramid defined by four points (a tetrahedron):</p>
 </div>
 <p>Depending on your current rendering mode, this will produce an image
 like one of the following:</p>
-<div class="figure align-center" id="id6">
+<div class="figure align-center" id="id7">
 <span id="fig-tetraeder"></span><img alt="The tetrahedron in wireframe and smoothwire rendering" src="_images/tetraeder.png" />
 <p class="caption"><span class="caption-text">The tetrahedron in wireframe and smoothwire (transparent) rendering</span></p>
 </div>
@@ -967,7 +967,7 @@ Formex is initialized by a string without modifier field, the ‘l:’
 is silently added.</p>
 </div>
 <p>Figure <a class="reference internal" href="#fig-patterns"><span class="std std-ref">Images generated from the patterns ‘127’, ‘11722’ and ‘22584433553388’</span></a> shows some more examples.</p>
-<div class="figure align-center" id="id7">
+<div class="figure align-center" id="id8">
 <span id="fig-patterns"></span><img alt="Images generated from patterns" src="_images/patterns.png" />
 <p class="caption"><span class="caption-text">Images generated from the patterns ‘127’, ‘11722’ and ‘22584433553388’</span></p>
 </div>
@@ -980,7 +980,7 @@ ready for use.  These pattern strings are stacked in a dictionary called
 F = Formex(Pattern[‘cube’])
 print(F.shape)
 draw(F,color=blue,view=’iso’)</div></blockquote>
-<div class="figure align-center" id="id8">
+<div class="figure align-center" id="id9">
 <span id="fig-cube"></span><img alt="A wireframe cube" src="_images/cube.png" />
 <p class="caption"><span class="caption-text">A wireframe cube</span></p>
 </div>
@@ -1022,7 +1022,7 @@ scripts) the text file <code class="docutils literal notranslate"><span class="p
 </pre></div>
 </div>
 <p>It will generate two squares, as shown in the figure <a class="reference internal" href="#fig-twosquares"><span class="std std-ref">Two squares with coordinates read from a file</span></a>.</p>
-<div class="figure align-center" id="id9">
+<div class="figure align-center" id="id10">
 <span id="fig-twosquares"></span><img alt="Two squares read from file" src="_images/twosquares.png" />
 <p class="caption"><span class="caption-text">Two squares with coordinates read from a file</span></p>
 </div>
@@ -1091,7 +1091,7 @@ them in a list:</p>
 </div>
 <p>This draws the circumference of a unit square (F: plexitude 2) and the
 center point of the square (G: plexitude 1), both in red.</p>
-<div class="figure align-center" id="id10">
+<div class="figure align-center" id="id11">
 <span id="fig-square-center"></span><img alt="A square and its center point" src="_images/square_center.png" />
 <p class="caption"><span class="caption-text">A square and its center point.</span></p>
 </div>
@@ -1151,7 +1151,7 @@ specify any other and larger colorset to be used for drawing the
 property colors. The following figure shows different renderings
 of the structure created by the above script. The <code class="xref py py-func docutils literal notranslate"><span class="pre">drawNumbers()</span></code>
 function draws the element numbers (starting from 0).</p>
-<div class="figure align-center" id="id11">
+<div class="figure align-center" id="id12">
 <span id="fig-props"></span><img alt="A Formex with properties drawn as colors" src="_images/props.png" />
 <p class="caption"><span class="caption-text">A Formex with property numbers drawn as colors. From left to right:
 wireframe, flat, flat (transparent), flatwire (transparent).</span></p>
@@ -1355,7 +1355,7 @@ Examples</span>.</p>
 automatically. Select the <span class="menuselection">Examples ‣ Level ‣
 Beginner ‣ Helix</span> example. You will see an image of a complex
 helical frame structure:</p>
-<div class="figure align-center" id="id12">
+<div class="figure align-center" id="id13">
 <span id="fig-helix"></span><img alt="A helical frame structure" src="_images/helix.png" />
 <p class="caption"><span class="caption-text">A helical frame structure (Helix example)</span></p>
 </div>
@@ -1413,7 +1413,7 @@ Setting the <code class="docutils literal notranslate"><span class="pre">clear=T
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">F</span> <span class="o">=</span> <span class="n">Formex</span><span class="p">(</span><span class="s1">&#39;l:164&#39;</span><span class="p">,[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">])</span>
 </pre></div>
 </div>
-<div class="figure align-center" id="id13">
+<div class="figure align-center" id="id14">
 <span id="fig-helix-000"></span><img alt="The basic Formex" src="_images/helix-000.png" />
 <p class="caption"><span class="caption-text">The basic Formex</span></p>
 </div>
@@ -1422,7 +1422,7 @@ of the horizontal edge of the triangle) in the 0 direction:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">F</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">replic</span><span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mi">0</span><span class="p">)</span>
 </pre></div>
 </div>
-<div class="figure align-center" id="id14">
+<div class="figure align-center" id="id15">
 <span id="fig-helix-001"></span><img alt="Replicated in x-direction" src="_images/helix-001.png" />
 <p class="caption"><span class="caption-text">Replicated in x-direction</span></p>
 </div>
@@ -1431,7 +1431,7 @@ is copied <code class="docutils literal notranslate"><span class="pre">n</span><
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">F</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">replic</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
 </pre></div>
 </div>
-<div class="figure align-center" id="id15">
+<div class="figure align-center" id="id16">
 <span id="fig-helix-002"></span><img alt="Replicated in y-direction" src="_images/helix-002.png" />
 <p class="caption"><span class="caption-text">Replicated in y-direction</span></p>
 </div>
@@ -1566,7 +1566,7 @@ arrays are the same, within a small tolerance.</p>
     <span class="left">
         &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Sep 15, 2020.
+      Last updated on Sep 17, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

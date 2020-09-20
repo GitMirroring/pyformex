@@ -683,7 +683,7 @@
 
 
 <div class="viewcode-block" id="FileType.desc"><a class="viewcode-back" href="../ref/utils.html#utils.FileType.desc">[docs]</a>    <span class="k">def</span> <span class="nf">desc</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">compr</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Create a filetype description compatible with QT4 Widgets.</span>
+        <span class="sd">&quot;&quot;&quot;Create a filetype description compatible with Qt Widgets.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -694,7 +694,7 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        str</span>
-<span class="sd">            A string that can be directly used in the Qt4 File Dialog</span>
+<span class="sd">            A string that can be directly used in the Qt File Dialog</span>
 <span class="sd">            widgets to filter the selectable files. This string has the</span>
 <span class="sd">            format::</span>
 
@@ -1186,17 +1186,20 @@
 <span class="c1">## Temporary Files ##</span>
 <span class="c1">#####################</span>
 
+
 <div class="viewcode-block" id="TempDir"><a class="viewcode-back" href="../ref/utils.html#utils.TempDir">[docs]</a><span class="k">class</span> <span class="nc">TempDir</span><span class="p">(</span><span class="n">tempfile</span><span class="o">.</span><span class="n">TemporaryDirectory</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;A temporary directory that can be used as a context manager.</span>
 
-<span class="sd">    This is a wrapper around Python&#39;s tempfile.TemporaryDirectory.</span>
-<span class="sd">    The difference is that it has an extra .path attribute returning</span>
-<span class="sd">    the directory name as a Path, and the context manager also returns</span>
-<span class="sd">    a Path instead of a str.</span>
+<span class="sd">    This is a wrapper around Python&#39;s tempfile.TemporaryDirectory,</span>
+<span class="sd">    with the following differences:</span>
+
+<span class="sd">    - the default value for prefix is set to &#39;pyf\_&#39;,</span>
+<span class="sd">    - it has an extra attribute &#39;.path&#39; returning the directory name as a Path,</span>
+<span class="sd">    - the context manager returns a Path instead of a str.</span>
 
 <span class="sd">    &quot;&quot;&quot;</span>
 
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s1">&#39;pyf_&#39;</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">suffix</span><span class="p">,</span> <span class="n">prefix</span><span class="p">,</span> <span class="nb">dir</span><span class="p">)</span>
 
     <span class="nd">@property</span>
@@ -1210,9 +1213,9 @@
 <div class="viewcode-block" id="TempFile"><a class="viewcode-back" href="../ref/utils.html#utils.TempFile">[docs]</a><span class="k">def</span> <span class="nf">TempFile</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Return a temporary file that can be used as a context manager.</span>
 
-<span class="sd">    This is a wrapper around Python&#39;s tempfile.NamedTemporaryFile.</span>
-<span class="sd">    The difference is that the returned object has an extra .path</span>
-<span class="sd">    attribute holding the file name as a Path.</span>
+<span class="sd">    This is a wrapper around Python&#39;s tempfile.NamedTemporaryFile,</span>
+<span class="sd">    with the difference that the returned object has an extra attribute</span>
+<span class="sd">    &#39;.path&#39;, returning the file name as a Path.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">tmpfile</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">NamedTemporaryFile</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
     <span class="n">tmpfile</span><span class="o">.</span><span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">tmpfile</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
@@ -2712,7 +2715,7 @@
     <span class="left">
         &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Sep 15, 2020.
+      Last updated on Sep 20, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
