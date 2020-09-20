@@ -362,7 +362,7 @@ testall:
 # targets that could be defined in Makefile
 
 lib:
-	python setup.py build_ext -b .
+	${PYTHON} setup.py build_ext -b .
 
 
 

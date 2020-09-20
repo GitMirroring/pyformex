@@ -1016,6 +1016,7 @@ version is not enough. Proceed only when everything works fine.
 
     make dist
     make signdist
+    make latest
 
 - Push the last commit and the new tag::
 

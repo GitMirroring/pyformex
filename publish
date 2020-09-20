@@ -12,10 +12,12 @@ cd www
 cvs -qn update > ../update.log  2>../update.out
 cd ..
 
-gawk '/^? / { print $2} {}' update.log > update.add
-gawk '/^cvs update: warning: / { print substr($4,2,length($4)-2) } {}' update.out > update.delall
+awk '/^? / { print $2} {}' update.log > update.add
+awk '/^cvs update: warning: / { print substr($4,2,length($4)-2) } {}' update.out > update.delall
 # DO NOT DELETE doc-0.9
-gawk '/^doc-0.9/{next} {print}' update.delall > update.del
+awk '/^doc-0.9/{next} {print}' update.delall > update.del
+# DO NOT DELETE doc-1.0
+awk '/^doc-1.0/{next} {print}' update.delall > update.del
 
 cd www
 for f in $(cat ../update.add); do
