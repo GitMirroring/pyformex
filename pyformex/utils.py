@@ -1089,17 +1089,19 @@ def humanSize(size, units, ndigits=-1):
 ## Temporary Files ##
 #####################
 
+
 class TempDir(tempfile.TemporaryDirectory):
     """A temporary directory that can be used as a context manager.
 
-    This is a wrapper around Python's tempfile.TemporaryDirectory.
-    The difference is that it has an extra .path attribute returning
-    the directory name as a Path, and the context manager also returns
-    a Path instead of a str.
+    This is a wrapper around Python's tempfile.TemporaryDirectory,
+    with the following differences:
+    - the default value for prefix is set to 'pyf_',
+    - it has an extra attribute '.path' returning the directory name as a Path,
+    - the context manager returns a Path instead of a str.
 
     """
 
-    def __init__(self, suffix=None, prefix=None, dir=None):
+    def __init__(self, suffix=None, prefix='pyf_', dir=None):
         super().__init__(suffix, prefix, dir)
 
     @property
@@ -1113,9 +1115,9 @@ class TempDir(tempfile.TemporaryDirectory):
 def TempFile(*args, **kargs):
     """Return a temporary file that can be used as a context manager.
 
-    This is a wrapper around Python's tempfile.NamedTemporaryFile.
-    The difference is that the returned object has an extra .path
-    attribute holding the file name as a Path.
+    This is a wrapper around Python's tempfile.NamedTemporaryFile,
+    with the difference that the returned object has an extra attribute
+    '.path', returning the file name as a Path.
     """
     tmpfile = tempfile.NamedTemporaryFile(*args, **kargs)
     tmpfile.path = Path(tmpfile.name)
