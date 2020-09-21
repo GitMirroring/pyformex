@@ -84,14 +84,16 @@ Overview
     </td><td width="50%">
 
   <p class="biglink"><span class="biglink">Documentation: </span>
-	 <a class="biglink" href="doc-0.9/index.html">0.9</a> |
-	 <a class="biglink" href="doc-1.0/index.html">1.0</a>
-	 <br/><span class="linkdescr">learn all about pyFormex</span></p>
+  <a class="biglink" href="doc-0.9/index.html">0.9</a> |
+  <a class="biglink" href="doc-1.0/index.html">1.0</a> |
+  <a class="biglink" href="doc-2.0/index.html">2.0</a>
+  <br/><span class="linkdescr">learn all about pyFormex</span></p>
 
   <p class="biglink"><span class="biglink">Install: </span>
   <a class="biglink" href="doc-0.9/install.html">0.9</a> |
-  <a class="biglink" href="doc-1.0/install.html">1.0</a>
-	 <br/><span class="linkdescr">discover the many ways to install</span></p>
+  <a class="biglink" href="doc-1.0/install.html">1.0</a> |
+  <a class="biglink" href="doc-2.0/install.html">2.0</a>
+  <br/><span class="linkdescr">discover the many ways to install</span></p>
 
       <p class="biglink"><a class="biglink" href="support.html">Support</a><br/><span class="linkdescr">everyone at times needs help with something</span></p>
 
