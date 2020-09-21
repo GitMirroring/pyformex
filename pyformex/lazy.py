@@ -21,6 +21,24 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
+"""Default imports in the scripting language.
+
+This module defines which definitions are always imported when
+you run a script, and are thus considered integral part
+of the pyFormex scripting language.
+
+For an app, you get this definitions if you add::
+
+  from pyformex.script import *
+
+or::
+
+  from pyformex.gui.draw import *
+
+Warning
+-------
+This is subject to future changes.
+"""
 
 import numpy as np
 
@@ -31,11 +49,10 @@ from pyformex import coords
 from pyformex import formex
 from pyformex import mesh
 from pyformex import simple
-from pyformex import geomfile
 
 from pyformex import Path
-from pyformex.coords import Coords
-from pyformex.formex import Formex
+from pyformex.coords import *
+from pyformex.formex import *
 from pyformex.mesh import Mesh
 from pyformex.olist import List
 from pyformex.varray import Varray
@@ -43,11 +60,9 @@ from pyformex.elements import Elems
 from pyformex.trisurface import TriSurface
 from pyformex.coordsys import CoordSys
 from pyformex.plugins.curve import PolyLine, BezierSpline
+from pyformex.geomfile import *
 from pyformex.project import Project
 from pyformex.plugins.saveload import savePZF, loadPZF
-
-from pyformex.coords import (bbox, bboxIntersection, origin, pattern, xpattern,
-                             align)
 
 from numpy import pi, sin, cos, tan, arcsin, arccos, arctan, arctan2, sqrt, abs
 from numpy.linalg import norm

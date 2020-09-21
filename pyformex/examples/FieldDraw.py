@@ -34,9 +34,6 @@ _techniques = ['field', 'color']
 
 from pyformex.gui.draw import *
 
-from pyformex import simple
-from pyformex import geomfile
-
 
 def run():
 

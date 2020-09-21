@@ -156,6 +156,12 @@ Furthermore, we recommend to install the following for extended functionality:
 - tetgen
 - libdxflib3
 
+Finally, while pyFormex has interfaces to use some of the functionality of
+vtk and vmtk, we can not really advise you to install 'python3-vtk7' or 'vmtk',
+unless you really need these packages. The reason is that their list of
+dependencies is too long. On my Debian Buster 'python3-vtk7' pulls 76 other
+packages, and that is with the '--no-install-recommends' option. And 'vmtk'
+pulls in another 92, many of them the same as the vtk ones, but Python2 versions.
 
 .. _`install dependencies on Debian`:
 

@@ -44,6 +44,7 @@ from pyformex.mesh import Mesh
 # We need to import the Mesh subclasses that can be read !
 from pyformex.trisurface import TriSurface
 
+__all__ = ['GeometryFile']
 
 class GeometryFile(object):
     """A class to handle files in the pyFormex Geometry File format.
@@ -126,7 +127,8 @@ class GeometryFile(object):
     _version_ = '2.1'
 
     # Changes in 2.1:
-    # Always read/write in binary mode
+    # Always open files in binary mode (whether arrays are written
+    # as text or as binary blobs)
 
     def __init__(self, filename, mode=None, compr=None, level=5,
                  delete_temp=True, sep=' ', ifmt=None, ffmt=None, version=None):

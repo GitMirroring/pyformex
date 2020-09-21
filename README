@@ -43,9 +43,10 @@ geometry. Through the scripting language, the user can define any sequence
 of transformations, built from provided or user defined functions.
 This way, building parametric models becomes a natural thing.
 
-The pyFormex scripting language has become fairly stable and the OpenGL GUI
-environment for displaying and manipulating the generated structures provides
-a wide range of features.
+The pyFormex core functionality and scripting language have become fairly
+stable. Its OpenGL GUI environment for displaying and manipulating the
+generated structures provides a wide range of features and is easily
+expandable.
 The project page for pyFormex development, support and bug reports is at
 http://savannah.nongnu.org/projects/pyformex/.
 
