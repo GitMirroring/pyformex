@@ -50,12 +50,13 @@ OPENGLMODULES= $(addprefix opengl., \
   textext texture \
   )
 PLUGINMODULES= $(addprefix plugins., \
+  bifmesh \
   cameratools ccxdat ccxinp curve datareader dxf \
   fe fe_abq fe_post flavia \
   imagearray isopar isosurface lima neu_exp nurbs objects \
   partition plot2d polygon polynomial \
   postproc properties pyformex_gts section2d sectionize \
-  tetgen tools turtle units bifmesh web webgl \
+  tetgen tools turtle units web webgl \
   )
 
 AUTOREF= $(COREMODULES) $(GUIMODULES) $(OPENGLMODULES) $(PLUGINMODULES)
