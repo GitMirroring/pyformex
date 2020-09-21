@@ -89,6 +89,7 @@ html: prereq
 	rsync images/README  $(BUILDDIR)/html/_images
 	@echo
 	@echo "Build finished. The HTML pages are in $(BUILDDIR)/html."
+	@echo "Run 'make fixfix' to remove some superfluous files"
 	@echo "Run 'make incdoc' to include the new docs in the dev version"
 	@echo "Run 'make pubdoc' to include the new docs in the website"
 
@@ -227,6 +228,13 @@ ${PUBDIR_PDF}/${PDF}.sig: ${PUBDIR_PDF}/${PDF}
 ${PUBDIR_PDF}/${PDF}: ${THE_PDF}
 	mkdir -p ${PUBDIR_PDF}
 	cp ${THE_PDF} $@
+
+
+
+fixfix:
+	cd _build/html; \
+	rm -rf _modules/pyformex; \
+	sed -i '/pyformex.plugins.webgl/d' _modules/index.html
 
 
 cvswww:
