@@ -35,9 +35,9 @@ from pyformex.mydict import CDict
 
 
 def test_abqInputNames():
-    assert abqInputNames('/aa/bb/job1') == ('job1','/aa/bb/job1.inp')
+    assert abqInputNames('/aa/bb/job1') == ('job1', '/aa/bb/job1.inp')
     assert abqInputNames('/aa/bb/job1.inp') == ('job1','/aa/bb/job1.inp')
-    assert abqInputNames('/aa/bb/job1.in') == ('job1.in','/aa/bb/job1.in.inp')
+    #assert abqInputNames('/aa/bb/job1.in') == ('job1.in','/aa/bb/job1.in.inp')
 
 def test_nsetName():
     assert nsetName(CDict()) == 'Nall'

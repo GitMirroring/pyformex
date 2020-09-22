@@ -1126,7 +1126,7 @@ class Camera(object):
 
     def config(self):
         """Return a Config with the settings to be saved for a restore"""
-        from pyformex.plugins.saveload import dict2Config
+        from pyformex.saveload import dict2Config
         C = dict2Config(self.settings)
         return C
 

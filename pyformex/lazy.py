@@ -62,7 +62,7 @@ from pyformex.coordsys import CoordSys
 from pyformex.plugins.curve import PolyLine, BezierSpline
 from pyformex.geomfile import *
 from pyformex.project import Project
-from pyformex.plugins.saveload import savePZF, loadPZF
+from pyformex.saveload import savePZF, loadPZF
 
 from numpy import pi, sin, cos, tan, arcsin, arccos, arctan, arctan2, sqrt, abs
 from numpy.linalg import norm

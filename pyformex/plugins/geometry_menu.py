@@ -34,6 +34,7 @@ import pyformex as pf
 from pyformex import utils
 from pyformex import fileread
 from pyformex import filewrite
+from pyformex import saveload
 from pyformex import simple
 
 from pyformex.geomfile import GeometryFile
@@ -42,7 +43,6 @@ from pyformex.plugins import objects
 from pyformex.plugins import partition
 from pyformex.plugins import sectionize
 #from pyformex.plugins import surface_menu
-from pyformex.plugins import saveload
 from pyformex.gui.draw import *
 
 _name_ = 'geometry_menu'

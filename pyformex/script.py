@@ -36,7 +36,8 @@ import shutil
 
 import pyformex as pf
 from pyformex import Path
-from pyformex import geomfile
+from pyformex.filewrite import writePGF as writeGeomFile
+from pyformex.fileread import readPGF as readGeomFile
 from pyformex import utils
 from pyformex.geometry import Geometry
 
@@ -804,67 +805,6 @@ def startGui(args=[]):
             guimain.runGUI()
 
 
-################### read and write files #################################
-
-def writeGeomFile(filename, objects, sep=' ', mode='w', shortlines=False, **kargs):
-    """Save geometric objects to a pyFormex Geometry File.
-
-    A pyFormex Geometry File can store multiple geometrical objects in a
-    native format that can be efficiently read back into pyFormex.
-    The format is portable over different pyFormex versions and
-    even to other software.
-
-    - `filename`: the name of the file to be written. If it ends with '.gz'
-      or '.bz2', the file will be compressed with gzip or bzip2, respectively.
-    - `objects`: a list or a dictionary. If it is a dictionary,
-      the objects will be saved with the key values as there names.
-      Objects that can not be exported to a Geometry File will be
-      silently ignored.
-    - `mode`: can be set to 'a' to append to an existing file.
-    - `sep`: the string used to separate data. If set to an empty
-      string, the data will be written in binary format and the resulting file
-      will be smaller but less portable.
-    - `kargs`: more arguments are passed to :meth:`geomfile.GeometryFile.write`.
-
-    Returns the number of objects written to the file.
-    """
-    pf.debug(f"WriteGeomFile filename{filename}; sep='{sep}'; "
-             f"shortlines={shortlines}; kargs={kargs}", pf.DEBUG.PGF)
-    filename = Path(filename)
-    pf.verbose(1, f"Write PGF file {filename.absolute()}")
-    f = geomfile.GeometryFile(filename, mode, sep=sep, **kargs)
-    # TODO: shis option could goto into GeometryFile
-    if shortlines:
-        f.fmt = {'i': '%i ', 'f': '%f '}
-    nobj = f.write(objects)
-    f.close()
-    return nobj
-
-
-def readGeomFile(filename, count=-1):
-    """Read a pyFormex Geometry File.
-
-    A pyFormex Geometry File can store multiple geometrical objects in a
-    native format that can be efficiently read back into pyformex.
-    The format is portable over different pyFormex versions and
-    even to other software.
-
-    - `filename`: the name of an existing pyFormex Geometry File. If the
-      filename ends on '.gz', it is considered to be a gzipped file and
-      will be uncompressed transparently during the reading.
-
-    Returns a dictionary with the geometric objects read from the file.
-    If object names were stored in the file, they will be used as the keys.
-    Else, default names will be provided.
-    """
-    filename = Path(filename)
-    pf.verbose(1, f"Read PGF file {filename.absolute()}")
-    f = geomfile.GeometryFile(filename, 'r')
-    objects = f.read(count)
-    pf.verbose(2, f"Got {len(objects)} objects")
-    return objects
-
-
 def create_interpreter():
     import code
     pf.interpreter = code.InteractiveInterpreter(Globals())
@@ -873,12 +813,5 @@ def create_interpreter():
 # Always create an interpreter
 create_interpreter()
 
-
-############# deprecated functions ##################
-
-
-@utils.deprecated_by('script.message', 'print')
-def message(*args):
-    print(*args)
 
 #### End

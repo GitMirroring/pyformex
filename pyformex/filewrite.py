@@ -42,10 +42,47 @@ from pyformex.formex import Formex
 from pyformex.mesh import Mesh    # noqa: F401    (used in doctests)
 from pyformex import arraytools as at
 from pyformex import utils
+from pyformex import geomfile
 
 
-__all__ = ['writeOFF', 'writeOBJ', 'writePLY', 'writeGTS', 'writeSTL',
-           'writeData', 'writeIData']
+__all__ = ['writePGF', 'writeOFF', 'writeOBJ', 'writePLY', 'writeGTS',
+           'writeSTL', 'writeData', 'writeIData']
+
+
+def writePGF(filename, objects, sep=' ', mode='w', shortlines=False,
+             **kargs):
+    """Save geometric objects to a pyFormex Geometry File.
+
+    A pyFormex Geometry File can store multiple geometrical objects in a
+    native format that can be efficiently read back into pyFormex.
+    The format is portable over different pyFormex versions and
+    even to other software.
+
+    - `filename`: the name of the file to be written. If it ends with '.gz'
+      or '.bz2', the file will be compressed with gzip or bzip2, respectively.
+    - `objects`: a list or a dictionary. If it is a dictionary,
+      the objects will be saved with the key values as there names.
+      Objects that can not be exported to a Geometry File will be
+      silently ignored.
+    - `mode`: can be set to 'a' to append to an existing file.
+    - `sep`: the string used to separate data. If set to an empty
+      string, the data will be written in binary format and the resulting file
+      will be smaller but less portable.
+    - `kargs`: more arguments are passed to :meth:`geomfile.GeometryFile.write`.
+
+    Returns the number of objects written to the file.
+    """
+    pf.debug(f"WriteGeomFile filename{filename}; sep='{sep}'; "
+             f"shortlines={shortlines}; kargs={kargs}", pf.DEBUG.PGF)
+    filename = Path(filename)
+    pf.verbose(1, f"Write PGF file {filename.absolute()}")
+    f = geomfile.GeometryFile(filename, mode, sep=sep, **kargs)
+    # TODO: shis option could goto into GeometryFile
+    if shortlines:
+        f.fmt = {'i': '%i ', 'f': '%f '}
+    nobj = f.write(objects)
+    f.close()
+    return nobj
 
 
 def writeOFF(fn, mesh):

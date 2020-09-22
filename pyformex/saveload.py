@@ -117,7 +117,7 @@ of the file is again an array with the Field data.
 
 The practical use is by these two function::
 
-    from pyformex.plugins.saveload import savePZF, loadPZF
+    from pyformex.saveload import savePZF, loadPZF
     savePZF(filename,**kargs)
     dic = loadPZF(filename)
 

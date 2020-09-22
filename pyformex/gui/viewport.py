@@ -1815,7 +1815,7 @@ Viewport %s;  Current:%s;  Settings:
 
         Currently only works on single viewport.
         """
-        from pyformex.plugins.saveload import dict2Config
+        from pyformex.saveload import dict2Config
         C = Config()
         C['nvps'] = len(self.all)
         if len(self.all) > 1:

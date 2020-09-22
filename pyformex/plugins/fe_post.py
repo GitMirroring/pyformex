@@ -359,7 +359,7 @@ class FeResult(object):
 
 
     def save(self, filename):
-        from pyformex.plugins.saveload import savePZF
+        from pyformex.saveload import savePZF
         savePZF(filename, _type="FeResult", **self.__dict__)
 
 

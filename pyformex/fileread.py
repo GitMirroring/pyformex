@@ -40,8 +40,33 @@ from pyformex import Path
 from pyformex.connectivity import Connectivity
 from pyformex.coords import Coords
 from pyformex.mesh import Mesh
+from pyformex import geomfile
 
-__all__ = ['readOFF', 'readGTS', 'readSTL']
+__all__ = ['readPGF', 'readOFF', 'readGTS', 'readSTL']
+
+
+def readPGF(filename, count=-1):
+    """Read a pyFormex Geometry File.
+
+    A pyFormex Geometry File can store multiple geometrical objects in a
+    native format that can be efficiently read back into pyformex.
+    The format is portable over different pyFormex versions and
+    even to other software.
+
+    - `filename`: the name of an existing pyFormex Geometry File. If the
+      filename ends on '.gz', it is considered to be a gzipped file and
+      will be uncompressed transparently during the reading.
+
+    Returns a dictionary with the geometric objects read from the file.
+    If object names were stored in the file, they will be used as the keys.
+    Else, default names will be provided.
+    """
+    filename = Path(filename)
+    pf.verbose(1, f"Read PGF file {filename.absolute()}")
+    f = geomfile.GeometryFile(filename, 'r')
+    objects = f.read(count)
+    pf.verbose(2, f"Got {len(objects)} objects")
+    return objects
 
 
 def readOFF(fn):

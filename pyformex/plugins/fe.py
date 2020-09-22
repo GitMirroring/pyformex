@@ -143,7 +143,7 @@ class FEModel():
 
         Returns a list of integers.
         """
-        return [m.nplex() for e in self.elems]
+        return [e.nplex() for e in self.elems]
 
 
     def props(self):
