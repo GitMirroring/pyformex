@@ -1,0 +1,9 @@
+pages:
+  stage: deploy
+  script:
+    - cp -r pyformex/doc/html/ public/
+  artifacts:
+    paths:
+    - public
+  only:
+  - master
