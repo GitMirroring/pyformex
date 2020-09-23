@@ -1,5 +1,5 @@
-.. 
-  
+..
+
 ..
   This file is part of pyFormex 2.0  (Mon Sep 14 12:29:05 CEST 2020)
   pyFormex is a tool for generating, manipulating and transforming 3D
@@ -8,21 +8,21 @@
   Project page:  http://savannah.nongnu.org/projects/pyformex/
   Copyright 2004-2020 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)
   Distributed under the GNU General Public License version 3 or later.
-  
+
   This program is free software: you can redistribute it and/or modify
   it under the terms of the GNU General Public License as published by
   the Free Software Foundation, either version 3 of the License, or
   (at your option) any later version.
-  
+
   This program is distributed in the hope that it will be useful,
   but WITHOUT ANY WARRANTY; without even the implied warranty of
   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   GNU General Public License for more details.
-  
+
   You should have received a copy of the GNU General Public License
   along with this program.  If not, see http://www.gnu.org/licenses/.
-  
-  
+
+
 .. include:: defines.inc
 .. include:: links.inc
 
@@ -36,10 +36,10 @@ Introduction to pyFormex
 
    This part explains shortly what pyFormex is and what it is not.
    It sets the conditions under which you are allowed to use, modify and
-   distribute the program. 
+   distribute the program.
    Next is a list of prerequisite software parts that you need to have
-   installed in order to be able to run this program. 
-   We explain how to download and install pyFormex. 
+   installed in order to be able to run this program.
+   We explain how to download and install pyFormex.
    Finally, you'll find out what basic knowledge you should have in order
    to understand the tutorial and succesfully use pyFormex.
 
@@ -52,15 +52,15 @@ What is pyFormex?
 You probably expect to find here a short definition of what pyFormex is and
 what it can do for you. I may have to disappoint you: describing the essence
 of pyFormex in a few lines is not easy to do, because the program can
-be (and is being) used for very different tasks. 
+be (and is being) used for very different tasks.
 So I will give you two answers here: a short one and a long one.
 
-The short answer is that pyFormex is a program to 
-*generate large structured sets of coordinates by means of subsequent 
-mathematical transformations gathered in a script.* 
+The short answer is that pyFormex is a program to
+*generate large structured sets of coordinates by means of subsequent
+mathematical transformations gathered in a script.*
 If you find this definition too dull, incomprehensible or just not
 descriptive enough, read on through this section and look at some of the
-examples in this documentation and on the `pyFormex website`_. 
+examples in this documentation and on the `pyFormex website`_.
 You will then probably have a better idea of what pyFormex is.
 
 The initial intent of pyFormex was the rapid design of three-dimensional
@@ -69,14 +69,14 @@ description than through interactive generation of its subparts and
 assemblage thereof. Although the initial development of the program
 concentrated mostly on wireframe type structures, surface and solid elements
 have been part of pyFormex right from the beginning.
-There is already an extensive plugin for working with triangulated surfaces, 
+There is already an extensive plugin for working with triangulated surfaces,
 and pyFormex is increasingly being used to generate solid meshes of
-structures. 
+structures.
 Still, many of the examples included with the pyFormex distribution are of
 wireframe type, and so are most of the examples in the :doc:`tutorial`.
 
-A good illustration of what pyFormex can do and what it was intended for is 
-the stent [#]_ structure in the figure :ref:`fig:wirestent-example`. 
+A good illustration of what pyFormex can do and what it was intended for is
+the stent [#]_ structure in the figure :ref:`fig:wirestent-example`.
 It is one of the many examples provided with pyFormex.
 
 .. _`fig:wirestent-example`:
@@ -89,7 +89,7 @@ It is one of the many examples provided with pyFormex.
 
 The structure is composed of 22032 line segments, each defined by 2 points.
 Nobody in his right mind would ever even try to input all the 132192 coordinates
-of all the points describing that structure.  
+of all the points describing that structure.
 With pyFormex, one could define the structure by the following sequence of
 operations, illustrated in the figure :ref:`fig:wirestent-steps`:
 
@@ -113,9 +113,9 @@ way.
 
    First three steps in building the WireStent example
 
-pyFormex does not fit into a single category of traditional (mostly 
-commercial) software packages, because it is not being developed as a 
-program with a specific purpose, but rather as a collection of tools 
+pyFormex does not fit into a single category of traditional (mostly
+commercial) software packages, because it is not being developed as a
+program with a specific purpose, but rather as a collection of tools
 and scripts which we needed at some point in our research projects.
 Many of the tasks for which we now use pyFormex could be
 done also with some other software package, like a CAD program or a matrix
@@ -149,7 +149,7 @@ computer user and programmer since mainframe times, deeply regrets that
 computing skills
 of nowadays engineering students are often limited to using graphical
 interfaces of mostly commercial packages.
-This greatly limits their skills, because in their way of thinking: 
+This greatly limits their skills, because in their way of thinking:
 'If there is no menu item to do some task, then it can not be done!'
 The hope to get some of them back into coding has been a stimulus in
 continuing our work on pyFormex. The strength of the scripting language
@@ -180,8 +180,18 @@ This program is distributed in the hope that it will be useful, but WITHOUT ANY
 WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
 PARTICULAR PURPOSE.  See the GNU General Public License for more details.
 
+The main author claims that he wrote this software in his free time,
+for his joy, not as a commissioned task. Any copyright claims made by
+his employer (previous, current or future) should therefore be considered
+void.
+
+Over the years, other members of the pyFormex team have made valuable
+contributions. These were made with full consent of the contributor that
+they could be used at will inside the pyFormex project and were free of
+other copyright claims.
 
 .. _sec:installation:
+
 
 Installation
 ============
@@ -204,9 +214,9 @@ at first, but afterwards the rewards will prove to be huge. You can skip the
 sections on Python and NumPy if you already have some experience with it.
 
 If you have used pyFormex before or you are of the adventurous type that does
-not want to be told where to go and how to do it, skip the tutorial and go 
+not want to be told where to go and how to do it, skip the tutorial and go
 directly to the :doc:`user-guide`. It provides the most thorough information
-of all aspects of pyFormex. 
+of all aspects of pyFormex.
 
 
 Getting Help
@@ -216,9 +226,9 @@ If you get stuck somewhere with using (or installing) pyFormex and you
 need help, the best way is to go to the `pyFormex website`_ and ask for help
 via the `Support tracker`_. There's a good change you will get helped quickly
 there. Remember though that pyFormex is a free and open source software
-project and its developers are not paid to develop or maintain pyFormex, 
+project and its developers are not paid to develop or maintain pyFormex,
 they just do this because they find pyFormex very helpful in their normal
-daily activities. 
+daily activities.
 
 If you are a professional pyFormex user and require guaranteed support,
 you can check with `FEops`_, a young company providing services with and

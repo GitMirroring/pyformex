@@ -290,7 +290,6 @@ you can do `make build` and `sudo make install`. Actually only the
 other ones.
 
 
-
 Uninstall pyFormex
 ..................
 When pyFormex is installed by the procedure above, it can be removed by
@@ -302,6 +301,43 @@ and answering 'yes' to the question. You may want to do this before
 installing a new version.
 
 
+..
+   Install the extra packages
+   --------------------------
+   pyFormex makes use of extra software components to enhance its functionality.
+   While they are not required for the core operation of pyFormex, many users may
+   want to install them. Some of these extras (admesh, units) can easily be
+   installed from your regular distribution repositories.
+   Some extra components however either are not available in packaged format, or
+   the existing packages do not work together well with pyFormex.
+   For these components, the pyFormex distribution contains an adhoc install
+   procedure to help our users with the installation. The procedures are located
+   in dedicated subdirectories of the pyformex-VERSION/pyformex/extra directory
+   of the unpacked release tree. Each subdirectory contains a ``README`` file
+   with installation instructions. It the directory contains a ``Makefile``, this
+   usually boils down to the usual::
+
+     make
+     (sudo) make install
+
+   Else, an install script ``install.sh`` is included and installation can be done
+   with by executing it from within the subdirectory, with root privileges and with a single parameter 'all'::
+
+     (sudo) ./install.sh all
+
+
+..
+   - gts: Installs some programs to do operations on triangulated surfaces. You need to have the ``libgts`` and its header files installed.
+   - dxfparser: Installs the command ``pyformex-dxfparser``, to preprocesses AutoCAD .DXF files for import into pyFormex. You need to have the ``libdxflib`` and its header files installed.
+   - postabq: Installs the command ``pyformex-postabq``, to preprocess Abaqus output files (.fil) for import into pyFormex.
+   - gl2ps: Image output to in vector formats (PS, EPS, PDF and SVG). Requires
+     a Python interface, provided by our install procedure.
+   - calpy: Simple finite element simulation framework. Needed for the ``*_calpy``
+     examples. Has to be installed from source, because is has to be compiled
+     against the same numpy version as pyFormex itself.
+
+
+
 .. _sec:debian-packages:
 
 deb packages
@@ -309,5 +345,38 @@ deb packages
 Currently we have no .deb packages ready for pyFormex 2.0. When they
 become available, this documentation will be updated.
 
+
+.. _sec:source-tree:
+
+Running pyFormex from sources
+=============================
+If the officially released pyFormex packages are not suitable for your needs,
+and you can not find proper packages for your distribution, you can try
+running pyFormex directly from the source in the git repository.
+Besides the :ref:`sec:dependencies` for the official release, you will also
+need to have git installed.
+
+The `GIT repository`_ on the developer site is accessible anonymously.
+The command ::
+
+  git clone https://git.savannah.nongnu.org/git/pyformex.git MYDIR
+
+will checkout the source to a local directory ``MYDIR``. Provided you
+have all the prerequisites installed, pyFormex can then be run
+directly from the checked out source with the command::
+
+  MYDIR/pyformex/pyformex
+
+If you want to use the compiled accelerator library however, you will have to
+create it first::
+
+  cd MYDIR
+  make lib
+
+Once you have a checked-out source tree, you can easily sync it to the latest
+repository version by just issuing the following command from your checkout
+directory::
+
+  git pull
 
 .. End
