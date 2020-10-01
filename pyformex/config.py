@@ -222,14 +222,16 @@ class Config(Dict):
     >>> 'cc/ee' in D
     False
     >>> D['cc/bb'] = 'ok'
-    >>> list(D.keys())
+    >>> D.keys()
     ['aa', 'dd', 'cc', 'cc/aa', 'cc/bb']
     >>> del D['aa']
     >>> del D['cc/aa']
-    >>> list(D.keys())
+    >>> D.keys()
     ['dd', 'cc', 'cc/bb']
+    >>> D.sections()
+    ['cc']
     >>> del D['cc']
-    >>> list(D.keys())
+    >>> D.keys()
     ['dd']
 
     """
@@ -499,6 +501,11 @@ class Config(Dict):
                     keys += ['%s/%s' % (k, ki) for ki in v]
 
         return keys
+
+
+    def sections(self):
+        """Return the sections"""
+        return [k for k in self if isinstance(self[k], Dict)]
 
 
 if __name__ == '__main__':
