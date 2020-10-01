@@ -42,7 +42,6 @@ from pyformex.formex import Formex
 from pyformex.mesh import Mesh    # noqa: F401    (used in doctests)
 from pyformex import arraytools as at
 from pyformex import utils
-from pyformex import geomfile
 
 
 __all__ = ['writePGF', 'writeOFF', 'writeOBJ', 'writePLY', 'writeGTS',
@@ -72,6 +71,7 @@ def writePGF(filename, objects, sep=' ', mode='w', shortlines=False,
 
     Returns the number of objects written to the file.
     """
+    from pyformex import geomfile
     pf.debug(f"WriteGeomFile filename{filename}; sep='{sep}'; "
              f"shortlines={shortlines}; kargs={kargs}", pf.DEBUG.PGF)
     filename = Path(filename)

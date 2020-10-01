@@ -40,7 +40,6 @@ from pyformex import Path
 from pyformex.connectivity import Connectivity
 from pyformex.coords import Coords
 from pyformex.mesh import Mesh
-from pyformex import geomfile
 
 __all__ = ['readPGF', 'readOFF', 'readGTS', 'readSTL']
 
@@ -61,6 +60,7 @@ def readPGF(filename, count=-1):
     If object names were stored in the file, they will be used as the keys.
     Else, default names will be provided.
     """
+    from pyformex import geomfile
     filename = Path(filename)
     pf.verbose(1, f"Read PGF file {filename.absolute()}")
     f = geomfile.GeometryFile(filename, 'r')
