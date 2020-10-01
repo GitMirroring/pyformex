@@ -1,7 +1,0 @@
-# Commented out the idexpansion, as it is not working well.
-
-#*.py	filter=idexpansion
-#*.c 	filter=idexpansion
-#*.conf 	filter=idexpansion
-#*.rst   filter=idexpansion
-#Makefile filter=idexpansion

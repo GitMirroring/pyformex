@@ -99,13 +99,13 @@ EXECUTABLE= ${PYFORMEXDIR}/pyformex ${PYFORMEXDIR}/sendmail.py \
 	${BINDIR}/read_abq_inp.awk \
 	pyformex-viewer
 
-OTHERSTAMPABLE= README GNUmakefile Makefile ReleaseNotes \
+OTHERSTAMPABLE= README.rst GNUmakefile Makefile ReleaseNotes \
 	manifest.py setup.py \
 	${PYFORMEXDIR}/pyformexrc \
 	${EXAMPLEDATA} \
 	$(wildcard ${DOCDIR}/*.rst)
 
-NONSTAMPABLE= COPYING
+NONSTAMPABLE= LICENSE
 
 STAMPABLE= ${SOURCE} \
 	${EXECUTABLE} ${CSOURCE} ${EXAMPLES} ${DOCSOURCE} ${BINSOURCE} \
