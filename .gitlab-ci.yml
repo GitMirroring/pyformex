@@ -1,7 +1,7 @@
 image: debian:10.5
 
 build:
-  stages: build
+  stage: build
   script:
     - pwd
     - sh apt_install_deps
