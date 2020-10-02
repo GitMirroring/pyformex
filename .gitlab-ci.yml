@@ -1,3 +1,13 @@
+image: debian:10.5
+
+build:
+  stages: build
+  script:
+    - pwd
+    - sh apt_install_deps
+    - pyformex/pyformex --whereami
+    - type -p rsync
+
 pages:
   stage: deploy
   script:
