@@ -255,7 +255,7 @@ latest: ${PKGDIR}/${LATEST}
 testdist: ${PKGDIR}/pyformex-test.tar.gz
 
 ${PKGDIR}/pyformex-test.tar.gz:
-	mv ${PKGVER} $@
+	mv ${PKGDIR}/${PKGVER} $@
 
 # Sign the distribution
 signdist: ${PKGDIR}/${PKGVER}.sig
