@@ -338,13 +338,13 @@ def read_stl_asc(fil):
     """
     # different line modes and the corresponding re's
     solid, facet, outer, vertex, endloop, endfacet, endsolid = range(7)
-    re_solid = re.compile(b"\s*solid\s+.*")
-    re_facet = re.compile(b"\s*facet\s+normal\s+(?P<data>.*)")
-    re_outer = re.compile(b"\s*outer\s+loop\s*")
-    re_vertex = re.compile(b"\s*vertex\s+(?P<data>.*)")
-    re_endloop = re.compile(b"\s*endloop\s*")
-    re_endfacet = re.compile(b"\s*endfacet\s*")
-    re_endsolid = re.compile(b"\s*endsolid\s*")
+    re_solid = re.compile(b"\\s*solid\\s+.*")
+    re_facet = re.compile(b"\\s*facet\\s+normal\\s+(?P<data>.*)")
+    re_outer = re.compile(b"\\s*outer\\s+loop\\s*")
+    re_vertex = re.compile(b"\\s*vertex\\s+(?P<data>.*)")
+    re_endloop = re.compile(b"\\s*endloop\\s*")
+    re_endfacet = re.compile(b"\\s*endfacet\\s*")
+    re_endsolid = re.compile(b"\\s*endsolid\\s*")
     re_expect = {
         solid: re_solid,
         facet: re_facet,

@@ -258,7 +258,6 @@ You should probably exit pyFormex, fix the problem first and then restart pyForm
 
     # Set the proper revision number when running from git sources
 
-
     def set_revision():
         global __revision__
         cmd = 'cd %s && git describe --always' % pyformexdir
@@ -270,10 +269,10 @@ You should probably exit pyFormex, fix the problem first and then restart pyForm
 
     def set_branch():
         global __branch__
-        cmd = 'cd %s && git symbolic-ref -q HEAD' % pyformexdir
+        cmd = f"cd {pyformexdir} && git rev-parse --abbrev-ref HEAD"
         sta, out, err = run_cmd(cmd)
         if sta == 0:
-            __branch__ = out.split('\n')[0].split('/')[-1]
+            __branch__ = out.split('\n')[0]
         else:
             print("Could not set branch name")
 

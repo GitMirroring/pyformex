@@ -213,15 +213,15 @@ def test_rotationAnglesFromMatrix():
 def test_vectorRotation():
     pass
 
-def test_addAxis():
-    A = [[1,2,3],[4,5,6]]
-    assert (addAxis(A,1) == [[[1,2,3]],[[4,5,6]]]).all()
-    assert addAxis(A,0).shape == (1,2,3)
-    assert addAxis(A,1).shape == (2,1,3)
-    assert addAxis(A,2).shape == (2,3,1)
-    assert addAxis(A,-1,warn=False).shape == (2,3,1)
-    assert addAxis(A,-2,warn=False).shape == (2,1,3)
-    assert addAxis(A,-3,warn=False).shape == (1,2,3)
+# def test_addAxis():
+#     A = [[1,2,3],[4,5,6]]
+#     assert (addAxis(A,1) == [[[1,2,3]],[[4,5,6]]]).all()
+#     assert addAxis(A,0).shape == (1,2,3)
+#     assert addAxis(A,1).shape == (2,1,3)
+#     assert addAxis(A,2).shape == (2,3,1)
+#     assert addAxis(A,-1,warn=False).shape == (2,3,1)
+#     assert addAxis(A,-2,warn=False).shape == (2,1,3)
+#     assert addAxis(A,-3,warn=False).shape == (1,2,3)
 
 def test_growAxis():
     A = [[1,2,3],[4,5,6]]

@@ -173,13 +173,14 @@ you can install all basic prerequisites and recommended packages and
 all their dependencies with the following command::
 
   (sudo) apt install \
-    python3 make gcc \
+    python3 make gcc git \
     python3-numpy python3-scipy python3-pil python3-opengl \
     python3-pyside2.qtcore python3-pyside2.qtgui python3-pyside2.qtwidgets \
     python3-pyside2.qtopengl \
     python3-matplotlib python3-pydicom python3-docutils python3-sphinx \
     python3-dev libglu1-mesa-dev libfreetype6-dev \
-    libgts-dev libgts-bin admesh tetgen units libdxflib-dev
+    libgts-dev libgts-bin admesh tetgen units libdxflib-dev \
+    python3-pytest
 
 
 .. _`sec:official-release`:
