@@ -1,12 +1,17 @@
 image: debian:10.5
 
-build:
-  stage: build
+stages:
+  - test
+  - build
+  - deploy
+
+test:
+  stage: test
   script:
-    - pwd
     - sh apt_install_deps
     - pyformex/pyformex --whereami
     - pyformex/pyformex --detect
+    - pyformex/pyformex --doctest
     - pyformex/pyformex --pytest
 
 pages:
