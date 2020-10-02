@@ -6,7 +6,8 @@ build:
     - pwd
     - sh apt_install_deps
     - pyformex/pyformex --whereami
-    - type -p rsync
+    - pyformex/pyformex --detect
+    - pyformex/pyformex --pytest
 
 pages:
   stage: deploy
