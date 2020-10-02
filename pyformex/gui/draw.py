@@ -187,7 +187,7 @@ def showText(text, itemtype='text', actions=[('OK', None)], modal=True, mono=Fal
     if mono:
         font = "DejaVu Sans Mono"
     else:
-        font = None
+        font = "DejaVu Sans"
     w = Dialog(size=(0.75, 0.75),
         items=[_I('text', text, itemtype=itemtype, text='', font=font, size=(-1, -1))],
         modal=modal,
@@ -201,7 +201,7 @@ def showText(text, itemtype='text', actions=[('OK', None)], modal=True, mono=Fal
         return w
 
 
-def showFile(filename, mono=True, **kargs):
+def showFile(filename, mono=None, **kargs):
     """Display a text file.
 
     This will use the :func:`showText()` function to display a text read
@@ -210,11 +210,52 @@ def showFile(filename, mono=True, **kargs):
     Other arguments may also be passed to ShowText.
     """
     try:
-        f = open(filename, 'r')
+        with open(filename, 'r') as fil:
+            if mono is None:
+                mono = not filename.endswith('.rst')
+            showText(fil.read(), mono=mono, **kargs)
     except IOError:
-        return
-    showText(f.read(), mono=mono, **kargs)
-    f.close()
+        print(f"Could not read file '{filename}'")
+
+
+def showURL(url):
+    """Show an URL in the browser.
+
+    Parameters
+    ----------
+    url: URL
+        The URL to be shown in the browser. The URL is checked with
+        :func:`utils.okURL`. If this returns True, it is passed
+        as parameter to the command configured in pf.cfg['browser'],
+        which is executed as an external command without
+        waiting for its result. Else, nothing is done.
+
+    Returns
+    -------
+    bool
+        True if ``url`` was actually passed to the browser command,
+        False if not.
+    """
+    ok = utils.okURL(url)
+    if ok:
+        cmd = pf.cfg['browser']
+        utils.system([cmd, url], wait=False)
+    return ok
+
+
+def showHTML(fn=None):
+    """Show a local .html file in the browser.
+
+    Parameters
+    ----------
+    fn: filename
+        The name of the file to be displayed. If not specified, a dialog
+        will pop up to select a .html file.
+    """
+    if not fn:
+        fn = askFilename(filter='html')
+    if fn:
+        showURL('file:%s' % fn)
 
 
 def showDoc(obj=None, rst=True, modal=False):
@@ -1339,27 +1380,6 @@ def multiWebGL(name=None, fn=None, title=None, description=None, keywords=None, 
                 the_multiWebGL = None
 
     return ret
-
-
-def showURL(url):
-    """Show an URL in the browser
-
-    - `url`: url to load
-    """
-    from pyformex.gui.menus.Help import help
-    help(url)
-
-
-def showHTML(fn=None):
-    """Show a local .html file in the browser
-
-    - `fn`: name of a local .html file. If unspecified, a FileDialog
-      dialog is popped up to select a file.
-    """
-    if not fn:
-        fn = askFilename(filter='html')
-    if fn:
-        showURL('file:%s' % fn)
 
 
 ################################

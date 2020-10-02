@@ -35,22 +35,25 @@ from pyformex.gui import draw
 from pyformex.gui import viewport
 
 
-def help(page=None):
-    """Display a html help page.
+def showFileOrURL(link):
+    """Show a html document or a text file.
 
-    If no page is specified, the help manual is displayed.
-
-    If page is a string starting with 'http:', the page is displayed with
-    the command set in pf.cfg['browser'], else with the command in
-    pf.cfg['viewer']
+    Parameters
+    ----------
+    link: filename or URL
+        If it is an URL validated by :func:`utils.okURL` or ends with
+        '.html', it is passed to the browser using :func:`gui.draw.showURL`,
+        else it is shown in a pyFormex window using :func:`gui.draw.showFile`.
     """
-    if not page:
-        page = pf.cfg['help/manual']
-    if page.startswith('http:') or page.startswith('file:'):
-        browser = pf.cfg['browser']
+    print(link)
+    ok = utils.okURL(link)
+    if not ok and link.endswith('.html'):
+        link = f"file:{link}"
+        ok = True
+    if ok:
+        draw.showURL(link)
     else:
-        browser = pf.cfg['viewer']
-    utils.system([browser, page], wait=False)
+        draw.showFile(link)
 
 
 def catchAndDisplay(expression):
@@ -71,11 +74,11 @@ def opengl():
     from pyformex.opengl import canvas
     s = utils.formatDict(canvas.glVersion()) + '\n'
     s += viewport.OpenGLFormat(pf.canvas.format())
-    draw.showText(s)
+    draw.showText(s, mono=True)
 
 def detected():
     """Display the detected software components."""
-    draw.showText(software.reportSoftware(header="Detected Software"))
+    draw.showText(software.reportSoftware(header="Detected Software"), mono=True)
 
 def about():
     """Display short information about pyFormex."""
@@ -158,33 +161,6 @@ def cookie():
     roll(_cookies)
 
 
-def showURL(link):
-    """Show a html document in the browser.
-
-    `link` is an URL of a html document. If it does not start with
-    `http://`, the latter will be prepended.
-    The resulting URL is passed to the user's default or configured browser.
-    """
-    if not link.startswith('http://') and not link.startswith('file://'):
-        link = 'http://'+link
-    help(link)
-
-
-def showFileOrURL(link):
-    """Show a html document or a text file.
-
-    `link` is either a file name or an URL of a html document.
-    If `link` starts with `http://` or `file://`, it is interpreted as
-    an URL and the corresponding document is shown in the user's browser.
-    Else, `link` is interpreted as a filename and if the file exists, it
-    is shown in a pyFormex text window.
-    """
-    if link.startswith('http://') or link.startswith('file://'):
-        showURL(link)
-    else:
-        draw.showFile(link, mono=not link.endswith('.rst'))
-
-
 def searchText():
     """Search text in pyFormex source files.
 
@@ -215,13 +191,13 @@ def searchIndex():
 
     if res:
         print("file://%s/doc/html/search.html?q=%s&check_keywords=yes&area=default" % (pf.cfg['pyformexdir'], res['text']))
-        showURL("file://%s/doc/html/search.html?q=%s&check_keywords=yes&area=default" % (pf.cfg['pyformexdir'], res['text']))
+        draw.showURL("file://%s/doc/html/search.html?q=%s&check_keywords=yes&area=default" % (pf.cfg['pyformexdir'], res['text']))
 
 
 
-DocsMenuData = [(k, help, {'data': str(v)}) for k, v in pf.cfg['help/docs']]
+DocsMenuData = [(k, showFileOrURL, {'data': str(v)}) for k, v in pf.cfg['help/docs']]
 Docs2MenuData = [(k, draw.showFile, {'data': str(v)}) for k, v in pf.cfg['help/docs2']]
-LinksMenuData = [(k, showURL, {'data': v}) for k, v in pf.cfg['help/links']]
+LinksMenuData = [(k, draw.showURL, {'data': f'http:{v}'}) for k, v in pf.cfg['help/links']]
 
 MenuData = (_('&Help'), [
     DocsMenuData[0],
@@ -257,8 +233,8 @@ def DevLinksMenuData():
         ('pyFormex coding style guide', devstyle),
         ('pyFormex TODO list', devtodo),
         ('Installation of extra software', devextra),
-        ('Numpy documentation guidelines', 'http://github.com/numpy/numpy/blob/master/doc/HOWTO_DOCUMENT.rst.txt'),
-        ('re-structured text (reST)', 'http://docutils.sourceforge.net/rst.html')
+        ('Numpy documentation guidelines', 'https://numpydoc.readthedocs.io/en/latest/format.html#docstring-standard'),
+        ('re-structured text (reST)', 'http://docutils.sourceforge.io/rst.html')
         ]
     # Note : all option values are files or urls
     return [(k, showFileOrURL, {'data': str(v)}) for k, v in developer]

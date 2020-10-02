@@ -773,6 +773,24 @@ def fileTypesFromFilter(fdesc):
     return [e.lstrip('*').lstrip('.') for e in ext.split(' ')]
 
 
+def okURL(url):
+    """Check that an URL is displayable in the browser.
+
+    Parameters
+    ----------
+    url: URL
+        The URL to be checked.
+
+    Returns
+    -------
+    bool
+        True if ``url`` starts with a protocol that is either
+        'http:', 'https:' or 'file:'; else False
+    """
+    s = url.split(':')
+    return len(s) > 1 and s[0] in ['http', 'https', 'file']
+
+
 ##########################################################################
 ## Filenames ##
 ###############
