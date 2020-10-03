@@ -1,0 +1,199 @@
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><!--
+##
+##  This file is part of the pyFormex project.
+##  pyFormex is a tool for generating, manipulating and transforming 3D
+##  geometrical models by sequences of mathematical operations.
+##  Home page: http://pyformex.org
+##  Project page:  http://savannah.nongnu.org/projects/pyformex/
+##  Copyright (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)
+##  Distributed under the GNU General Public License version 3 or later.
+##
+##
+##  This program is free software: you can redistribute it and/or modify
+##  it under the terms of the GNU General Public License as published by
+##  the Free Software Foundation, either version 3 of the License, or
+##  (at your option) any later version.
+##
+##  This program is distributed in the hope that it will be useful,
+##  but WITHOUT ANY WARRANTY; without even the implied warranty of
+##  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+##  GNU General Public License for more details.
+##
+##  You should have received a copy of the GNU General Public License
+##  along with this program.  If not, see http://www.gnu.org/licenses/.
+##
+-->
+    <title>gui.signals &#8212; pyFormex 2.0 documentation</title>
+
+    <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
+    <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+    <script type="text/javascript" id="documentation_options" data-url_root="../../" src="../../_static/documentation_options.js"></script>
+    <script type="text/javascript" src="../../_static/jquery.js"></script>
+    <script type="text/javascript" src="../../_static/underscore.js"></script>
+    <script type="text/javascript" src="../../_static/doctools.js"></script>
+    <script type="text/javascript" src="../../_static/language_data.js"></script>
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+<link rel="icon" type="image/png" href="../../_static/pyformex_fav.png" />
+
+  </head><body>
+
+<div class="header">
+  <a href="http://pyformex.org">
+  <img src="../../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  </a>
+</div>
+
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../../py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+          <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
+      </ul>
+    </div>
+
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
+<div id="searchbox" style="display: none" role="search">
+  <h3>Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" />
+      <input type="submit" value="Go" />
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+    </div>
+</div>
+<script type="text/javascript">$('#searchbox').show(0);</script>
+        </div>
+      </div>
+
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <h1>Source code for gui.signals</h1><div class="highlight"><pre>
+<span></span><span class="c1">#</span>
+<span class="c1">##</span>
+<span class="c1">##  This file is part of pyFormex 2.0  (Mon Sep 14 12:29:05 CEST 2020)</span>
+<span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
+<span class="c1">##  geometrical models by sequences of mathematical operations.</span>
+<span class="c1">##  Home page: http://pyformex.org</span>
+<span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
+<span class="c1">##  Copyright 2004-2020 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
+<span class="c1">##</span>
+<span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
+<span class="c1">##  it under the terms of the GNU General Public License as published by</span>
+<span class="c1">##  the Free Software Foundation, either version 3 of the License, or</span>
+<span class="c1">##  (at your option) any later version.</span>
+<span class="c1">##</span>
+<span class="c1">##  This program is distributed in the hope that it will be useful,</span>
+<span class="c1">##  but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span class="c1">##  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span class="c1">##  GNU General Public License for more details.</span>
+<span class="c1">##</span>
+<span class="c1">##  You should have received a copy of the GNU General Public License</span>
+<span class="c1">##  along with this program.  If not, see http://www.gnu.org/licenses/.</span>
+<span class="c1">##</span>
+<span class="sd">&quot;&quot;&quot;signals.py: Definition of our own signals used in the GUI communication.</span>
+
+<span class="sd">Signals are treated by the normal QT4 machine. They can be emitted from</span>
+<span class="sd">anywhere, causing attached functions to be executed.</span>
+<span class="sd">&quot;&quot;&quot;</span>
+
+
+<span class="kn">from</span> <span class="nn">pyformex.gui</span> <span class="k">import</span> <span class="n">QtCore</span>
+<span class="kn">from</span> <span class="nn">pyformex.gui</span> <span class="k">import</span> <span class="n">Signal</span>
+
+<span class="c1"># These have to disappear</span>
+<span class="n">SIGNAL</span> <span class="o">=</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">SIGNAL</span>
+
+<span class="c1"># signals</span>
+<span class="n">CANCEL</span> <span class="o">=</span> <span class="n">SIGNAL</span><span class="p">(</span><span class="s2">&quot;Cancel&quot;</span><span class="p">)</span>   <span class="c1"># cancel the operation, undoing it</span>
+<span class="n">DONE</span>   <span class="o">=</span> <span class="n">SIGNAL</span><span class="p">(</span><span class="s2">&quot;Done&quot;</span><span class="p">)</span>     <span class="c1"># accept and finish the operation</span>
+<span class="n">TIMEOUT</span> <span class="o">=</span> <span class="n">SIGNAL</span><span class="p">(</span><span class="s2">&quot;Timeout&quot;</span><span class="p">)</span>  <span class="c1"># terminate what was going on</span>
+
+
+
+<div class="viewcode-block" id="Signals"><a class="viewcode-back" href="../../ref/gui.signals.html#gui.signals.Signals">[docs]</a><span class="k">class</span> <span class="nc">Signals</span><span class="p">(</span><span class="n">QtCore</span><span class="o">.</span><span class="n">QObject</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;A class with all custom signals in pyFormex.</span>
+
+<span class="sd">    Custom signals are instances of the gui.Signal function, and should</span>
+<span class="sd">    be defined inside a class derived from QtCore.QObject.</span>
+
+<span class="sd">    The following signals are currently defined:</span>
+
+<span class="sd">    - CANCEL: cancel the operation, undoing it</span>
+<span class="sd">    - DONE: accept and finish the operation</span>
+<span class="sd">    - REDRAW: redraw a preview state</span>
+<span class="sd">    - WAKEUP: wake up from a sleep state</span>
+<span class="sd">    - TIMEOUT: terminate what was going on</span>
+<span class="sd">    - SAVE: save current rendering</span>
+<span class="sd">    - FULLSCREEN: toggle fullscreen mode</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">CANCEL</span> <span class="o">=</span> <span class="n">Signal</span><span class="p">()</span>
+    <span class="n">DONE</span>   <span class="o">=</span> <span class="n">Signal</span><span class="p">()</span>
+    <span class="n">REDRAW</span> <span class="o">=</span> <span class="n">Signal</span><span class="p">()</span>
+    <span class="n">WAKEUP</span> <span class="o">=</span> <span class="n">Signal</span><span class="p">()</span>
+    <span class="n">TIMEOUT</span> <span class="o">=</span> <span class="n">Signal</span><span class="p">()</span>
+    <span class="n">SAVE</span> <span class="o">=</span> <span class="n">Signal</span><span class="p">()</span>
+    <span class="n">FULLSCREEN</span> <span class="o">=</span> <span class="n">Signal</span><span class="p">()</span></div>
+
+
+
+<span class="c1"># End</span>
+</pre></div>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../../py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+          <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
+      </ul>
+    </div>
+    <div class="footer">
+    <span class="left">
+        &copy; Copyright 2004-2020, Benedict Verhegghe.
+    </span>
+      Last updated on Sep 20, 2020.
+    <span class="right">
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
+    </span>
+    </div>
+  </body>
+</html>
