@@ -16,7 +16,6 @@ find . -name '*.pyc' -delete
 eval "find lib -name *.so $keep_modules -delete"
 rm -rf legacy
 rm -f lib/drawgl*
-rm -f misc.pyc scriptsmenu.pyc gui/drawgl.pyc gui/gui.pyc gui/help.pyc gui/imagecolor.pyc gui/messages.pyc plugins/surface.pyc plugins/mesh.pyc plugins/mesh_menu.pyc plugins/geomtools.pyc opengl/draw.pyc gui/actors.pyc gui/decors.pyc gui/marks.pyc gui/canvas.pyc gui/colors.pyc plugins/inertia.pyc plugins/trisurface.pyc
-rm -f gui/*Menu.pyc
+rm -f plugins/saveload.py
 
 echo "CLEANING DONE"

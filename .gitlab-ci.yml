@@ -21,7 +21,8 @@ build:
     - make testdist
   artifacts:
     paths:
-      - dist/pyformex-test.tar.gz
+      - pyformex-test.tar.gz
+      - pyformex-test.lst
     expire_in: 1 week
 
 pages:

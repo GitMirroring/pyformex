@@ -60,6 +60,7 @@ INSTALL:= $(SU) install
 INSTALLDIR:= $(INSTALL) -d
 INSTALLBIN:= $(INSTALL) -m 0755
 INSTALLDATA:= $(INSTALL) -m 0644
+RST2MAN:= /usr/share/docutils/scripts/python3/rst2man
 
 SRC= $(wildcard *.c)
 PRG= $(addprefix gts, $(SRC:.c=))
@@ -88,7 +89,7 @@ install: $(PRG) $(MAN)
 manpages: $(MAN)
 
 %.1: %.1.rst
-	rst2man $< > $@
+	$(RST2MAN) $< > $@
 
 clean:
 	rm -f $(PRG) $(MAN)
