@@ -251,6 +251,13 @@ dist: cleandist manpages sdist clean
 
 latest: ${PKGDIR}/${LATEST}
 
+# TESTDIST
+testdist: pyformex-test.tar.gz
+	tar tzf $< > pyformex-test.lst
+
+pyformex-test.tar.gz: ${PKGDIR}/${PKGVER}
+	mv ${PKGDIR}/${PKGVER} $@
+
 # Sign the distribution
 signdist: ${PKGDIR}/${PKGVER}.sig
 
