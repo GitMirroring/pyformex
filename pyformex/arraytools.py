@@ -46,7 +46,7 @@ import numpy as np
 # these work very differently on multidimensional arrays and have other
 # optional arguments.
 from numpy import (pi, sin, cos, tan, arcsin, arccos, arctan,  # noqa: F401
-                   arctan2, sqrt, abs)
+                   arctan2, sqrt, abs, inf, nan)
 
 _attributes_ = ['Float', 'Int', 'DEG', 'RAD', 'golden_ratio']
 

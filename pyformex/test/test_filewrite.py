@@ -22,7 +22,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 
-"""Unit tests for the pyformex.varray module
+"""Unit tests for the pyformex.fileread/write/ module
 
 These unit test are based on the pytest framework.
 
@@ -30,8 +30,11 @@ These unit test are based on the pytest framework.
 import pyformex as pf
 import numpy as np
 
-from pyformex.filewrite import *
 from pyformex.fileread import *
+from pyformex.filewrite import *
+from pyformex.plugins.saveload import *
+from pyformex.mesh import Mesh
+from pyformex.script import writeGeomFile as writePGF, readGeomFile as readPGF
 
 M = Mesh(eltype='quad4').convert('tri3-u')
 
@@ -43,7 +46,7 @@ writePLY('test_filewrite.ply', M)
 writeGTS('test_filewrite.gts', M.toSurface())
 writeSTL('test_filewrite.stl', M.toFormex())
 writeSTL('test_filewrite_binary.stl', M.toFormex(), binary=True)
-writeGeomFile('test_filewrite.pgf', [M])
+writePGF('test_filewrite.pgf', [M])
 savePZF('test_filewrite.pzf', mesh=M)
 
 pf.verbose(1,"\n===> Writing compressed files")
@@ -54,7 +57,7 @@ writePLY('test_filewrite.ply.gz', M)
 writeGTS('test_filewrite.gts.gz', M.toSurface())
 writeSTL('test_filewrite.stl.gz', M.toFormex())
 writeSTL('test_filewrite_binary.stl.gz', M.toFormex(), binary=True)
-writeGeomFile('test_filewrite.pgf.gz', [M])
+writePGF('test_filewrite.pgf.gz', [M])
 # !! PZF is a zip, no further compressing needed
 
 pf.verbose(1,"\n===> Reading back uncompressed files")
@@ -65,7 +68,7 @@ readOFF('test_filewrite.off')
 readGTS('test_filewrite.gts')
 readSTL('test_filewrite.stl')
 readSTL('test_filewrite_binary.stl')
-readGeomFile('test_filewrite.pgf')
+readPGF('test_filewrite.pgf')
 loadPZF('test_filewrite.pzf')
 
 pf.verbose(1,"\n===> Reading back compressed files")
@@ -76,7 +79,7 @@ readOFF('test_filewrite.off.gz')
 readGTS('test_filewrite.gts.gz')
 readSTL('test_filewrite.stl.gz')
 readSTL('test_filewrite_binary.stl.gz')
-readGeomFile('test_filewrite.pgf.gz')
+readPGF('test_filewrite.pgf.gz')
 # !! PZF is a zip, no further compressing needed
 
 # End

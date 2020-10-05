@@ -29,33 +29,25 @@ These unit tests are based on the pytest framework.
 """
 import os
 import pyformex as pf
-from pyformex.utils import *
+from pyformex import utils
 
 os.chdir(os.path.dirname(__file__))
 
 def test_system():
-    P = system('../pyformex --version')
-    assert P.sta==0
-    assert P.err==''
-    assert P.out.strip()==pf.fullVersion()
+    P = utils.system('../pyformex --version')
+    assert P.returncode==0
+    assert P.stderr==''
+    assert P.stdout.strip()==pf.fullVersion()
 
 def test_command(capsys):
-    P = command('../pyformex --version')
-    assert P.sta==0
+    P = utils.command('../pyformex --version')
+    assert P.returncode==0
     stdout, stderr = capsys.readouterr()
     assert stdout.startswith("Running command")
 
 def test_lastCommandReport():
-    P = system('../pyformex --version')
-    s = lastCommandReport()
-    out = """\
-======== LAST COMMAND REPORT =====================
-     cmd: ../pyformex --version
-  status: 0
-  stdout: """+"""
-%s
-==================================================
-""" % pf.fullVersion()
-    assert len(out) == len(s)
+    utils.system('../pyformex --version')
+    s = str(utils.last_command).split('\n')
+    assert "args: ['../pyformex', '--version']" in s
 
 # End

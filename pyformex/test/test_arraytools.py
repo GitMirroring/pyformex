@@ -36,7 +36,7 @@ def test_isInt():
     assert not isInt(1.1)
     assert isInt(np.arange(1)[0])
     assert not isInt(np.ones((1,))[0])
-    assert not isInt(array(1))
+    assert not isInt(np.array(1))
     assert not isInt([1])
 
 def test_isFloat():
@@ -69,39 +69,39 @@ def test_cumsum0():
     assert (cumsum0([2,4,3]) == [0, 2, 6, 9]).all()
 
 def test_sind():
-    assert isclose(sind(30), 0.5)
-    assert isclose(sind(30,DEG), 0.5)
-    assert isclose(sind(pi/6,RAD), 0.5)
+    assert np.isclose(sind(30), 0.5)
+    assert np.isclose(sind(30,DEG), 0.5)
+    assert np.isclose(sind(pi/6,RAD), 0.5)
 
 def test_cosd():
-    assert isclose(cosd(60), 0.5)
-    assert isclose(cosd(60,DEG), 0.5)
-    assert isclose(cosd(pi/3,RAD), 0.5)
+    assert np.isclose(cosd(60), 0.5)
+    assert np.isclose(cosd(60,DEG), 0.5)
+    assert np.isclose(cosd(pi/3,RAD), 0.5)
 
 def test_tand():
-    assert isclose(tand(45), 1.)
-    assert isclose(tand(45,DEG), 1.)
-    assert isclose(tand(pi/4,RAD), 1.)
+    assert np.isclose(tand(45), 1.)
+    assert np.isclose(tand(45,DEG), 1.)
+    assert np.isclose(tand(pi/4,RAD), 1.)
 
 def test_arcsind():
-    assert isclose(arcsind(0.5), 30)
-    assert isclose(arcsind(0.5,DEG), 30)
-    assert isclose(arcsind(0.5,RAD), pi/6)
+    assert np.isclose(arcsind(0.5), 30)
+    assert np.isclose(arcsind(0.5,DEG), 30)
+    assert np.isclose(arcsind(0.5,RAD), pi/6)
 
 def test_arccosd():
-    assert isclose(arccosd(0.5), 60)
-    assert isclose(arccosd(0.5,DEG), 60)
-    assert isclose(arccosd(0.5,RAD), pi/3)
+    assert np.isclose(arccosd(0.5), 60)
+    assert np.isclose(arccosd(0.5,DEG), 60)
+    assert np.isclose(arccosd(0.5,RAD), pi/3)
 
 def test_arctand():
-    assert isclose(arctand(1.), 45)
-    assert isclose(arctand(1.,DEG), 45)
-    assert isclose(arctand(1.,RAD), pi/4)
+    assert np.isclose(arctand(1.), 45)
+    assert np.isclose(arctand(1.,DEG), 45)
+    assert np.isclose(arctand(1.,RAD), pi/4)
 
 def test_arctand2():
-    assert isclose(arctand2(0.5,sqrt(3)/2), 30)
-    assert isclose(arctand2(0.5,sqrt(3)/2,DEG), 30)
-    assert isclose(arctand2(0.5,sqrt(3)/2,RAD), pi/6)
+    assert np.isclose(arctand2(0.5,sqrt(3)/2), 30)
+    assert np.isclose(arctand2(0.5,sqrt(3)/2,DEG), 30)
+    assert np.isclose(arctand2(0.5,sqrt(3)/2,RAD), pi/6)
 
 @pytest.mark.parametrize('number, output', [
     (1.3, 1),
@@ -135,13 +135,13 @@ def test_niceNumber_round(number,round,nice):
 def test_dotpr():
     A = [[1.0, 1.0], [1.0,-1.0], [0.0, 5.0]]
     B = [[5.0, 3.0], [2.0, 3.0], [1.33,2.0]]
-    assert (dotpr(A,B) == array([ 8., -1., 10.])).all()
-    assert (dotpr(A,B,0) == array([ 7., 10.])).all()
+    assert (dotpr(A,B) == np.array([ 8., -1., 10.])).all()
+    assert (dotpr(A,B,0) == np.array([ 7., 10.])).all()
 
 def test_length():
     A = [[1.0, 1.0], [1.0,-1.0], [0.0, 5.0]]
-    assert allclose(length(A), [1.41, 1.41, 5. ], atol=0.01)
-    assert allclose(length(A,0), [1.41, 5.2 ], atol=0.01)
+    assert np.allclose(length(A), [1.41, 1.41, 5. ], atol=0.01)
+    assert np.allclose(length(A,0), [1.41, 5.2 ], atol=0.01)
 
 def test_normalize():
     A = [[3.0, 3.0], [4.0,-3.0], [0.0, 0.0]]
@@ -181,7 +181,7 @@ def test_orthog():
     (0.5, 25.71),
 ])
 def test_norm(ord,res):
-    assert eq(norm([2.4,-3.0,3.2],ord), res)
+    assert eq(np.linalg.norm([2.4,-3.0,3.2],ord), res)
 
 def test_inside():
     assert inside([0.5,0.5,2.9],[0.,0.,0.],[1.,2.,3.])
@@ -213,15 +213,15 @@ def test_rotationAnglesFromMatrix():
 def test_vectorRotation():
     pass
 
-def test_addAxis():
-    A = [[1,2,3],[4,5,6]]
-    assert (addAxis(A,1) == [[[1,2,3]],[[4,5,6]]]).all()
-    assert addAxis(A,0).shape == (1,2,3)
-    assert addAxis(A,1).shape == (2,1,3)
-    assert addAxis(A,2).shape == (2,3,1)
-    assert addAxis(A,-1,warn=False).shape == (2,3,1)
-    assert addAxis(A,-2,warn=False).shape == (2,1,3)
-    assert addAxis(A,-3,warn=False).shape == (1,2,3)
+# def test_addAxis():
+#     A = [[1,2,3],[4,5,6]]
+#     assert (addAxis(A,1) == [[[1,2,3]],[[4,5,6]]]).all()
+#     assert addAxis(A,0).shape == (1,2,3)
+#     assert addAxis(A,1).shape == (2,1,3)
+#     assert addAxis(A,2).shape == (2,3,1)
+#     assert addAxis(A,-1,warn=False).shape == (2,3,1)
+#     assert addAxis(A,-2,warn=False).shape == (2,1,3)
+#     assert addAxis(A,-3,warn=False).shape == (1,2,3)
 
 def test_growAxis():
     A = [[1,2,3],[4,5,6]]
@@ -237,20 +237,20 @@ def test_reorderAxis():
 
 
 def test_reverseAxis():
-    A = array([[1,2,3],[4,5,6]])
+    A = np.array([[1,2,3],[4,5,6]])
     assert (reverseAxis(A, 0) == [[4,5,6],[1,2,3]]).all()
     assert (reverseAxis(A, 1) == A[:,::-1]).all()
 
 def test_interleave():
-     assert (interleave(arange(4), 10*arange(3)) == [0,0,1,10,2,20,3]).all()
-     A = arange(8).reshape(2,4)
+     assert (interleave(np.arange(4), 10*np.arange(3)) == [0,0,1,10,2,20,3]).all()
+     A = np.arange(8).reshape(2,4)
      assert (interleave(A,10*A) == \
              [[0,1,2,3],[0,10,20,30],[4,5,6,7],[40,50,60,70]]).all()
      with pytest.raises(ValueError):
-         interleave(arange(4),arange(2))
+         interleave(np.arange(4),np.arange(2))
 
 def test_multiplex():
-    A = arange(6).reshape(2,3)
+    A = np.arange(6).reshape(2,3)
     assert eq(multiplex(A,4,0,False), [[[0,1,2],[3,4,5]]]*4)
     assert eq(multiplex(A,4,1,False), [[[0,1,2]]*4,[[3,4,5]]*4])
     assert eq(multiplex(A,4,2,False), [[[0]*4,[1]*4,[2]*4],[[3]*4,[4]*4,[5]*4]])
@@ -259,27 +259,27 @@ def test_multiplex():
     assert eq(multiplex(A,4,-3,False), multiplex(A,4,0,False))
 
 def test_concat():
-    assert eq(concat([array([0,1]) ,array([]), array([2,3])]), [0, 1, 2, 3])
+    assert eq(concat([np.array([0,1]) ,np.array([]), np.array([2,3])]), [0, 1, 2, 3])
 
 def test_minmax():
-    a = array([[ [1.,0.,0.], [0.,1.,0.] ], [ [2.,0.,0.], [0.,2.,0.] ] ])
+    a = np.array([[ [1.,0.,0.], [0.,1.,0.] ], [ [2.,0.,0.], [0.,2.,0.] ] ])
     assert eq(minmax(a,axis=1), \
               [[[0., 0., 0.], [1., 1., 0.]], [[0., 0., 0.], [2., 2., 0.]]])
 
 
 def test_abat():
-    A = array([[1.0, 2.0]])
-    B = array([[1.0,2.0], [3.0,4.0]])
+    A = np.array([[1.0, 2.0]])
+    B = np.array([[1.0,2.0], [3.0,4.0]])
     assert eq(abat(A,B), [27.])
 
 def test_atba():
-    A = array([[1.0], [2.0]])
-    B = array([[1.0,2.0], [3.0,4.0]])
+    A = np.array([[1.0], [2.0]])
+    B = np.array([[1.0,2.0], [3.0,4.0]])
     assert eq(atba(A,B), [27.])
 
 def test_stretch():
     assert eq(stretch([1.,2.,3.],min=0,max=1), [0., 0.5, 1.])
-    A = arange(6).reshape(2,3)
+    A = np.arange(6).reshape(2,3)
     assert eq(stretch(A,min=20,max=30), [[20, 22, 24], [26, 28, 30]])
     assert eq(stretch(A,min=20,max=30,axis=1), [[20, 25, 30], [20, 25, 30]])
     assert eq(stretch(A,max=30), [[ 0,  6, 12], [18, 24, 30]])
@@ -291,18 +291,18 @@ def test_horner():
     assert eq(R, [[1.5, 2., 2.5], [2., 3., 4.]])
 
 def test_solveMany():
-    A1 = array([[[2., 3.]]])
-    B1 = array([[[2., 6.], [8., 27.]]])
-    assert eq(solveMany(A1,B1), [[[1.,2.], [4.,9.]]])
+    A1 = np.array([[[2.]], [[3.]]])
+    B1 = np.array([[[2., 8.]], [[6., 27.]]])
+    assert eq(solveMany(A1,B1), [[[1.,4.]], [[2.,9.]]])
     A1 = [[2.]]
     B1 = [[2., 8.]]
     X1 = [[1., 4.]]
     A2 = [[3.]]
     B2 = [[6., 27.]]
     X2 = [[2., 9.]]
-    A = np.stack([A1,A2],axis=-1)
-    B = np.stack([B1,B2],axis=-1)
-    X = np.stack([X1,X2],axis=-1)
+    A = np.stack([A1,A2],axis=0)
+    B = np.stack([B1,B2],axis=0)
+    X = np.stack([X1,X2],axis=0)
     assert eq(solveMany(A,B), X)
     # TODO: examples with ndof = 2,3,4
 
@@ -311,30 +311,30 @@ def test_splitrange():
     assert (splitrange(60,4) == [0,15,30,45,60]).all()
 
 def test_splitar():
-    X = array([[1.,0.,0.],
+    X = np.array([[1.,0.,0.],
                [2.,0.,0.],
                [3.,0.,0.],
                [4.,0.,0.],
     ])
     XL = splitar(X,2)
-    assert eq(XL[0], array([[1.,0.,0.],
+    assert eq(XL[0], np.array([[1.,0.,0.],
                             [2.,0.,0.],
-    ])) and eq(XL[1], array([[3.,0.,0.],
+    ])) and eq(XL[1], np.array([[3.,0.,0.],
                              [4.,0.,0.],
     ]))
     XL = splitar(X,2,close=True)
-    assert eq(XL[0], array([[1.,0.,0.],
+    assert eq(XL[0], np.array([[1.,0.,0.],
                             [2.,0.,0.],
                             [3.,0.,0.],
-    ])) and eq(XL[1], array([[3.,0.,0.],
+    ])) and eq(XL[1], np.array([[3.,0.,0.],
                              [4.,0.,0.],
     ]))
     XL = splitar(X,2,axis=-1)
-    assert eq(XL[0], array([[1.,0.],
+    assert eq(XL[0], np.array([[1.,0.],
                             [2.,0.],
                             [3.,0.],
                             [4.,0.],
-    ])) and eq(XL[1], array([[0.],[0.],[0.],[0.],
+    ])) and eq(XL[1], np.array([[0.],[0.],[0.],[0.],
     ]))
 
 def test_checkInt():
