@@ -200,8 +200,8 @@ OTHER_DATA = [
     ]
 
 DIST_FILES = [
-    'README',
-    'COPYING',
+    'README.rst',
+    'LICENSE',
     'Description',
     'Makefile',
     'ReleaseNotes',

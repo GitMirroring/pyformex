@@ -259,7 +259,7 @@ def detect(appdir):
     Examples
     --------
     >>> detect(pf.cfg.appsdir)
-    ['FeEx', 'Hesperia', 'RunAll']
+    ['DicomViewer', 'FeEx', 'Hesperia', 'RunAll']
     """
     pf.debug("Detect apps in %s" % appdir, pf.DEBUG.APPS)
     # Detect, but do not load!!!!

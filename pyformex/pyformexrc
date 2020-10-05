@@ -326,12 +326,12 @@ tutorial = htmldir / 'tutorial.html'
 index = htmldir / 'genindex.html'
 modindex = htmldir / 'py-modindex.html'
 running = htmldir / 'running.html'
-readme = pyformexdir / 'doc' / 'README'
+readme = pyformexdir / 'doc' / 'README.rst'
 notes = pyformexdir / 'doc' / 'ReleaseNotes'
-license = pyformexdir / 'doc' / 'COPYING'
+license = pyformexdir / 'doc' / 'LICENSE'
 style = pyformexdir / 'doc' / 'STYLE'
 website = "http://pyformex.org"
-webdoc = website+"/doc-1.0"
+webdoc = website+"/doc-2.0"
 projpage = "http://savannah.nongnu.org/projects/pyformex/"
 support = "http://savannah.nongnu.org/support/?func=additem&group=pyformex"
 bugs = "http://savannah.nongnu.org/bugs/?func=additem&group=pyformex"

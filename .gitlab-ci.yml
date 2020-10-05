@@ -12,8 +12,9 @@ test:
     - sh apt_install_deps
     - pyformex/pyformex --whereami
     - pyformex/pyformex --detect
-    - pyformex/pyformex --doctest
+    - pyformex/pyformex --doctest | tee doctest.out
     - pyformex/pyformex --pytest
+    - tail -n 1 doctest.out | grep -Fq 'failed=0 tests'
 
 test_ubuntu:
   stage: test
@@ -22,10 +23,10 @@ test_ubuntu:
     - sh apt_install_deps
     - pyformex/pyformex --whereami
     - pyformex/pyformex --detect
-    - pyformex/pyformex --doctest
+    - pyformex/pyformex --doctest | tee doctest.out
     - pyformex/pyformex --pytest
-  only:
-    - schedules
+    - tail -n 1 doctest.out | grep -Fq 'failed=0 tests'
+  when: manual
 
 build:
   stage: build

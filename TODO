@@ -51,12 +51,14 @@ Release 1.1.0
 -------------
 
 **Remove all PY2 code**
+  :sta: DONE
 
 
 Release 1.1.1
 -------------
 
 **Create and include FontTexture image files**
+  :sta: DONE
 
 
 Release 1.2.0
@@ -90,15 +92,16 @@ Release 1.2.0
 
 **Export models to FEA/CFD simulation codes**
   :dev: bverheg, pmortier, francio
-  :sta: There is already wide support for exporting to Abaqus input format.
+  :sta: PARTIAL
+  :rem: There is already wide support for exporting to Abaqus input format.
     Some exporting to Fluent has been done in user applications. Other
     target codes of interest are: ANSYS,Code-Aster.
 
 **Display camera settings**
+  :sta: PARTIAL
   :rem:  This could be made part of a generalized 'Camera handling'
     plugin which could provide also things like move a camera
     along a path.
-  :sta: PARTIAL
 
 **Derive BBoxActor from GridActor**
 
