@@ -13,8 +13,9 @@ test:
     - pyformex/pyformex --whereami
     - pyformex/pyformex --detect
     - pyformex/pyformex --doctest | tee doctest.out
+    - ls -l doctest.out
     - pyformex/pyformex --pytest
-    - tail -n 1 doctest.out | grep -Fq 'failed=0 tests'
+    - ls -l doctest.out
 
 test_ubuntu:
   stage: test
