@@ -1,0 +1,266 @@
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><!--
+##
+##  This file is part of the pyFormex project.
+##  pyFormex is a tool for generating, manipulating and transforming 3D
+##  geometrical models by sequences of mathematical operations.
+##  Home page: http://pyformex.org
+##  Project page:  http://savannah.nongnu.org/projects/pyformex/
+##  Copyright (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)
+##  Distributed under the GNU General Public License version 3 or later.
+##
+##
+##  This program is free software: you can redistribute it and/or modify
+##  it under the terms of the GNU General Public License as published by
+##  the Free Software Foundation, either version 3 of the License, or
+##  (at your option) any later version.
+##
+##  This program is distributed in the hope that it will be useful,
+##  but WITHOUT ANY WARRANTY; without even the implied warranty of
+##  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+##  GNU General Public License for more details.
+##
+##  You should have received a copy of the GNU General Public License
+##  along with this program.  If not, see http://www.gnu.org/licenses/.
+##
+-->
+    <title>42. gui.drawlock — A locking mechanism for the drawing functions. &#8212; pyFormex 2.0 documentation</title>
+
+    <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
+    <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+    <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
+    <script type="text/javascript" src="../_static/jquery.js"></script>
+    <script type="text/javascript" src="../_static/underscore.js"></script>
+    <script type="text/javascript" src="../_static/doctools.js"></script>
+    <script type="text/javascript" src="../_static/language_data.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="43. gui.guifunc — GUI support functions." href="gui.guifunc.html" />
+    <link rel="prev" title="41. gui.colorscale — Mapping numerical values into colors." href="gui.colorscale.html" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
+
+  </head><body>
+
+<div class="header">
+  <a href="http://pyformex.org">
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  </a>
+</div>
+
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="gui.guifunc.html" title="43. gui.guifunc — GUI support functions."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="gui.colorscale.html" title="41. gui.colorscale — Mapping numerical values into colors."
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+          <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
+      </ul>
+    </div>
+
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="#">42. <code class="docutils literal notranslate"><span class="pre">gui.drawlock</span></code> — A locking mechanism for the drawing functions.</a><ul>
+<li><a class="reference internal" href="#classes-defined-in-module-gui-drawlock">42.1. Classes defined in module gui.drawlock</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="gui.colorscale.html"
+                        title="previous chapter">41. <code class="docutils literal notranslate"><span class="pre">gui.colorscale</span></code> — Mapping numerical values into colors.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="gui.guifunc.html"
+                        title="next chapter">43. <code class="docutils literal notranslate"><span class="pre">gui.guifunc</span></code> — GUI support functions.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3>Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" />
+      <input type="submit" value="Go" />
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+    </div>
+</div>
+<script type="text/javascript">$('#searchbox').show(0);</script>
+        </div>
+      </div>
+
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <div class="section" id="module-gui.drawlock">
+<span id="gui-drawlock-a-locking-mechanism-for-the-drawing-functions"></span><span id="sec-ref-gui-drawlock"></span><h1>42. <a class="reference internal" href="#module-gui.drawlock" title="gui.drawlock: A locking mechanism for the drawing functions."><code class="xref py py-mod docutils literal notranslate"><span class="pre">gui.drawlock</span></code></a> — A locking mechanism for the drawing functions.<a class="headerlink" href="#module-gui.drawlock" title="Permalink to this headline">¶</a></h1>
+<div class="section" id="classes-defined-in-module-gui-drawlock">
+<h2>42.1. Classes defined in module gui.drawlock<a class="headerlink" href="#classes-defined-in-module-gui-drawlock" title="Permalink to this headline">¶</a></h2>
+<dl class="class">
+<dt id="gui.drawlock.DrawLock">
+<em class="property">class </em><code class="descclassname">gui.drawlock.</code><code class="descname">DrawLock</code><a class="reference internal" href="../_modules/gui/drawlock.html#DrawLock"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.drawlock.DrawLock" title="Permalink to this definition">¶</a></dt>
+<dd><p>A timed lock to slow down drawing processes</p>
+<dl class="method">
+<dt id="gui.drawlock.DrawLock.wait">
+<code class="descname">wait</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/drawlock.html#DrawLock.wait"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.drawlock.DrawLock.wait" title="Permalink to this definition">¶</a></dt>
+<dd><p>Wait for the drawing lock to be released.</p>
+<p>This method can be called to wait until the lock is released,
+while still processing GUI events.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.drawlock.DrawLock.lock">
+<code class="descname">lock</code><span class="sig-paren">(</span><em>time=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/drawlock.html#DrawLock.lock"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.drawlock.DrawLock.lock" title="Permalink to this definition">¶</a></dt>
+<dd><p>Lock the drawing function for the next time seconds.</p>
+<p>If a no time is specified, a global value is used.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.drawlock.DrawLock.block">
+<code class="descname">block</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/drawlock.html#DrawLock.block"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.drawlock.DrawLock.block" title="Permalink to this definition">¶</a></dt>
+<dd><p>Lock the drawing function indefinitely.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.drawlock.DrawLock.release">
+<code class="descname">release</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/drawlock.html#DrawLock.release"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.drawlock.DrawLock.release" title="Permalink to this definition">¶</a></dt>
+<dd><p>Release the lock on the drawing function.</p>
+<p>If a timer is running, cancel it.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.drawlock.DrawLock.free">
+<code class="descname">free</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/drawlock.html#DrawLock.free"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.drawlock.DrawLock.free" title="Permalink to this definition">¶</a></dt>
+<dd><p>Release the lock and prevent waits until allow() is called.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.drawlock.DrawLock.allow">
+<code class="descname">allow</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/drawlock.html#DrawLock.allow"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.drawlock.DrawLock.allow" title="Permalink to this definition">¶</a></dt>
+<dd><p>Allow draw waits.</p>
+<p>This is called after a free() to reinstall the draw locking.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="class">
+<dt id="gui.drawlock.Repeater">
+<em class="property">class </em><code class="descclassname">gui.drawlock.</code><code class="descname">Repeater</code><span class="sig-paren">(</span><em>func</em>, <em>duration=-1</em>, <em>maxcount=-1</em>, <em>sleep=0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/drawlock.html#Repeater"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.drawlock.Repeater" title="Permalink to this definition">¶</a></dt>
+<dd><p>Repeatedly execute a function.</p>
+<p>The Repeater class provides functionality to repeatedly execute a
+function, while allowing the GUI to process events so that user
+interactivity can continue. It also avoids using too much CPU time
+while running empty. The function can be repeated until one of the
+following conditions is met:</p>
+<ul class="simple">
+<li>the called function returns a value that evaluates to True</li>
+<li>a specified time has elapsed</li>
+<li>a number of executions has been reached</li>
+<li>and external event stops the execution</li>
+</ul>
+<p>Parameters:</p>
+<ul class="simple">
+<li><cite>func</cite>: if callable, this function will be called repeatedly why
+the Repeater class is active. The function will be passed all
+the extra parameters <cite>*args</cite> and <cite>**kargs</cite>. If the function returns
+a value that does not evaluate to False, execution is halted.</li>
+<li><cite>duration</cite>: max duration for the repeated execution. If &lt; 0, repeats
+indefinitely.</li>
+<li><cite>maxcount</cite>: max number of executions. If &lt; 0, there is no limit.</li>
+<li><cite>sleep</cite>: extra time to sleep between two executions. The actual time
+between two executions may be higher, because any GUI events will
+also be executed. If your function does not do anything, setting a
+value &gt; 0 is recommended to avoid high CPU usage while running idle.</li>
+</ul>
+<p>Execution is started by calling the start() method. The method returns
+after some event has made it to stop, with an exitcode of:</p>
+<ul class="simple">
+<li>1, if the stop() method was used</li>
+<li>2, if a timeout occurred</li>
+<li>3, if the maximum number of excutions occurred,</li>
+<li>or else, with the value returned by the function.</li>
+</ul>
+<dl class="method">
+<dt id="gui.drawlock.Repeater.start">
+<code class="descname">start</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/drawlock.html#Repeater.start"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.drawlock.Repeater.start" title="Permalink to this definition">¶</a></dt>
+<dd><p>Start repeated execution</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.drawlock.Repeater.timeOut">
+<code class="descname">timeOut</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/drawlock.html#Repeater.timeOut"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.drawlock.Repeater.timeOut" title="Permalink to this definition">¶</a></dt>
+<dd><p>Stop the repeater because of a timeout</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.drawlock.Repeater.stop">
+<code class="descname">stop</code><span class="sig-paren">(</span><em>exitcode=1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/drawlock.html#Repeater.stop"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.drawlock.Repeater.stop" title="Permalink to this definition">¶</a></dt>
+<dd><p>Interrupt a repeater with given exitcode</p>
+</dd></dl>
+
+</dd></dl>
+
+</div>
+</div>
+
+
+          </div>
+        </div>
+      </div>
+
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="gui.guifunc.html" title="43. gui.guifunc — GUI support functions."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="gui.colorscale.html" title="41. gui.colorscale — Mapping numerical values into colors."
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+          <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
+      </ul>
+    </div>
+    <div class="footer">
+    <span class="left">
+        &copy; Copyright 2004-2020, Benedict Verhegghe.
+    </span>
+      Last updated on Sep 17, 2020.
+    <span class="right">
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
+    </span>
+    </div>
+  </body>
+</html>

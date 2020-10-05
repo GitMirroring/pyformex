@@ -1,0 +1,597 @@
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><!--
+##
+##  This file is part of the pyFormex project.
+##  pyFormex is a tool for generating, manipulating and transforming 3D
+##  geometrical models by sequences of mathematical operations.
+##  Home page: http://pyformex.org
+##  Project page:  http://savannah.nongnu.org/projects/pyformex/
+##  Copyright (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)
+##  Distributed under the GNU General Public License version 3 or later.
+##
+##
+##  This program is free software: you can redistribute it and/or modify
+##  it under the terms of the GNU General Public License as published by
+##  the Free Software Foundation, either version 3 of the License, or
+##  (at your option) any later version.
+##
+##  This program is distributed in the hope that it will be useful,
+##  but WITHOUT ANY WARRANTY; without even the implied warranty of
+##  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+##  GNU General Public License for more details.
+##
+##  You should have received a copy of the GNU General Public License
+##  along with this program.  If not, see http://www.gnu.org/licenses/.
+##
+-->
+    <title>44. gui.guimain — Graphical User Interface for pyFormex. &#8212; pyFormex 2.0 documentation</title>
+
+    <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
+    <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+    <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
+    <script type="text/javascript" src="../_static/jquery.js"></script>
+    <script type="text/javascript" src="../_static/underscore.js"></script>
+    <script type="text/javascript" src="../_static/doctools.js"></script>
+    <script type="text/javascript" src="../_static/language_data.js"></script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="45. gui.menu — Menus for the pyFormex GUI." href="gui.menu.html" />
+    <link rel="prev" title="43. gui.guifunc — GUI support functions." href="gui.guifunc.html" />
+<link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
+
+  </head><body>
+
+<div class="header">
+  <a href="http://pyformex.org">
+  <img src="../_static/scallop_dome_small.png" alt="scallop dome" border="0" hspace="20" vspace="12" align="left" />
+  <img src="../_static/pyformex-logo-2.png" alt="pyformex logo" border="0" hspace="10" vspace="8" align="left" />
+  </a>
+</div>
+
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="gui.menu.html" title="45. gui.menu — Menus for the pyFormex GUI."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="gui.guifunc.html" title="43. gui.guifunc — GUI support functions."
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+          <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
+      </ul>
+    </div>
+
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+<!-- PYFORMEX_SIDEBAR_LOGO -->
+<!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
+
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="#">44. <code class="docutils literal notranslate"><span class="pre">gui.guimain</span></code> — Graphical User Interface for pyFormex.</a><ul>
+<li><a class="reference internal" href="#classes-defined-in-module-gui-guimain">44.1. Classes defined in module gui.guimain</a></li>
+<li><a class="reference internal" href="#functions-defined-in-module-gui-guimain">44.2. Functions defined in module gui.guimain</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="gui.guifunc.html"
+                        title="previous chapter">43. <code class="docutils literal notranslate"><span class="pre">gui.guifunc</span></code> — GUI support functions.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="gui.menu.html"
+                        title="next chapter">45. <code class="docutils literal notranslate"><span class="pre">gui.menu</span></code> — Menus for the pyFormex GUI.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3>Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" />
+      <input type="submit" value="Go" />
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+    </div>
+</div>
+<script type="text/javascript">$('#searchbox').show(0);</script>
+        </div>
+      </div>
+
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <div class="section" id="module-gui.guimain">
+<span id="gui-guimain-graphical-user-interface-for-pyformex"></span><span id="sec-ref-gui-guimain"></span><h1>44. <a class="reference internal" href="#module-gui.guimain" title="gui.guimain: Graphical User Interface for pyFormex."><code class="xref py py-mod docutils literal notranslate"><span class="pre">gui.guimain</span></code></a> — Graphical User Interface for pyFormex.<a class="headerlink" href="#module-gui.guimain" title="Permalink to this headline">¶</a></h1>
+<p>This module contains the main functions responsible for constructing
+and starting the pyFormex GUI.</p>
+<div class="section" id="classes-defined-in-module-gui-guimain">
+<h2>44.1. Classes defined in module gui.guimain<a class="headerlink" href="#classes-defined-in-module-gui-guimain" title="Permalink to this headline">¶</a></h2>
+<dl class="class">
+<dt id="gui.guimain.Board">
+<em class="property">class </em><code class="descclassname">gui.guimain.</code><code class="descname">Board</code><span class="sig-paren">(</span><em>parent=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#Board"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.Board" title="Permalink to this definition">¶</a></dt>
+<dd><p>Message board for displaying read-only plain text messages.</p>
+<dl class="method">
+<dt id="gui.guimain.Board.write">
+<code class="descname">write</code><span class="sig-paren">(</span><em>s</em>, <em>color='black'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#Board.write"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.Board.write" title="Permalink to this definition">¶</a></dt>
+<dd><p>Write a string to the message board.</p>
+<p>If a color is specified, the text is shown in the specified
+color, but the default board color remains unchanged.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.guimain.Board.save">
+<code class="descname">save</code><span class="sig-paren">(</span><em>filename</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#Board.save"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.Board.save" title="Permalink to this definition">¶</a></dt>
+<dd><p>Save the contents of the board to a file</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.guimain.Board.redirect">
+<code class="descname">redirect</code><span class="sig-paren">(</span><em>onoff</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#Board.redirect"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.Board.redirect" title="Permalink to this definition">¶</a></dt>
+<dd><p>Redirect standard and error output to this message board</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="class">
+<dt id="gui.guimain.FileWatcher">
+<em class="property">class </em><code class="descclassname">gui.guimain.</code><code class="descname">FileWatcher</code><span class="sig-paren">(</span><em>*args</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#FileWatcher"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.FileWatcher" title="Permalink to this definition">¶</a></dt>
+<dd><p>Watch for changes in files and then execute the associated function.</p>
+<dl class="method">
+<dt id="gui.guimain.FileWatcher.addWatch">
+<code class="descname">addWatch</code><span class="sig-paren">(</span><em>path</em>, <em>func</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#FileWatcher.addWatch"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.FileWatcher.addWatch" title="Permalink to this definition">¶</a></dt>
+<dd><p>Watch for changes in file and the execute func.</p>
+<p>When the specified file is changed, func is executed.</p>
+<p>Parameters:</p>
+<ul class="simple">
+<li><cite>path</cite>: path of the file to be watched.</li>
+<li><cite>func</cite>: function to be executed.</li>
+</ul>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.guimain.FileWatcher.removeWatch">
+<code class="descname">removeWatch</code><span class="sig-paren">(</span><em>path</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#FileWatcher.removeWatch"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.FileWatcher.removeWatch" title="Permalink to this definition">¶</a></dt>
+<dd><p>Remove the watch for file path</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="class">
+<dt id="gui.guimain.Gui">
+<em class="property">class </em><code class="descclassname">gui.guimain.</code><code class="descname">Gui</code><span class="sig-paren">(</span><em>windowname</em>, <em>size=(800</em>, <em>600)</em>, <em>pos=(0</em>, <em>0)</em>, <em>bdsize=(0</em>, <em>0)</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#Gui"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.Gui" title="Permalink to this definition">¶</a></dt>
+<dd><p>Implements a GUI for pyformex.</p>
+<dl class="method">
+<dt id="gui.guimain.Gui.createConsole">
+<code class="descname">createConsole</code><span class="sig-paren">(</span><em>config</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#Gui.createConsole"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.Gui.createConsole" title="Permalink to this definition">¶</a></dt>
+<dd><p>Create the message board and console</p>
+<p>config should be one of the following:</p>
+<p>‘b’ : only board, no console
+‘bc’: a board and separate console
+‘c’ : only console, taking ove the board functions</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.guimain.Gui.close_doc_dialog">
+<code class="descname">close_doc_dialog</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#Gui.close_doc_dialog"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.Gui.close_doc_dialog" title="Permalink to this definition">¶</a></dt>
+<dd><p>Close the doc_dialog if it is open.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.guimain.Gui.clearViewButtons">
+<code class="descname">clearViewButtons</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#Gui.clearViewButtons"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.Gui.clearViewButtons" title="Permalink to this definition">¶</a></dt>
+<dd><p>Clear the view buttons in views toolbar and views menu.</p>
+<p>This is typically use from setViewButtons to change the
+current buttons to a new set.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.guimain.Gui.setViewButtons">
+<code class="descname">setViewButtons</code><span class="sig-paren">(</span><em>defviews</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#Gui.setViewButtons"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.Gui.setViewButtons" title="Permalink to this definition">¶</a></dt>
+<dd><p>Set view buttons in views toolbar and views menu.</p>
+<p>defviews can be on of ‘xy’ or ‘xz’, or else it is
+a list of tuple (viewname, viewicon)</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.guimain.Gui.createView">
+<code class="descname">createView</code><span class="sig-paren">(</span><em>name</em>, <em>angles</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#Gui.createView"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.Gui.createView" title="Permalink to this definition">¶</a></dt>
+<dd><p>Create a new view and add it to the list of predefined views.</p>
+<p>This creates a named view with specified angles or, if the name
+already exists, changes its angles to the new values.</p>
+<p>It adds the view to the views Menu and Toolbar, if these exist and
+do not have the name yet.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.guimain.Gui.saveView">
+<code class="descname">saveView</code><span class="sig-paren">(</span><em>name=None</em>, <em>addtogui=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#Gui.saveView"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.Gui.saveView" title="Permalink to this definition">¶</a></dt>
+<dd><p>Save the current view and optionally create a button for it.</p>
+<p>This saves the current viewport ModelView and Projection matrices
+under the specified name.</p>
+<p>It adds the view to the views Menu and Toolbar, if these exist and
+do not have the name yet.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.guimain.Gui.applyView">
+<code class="descname">applyView</code><span class="sig-paren">(</span><em>name</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#Gui.applyView"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.Gui.applyView" title="Permalink to this definition">¶</a></dt>
+<dd><p>Apply a saved view to the current camera.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.guimain.Gui.setView">
+<code class="descname">setView</code><span class="sig-paren">(</span><em>view</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#Gui.setView"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.Gui.setView" title="Permalink to this definition">¶</a></dt>
+<dd><p>Change the view of the current GUI viewport, keeping the bbox.</p>
+<p>view is the name of one of the defined views.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.guimain.Gui.updateToolBar">
+<code class="descname">updateToolBar</code><span class="sig-paren">(</span><em>shortname</em>, <em>fullname=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#Gui.updateToolBar"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.Gui.updateToolBar" title="Permalink to this definition">¶</a></dt>
+<dd><p>Add a toolbar or change its position.</p>
+<p>This function adds a toolbar to the GUI main window at the position
+specified in the configuration. If the toolbar already exists, it is
+moved from its previous location to the requested position. If the
+toolbar does not exist, it is created with the given fullname, or the
+shortname by default.</p>
+<p>The full name is the name as displayed to the user.
+The short name is the name as used in the config settings.</p>
+<p>The config setting for the toolbar determines its placement:
+- None: the toolbar is not created
+- ‘left’, ‘right’, ‘top’ or ‘bottom’: a separate toolbar is created
+- ‘default’: the default top toolbar is used and a separator is added.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.guimain.Gui.maxCanvasSize">
+<code class="descname">maxCanvasSize</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#Gui.maxCanvasSize"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.Gui.maxCanvasSize" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the maximum canvas size.</p>
+<p>The maximum canvas size is the size of the central space in the
+main window, occupied by the OpenGL viewports.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.guimain.Gui.showEditor">
+<code class="descname">showEditor</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#Gui.showEditor"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.Gui.showEditor" title="Permalink to this definition">¶</a></dt>
+<dd><p>Start the editor.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.guimain.Gui.closeEditor">
+<code class="descname">closeEditor</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#Gui.closeEditor"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.Gui.closeEditor" title="Permalink to this definition">¶</a></dt>
+<dd><p>Close the editor.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.guimain.Gui.setcurproj">
+<code class="descname">setcurproj</code><span class="sig-paren">(</span><em>project=''</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#Gui.setcurproj"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.Gui.setcurproj" title="Permalink to this definition">¶</a></dt>
+<dd><p>Show the current project name.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.guimain.Gui.setcurfile">
+<code class="descname">setcurfile</code><span class="sig-paren">(</span><em>appname</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#Gui.setcurfile"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.Gui.setcurfile" title="Permalink to this definition">¶</a></dt>
+<dd><p>Set the current application or script.</p>
+<p>appname is either an application module name or a script file.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.guimain.Gui.setcurdir">
+<code class="descname">setcurdir</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#Gui.setcurdir"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.Gui.setcurdir" title="Permalink to this definition">¶</a></dt>
+<dd><p>Show the current workdir.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.guimain.Gui.resetCursor">
+<code class="descname">resetCursor</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#Gui.resetCursor"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.Gui.resetCursor" title="Permalink to this definition">¶</a></dt>
+<dd><p>Clear the override cursor stack.</p>
+<p>This will reset the application cursor to the initial default.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.guimain.Gui.keyPressEvent">
+<code class="descname">keyPressEvent</code><span class="sig-paren">(</span><em>e</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#Gui.keyPressEvent"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.Gui.keyPressEvent" title="Permalink to this definition">¶</a></dt>
+<dd><p>Top level key press event handler.</p>
+<p>Events get here if they are not handled by a lower level handler.
+Every key press arriving here generates a WAKEUP signal, and if a
+dedicated signal for the key was installed in the keypress table,
+that signal is emitted too.
+Finally, the event is removed.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.guimain.Gui.XPos">
+<code class="descname">XPos</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#Gui.XPos"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.Gui.XPos" title="Permalink to this definition">¶</a></dt>
+<dd><p>Get the main window position from the xwininfo command.</p>
+<p>The Qt position does not get updated when
+changing the window size from the left.
+This substitute function will find the correct position from
+the xwininfo command output.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.guimain.Gui.XGeometry">
+<code class="descname">XGeometry</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#Gui.XGeometry"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.Gui.XGeometry" title="Permalink to this definition">¶</a></dt>
+<dd><p>Get the main window position and size from the xwininfo command.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.guimain.Gui.writeSettings">
+<code class="descname">writeSettings</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#Gui.writeSettings"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.Gui.writeSettings" title="Permalink to this definition">¶</a></dt>
+<dd><p>Store the GUI settings</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.guimain.Gui.processEvents">
+<code class="descname">processEvents</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#Gui.processEvents"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.Gui.processEvents" title="Permalink to this definition">¶</a></dt>
+<dd><p>Process interactive GUI events.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.guimain.Gui.findDialog">
+<code class="descname">findDialog</code><span class="sig-paren">(</span><em>name</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#Gui.findDialog"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.Gui.findDialog" title="Permalink to this definition">¶</a></dt>
+<dd><p>Find the InputDialog with the specified name.</p>
+<p>Returns the list with maching dialogs, possibly empty.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.guimain.Gui.closeDialog">
+<code class="descname">closeDialog</code><span class="sig-paren">(</span><em>name</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#Gui.closeDialog"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.Gui.closeDialog" title="Permalink to this definition">¶</a></dt>
+<dd><p>Close the InputDialog with the specified name.</p>
+<p>Closest all the InputDialogs with the specified caption
+owned by the GUI.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.guimain.Gui.enableButtons">
+<code class="descname">enableButtons</code><span class="sig-paren">(</span><em>toolbar</em>, <em>buttons</em>, <em>enable</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#Gui.enableButtons"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.Gui.enableButtons" title="Permalink to this definition">¶</a></dt>
+<dd><p>Enable or disable a button in a toolbar.</p>
+<p>toolbar is a toolbar dict.
+buttons is a list of button names.
+For each button in the list:</p>
+<ul class="simple">
+<li>If it exists in toolbar, en/disables the button.</li>
+<li>Else does nothing</li>
+</ul>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.guimain.Gui.startRun">
+<code class="descname">startRun</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#Gui.startRun"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.Gui.startRun" title="Permalink to this definition">¶</a></dt>
+<dd><p>Change the GUI when an app/script starts running.</p>
+<p>This method enables/disables the parts of the GUI that should or
+should not be available while a script is running
+It is called by the application executor.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.guimain.Gui.stopRun">
+<code class="descname">stopRun</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#Gui.stopRun"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.Gui.stopRun" title="Permalink to this definition">¶</a></dt>
+<dd><p>Change the GUI when an app/script stops running.</p>
+<p>This method enables/disables the parts of the GUI that should or
+should not be available when no script is being executed.
+It is called by the application executor when an application stops.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.guimain.Gui.cleanup">
+<code class="descname">cleanup</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#Gui.cleanup"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.Gui.cleanup" title="Permalink to this definition">¶</a></dt>
+<dd><p>Cleanup the GUI (restore default state).</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.guimain.Gui.onExit">
+<code class="descname">onExit</code><span class="sig-paren">(</span><em>func</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#Gui.onExit"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.Gui.onExit" title="Permalink to this definition">¶</a></dt>
+<dd><p>Register a function for execution on exit</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.guimain.Gui.closeEvent">
+<code class="descname">closeEvent</code><span class="sig-paren">(</span><em>event</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#Gui.closeEvent"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.Gui.closeEvent" title="Permalink to this definition">¶</a></dt>
+<dd><p>Override the close event handler.</p>
+<p>We override the default close event handler for the main
+window, to allow the user to cancel the exit, and to save
+the latest settings.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.guimain.Gui.fullScreen">
+<code class="descname">fullScreen</code><span class="sig-paren">(</span><em>onoff=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#Gui.fullScreen"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.Gui.fullScreen" title="Permalink to this definition">¶</a></dt>
+<dd><p>Toggle the canvas full screen mode.</p>
+<p>Fullscreen mode hides all the components of the main window, except
+for the central canvas, maximizes the main window, and removes the
+window decorations, thus leaving only the OpenGL canvas on the full
+screen. (Currently there is also still a small border remaining.)</p>
+<p>This mode is activated by pressing the F5 key. A second F5 press
+will revert to normal display mode.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.guimain.Gui.enableToolbars">
+<code class="descname">enableToolbars</code><span class="sig-paren">(</span><em>enable=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#Gui.enableToolbars"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.Gui.enableToolbars" title="Permalink to this definition">¶</a></dt>
+<dd><p>En/disable the toolbars.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="class">
+<dt id="gui.guimain.Application">
+<em class="property">class </em><code class="descclassname">gui.guimain.</code><code class="descname">Application</code><span class="sig-paren">(</span><em>args</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#Application"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.Application" title="Permalink to this definition">¶</a></dt>
+<dd><p>The interactive Qt application</p>
+</dd></dl>
+
+</div>
+<div class="section" id="functions-defined-in-module-gui-guimain">
+<h2>44.2. Functions defined in module gui.guimain<a class="headerlink" href="#functions-defined-in-module-gui-guimain" title="Permalink to this headline">¶</a></h2>
+<dl class="function">
+<dt id="gui.guimain.hasDRI">
+<code class="descclassname">gui.guimain.</code><code class="descname">hasDRI</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#hasDRI"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.hasDRI" title="Permalink to this definition">¶</a></dt>
+<dd><p>Check whether the OpenGL canvas has DRI enabled.</p>
+</dd></dl>
+
+<dl class="function">
+<dt id="gui.guimain.setAppStyle">
+<code class="descclassname">gui.guimain.</code><code class="descname">setAppStyle</code><span class="sig-paren">(</span><em>style</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#setAppStyle"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.setAppStyle" title="Permalink to this definition">¶</a></dt>
+<dd><p>Set the main application style.</p>
+</dd></dl>
+
+<dl class="function">
+<dt id="gui.guimain.setAppFont">
+<code class="descclassname">gui.guimain.</code><code class="descname">setAppFont</code><span class="sig-paren">(</span><em>font</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#setAppFont"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.setAppFont" title="Permalink to this definition">¶</a></dt>
+<dd><p>Set the main application font.</p>
+<p>font is either a QFont or a string resulting from the
+QFont.toString() method</p>
+</dd></dl>
+
+<dl class="function">
+<dt id="gui.guimain.setAppFontFamily">
+<code class="descclassname">gui.guimain.</code><code class="descname">setAppFontFamily</code><span class="sig-paren">(</span><em>family</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#setAppFontFamily"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.setAppFontFamily" title="Permalink to this definition">¶</a></dt>
+<dd><p>Set the main application font family to the given family.</p>
+</dd></dl>
+
+<dl class="function">
+<dt id="gui.guimain.setAppFontSize">
+<code class="descclassname">gui.guimain.</code><code class="descname">setAppFontSize</code><span class="sig-paren">(</span><em>size</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#setAppFontSize"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.setAppFontSize" title="Permalink to this definition">¶</a></dt>
+<dd><p>Set the main application font size to the given point size.</p>
+</dd></dl>
+
+<dl class="function">
+<dt id="gui.guimain.setAppearance">
+<code class="descclassname">gui.guimain.</code><code class="descname">setAppearance</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#setAppearance"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.setAppearance" title="Permalink to this definition">¶</a></dt>
+<dd><p>Set all the GUI appearance elements.</p>
+<p>Sets the GUI appearance from the current configuration values
+‘gui/style’, ‘gui/font’, ‘gui/fontfamily’, ‘gui/fontsize’.</p>
+</dd></dl>
+
+<dl class="function">
+<dt id="gui.guimain.exitDialog">
+<code class="descclassname">gui.guimain.</code><code class="descname">exitDialog</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#exitDialog"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.exitDialog" title="Permalink to this definition">¶</a></dt>
+<dd><p>Show the exit dialog to the user.</p>
+</dd></dl>
+
+<dl class="function">
+<dt id="gui.guimain.xwininfo">
+<code class="descclassname">gui.guimain.</code><code class="descname">xwininfo</code><span class="sig-paren">(</span><em>windowid=None</em>, <em>name=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#xwininfo"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.xwininfo" title="Permalink to this definition">¶</a></dt>
+<dd><p>Returns the X window info parsed as a dict.</p>
+<p>Either the windowid or the window name has to be specified.</p>
+</dd></dl>
+
+<dl class="function">
+<dt id="gui.guimain.pidofxwin">
+<code class="descclassname">gui.guimain.</code><code class="descname">pidofxwin</code><span class="sig-paren">(</span><em>windowid</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#pidofxwin"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.pidofxwin" title="Permalink to this definition">¶</a></dt>
+<dd><p>Returns the PID of the process that has created the window.</p>
+<p>Remark: Not all processes store the PID information in the way
+it is retrieved here. In many cases (X over network) the PID can
+not be retrieved. However, the intent of this function is just to
+find a dangling pyFormex process, and should probably work on
+a normal desktop configuration.</p>
+</dd></dl>
+
+<dl class="function">
+<dt id="gui.guimain.windowExists">
+<code class="descclassname">gui.guimain.</code><code class="descname">windowExists</code><span class="sig-paren">(</span><em>windowname</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#windowExists"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.windowExists" title="Permalink to this definition">¶</a></dt>
+<dd><p>Check if a GUI window with the given name exists.</p>
+<p>On X-Window systems, we can use the xwininfo command to find out whether
+a window with the specified name exists.</p>
+</dd></dl>
+
+<dl class="function">
+<dt id="gui.guimain.findOldProcesses">
+<code class="descclassname">gui.guimain.</code><code class="descname">findOldProcesses</code><span class="sig-paren">(</span><em>max=16</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#findOldProcesses"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.findOldProcesses" title="Permalink to this definition">¶</a></dt>
+<dd><p>Find old pyFormex GUI processes still running.</p>
+<p>There is a maximum to the number of processes that can be detected.
+16 will suffice largely, because there is no sane reason to open that many
+pyFormex GUI’s on the same screen.</p>
+<p>Returns the next available main window name, and a list of
+running pyFormex GUI processes, if any.</p>
+</dd></dl>
+
+<dl class="function">
+<dt id="gui.guimain.killProcesses">
+<code class="descclassname">gui.guimain.</code><code class="descname">killProcesses</code><span class="sig-paren">(</span><em>pids</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#killProcesses"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.killProcesses" title="Permalink to this definition">¶</a></dt>
+<dd><p>Kill the processes in the pids list.</p>
+</dd></dl>
+
+<dl class="function">
+<dt id="gui.guimain.showSplash">
+<code class="descclassname">gui.guimain.</code><code class="descname">showSplash</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#showSplash"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.showSplash" title="Permalink to this definition">¶</a></dt>
+<dd><p>Show the splash screen</p>
+</dd></dl>
+
+<dl class="function">
+<dt id="gui.guimain.startGUI">
+<code class="descclassname">gui.guimain.</code><code class="descname">startGUI</code><span class="sig-paren">(</span><em>args</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#startGUI"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.startGUI" title="Permalink to this definition">¶</a></dt>
+<dd><p>Create the Qt application and GUI.</p>
+<p>A (possibly empty) list of command line options should be provided.
+Qt wil remove the recognized Qt and X11 options.</p>
+</dd></dl>
+
+<dl class="function">
+<dt id="gui.guimain.createDatabases">
+<code class="descclassname">gui.guimain.</code><code class="descname">createDatabases</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#createDatabases"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.createDatabases" title="Permalink to this definition">¶</a></dt>
+<dd><p>Create unified database objects for all menus.</p>
+</dd></dl>
+
+<dl class="function">
+<dt id="gui.guimain.runGUI">
+<code class="descclassname">gui.guimain.</code><code class="descname">runGUI</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#runGUI"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.runGUI" title="Permalink to this definition">¶</a></dt>
+<dd><p>Go into interactive mode</p>
+</dd></dl>
+
+</div>
+</div>
+
+
+          </div>
+        </div>
+      </div>
+
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="gui.menu.html" title="45. gui.menu — Menus for the pyFormex GUI."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="gui.guifunc.html" title="43. gui.guifunc — GUI support functions."
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+          <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
+      </ul>
+    </div>
+    <div class="footer">
+    <span class="left">
+        &copy; Copyright 2004-2020, Benedict Verhegghe.
+    </span>
+      Last updated on Sep 20, 2020.
+    <span class="right">
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
+    </span>
+    </div>
+  </body>
+</html>
