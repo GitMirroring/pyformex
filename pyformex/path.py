@@ -535,9 +535,9 @@ class Path(str):
         Examples
         --------
         >>> Path('.').absolute() # doctest: +ELLIPSIS
-        Path('/home/.../pyformex')
+        Path('.../pyformex')
         >>> Path('something').absolute() # doctest: +ELLIPSIS
-        Path('/home/.../pyformex/something')
+        Path('.../pyformex/something')
         """
         return Path(os.path.abspath(self))
 
@@ -552,10 +552,9 @@ class Path(str):
 
         Examples
         --------
-        >>> Path('/var/run').resolve()
-        Path('/run')
-        >>> Path('something/inside').resolve() # doctest: +ELLIPSIS
-        Path('/home/.../pyformex/something/inside')
+        >>> p = Path('something/inside').resolve()
+        >>> p == Path(f"{os.getcwd()}/something/inside")
+        True
         """
         return Path(os.path.realpath(self))
 
@@ -574,10 +573,13 @@ class Path(str):
 
         Examples
         --------
-        >>> Path('~').expanduser() # doctest: +ELLIPSIS
-        Path('/home/...')
-        >>> Path('~root').expanduser()
-        Path('/root')
+        >>> import getpass
+        >>> user = getpass.getuser()
+        >>> p = Path('~').expanduser()
+        >>> p1 = Path(f"~{user}").expanduser()
+        >>> p2 = Path(f"{os.environ['HOME']}")
+        >>> p == p1 == p2
+        True
         """
         return Path(os.path.expanduser(self))
 
@@ -594,8 +596,9 @@ class Path(str):
 
         Examples
         --------
-        >>> Path('~/some/file.html').as_uri() # doctest: +ELLIPSIS
-        'file:///home/.../some/file.html'
+        >>> p = Path('~/some/file.html').as_uri()
+        >>> p == f"file://{os.environ['HOME']}/some/file.html"
+        True
         """
         return 'file://' + self.expanduser().resolve()
 
@@ -713,12 +716,8 @@ class Path(str):
 
         Examples
         --------
-        >>> p1 = Path('/usr/local/bin')
-        >>> p2 = p1.relative_to('/usr/bin')
-        >>> p2
+        >>> Path('/usr/local/bin').relative_to('/usr/bin')
         Path('../local/bin')
-        >>> p2.absolute() # doctest: +ELLIPSIS
-        Path('/home/.../local/bin')
 
         """
         return Path(os.path.relpath(self, start=other))
