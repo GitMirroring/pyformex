@@ -32,4 +32,4 @@ pkgs="python3 make gcc git \
   ${extra}"
 
 apt-get update
-apt-get install -y ${pkgs}
+DEBIAN_FRONTEND=noninteractive apt-get install -y ${pkgs}
