@@ -22,8 +22,8 @@ if [ -n "$target" ]; then
     esac
 fi
 
-echo apt-get update
-echo apt-get install -y \
+apt-get update
+apt-get install -y \
     python3 make gcc git \
     python3-numpy python3-scipy python3-pil python3-opengl \
     ${bindings} \
