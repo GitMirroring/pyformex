@@ -573,8 +573,10 @@ class Path(str):
 
         Examples
         --------
+        >>> import getpass
+        >>> user = getpass.getuser()
         >>> p = Path('~').expanduser()
-        >>> p1 = Path(f"~{os.environ['USER']}").expanduser()
+        >>> p1 = Path(f"~{user}").expanduser()
         >>> p2 = Path(f"{os.environ['HOME']}")
         >>> p == p1 == p2
         True
