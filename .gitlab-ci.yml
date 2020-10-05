@@ -25,8 +25,7 @@ test_ubuntu:
     - pyformex/pyformex --detect
     - pyformex/pyformex --doctest | tee doctest.out
     - pyformex/pyformex --pytest
-    - ls
-    - [ -f "doctest.out" ] && tail -n 1 doctest.out
+    - tail -n 1 doctest.out | grep -Fq 'failed=0 tests'
   when: manual
 
 build:
