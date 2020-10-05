@@ -11,7 +11,7 @@ test:
   script:
     - uname -a
     - sh apt_install_deps
-    - python --version
+    - python3 --version
     - pyformex/pyformex --whereami
     - pyformex/pyformex --detect
     - sh check_doctest
@@ -23,7 +23,7 @@ test_ubuntu:
   script:
     - uname -a
     - sh apt_install_deps ubuntu:18.04
-    - python --version
+    - python3 --version
     - pyformex/pyformex --whereami
     - pyformex/pyformex --detect
     - sh check_doctest
