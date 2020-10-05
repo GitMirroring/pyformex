@@ -1,0 +1,4 @@
+#!/bin/sh
+
+pyformex --doctest | tee doctest.out
+tail -n 1 doctest.out | grep -Fq 'failed=0 tests' || exit 1
