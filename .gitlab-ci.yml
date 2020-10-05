@@ -1,0 +1,53 @@
+default:
+  image: debian:10.5
+
+stages:
+  - test
+  - build
+  - deploy
+
+test:
+  stage: test
+  script:
+    - sh apt_install_deps
+    - pyformex/pyformex --whereami
+    - pyformex/pyformex --detect
+    - pyformex/pyformex --doctest
+    - pyformex/pyformex --pytest
+
+test_ubuntu:
+  stage: test
+  image: ubuntu:18.04
+  script:
+    - sh apt_install_deps
+    - pyformex/pyformex --whereami
+    - pyformex/pyformex --detect
+    - pyformex/pyformex --doctest
+    - pyformex/pyformex --pytest
+  only:
+    - schedules
+
+build:
+  stage: build
+  script:
+    - sh apt_install_deps
+    - make testdist
+  artifacts:
+    paths:
+      - pyformex-test.tar.gz
+      - pyformex-test.lst
+    expire_in: 1 week
+
+pages:
+  stage: deploy
+  script:
+    - cp -r pyformex/doc/html/ public/
+  artifacts:
+    paths:
+      - public
+  only:
+    refs:
+      - master
+      - schedules
+    variables:
+      - $CI_COMMIT_MESSAGE =~ /new docs/i
