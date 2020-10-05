@@ -9,7 +9,9 @@ stages:
 test:
   stage: test
   script:
+    - uname -a
     - sh apt_install_deps
+    - python --version
     - pyformex/pyformex --whereami
     - pyformex/pyformex --detect
     - sh check_doctest
@@ -19,7 +21,9 @@ test_ubuntu:
   stage: test
   image: ubuntu:18.04
   script:
+    - uname -a
     - sh apt_install_deps ubuntu:18.04
+    - python --version
     - pyformex/pyformex --whereami
     - pyformex/pyformex --detect
     - sh check_doctest
