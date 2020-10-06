@@ -38,7 +38,126 @@ HOWTO for pyFormex developers
 :Date: |date|
 :Author: benedict.verhegghe@feops.com
 
-.. warning: This document is currently under development!
+
+Using the pyFormex repository at gitlab.com
+===========================================
+
+Anybody can clone the pyFormex repository wit the command::
+
+  git clone https://gitlab.com/bverheg/pyformex.git
+
+However, for developers the prefered way to access the repository is
+via ssh, because you will not have to authenticate on every push to the
+repository::
+
+  git clone git@gitlab.com:bverheg/pyformex.git
+
+
+How to become a pyFormex developer
+----------------------------------
+
+- register on https://gitlab.com
+- send `me <mailto:bverheg@gmail.com` a mail to request membership of the
+  pyFormex project as developer.
+
+License
+-------
+pyFormex is distributed under the GNU GPL version 3 or later. This means that all contributions you make to the pyFormex project will be distributed with this license. By becoming a pyFormex group member and by contributing code or text of any kind, you implicitely agree with the distribution under this license.
+
+The only exception we can make is for material on the pyFormex website that is
+not distributed with pyFormex. Media (images, movies) and data files may be placed there under other compatible licenses, but you should explicitely state the license and ask the project manager for approval.
+
+
+Branching policy
+----------------
+On moving the pyFormex repository to gitlab, there has been a cleanup and
+renaming of the existing branches. It is therefore important to make a new
+clone of the repository, and not just change the upstream repository in
+your .git/config of an old clone.
+
+We now have the following branches:
+
+- 'master': this is where the development of the next release takes place.
+  This branch is protected and can only be changed by members with maintainer
+  permissions.
+- 'R-x.y(.z): these are branches from previous releases, which are used
+  to create bug fixes on these releases. These brancehes are protected as well.
+- Other branches can be created by developers at will and are open to all
+  developers. Always use lower case only names.
+
+Since the master branch is protected, developers will have to create another
+branch to make changes, and push that branch to the repository::
+
+  git co -b my_branch_name
+  git push -u origin my_branch_name
+
+Afterwards, a merge request has to be made (the git push command will
+present you the URL to do so) and the maintainer has to approve the
+merge.
+
+You can keep a long lived branch with your user name to flag that other
+developers should not push to it (unless invited to do so).
+Or you can create temporary ad-hoc branches for fixing some bug or for
+creating a new feature. Such temporary branches can be flagged to be
+deleted after the merge.
+
+CI/CD pipeline
+--------------
+Every push to a branch will cause a continuous integration pipeline to be
+started. This pipeline will run the automated tests and try to build a
+release package. If anything fails, the branch will not be accepted
+for merging into master.
+
+In future we will add more procedures to this pipeline, and hopefully one
+day we can do fully automated releases. Anyone with interest and/or knowledge
+of gitlab CI/CD is welcome to help developing this.
+
+The pipeline currently runs on Debian 10.5, with an option to run the tests
+also on Ubuntu 18.04. Other systems may be added later.
+
+Local testing
+-------------
+Even with the CI/CD testing in place, it is still important to do local
+testing BEFORE pushing your branche commits to the repository.
+This may avoid a lot of extra work and resource usage.
+Thus, before a push always run::
+
+  pyformex --doctest
+  pyformex --pytest
+
+The first command should end with something like this::
+
+  Totals: attempted=1939 tests, failed=0 tests, FAILED=5 modules
+
+Check that there are 0 failed tests. Currently some FAILED modules are
+reported: this can be ignored for now.
+
+The second command ends with something like this::
+
+  ========= 126 passed in 1.00 seconds ===========
+
+There should be no errors here.
+Warnings are acceptable, but should be investigated
+(maybe raise an issue on https://gitlab.com/bverheg/pyformex/-/issues).
+They do however not prohibit the pushing and merging into master.
+
+
+Release numbering
+-----------------
+From now on primary releases of pyFormex will only have two numbers,
+like the last 2.0 release. A third number can be added to create bug
+releases on the branch of that release: 2.0.1, 2.0.2, ... .
+Release branches are named like 'R-2.0', to easily identify those branches.
+For historical reasons there are some branches with 3 numbers and even with
+a non-numeric tail, but such version numbers will not be created anymore.
+
+
+
+.. note: The remainder of this document is old and subject to changes.
+
+
+The old developer doc
+=====================
 
 This document describes the different tasks to be performed by pyFormex
 developers, the prefered way(s) that should be followed to perform these
@@ -78,19 +197,6 @@ more important.
 
 For new pyFormex developers
 ===========================
-
-How to become a pyFormex developer
-----------------------------------
-
-- register on `Savannah <http://savannah.nongnu.org>`_
-- request membership of the pyFormex group
-
-License
--------
-pyFormex is distributed under the GNU GPL version 3 or later. This means that all contributions you make to the pyFormex project will be distributed with this license. By becoming a pyFormex group member and by contributing code or text of any kind, you implicitely agree with the distribution under this license.
-
-The only exception we can make is for material on the pyFormex website that is
-not distributed with pyFormex. Media (images, movies) and data files may be placed there under other compatible licenses, but you should explicitely state the license and ask the project manager for approval.
 
 
 Install required basic tools
