@@ -174,7 +174,6 @@ minutes:
 website:
 	make -C website
 
-
 showversion:
 	@echo "Current Version is $$(grep '^VERSION=' RELEASE), $$(grep '^RELEASE=' RELEASE)"
 
@@ -189,11 +188,20 @@ bumprelease:
 	make version
 
 # Fix version in the source files after changing RELEASE file
-version: ${PYFORMEXDIR}/__init__.py setup.py ${SPHINXDIR}/conf.py ${SPHINXDIR}/defines.inc ${LIBSOURCE} ${PYFORMEXDIR}/plugins/fe_abq.py showversion
+version: ${PYFORMEXDIR}/__init__.py \
+         ${PYFORMEXDIR}/pyformexrc \
+	 setup.py \
+         ${SPHINXDIR}/conf.py ${SPHINXDIR}/defines.inc \
+         ${LIBSOURCE} \
+         ${PYFORMEXDIR}/plugins/fe_abq.py
+	make showversion
 
 ${PYFORMEXDIR}/__init__.py: RELEASE
 	sed -i 's|${VERSIONSTRING}|${NEWVERSIONSTRING}|' $@
 	sed -i "/^Copyright/s|2004-....|2004-$$(date +%Y)|" $@
+
+${PYFORMEXDIR}/pyformexrc: RELEASE
+	sed -i '/^webdoc =/s/doc-.*"/doc-${DOCVERSION}"/' $@
 
 setup.py: RELEASE
 	sed -i "s|__RELEASE__ = '.*'|__RELEASE__ = '${RELEASE}'|" $@

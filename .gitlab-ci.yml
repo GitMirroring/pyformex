@@ -1,4 +1,5 @@
-image: debian:10.5
+default:
+  image: debian:10.5
 
 stages:
   - test
@@ -8,11 +9,26 @@ stages:
 test:
   stage: test
   script:
+    - uname -a
     - sh apt_install_deps
+    - python3 --version
     - pyformex/pyformex --whereami
     - pyformex/pyformex --detect
-    - pyformex/pyformex --doctest
+    - sh check_doctest
     - pyformex/pyformex --pytest
+
+test_ubuntu:
+  stage: test
+  image: ubuntu:18.04
+  script:
+    - uname -a
+    - sh apt_install_deps ubuntu:18.04
+    - python3 --version
+    - pyformex/pyformex --whereami
+    - pyformex/pyformex --detect
+    - sh check_doctest
+    - pyformex/pyformex --pytest
+  when: manual
 
 build:
   stage: build
@@ -31,6 +47,10 @@ pages:
     - cp -r pyformex/doc/html/ public/
   artifacts:
     paths:
-    - public
+      - public
   only:
-  - master
+    refs:
+      - master
+      - schedules
+    variables:
+      - $CI_COMMIT_MESSAGE =~ /new docs/i

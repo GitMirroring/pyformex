@@ -1071,7 +1071,7 @@ def array2str(a):
     """
     import re
     from numpy.core import arrayprint
-    return re.sub(r", dtype=[^u]\w*", "", arrayprint.array_repr(a))
+    return re.sub(r", dtype=[^u]\w*", "", np.array_repr(a))
 
 
 def printar(s, a):
