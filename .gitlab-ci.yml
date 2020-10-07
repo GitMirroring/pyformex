@@ -14,8 +14,7 @@ test:
     - python3 --version
     - pyformex/pyformex --whereami
     - pyformex/pyformex --detect
-    - sh check_doctest
-    - pyformex/pyformex --pytest
+    - sh run_tests doctest pytest
 
 test_ubuntu:
   stage: test

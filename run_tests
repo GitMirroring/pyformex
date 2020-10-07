@@ -2,6 +2,12 @@
 
 # This script is intended for executing tests in the gitlab pipeline
 
+version() {
+    python3 --version
+    pyformex/pyformex --whereami
+    pyformex/pyformex --detect
+}
+
 # run doctests
 doctest() {
     pyformex/pyformex --doctest | tee doctest.out
