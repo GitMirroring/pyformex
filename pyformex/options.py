@@ -80,7 +80,7 @@ def createParser():
         action='store',
         type=int,
         default=2,
-        help="Set the verbosity level (0..5)",
+        help="Set the verbosity level (0..5). Default is 2.",
     )
     MO(
         "--gui",
@@ -187,6 +187,15 @@ def createParser():
         default=False,
         help="Show all available debug items. "
         "Each of these can be used with the -debug option.",
+    )
+    MO(
+        "--showdeprec",
+        action="store_true",
+        default=False,
+        help="Show Python deprecations. "
+        "A warning will be issued for Python constructs that are deprecated "
+        "(or soon will be). "
+        "Beware: this may generate tons of warnings!",
     )
     MO(
         "--mesa",
