@@ -9,23 +9,23 @@ stages:
 test:
   stage: test
   script:
-    - uname -a
     - sh apt_install_deps
-    - python3 --version
-    - pyformex/pyformex --whereami
-    - pyformex/pyformex --detect
-    - sh run_tests doctest pytest
+    - sh version run_tests doctest pytest
+
+test_ubuntu:
+  stage: test
+  image: ubuntu:20.04
+  script:
+    - sh apt_install_deps
+    - sh version run_tests doctest pytest
+  when: manual
 
 test_ubuntu:
   stage: test
   image: ubuntu:18.04
   script:
-    - uname -a
     - sh apt_install_deps ubuntu:18.04
-    - python3 --version
-    - pyformex/pyformex --whereami
-    - pyformex/pyformex --detect
-    - sh run_tests doctest pytest
+    - sh version run_tests doctest pytest
   when: manual
 
 build:
