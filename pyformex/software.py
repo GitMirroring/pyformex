@@ -317,7 +317,7 @@ class Module(Software):
     >>> Module.print_all()
       numpy (** Not Found **)
       pil (** Not Found **)
-    >>> SaneVersion(Module.has('numpy')) >= SaneVersion('1.14')
+    >>> SaneVersion(Module.has('numpy')) >= SaneVersion('1.10')
     True
     >>> Module.print_all()
       numpy (1...)

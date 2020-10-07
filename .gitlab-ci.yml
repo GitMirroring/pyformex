@@ -15,10 +15,6 @@ test:
 test_ubuntu:
   extends: test
   image: ubuntu:20.04
-  script:
-    - sh apt_install_deps
-    - dpkg-query -L python3-pil
-    - sh run_tests version doctest pytest
   when: manual
 
 test_ubuntu_18:
