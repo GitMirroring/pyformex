@@ -224,7 +224,7 @@ if installtype in 'SG':
     def checkLibraries():
         # find extension used by compiled library (.so)
         import sysconfig
-        ext = sysconfig.get_config_var('SO')
+        ext = sysconfig.get_config_var('EXT_SUFFIX')
         if ext is None:
             ext = '.so'
         msg = ''

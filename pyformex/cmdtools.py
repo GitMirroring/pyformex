@@ -266,7 +266,6 @@ def run_pytest(modules):
         print("Can not import pytest")
         pass
 
-    #if pf.options.showdeprec:
     warnings.filterwarnings("always", category=DeprecationWarning)
     warnings.filterwarnings("always", category=PendingDeprecationWarning)
 
@@ -374,11 +373,10 @@ def doctest_module(module):
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
 
-        # This is a copy of what we have in activateWarningFilters
-        # but that option is no called when we do doctest
-        if pf.options.showdeprec:
-            warnings.filterwarnings("default", category=DeprecationWarning)
-            warnings.filterwarnings("default", category=PendingDeprecationWarning)
+        # Always activate when running doctests
+        warnings.filterwarnings("default", category=DeprecationWarning)
+        warnings.filterwarnings("default", category=PendingDeprecationWarning)
+
         pf.debug(f"Running doctests on {mod}", pf.DEBUG.DOCTEST)
         return doctest.testmod(
             mod, optionflags=doctest.NORMALIZE_WHITESPACE | doctest.ELLIPSIS)
@@ -579,10 +577,6 @@ pyFormex Warning
 
     if pf.cfg['warnings/nice']:
         warnings.formatwarning = _format_warning
-
-    if pf.options.showdeprec:
-        warnings.filterwarnings("default", category=DeprecationWarning)
-        warnings.filterwarnings("default", category=PendingDeprecationWarning)
 
 
 # End

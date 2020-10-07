@@ -189,15 +189,6 @@ def createParser():
         "Each of these can be used with the -debug option.",
     )
     MO(
-        "--showdeprec",
-        action="store_true",
-        default=False,
-        help="Show Python deprecations. "
-        "A warning will be issued for Python constructs that are deprecated "
-        "(or soon will be). "
-        "Beware: this may generate tons of warnings!",
-    )
-    MO(
         "--mesa",
         action="store_true",
         dest="mesa",
