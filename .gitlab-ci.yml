@@ -10,22 +10,19 @@ test:
   stage: test
   script:
     - sh apt_install_deps
-    - sh version run_tests doctest pytest
+    - sh run_tests version doctest pytest
 
 test_ubuntu:
-  stage: test
+  extends: test
   image: ubuntu:20.04
-  script:
-    - sh apt_install_deps
-    - sh version run_tests doctest pytest
   when: manual
 
-test_ubuntu:
+test_ubuntu_18:
   stage: test
   image: ubuntu:18.04
   script:
     - sh apt_install_deps ubuntu:18.04
-    - sh version run_tests doctest pytest
+    - sh run_tests version doctest pytest
   when: manual
 
 build:
