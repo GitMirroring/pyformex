@@ -474,7 +474,7 @@ class TriSurface(Mesh):
         >>> from pyformex.simple import sphere
         >>> S = sphere(8)
         >>> I = S.volumeInertia()
-        >>> print(I.mass)  # doctest: +ELLIPSIS
+        >>> print(I.mass)
         4.1526...
         >>> print(I.ctr)
         [ 0.  0.  0.]

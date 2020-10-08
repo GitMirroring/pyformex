@@ -27,6 +27,10 @@
 These unit tests are based on the pytest framework.
 
 """
+import pytest
+# turns all warnings into errors for this module
+pytestmark = pytest.mark.filterwarnings("error")
+
 from . import *
 from pyformex.arraytools import *
 

@@ -126,7 +126,7 @@ if sys.hexversion & 0xFFFF0000 > target_version:
 #### Detect install type ########
 
 # Install type.
-# This can have the followig values:
+# This can have the following values:
 #     'S' : obsolete (used to refer to Subversion sources)
 #     'G' : unreleased version running from GIT sources: no installation
 #           required. This is set if directory containing the
@@ -224,7 +224,7 @@ if installtype in 'SG':
     def checkLibraries():
         # find extension used by compiled library (.so)
         import sysconfig
-        ext = sysconfig.get_config_var('SO')
+        ext = sysconfig.get_config_var('EXT_SUFFIX')
         if ext is None:
             ext = '.so'
         msg = ''
@@ -302,6 +302,7 @@ console = None  # alternate Python console
 
 class options:
     debuglevel = 0  # Make sure we can use
+    verbose = 1   # Make sure we can use
     uselib = False  # initial default to keep sphinx happy
     pathlib = False  # initial default to keep sphinx happy
 

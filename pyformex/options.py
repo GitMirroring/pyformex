@@ -80,7 +80,7 @@ def createParser():
         action='store',
         type=int,
         default=2,
-        help="Set the verbosity level (0..5)",
+        help="Set the verbosity level (0..5). Default is 2.",
     )
     MO(
         "--gui",

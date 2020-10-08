@@ -25,42 +25,42 @@
 #
 # pyFormex startup script
 #
-# This scripts allows (and strips) the options:   [ -D ]   [ -2 | -3 ]
-# -D: switch on debugging info for this script
-# -2 | -3: force Python2 or Python3 command interpreter
-# All remaining command line argument are passed to pyFormex.
+
+usage() {
+    cat<<EOF
+
+Usage: $(basename $0) [-D] [PYFORMEX OPTIONS]
+
+Options:
+
+D: switch on debugging info for this script
+
+EOF
+}
+
+################################
+# Process command line arguments
 #
 
-if [ "$1" = "-D" ]; then
-    ECHO="echo"
+OPTIND=1
+ECHO=":"    # do nothing command
+OPTIONS=    # no extra options
+PYVER=3     # Python version
+
+while true; do
+    case $1 in
+	-D ) ECHO="echo" ;;
+	-W ) OPTIONS="-Wd" ;;
+	* ) break ;;
+    esac
     shift
-else
-    ECHO=":"  # do nothing
-fi
+done
 
 script=$(readlink -f $0)
 scriptdir=$(dirname $script)
 $ECHO "pyFormex start script: $script"
+$ECHO "Arguments: $@"
 
-if [ "$1" = "-2" ]; then
-    PYVER=2
-    shift
-elif [ "$1" = "-3" ]; then
-    PYVER=3
-    shift
-else
-    PYVER=${PYFORMEX_PYTHON}
-fi
-
-if [ "$PYVER" = "2" ]; then
-    # it was requested, either with -2 or setting PYFORMEX_PYTHON
-    echo "This version of pyFormex requires Python3."
-    echo "It is not possible to run it with Python2."
-    echo "See the file 'p3.rst' for info on migrating"
-    echo "to the Python3 version."
-    exit
-fi
-PYVER=3
 
 PYTHON="python$PYVER"
 PYVER=$($PYTHON -V | sed 's/.* //')
@@ -71,7 +71,7 @@ $ECHO "Python version: $PYVER"
 REQVER='3.6.0'
 # Find the lowest of two version strings in dotted format
 LOWEST=$(printf "$PYVER\n$REQVER\n" | sort -V | head -n 1)
-$ECHO $LOWEST
+$ECHO "Minimal Python version: $LOWEST"
 if [ "$LOWEST" = "$PYVER" ]; then
     # Python3 version too old
     echo "Alas, your version of Python is $PYVER."
@@ -81,17 +81,16 @@ if [ "$LOWEST" = "$PYVER" ]; then
 fi
 
 
-
 if [ -f "$scriptdir/startup.py" ]; then
     # If we are executing the pyformex script from a pyFormex source tree,
     # make sure we always use the pyformex from that tree.
     #MYPYTHONPATH="$(dirname $scriptdir)"
     #[ -n "$PYTHONPATH" ] && MYPYTHONPATH="$MYPYTHONPATH:$PYTHONPATH"
     #$ECHO "MYPYTHONPATH=$MYPYTHONPATH"
-    set exec $PYTHON $scriptdir/startup.py "$script" "$@"
+    set exec $PYTHON $OPTIONS $scriptdir/startup.py "$script" "$@"
 else
     # We are executing the script from an installed bin directory
-    set exec $PYTHON -s -m pyformex.startup "$script" "$@"
+    set exec $PYTHON $OPTIONS -s -m pyformex.startup "$script" "$@"
 fi
 if [ "$ECHO" = "echo" ]; then
     printf 'Executing command:\n'
