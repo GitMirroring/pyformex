@@ -1164,13 +1164,15 @@ def vtkCut(self, implicitdata, method=None):
     elif method=='box':
         box = implicitdata
         return _vtkCutter(self, _vtkBox(box))
-    elif method=='boxplanes':
-        box = implicitdata
-        return _vtkCutter(self, _vtkBoxPlanes(box))
-    elif method=='boxplanes':
-        utils.warn('warn_vtkboxplanes_removed')
-        raise ValueError('method boxplanes has been removed, use surface')
-        # TODO this has to be removed
+    # BV: uncommented both as there are two implementations of 'boxplanes
+    # TODO: somebody should fix this
+    # elif method=='boxplanes':
+    #     box = implicitdata
+    #     return _vtkCutter(self, _vtkBoxPlanes(box))
+    # elif method=='boxplanes':
+    #     utils.warn('warn_vtkboxplanes_removed')
+    #     raise ValueError('method boxplanes has been removed, use surface')
+    #     # TODO this has to be removed
     elif method=='surface':
         s = implicitdata
         return _vtkCutter(self, _vtkSurfacePlanes(s))

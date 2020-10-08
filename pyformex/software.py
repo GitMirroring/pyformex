@@ -317,10 +317,10 @@ class Module(Software):
     >>> Module.print_all()
       numpy (** Not Found **)
       pil (** Not Found **)
-    >>> Module.has('numpy')
-    '1.16.2'
+    >>> SaneVersion(Module.has('numpy')) >= SaneVersion('1.10')
+    True
     >>> Module.print_all()
-      numpy (1.16.2)
+      numpy (1...)
       pil (** Not Found **)
     >>> Module.has('foo')
     Traceback (most recent call last):

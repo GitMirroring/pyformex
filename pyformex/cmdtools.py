@@ -265,9 +265,13 @@ def run_pytest(modules):
     except Exception:
         print("Can not import pytest")
         pass
+
+    warnings.filterwarnings("always", category=DeprecationWarning)
+    warnings.filterwarnings("always", category=PendingDeprecationWarning)
+
     testpath = pf.cfg['testdir']
     print(f"TESTPATH={testpath}")
-    args = ['--maxfail', '10']
+    args = ['--maxfail=10', '-W', 'always::DeprecationWarning']
     if not modules:
         pytest.main(args + [testpath])
     else:
@@ -368,6 +372,11 @@ def doctest_module(module):
     pf.options.verbose = 0
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
+
+        # Always activate when running doctests
+        warnings.filterwarnings("default", category=DeprecationWarning)
+        warnings.filterwarnings("default", category=PendingDeprecationWarning)
+
         pf.debug(f"Running doctests on {mod}", pf.DEBUG.DOCTEST)
         return doctest.testmod(
             mod, optionflags=doctest.NORMALIZE_WHITESPACE | doctest.ELLIPSIS)
@@ -565,7 +574,6 @@ pyFormex Warning
         if line:
             message += "%s\n" % line
         return message
-
 
     if pf.cfg['warnings/nice']:
         warnings.formatwarning = _format_warning
