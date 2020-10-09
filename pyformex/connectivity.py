@@ -1197,7 +1197,7 @@ class Connectivity(np.ndarray):
             of such tuples all having the same length.
             Each row of `selector` holds a list of the local node numbers that
             should be retained in the new Connectivity table.
-        permutations: str
+        permutations: str or None
             Defines which permutations of the row data are allowed while still
             considering the rows equal. Equal rows in the intermediate level
             are collapsed into single items. Possible values are:
@@ -1222,12 +1222,12 @@ class Connectivity(np.ndarray):
 
         The resulting node numbering of the created intermediate entities
         (the `lo` return value) respects the numbering order of the original
-        elements and the applied the selector, but in case of collapsing
+        elements and the applied selector, but in case of collapsing
         duplicate rows, it is undefined which of the collapsed sequences is
         returned.
         Because the precise order of the data in the collapsed rows is lost,
         it is in general not possible to restore the exact original table
-        from the two result tables.
+        from the two resulting tables.
         See however :meth:`mesh.Mesh.getBorder` for an application where an
         inverse operation is possible, because the border only contains
         unique rows.

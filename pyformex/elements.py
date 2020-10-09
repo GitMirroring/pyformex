@@ -930,7 +930,8 @@ class Elems(Connectivity):
             selector = self.levelSelector(selector)
         else:
             selector = Connectivity(selector)
-        hi, lo = Connectivity.insertLevel(self, selector)
+        hi, lo = Connectivity.insertLevel(self, selector,
+                                          permutations=permutations)
         lo.eltype = selector.eltype
         return hi, lo
 
