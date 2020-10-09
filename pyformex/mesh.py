@@ -288,20 +288,20 @@ class Mesh(Geometry):
                 elems = el.getElement()
 
         if elems is None:
-            # A single object was specified instead of (coords,elems) pair
-            try:
-                # initialize from a single object
-                if isinstance(coords, Coords):
-                    M = Mesh(coords, np.arange(coords.ncoords()))
-                elif isinstance(coords, Mesh):
-                    M = coords
-                else:
-                    M = coords.toMesh()
-                coords, elems = M.coords, M.elems
-            except Exception:
+            # initialize from a single object
+            if isinstance(coords, Coords):
+                # Create a Mesh of points
+                M = Mesh(coords, np.arange(coords.ncoords()))
+            elif isinstance(coords, Mesh):
+                # Create a Mesh
+                M = coords
+            elif hasattr(coords, 'toMesh'):
+                M = coords.toMesh()
+            else:
                 raise ValueError(
                     "No `elems` specified and the first argument can not "
                     "be converted to a Mesh.")
+            coords, elems = M.coords, M.elems
 
         if not isinstance(coords, Coords):
             coords = Coords(coords)
