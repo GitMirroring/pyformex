@@ -3233,7 +3233,7 @@ def isroll(a, b):
     return -1
 
 
-def findEqualRows(a, permutations='none'):
+def findEqualRows(a, permutations='', return_perm=False):
     """Find equal rows in a 2-dim array.
 
     Parameters
@@ -3244,12 +3244,15 @@ def findEqualRows(a, permutations='none'):
         Defines which permutations of the row data are allowed while still
         considering the rows equal. Possible values are:
 
-        - 'none': no permutations are allowed: rows must match the same data
-          at the same positions. This is the default;
         - 'roll': rolling is allowed. Rows that can be transformed into
           each other by rolling are considered equal;
         - 'all': any permutation of the same data will be considered an
           equal row.
+
+        Any other value will not allow permutations: rows must match
+        exactly, with the same data at the same positions. This is the default.
+    return_perm: also returns an index identifying the permutation that
+        was performed for each row.
 
     Returns
     -------
@@ -3260,6 +3263,13 @@ def findEqualRows(a, permutations='none'):
         An array flagging the rows in the order of ``index`` with True if
         it is the first row of a group of equal rows, or with False if the
         row is equal to the previous.
+    perm: None, 1-dim or 2-dim int array
+        The permutations that were done on the rows to obtain equal rows.
+        For permutations='all', this is a 2-dim array with for every row
+        the original positions of the elements of the sorted rows. For
+        permutations='roll' it is the number of positions the array was
+        rolled to be identical to the sorted row. If no permutations are
+        allowed, a None is returned.
 
     Notes
     -----
@@ -3289,16 +3299,24 @@ def findEqualRows(a, permutations='none'):
     a = checkArray(a, ndim=2)
     if permutations == 'all':
         # Sort the rows
-        a = a.copy()
-        a.sort(axis=1)
+        perm = np.argsort(a, axis=1)
+        a = np.take_along_axis(a, perm, 1)
     elif permutations == 'roll':
         # Roll the rows until smallest is in front
-        a = np.stack([np.roll(ai, -minroll(ai)) for ai in a])
+        perm = np.array([minroll(ai) for ai in a])
+        a = a.copy()
+        for i in range(a.shape[0]):
+            a[i] = np.roll(a[i], -perm[i])
+    else:
+        perm = None
     ind = sortByColumns(a)  # groups the equal rows together
     a = a.take(ind, axis=0)
     ok = (a != np.roll(a, 1, axis=0)).any(axis=1)
     ok[0] = True
-    return ind, ok
+    if return_perm:
+        return ind, ok, perm
+    else:
+        return ind, ok
 
 
 def equalRows(a, permutations='none'):
