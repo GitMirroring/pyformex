@@ -1113,21 +1113,24 @@ Quality: {qual.min()} .. {qual.max()}
         return TriSurface(coordsNew, self.elems, prop=self.prop)
 
 
+    @utils.warning('warn_dualMesh')
     def dualMesh(self, method='median'):
         """Return the dual mesh of a compacted triangulated surface.
 
-        It creates a new triangular mesh where all triangles with prop `p`
+        Creates a new triangular mesh where all triangles with prop `p`
         represent the dual mesh region around the original surface node `p`.
-        For more info, see http://users.led-inc.eu/~phk/mesh-dualmesh.html.
 
-        - `method`: 'median' or 'voronoi'.
+        Parameters
+        ----------
+        method: 'median' | 'voronoi'
 
-        Returns:
+        Returns
+        -------
+        Mesh
+            The dual Mesh. The elements have property numbers equal to
+            the node number around which they are based.
 
-        - `method` = 'median': the Median dual mesh and the area of the region
-          around each node. The sum of the node-based areas is equal to the
-          original surface area.
-        - `method` = 'voronoi': the Voronoi polyeders and a None.
+        .. Note: This needs more explanation.
         """
         if self.ncoords()!=self.compact().ncoords():
             raise ValueError("Expected a compacted surface")
@@ -1141,11 +1144,7 @@ Quality: {qual.min()} .. {qual.max()}
         for i, conn in enumerate(nconn):
             p[conn[conn>-1]]=i
         Q = Q.setProp(p)
-        if method == 'voronoi':
-            return Q, None
-        nodalAreas = np.asarray([Q.selectProp(i).area()
-                                 for i in range(len(Q.propSet()))])
-        return Q, nodalAreas
+        return Q
 
 
     ##################  Partitioning a surface  #############################
