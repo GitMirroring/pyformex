@@ -3072,6 +3072,42 @@ def collectOnLength(items, return_index=False):
         return col
 
 
+def binsum(val, vbin, nbins=None):
+    """Sum values in separate bins
+
+    Parameters
+    ----------
+    val: 1-dim array_like (nval)
+        The values to sum over the bins
+    vbin: 1-dim int array_like (nval)
+        The bin number to which each of the values has to be added.
+        Bin numbers should not be negative.
+    nbins: int, optional
+        The number of bins. If not specified, it is set to vbin.max()+1.
+
+    Returns
+    -------
+    array (nbins)
+        The sums of the values dropped in the respective bins. The data
+        type is the same as the input values.
+
+    Examples
+    --------
+    >>> val = [1,2,3,4,5,6,7,8,9]
+    >>> binsum(val, [0,1,2,3,4,3,2,1,0])
+    array([10, 10, 10, 10,  5])
+    >>> binsum(val, [0,1,0,3,4,3,0,1,0], nbins=6)
+    array([20, 10,  0, 10,  5,  0])
+    >>> binsum(np.arange(6)/3.,[0,0,0,1,1,1])
+    array([ 1.,  4.])
+    """
+    val = checkArray(val, ndim=1)
+    vbin = checkArray(vbin, ndim=1, size=val.size)
+    if nbins is None:
+        nbins = vbin.max()+1
+    return np.array([val[vbin == i].sum() for i in range(nbins)])
+
+
 def complement(index, n=-1):
     """Return the complement of an index in a range(0,n).
 

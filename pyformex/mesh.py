@@ -3427,8 +3427,7 @@ class Mesh(Geometry):
 
         V = levelVolumes(M.coords[M.elems])
         if V is not None and M != self:
-            V = np.array([V[np.where(M.prop==i)[0]].sum()
-                          for i in range(self.nelems())])
+            V = at.binsum(V, M.prop, self.nelems())
         return V
 
 
@@ -3535,7 +3534,7 @@ class Mesh(Geometry):
 
         Elements with negative volume may result from incorrect
         local node numbering. This method will reverse all elements
-        in a Mesh of dimensionality 3, provide the volumes of these
+        in a Mesh of dimensionality 3, provided the volumes of these
         elements can be computed.
         """
         return self.reverse(self.volumes() < 0.)
