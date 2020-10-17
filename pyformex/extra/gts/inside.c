@@ -40,13 +40,102 @@
 #endif /* HAVE_UNISTD_H */
 #include "gts.h"
 
+#include <math.h>
+
+static gboolean ray_intersects_triangle (GtsPoint * D, GtsPoint * E,
+					 GtsTriangle * t)
+{
+  GtsPoint * A, * B, * C;
+  gint ABCE, ABCD, ADCE, ABDE, BCDE;
+
+  gts_triangle_vertices (t, (GtsVertex **) &A,
+			 (GtsVertex **) &B,
+			 (GtsVertex **) &C);
+
+  ABCE = gts_point_orientation_3d_sos (A, B, C, E);
+  ABCD = gts_point_orientation_3d_sos (A, B, C, D);
+  if (ABCE < 0 || ABCD > 0) {
+    GtsPoint * tmpp;
+    gint tmp;
+
+    tmpp = E; E = D; D = tmpp;
+    tmp = ABCE; ABCE = ABCD; ABCD = tmp;
+  }
+  if (ABCE < 0 || ABCD > 0)
+    return FALSE;
+  ADCE = gts_point_orientation_3d_sos (A, D, C, E);
+  if (ADCE < 0)
+    return FALSE;
+  ABDE = gts_point_orientation_3d_sos (A, B, D, E);
+  if (ABDE < 0)
+    return FALSE;
+  BCDE = gts_point_orientation_3d_sos (B, C, D, E);
+  if (BCDE < 0)
+    return FALSE;
+  return TRUE;
+}
+
+/*
+ * gts_point_is_inside_surface:
+ * @p: a #GtsPoint.
+ * @tree: a bounding box tree of the faces of a closed, orientable
+ * surface (see gts_bb_tree_surface()).
+ * @is_open: %TRUE if the surface defined by @tree is "open" i.e. its volume
+ * is negative, %FALSE otherwise.
+ *
+ * Returns: %TRUE if @p is inside the surface defined by @tree, %FALSE
+ * otherwise.
+ */
+gboolean gts_point_is_inside_surface (GtsPoint * p,
+				      GNode * tree,
+				      gboolean is_open)
+{
+  GSList * list, * i;
+  guint nc = 0;
+  GtsPoint * p1;
+  GtsBBox * bb;
+
+  g_return_val_if_fail (p != NULL, FALSE);
+  g_return_val_if_fail (tree != NULL, FALSE);
+
+  bb = tree->data;
+  /* BV added 0.1 in the following statement. Iin cases where bb->x2 equals 0.0,
+   * the added relative tolerance fabs (bb->x2)/10 wasn't adding anything.
+   * p is the point being tested. rays always shoot in positive x-direction.
+   * p1 is the 'endpoint' of the ray. It should be outside of the bb, as
+   * the ray goes in principle to infinity.
+   */
+  p1 = gts_point_new (gts_point_class (), bb->x2 + fabs (bb->x2)/10. + 0.1, p->y, p->z);
+#ifdef DEBUG
+  fprintf(stderr,"NEW POINT %f %f %f\n", p1->x, p1->y, p1->z);
+#endif
+  i = list = gts_bb_tree_stabbed (tree, p);
+  while (i) {
+    GtsTriangle * t = GTS_TRIANGLE (GTS_BBOX (i->data)->bounded);
+#ifdef DEBUG
+    fprintf(stderr,"Shooting...\n");
+#endif
+    if (ray_intersects_triangle (p, p1, t)){
+#ifdef DEBUG
+        fprintf(stderr,"...hit!\n");
+#endif
+      nc++;
+    }
+    i = i->next;
+  }
+  g_slist_free (list);
+  gts_object_destroy (GTS_OBJECT (p1));
+
+  return is_open ? (nc % 2 == 0) : (nc % 2 != 0);
+}
+
 /* inside - check if points are inside a surface */
 int main (int argc, char * argv[])
 {
   GtsSurface * s1;
   GNode * tree1;
   GtsPoint P;
-  FILE * fptr;
+  FILE * fptr, * bbptr;
   GtsFile * fp;
   int c = 0, cnt = 0;
   double x,y,z;
@@ -147,13 +236,34 @@ int main (int argc, char * argv[])
   /* build bounding box tree for the surface */
   tree1 = gts_bb_tree_surface (s1);
   is_open1 = gts_surface_volume (s1) < 0. ? TRUE : FALSE;
+#ifdef DEBUG
+  fprintf(stderr,"is_open1: %d\n",is_open1);
+#endif
+
+  /* write the bboxtree */
+  if ((bbptr = fopen ("bbtree.oogl", "w")) == NULL) {
+    fprintf (stderr, "gtsinside: can not open bbtree file \n");
+    return 1;
+  }
+  gts_bb_tree_draw(tree1, 3, bbptr);
+  fclose(bbptr);
 
   /* scan file 2 for points and determine if they are inside surface */
   while ( fscanf(fptr, "%lg %lg %lg", &x, &y, &z) == 3 ) {
     P.x = x; P.y = y; P.z = z;
     is_inside = gts_point_is_inside_surface(&P,tree1,is_open1);
-    if (is_inside) printf("%d\n",cnt);
-    //printf("Point %d: %lf, %lf, %lf: %d\n",cnt,P.x,P.y,P.z,is_inside);
+#ifdef DEBUG
+    fprintf(stderr,"Point %d is_inside: %d\n",cnt, is_inside);
+#endif
+    if (is_inside) {
+	printf("%d\n",cnt);
+#ifdef DEBUG
+	fprintf(stderr,"YES inside!\n");
+#endif
+    }
+#ifdef DEBUG
+    fprintf(stderr,"Point %d: %lf, %lf, %lf: %d\n",cnt,P.x,P.y,P.z,is_inside);
+#endif
     cnt++;
   }
   if ( !feof(fptr) ) {

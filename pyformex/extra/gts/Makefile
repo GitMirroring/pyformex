@@ -67,10 +67,18 @@ PRG= $(addprefix gts, $(SRC:.c=))
 MAN= $(addsuffix .1, $(PRG))
 
 # This will detect the flags needed for compilation
-FLAGS= `pkg-config --cflags --libs glib-2.0 gts`
+FLAGS:= `pkg-config --cflags --libs glib-2.0 gts`
 
 # If pkg-config does not work on your system, you can try these flags
 #FLAGS = -pthread -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include  -pthread -Wl,--export-dynamic -lgts -lm -lgthread-2.0 -lgmodule-2.0 -lrt -lglib-2.0
+
+# Allow debug build
+DEBUG ?= 0
+ifeq ($(DEBUG), 1)
+    FLAGS:= ${FLAGS} -gdwarf -g3 -DDEBUG
+else
+    FLAGS:= ${FLAGS} -DNDEBUG
+endif
 
 .PHONY: all build install clean
 

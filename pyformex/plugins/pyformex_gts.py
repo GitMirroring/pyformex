@@ -191,7 +191,7 @@ def gtsset(self, surf, op, filt='', ext='', curve=False, check=False, verbose=Fa
 
 
 # TODO: change pts to a Coords
-def gtsinside(self, pts, dir=0):
+def gtsinside(self, pts, dir=0, tmpdir=None):
     """_Test whether points are inside the surface.
 
     pts is a plex-1 Formex.
@@ -202,10 +202,11 @@ def gtsinside(self, pts, dir=0):
     """
     S = self.rollAxes(dir)
     P = pts.rollAxes(dir)
-    with utils.TempDir() as tmpdir:
-        tmp = tmpdir / 'surface.gts'
-        tmp1 = tmpdir / 'points.dta'
-        tmp2 = tmpdir / 'result.out'
+    with utils.ChDir(tmpdir) as tmpdir:
+        print(f"Using temp dir {tmpdir}")
+        tmp = 'surface.gts'
+        tmp1 = 'points.dta'
+        tmp2 = 'result.out'
         #print("Writing temp file %s" % tmp)
         S.write(tmp, 'gts')
         #print("Writing temp file %s" % tmp1)
@@ -215,17 +216,18 @@ def gtsinside(self, pts, dir=0):
 
         #print("Performing inside testing")
         cmd = "gtsinside %s %s" % (tmp, tmp1)
-        P = utils.command(cmd, stdout=open(tmp2, 'w'))
+        tmp3 = 'result.stderr'
+        P = utils.command(cmd, stdout=open(tmp2, 'w'), stderr=open(tmp3, 'w'))
         if P.returncode:
             #print("An error occurred during the testing.\nSee file %s for more details." % tmp2)
             print(P.stdout)
             return None
         #print("Reading results from %s" % tmp2)
         ind = fromfile(tmp2, sep=' ', dtype=Int)
-        return ind
+    return ind
 
 
-def inside(self, pts, atol='auto', multi=True):
+def inside(self, pts, atol='auto', multi=True, tmpdir=None):
     """Test which of the points pts are inside the surface.
 
     Parameters:
@@ -254,6 +256,7 @@ def inside(self, pts, atol='auto', multi=True):
     # Add point numbers as property, to allow return of original numbers
     pts.setProp(arange(pts.nelems()))
     pts = pts.clip(pts.testBbox(bb, atol=atol))
+    print(f"Clipped points: {pts.prop}")
 
     ins = zeros((3, pts.nelems()), dtype=bool)
     if pf.scriptMode == 'script' or not multi:
@@ -263,14 +266,15 @@ def inside(self, pts, atol='auto', multi=True):
             # !! gtsinside seems to fail sometimes when using clipping
             S = self  # .clip(testBbox(self,bb,dirs=dirs,atol=atol),compact=False)
             # find inside points shooting in direction i
-            ok = gtsinside(S, pts, dir=i)
+            ok = gtsinside(S, pts, dir=i,
+                           tmpdir = None if tmpdir is None else
+                           Path(tmpdir)/f"gtsinside-{i}")
             ins[i, ok] = True
     else:
         tasks = [(gtsinside, (self, pts, i)) for i in range(3)]
         ind = multitask(tasks, 3)
         for i in range(3):
             ins[i, ind[i]] = True
-
     ok = where(ins.sum(axis=0) > 1)[0]
     return pts.prop[ok]
 
