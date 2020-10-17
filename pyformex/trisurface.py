@@ -2351,7 +2351,7 @@ Quality: {qual.min()} .. {qual.max()}
                       check=check, verbose=verbose)
 
 
-    def inside(self, pts, method='gts', tol='auto', multi=False):
+    def inside(self, pts, method='gts', tol='auto', multi=False, tmpdir=None):
         """Test which of the points pts are inside the surface.
 
         Parameters
@@ -2367,6 +2367,14 @@ Quality: {qual.min()} .. {qual.max()}
 
         tol: float
             Tolerance on equality of floating point values.
+        multi: bool
+            If True, uses multiprocessing to speed up the operation.
+            Only available with method 'gts'.
+        tmpdir: :term:`path_like`
+            If specified, it is a directory path where the intermediate
+            results from the gtsinside program are stored. The default
+            is to use temporary directories and destroy the intermediary
+            results.
 
         Returns
         -------
@@ -2379,7 +2387,7 @@ Quality: {qual.min()} .. {qual.max()}
         pts = Coords(pts).points()
         if method == 'gts':
             from pyformex.plugins.pyformex_gts import inside
-            return inside(self, pts, tol, multi=multi)
+            return inside(self, pts, tol, multi=multi, tmpdir=tmpdir)
         elif method == 'vtk':
             from pyformex.plugins.vtk_itf import inside
             return inside(self, pts, tol)
