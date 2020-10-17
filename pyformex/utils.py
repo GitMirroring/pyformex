@@ -1143,6 +1143,73 @@ def TempFile(*args, **kargs):
     return tmpfile
 
 
+class ChDir(object):
+    """A context manager to temporarily change the working directory.
+
+    The context manager changes the current working directory and guarantees
+    to come back to the previous, even if an exception occurs.
+
+    Parameters
+    ----------
+    dirname: :term:`path_like` | None
+        The relative or absolute path name of the directory to change into.
+        If the directory does not exist, it will be created, unless
+        ``create=False`` was specified.
+        If None, a temporary working directory will be created and used,
+        and be deleted with all its contents on leaving the contex.
+    create: bool
+        If True(default), the directory (including missing parents) will be
+        created if it does not exist.
+        If False, and a path was specified for ``dirname``, the directory
+        should exist and be accessible.
+
+    Returns
+    -------
+    context
+        A context manager object that can be used in a with statement.
+        On entry , it changes into the specified or temporary directory,
+        and on exit it change back to the previous working directory.
+
+    Raises
+    ------
+    OSError or subclass
+        If the specified path can no be changed into or can not be created.
+
+    Examples
+    --------
+    >>> olddir = os.getcwd()
+    >>> with ChDir() as newdir:
+    ...    print(os.getcwd()==newdir, newdir!=olddir)
+    True True
+    >>> os.getcwd()==olddir
+    True
+
+    """
+
+    def __init__(self, dirname=None, create=True):
+        self.saved = Path.cwd()
+        if dirname is None:
+            self.tempdir = tempfile.TemporaryDirectory()
+            self.path = Path(self.tempdir.name)
+        else:
+            self.tempdir = None
+            self.path = Path(dirname)
+            if not self.path.exists():
+                self.path.mkdir(parents=True)
+
+    def __enter__(self):
+        os.chdir(self.path)
+        if self.tempdir is not None:
+            self.tempdir.__enter__()
+        return self.path
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        os.chdir(self.saved)
+        if self.tempdir is not None:
+            return self.tempdir.__exit__(exc_type, exc_val, exc_tb)
+        return False
+
+
 ##########################################################################
 ##  ZIP Files
 #####################
