@@ -373,10 +373,10 @@ def askItems(items, timeout=None, **kargs):
     global _dialog_widget, _dialog_result
 
     w = widgets.InputDialog(items, **kargs)
-
     _dialog_widget = w
     _dialog_result = None
-    res = w.getResults(timeout)
+    w.show(timeout, modal=True)
+    res = w.waitResults()
     _dialog_widget = None
     _dialog_result = w.result()
     return res
