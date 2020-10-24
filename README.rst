@@ -53,8 +53,26 @@ http://savannah.nongnu.org/projects/pyformex/.
 Installation
 ============
 
-See the installation manual at http://www.nongnu.org/pyformex/doc-2.0/index.html
-or read its source file in ``sphinx/install.rst``.
+Quick installation from official .tar.gz release:
+
+1. Install dependencies. On recent Debian/Ubuntu you can just run::
+
+     sudo sh apt_install_deps
+
+   On Ubuntu 18.04 and probably other older systems::
+
+     sudo sh apt_install_deps ubuntu:18.04
+
+2. Install pyFormex::
+
+     make build
+     sudo make install
+
+For more information see the installation manual at
+http://www.nongnu.org/pyformex/doc-2.0/index.html
+or if you have the pyFormex source tree, read the file
+``sphinx/install.rst``.
+
 
 Documentation
 =============

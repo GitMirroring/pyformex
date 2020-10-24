@@ -204,6 +204,7 @@ DIST_FILES = [
     'LICENSE',
     'Description',
     'Makefile',
+    'apt_install_deps',
     'ReleaseNotes',
     'manifest.py',
     'setup.py',
