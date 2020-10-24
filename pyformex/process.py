@@ -254,7 +254,7 @@ def run(args, *, capture_output=True, encoding='utf-8', **kargs):
                                  'with capture_output.')
             kargs['stdout'] = subprocess.PIPE
             kargs['stderr'] = subprocess.PIPE
-            del kargs['capture_output']
+        del kargs['capture_output']
     # REMOVE till here
 
     if encoding:
