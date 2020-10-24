@@ -884,10 +884,10 @@ def splitar(a, nblk, axis=0, close=False):
     >>> X = np.array([[0.,1.,2.],[3.,4.,5.]])
     >>> splitar(X,2)
     [array([[ 0.,  1.,  2.]]), array([[ 3.,  4.,  5.]])]
-    >>> splitar(np.matrix(X),2,axis=-1)
-    [matrix([[ 0.,  1.],
-             [ 3.,  4.]]), matrix([[ 2.],
-             [ 5.]])]
+    >>> splitar(X,2,axis=-1)
+    [array([[ 0.,  1.],
+            [ 3.,  4.]]), array([[ 2.],
+            [ 5.]])]
     >>> splitar(X,3)
     [array([[ 0.,  1.,  2.],
            [ 3.,  4.,  5.]])]

@@ -25,50 +25,55 @@
 
 Python OpenGL framework for pyFormex
 
-This OpenGL framework is intended to replace (in due time)
-the current OpenGL framework in pyFormex.
-
-(C) 2013 Benedict Verhegghe and the pyFormex project.
-
 """
 
 import numpy as np
 import pyformex.arraytools as at
 
 
-#TODO: Remove the dependence on np.matrix, which is deprecated
+DTYPE = at.Float
 
 
-class Vector4(np.matrix):
+class Vector4(np.ndarray):
     """One or more homogeneous coordinates
+
+    Examples
+    --------
+    >>> Vector4([1, 2, 3])
+    Vector4([ 1.,  2.,  3.,  1.])
+    >>> Vector4([1, 2, 3, 0])
+    Vector4([ 1.,  2.,  3.,  0.])
+    >>> Vector4([1,2,3]).dtype
+    dtype('float32')
 
     """
     def __new__(clas, data=None):
         """Create a new Vector4 instance"""
-        data = np.asanyarray(data)
-        if data.ndim < 1 or data.ndim > 2:
-            raise ValueError("Expected 1 or 2-dimensinal data")
-        if data.shape[-1] == 4:
+        data = at.checkArray(data, (-1,), 'f', 'i').astype(DTYPE)
+        if data.size == 4:
             pass
-        elif data.shape[-1] == 3:
+        elif data.size == 3:
             data = at.growAxis(data, 1, fill=1)
         else:
-            raise ValueError("Expected length 3 or 4 fro last axis")
+            raise ValueError("Expected length 3 or 4 for last axis")
         ar = data.view(clas)
         return ar
 
 
-class Matrix4(np.matrix):
+class Matrix4(np.ndarray):
     """A 4x4 transformation matrix for homogeneous coordinates.
 
     The matrix is to be used with post-multiplication on
     row vectors (i.e. OpenGL convention).
 
-    - `data`: if specified, should be a (4,4) float array or compatible. Else
-      a 4x4 identity matrix is created.
+    Parameters
+    ----------
+    data: array_like (4,4), optional
+        If specified, should be a (4,4) float array or compatible. Else
+        a 4x4 identity matrix is created.
 
-    Example:
-
+    Examples
+    --------
     >>> I = Matrix4()
     >>> print(I)
     [[ 1.  0.  0.  0.]
@@ -81,22 +86,21 @@ class Matrix4(np.matrix):
 
     >>> a = I.scale([4.,4.,4.]).rotate(45.,[0.,0.,1.])
     >>> b = I.rotate(45.,[0.,0.,1.]).scale([2.,2.,2.])
-    >>> print(a)
-    [[ 0.  4.  0.  0.]
-     [-4.  0.  0.  0.]
-     [ 0.  0.  8.  0.]
-     [ 0.  0.  0.  1.]]
+    >>> a
+    Matrix4([[ 0.,  4.,  0.,  0.],
+             [-4.,  0.,  0.,  0.],
+             [ 0.,  0.,  8.,  0.],
+             [ 0.,  0.,  0.,  1.]])
     >>> (a==b).all()
     True
-
     """
 
     def __new__(clas, data=None):
         """Create a new Matrix instance"""
         if data is None:
-            data = np.eye(4, 4)
+            data = np.eye(4, 4, dtype=DTYPE)
         else:
-            data = at.checkArray(data, (4, 4), 'f')
+            data = at.checkArray(data, (4, 4), 'f').astype(DTYPE)
         ar = data.view(clas)
         ar._gl = None
         return ar
@@ -109,7 +113,17 @@ class Matrix4(np.matrix):
         :meth:`__new__` method) defines new attributes, these atttributes
         need to be reset in this method.
         """
+        if obj is None:
+            return
         self._gl = getattr(obj, '_gl', None)
+
+
+    def __array_wrap__(self, out_arr, context=None):
+        res = super().__array_wrap__(out_arr, context)
+        if type(res) == Matrix4 and (
+                res.dtype != DTYPE or res.shape != (4,4) ):
+            res = res.view(np.ndarray)
+        return res
 
 
     def gl(self):
@@ -156,7 +170,7 @@ class Matrix4(np.matrix):
 
     def identity(self):
         """Reset the matrix to a 4x4 identity matrix."""
-        self = np.matrix(np.eye(4, 4))
+        self = np.eye(4, 4)
         self._gl = None
 
 
@@ -176,7 +190,7 @@ class Matrix4(np.matrix):
                  [ 1.,  2.,  3.,  1.]])
         """
         vector = at.checkArray(vector, (3,), 'f')
-        self.trl += vector*self.rot
+        self.trl += np.dot(vector, self.rot)
         return self
 
 
@@ -219,8 +233,8 @@ class Matrix4(np.matrix):
                 rot = at.checkArray(angle, (3, 3), 'f')
             except Exception:
                 angle = at.checkFloat(angle)
-                rot = np.matrix(at.rotationMatrix(angle, axis))
-        self.rot = rot*self.rot
+                rot = at.rotationMatrix(angle, axis)
+        self.rot = rot @ self.rot
         return self
 
 
@@ -298,7 +312,7 @@ class Matrix4(np.matrix):
         - `x`: a (3,) or (4,) vector.
 
         """
-        return Vector4(x) * self.inverse()
+        return np.dot(Vector4(x), self.inverse())
 
 
     def transinv(self):

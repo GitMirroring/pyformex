@@ -187,6 +187,8 @@ class Connectivity(np.ndarray):
     def __array_finalize__(self, obj):
         # reset the attributes from passed original object
         # all extra attributes added in __new__ should be reset here
+        if obj is None:
+            return
         self.eltype = getattr(obj, 'eltype', None)
         self.inv = getattr(obj, 'inv', None)
         self.eadj = getattr(obj, 'eadj', None)

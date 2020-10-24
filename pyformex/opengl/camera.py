@@ -1036,9 +1036,9 @@ class Camera(object):
         The return value is a Coords. The z-coordinate provides
         depth information.
         """
-        m = self.modelview*self.projection
+        m = np.dot(self.modelview, self.projection)
         if rect is not None:
-            m = m*self.pickMatrix(rect)
+            m = np.dot(m, self.pickMatrix(rect))
         x = Coords4(x)
         x = Coords4(np.dot(x, m))
         if self._perspective:
@@ -1057,9 +1057,9 @@ class Camera(object):
         3D point as computed by the vertex shader.
 
         """
-        m = self.modelview*self.projection
+        m = np.dot(self.modelview, self.projection)
         if rect is not None:
-            m = m*self.pickMatrix(rect)
+            m = np.dot(m, self.pickMatrix(rect))
         x = Coords4(x)
         x = Coords4(np.dot(x, m))
         x = Coords(x[..., :3])
@@ -1068,13 +1068,12 @@ class Camera(object):
 
     def project(self, x):
         """Map the world coordinates (x,y,z) to window coordinates."""
-        #m = self.modelview*self.projection
         # Modelview transform
-        e = Vector4(x)*self.modelview
+        e = np.dot(Vector4(x), self.modelview)
         #print("EYE COORDINATES:",e)
         w = -e[:, 2]
         # Projection
-        x = e*self.projection
+        x = np.dot(e, self.projection)
         #print("CLIP COORDINATES:",x)
         # Perspective division
         if self._perspective:
@@ -1088,13 +1087,13 @@ class Camera(object):
 
     def unproject(self, x):
         """Map the window coordinates x to object coordinates."""
-        m = self.modelview*self.projection
+        m = np.dot(self.modelview, self.projection)
         #print("M*P",m)
         m1 = np.linalg.inv(m)
         #print("M*P -1",m1)
         x = self.fromWindow(x)
         #print("NORMALIZED DEVICE COORDINATES:",x)
-        x = Vector4(x)*m1
+        x = np.dot(Vector4(x), m1)
         return Coords(x[:, :3] / x[:, 3])
 
 

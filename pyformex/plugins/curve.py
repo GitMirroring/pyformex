@@ -1711,8 +1711,7 @@ class BezierSpline(Curve):
                 control = Coords.concatenate([control, coords[last]])
 
         self.degree = degree
-        # TODO: np.matrix is deprecated
-        self.coeffs = np.matrix(bezierPowerMatrix(degree))
+        self.coeffs = bezierPowerMatrix(degree)
         self.coords = control
         self.nparts = nparts
         self.closed = closed
@@ -1767,7 +1766,7 @@ BezierSpline: degree={self.degree}; nparts={self.nparts}, ncoords={self.coords.s
     def sub_points(self, t, j):
         """Return the points at values t in part j."""
         P = self.part(j)
-        C = self.coeffs * P
+        C = np.dot(self.coeffs, P)
         U = [t**d for d in range(0, self.degree+1)]
         U = np.column_stack(U)
         X = np.dot(U, C)
@@ -1777,7 +1776,7 @@ BezierSpline: degree={self.degree}; nparts={self.nparts}, ncoords={self.coords.s
     def sub_directions(self, t, j):
         """Return the unit direction vectors at values t in part j."""
         P = self.part(j)
-        C = self.coeffs * P
+        C = np.dot(self.coeffs, P)
         U = [d*(t**(d-1)) if d >= 1 else np.zeros_like(t)
              for d in range(0, self.degree+1)]
         U = np.column_stack(U)
@@ -1789,7 +1788,7 @@ BezierSpline: degree={self.degree}; nparts={self.nparts}, ncoords={self.coords.s
     def sub_curvature(self, t, j):
         """Return the curvature at values t in part j."""
         P = self.part(j)
-        C = self.coeffs * P
+        C = np.dot(self.coeffs, P)
         U1 = [d*(t**(d-1)) if d >= 1 else np.zeros_like(t)
               for d in range(0, self.degree+1)]
         U1 = np.column_stack(U1)
@@ -1805,7 +1804,7 @@ BezierSpline: degree={self.degree}; nparts={self.nparts}, ncoords={self.coords.s
     def length_intgrnd(self, t, j):
         """Return the arc length integrand at value t in part j."""
         P = self.part(j)
-        C = self.coeffs * P
+        C = np.dot(self.coeffs, P)
         U = [d*(t**(d-1)) if d >= 1 else 0. for d in range(0, self.degree+1)]
         U = np.array(U)
         T = np.dot(U, C)
@@ -2157,16 +2156,15 @@ class CardinalSpline2(Curve):
         s = (1.-self.tension)/2.
         # TODO: improve this documentation link
         # pag.429 of open GL
-        # TODO: np.matrix is deprecated
-        self.coeffs = np.matrix([[-s, 2-s, s-2., s], [2*s, s-3., 3.-2*s, -s],
-                                 [-s, 0., s, 0.], [0., 1., 0., 0.]])
+        self.coeffs = np.array([[-s, 2-s, s-2., s], [2*s, s-3., 3.-2*s, -s],
+                                [-s, 0., s, 0.], [0., 1., 0., 0.]])
 
 
     def sub_points(self, t, j):
         n = self.coords.shape[0]
         i = (j + np.arange(4)) % n
         P = self.coords[i]
-        C = self.coeffs * P
+        C = np.dot(self.coeffs, P)
         U = np.column_stack([t**3., t**2., t, np.ones_like(t)])
         X = np.dot(U, C)
         return X
