@@ -299,11 +299,11 @@ def read_stl_bin(fil):
     head = fil.read(80)
     i = head.find(b'COLOR=')
     if i >= 0 and i <= 70:
-        color = np.fromstring(head[i + 6:i + 10], dtype=np.uint8, count=4)
+        color = np.frombuffer(head[i + 6:i + 10], dtype=np.uint8, count=4)
     else:
         color = None
 
-    ntri = np.fromfile(file=fil, dtype=at.Int, count=1)[0]
+    ntri = np.fromfile(fil, dtype=at.Int, count=1)[0]
     x = np.zeros((ntri, 4, 3), dtype=at.Float)
     # nbytes = 12*4 + 2
     [addTriangle(it) for it in range(ntri)]

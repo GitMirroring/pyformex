@@ -573,7 +573,7 @@ def writeData(fil, data, fmt=None, sep='', end='\n'):
     35
     >>> print(f.read_text())
     1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0
-    >>> with f.open('w') as fil:
+    >>> with f.open('wb') as fil:
     ...     writeData(fil,i,fmt='%.4f',sep=' ')
     >>> f.size()
     63
@@ -581,13 +581,23 @@ def writeData(fil, data, fmt=None, sep='', end='\n'):
     1.0000 0.0000 0.0000
     0.0000 1.0000 0.0000
     0.0000 0.0000 1.0000
-    <BLANKLINE>
+    >>> i = np.arange(24).reshape(2,3,4)
+    >>> with f.open('wb') as fil:
+    ...     writeData(fil,i,fmt='%.4f',sep=' ')
+    >>> print(f.read_text())
+    0.0000 1.0000 2.0000 3.0000
+    4.0000 5.0000 6.0000 7.0000
+    8.0000 9.0000 10.0000 11.0000
+    12.0000 13.0000 14.0000 15.0000
+    16.0000 17.0000 18.0000 19.0000
+    20.0000 21.0000 22.0000 23.0000
     >>> f.remove()
     """
     if fmt is None:
         data.tofile(fil, sep)
     else:
-        np.savetxt(fil, data, fmt=fmt, delimiter=sep, newline=end, header='',
+        val = data.reshape(-1, data.shape[-1])
+        np.savetxt(fil, val, fmt=fmt, delimiter=sep, newline=end, header='',
                    footer='', comments='# ')  # REMOVED encoding=None)
 
 
