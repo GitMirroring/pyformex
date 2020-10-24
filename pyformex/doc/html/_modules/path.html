@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>path &#8212; pyFormex 2.0 documentation</title>
+    <title>path &#8212; pyFormex 2.1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,7 +97,7 @@
   <h1>Source code for path</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 2.0  (Mon Sep 14 12:29:05 CEST 2020)</span>
+<span class="c1">##  This file is part of pyFormex 2.1  (Sat Oct 24 14:52:22 CEST 2020)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
@@ -632,9 +632,9 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; Path(&#39;.&#39;).absolute() # doctest: +ELLIPSIS</span>
-<span class="sd">        Path(&#39;/home/.../pyformex&#39;)</span>
+<span class="sd">        Path(&#39;.../pyformex&#39;)</span>
 <span class="sd">        &gt;&gt;&gt; Path(&#39;something&#39;).absolute() # doctest: +ELLIPSIS</span>
-<span class="sd">        Path(&#39;/home/.../pyformex/something&#39;)</span>
+<span class="sd">        Path(&#39;.../pyformex/something&#39;)</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="n">Path</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="bp">self</span><span class="p">))</span></div>
 
@@ -649,10 +649,9 @@
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; Path(&#39;/var/run&#39;).resolve()</span>
-<span class="sd">        Path(&#39;/run&#39;)</span>
-<span class="sd">        &gt;&gt;&gt; Path(&#39;something/inside&#39;).resolve() # doctest: +ELLIPSIS</span>
-<span class="sd">        Path(&#39;/home/.../pyformex/something/inside&#39;)</span>
+<span class="sd">        &gt;&gt;&gt; p = Path(&#39;something/inside&#39;).resolve()</span>
+<span class="sd">        &gt;&gt;&gt; p == Path(f&quot;{os.getcwd()}/something/inside&quot;)</span>
+<span class="sd">        True</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="n">Path</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">realpath</span><span class="p">(</span><span class="bp">self</span><span class="p">))</span></div>
 
@@ -671,10 +670,13 @@
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; Path(&#39;~&#39;).expanduser() # doctest: +ELLIPSIS</span>
-<span class="sd">        Path(&#39;/home/...&#39;)</span>
-<span class="sd">        &gt;&gt;&gt; Path(&#39;~root&#39;).expanduser()</span>
-<span class="sd">        Path(&#39;/root&#39;)</span>
+<span class="sd">        &gt;&gt;&gt; import getpass</span>
+<span class="sd">        &gt;&gt;&gt; user = getpass.getuser()</span>
+<span class="sd">        &gt;&gt;&gt; p = Path(&#39;~&#39;).expanduser()</span>
+<span class="sd">        &gt;&gt;&gt; p1 = Path(f&quot;~{user}&quot;).expanduser()</span>
+<span class="sd">        &gt;&gt;&gt; p2 = Path(f&quot;{os.environ[&#39;HOME&#39;]}&quot;)</span>
+<span class="sd">        &gt;&gt;&gt; p == p1 == p2</span>
+<span class="sd">        True</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="n">Path</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">expanduser</span><span class="p">(</span><span class="bp">self</span><span class="p">))</span></div>
 
@@ -691,8 +693,9 @@
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; Path(&#39;~/some/file.html&#39;).as_uri() # doctest: +ELLIPSIS</span>
-<span class="sd">        &#39;file:///home/.../some/file.html&#39;</span>
+<span class="sd">        &gt;&gt;&gt; p = Path(&#39;~/some/file.html&#39;).as_uri()</span>
+<span class="sd">        &gt;&gt;&gt; p == f&quot;file://{os.environ[&#39;HOME&#39;]}/some/file.html&quot;</span>
+<span class="sd">        True</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="s1">&#39;file://&#39;</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">expanduser</span><span class="p">()</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span></div>
 
@@ -810,12 +813,8 @@
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; p1 = Path(&#39;/usr/local/bin&#39;)</span>
-<span class="sd">        &gt;&gt;&gt; p2 = p1.relative_to(&#39;/usr/bin&#39;)</span>
-<span class="sd">        &gt;&gt;&gt; p2</span>
+<span class="sd">        &gt;&gt;&gt; Path(&#39;/usr/local/bin&#39;).relative_to(&#39;/usr/bin&#39;)</span>
 <span class="sd">        Path(&#39;../local/bin&#39;)</span>
-<span class="sd">        &gt;&gt;&gt; p2.absolute() # doctest: +ELLIPSIS</span>
-<span class="sd">        Path(&#39;/home/.../local/bin&#39;)</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="n">Path</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">relpath</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="n">other</span><span class="p">))</span></div>
@@ -1402,7 +1401,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -1410,7 +1409,7 @@
     <span class="left">
         &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Sep 20, 2020.
+      Last updated on Oct 24, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

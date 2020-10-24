@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>script &#8212; pyFormex 2.0 documentation</title>
+    <title>script &#8212; pyFormex 2.1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,7 +97,7 @@
   <h1>Source code for script</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 2.0  (Mon Sep 14 12:29:05 CEST 2020)</span>
+<span class="c1">##  This file is part of pyFormex 2.1  (Sat Oct 24 14:52:22 CEST 2020)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
@@ -133,7 +133,8 @@
 
 <span class="kn">import</span> <span class="nn">pyformex</span> <span class="k">as</span> <span class="nn">pf</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">Path</span>
-<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">geomfile</span>
+<span class="kn">from</span> <span class="nn">pyformex.filewrite</span> <span class="k">import</span> <span class="n">writePGF</span> <span class="k">as</span> <span class="n">writeGeomFile</span>
+<span class="kn">from</span> <span class="nn">pyformex.fileread</span> <span class="k">import</span> <span class="n">readPGF</span> <span class="k">as</span> <span class="n">readGeomFile</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
 <span class="kn">from</span> <span class="nn">pyformex.geometry</span> <span class="k">import</span> <span class="n">Geometry</span>
 
@@ -901,67 +902,6 @@
             <span class="n">guimain</span><span class="o">.</span><span class="n">runGUI</span><span class="p">()</span></div>
 
 
-<span class="c1">################### read and write files #################################</span>
-
-<div class="viewcode-block" id="writeGeomFile"><a class="viewcode-back" href="../ref/script.html#script.writeGeomFile">[docs]</a><span class="k">def</span> <span class="nf">writeGeomFile</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">objects</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;w&#39;</span><span class="p">,</span> <span class="n">shortlines</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Save geometric objects to a pyFormex Geometry File.</span>
-
-<span class="sd">    A pyFormex Geometry File can store multiple geometrical objects in a</span>
-<span class="sd">    native format that can be efficiently read back into pyFormex.</span>
-<span class="sd">    The format is portable over different pyFormex versions and</span>
-<span class="sd">    even to other software.</span>
-
-<span class="sd">    - `filename`: the name of the file to be written. If it ends with &#39;.gz&#39;</span>
-<span class="sd">      or &#39;.bz2&#39;, the file will be compressed with gzip or bzip2, respectively.</span>
-<span class="sd">    - `objects`: a list or a dictionary. If it is a dictionary,</span>
-<span class="sd">      the objects will be saved with the key values as there names.</span>
-<span class="sd">      Objects that can not be exported to a Geometry File will be</span>
-<span class="sd">      silently ignored.</span>
-<span class="sd">    - `mode`: can be set to &#39;a&#39; to append to an existing file.</span>
-<span class="sd">    - `sep`: the string used to separate data. If set to an empty</span>
-<span class="sd">      string, the data will be written in binary format and the resulting file</span>
-<span class="sd">      will be smaller but less portable.</span>
-<span class="sd">    - `kargs`: more arguments are passed to :meth:`geomfile.GeometryFile.write`.</span>
-
-<span class="sd">    Returns the number of objects written to the file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;WriteGeomFile filename</span><span class="si">{filename}</span><span class="s2">; sep=&#39;</span><span class="si">{sep}</span><span class="s2">&#39;; &quot;</span>
-             <span class="n">f</span><span class="s2">&quot;shortlines=</span><span class="si">{shortlines}</span><span class="s2">; kargs=</span><span class="si">{kargs}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">PGF</span><span class="p">)</span>
-    <span class="n">filename</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
-    <span class="n">pf</span><span class="o">.</span><span class="n">verbose</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">f</span><span class="s2">&quot;Write PGF file {filename.absolute()}&quot;</span><span class="p">)</span>
-    <span class="n">f</span> <span class="o">=</span> <span class="n">geomfile</span><span class="o">.</span><span class="n">GeometryFile</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">mode</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="n">sep</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
-    <span class="c1"># TODO: shis option could goto into GeometryFile</span>
-    <span class="k">if</span> <span class="n">shortlines</span><span class="p">:</span>
-        <span class="n">f</span><span class="o">.</span><span class="n">fmt</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;i&#39;</span><span class="p">:</span> <span class="s1">&#39;</span><span class="si">%i</span><span class="s1"> &#39;</span><span class="p">,</span> <span class="s1">&#39;f&#39;</span><span class="p">:</span> <span class="s1">&#39;</span><span class="si">%f</span><span class="s1"> &#39;</span><span class="p">}</span>
-    <span class="n">nobj</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">objects</span><span class="p">)</span>
-    <span class="n">f</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
-    <span class="k">return</span> <span class="n">nobj</span></div>
-
-
-<div class="viewcode-block" id="readGeomFile"><a class="viewcode-back" href="../ref/script.html#script.readGeomFile">[docs]</a><span class="k">def</span> <span class="nf">readGeomFile</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">count</span><span class="o">=-</span><span class="mi">1</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Read a pyFormex Geometry File.</span>
-
-<span class="sd">    A pyFormex Geometry File can store multiple geometrical objects in a</span>
-<span class="sd">    native format that can be efficiently read back into pyformex.</span>
-<span class="sd">    The format is portable over different pyFormex versions and</span>
-<span class="sd">    even to other software.</span>
-
-<span class="sd">    - `filename`: the name of an existing pyFormex Geometry File. If the</span>
-<span class="sd">      filename ends on &#39;.gz&#39;, it is considered to be a gzipped file and</span>
-<span class="sd">      will be uncompressed transparently during the reading.</span>
-
-<span class="sd">    Returns a dictionary with the geometric objects read from the file.</span>
-<span class="sd">    If object names were stored in the file, they will be used as the keys.</span>
-<span class="sd">    Else, default names will be provided.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">filename</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
-    <span class="n">pf</span><span class="o">.</span><span class="n">verbose</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">f</span><span class="s2">&quot;Read PGF file {filename.absolute()}&quot;</span><span class="p">)</span>
-    <span class="n">f</span> <span class="o">=</span> <span class="n">geomfile</span><span class="o">.</span><span class="n">GeometryFile</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">)</span>
-    <span class="n">objects</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">count</span><span class="p">)</span>
-    <span class="n">pf</span><span class="o">.</span><span class="n">verbose</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">f</span><span class="s2">&quot;Got {len(objects)} objects&quot;</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">objects</span></div>
-
-
 <span class="k">def</span> <span class="nf">create_interpreter</span><span class="p">():</span>
     <span class="kn">import</span> <span class="nn">code</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">interpreter</span> <span class="o">=</span> <span class="n">code</span><span class="o">.</span><span class="n">InteractiveInterpreter</span><span class="p">(</span><span class="n">Globals</span><span class="p">())</span>
@@ -970,13 +910,6 @@
 <span class="c1"># Always create an interpreter</span>
 <span class="n">create_interpreter</span><span class="p">()</span>
 
-
-<span class="c1">############# deprecated functions ##################</span>
-
-
-<span class="nd">@utils</span><span class="o">.</span><span class="n">deprecated_by</span><span class="p">(</span><span class="s1">&#39;script.message&#39;</span><span class="p">,</span> <span class="s1">&#39;print&#39;</span><span class="p">)</span>
-<span class="k">def</span> <span class="nf">message</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">):</span>
-    <span class="nb">print</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">)</span>
 
 <span class="c1">#### End</span>
 </pre></div>
@@ -996,7 +929,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -1004,7 +937,7 @@
     <span class="left">
         &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Sep 20, 2020.
+      Last updated on Oct 24, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

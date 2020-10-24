@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>2. formex — Formex algebra in Python &#8212; pyFormex 2.0 documentation</title>
+    <title>2. formex — Formex algebra in Python &#8212; pyFormex 2.1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="coords.html" title="1. coords — A structured collection of 3D coordinates."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -598,7 +598,7 @@ instead.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>i</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – The index of the element to return.</td>
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>i</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – The index of the element to return.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>Coords object</em> – A Coords with shape (self.nplex(), 3)</td>
 </tr>
@@ -624,8 +624,8 @@ instead.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>i</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – The index of the element from which to return a point.</li>
-<li><strong>j</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – The index in element i of the point to be returned.</li>
+<li><strong>i</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – The index of the element from which to return a point.</li>
+<li><strong>j</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – The index in element i of the point to be returned.</li>
 </ul>
 </td>
 </tr>
@@ -650,9 +650,9 @@ instead.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>i</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – The index of the element from which to return a point.</li>
-<li><strong>j</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – The index in element i of the point for which to return a coordinate.</li>
-<li><strong>k</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – The index in point (i,j) of the coordinate to be returned.</li>
+<li><strong>i</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – The index of the element from which to return a point.</li>
+<li><strong>j</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – The index in element i of the point for which to return a coordinate.</li>
+<li><strong>k</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – The index in point (i,j) of the coordinate to be returned.</li>
 </ul>
 </td>
 </tr>
@@ -1042,7 +1042,7 @@ one operation.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Number of elements per Formex</td>
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Number of elements per Formex</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>list of Formices</em> – A list of Formices all containing n elements, except for the last,
 which may contain less.</td>
@@ -1136,7 +1136,7 @@ parent element. The eltype of the returned Formex is None.</td>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
 <li><strong>F</strong> (<a class="reference internal" href="#formex.Formex" title="formex.Formex"><em>Formex</em></a>) – Another Formex with the same plexitude as self.</li>
-<li><strong>permutations</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, elements consisting of the</li>
+<li><strong>permutations</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, elements consisting of the</li>
 <li><strong>is also the subtraction of the current Formex with F.</strong> (<em>This</em>) – </li>
 <li><strong>are only removed if they have the same nodes in the same</strong> (<em>Elements</em>) – </li>
 <li><strong>order.</strong> – </li>
@@ -1163,7 +1163,7 @@ parent element. The eltype of the returned Formex is None.</td>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
-<li><strong>permutations</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – <p>Defines which permutations of the element points are allowed
+<li><strong>permutations</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – <p>Defines which permutations of the element points are allowed
 while still considering the elements equal. Possible values are:</p>
 <ul>
 <li>’none’: no permutations are allowed: elements must have
@@ -1174,8 +1174,8 @@ each other by rolling their points are considered equal;</li>
 equal element.</li>
 </ul>
 </li>
-<li><strong>rtol</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em>, </em><em>optional</em>) – Relative tolerance used when considering two points being equal.</li>
-<li><strong>atol</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em>, </em><em>optional</em>) – Absolute tolerance used when considering two points being equal.</li>
+<li><strong>rtol</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a><em>, </em><em>optional</em>) – Relative tolerance used when considering two points being equal.</li>
+<li><strong>atol</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a><em>, </em><em>optional</em>) – Absolute tolerance used when considering two points being equal.</li>
 </ul>
 </td>
 </tr>
@@ -1214,7 +1214,7 @@ or zero and/or the distance to the <cite>max</cite> plane is negative or zero.</
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>nodes</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>, </em><em>list of ints</em><em> or </em><em>string</em>) – <p>Specifies which points of the elements are taken into account
+<li><strong>nodes</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em>, </em><em>list of ints</em><em> or </em><em>string</em>) – <p>Specifies which points of the elements are taken into account
 in the tests. It should be one of the following:</p>
 <ul>
 <li>a single point index (smaller than self.nplex()),</li>
@@ -1228,19 +1228,19 @@ fall completely between these planes.</p>
 <li><strong>dir</strong> (a single int or a float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – The direction in which to measure distances. If an int, it is
 one of the global axes (0,1,2). Else it is a vector with 3
 components. The default direction is the global x-axis.</li>
-<li><strong>min</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em> or </em><em>point-like</em><em>, </em><em>optional</em>) – Position of the minimal clipping plane.
+<li><strong>min</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a><em> or </em><em>point-like</em><em>, </em><em>optional</em>) – Position of the minimal clipping plane.
 If <cite>dir</cite> is an int, this is a single float giving the coordinate
 along the specified global axis. If <cite>dir</cite> is a vector, this must
 be a point and the minimal clipping plane is defined by this point
 and the normal vector <cite>dir</cite>. If not provided, there is no clipping
 at the minimal side.</li>
-<li><strong>max</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em> or </em><em>point-like.</em>) – Position of the maximal clipping plane.
+<li><strong>max</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a><em> or </em><em>point-like.</em>) – Position of the maximal clipping plane.
 If <cite>dir</cite> is an int, this is a single float giving the coordinate
 along the specified global axis. If <cite>dir</cite> is a vector, this must
 be a point and the maximal clipping plane is defined by this point
 and the normal vector <cite>dir</cite>. If not provided, there is no clipping
 at the maximal side.</li>
-<li><strong>atol</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Tolerance value added to the tests to account for accuracy
+<li><strong>atol</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a>) – Tolerance value added to the tests to account for accuracy
 and rounding errors.
 A <cite>min</cite> test will be ok if the point’s distance from the
 <cite>min</cite> clipping plane is <cite>&gt; -atol</cite> and/or the distance from the
@@ -1295,7 +1295,7 @@ the test.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>factor</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Scaling factor for the elements. A value &lt; 1.0 will shrink the
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>factor</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a>) – Scaling factor for the elements. A value &lt; 1.0 will shrink the
 elements, while a facter &gt; 1.0 will enlarge them.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>Formex</em> – A Formex where each element has been scaled with the specified
@@ -1368,9 +1368,9 @@ but by default adds the reflected part to the original.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>dir</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>)</em>) – Global axis direction of the reflection (default 0 or x-axis).</li>
-<li><strong>pos</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Offset of the mirror plane from origin (default 0.0)</li>
-<li><strong>keep_orig</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>, </em><em>optional</em>) – If True (default) the original plus the mirrored geometry is
+<li><strong>dir</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em> (</em><em>0</em><em>,</em><em>1</em><em>,</em><em>2</em><em>)</em>) – Global axis direction of the reflection (default 0 or x-axis).</li>
+<li><strong>pos</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a>) – Offset of the mirror plane from origin (default 0.0)</li>
+<li><strong>keep_orig</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a><em>, </em><em>optional</em>) – If True (default) the original plus the mirrored geometry is
 returned. Setting it to False will only return the mirror, and
 thus behaves just like <a class="reference internal" href="geometry.html#geometry.Geometry.reflect" title="geometry.Geometry.reflect"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reflect()</span></code></a>.</li>
 </ul>
@@ -1451,10 +1451,10 @@ steps.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Number of copies to create</li>
+<li><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Number of copies to create</li>
 <li><strong>dir</strong> (int (0,1,2) or float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – The translation vector. If an int, it specifies a global axis
 and the translation is in the direction of that axis.</li>
-<li><strong>step</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – If <code class="docutils literal notranslate"><span class="pre">dir</span></code> is an int, this is the length of the translation.
+<li><strong>step</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a>) – If <code class="docutils literal notranslate"><span class="pre">dir</span></code> is an int, this is the length of the translation.
 Else, it is a multiplying factor applied to the translation
 vector.</li>
 </ul>
@@ -1503,10 +1503,10 @@ the copies is equal to the original.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Number of copies to create</li>
+<li><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Number of copies to create</li>
 <li><strong>dir</strong> (int (0,1,2) or float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – The translation vector. If an int, it specifies a global axis
 and the translation is in the direction of that axis.</li>
-<li><strong>step</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – If <code class="docutils literal notranslate"><span class="pre">dir</span></code> is an int, this is the length of the translation.
+<li><strong>step</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a>) – If <code class="docutils literal notranslate"><span class="pre">dir</span></code> is an int, this is the length of the translation.
 Else, it is a multiplying factor applied to the translation
 vector.</li>
 </ul>
@@ -1627,14 +1627,14 @@ not be used in new code.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
-<li><strong>n1</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Number of replications in first direction</li>
-<li><strong>n2</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Number of replications in second direction</li>
-<li><strong>t1</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Step length in the first direction</li>
-<li><strong>t2</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Step length in the second direction</li>
-<li><strong>d1</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Global axis of the first direction</li>
-<li><strong>d2</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Global axis of the second direction</li>
-<li><strong>bias</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Extra translation in direction d1 for each step in direction d2</li>
-<li><strong>taper</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Extra number of copies generated in direction d1 for each step
+<li><strong>n1</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Number of replications in first direction</li>
+<li><strong>n2</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Number of replications in second direction</li>
+<li><strong>t1</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a>) – Step length in the first direction</li>
+<li><strong>t2</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a>) – Step length in the second direction</li>
+<li><strong>d1</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Global axis of the first direction</li>
+<li><strong>d2</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Global axis of the second direction</li>
+<li><strong>bias</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a>) – Extra translation in direction d1 for each step in direction d2</li>
+<li><strong>taper</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Extra number of copies generated in direction d1 for each step
 in direction d2</li>
 </ul>
 </td>
@@ -1687,14 +1687,14 @@ not be used in new code.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Number of copies to create</li>
-<li><strong>angle</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Angle between successive copies.</li>
+<li><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Number of copies to create</li>
+<li><strong>angle</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a>) – Angle between successive copies.</li>
 <li><strong>axis</strong> (int or (3,) float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – The rotation axis. If an int
 one of 0,1,2, specifying a global axis, or a vector with 3 components
 specifying an axis through the origin. The returned matrix is 3D.</li>
 <li><strong>around</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – If provided, it species a point on the rotation axis. If not,
 the rotation axis goes through the origin of the global axes.</li>
-<li><strong>angle_spec</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em>, </em><em>DEG</em><em> or </em><em>RAD</em><em>, </em><em>optional</em>) – The default (DEG) interpretes the angle in degrees. Use RAD to
+<li><strong>angle_spec</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a><em>, </em><em>DEG</em><em> or </em><em>RAD</em><em>, </em><em>optional</em>) – The default (DEG) interpretes the angle in degrees. Use RAD to
 specify the angle in radians.</li>
 </ul>
 </td>
@@ -1797,7 +1797,7 @@ F and G.</p>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>G</strong> (<a class="reference internal" href="#formex.Formex" title="formex.Formex"><em>Formex</em></a>) – A Formex with same shape as <cite>self</cite>.</li>
-<li><strong>div</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> or </em><em>list of floats</em>) – <p>The list of parameter values for which to compute the
+<li><strong>div</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em> or </em><em>list of floats</em>) – <p>The list of parameter values for which to compute the
 interpolation. Usually, they are in the range 0.0 (self)
 to 1.0 (X). Values outside the range can be used however
 and result in linear extrapolations.</p>
@@ -1806,7 +1806,7 @@ values is used, obtained by dividing the interval [0..1] into
 <cite>div</cite> equal segments. Then, specifying <code class="docutils literal notranslate"><span class="pre">div=n</span></code> is equivalent
 to specifying <code class="docutils literal notranslate"><span class="pre">div=np.arange(n+1)/float(n))</span></code>.</p>
 </li>
-<li><strong>swap</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>, </em><em>optional</em>) – If swap=True, the returned Formex will have the elements of
+<li><strong>swap</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a><em>, </em><em>optional</em>) – If swap=True, the returned Formex will have the elements of
 the interpolation Formices interleaved. The default is to
 return a simple concatenation.</li>
 </ul>
@@ -1892,7 +1892,7 @@ at the specified parameter values.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>div</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> or </em><em>list of floats</em>) – <p>The list of parameter values at which to subdivide the elements.
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>div</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em> or </em><em>list of floats</em>) – <p>The list of parameter values at which to subdivide the elements.
 Usually, they are in the range 0.0 to 1.0.</p>
 <p>If an int is provided, a list with <code class="docutils literal notranslate"><span class="pre">(div+1)</span></code> parameter
 values is used, obtained by dividing the interval [0..1] into
@@ -1944,7 +1944,7 @@ to specifying <code class="docutils literal notranslate"><span class="pre">div=n
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>p</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – A point in the plane</li>
 <li><strong>n</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – The normal vector on the plane.</li>
-<li><strong>atol</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – A tolerance value: points whose distance from the plane is less
+<li><strong>atol</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a>) – A tolerance value: points whose distance from the plane is less
 than <code class="docutils literal notranslate"><span class="pre">atol</span></code> are considered to be lying in the plane.</li>
 </ul>
 </td>
@@ -1999,7 +1999,7 @@ Formex has plexitude 1 (points). For a plex-3 Formex
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>p</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – A point in the cutting plane.</li>
 <li><strong>n</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (3,)) – The normal vector to the cutting plane.</li>
-<li><strong>side</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a><em>, </em><em>one of ''</em><em>, </em><em>'+'</em><em> or </em><em>'-'</em>) – Specifies which side of the plane should be returned.
+<li><strong>side</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a><em>, </em><em>one of ''</em><em>, </em><em>'+'</em><em> or </em><em>'-'</em>) – Specifies which side of the plane should be returned.
 If an empty string (default), both sides are returned.
 If ‘+’ or ‘-‘, only the part at the positive, resp. negative
 side of the plane (as defined by its normal) is returned.</li>
@@ -2041,7 +2041,7 @@ plane are split up into multiple parts.</p>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><em>float array (self.nelem(),)</em> – An array with the length of each element.</td>
 </tr>
-<tr class="field-even field"><th class="field-name">Raises:</th><td class="field-body"><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.8)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a> – If the Formex is not of plexitude 2.</td>
+<tr class="field-even field"><th class="field-name">Raises:</th><td class="field-body"><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.9)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a> – If the Formex is not of plexitude 2.</td>
 </tr>
 </tbody>
 </table>
@@ -2064,7 +2064,7 @@ three points.</p>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><em>float array (self.nelem(),)</em> – An array with the area of each element.</td>
 </tr>
-<tr class="field-even field"><th class="field-name">Raises:</th><td class="field-body"><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.8)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a> – If the Formex is not of plexitude 3.</td>
+<tr class="field-even field"><th class="field-name">Raises:</th><td class="field-body"><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.9)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a> – If the Formex is not of plexitude 3.</td>
 </tr>
 </tbody>
 </table>
@@ -2087,7 +2087,7 @@ by its 4 points.</p>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><em>float array (self.nelem(),)</em> – An array with the volume of each element.</td>
 </tr>
-<tr class="field-even field"><th class="field-name">Raises:</th><td class="field-body"><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.8)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a> – If the Formex is not of plexitude 4.</td>
+<tr class="field-even field"><th class="field-name">Raises:</th><td class="field-body"><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.9)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a> – If the Formex is not of plexitude 4.</td>
 </tr>
 </tbody>
 </table>
@@ -2110,15 +2110,15 @@ plexitude.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>s</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – A string containing a single sequence of float numbers separated
+<li><strong>s</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – A string containing a single sequence of float numbers separated
 by whitespace and a possible separator string.</li>
-<li><strong>sep</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a><em>, </em><em>optional</em>) – The separator used between the coordinates. If not a space,
+<li><strong>sep</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a><em>, </em><em>optional</em>) – The separator used between the coordinates. If not a space,
 all extra whitespace is ignored.</li>
-<li><strong>nplex</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>, </em><em>optional</em>) – Plexitude of the elements to be read.</li>
-<li><strong>ndim</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>, </em><em>optional</em>) – Number of coordinates per point. Should be 1, 2 or 3 (default).
+<li><strong>nplex</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em>, </em><em>optional</em>) – Plexitude of the elements to be read.</li>
+<li><strong>ndim</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em>, </em><em>optional</em>) – Number of coordinates per point. Should be 1, 2 or 3 (default).
 If 1, resp. 2, the coordinate string only holds x, resp. x,y
 values.</li>
-<li><strong>count</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>, </em><em>optional</em>) – Total number of coordinates to read. This should be a multiple
+<li><strong>count</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em>, </em><em>optional</em>) – Total number of coordinates to read. This should be a multiple
 of <cite>ndim</cite>. The default is to read all the coordinates in the
 string.</li>
 </ul>
@@ -2128,7 +2128,7 @@ string.</li>
 read from the string.</p>
 </td>
 </tr>
-<tr class="field-odd field"><th class="field-name">Raises:</th><td class="field-body"><p class="first last"><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.8)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a> – If count was provided and the string does not contain that exact
+<tr class="field-odd field"><th class="field-name">Raises:</th><td class="field-body"><p class="first last"><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.9)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a> – If count was provided and the string does not contain that exact
 number of coordinates.
 If the number of points read is not a multiple of nplex.</p>
 </td>
@@ -2158,8 +2158,8 @@ should be a multiple of 3.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>fil</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a><em> or </em><em>file</em>) – If str, it is a file name. An open file object can also be passed</li>
-<li><strong>nplex</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>, </em><em>optional</em>) – Plexitude of the elements to be read.</li>
+<li><strong>fil</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a><em> or </em><em>file</em>) – If str, it is a file name. An open file object can also be passed</li>
+<li><strong>nplex</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em>, </em><em>optional</em>) – Plexitude of the elements to be read.</li>
 <li><strong>**kargs</strong> – Arguments to be passed to <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.fromfile.html#numpy.fromfile" title="(in NumPy v1.19)"><code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.fromfile()</span></code></a>.</li>
 </ul>
 </td>
@@ -2168,7 +2168,7 @@ should be a multiple of 3.</p>
 read from the specified file.</p>
 </td>
 </tr>
-<tr class="field-odd field"><th class="field-name">Raises:</th><td class="field-body"><p class="first last"><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.8)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a> – If the number of coordinates read is not a multiple of 3 * nplex.</p>
+<tr class="field-odd field"><th class="field-name">Raises:</th><td class="field-body"><p class="first last"><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.9)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a> – If the number of coordinates read is not a multiple of 3 * nplex.</p>
 </td>
 </tr>
 </tbody>
@@ -2210,7 +2210,7 @@ The default is to use the first point of each element.</li>
 iteration in the Formices will start at this number.
 If provided,, the list should have the same length as <code class="docutils literal notranslate"><span class="pre">Flist</span></code>.
 The default is to start at element 0.</li>
-<li><strong>loop</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If False (default), element generation will stop when the first
+<li><strong>loop</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If False (default), element generation will stop when the first
 input Formex runs out of elements. If True, element iteration in the
 shorted Formices will wrap around until all elements in all
 Formices have been used.</li>
@@ -2298,7 +2298,7 @@ F and G.</p>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>G</strong> (<a class="reference internal" href="#formex.Formex" title="formex.Formex"><em>Formex</em></a>) – A Formex with same shape as <cite>self</cite>.</li>
-<li><strong>div</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> or </em><em>list of floats</em>) – <p>The list of parameter values for which to compute the
+<li><strong>div</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em> or </em><em>list of floats</em>) – <p>The list of parameter values for which to compute the
 interpolation. Usually, they are in the range 0.0 (self)
 to 1.0 (X). Values outside the range can be used however
 and result in linear extrapolations.</p>
@@ -2307,7 +2307,7 @@ values is used, obtained by dividing the interval [0..1] into
 <cite>div</cite> equal segments. Then, specifying <code class="docutils literal notranslate"><span class="pre">div=n</span></code> is equivalent
 to specifying <code class="docutils literal notranslate"><span class="pre">div=np.arange(n+1)/float(n))</span></code>.</p>
 </li>
-<li><strong>swap</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>, </em><em>optional</em>) – If swap=True, the returned Formex will have the elements of
+<li><strong>swap</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a><em>, </em><em>optional</em>) – If swap=True, the returned Formex will have the elements of
 the interpolation Formices interleaved. The default is to
 return a simple concatenation.</li>
 </ul>
@@ -2407,7 +2407,7 @@ The Formex has the same eltype as self, if it is set.</p>
         <li class="right" >
           <a href="coords.html" title="1. coords — A structured collection of 3D coordinates."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -2415,7 +2415,7 @@ The Formex has the same eltype as self, if it is set.</p>
     <span class="left">
         &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Sep 17, 2020.
+      Last updated on Oct 24, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

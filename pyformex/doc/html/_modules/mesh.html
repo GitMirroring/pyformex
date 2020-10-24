@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>mesh &#8212; pyFormex 2.0 documentation</title>
+    <title>mesh &#8212; pyFormex 2.1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,7 +97,7 @@
   <h1>Source code for mesh</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 2.0  (Mon Sep 14 12:29:05 CEST 2020)</span>
+<span class="c1">##  This file is part of pyFormex 2.1  (Sat Oct 24 14:52:22 CEST 2020)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
@@ -385,20 +385,20 @@
                 <span class="n">elems</span> <span class="o">=</span> <span class="n">el</span><span class="o">.</span><span class="n">getElement</span><span class="p">()</span>
 
         <span class="k">if</span> <span class="n">elems</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="c1"># A single object was specified instead of (coords,elems) pair</span>
-            <span class="k">try</span><span class="p">:</span>
-                <span class="c1"># initialize from a single object</span>
-                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span> <span class="n">Coords</span><span class="p">):</span>
-                    <span class="n">M</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">coords</span><span class="o">.</span><span class="n">ncoords</span><span class="p">()))</span>
-                <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span> <span class="n">Mesh</span><span class="p">):</span>
-                    <span class="n">M</span> <span class="o">=</span> <span class="n">coords</span>
-                <span class="k">else</span><span class="p">:</span>
-                    <span class="n">M</span> <span class="o">=</span> <span class="n">coords</span><span class="o">.</span><span class="n">toMesh</span><span class="p">()</span>
-                <span class="n">coords</span><span class="p">,</span> <span class="n">elems</span> <span class="o">=</span> <span class="n">M</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span> <span class="n">M</span><span class="o">.</span><span class="n">elems</span>
-            <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+            <span class="c1"># initialize from a single object</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span> <span class="n">Coords</span><span class="p">):</span>
+                <span class="c1"># Create a Mesh of points</span>
+                <span class="n">M</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">coords</span><span class="o">.</span><span class="n">ncoords</span><span class="p">()))</span>
+            <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span> <span class="n">Mesh</span><span class="p">):</span>
+                <span class="c1"># Create a Mesh</span>
+                <span class="n">M</span> <span class="o">=</span> <span class="n">coords</span>
+            <span class="k">elif</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span> <span class="s1">&#39;toMesh&#39;</span><span class="p">):</span>
+                <span class="n">M</span> <span class="o">=</span> <span class="n">coords</span><span class="o">.</span><span class="n">toMesh</span><span class="p">()</span>
+            <span class="k">else</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
                     <span class="s2">&quot;No `elems` specified and the first argument can not &quot;</span>
                     <span class="s2">&quot;be converted to a Mesh.&quot;</span><span class="p">)</span>
+            <span class="n">coords</span><span class="p">,</span> <span class="n">elems</span> <span class="o">=</span> <span class="n">M</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span> <span class="n">M</span><span class="o">.</span><span class="n">elems</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span> <span class="n">Coords</span><span class="p">):</span>
             <span class="n">coords</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">coords</span><span class="p">)</span>
@@ -3524,8 +3524,7 @@
 
         <span class="n">V</span> <span class="o">=</span> <span class="n">levelVolumes</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="n">M</span><span class="o">.</span><span class="n">elems</span><span class="p">])</span>
         <span class="k">if</span> <span class="n">V</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">M</span> <span class="o">!=</span> <span class="bp">self</span><span class="p">:</span>
-            <span class="n">V</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">V</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">prop</span><span class="o">==</span><span class="n">i</span><span class="p">)[</span><span class="mi">0</span><span class="p">]]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
-                          <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nelems</span><span class="p">())])</span>
+            <span class="n">V</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">binsum</span><span class="p">(</span><span class="n">V</span><span class="p">,</span> <span class="n">M</span><span class="o">.</span><span class="n">prop</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">nelems</span><span class="p">())</span>
         <span class="k">return</span> <span class="n">V</span></div>
 
 
@@ -3632,7 +3631,7 @@
 
 <span class="sd">        Elements with negative volume may result from incorrect</span>
 <span class="sd">        local node numbering. This method will reverse all elements</span>
-<span class="sd">        in a Mesh of dimensionality 3, provide the volumes of these</span>
+<span class="sd">        in a Mesh of dimensionality 3, provided the volumes of these</span>
 <span class="sd">        elements can be computed.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">reverse</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">volumes</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">0.</span><span class="p">)</span></div>
@@ -4268,7 +4267,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -4276,7 +4275,7 @@
     <span class="left">
         &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Sep 20, 2020.
+      Last updated on Oct 24, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

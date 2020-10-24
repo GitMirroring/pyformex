@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>14. elements — Definition of elements for the Mesh model &#8212; pyFormex 2.0 documentation</title>
+    <title>14. elements — Definition of elements for the Mesh model &#8212; pyFormex 2.1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="coordsys.html" title="13. coordsys — Coordinate Systems."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -146,13 +146,13 @@ All successfully created elements are stored in the class-owned
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
-<li><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – The name of the element. Case is ignored. It is stored in the
+<li><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – The name of the element. Case is ignored. It is stored in the
 ElementType instance in capitalized form. The key in the register
 is the name in all lower case. Usually the name has a numeric last
 part equal to the plexitude of the element, but this is not a
 requirement.</li>
-<li><strong>doc</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – A short description of the element.</li>
-<li><strong>ndim</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – <p>The dimensionality (<a class="reference internal" href="../glossary.html#term-level"><span class="xref std std-term">level</span></a>) of the element (0..3):</p>
+<li><strong>doc</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – A short description of the element.</li>
+<li><strong>ndim</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – <p>The dimensionality (<a class="reference internal" href="../glossary.html#term-level"><span class="xref std std-term">level</span></a>) of the element (0..3):</p>
 <ul>
 <li>0: point</li>
 <li>1: line</li>
@@ -204,14 +204,14 @@ this connectivity can be of any level.</li>
 of the element. This is like <code class="docutils literal notranslate"><span class="pre">drawgl2faces</span></code> but defines the edges
 to be rendered in the wireframe and smoothwire and flatwire
 rendering modes.</li>
-<li><strong>conversions</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.8)"><em>dict</em></a>) – A dict holding the possible strategies for conversion of the element
+<li><strong>conversions</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.9)"><em>dict</em></a>) – A dict holding the possible strategies for conversion of the element
 to other element types. The key is the target element name, possibly
 extended with an extra string to discriminate between multiple
 strategies leading to the same element. The value is a list of actions
 to undertake to get from the initial element type to the target
 element type. See more details in the section <cite>Element type conversion</cite>
 below.</li>
-<li><strong>extruded</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.8)"><em>dict</em></a>) – A dict with data for how to extrude an element to a higher
+<li><strong>extruded</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.9)"><em>dict</em></a>) – A dict with data for how to extrude an element to a higher
 level element. Extrusion increases the level of the element with one,
 by creating 1 or 2 new planes of nodes in a new direction.
 The key in the dict is the degree of the extrusion: 1 or 2. The value
@@ -219,7 +219,7 @@ is a tuple (eltype, nodes), where eltype is the target element type
 (an existing ElementType instance) and nodes is a list of nodes numbers
 as they will appear in the new node planes. If nodes is left out of the
 tuple,  they will be ordered exactly like in the original element.</li>
-<li><strong>degenerate</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.8)"><em>dict</em></a>) – A dict with data for how to replace a degenerate element with
+<li><strong>degenerate</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.9)"><em>dict</em></a>) – A dict with data for how to replace a degenerate element with
 a reduced element. A degenerate element has one or more coinciding
 nodes. The reduced elements replaces coinciding nodes with a single
 node yielding an element with lower plexitude.
@@ -417,7 +417,7 @@ instances with their name in lower case as key.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.8)">dict</a></td>
+<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.9)">dict</a></td>
 </tr>
 </tbody>
 </table>
@@ -432,7 +432,7 @@ plexitude.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.8)">dict</a></td>
+<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.9)">dict</a></td>
 </tr>
 </tbody>
 </table>
@@ -485,7 +485,7 @@ plexitude.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>level</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – The <a class="reference internal" href="../glossary.html#term-level"><span class="xref std std-term">level</span></a> of the entities to return. If negative,
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>level</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – The <a class="reference internal" href="../glossary.html#term-level"><span class="xref std std-term">level</span></a> of the entities to return. If negative,
 it is a value relative to the level of the caller. If non-negative,
 it specifies the absolute level. Thus, for an ElementType of
 level 3, getEntities(-1) returns the faces, while for a
@@ -598,8 +598,8 @@ that consists only of lower case letter.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>ndim</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>, </em><em>optional</em>) – If provided, only return the elements of the specified level.</li>
-<li><strong>types</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, return ElementType instances. The default is to return
+<li><strong>ndim</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em>, </em><em>optional</em>) – If provided, only return the elements of the specified level.</li>
+<li><strong>types</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, return ElementType instances. The default is to return
 element names.</li>
 </ul>
 </td>
@@ -641,7 +641,7 @@ grouped by their dimensionality.</p>
 the default element type for that plexitude will be used, if it exists.
 If a name, it should be the name of one of the existing ElementType
 instances (case insensitive).</li>
-<li><strong>nplex</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – The <a class="reference internal" href="../glossary.html#term-plexitude"><span class="xref std std-term">plexitude</span></a> of the element. If provided and an eltype was
+<li><strong>nplex</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – The <a class="reference internal" href="../glossary.html#term-plexitude"><span class="xref std std-term">plexitude</span></a> of the element. If provided and an eltype was
 provided, it should match the eltype plexitude. If no eltype was
 provided, the default element type for this plexitude is returned.</li>
 </ul>
@@ -650,7 +650,7 @@ provided, the default element type for this plexitude is returned.</li>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first"><a class="reference internal" href="#elements.ElementType" title="elements.ElementType"><code class="xref py py-class docutils literal notranslate"><span class="pre">ElementType</span></code></a> – The ElementType matching the provided eltype and/or nplex</p>
 </td>
 </tr>
-<tr class="field-odd field"><th class="field-name">Raises:</th><td class="field-body"><p class="first last"><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.8)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a> – If neither <code class="docutils literal notranslate"><span class="pre">name</span></code> nor <code class="docutils literal notranslate"><span class="pre">nplex</span></code> can resolve into an element type.</p>
+<tr class="field-odd field"><th class="field-name">Raises:</th><td class="field-body"><p class="first last"><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.9)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a> – If neither <code class="docutils literal notranslate"><span class="pre">name</span></code> nor <code class="docutils literal notranslate"><span class="pre">nplex</span></code> can resolve into an element type.</p>
 </td>
 </tr>
 </tbody>
@@ -752,7 +752,7 @@ It is also used to store some subitems in the <a class="reference internal" href
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>level</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – An specifying one of the hierarchical levels of element
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>level</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – An specifying one of the hierarchical levels of element
 entities. See <code class="xref py py-meth docutils literal notranslate"><span class="pre">Element.getEntities()</span></code>.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><a class="reference internal" href="#elements.Elems" title="elements.Elems"><code class="xref py py-class docutils literal notranslate"><span class="pre">Elems</span></code></a> – A new Elems object with shape
@@ -819,7 +819,7 @@ selector is then constructed automatically from
 Each row of <cite>selector</cite> holds a list of the local node numbers that
 should be retained in the new Connectivity table.</p>
 </li>
-<li><strong>permutations</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – <p>Defines which permutations of the row data are allowed while still
+<li><strong>permutations</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – <p>Defines which permutations of the row data are allowed while still
 considering the rows equal. Equal rows in the intermediate level
 are collapsed into single items. Possible values are:</p>
 <ul>
@@ -876,10 +876,10 @@ rules.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>target</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a><em>, </em><em>optional</em>) – Target element name. If provided, only reductions to that element
+<li><strong>target</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a><em>, </em><em>optional</em>) – Target element name. If provided, only reductions to that element
 type are performed. Else, all the target element types for which
 a reduction scheme is available, will be tried.</li>
-<li><strong>return_indices</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, also returns the indices of the elements in the
+<li><strong>return_indices</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, also returns the indices of the elements in the
 input Elems that are contained in each of the parts returned.</li>
 </ul>
 </td>
@@ -954,9 +954,9 @@ their own element type.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>nnod</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Node increment for each new node plane. It should be
+<li><strong>nnod</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Node increment for each new node plane. It should be
 higher than the highest node number in self.</li>
-<li><strong>degree</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Number of node planes to add. This is also the degree of
+<li><strong>degree</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Number of node planes to add. This is also the degree of
 the extrusion. Currently it is limited to 1 or 2.</li>
 <li><strong>extrusion adds degree planes of nodes</strong><strong>, </strong><strong>each with a node</strong> (<em>The</em>) – </li>
 <li><strong>nnod</strong><strong>, </strong><strong>to the original Elems and then selects</strong> (<em>increment</em>) – </li>
@@ -996,10 +996,10 @@ the extrusion. Currently it is limited to 1 or 2.</li>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>level</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – The <a class="reference internal" href="../glossary.html#term-level"><span class="xref std std-term">level</span></a> of the entities to return. If negative,
+<li><strong>level</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – The <a class="reference internal" href="../glossary.html#term-level"><span class="xref std std-term">level</span></a> of the entities to return. If negative,
 it is a value relative to the level of the caller. If non-negative,
 it specifies the absolute level.</li>
-<li><strong>return_indices</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, also returns an index array (nentities,2) for inverse
+<li><strong>return_indices</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True, also returns an index array (nentities,2) for inverse
 lookup of the higher entity (column 0) and its local
 lower entity number (column 1).</li>
 </ul>
@@ -1064,7 +1064,7 @@ that are only connected to a single element.</p>
         <li class="right" >
           <a href="coordsys.html" title="13. coordsys — Coordinate Systems."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1072,7 +1072,7 @@ that are only connected to a single element.</p>
     <span class="left">
         &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Sep 17, 2020.
+      Last updated on Oct 24, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

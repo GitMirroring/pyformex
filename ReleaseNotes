@@ -1,7 +1,7 @@
 ..   -*- rst -*-
   
 ..
-  This file is part of pyFormex 2.0  (Mon Sep 14 12:29:05 CEST 2020)
+  This file is part of pyFormex 2.1  (Sat Oct 24 14:52:22 CEST 2020)
   pyFormex is a tool for generating, manipulating and transforming 3D
   geometrical models by sequences of mathematical operations.
   Home page: http://pyformex.org
@@ -30,10 +30,23 @@
 	  major version to highlight the move to Python3 (only).
 
 
+pyFormex 2.1 Releasenotes
+=========================
+These are the most noticeable changes since the 2.0 release:
+- Allow catching temporary results from TriSurface.inside
+- Fix a bug in the gtsinside helper program
+- Add utils.ChDir context manager
+- Change TriSurface.dualMesh
+- New function arraytools.binsum
+- Add a script to install dependencies on Debian/Ubuntu
+- Fix incorrect installation instructions
+- Verified installation and testing on Debian 10.5, Ubuntu 18.04 and 20.04
+
+
 pyFormex 2.0 Releasenotes
 =========================
 - Removed support for Python2.x, minimum required Python version is 3.6
--
+
 
 
 .. End

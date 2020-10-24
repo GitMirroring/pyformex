@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>6. gui.draw — Create 3D graphical representations. &#8212; pyFormex 2.0 documentation</title>
+    <title>6. gui.draw — Create 3D graphical representations. &#8212; pyFormex 2.1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="script.html" title="5. script — Basic pyFormex script functions"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -229,12 +229,48 @@ be a changed text.</td>
 
 <dl class="function">
 <dt id="gui.draw.showFile">
-<code class="descclassname">gui.draw.</code><code class="descname">showFile</code><span class="sig-paren">(</span><em>filename</em>, <em>mono=True</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#showFile"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.showFile" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">showFile</code><span class="sig-paren">(</span><em>filename</em>, <em>mono=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#showFile"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.showFile" title="Permalink to this definition">¶</a></dt>
 <dd><p>Display a text file.</p>
 <p>This will use the <a class="reference internal" href="#gui.draw.showText" title="gui.draw.showText"><code class="xref py py-func docutils literal notranslate"><span class="pre">showText()</span></code></a> function to display a text read
 from a file.
 By default this uses a monospaced font.
 Other arguments may also be passed to ShowText.</p>
+</dd></dl>
+
+<dl class="function">
+<dt id="gui.draw.showURL">
+<code class="descclassname">gui.draw.</code><code class="descname">showURL</code><span class="sig-paren">(</span><em>url</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#showURL"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.showURL" title="Permalink to this definition">¶</a></dt>
+<dd><p>Show an URL in the browser.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>url</strong> (<em>URL</em>) – The URL to be shown in the browser. The URL is checked with
+<a class="reference internal" href="utils.html#utils.okURL" title="utils.okURL"><code class="xref py py-func docutils literal notranslate"><span class="pre">utils.okURL()</span></code></a>. If this returns True, it is passed
+as parameter to the command configured in pf.cfg[‘browser’],
+which is executed as an external command without
+waiting for its result. Else, nothing is done.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>bool</em> – True if <code class="docutils literal notranslate"><span class="pre">url</span></code> was actually passed to the browser command,
+False if not.</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="function">
+<dt id="gui.draw.showHTML">
+<code class="descclassname">gui.draw.</code><code class="descname">showHTML</code><span class="sig-paren">(</span><em>fn=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#showHTML"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.showHTML" title="Permalink to this definition">¶</a></dt>
+<dd><p>Show a local .html file in the browser.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>fn</strong> (<em>filename</em>) – The name of the file to be displayed. If not specified, a dialog
+will pop up to select a .html file.</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="function">
@@ -356,25 +392,25 @@ directory or a file. All the files in the provided directory (or the
 file’s parent) that match the <code class="docutils literal notranslate"><span class="pre">filter</span></code> will be initially presented
 to the user. If <code class="docutils literal notranslate"><span class="pre">cur</span></code> is a file, it will be set as the initial
 selection.</li>
-<li><strong>filter</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a><em> or </em><em>list of str</em>) – Specifies a (set of) filter(s) to be applied on the files in the
+<li><strong>filter</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a><em> or </em><em>list of str</em>) – Specifies a (set of) filter(s) to be applied on the files in the
 selected directory. This allows to narrow down the selection
 possibilities. The <code class="docutils literal notranslate"><span class="pre">filter</span></code> argument is passed
 through the <a class="reference internal" href="utils.html#utils.fileDescription" title="utils.fileDescription"><code class="xref py py-func docutils literal notranslate"><span class="pre">utils.fileDescription()</span></code></a> function to create the
 actual filter set. If multiple filters are included, the user can
 switch between them in the dialog.</li>
-<li><strong>exist</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, the filename must exist. The default (False) will
+<li><strong>exist</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True, the filename must exist. The default (False) will
 allow a new file to be created or an existing to be used.</li>
-<li><strong>multi</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, allows the user to pick multiple file names
+<li><strong>multi</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True, allows the user to pick multiple file names
 in a single operation.</li>
-<li><strong>compr</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, the specified filter pattern will be extended with
+<li><strong>compr</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True, the specified filter pattern will be extended with
 the corresponding compressed file types. For example, a filter
 for ‘.pgf’ files will also allow to pick ‘.pgf.gz’ or ‘.pgf.bz2’
 files.</li>
-<li><strong>change</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True (default), the current working directory will be changed to
+<li><strong>change</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True (default), the current working directory will be changed to
 the parent directory of the selection.</li>
-<li><strong>caption</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – A string to be displayed as the dialog title instead of the
+<li><strong>caption</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – A string to be displayed as the dialog title instead of the
 default one.</li>
-<li><strong>timeout</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – If provided, the dialog will timeout after the specified number
+<li><strong>timeout</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a>) – If provided, the dialog will timeout after the specified number
 of seconds.</li>
 <li><strong>sidebar</strong> (<em>list of path_like.</em>) – If provided, these will be added to the sidebar (in addition to
 the configured paths).</li>
@@ -526,7 +562,7 @@ Normally you should set granularity &lt; duration.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
-<li><strong>sec</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Time in seconds to wait before starting the execution.
+<li><strong>sec</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a>) – Time in seconds to wait before starting the execution.
 As the function will be executed in a separate thread,
 the calling thread will immediately continue.</li>
 <li><strong>func</strong> (<em>callable</em>) – The function (or bound method) to be called.</li>
@@ -680,14 +716,14 @@ the picking operation.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>mode</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – Defines what to pick : one of ‘actor’, ‘element’, ‘face’,
+<li><strong>mode</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – Defines what to pick : one of ‘actor’, ‘element’, ‘face’,
 ‘edge’, ‘point’ or ‘prop’.
 ‘actor’ picks complete actors. ‘element’ picks elements from one or
 more actor(s). ‘face’ and ‘edge’ pick faces, resp. edges of elements
 (only available for Mesh objects). ‘point’ picks points of Formices
 or nodes of Meshes. ‘prop’ is like ‘element’, but returns the property
 numbers of the picked elements instead of the element numbers.</li>
-<li><strong>filter</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – The picking filter that is activated on entering the pick mode.
+<li><strong>filter</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – The picking filter that is activated on entering the pick mode.
 It should be one of the Canvas.selection_filters: ‘none’, ‘single’,
 ‘closest’, ‘connected’, ‘closest-connected’
 The active filter can be changed from a combobox in the statusbar.</li>
@@ -702,7 +738,7 @@ the selected objects during picking.</li>
 <li><strong>pickable</strong> (<em>list of Actors</em><em>, </em><em>optional</em>) – List of Actors from which can be picked. The default is to use
 a list with all Actors having the pickable=True attribute (which is
 the default for newly constructed Actors).</li>
-<li><strong>prompt</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – The text printed to prompt the user to start picking. If None,
+<li><strong>prompt</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – The text printed to prompt the user to start picking. If None,
 a default prompt is printed. Specify an empty string to avoid printing
 a prompt.</li>
 </ul>
@@ -797,25 +833,6 @@ generated .html file. Else, returns None.</p>
 </dd></dl>
 
 <dl class="function">
-<dt id="gui.draw.showURL">
-<code class="descclassname">gui.draw.</code><code class="descname">showURL</code><span class="sig-paren">(</span><em>url</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#showURL"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.showURL" title="Permalink to this definition">¶</a></dt>
-<dd><p>Show an URL in the browser</p>
-<ul class="simple">
-<li><cite>url</cite>: url to load</li>
-</ul>
-</dd></dl>
-
-<dl class="function">
-<dt id="gui.draw.showHTML">
-<code class="descclassname">gui.draw.</code><code class="descname">showHTML</code><span class="sig-paren">(</span><em>fn=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#showHTML"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.showHTML" title="Permalink to this definition">¶</a></dt>
-<dd><p>Show a local .html file in the browser</p>
-<ul class="simple">
-<li><cite>fn</cite>: name of a local .html file. If unspecified, a FileDialog
-dialog is popped up to select a file.</li>
-</ul>
-</dd></dl>
-
-<dl class="function">
 <dt id="gui.draw.resetGUI">
 <code class="descclassname">gui.draw.</code><code class="descname">resetGUI</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#resetGUI"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.resetGUI" title="Permalink to this definition">¶</a></dt>
 <dd><p>Reset the GUI to its default operating mode.</p>
@@ -870,7 +887,7 @@ a directly drawable object, else None.</td>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>objects</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.8)"><em>list</em></a><em> or </em><em>sequence of objects.</em>) – The list of objects to filter for drawable objects.</td>
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>objects</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.9)"><em>list</em></a><em> or </em><em>sequence of objects.</em>) – The list of objects to filter for drawable objects.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>list of objects</em> – The list of objects that can be drawn.</td>
 </tr>
@@ -902,16 +919,16 @@ Notes.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>F</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#object" title="(in Python v3.8)"><em>object</em></a><em> or </em><em>list of objects</em>) – The object(s) to be drawn. It can be a single item or a
+<li><strong>F</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#object" title="(in Python v3.9)"><em>object</em></a><em> or </em><em>list of objects</em>) – The object(s) to be drawn. It can be a single item or a
 (possibly nested) list of items. The list will be flattened.
 Strings are looked up in the pyFormex global project dictionary
 and replaced with their value. Nondrawable objects are filtered
 out from the list (see also option <code class="docutils literal notranslate"><span class="pre">silent</span></code>).
 The resulting list of drawable objects is processed with the same
 drawing options and default rendering atributes.</li>
-<li><strong>clear</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, the scene is cleared before drawing. The default is to add
+<li><strong>clear</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, the scene is cleared before drawing. The default is to add
 to the existing scene.</li>
-<li><strong>view</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – Either the name of a defined view or ‘last’.
+<li><strong>view</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – Either the name of a defined view or ‘last’.
 This defines the orientation of the camera looking at the drawn
 objects. Predefined views are ‘front’, ‘back’, ‘top’, ‘bottom’,
 ‘left’, ‘right’, ‘iso’ and a whole list of other ones.
@@ -937,14 +954,14 @@ This is the default when creating a new viewport.
 A value bbox=None will use the bounding box of the
 previous drawing operation, thus ensuring that the camera’s
 target volume is unchanged.</li>
-<li><strong>shrink</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If specified, each object will be transformed by the
+<li><strong>shrink</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If specified, each object will be transformed by the
 <code class="xref py py-meth docutils literal notranslate"><span class="pre">Coords.shrink()</span></code> transformation (with the default
 or specified shrink_factor as a parameter), thus showing
 all the elements of the object separately (sometimes called
 an ‘exploded’ view).</li>
-<li><strong>shrink_factor</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Overrides the default shrink_factor for the current draw operation.
+<li><strong>shrink_factor</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a>) – Overrides the default shrink_factor for the current draw operation.
 If provided, it forces <code class="docutils literal notranslate"><span class="pre">shrink=True</span></code>.</li>
-<li><strong>wait</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True (initial default), the draw action activates
+<li><strong>wait</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True (initial default), the draw action activates
 a locking mechanism for the next draw action, which will only be
 allowed after <cite>drawdelay</cite> seconds have elapsed. This makes it easier
 to see subsequent renderings and is far more efficient than adding
@@ -957,10 +974,10 @@ wants to specifically disable the waiting lock for some draw
 operation(s). This can be done without changing the <cite>drawdelay</cite>
 setting, by specifying <cite>wait=False</cite>. This means that the <em>next</em> draw
 operation does not have to wait.</li>
-<li><strong>silent</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True (initial default), non-drawable objects are
+<li><strong>silent</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True (initial default), non-drawable objects are
 silently ignored. If set False, an error is raised if <code class="docutils literal notranslate"><span class="pre">F</span></code> contains
 an object that is not drawable.</li>
-<li><strong>single</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, the return value will be a single Actor, corresponding
+<li><strong>single</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, the return value will be a single Actor, corresponding
 with the first drawable object in the flattened list of <code class="docutils literal notranslate"><span class="pre">F</span></code>.
 The remainder of the drawable objects in <code class="docutils literal notranslate"><span class="pre">F</span></code> are then set as
 children of the main return value.
@@ -1318,15 +1335,15 @@ fills the background.</p>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
 <li><strong>fld</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">Field</span></code>) – A Field, specifying some value over a Geometry.</li>
-<li><strong>comp</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>, </em><em>optional</em>) – Required if <cite>fld</cite> is a vectorial Field: specifies the component
+<li><strong>comp</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em>, </em><em>optional</em>) – Required if <cite>fld</cite> is a vectorial Field: specifies the component
 that is to be drawn.</li>
-<li><strong>scale</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – One of the color palettes defined in <code class="xref py py-mod docutils literal notranslate"><span class="pre">colorscale</span></code>.
+<li><strong>scale</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – One of the color palettes defined in <code class="xref py py-mod docutils literal notranslate"><span class="pre">colorscale</span></code>.
 If an empty string is specified, the scale is not drawn.</li>
-<li><strong>symmetric_scale</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If <cite>True</cite> the mid value of the color scale will be set to the value
+<li><strong>symmetric_scale</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If <cite>True</cite> the mid value of the color scale will be set to the value
 corresponding to the middle value of the <cite>fld</cite> data range.
 If <cite>False</cite> the mid value of the color scale will be set to 0.0
 if the range extends over negative and positive values.</li>
-<li><strong>cvalues</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.8)"><em>list</em></a><em>, </em><em>optional</em>) – Specifies the min, max and mid values between which to span the
+<li><strong>cvalues</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.9)"><em>list</em></a><em>, </em><em>optional</em>) – Specifies the min, max and mid values between which to span the
 color palette. It can be a list of 2 values (min, max) or
 3 values (min, mid, max).
 If not provided, the values are taken from the field data.</li>
@@ -1446,12 +1463,12 @@ following are available:</p>
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
 <li><strong>on</strong> (<em>bool.</em>) – If True, the grid is displayed. If False, it is removed.
 The default (None) toggles between on and off.</li>
-<li><strong>d</strong> (<a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.8)"><em>None</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> or </em><em>(</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>,</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>)</em><em>, </em><em>optional</em>) – Only used when <code class="docutils literal notranslate"><span class="pre">on==True</span></code>.
+<li><strong>d</strong> (<a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.9)"><em>None</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em> or </em><em>(</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em>,</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em>)</em><em>, </em><em>optional</em>) – Only used when <code class="docutils literal notranslate"><span class="pre">on==True</span></code>.
 Distance in pixels between the grid lines. A tuple of two values
 specifies the distance in x,y direction. If not specified, the
 previous grid is used, or a default grid with d=100
 is created.</li>
-<li><strong>s</strong> (<a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.8)"><em>None</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> or </em><em>(</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>,</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>)</em><em>, </em><em>optional</em>) – Only used when <code class="docutils literal notranslate"><span class="pre">on==True</span></code>.
+<li><strong>s</strong> (<a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.9)"><em>None</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em> or </em><em>(</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em>,</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em>)</em><em>, </em><em>optional</em>) – Only used when <code class="docutils literal notranslate"><span class="pre">on==True</span></code>.
 The grid size in pixels. A tuple of two values specifies size in
 x,y direction. If not specified the size is set equal to the
 desktop screen size. This allows resizing the window while still
@@ -1637,7 +1654,7 @@ not reset it.</p>
         <li class="right" >
           <a href="script.html" title="5. script — Basic pyFormex script functions"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1645,7 +1662,7 @@ not reset it.</p>
     <span class="left">
         &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Sep 20, 2020.
+      Last updated on Oct 24, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

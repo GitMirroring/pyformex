@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>4. arraytools — A collection of numerical utilities. &#8212; pyFormex 2.0 documentation</title>
+    <title>4. arraytools — A collection of numerical utilities. &#8212; pyFormex 2.1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="mesh.html" title="3. mesh — Finite element meshes in pyFormex."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -156,7 +156,7 @@ Alias <em>on this platform</em>: <code class="docutils literal notranslate"><spa
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body"><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)">float</a></td>
+<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body"><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)">float</a></td>
 </tr>
 </tbody>
 </table>
@@ -170,7 +170,7 @@ Alias <em>on this platform</em>: <code class="docutils literal notranslate"><spa
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body"><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)">float</a></td>
+<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body"><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)">float</a></td>
 </tr>
 </tbody>
 </table>
@@ -266,8 +266,8 @@ a Python <code class="docutils literal notranslate"><span class="pre">int</span>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>value</strong> (<em>int-like</em>) – The value to check.</li>
-<li><strong>min</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>, </em><em>optional</em>) – If provided, minimal value to be accepted.</li>
-<li><strong>max</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>, </em><em>optional</em>) – If provided, maximal value to be accepted.</li>
+<li><strong>min</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em>, </em><em>optional</em>) – If provided, minimal value to be accepted.</li>
+<li><strong>max</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em>, </em><em>optional</em>) – If provided, maximal value to be accepted.</li>
 </ul>
 </td>
 </tr>
@@ -393,15 +393,15 @@ or one of the values in <code class="docutils literal notranslate"><span class="
 <li><strong>allow</strong> (<em>string of dtype.kind character codes</em><em>, </em><em>optional</em>) – If provided, and <code class="docutils literal notranslate"><span class="pre">kind</span></code> is also specified, any of the specified
 array types will also be accepted if it is convertible to the
 specified <code class="docutils literal notranslate"><span class="pre">kind</span></code>. See also Notes below.</li>
-<li><strong>size</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>, </em><em>optional</em>) – If provided, the total array size should match this value.</li>
-<li><strong>ndim</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>, </em><em>optional</em>) – If provided the input array should have exactly <code class="docutils literal notranslate"><span class="pre">ndim</span></code> dimensions
+<li><strong>size</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em>, </em><em>optional</em>) – If provided, the total array size should match this value.</li>
+<li><strong>ndim</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em>, </em><em>optional</em>) – If provided the input array should have exactly <code class="docutils literal notranslate"><span class="pre">ndim</span></code> dimensions
 (unless addaxis=True is provided, see below).</li>
 <li><strong>bcast</strong> (<em>tuple of ints</em><em>, </em><em>optional</em>) – If provided, the array’s shape should be broadcast comaptible with
 the specified shape.</li>
-<li><strong>subok</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, the returned array is of the same class as the input array
+<li><strong>subok</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, the returned array is of the same class as the input array
 <code class="docutils literal notranslate"><span class="pre">a</span></code>, if possible. If False (default), the returned array is always
 of the base type numpy.ndarray.</li>
-<li><strong>addaxis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>, </em><em>optional</em>) – If False (default), and either ndim or shape are specified,
+<li><strong>addaxis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a><em>, </em><em>optional</em>) – If False (default), and either ndim or shape are specified,
 the input array should have precisely the number of dimensions
 specified by ndim or the length of shape.
 If True, an input array with less dimensions will automatically
@@ -494,7 +494,7 @@ range math:<cite>nmin &lt;= i &lt; nmax</cite>. Default range is [0,unlimited].<
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>nrs</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, int) – Input array with integers to check against provided limits.</li>
-<li><strong>nmin</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.8)"><em>None</em></a><em>, </em><em>optional</em>) – If not None, no value in <code class="docutils literal notranslate"><span class="pre">a</span></code> should be lower than this.</li>
+<li><strong>nmin</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.9)"><em>None</em></a><em>, </em><em>optional</em>) – If not None, no value in <code class="docutils literal notranslate"><span class="pre">a</span></code> should be lower than this.</li>
 <li><strong>nmax</strong> (<em>-</em>) – </li>
 <li><strong>nmax</strong> – If provided, no value in <code class="docutils literal notranslate"><span class="pre">a</span></code> should be higher than this.</li>
 </ul>
@@ -503,7 +503,7 @@ range math:<cite>nmin &lt;= i &lt; nmax</cite>. Default range is [0,unlimited].<
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first"><em>1D int array</em> – Containing the sorted unique numbers from the input.</p>
 </td>
 </tr>
-<tr class="field-odd field"><th class="field-name">Raises:</th><td class="field-body"><p class="first last"><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.8)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a> – If the numbers are not unique or some input value surpasses one of
+<tr class="field-odd field"><th class="field-name">Raises:</th><td class="field-body"><p class="first last"><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.9)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a> – If the numbers are not unique or some input value surpasses one of
 the specified limmits.</p>
 </td>
 </tr>
@@ -528,10 +528,10 @@ the specified limmits.</p>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>a</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – The array in which to extend n axis.</li>
-<li><strong>add</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – The length over which the specified axis should grow.
+<li><strong>add</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – The length over which the specified axis should grow.
 If add&lt;=0, the array is returned unchanged.</li>
-<li><strong>axis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Position of the target axis in the array. Default is last (-1).</li>
-<li><strong>fill</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Value to set the new elements along the grown axis to.</li>
+<li><strong>axis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Position of the target axis in the array. Default is last (-1).</li>
+<li><strong>fill</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a>) – Value to set the new elements along the grown axis to.</li>
 </ul>
 </td>
 </tr>
@@ -581,7 +581,7 @@ resulting in the corresponding renumbering scheme being generated:</p>
 <li>’random’: the elements along axis are placed in random order</li>
 </ul>
 </li>
-<li><strong>axis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – The axis of the array along which the elements are to be reordered.
+<li><strong>axis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – The axis of the array along which the elements are to be reordered.
 Default is last (-1).</li>
 </ul>
 </td>
@@ -610,7 +610,7 @@ have been reordered.</p>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>a</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – The array in which to reorder the elements.</li>
-<li><strong>axis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – The axis of the array along which the elements are to be reordered.
+<li><strong>axis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – The axis of the array along which the elements are to be reordered.
 Default is last (-1).</li>
 </ul>
 </td>
@@ -688,8 +688,8 @@ the data of the array <cite>n</cite> times in the direction of the new axis.</p>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>a</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – The input array.</li>
-<li><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Number of times to repeat the data in direction of <cite>axis</cite>.</li>
-<li><strong>axis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>, </em><em>optional</em>) – Position of the new axis in the expanded array. Should be
+<li><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Number of times to repeat the data in direction of <cite>axis</cite>.</li>
+<li><strong>axis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em>, </em><em>optional</em>) – Position of the new axis in the expanded array. Should be
 in the range -a.ndim..a.ndim.</li>
 </ul>
 </td>
@@ -787,7 +787,7 @@ repeated <code class="docutils literal notranslate"><span class="pre">n[i]</span
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>al</strong> (<em>list of arrays</em>) – All arrays should have same shape except for the length of
 the concatenation axis, or be empty arrays.</li>
-<li><strong>axis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – The axis along which the arrays are concatenated.</li>
+<li><strong>axis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – The axis along which the arrays are concatenated.</li>
 </ul>
 </td>
 </tr>
@@ -818,8 +818,8 @@ in the list and silently ignores them.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Highest integer value in the range.</li>
-<li><strong>nblk</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Number of blocks to split into. Should be &lt;= n to allow splitting.</li>
+<li><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Highest integer value in the range.</li>
+<li><strong>nblk</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Number of blocks to split into. Should be &lt;= n to allow splitting.</li>
 </ul>
 </td>
 </tr>
@@ -849,10 +849,10 @@ If nblk &gt;= n, returns range(n+1), thus all slices have length 1.</p>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>a</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Array to be divided in subarrays.</li>
-<li><strong>nblk</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Number of subarrays to obtain. The subarrays will be
+<li><strong>nblk</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Number of subarrays to obtain. The subarrays will be
 of almost the same size.</li>
 <li><strong>axis</strong> (<em>int:</em>) – Axis along which to split the array (default 0)</li>
-<li><strong>close</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, the last item of each block will be repeated
+<li><strong>close</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True, the last item of each block will be repeated
 as the first item of the next block.</li>
 </ul>
 </td>
@@ -894,7 +894,7 @@ a list with only the original array is returned.</p>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>a</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – The data array for which to compute the minimum and maximum.</li>
-<li><strong>axis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – The array axis along which to compute the minimum and maximum.</li>
+<li><strong>axis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – The array axis along which to compute the minimum and maximum.</li>
 </ul>
 </td>
 </tr>
@@ -929,11 +929,11 @@ the second holds the maximum value.</p>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>a</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, int or float) – Input data.</li>
-<li><strong>min</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em>, </em><em>optional</em>) – The targeted minimum value in the array. Same type as <cite>a</cite>.
+<li><strong>min</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a><em>, </em><em>optional</em>) – The targeted minimum value in the array. Same type as <cite>a</cite>.
 If not provided, the minimum of a is used.</li>
-<li><strong>max</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em>, </em><em>optional</em>) – The targeted maximum value in the array. Same type as <cite>a</cite>.
+<li><strong>max</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a><em>, </em><em>optional</em>) – The targeted maximum value in the array. Same type as <cite>a</cite>.
 If not provided, the maximum of a is used.</li>
-<li><strong>axis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>, </em><em>optional</em>) – If provided, each slice along the specified axis is
+<li><strong>axis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em>, </em><em>optional</em>) – If provided, each slice along the specified axis is
 independently scaled.</li>
 </ul>
 </td>
@@ -976,7 +976,7 @@ the values have been linearly scaled to fill the specified range.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>s</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – String to appear before the formatted array</li>
+<li><strong>s</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – String to appear before the formatted array</li>
 <li><strong>a</strong> (<em>array</em>) – Array to be formatted after the string, with proper vertical
 alignment</li>
 </ul>
@@ -1062,7 +1062,7 @@ array([0, 1, 2, 3, 4])</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
-<li><strong>s</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – String to appear before the formatted array</li>
+<li><strong>s</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – String to appear before the formatted array</li>
 <li><strong>a</strong> (<em>array</em>) – Array to be formatted after the string, with proper vertical
 alignment</li>
 </ul>
@@ -1092,9 +1092,9 @@ alignment</li>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
-<li><strong>fil</strong> (<em>file</em><em> or </em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – Open file object or filename.</li>
+<li><strong>fil</strong> (<em>file</em><em> or </em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – Open file object or filename.</li>
 <li><strong>array</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – The array to write to the file.</li>
-<li><strong>sep</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – If empty, the array is written in binary mode.
+<li><strong>sep</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – If empty, the array is written in binary mode.
 If not empty, the array is written in text mode, with this
 string as separator between the elements.</li>
 </ul>
@@ -1119,10 +1119,10 @@ data type from an open file.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
-<li><strong>fil</strong> (<em>file</em><em> or </em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – Open file object or filename.</li>
+<li><strong>fil</strong> (<em>file</em><em> or </em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – Open file object or filename.</li>
 <li><strong>dtype</strong> (<em>data-type</em>) – Data type of the array to be read.</li>
 <li><strong>shape</strong> (<em>tuple of ints</em>) – The shape of the array to be read.</li>
-<li><strong>sep</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – If not empty, the array is read in text mode, with this
+<li><strong>sep</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – If not empty, the array is read in text mode, with this
 string as separator between the elements.
 If empty, the array is read in binary mode and an extra ‘n’
 after the data will be stripped off</li>
@@ -1146,8 +1146,8 @@ after the data will be stripped off</li>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>x</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em> or </em><em>array</em><em> (</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>,</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em>)</em>) – The number or numbers to be raised to the specified powers.</li>
-<li><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Maximal power to raise the numbers to.</li>
+<li><strong>x</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a><em> or </em><em>array</em><em> (</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em>,</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a><em>)</em>) – The number or numbers to be raised to the specified powers.</li>
+<li><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Maximal power to raise the numbers to.</li>
 </ul>
 </td>
 </tr>
@@ -1437,7 +1437,7 @@ range. The returned angle is that for which the tangens is given by
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>f</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Value for which the integer magnitude has to be computed. The
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>f</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a>) – Value for which the integer magnitude has to be computed. The
 sign of the value is disregarded.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>int</em> – An integer magnitude estimator for the input.</td>
@@ -1474,7 +1474,7 @@ leading zeros after the decimal point.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>f</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – A float number to approximate with a nice number. The sign of <code class="docutils literal notranslate"><span class="pre">f</span></code>
+<li><strong>f</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a>) – A float number to approximate with a nice number. The sign of <code class="docutils literal notranslate"><span class="pre">f</span></code>
 is disregarded.</li>
 <li><strong>round</strong> (<em>callable</em>) – A function that rounds a float to the nearest integer. Useful
 functions are <code class="docutils literal notranslate"><span class="pre">ceil</span></code>, <code class="docutils literal notranslate"><span class="pre">floor</span></code> and <code class="docutils literal notranslate"><span class="pre">round</span></code> from either
@@ -1508,7 +1508,7 @@ a single decimal digit.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – An integer number that is a perfect square.</td>
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – An integer number that is a perfect square.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>int</em> – The square root from the input number</td>
 </tr>
@@ -1535,7 +1535,7 @@ a single decimal digit.</p>
 <li><strong>A</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Array containing vectors in the direction of axis.</li>
 <li><strong>B</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Array containing vectors in the direction of axis. Same shape
 as A, or broadcast-compatible.</li>
-<li><strong>axis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Axis of A and B in which direction the vectors are layed out.
+<li><strong>axis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Axis of A and B in which direction the vectors are layed out.
 Default is the last axis. A and B should have the same length
 along this axis.</li>
 </ul>
@@ -1573,7 +1573,7 @@ in the direction of the specified axis.</p>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>A</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Array containing vectors in the direction of axis.</li>
-<li><strong>axis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Axis of A in which direction the vectors are layed out.
+<li><strong>axis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Axis of A in which direction the vectors are layed out.
 Default is the last axis. A and B shoud have the same length
 along this axis.</li>
 </ul>
@@ -1608,7 +1608,7 @@ along this axis.</li>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>A</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Array containing vectors in the direction of axis.</li>
-<li><strong>axis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Axis of A in which direction the vectors are layed out.</li>
+<li><strong>axis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Axis of A in which direction the vectors are layed out.</li>
 <li><strong>on_zeros</strong> (<em>'n'</em><em>, </em><em>'e'</em><em> or </em><em>'i'</em>) – <p>Specifies how to treat occurrences of zero length vectors (having
 all components equal to zero):</p>
 <ul>
@@ -1617,8 +1617,8 @@ all components equal to zero):</p>
 <li>’i’: ignore zero vectors and return them as such.</li>
 </ul>
 </li>
-<li><strong>return_length</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, also returns also the length of the original vectors.</li>
-<li><strong>ignore_zeros</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – (Deprecated) Equivalent to specifying <code class="docutils literal notranslate"><span class="pre">on_zeros='i'</span></code>.</li>
+<li><strong>return_length</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True, also returns also the length of the original vectors.</li>
+<li><strong>ignore_zeros</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – (Deprecated) Equivalent to specifying <code class="docutils literal notranslate"><span class="pre">on_zeros='i'</span></code>.</li>
 </ul>
 </td>
 </tr>
@@ -1674,7 +1674,7 @@ if <code class="docutils literal notranslate"><span class="pre">return_length=Tr
 <li><strong>A</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Array containing vectors in the direction of axis.</li>
 <li><strong>B</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Array containing vectors in the direction of axis. Same shape
 as A, or broadcast-compatible.</li>
-<li><strong>axis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Axis of A and B in which direction the vectors are layed out.
+<li><strong>axis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Axis of A and B in which direction the vectors are layed out.
 Default is the last axis. A and B should have the same length
 along this axis.</li>
 </ul>
@@ -1716,7 +1716,7 @@ on the directions of the corresponding vectors of B.</p>
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>B</strong> (<em>A</em><em>,</em>) – Broadcast compatible arrays containing vectors in the direction of
 axis.</li>
-<li><strong>axis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Axis of A and B in which direction the vectors are layed out.
+<li><strong>axis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Axis of A and B in which direction the vectors are layed out.
 Default is the last axis. A and B should have the same dimension
 along this axis.</li>
 </ul>
@@ -1762,7 +1762,7 @@ on the direction of the corresponding vectors of B.</p>
 <li><strong>A</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Array containing vectors in the direction of axis.</li>
 <li><strong>B</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Array containing vectors in the direction of axis. Same shape
 as A, or broadcast-compatible.</li>
-<li><strong>axis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Axis of A and B in which direction the vectors are layed out.
+<li><strong>axis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Axis of A and B in which direction the vectors are layed out.
 Default is the last axis. A and B should have the same length
 along this axis.</li>
 </ul>
@@ -1859,12 +1859,12 @@ Else, it is a vector in 3D space.</td>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>angle</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Rotation angle, by default in degrees.</li>
+<li><strong>angle</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a>) – Rotation angle, by default in degrees.</li>
 <li><strong>axis</strong> (int or (3,) float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, optional) – If not provided, a 2D rotation matrix is returned.
 If provided, it specifies the rotation axis in a 3D world. It is either
 one of 0,1,2, specifying a global axis, or a vector with 3 components
 specifying an axis through the origin. The returned matrix is 3D.</li>
-<li><strong>angle_spec</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em>, </em><em>DEG</em><em> or </em><em>RAD</em><em>, </em><em>optional</em>) – The default (DEG) interpretes the angle in degrees. Use RAD to
+<li><strong>angle_spec</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a><em>, </em><em>DEG</em><em> or </em><em>RAD</em><em>, </em><em>optional</em>) – The default (DEG) interpretes the angle in degrees. Use RAD to
 specify the angle in radians.</li>
 </ul>
 </td>
@@ -1915,10 +1915,10 @@ as the cardan angles.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>rx</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Rotation angle around the 0 axis.</li>
-<li><strong>ry</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Rotation angle around the 1 axis.</li>
-<li><strong>rz</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Rotation angle around the 2 axis.</li>
-<li><strong>angle_spec</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em>, </em><em>DEG</em><em> or </em><em>RAD</em><em>, </em><em>optional</em>) – The default (DEG) interpretes the angles in degrees. Use RAD to
+<li><strong>rx</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a>) – Rotation angle around the 0 axis.</li>
+<li><strong>ry</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a>) – Rotation angle around the 1 axis.</li>
+<li><strong>rz</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a>) – Rotation angle around the 2 axis.</li>
+<li><strong>angle_spec</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a><em>, </em><em>DEG</em><em> or </em><em>RAD</em><em>, </em><em>optional</em>) – The default (DEG) interpretes the angles in degrees. Use RAD to
 specify the angle in radians.</li>
 </ul>
 </td>
@@ -2447,7 +2447,7 @@ the found solution is compared with the original values of the unknowns.</p>
 <span class="gp">... </span>    <span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">nsys</span><span class="p">,</span> <span class="n">ndof</span><span class="p">,</span> <span class="n">nrhs</span><span class="p">)</span>
 <span class="gp">... </span>    <span class="n">B</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span><span class="n">x</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">A</span><span class="p">,</span><span class="n">X</span><span class="p">)])</span>
 <span class="gp">... </span>    <span class="n">Y</span> <span class="o">=</span> <span class="n">solveMany</span><span class="p">(</span><span class="n">A</span><span class="p">,</span><span class="n">B</span><span class="p">)</span>
-<span class="gp">... </span>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">X</span><span class="p">,</span><span class="n">Y</span><span class="p">,</span><span class="n">atol</span><span class="o">=</span><span class="mf">1.e-4</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">X</span><span class="p">,</span><span class="n">Y</span><span class="p">,</span><span class="n">atol</span><span class="o">=</span><span class="mf">1.e-3</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">nsys</span><span class="p">,</span> <span class="n">nrhs</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">5</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">([</span><span class="n">solveRandom</span><span class="p">(</span><span class="n">nsys</span><span class="p">,</span><span class="n">ndof</span><span class="p">,</span><span class="n">nrhs</span><span class="p">)</span> <span class="k">for</span> <span class="n">ndof</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">]])</span>
 <span class="go">[True, True, True, True]</span>
@@ -2473,10 +2473,10 @@ It uses scaling of the variables to enhance the accuracy.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>a</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Coefficient of the third degree term.</li>
-<li><strong>b</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Coefficient of the second degree term.</li>
-<li><strong>c</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Coefficient of the first degree term.</li>
-<li><strong>d</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Constant in the third degree polynom.</li>
+<li><strong>a</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a>) – Coefficient of the third degree term.</li>
+<li><strong>b</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a>) – Coefficient of the second degree term.</li>
+<li><strong>c</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a>) – Coefficient of the first degree term.</li>
+<li><strong>d</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a>) – Constant in the third degree polynom.</li>
 </ul>
 </td>
 </tr>
@@ -2789,9 +2789,9 @@ the items are put in separate lists according to their length.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>items</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.8)"><em>list</em></a>) – A list of any items that can be accepted
+<li><strong>items</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.9)"><em>list</em></a>) – A list of any items that can be accepted
 as parameter of the len() function.</li>
-<li><strong>return_index</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, also return an index with the positions of the equal
+<li><strong>return_index</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True, also return an index with the positions of the equal
 length items in the original iterable.</li>
 </ul>
 </td>
@@ -2818,6 +2818,40 @@ of <code class="docutils literal notranslate"><span class="pre">col</span></code
 </dd></dl>
 
 <dl class="function">
+<dt id="arraytools.binsum">
+<code class="descclassname">arraytools.</code><code class="descname">binsum</code><span class="sig-paren">(</span><em>val</em>, <em>vbin</em>, <em>nbins=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/arraytools.html#binsum"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#arraytools.binsum" title="Permalink to this definition">¶</a></dt>
+<dd><p>Sum values in separate bins</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>val</strong> (<em>1-dim array_like</em><em> (</em><em>nval</em><em>)</em>) – The values to sum over the bins</li>
+<li><strong>vbin</strong> (<em>1-dim int array_like</em><em> (</em><em>nval</em><em>)</em>) – The bin number to which each of the values has to be added.
+Bin numbers should not be negative.</li>
+<li><strong>nbins</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em>, </em><em>optional</em>) – The number of bins. If not specified, it is set to vbin.max()+1.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>array (nbins)</em> – The sums of the values dropped in the respective bins. The data
+type is the same as the input values.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">val</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">7</span><span class="p">,</span><span class="mi">8</span><span class="p">,</span><span class="mi">9</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">binsum</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">])</span>
+<span class="go">array([10, 10, 10, 10,  5])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">binsum</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span> <span class="n">nbins</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
+<span class="go">array([20, 10,  0, 10,  5,  0])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">binsum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="o">/</span><span class="mf">3.</span><span class="p">,[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">])</span>
+<span class="go">array([ 1.,  4.])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="function">
 <dt id="arraytools.complement">
 <code class="descclassname">arraytools.</code><code class="descname">complement</code><span class="sig-paren">(</span><em>index</em>, <em>n=-1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/arraytools.html#complement"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#arraytools.complement" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the complement of an index in a range(0,n).</p>
@@ -2833,7 +2867,7 @@ and the return value will be the numbers in range(0,n) not included
 in index.
 If boolean, False value flag elements to be included (having a value
 True) in the output.</li>
-<li><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Upper limit for the range of numbers. If <cite>index</cite> is of
+<li><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Upper limit for the range of numbers. If <cite>index</cite> is of
 type integer and <cite>n</cite> is not specified or is negative, it will be set
 equal to the largest number in <cite>index</cite> plus 1. If <cite>index</cite> is of type
 boolean and <cite>n</cite> is larger than the length of <cite>index</cite>, <cite>index</cite> will be
@@ -2949,7 +2983,7 @@ or -1 if their elements are not the same or not in the same order.</p>
 
 <dl class="function">
 <dt id="arraytools.findEqualRows">
-<code class="descclassname">arraytools.</code><code class="descname">findEqualRows</code><span class="sig-paren">(</span><em>a</em>, <em>permutations='none'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/arraytools.html#findEqualRows"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#arraytools.findEqualRows" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">arraytools.</code><code class="descname">findEqualRows</code><span class="sig-paren">(</span><em>a</em>, <em>permutations=''</em>, <em>return_perm=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/arraytools.html#findEqualRows"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#arraytools.findEqualRows" title="Permalink to this definition">¶</a></dt>
 <dd><p>Find equal rows in a 2-dim array.</p>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
@@ -2957,17 +2991,18 @@ or -1 if their elements are not the same or not in the same order.</p>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>a</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, 2-dim) – The array in which to find the equal rows.</li>
-<li><strong>permutations</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – <p>Defines which permutations of the row data are allowed while still
+<li><strong>permutations</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – <p>Defines which permutations of the row data are allowed while still
 considering the rows equal. Possible values are:</p>
 <ul>
-<li>’none’: no permutations are allowed: rows must match the same data
-at the same positions. This is the default;</li>
 <li>’roll’: rolling is allowed. Rows that can be transformed into
 each other by rolling are considered equal;</li>
 <li>’all’: any permutation of the same data will be considered an
 equal row.</li>
 </ul>
+<p>Any other value will not allow permutations: rows must match
+exactly, with the same data at the same positions. This is the default.</p>
 </li>
+<li><strong>return_perm</strong> (<em>also returns an index identifying the permutation that</em>) – was performed for each row.</li>
 </ul>
 </td>
 </tr>
@@ -2977,6 +3012,12 @@ together.</li>
 <li><strong>ok</strong> (<em>1-dim bool array</em>) – An array flagging the rows in the order of <code class="docutils literal notranslate"><span class="pre">index</span></code> with True if
 it is the first row of a group of equal rows, or with False if the
 row is equal to the previous.</li>
+<li><strong>perm</strong> (<em>None, 1-dim or 2-dim int array</em>) – The permutations that were done on the rows to obtain equal rows.
+For permutations=’all’, this is a 2-dim array with for every row
+the original positions of the elements of the sorted rows. For
+permutations=’roll’ it is the number of positions the array was
+rolled to be identical to the sorted row. If no permutations are
+allowed, a None is returned.</li>
 </ul>
 </p>
 </td>
@@ -3112,9 +3153,9 @@ rows for each of the rows of <code class="docutils literal notranslate"><span cl
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>a</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, 2-dim) – Array from which to find the unique rows.</li>
-<li><strong>permutations</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, rows which are permutations of the same data are considered
+<li><strong>permutations</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True, rows which are permutations of the same data are considered
 equal. The default is to consider permutations as different.</li>
-<li><strong>roll</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, rows which can be rolled into the same contents are
+<li><strong>roll</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True, rows which can be rolled into the same contents are
 considered equal.</li>
 </ul>
 </td>
@@ -3171,8 +3212,8 @@ the target value.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>values</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.8)"><em>list</em></a>) – List of float values.</li>
-<li><strong>target</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Target value to look up in list.</li>
+<li><strong>values</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.9)"><em>list</em></a>) – List of float values.</li>
+<li><strong>target</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a>) – Target value to look up in list.</li>
 </ul>
 </td>
 </tr>
@@ -3204,8 +3245,8 @@ the target value.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>values</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.8)"><em>list</em></a>) – List of float values.</li>
-<li><strong>target</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Target value to look up in list.</li>
+<li><strong>values</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.9)"><em>list</em></a>) – List of float values.</li>
+<li><strong>target</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a>) – Target value to look up in list.</li>
 </ul>
 </td>
 </tr>
@@ -3440,7 +3481,7 @@ obtained with <code class="docutils literal notranslate"><span class="pre">val[m
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>a</strong> (2-dim <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Any 2-dim array.</li>
-<li><strong>col</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Column number on which values to collect the rows.</li>
+<li><strong>col</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Column number on which values to collect the rows.</li>
 </ul>
 </td>
 </tr>
@@ -3825,7 +3866,7 @@ the bin index for each individual entry in the data set.</p>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>a</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Input data. The histogram is computed over the flattened array.</li>
-<li><strong>bins</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> or </em><em>sequence of scalars.</em>) – If <cite>bins</cite> is an int, it defines the number of equal-width bins
+<li><strong>bins</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em> or </em><em>sequence of scalars.</em>) – If <cite>bins</cite> is an int, it defines the number of equal-width bins
 in the given range (nbins).
 If <cite>bins</cite> is a sequence, it defines the bin edges, including the
 rightmost edge, allowing for non-uniform bin widths. The number of
@@ -3833,7 +3874,7 @@ bins (nbins) is then equal to <cite>len(bins) - 1</cite>.
 A value <cite>v</cite> will be sorted in bin <cite>i</cite> if
 <cite>bins[i] &lt;= v &lt; bins[i+1]</cite>, except for the last bin, which will also
 contain the values equal to the right bin edge.</li>
-<li><strong>range`</strong> (<em>(</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em>)</em><em>, </em><em>optional.</em>) – The lower and upper range of the bins.
+<li><strong>range`</strong> (<em>(</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a><em>)</em><em>, </em><em>optional.</em>) – The lower and upper range of the bins.
 If not provided, range is simply (a.min(), a.max()). Values outside the
 range are ignored. This parameter is ignored if bins is a sequence.</li>
 </ul>
@@ -3890,7 +3931,7 @@ shifts one position down along the 0 axis.</p>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>a</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Array for which to create a moving view.</li>
-<li><strong>size</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Size of the moving view: this is the number of rows to include
+<li><strong>size</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Size of the moving view: this is the number of rows to include
 in the subarray.</li>
 </ul>
 </td>
@@ -3955,10 +3996,10 @@ using swapaxes(0,axis) allows to create moving views over any axis.</p>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>a</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – The array to be averaged.</li>
-<li><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Sample length along axis 0 over which to compute the average.</li>
-<li><strong>m0</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>, </em><em>optional</em>) – If provided, the first data row of <code class="docutils literal notranslate"><span class="pre">a</span></code> will be prepended to <code class="docutils literal notranslate"><span class="pre">a</span></code>
+<li><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Sample length along axis 0 over which to compute the average.</li>
+<li><strong>m0</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em>, </em><em>optional</em>) – If provided, the first data row of <code class="docutils literal notranslate"><span class="pre">a</span></code> will be prepended to <code class="docutils literal notranslate"><span class="pre">a</span></code>
 this number of times.</li>
-<li><strong>m1</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>, </em><em>optional</em>) – If provided, the last data row of <code class="docutils literal notranslate"><span class="pre">a</span></code> will  be appended to <code class="docutils literal notranslate"><span class="pre">a</span></code>
+<li><strong>m1</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em>, </em><em>optional</em>) – If provided, the last data row of <code class="docutils literal notranslate"><span class="pre">a</span></code> will  be appended to <code class="docutils literal notranslate"><span class="pre">a</span></code>
 this number of times.</li>
 </ul>
 </td>
@@ -4010,8 +4051,8 @@ with length a.shape[0].</p>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>shape</strong> (<em>tuple of ints</em>) – Shape of the array to create.</li>
-<li><strong>min</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Minimum value of the random numbers.</li>
-<li><strong>max</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Maximum value of the random numbers.</li>
+<li><strong>min</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a>) – Minimum value of the random numbers.</li>
+<li><strong>max</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a>) – Maximum value of the random numbers.</li>
 </ul>
 </td>
 </tr>
@@ -4064,7 +4105,7 @@ that accept an input as either an int or a list of floats.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>div</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>, or </em><em>list of floats in the range</em><em> [</em><em>0.0</em><em>, </em><em>1.0</em><em>]</em><em></em>) – If it is an integer, it specifies the number of equal sized parts
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>div</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em>, or </em><em>list of floats in the range</em><em> [</em><em>0.0</em><em>, </em><em>1.0</em><em>]</em><em></em>) – If it is an integer, it specifies the number of equal sized parts
 in which the interval [0.0, 1.0] is to be divided.
 If a list of floats, its values should be monotonuously increasing
 from 0.0 to 1.0. The values are returned unchanged.</td>
@@ -4097,10 +4138,10 @@ If <cite>div</cite> is a an integer, returns the floating point values</li>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Number of intervals in which the range should be divided.
+<li><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Number of intervals in which the range should be divided.
 The number of values returned is <code class="docutils literal notranslate"><span class="pre">n+1</span></code>.</li>
-<li><strong>umin</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Starting value of the interval.</li>
-<li><strong>umax</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Ending value of the interval.</li>
+<li><strong>umin</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a>) – Starting value of the interval.</li>
+<li><strong>umax</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a>) – Ending value of the interval.</li>
 </ul>
 </td>
 </tr>
@@ -4135,9 +4176,9 @@ empty array is returned.</p>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
 <li><strong>x</strong> (float <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – Values in the range 0.0 to 1.0, to be pulled to/pushed from ends.</li>
-<li><strong>e0</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Attractor force to the start of the interval (0.0). A negative
+<li><strong>e0</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a>) – Attractor force to the start of the interval (0.0). A negative
 value will push the values away from this point.</li>
-<li><strong>e1</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Attractor force to the end of the interval (1.0). A negative
+<li><strong>e1</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a>) – Attractor force to the end of the interval (1.0). A negative
 value will push the values away from this point.</li>
 </ul>
 </td>
@@ -4176,12 +4217,12 @@ seed values.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Positive integer: the number of elements (yielding <cite>n+1</cite>
+<li><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Positive integer: the number of elements (yielding <cite>n+1</cite>
 parameter values).</li>
-<li><strong>e0</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Attractor force at the start of the interval. A value larger
+<li><strong>e0</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a>) – Attractor force at the start of the interval. A value larger
 than zero will attract the points closer to 0.0, while
 a negative value will repulse them.</li>
-<li><strong>e1</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Attractor force at the end of the interval. A value larger
+<li><strong>e1</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a>) – Attractor force at the end of the interval. A value larger
 than zero will attract the points closer to 1.0, while
 a negative value will repulse them.</li>
 </ul>
@@ -4236,12 +4277,12 @@ seed values.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – The number of intervals in which to divide the range. This will
+<li><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – The number of intervals in which to divide the range. This will
 yield <cite>n+1</cite> parameter values.</li>
 <li><strong>nuni</strong> (<em>0..n-1</em>) – The number of intervals at the end of the range that
 will have equal length. If n &lt; 2, this function is equivalent
 with <cite>seed(n,e0,0.0)</cite>.</li>
-<li><strong>e0</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Attractor for the start of the range.
+<li><strong>e0</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a>) – Attractor for the start of the range.
 A value larger than zero will attract the points closer to the
 startpoint, while a negative value will repulse them.</li>
 </ul>
@@ -4322,9 +4363,9 @@ unchanged in an array.</li>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
-<li><strong>seed0</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> or </em><em>list of floats</em>) – Subdivisions along the first parametric direction</li>
-<li><strong>seed1</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> or </em><em>list of floats</em>) – Subdivisions along the second parametric direction</li>
-<li><strong>seed2</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> or </em><em>list of floats</em>) – Subdivisions along the third parametric direction</li>
+<li><strong>seed0</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em> or </em><em>list of floats</em>) – Subdivisions along the first parametric direction</li>
+<li><strong>seed1</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em> or </em><em>list of floats</em>) – Subdivisions along the second parametric direction</li>
+<li><strong>seed2</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em> or </em><em>list of floats</em>) – Subdivisions along the third parametric direction</li>
 <li><strong>these parameters are integer values the divisions will be equally</strong> (<em>If</em>) – </li>
 <li><strong>between 0 and 1.</strong> (<em>spaced</em>) – </li>
 </ul>
@@ -4366,7 +4407,7 @@ unchanged in an array.</li>
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>val</strong> (<em>float array</em><em> (</em><em>nelems</em><em>,</em><em>nplex</em><em>,</em><em>nval</em><em>)</em>) – Array with <code class="docutils literal notranslate"><span class="pre">nval</span></code> values at <code class="docutils literal notranslate"><span class="pre">nplex</span></code> nodes of <code class="docutils literal notranslate"><span class="pre">nelems</span></code> elements.</li>
 <li><strong>elems</strong> (<em>int array</em><em> (</em><em>nelems</em><em>,</em><em>nplex</em><em>)</em>) – The node indices of the elements.</li>
-<li><strong>nnod</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>, </em><em>optional</em>) – If provided, the length of the output arrays will be set to
+<li><strong>nnod</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em>, </em><em>optional</em>) – If provided, the length of the output arrays will be set to
 this value. It should be higher than the highest node number
 appering in elems. The default will set it automatically to
 <code class="docutils literal notranslate"><span class="pre">elems.max()</span> <span class="pre">+</span> <span class="pre">1</span></code>.</li>
@@ -4402,7 +4443,7 @@ appering in elems. The default will set it automatically to
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>val</strong> (<em>float array</em><em> (</em><em>nelems</em><em>,</em><em>nplex</em><em>,</em><em>nval</em><em>)</em>) – Array with <code class="docutils literal notranslate"><span class="pre">nval</span></code> values at <code class="docutils literal notranslate"><span class="pre">nplex</span></code> nodes of <code class="docutils literal notranslate"><span class="pre">nelems</span></code> elements.</li>
 <li><strong>elems</strong> (<em>int array</em><em> (</em><em>nelems</em><em>,</em><em>nplex</em><em>)</em>) – The node indices of the elements.</li>
-<li><strong>nnod</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>, </em><em>optional</em>) – If provided, the length of the output arrays will be set to
+<li><strong>nnod</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em>, </em><em>optional</em>) – If provided, the length of the output arrays will be set to
 this value. It should be higher than the highest node number
 appering in elems. The default will set it automatically to
 <code class="docutils literal notranslate"><span class="pre">elems.max()</span> <span class="pre">+</span> <span class="pre">1</span></code>.</li>
@@ -4437,12 +4478,12 @@ Finally, the groups are concatenated with a <cite>linesep</cite> separator.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>data</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.8)"><em>list</em></a><em> or </em><em>array.</em>) – List or array with data. If an array, if will be flattened.</li>
-<li><strong>npl</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Maximum number of items per group. Items will be concatenated
+<li><strong>data</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.9)"><em>list</em></a><em> or </em><em>array.</em>) – List or array with data. If an array, if will be flattened.</li>
+<li><strong>npl</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Maximum number of items per group. Items will be concatenated
 groups of this number of items. The last group
 may contain less items.</li>
-<li><strong>sep</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – Separator to add between individual items in a group.</li>
-<li><strong>linesep</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – Separator to add between groups. The default (newline) will
+<li><strong>sep</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – Separator to add between individual items in a group.</li>
+<li><strong>linesep</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – Separator to add between groups. The default (newline) will
 put each group of <cite>npl</cite> items on a separate line.</li>
 <li><strong>fmt</strong> (<em>callable</em>) – Used to convert a single item to a string. Default
 is the Python built-in string converter.</li>
@@ -4494,7 +4535,7 @@ is the Python built-in string converter.</li>
         <li class="right" >
           <a href="mesh.html" title="3. mesh — Finite element meshes in pyFormex."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -4502,7 +4543,7 @@ is the Python built-in string converter.</li>
     <span class="left">
         &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Sep 17, 2020.
+      Last updated on Oct 24, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

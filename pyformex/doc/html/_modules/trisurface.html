@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>trisurface &#8212; pyFormex 2.0 documentation</title>
+    <title>trisurface &#8212; pyFormex 2.1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,7 +97,7 @@
   <h1>Source code for trisurface</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 2.0  (Mon Sep 14 12:29:05 CEST 2020)</span>
+<span class="c1">##  This file is part of pyFormex 2.1  (Sat Oct 24 14:52:22 CEST 2020)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
@@ -571,7 +571,7 @@
 <span class="sd">        &gt;&gt;&gt; from pyformex.simple import sphere</span>
 <span class="sd">        &gt;&gt;&gt; S = sphere(8)</span>
 <span class="sd">        &gt;&gt;&gt; I = S.volumeInertia()</span>
-<span class="sd">        &gt;&gt;&gt; print(I.mass)  # doctest: +ELLIPSIS</span>
+<span class="sd">        &gt;&gt;&gt; print(I.mass)</span>
 <span class="sd">        4.1526...</span>
 <span class="sd">        &gt;&gt;&gt; print(I.ctr)</span>
 <span class="sd">        [ 0.  0.  0.]</span>
@@ -1210,21 +1210,24 @@
         <span class="k">return</span> <span class="n">TriSurface</span><span class="p">(</span><span class="n">coordsNew</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">,</span> <span class="n">prop</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">prop</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="TriSurface.dualMesh"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.dualMesh">[docs]</a>    <span class="k">def</span> <span class="nf">dualMesh</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">&#39;median&#39;</span><span class="p">):</span>
+<div class="viewcode-block" id="TriSurface.dualMesh"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.dualMesh">[docs]</a>    <span class="nd">@utils</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s1">&#39;warn_dualMesh&#39;</span><span class="p">)</span>
+    <span class="k">def</span> <span class="nf">dualMesh</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">&#39;median&#39;</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the dual mesh of a compacted triangulated surface.</span>
 
-<span class="sd">        It creates a new triangular mesh where all triangles with prop `p`</span>
+<span class="sd">        Creates a new triangular mesh where all triangles with prop `p`</span>
 <span class="sd">        represent the dual mesh region around the original surface node `p`.</span>
-<span class="sd">        For more info, see http://users.led-inc.eu/~phk/mesh-dualmesh.html.</span>
 
-<span class="sd">        - `method`: &#39;median&#39; or &#39;voronoi&#39;.</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        method: &#39;median&#39; | &#39;voronoi&#39;</span>
 
-<span class="sd">        Returns:</span>
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Mesh</span>
+<span class="sd">            The dual Mesh. The elements have property numbers equal to</span>
+<span class="sd">            the node number around which they are based.</span>
 
-<span class="sd">        - `method` = &#39;median&#39;: the Median dual mesh and the area of the region</span>
-<span class="sd">          around each node. The sum of the node-based areas is equal to the</span>
-<span class="sd">          original surface area.</span>
-<span class="sd">        - `method` = &#39;voronoi&#39;: the Voronoi polyeders and a None.</span>
+<span class="sd">        .. Note: This needs more explanation.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">ncoords</span><span class="p">()</span><span class="o">!=</span><span class="bp">self</span><span class="o">.</span><span class="n">compact</span><span class="p">()</span><span class="o">.</span><span class="n">ncoords</span><span class="p">():</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Expected a compacted surface&quot;</span><span class="p">)</span>
@@ -1238,11 +1241,7 @@
         <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">conn</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">nconn</span><span class="p">):</span>
             <span class="n">p</span><span class="p">[</span><span class="n">conn</span><span class="p">[</span><span class="n">conn</span><span class="o">&gt;-</span><span class="mi">1</span><span class="p">]]</span><span class="o">=</span><span class="n">i</span>
         <span class="n">Q</span> <span class="o">=</span> <span class="n">Q</span><span class="o">.</span><span class="n">setProp</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s1">&#39;voronoi&#39;</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">Q</span><span class="p">,</span> <span class="kc">None</span>
-        <span class="n">nodalAreas</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">([</span><span class="n">Q</span><span class="o">.</span><span class="n">selectProp</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="o">.</span><span class="n">area</span><span class="p">()</span>
-                                 <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">Q</span><span class="o">.</span><span class="n">propSet</span><span class="p">()))])</span>
-        <span class="k">return</span> <span class="n">Q</span><span class="p">,</span> <span class="n">nodalAreas</span></div>
+        <span class="k">return</span> <span class="n">Q</span></div>
 
 
     <span class="c1">##################  Partitioning a surface  #############################</span>
@@ -2449,7 +2448,7 @@
                       <span class="n">check</span><span class="o">=</span><span class="n">check</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="n">verbose</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="TriSurface.inside"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.inside">[docs]</a>    <span class="k">def</span> <span class="nf">inside</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pts</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">&#39;gts&#39;</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="s1">&#39;auto&#39;</span><span class="p">,</span> <span class="n">multi</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="TriSurface.inside"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.inside">[docs]</a>    <span class="k">def</span> <span class="nf">inside</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pts</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">&#39;gts&#39;</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="s1">&#39;auto&#39;</span><span class="p">,</span> <span class="n">multi</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">tmpdir</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Test which of the points pts are inside the surface.</span>
 
 <span class="sd">        Parameters</span>
@@ -2465,6 +2464,14 @@
 
 <span class="sd">        tol: float</span>
 <span class="sd">            Tolerance on equality of floating point values.</span>
+<span class="sd">        multi: bool</span>
+<span class="sd">            If True, uses multiprocessing to speed up the operation.</span>
+<span class="sd">            Only available with method &#39;gts&#39;.</span>
+<span class="sd">        tmpdir: :term:`path_like`</span>
+<span class="sd">            If specified, it is a directory path where the intermediate</span>
+<span class="sd">            results from the gtsinside program are stored. The default</span>
+<span class="sd">            is to use temporary directories and destroy the intermediary</span>
+<span class="sd">            results.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -2477,7 +2484,7 @@
         <span class="n">pts</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">pts</span><span class="p">)</span><span class="o">.</span><span class="n">points</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s1">&#39;gts&#39;</span><span class="p">:</span>
             <span class="kn">from</span> <span class="nn">pyformex.plugins.pyformex_gts</span> <span class="k">import</span> <span class="n">inside</span>
-            <span class="k">return</span> <span class="n">inside</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pts</span><span class="p">,</span> <span class="n">tol</span><span class="p">,</span> <span class="n">multi</span><span class="o">=</span><span class="n">multi</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">inside</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pts</span><span class="p">,</span> <span class="n">tol</span><span class="p">,</span> <span class="n">multi</span><span class="o">=</span><span class="n">multi</span><span class="p">,</span> <span class="n">tmpdir</span><span class="o">=</span><span class="n">tmpdir</span><span class="p">)</span>
         <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s1">&#39;vtk&#39;</span><span class="p">:</span>
             <span class="kn">from</span> <span class="nn">pyformex.plugins.vtk_itf</span> <span class="k">import</span> <span class="n">inside</span>
             <span class="k">return</span> <span class="n">inside</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pts</span><span class="p">,</span> <span class="n">tol</span><span class="p">)</span></div>
@@ -2809,7 +2816,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -2817,7 +2824,7 @@
     <span class="left">
         &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Sep 20, 2020.
+      Last updated on Oct 24, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

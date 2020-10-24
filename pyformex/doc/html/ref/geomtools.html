@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>20. geomtools — Basic geometrical operations. &#8212; pyFormex 2.0 documentation</title>
+    <title>20. geomtools — Basic geometrical operations. &#8212; pyFormex 2.1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="geomfile.html" title="19. geomfile — Export/import of files in pyFormex’s native PGF format"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -416,7 +416,7 @@ corresponding points will coincide.</p>
 If ‘pair’, nq1 and nq2 should be equal (or 1) and the
 intersection of pairs of lines is computed (using broadcasting
 for length 1 data).</li>
-<li><strong>times</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, return the parameter values of the intersection
+<li><strong>times</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True, return the parameter values of the intersection
 points instead of the coordinates (see Notes).</li>
 </ul>
 </td>
@@ -558,7 +558,7 @@ parallel to the plane.</p>
 <li><strong>p1</strong> (<a class="reference internal" href="../glossary.html#term-coords-like"><span class="xref std std-term">coords_like</span></a> (nlines,3)) – The second point defining the lines to intersect.</li>
 <li><strong>method</strong> (<em>'line' | 'segment' | ' ray'</em>) – Define whether the points <code class="docutils literal notranslate"><span class="pre">p</span></code> and <code class="docutils literal notranslate"><span class="pre">p1</span></code> define an infinitely
 long line, a finite segment p-p1 or a half infinite ray (p-&gt;p1).</li>
-<li><strong>atol</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – Tolerance to be used in deciding whether an intersection point on
+<li><strong>atol</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a>) – Tolerance to be used in deciding whether an intersection point on
 a border edge is inside the surface or not.</li>
 </ul>
 </td>
@@ -1007,7 +1007,7 @@ the lines.</p>
 <li><strong>X</strong> (<a class="reference internal" href="../glossary.html#term-coords-like"><span class="xref std std-term">coords_like</span></a> (npts,3)) – An array of points.</li>
 <li><strong>p</strong> (<a class="reference internal" href="../glossary.html#term-coords-like"><span class="xref std std-term">coords_like</span></a> (nlines,3)) – An array of points which together with n define the lines.</li>
 <li><strong>n</strong> (<a class="reference internal" href="../glossary.html#term-coords-like"><span class="xref std std-term">coords_like</span></a> (nlines,3)) – An array of direction vectors which together with p define the lines.</li>
-<li><strong>atol</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em> or </em><em>float array</em><em> (</em><em>npts</em><em>,</em><em>)</em>) – A global or pointwise tolerance to be used in determining close points.</li>
+<li><strong>atol</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a><em> or </em><em>float array</em><em> (</em><em>npts</em><em>,</em><em>)</em>) – A global or pointwise tolerance to be used in determining close points.</li>
 </ul>
 </td>
 </tr>
@@ -1490,7 +1490,7 @@ simplex are in the range [0.0, 1.0].</p>
 simplexes. If the shape is (1,npts,3), the same points are
 tested against each of the simplexes. With a shape (nel, npts, 3)
 each simplex has its own set of points to be tested.</li>
-<li><strong>atol</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em>, </em><em>optional</em>) – If provided, points which are falling outside the simplex within
+<li><strong>atol</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a><em>, </em><em>optional</em>) – If provided, points which are falling outside the simplex within
 this tolerance (in parametric space), are also reported as inside.</li>
 </ul>
 </td>
@@ -1549,7 +1549,7 @@ simplex are in the range [0.0, 1.0].</p>
 simplexes. If the shape is (1,npts,3), the same points are
 tested against each of the simplexes. With a shape (nel, npts, 3)
 each simplex has its own set of points to be tested.</li>
-<li><strong>atol</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em>, </em><em>optional</em>) – If provided, points which are falling outside the simplex within
+<li><strong>atol</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a><em>, </em><em>optional</em>) – If provided, points which are falling outside the simplex within
 this tolerance (in parametric space), are also reported as inside.</li>
 </ul>
 </td>
@@ -1598,7 +1598,7 @@ are within the line segments.</p>
 <li><strong>P</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (nseg, 3)) – The points to test against the segments. The testing is done
 by pair: one point for each segment. The test pertains to the
 projection of the point on the line containing the segment.</li>
-<li><strong>atol</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em>, </em><em>optional</em>) – If provided, points which are falling outside the segment but within
+<li><strong>atol</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a><em>, </em><em>optional</em>) – If provided, points which are falling outside the segment but within
 this tolerance are also reported as inside.</li>
 </ul>
 </td>
@@ -1659,7 +1659,7 @@ are within the positive half-lines (rays).</p>
 <li><strong>P</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a> (nlines, 3)) – The points to test against the rays. The testing is done
 by pair: one point for each segment. The test pertains to the
 projection of the point on the line containing the ray.</li>
-<li><strong>atol</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a><em>, </em><em>optional</em>) – If provided, points which are falling outside the ray but within
+<li><strong>atol</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a><em>, </em><em>optional</em>) – If provided, points which are falling outside the ray but within
 this tolerance are also reported as inside.</li>
 </ul>
 </td>
@@ -1715,7 +1715,7 @@ equivalent:</p>
         <li class="right" >
           <a href="geomfile.html" title="19. geomfile — Export/import of files in pyFormex’s native PGF format"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1723,7 +1723,7 @@ equivalent:</p>
     <span class="left">
         &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Sep 17, 2020.
+      Last updated on Oct 24, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

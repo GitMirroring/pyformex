@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>plugins.pyformex_gts &#8212; pyFormex 2.0 documentation</title>
+    <title>plugins.pyformex_gts &#8212; pyFormex 2.1 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,7 +97,7 @@
   <h1>Source code for plugins.pyformex_gts</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 2.0  (Mon Sep 14 12:29:05 CEST 2020)</span>
+<span class="c1">##  This file is part of pyFormex 2.1  (Sat Oct 24 14:52:22 CEST 2020)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
@@ -288,7 +288,7 @@
 
 
 <span class="c1"># TODO: change pts to a Coords</span>
-<span class="k">def</span> <span class="nf">gtsinside</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pts</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+<span class="k">def</span> <span class="nf">gtsinside</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pts</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">tmpdir</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;_Test whether points are inside the surface.</span>
 
 <span class="sd">    pts is a plex-1 Formex.</span>
@@ -299,10 +299,11 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">S</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rollAxes</span><span class="p">(</span><span class="nb">dir</span><span class="p">)</span>
     <span class="n">P</span> <span class="o">=</span> <span class="n">pts</span><span class="o">.</span><span class="n">rollAxes</span><span class="p">(</span><span class="nb">dir</span><span class="p">)</span>
-    <span class="k">with</span> <span class="n">utils</span><span class="o">.</span><span class="n">TempDir</span><span class="p">()</span> <span class="k">as</span> <span class="n">tmpdir</span><span class="p">:</span>
-        <span class="n">tmp</span> <span class="o">=</span> <span class="n">tmpdir</span> <span class="o">/</span> <span class="s1">&#39;surface.gts&#39;</span>
-        <span class="n">tmp1</span> <span class="o">=</span> <span class="n">tmpdir</span> <span class="o">/</span> <span class="s1">&#39;points.dta&#39;</span>
-        <span class="n">tmp2</span> <span class="o">=</span> <span class="n">tmpdir</span> <span class="o">/</span> <span class="s1">&#39;result.out&#39;</span>
+    <span class="k">with</span> <span class="n">utils</span><span class="o">.</span><span class="n">ChDir</span><span class="p">(</span><span class="n">tmpdir</span><span class="p">)</span> <span class="k">as</span> <span class="n">tmpdir</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Using temp dir </span><span class="si">{tmpdir}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">tmp</span> <span class="o">=</span> <span class="s1">&#39;surface.gts&#39;</span>
+        <span class="n">tmp1</span> <span class="o">=</span> <span class="s1">&#39;points.dta&#39;</span>
+        <span class="n">tmp2</span> <span class="o">=</span> <span class="s1">&#39;result.out&#39;</span>
         <span class="c1">#print(&quot;Writing temp file %s&quot; % tmp)</span>
         <span class="n">S</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span> <span class="s1">&#39;gts&#39;</span><span class="p">)</span>
         <span class="c1">#print(&quot;Writing temp file %s&quot; % tmp1)</span>
@@ -312,17 +313,18 @@
 
         <span class="c1">#print(&quot;Performing inside testing&quot;)</span>
         <span class="n">cmd</span> <span class="o">=</span> <span class="s2">&quot;gtsinside </span><span class="si">%s</span><span class="s2"> </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">tmp</span><span class="p">,</span> <span class="n">tmp1</span><span class="p">)</span>
-        <span class="n">P</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">stdout</span><span class="o">=</span><span class="nb">open</span><span class="p">(</span><span class="n">tmp2</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">))</span>
+        <span class="n">tmp3</span> <span class="o">=</span> <span class="s1">&#39;result.stderr&#39;</span>
+        <span class="n">P</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">stdout</span><span class="o">=</span><span class="nb">open</span><span class="p">(</span><span class="n">tmp2</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">),</span> <span class="n">stderr</span><span class="o">=</span><span class="nb">open</span><span class="p">(</span><span class="n">tmp3</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">))</span>
         <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">returncode</span><span class="p">:</span>
             <span class="c1">#print(&quot;An error occurred during the testing.\nSee file %s for more details.&quot; % tmp2)</span>
             <span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="o">.</span><span class="n">stdout</span><span class="p">)</span>
             <span class="k">return</span> <span class="kc">None</span>
         <span class="c1">#print(&quot;Reading results from %s&quot; % tmp2)</span>
         <span class="n">ind</span> <span class="o">=</span> <span class="n">fromfile</span><span class="p">(</span><span class="n">tmp2</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">Int</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">ind</span>
+    <span class="k">return</span> <span class="n">ind</span>
 
 
-<div class="viewcode-block" id="inside"><a class="viewcode-back" href="../../ref/plugins.pyformex_gts.html#plugins.pyformex_gts.inside">[docs]</a><span class="k">def</span> <span class="nf">inside</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pts</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="s1">&#39;auto&#39;</span><span class="p">,</span> <span class="n">multi</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<div class="viewcode-block" id="inside"><a class="viewcode-back" href="../../ref/plugins.pyformex_gts.html#plugins.pyformex_gts.inside">[docs]</a><span class="k">def</span> <span class="nf">inside</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pts</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="s1">&#39;auto&#39;</span><span class="p">,</span> <span class="n">multi</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">tmpdir</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Test which of the points pts are inside the surface.</span>
 
 <span class="sd">    Parameters:</span>
@@ -351,6 +353,7 @@
     <span class="c1"># Add point numbers as property, to allow return of original numbers</span>
     <span class="n">pts</span><span class="o">.</span><span class="n">setProp</span><span class="p">(</span><span class="n">arange</span><span class="p">(</span><span class="n">pts</span><span class="o">.</span><span class="n">nelems</span><span class="p">()))</span>
     <span class="n">pts</span> <span class="o">=</span> <span class="n">pts</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">pts</span><span class="o">.</span><span class="n">testBbox</span><span class="p">(</span><span class="n">bb</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="n">atol</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Clipped points: </span><span class="si">{pts.prop}</span><span class="s2">&quot;</span><span class="p">)</span>
 
     <span class="n">ins</span> <span class="o">=</span> <span class="n">zeros</span><span class="p">((</span><span class="mi">3</span><span class="p">,</span> <span class="n">pts</span><span class="o">.</span><span class="n">nelems</span><span class="p">()),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">scriptMode</span> <span class="o">==</span> <span class="s1">&#39;script&#39;</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">multi</span><span class="p">:</span>
@@ -360,14 +363,15 @@
             <span class="c1"># !! gtsinside seems to fail sometimes when using clipping</span>
             <span class="n">S</span> <span class="o">=</span> <span class="bp">self</span>  <span class="c1"># .clip(testBbox(self,bb,dirs=dirs,atol=atol),compact=False)</span>
             <span class="c1"># find inside points shooting in direction i</span>
-            <span class="n">ok</span> <span class="o">=</span> <span class="n">gtsinside</span><span class="p">(</span><span class="n">S</span><span class="p">,</span> <span class="n">pts</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="n">i</span><span class="p">)</span>
+            <span class="n">ok</span> <span class="o">=</span> <span class="n">gtsinside</span><span class="p">(</span><span class="n">S</span><span class="p">,</span> <span class="n">pts</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="n">i</span><span class="p">,</span>
+                           <span class="n">tmpdir</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">tmpdir</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span>
+                           <span class="n">Path</span><span class="p">(</span><span class="n">tmpdir</span><span class="p">)</span><span class="o">/</span><span class="n">f</span><span class="s2">&quot;gtsinside-</span><span class="si">{i}</span><span class="s2">&quot;</span><span class="p">)</span>
             <span class="n">ins</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">ok</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">tasks</span> <span class="o">=</span> <span class="p">[(</span><span class="n">gtsinside</span><span class="p">,</span> <span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pts</span><span class="p">,</span> <span class="n">i</span><span class="p">))</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)]</span>
         <span class="n">ind</span> <span class="o">=</span> <span class="n">multitask</span><span class="p">(</span><span class="n">tasks</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
             <span class="n">ins</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">ind</span><span class="p">[</span><span class="n">i</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">True</span>
-
     <span class="n">ok</span> <span class="o">=</span> <span class="n">where</span><span class="p">(</span><span class="n">ins</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
     <span class="k">return</span> <span class="n">pts</span><span class="o">.</span><span class="n">prop</span><span class="p">[</span><span class="n">ok</span><span class="p">]</span></div>
 
@@ -390,7 +394,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -398,7 +402,7 @@
     <span class="left">
         &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Sep 20, 2020.
+      Last updated on Oct 24, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
