@@ -40,6 +40,24 @@ import warnings
 
 import numpy as np
 
+def numpy_version():
+    """Return the numpy version as a tuple of ints.
+
+    This allow easy comparison with some required version.
+
+    Returns
+    -------
+    tuple
+        A tuple of three ints with the version of the loaded numpy module.
+
+    Examples
+    --------
+    >>> numpy_version() > (1, 9, 2)
+    True
+    """
+    return tuple(map(int, np.__version__.split('.')))
+
+
 # NOTE: this overrides the Python builtin function abs. This is no
 # problem because np.abs works just like abs on a simple values and arrays.
 # But do not be tempted to override Python's sum with np.sum, because
@@ -3335,8 +3353,13 @@ def findEqualRows(a, permutations='', return_perm=False):
     a = checkArray(a, ndim=2)
     if permutations == 'all':
         # Sort the rows
-        perm = np.argsort(a, axis=1)
-        a = np.take_along_axis(a, perm, 1)
+        if numpy_version() >= (1, 15, 0):
+            perm = np.argsort(a, axis=1)
+            a = np.take_along_axis(a, perm, 1)
+        else:
+            # Older numpy does not have take_along_axis
+            a = a.copy()
+            a.sort(axis=1)
     elif permutations == 'roll':
         # Roll the rows until smallest is in front
         perm = np.array([minroll(ai) for ai in a])
