@@ -241,6 +241,9 @@ def run(args, *, capture_output=True, encoding='utf-8', **kargs):
     if shell and 'executable' not in kargs:
         kargs['executable'] = os.environ.get('SHELL', '/bin/sh')
 
+    if 'stdout' not in kargs and 'stderr' not in kargs:
+        kargs['capture_output'] = capture_output
+
     # TODO: remove this when we make Python 3.7 the minimum
     # FIX FOR PYTHON 3.6 (has no capture_output parameter)
     import sys
@@ -251,10 +254,8 @@ def run(args, *, capture_output=True, encoding='utf-8', **kargs):
                                  'with capture_output.')
             kargs['stdout'] = subprocess.PIPE
             kargs['stderr'] = subprocess.PIPE
+            del kargs['capture_output']
     # REMOVE till here
-
-    if 'stdout' not in kargs and 'stderr' not in kargs:
-        kargs['capture_output'] = capture_output
 
     if encoding:
         kargs['encoding'] = encoding
