@@ -120,9 +120,9 @@ def writeOFF(fn, mesh):
     pf.verbose(1, f"Write OFF file {fn}")
     coords = mesh.coords
     elems = mesh.elems
-    with utils.File(fn, 'wb') as fil:
-        fil.write(b"OFF\n")
-        fil.write(b"%d %d 0\n" % (coords.shape[0], elems.shape[0]))
+    with utils.File(fn, 'w') as fil:
+        writeText(fil, "OFF\n")
+        writeText(fil, "%d %d 0\n" % (coords.shape[0], elems.shape[0]))
         writeData(fil, coords, fmt='%s', sep=' ')
         nelems = np.full_like(elems[:, :1], elems.shape[1])
         elemdata = np.column_stack([nelems, elems])
@@ -336,13 +336,13 @@ def writeGTS(fn, surf):
     coords = surf.coords
     edges = surf.getEdges()
     faces = surf.getElemEdges()
-    with utils.File(fn, 'wb') as fil:
-        fil.write(f"{coords.shape[0]} {edges.shape[0]} "
-                  f"{faces.shape[0]}\n".encode('latin1'))
+    with utils.File(fn, 'w') as fil:
+        writeText(fil, f"{coords.shape[0]} {edges.shape[0]} "
+                       f"{faces.shape[0]}\n")
         writeData(fil, coords, fmt='%f', sep=' ')
         writeData(fil, edges+1, fmt='%i', sep=' ')
         writeData(fil, faces+1, fmt='%i', sep=' ')
-        fil.write(f"#GTS file written by {pf.Version()}\n".encode('latin1'))
+        writeText(fil, f"#GTS file written by {pf.Version()}\n")
     pf.verbose(2, f"File size: {fn.size()} bytes")
 
 
@@ -662,10 +662,28 @@ def writeIData(fil, data, fmt, ind=1, sep=' ', end='\n'):
             raise ValueError("Index should have same length as data")
     # We need to write row by row
     for i in range(nrows):
-        fil.write(f"{ind[i]:d}  ".encode('utf-8'))
+        writeText(fil, f"{ind[i]:d}  ")
         np.savetxt(fil, val[i].reshape(1, -1), fmt=fmt,
                    delimiter=sep, newline=end)
 
+
+def writeText(fil, text):
+    """Write text to a file opened in text or binary mode
+
+    text can be either str or bytes. If not matching the open mode,
+    text is encoded to/decoded from utf-8
+    """
+    if 'b' in fil.mode:
+        if isinstance(text, bytes):
+            out = text
+        else:
+            out = text.encode('utf-8')
+    else:
+        if isinstance(text, bytes):
+            out = text.decode('utf-8')
+        else:
+            out = text
+    fil.write(out)
 
 
 # End
