@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>fileread &#8212; pyFormex 2.0 documentation</title>
+    <title>fileread &#8212; pyFormex 2.1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,7 +97,7 @@
   <h1>Source code for fileread</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 2.0  (Mon Sep 14 12:29:05 CEST 2020)</span>
+<span class="c1">##  This file is part of pyFormex 2.1  (Sat Oct 24 14:52:22 CEST 2020)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
@@ -138,7 +138,32 @@
 <span class="kn">from</span> <span class="nn">pyformex.coords</span> <span class="k">import</span> <span class="n">Coords</span>
 <span class="kn">from</span> <span class="nn">pyformex.mesh</span> <span class="k">import</span> <span class="n">Mesh</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;readOFF&#39;</span><span class="p">,</span> <span class="s1">&#39;readGTS&#39;</span><span class="p">,</span> <span class="s1">&#39;readSTL&#39;</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;readPGF&#39;</span><span class="p">,</span> <span class="s1">&#39;readOFF&#39;</span><span class="p">,</span> <span class="s1">&#39;readGTS&#39;</span><span class="p">,</span> <span class="s1">&#39;readSTL&#39;</span><span class="p">]</span>
+
+
+<div class="viewcode-block" id="readPGF"><a class="viewcode-back" href="../ref/fileread.html#fileread.readPGF">[docs]</a><span class="k">def</span> <span class="nf">readPGF</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">count</span><span class="o">=-</span><span class="mi">1</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Read a pyFormex Geometry File.</span>
+
+<span class="sd">    A pyFormex Geometry File can store multiple geometrical objects in a</span>
+<span class="sd">    native format that can be efficiently read back into pyformex.</span>
+<span class="sd">    The format is portable over different pyFormex versions and</span>
+<span class="sd">    even to other software.</span>
+
+<span class="sd">    - `filename`: the name of an existing pyFormex Geometry File. If the</span>
+<span class="sd">      filename ends on &#39;.gz&#39;, it is considered to be a gzipped file and</span>
+<span class="sd">      will be uncompressed transparently during the reading.</span>
+
+<span class="sd">    Returns a dictionary with the geometric objects read from the file.</span>
+<span class="sd">    If object names were stored in the file, they will be used as the keys.</span>
+<span class="sd">    Else, default names will be provided.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">geomfile</span>
+    <span class="n">filename</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">verbose</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">f</span><span class="s2">&quot;Read PGF file {filename.absolute()}&quot;</span><span class="p">)</span>
+    <span class="n">f</span> <span class="o">=</span> <span class="n">geomfile</span><span class="o">.</span><span class="n">GeometryFile</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">)</span>
+    <span class="n">objects</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">count</span><span class="p">)</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">verbose</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">f</span><span class="s2">&quot;Got {len(objects)} objects&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">objects</span></div>
 
 
 <div class="viewcode-block" id="readOFF"><a class="viewcode-back" href="../ref/fileread.html#fileread.readOFF">[docs]</a><span class="k">def</span> <span class="nf">readOFF</span><span class="p">(</span><span class="n">fn</span><span class="p">):</span>
@@ -410,13 +435,13 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="c1"># different line modes and the corresponding re&#39;s</span>
     <span class="n">solid</span><span class="p">,</span> <span class="n">facet</span><span class="p">,</span> <span class="n">outer</span><span class="p">,</span> <span class="n">vertex</span><span class="p">,</span> <span class="n">endloop</span><span class="p">,</span> <span class="n">endfacet</span><span class="p">,</span> <span class="n">endsolid</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
-    <span class="n">re_solid</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;\s*solid\s+.*&quot;</span><span class="p">)</span>
-    <span class="n">re_facet</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;\s*facet\s+normal\s+(?P&lt;data&gt;.*)&quot;</span><span class="p">)</span>
-    <span class="n">re_outer</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;\s*outer\s+loop\s*&quot;</span><span class="p">)</span>
-    <span class="n">re_vertex</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;\s*vertex\s+(?P&lt;data&gt;.*)&quot;</span><span class="p">)</span>
-    <span class="n">re_endloop</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;\s*endloop\s*&quot;</span><span class="p">)</span>
-    <span class="n">re_endfacet</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;\s*endfacet\s*&quot;</span><span class="p">)</span>
-    <span class="n">re_endsolid</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;\s*endsolid\s*&quot;</span><span class="p">)</span>
+    <span class="n">re_solid</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;</span><span class="se">\\</span><span class="s2">s*solid</span><span class="se">\\</span><span class="s2">s+.*&quot;</span><span class="p">)</span>
+    <span class="n">re_facet</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;</span><span class="se">\\</span><span class="s2">s*facet</span><span class="se">\\</span><span class="s2">s+normal</span><span class="se">\\</span><span class="s2">s+(?P&lt;data&gt;.*)&quot;</span><span class="p">)</span>
+    <span class="n">re_outer</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;</span><span class="se">\\</span><span class="s2">s*outer</span><span class="se">\\</span><span class="s2">s+loop</span><span class="se">\\</span><span class="s2">s*&quot;</span><span class="p">)</span>
+    <span class="n">re_vertex</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;</span><span class="se">\\</span><span class="s2">s*vertex</span><span class="se">\\</span><span class="s2">s+(?P&lt;data&gt;.*)&quot;</span><span class="p">)</span>
+    <span class="n">re_endloop</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;</span><span class="se">\\</span><span class="s2">s*endloop</span><span class="se">\\</span><span class="s2">s*&quot;</span><span class="p">)</span>
+    <span class="n">re_endfacet</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;</span><span class="se">\\</span><span class="s2">s*endfacet</span><span class="se">\\</span><span class="s2">s*&quot;</span><span class="p">)</span>
+    <span class="n">re_endsolid</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;</span><span class="se">\\</span><span class="s2">s*endsolid</span><span class="se">\\</span><span class="s2">s*&quot;</span><span class="p">)</span>
     <span class="n">re_expect</span> <span class="o">=</span> <span class="p">{</span>
         <span class="n">solid</span><span class="p">:</span> <span class="n">re_solid</span><span class="p">,</span>
         <span class="n">facet</span><span class="p">:</span> <span class="n">re_facet</span><span class="p">,</span>
@@ -767,7 +792,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -775,7 +800,7 @@
     <span class="left">
         &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Sep 20, 2020.
+      Last updated on Oct 24, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>36. process — Executing external commands. &#8212; pyFormex 2.0 documentation</title>
+    <title>36. process — Executing external commands. &#8212; pyFormex 2.1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="olist.html" title="35. olist — Some convenient shortcuts for common list operations."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -120,7 +120,7 @@
   <div class="section" id="module-process">
 <span id="process-executing-external-commands"></span><span id="sec-ref-process"></span><h1>36. <a class="reference internal" href="#module-process" title="process: Executing external commands."><code class="xref py py-mod docutils literal notranslate"><span class="pre">process</span></code></a> — Executing external commands.<a class="headerlink" href="#module-process" title="Permalink to this headline">¶</a></h1>
 <p>This module provides some functions for executing external commands in
-a subprocess. They are based on the standard Python <a class="reference external" href="https://docs.python.org/3/library/subprocess.html#module-subprocess" title="(in Python v3.8)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">subprocess</span></code></a>
+a subprocess. They are based on the standard Python <a class="reference external" href="https://docs.python.org/3/library/subprocess.html#module-subprocess" title="(in Python v3.9)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">subprocess</span></code></a>
 module, but provide some practical enhancements.</p>
 <p>Contents:</p>
 <ul class="simple">
@@ -129,7 +129,7 @@ process.</li>
 <li><a class="reference internal" href="#process.run" title="process.run"><code class="xref py py-func docutils literal notranslate"><span class="pre">run()</span></code></a> runs a command in a subprocess and waits for it to finish.
 Returns a <a class="reference internal" href="#process.DoneProcess" title="process.DoneProcess"><code class="xref py py-class docutils literal notranslate"><span class="pre">DoneProcess</span></code></a> about the outcome.</li>
 <li><a class="reference internal" href="#process.start" title="process.start"><code class="xref py py-func docutils literal notranslate"><span class="pre">start()</span></code></a> starts a subprocess and does not wait for it.
-Returns a <a class="reference external" href="https://docs.python.org/3/library/subprocess.html#subprocess.Popen" title="(in Python v3.8)"><code class="xref py py-class docutils literal notranslate"><span class="pre">subprocess.Popen</span></code></a> instance that can be used to communicate
+Returns a <a class="reference external" href="https://docs.python.org/3/library/subprocess.html#subprocess.Popen" title="(in Python v3.9)"><code class="xref py py-class docutils literal notranslate"><span class="pre">subprocess.Popen</span></code></a> instance that can be used to communicate
 with the process.</li>
 </ul>
 <p>This module can be used independently from pyFormex.</p>
@@ -139,7 +139,7 @@ with the process.</li>
 <dt id="process.DoneProcess">
 <em class="property">class </em><code class="descclassname">process.</code><code class="descname">DoneProcess</code><span class="sig-paren">(</span><em>args</em>, <em>returncode</em>, <em>failed=False</em>, <em>timedout=False</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/process.html#DoneProcess"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#process.DoneProcess" title="Permalink to this definition">¶</a></dt>
 <dd><p>A class to return the outcome of a subprocess.</p>
-<p>This is a subclass of <a class="reference external" href="https://docs.python.org/3/library/subprocess.html#subprocess.CompletedProcess" title="(in Python v3.8)"><code class="xref py py-class docutils literal notranslate"><span class="pre">subprocess.CompletedProcess</span></code></a> with some
+<p>This is a subclass of <a class="reference external" href="https://docs.python.org/3/library/subprocess.html#subprocess.CompletedProcess" title="(in Python v3.9)"><code class="xref py py-class docutils literal notranslate"><span class="pre">subprocess.CompletedProcess</span></code></a> with some
 extra attributes.</p>
 <dl class="attribute">
 <dt id="process.DoneProcess.args">
@@ -149,7 +149,7 @@ extra attributes.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)">str</a> or sequence of arguments</td>
+<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)">str</a> or sequence of arguments</td>
 </tr>
 </tbody>
 </table>
@@ -166,7 +166,7 @@ process to flag some error condition.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body"><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)">int</a></td>
+<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body"><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)">int</a></td>
 </tr>
 </tbody>
 </table>
@@ -180,7 +180,7 @@ process to flag some error condition.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)">str</a> or <a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#bytes" title="(in Python v3.8)">bytes</a> or <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.8)">None</a></td>
+<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)">str</a> or <a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#bytes" title="(in Python v3.9)">bytes</a> or <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.9)">None</a></td>
 </tr>
 </tbody>
 </table>
@@ -194,7 +194,7 @@ process to flag some error condition.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)">str</a> or <a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#bytes" title="(in Python v3.8)">bytes</a> or <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.8)">None</a></td>
+<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)">str</a> or <a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#bytes" title="(in Python v3.9)">bytes</a> or <a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.9)">None</a></td>
 </tr>
 </tbody>
 </table>
@@ -210,7 +210,7 @@ will be 127 in this case.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body"><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)">bool</a></td>
+<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body"><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)">bool</a></td>
 </tr>
 </tbody>
 </table>
@@ -224,7 +224,7 @@ will be 127 in this case.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body"><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)">bool</a></td>
+<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body"><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)">bool</a></td>
 </tr>
 </tbody>
 </table>
@@ -240,7 +240,7 @@ will be 127 in this case.</p>
 <code class="descclassname">process.</code><code class="descname">run</code><span class="sig-paren">(</span><em>args</em>, <em>*</em>, <em>capture_output=True</em>, <em>encoding='utf-8'</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/process.html#run"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#process.run" title="Permalink to this definition">¶</a></dt>
 <dd><p>Execute a command through the operating system.</p>
 <p>Run an external command and wait for its termination.
-This uses Python3’s <a class="reference external" href="https://docs.python.org/3/library/subprocess.html#subprocess.run" title="(in Python v3.8)"><code class="xref py py-func docutils literal notranslate"><span class="pre">subprocess.run()</span></code></a> with the following
+This uses Python3’s <a class="reference external" href="https://docs.python.org/3/library/subprocess.html#subprocess.run" title="(in Python v3.9)"><code class="xref py py-func docutils literal notranslate"><span class="pre">subprocess.run()</span></code></a> with the following
 enhancements:</p>
 <ul class="simple">
 <li>If a string is passed as <cite>args</cite> and <cite>shell</cite> is False, the string is
@@ -264,13 +264,13 @@ the first (<cite>args</cite>), all parameters should be specified by keyword.</p
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>args</strong> (<em>string</em><em> or </em><em>sequence of program arguments.</em>) – If a string is provided and <cite>shell</cite> is False (default), the string is
-split into a sequence of program arguments using <a class="reference external" href="https://docs.python.org/3/library/shlex.html#shlex.split" title="(in Python v3.8)"><code class="xref py py-func docutils literal notranslate"><span class="pre">shlex.split()</span></code></a>.</li>
-<li><strong>capture_output</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True (default), both stdout and stderr are captured and available
+split into a sequence of program arguments using <a class="reference external" href="https://docs.python.org/3/library/shlex.html#shlex.split" title="(in Python v3.9)"><code class="xref py py-func docutils literal notranslate"><span class="pre">shlex.split()</span></code></a>.</li>
+<li><strong>capture_output</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True (default), both stdout and stderr are captured and available
 from the returned <a class="reference internal" href="#process.DoneProcess" title="process.DoneProcess"><code class="xref py py-class docutils literal notranslate"><span class="pre">DoneProcess</span></code></a>. Specifying any of <cite>stdout</cite> or
 <cite>stderr</cite> values will however override the capture_output setting.</li>
-<li><strong>encoding</strong> (<em>string</em><em> or </em><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.8)"><em>None</em></a>) – The captured stdout and stderr are returned as strings by default.
+<li><strong>encoding</strong> (<em>string</em><em> or </em><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.9)"><em>None</em></a>) – The captured stdout and stderr are returned as strings by default.
 Specifying None will return them as bytes.</li>
-<li><strong>shell</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – Default is False. If True, the command will be run in a new shell.
+<li><strong>shell</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – Default is False. If True, the command will be run in a new shell.
 This uses more resources and may pose a security risk.
 Unless you need some shell functionality (parameter expansion,
 compound commands, pipes), the advised way to
@@ -281,16 +281,16 @@ program specified in <cite>args</cite> is not in your PATH, or,
 when <cite>shell</cite> is True, if you want to use shell other than
 the default: the value of the ‘SHELL’ environment variable,
 or ‘/bin/sh/’.</li>
-<li><strong>timeout</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – If provided, this is the maximum number of seconds the process is
+<li><strong>timeout</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – If provided, this is the maximum number of seconds the process is
 allowed to run. If a timeout condition occurs, the
 subprocess.TimeoutExpired exception is caught and an attribute
 timedout=True is set in the return value.</li>
-<li><strong>check</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – Defauls is False. If True, an exception will be raised when
+<li><strong>check</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – Defauls is False. If True, an exception will be raised when
 the command did not terminate with a 0 returncode or another
 error condition occurred.</li>
-<li><strong>**kargs</strong> (<em>keyword arguments</em>) – Any keyword arguments accepted by <a class="reference external" href="https://docs.python.org/3/library/subprocess.html#subprocess.run" title="(in Python v3.8)"><code class="xref py py-func docutils literal notranslate"><span class="pre">subprocess.run()</span></code></a> (and
-thus also <a class="reference external" href="https://docs.python.org/3/library/subprocess.html#subprocess.Popen" title="(in Python v3.8)"><code class="xref py py-class docutils literal notranslate"><span class="pre">subprocess.Popen</span></code></a>) can be specified.
-See the Python documentation for <a class="reference external" href="https://docs.python.org/3/library/subprocess.html#subprocess.run" title="(in Python v3.8)"><code class="xref py py-func docutils literal notranslate"><span class="pre">subprocess.run()</span></code></a> for full info.</li>
+<li><strong>**kargs</strong> (<em>keyword arguments</em>) – Any keyword arguments accepted by <a class="reference external" href="https://docs.python.org/3/library/subprocess.html#subprocess.run" title="(in Python v3.9)"><code class="xref py py-func docutils literal notranslate"><span class="pre">subprocess.run()</span></code></a> (and
+thus also <a class="reference external" href="https://docs.python.org/3/library/subprocess.html#subprocess.Popen" title="(in Python v3.9)"><code class="xref py py-class docutils literal notranslate"><span class="pre">subprocess.Popen</span></code></a>) can be specified.
+See the Python documentation for <a class="reference external" href="https://docs.python.org/3/library/subprocess.html#subprocess.run" title="(in Python v3.9)"><code class="xref py py-func docutils literal notranslate"><span class="pre">subprocess.run()</span></code></a> for full info.</li>
 </ul>
 </td>
 </tr>
@@ -352,7 +352,7 @@ finished subprocess. See <a class="reference internal" href="#process.DoneProces
 <dt id="process.start">
 <code class="descclassname">process.</code><code class="descname">start</code><span class="sig-paren">(</span><em>args</em>, <em>*</em>, <em>verbose=False</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/process.html#start"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#process.start" title="Permalink to this definition">¶</a></dt>
 <dd><p>Start a subprocess for running an external command.</p>
-<p>This creates a subprocess using Python3’s <a class="reference external" href="https://docs.python.org/3/library/subprocess.html#subprocess.Popen" title="(in Python v3.8)"><code class="xref py py-class docutils literal notranslate"><span class="pre">subprocess.Popen</span></code></a>
+<p>This creates a subprocess using Python3’s <a class="reference external" href="https://docs.python.org/3/library/subprocess.html#subprocess.Popen" title="(in Python v3.9)"><code class="xref py py-class docutils literal notranslate"><span class="pre">subprocess.Popen</span></code></a>
 running the command specified by <cite>args</cite>. This function has some
 practical enhancements over subprocess.Popen:</p>
 <ul class="simple">
@@ -381,9 +381,9 @@ its output, use <code class="xref py py-func docutils literal notranslate"><span
 in a shell. If it is an args list, args[0] is the executable to run
 and the remainder of args are the arguments to be passed to it.</p>
 <p>If a string is provided and <cite>shell</cite> is False (default), the string is
-split into a sequence of program arguments using <a class="reference external" href="https://docs.python.org/3/library/shlex.html#shlex.split" title="(in Python v3.8)"><code class="xref py py-func docutils literal notranslate"><span class="pre">shlex.split()</span></code></a>.</p>
+split into a sequence of program arguments using <a class="reference external" href="https://docs.python.org/3/library/shlex.html#shlex.split" title="(in Python v3.9)"><code class="xref py py-func docutils literal notranslate"><span class="pre">shlex.split()</span></code></a>.</p>
 </li>
-<li><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, the command is written to stdout.</li>
+<li><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True, the command is written to stdout.</li>
 <li><strong>shell</strong> (<em>bool.</em>) – If True, the command will be run in a new shell.
 This uses more resources, may cause problems with killing
 the command and may pose a security risk.
@@ -396,12 +396,12 @@ program specified in <cite>args</cite> is not in your PATH, or,
 when <cite>shell</cite> is True, if you want to use shell other than
 the default: the value of the ‘SHELL’ environment variable,
 or ‘/bin/sh/’.</li>
-<li><strong>**kargs</strong> (<em>keyword arguments</em>) – Any other keyword arguments accepted by <a class="reference external" href="https://docs.python.org/3/library/subprocess.html#subprocess.Popen" title="(in Python v3.8)"><code class="xref py py-class docutils literal notranslate"><span class="pre">subprocess.Popen</span></code></a>.
-See the Python documentation for <a class="reference external" href="https://docs.python.org/3/library/subprocess.html#subprocess.Popen" title="(in Python v3.8)"><code class="xref py py-class docutils literal notranslate"><span class="pre">subprocess.Popen</span></code></a> for full info.</li>
+<li><strong>**kargs</strong> (<em>keyword arguments</em>) – Any other keyword arguments accepted by <a class="reference external" href="https://docs.python.org/3/library/subprocess.html#subprocess.Popen" title="(in Python v3.9)"><code class="xref py py-class docutils literal notranslate"><span class="pre">subprocess.Popen</span></code></a>.
+See the Python documentation for <a class="reference external" href="https://docs.python.org/3/library/subprocess.html#subprocess.Popen" title="(in Python v3.9)"><code class="xref py py-class docutils literal notranslate"><span class="pre">subprocess.Popen</span></code></a> for full info.</li>
 </ul>
 </td>
 </tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><a class="reference external" href="https://docs.python.org/3/library/subprocess.html#subprocess.Popen" title="(in Python v3.8)"><code class="xref py py-class docutils literal notranslate"><span class="pre">subprocess.Popen</span></code></a> – A <a class="reference external" href="https://docs.python.org/3/library/subprocess.html#subprocess.Popen" title="(in Python v3.8)"><code class="xref py py-class docutils literal notranslate"><span class="pre">subprocess.Popen</span></code></a> instance that can be used to communicate
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><a class="reference external" href="https://docs.python.org/3/library/subprocess.html#subprocess.Popen" title="(in Python v3.9)"><code class="xref py py-class docutils literal notranslate"><span class="pre">subprocess.Popen</span></code></a> – A <a class="reference external" href="https://docs.python.org/3/library/subprocess.html#subprocess.Popen" title="(in Python v3.9)"><code class="xref py py-class docutils literal notranslate"><span class="pre">subprocess.Popen</span></code></a> instance that can be used to communicate
 with the started subprocess.</p>
 </td>
 </tr>
@@ -447,7 +447,7 @@ with the started subprocess.</p>
         <li class="right" >
           <a href="olist.html" title="35. olist — Some convenient shortcuts for common list operations."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -455,7 +455,7 @@ with the started subprocess.</p>
     <span class="left">
         &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Sep 17, 2020.
+      Last updated on Oct 24, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

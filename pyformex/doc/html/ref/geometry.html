@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>18. geometry — A generic interface to the Coords transformation methods &#8212; pyFormex 2.0 documentation</title>
+    <title>18. geometry — A generic interface to the Coords transformation methods &#8212; pyFormex 2.1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="filewrite.html" title="17. filewrite — Write geometry to file in a whole number of formats."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1014,7 +1014,7 @@ where True values flag the elements to be selected</li>
 </ul>
 </div></blockquote>
 </li>
-<li><strong>compact</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>, </em><em>optional</em>) – This option is only useful for subclasses that have a
+<li><strong>compact</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a><em>, </em><em>optional</em>) – This option is only useful for subclasses that have a
 <code class="docutils literal notranslate"><span class="pre">compact</span></code> method, such as <a class="reference internal" href="mesh.html#mesh.Mesh" title="mesh.Mesh"><code class="xref py py-class docutils literal notranslate"><span class="pre">mesh.Mesh</span></code></a> and its subclasses.
 If True, the returned object will be compacted, i.e.
 unused nodes are removed and the nodes are renumbered from
@@ -1060,7 +1060,7 @@ where True values flag the elements to be selected</li>
 </ul>
 </div></blockquote>
 </li>
-<li><strong>compact</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>, </em><em>optional</em>) – This option is only useful for subclasses that have a
+<li><strong>compact</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a><em>, </em><em>optional</em>) – This option is only useful for subclasses that have a
 <code class="docutils literal notranslate"><span class="pre">compact</span></code> method, such as <a class="reference internal" href="mesh.html#mesh.Mesh" title="mesh.Mesh"><code class="xref py py-class docutils literal notranslate"><span class="pre">mesh.Mesh</span></code></a> and its subclasses.
 If True, the returned object will be compacted, i.e.
 unused nodes are removed and the nodes are renumbered from
@@ -1226,9 +1226,9 @@ object with the specified data and adds it to the Geometry object’s
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>fldtype</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – The field type. See <a class="reference internal" href="field.html#field.Field" title="field.Field"><code class="xref py py-class docutils literal notranslate"><span class="pre">Field</span></code></a> for details.</li>
+<li><strong>fldtype</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – The field type. See <a class="reference internal" href="field.html#field.Field" title="field.Field"><code class="xref py py-class docutils literal notranslate"><span class="pre">Field</span></code></a> for details.</li>
 <li><strong>data</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – The field data. See <a class="reference internal" href="field.html#field.Field" title="field.Field"><code class="xref py py-class docutils literal notranslate"><span class="pre">Field</span></code></a> for details.</li>
-<li><strong>fldname</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – The field name. See <a class="reference internal" href="field.html#field.Field" title="field.Field"><code class="xref py py-class docutils literal notranslate"><span class="pre">Field</span></code></a> for details. This name
+<li><strong>fldname</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – The field name. See <a class="reference internal" href="field.html#field.Field" title="field.Field"><code class="xref py py-class docutils literal notranslate"><span class="pre">Field</span></code></a> for details. This name
 is also used as key to store the Field in the <a class="reference internal" href="#geometry.Geometry.fields" title="geometry.Geometry.fields"><code class="xref py py-attr docutils literal notranslate"><span class="pre">fields</span></code></a>
 dict.</li>
 </ul>
@@ -1268,7 +1268,7 @@ in the PGF file.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>fldname</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – The name of the Field to retrieve.</td>
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>fldname</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – The name of the Field to retrieve.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><a class="reference internal" href="field.html#field.Field" title="field.Field"><code class="xref py py-class docutils literal notranslate"><span class="pre">Field</span></code></a> – The data field with the specified name, if it exists
 in the Geometry object’s <a class="reference internal" href="#geometry.Geometry.fields" title="geometry.Geometry.fields"><code class="xref py py-attr docutils literal notranslate"><span class="pre">fields</span></code></a>.
@@ -1286,7 +1286,7 @@ Returns None if no such key exists.</td>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>fldname</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – The name of the Field to delete from the Geometry object.
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>fldname</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – The name of the Field to delete from the Geometry object.
 A nonexisting name is silently ignored.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>None</em></td>
@@ -1304,11 +1304,11 @@ A nonexisting name is silently ignored.</td>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>fldname</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – The name of the data Field to convert to another type.
+<li><strong>fldname</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – The name of the data Field to convert to another type.
 A nonexisting name is silently ignored.</li>
-<li><strong>totype</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – The field type to convert to.
+<li><strong>totype</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – The field type to convert to.
 See <a class="reference internal" href="field.html#field.Field" title="field.Field"><code class="xref py py-class docutils literal notranslate"><span class="pre">Field</span></code></a> for details.</li>
-<li><strong>toname</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – The name of the new (converted) Field (and key to store it).
+<li><strong>toname</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – The name of the new (converted) Field (and key to store it).
 If the same name is specified as the old Field, that one will
 be overwritten by the new. Otherwise, both will be kept in the
 Geometry object’s <a class="reference internal" href="#geometry.Geometry.fields" title="geometry.Geometry.fields"><code class="xref py py-attr docutils literal notranslate"><span class="pre">fields</span></code></a> dict.</li>
@@ -1348,7 +1348,7 @@ the specified name.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">writeGeomFile</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="bp">self</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="n">sep</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="n">mode</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>See <a class="reference internal" href="script.html#script.writeGeomFile" title="script.writeGeomFile"><code class="xref py py-func docutils literal notranslate"><span class="pre">writeGeomFile()</span></code></a> for details.</p>
+<p>See <code class="xref py py-func docutils literal notranslate"><span class="pre">writeGeomFile()</span></code> for details.</p>
 </dd></dl>
 
 <dl class="classmethod">
@@ -1361,7 +1361,7 @@ and returns it.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="nb">next</span><span class="p">(</span><span class="n">readGeomFile</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
 </pre></div>
 </div>
-<p>See <a class="reference internal" href="script.html#script.readGeomFile" title="script.readGeomFile"><code class="xref py py-func docutils literal notranslate"><span class="pre">readGeomFile()</span></code></a> for details.</p>
+<p>See <code class="xref py py-func docutils literal notranslate"><span class="pre">readGeomFile()</span></code> for details.</p>
 </dd></dl>
 
 </dd></dl>
@@ -1390,7 +1390,7 @@ and returns it.</p>
         <li class="right" >
           <a href="filewrite.html" title="17. filewrite — Write geometry to file in a whole number of formats."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1398,7 +1398,7 @@ and returns it.</p>
     <span class="left">
         &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Sep 17, 2020.
+      Last updated on Oct 24, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

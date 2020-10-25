@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>config &#8212; pyFormex 2.0 documentation</title>
+    <title>config &#8212; pyFormex 2.1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,7 +97,7 @@
   <h1>Source code for config</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 2.0  (Mon Sep 14 12:29:05 CEST 2020)</span>
+<span class="c1">##  This file is part of pyFormex 2.1  (Sat Oct 24 14:52:22 CEST 2020)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
@@ -319,14 +319,16 @@
 <span class="sd">    &gt;&gt;&gt; &#39;cc/ee&#39; in D</span>
 <span class="sd">    False</span>
 <span class="sd">    &gt;&gt;&gt; D[&#39;cc/bb&#39;] = &#39;ok&#39;</span>
-<span class="sd">    &gt;&gt;&gt; list(D.keys())</span>
+<span class="sd">    &gt;&gt;&gt; D.keys()</span>
 <span class="sd">    [&#39;aa&#39;, &#39;dd&#39;, &#39;cc&#39;, &#39;cc/aa&#39;, &#39;cc/bb&#39;]</span>
 <span class="sd">    &gt;&gt;&gt; del D[&#39;aa&#39;]</span>
 <span class="sd">    &gt;&gt;&gt; del D[&#39;cc/aa&#39;]</span>
-<span class="sd">    &gt;&gt;&gt; list(D.keys())</span>
+<span class="sd">    &gt;&gt;&gt; D.keys()</span>
 <span class="sd">    [&#39;dd&#39;, &#39;cc&#39;, &#39;cc/bb&#39;]</span>
+<span class="sd">    &gt;&gt;&gt; D.sections()</span>
+<span class="sd">    [&#39;cc&#39;]</span>
 <span class="sd">    &gt;&gt;&gt; del D[&#39;cc&#39;]</span>
-<span class="sd">    &gt;&gt;&gt; list(D.keys())</span>
+<span class="sd">    &gt;&gt;&gt; D.keys()</span>
 <span class="sd">    [&#39;dd&#39;]</span>
 
 <span class="sd">    &quot;&quot;&quot;</span>
@@ -595,7 +597,12 @@
                 <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">Dict</span><span class="p">):</span>
                     <span class="n">keys</span> <span class="o">+=</span> <span class="p">[</span><span class="s1">&#39;</span><span class="si">%s</span><span class="s1">/</span><span class="si">%s</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">ki</span><span class="p">)</span> <span class="k">for</span> <span class="n">ki</span> <span class="ow">in</span> <span class="n">v</span><span class="p">]</span>
 
-        <span class="k">return</span> <span class="n">keys</span></div></div>
+        <span class="k">return</span> <span class="n">keys</span></div>
+
+
+<div class="viewcode-block" id="Config.sections"><a class="viewcode-back" href="../ref/config.html#config.Config.sections">[docs]</a>    <span class="k">def</span> <span class="nf">sections</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Return the sections&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="bp">self</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="n">Dict</span><span class="p">)]</span></div></div>
 
 
 <span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
@@ -621,7 +628,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -629,7 +636,7 @@
     <span class="left">
         &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Sep 20, 2020.
+      Last updated on Oct 24, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

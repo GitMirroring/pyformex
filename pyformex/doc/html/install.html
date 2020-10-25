@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>Installing pyFormex &#8212; pyFormex 2.0 documentation</title>
+    <title>Installing pyFormex &#8212; pyFormex 2.1 documentation</title>
 
     <link rel="stylesheet" href="_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="intro.html" title="Introduction to pyFormex"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">pyFormex 2.0 documentation</a> &gt;</li> 
+        <li class="nav-item nav-item-0"><a href="index.html">pyFormex 2.1 documentation</a> &gt;</li> 
       </ul>
     </div>
 
@@ -96,6 +96,7 @@
 </ul>
 </li>
 <li><a class="reference internal" href="#deb-packages">deb packages</a></li>
+<li><a class="reference internal" href="#running-pyformex-from-sources">Running pyFormex from sources</a></li>
 </ul>
 </li>
 </ul>
@@ -238,19 +239,26 @@ compiler gcc:</p>
 <li>tetgen</li>
 <li>libdxflib3</li>
 </ul>
+<p>Finally, while pyFormex has interfaces to use some of the functionality of
+vtk and vmtk, we can not really advise you to install ‘python3-vtk7’ or ‘vmtk’,
+unless you really need these packages. The reason is that their list of
+dependencies is too long. On my Debian Buster ‘python3-vtk7’ pulls 76 other
+packages, and that is with the ‘–no-install-recommends’ option. And ‘vmtk’
+pulls in another 92, many of them the same as the vtk ones, but Python2 versions.</p>
 <div class="section" id="installing-dependencies-on-debian-and-alikes">
 <span id="install-dependencies-on-debian"></span><h3>Installing dependencies on Debian and alikes<a class="headerlink" href="#installing-dependencies-on-debian-and-alikes" title="Permalink to this headline">¶</a></h3>
 <p>On <a class="reference external" href="http://www.debian.org">Debian GNU/Linux</a> systems (and Debian-derivatives like Ubuntu)
 you can install all basic prerequisites and recommended packages and
 all their dependencies with the following command:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="n">sudo</span><span class="p">)</span> <span class="n">apt</span> <span class="n">install</span> \
-  <span class="n">python3</span> <span class="n">make</span> <span class="n">gcc</span> \
+  <span class="n">python3</span> <span class="n">make</span> <span class="n">gcc</span> <span class="n">git</span> \
   <span class="n">python3</span><span class="o">-</span><span class="n">numpy</span> <span class="n">python3</span><span class="o">-</span><span class="n">scipy</span> <span class="n">python3</span><span class="o">-</span><span class="n">pil</span> <span class="n">python3</span><span class="o">-</span><span class="n">opengl</span> \
   <span class="n">python3</span><span class="o">-</span><span class="n">pyside2</span><span class="o">.</span><span class="n">qtcore</span> <span class="n">python3</span><span class="o">-</span><span class="n">pyside2</span><span class="o">.</span><span class="n">qtgui</span> <span class="n">python3</span><span class="o">-</span><span class="n">pyside2</span><span class="o">.</span><span class="n">qtwidgets</span> \
   <span class="n">python3</span><span class="o">-</span><span class="n">pyside2</span><span class="o">.</span><span class="n">qtopengl</span> \
   <span class="n">python3</span><span class="o">-</span><span class="n">matplotlib</span> <span class="n">python3</span><span class="o">-</span><span class="n">pydicom</span> <span class="n">python3</span><span class="o">-</span><span class="n">docutils</span> <span class="n">python3</span><span class="o">-</span><span class="n">sphinx</span> \
   <span class="n">python3</span><span class="o">-</span><span class="n">dev</span> <span class="n">libglu1</span><span class="o">-</span><span class="n">mesa</span><span class="o">-</span><span class="n">dev</span> <span class="n">libfreetype6</span><span class="o">-</span><span class="n">dev</span> \
-  <span class="n">libgts</span><span class="o">-</span><span class="n">dev</span> <span class="n">libgts</span><span class="o">-</span><span class="nb">bin</span> <span class="n">admesh</span> <span class="n">tetgen</span> <span class="n">units</span> <span class="n">libdxflib</span><span class="o">-</span><span class="n">dev</span>
+  <span class="n">libgts</span><span class="o">-</span><span class="n">dev</span> <span class="n">libgts</span><span class="o">-</span><span class="nb">bin</span> <span class="n">admesh</span> <span class="n">tetgen</span> <span class="n">units</span> <span class="n">libdxflib</span><span class="o">-</span><span class="n">dev</span> \
+  <span class="n">python3</span><span class="o">-</span><span class="n">pytest</span>
 </pre></div>
 </div>
 </div>
@@ -260,7 +268,7 @@ all their dependencies with the following command:</p>
 <div class="section" id="download-pyformex">
 <span id="downloading"></span><h3>Download pyFormex<a class="headerlink" href="#download-pyformex" title="Permalink to this headline">¶</a></h3>
 <p>Official pyFormex releases can be downloaded from <a class="reference external" href="http://download.savannah.gnu.org/releases/pyformex/">Releases</a>.
-As of the writing of this manual, the latest release is 2.0.</p>
+As of the writing of this manual, the latest release is 2.1.</p>
 <p>pyFormex is distributed in the form of a .tar.gz (tarball)
 archive. See <a class="reference internal" href="#installation-short"><span class="std std-ref">Install pyFormex: the short version</span></a> for how to proceed further
 with the downloaded file.</p>
@@ -358,6 +366,37 @@ installing a new version.</p>
 <p>Currently we have no .deb packages ready for pyFormex 2.0. When they
 become available, this documentation will be updated.</p>
 </div>
+<div class="section" id="running-pyformex-from-sources">
+<span id="sec-source-tree"></span><h2>Running pyFormex from sources<a class="headerlink" href="#running-pyformex-from-sources" title="Permalink to this headline">¶</a></h2>
+<p>If the officially released pyFormex packages are not suitable for your needs,
+and you can not find proper packages for your distribution, you can try
+running pyFormex directly from the source in the git repository.
+Besides the <a class="reference internal" href="#sec-dependencies"><span class="std std-ref">Dependencies</span></a> for the official release, you will also
+need to have git installed.</p>
+<p>The <a href="#id2"><span class="problematic" id="id3">`GIT repository`_</span></a> on the developer site is accessible anonymously.
+The command</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">git</span> <span class="n">clone</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">git</span><span class="o">.</span><span class="n">savannah</span><span class="o">.</span><span class="n">nongnu</span><span class="o">.</span><span class="n">org</span><span class="o">/</span><span class="n">git</span><span class="o">/</span><span class="n">pyformex</span><span class="o">.</span><span class="n">git</span> <span class="n">MYDIR</span>
+</pre></div>
+</div>
+<p>will checkout the source to a local directory <code class="docutils literal notranslate"><span class="pre">MYDIR</span></code>. Provided you
+have all the prerequisites installed, pyFormex can then be run
+directly from the checked out source with the command:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">MYDIR</span><span class="o">/</span><span class="n">pyformex</span><span class="o">/</span><span class="n">pyformex</span>
+</pre></div>
+</div>
+<p>If you want to use the compiled accelerator library however, you will have to
+create it first:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cd</span> <span class="n">MYDIR</span>
+<span class="n">make</span> <span class="n">lib</span>
+</pre></div>
+</div>
+<p>Once you have a checked-out source tree, you can easily sync it to the latest
+repository version by just issuing the following command from your checkout
+directory:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">git</span> <span class="n">pull</span>
+</pre></div>
+</div>
+</div>
 </div>
 
 
@@ -382,14 +421,14 @@ become available, this documentation will be updated.</p>
         <li class="right" >
           <a href="intro.html" title="Introduction to pyFormex"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">pyFormex 2.0 documentation</a> &gt;</li> 
+        <li class="nav-item nav-item-0"><a href="index.html">pyFormex 2.1 documentation</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
         &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Sep 20, 2020.
+      Last updated on Oct 24, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

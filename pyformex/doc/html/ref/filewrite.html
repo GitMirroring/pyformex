@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>17. filewrite — Write geometry to file in a whole number of formats. &#8212; pyFormex 2.0 documentation</title>
+    <title>17. filewrite — Write geometry to file in a whole number of formats. &#8212; pyFormex 2.1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="fileread.html" title="16. fileread — Read geometry from files in a number of formats."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -126,6 +126,30 @@ easily create new exporters for other formats.</p>
 <div class="section" id="functions-defined-in-module-filewrite">
 <h2>17.1. Functions defined in module filewrite<a class="headerlink" href="#functions-defined-in-module-filewrite" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
+<dt id="filewrite.writePGF">
+<code class="descclassname">filewrite.</code><code class="descname">writePGF</code><span class="sig-paren">(</span><em>filename</em>, <em>objects</em>, <em>sep=' '</em>, <em>mode='w'</em>, <em>shortlines=False</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/filewrite.html#writePGF"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#filewrite.writePGF" title="Permalink to this definition">¶</a></dt>
+<dd><p>Save geometric objects to a pyFormex Geometry File.</p>
+<p>A pyFormex Geometry File can store multiple geometrical objects in a
+native format that can be efficiently read back into pyFormex.
+The format is portable over different pyFormex versions and
+even to other software.</p>
+<ul class="simple">
+<li><cite>filename</cite>: the name of the file to be written. If it ends with ‘.gz’
+or ‘.bz2’, the file will be compressed with gzip or bzip2, respectively.</li>
+<li><cite>objects</cite>: a list or a dictionary. If it is a dictionary,
+the objects will be saved with the key values as there names.
+Objects that can not be exported to a Geometry File will be
+silently ignored.</li>
+<li><cite>mode</cite>: can be set to ‘a’ to append to an existing file.</li>
+<li><cite>sep</cite>: the string used to separate data. If set to an empty
+string, the data will be written in binary format and the resulting file
+will be smaller but less portable.</li>
+<li><cite>kargs</cite>: more arguments are passed to <a class="reference internal" href="geomfile.html#geomfile.GeometryFile.write" title="geomfile.GeometryFile.write"><code class="xref py py-meth docutils literal notranslate"><span class="pre">geomfile.GeometryFile.write()</span></code></a>.</li>
+</ul>
+<p>Returns the number of objects written to the file.</p>
+</dd></dl>
+
+<dl class="function">
 <dt id="filewrite.writeOFF">
 <code class="descclassname">filewrite.</code><code class="descname">writeOFF</code><span class="sig-paren">(</span><em>fn</em>, <em>mesh</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/filewrite.html#writeOFF"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#filewrite.writeOFF" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write a mesh of polygons to a file in OFF format.</p>
@@ -173,7 +197,7 @@ easily create new exporters for other formats.</p>
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
 <li><strong>fn</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – The output file name, commonly having a suffix ‘.obj’.</li>
 <li><strong>mesh</strong> (<a class="reference internal" href="mesh.html#mesh.Mesh" title="mesh.Mesh"><em>Mesh</em></a>) – The Mesh to write to the file.</li>
-<li><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a><em>, </em><em>optional</em>) – Name of the Mesh to be written into the file. If not provided None
+<li><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a><em>, </em><em>optional</em>) – Name of the Mesh to be written into the file. If not provided None
 and the Mesh has an .attrib.name, that name will be used.</li>
 </ul>
 </td>
@@ -213,7 +237,7 @@ and the Mesh has an .attrib.name, that name will be used.</li>
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
 <li><strong>fn</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – The output file name, commonly having a suffix ‘.ply’.</li>
 <li><strong>mesh</strong> (<a class="reference internal" href="mesh.html#mesh.Mesh" title="mesh.Mesh"><em>Mesh</em></a>) – The Mesh to write to the file.</li>
-<li><strong>comment</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a><em>, </em><em>optional</em>) – An extra comment to add in the file header.</li>
+<li><strong>comment</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a><em>, </em><em>optional</em>) – An extra comment to add in the file header.</li>
 </ul>
 </td>
 </tr>
@@ -304,7 +328,7 @@ and the Mesh has an .attrib.name, that name will be used.</li>
 the vertices of the triangles to write to the file.</li>
 <li><strong>n</strong> (<a class="reference internal" href="coords.html#coords.Coords" title="coords.Coords"><em>Coords</em></a><em>, </em><em>optional</em>) – A Coords with shape (ntriangles,3) holding the normal vectors to the
 triangles. If not specified, they will be calculated.</li>
-<li><strong>binary</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, the output file format  will be a binary STL.
+<li><strong>binary</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True, the output file format  will be a binary STL.
 The default is an ascii STL.</li>
 <li><strong>color</strong> (<em>(</em><em>4</em><em>,</em><em>) </em><em>int array</em>) – An int array with 4 values in the range 0..255. These are
 the red, green, blue and alpha components of a single color for all
@@ -444,7 +468,7 @@ the write(bytes) method, like a file opened in binary write mode.</li>
 the write(bytes) method, like a file opened in binary write mode.</li>
 <li><strong>data</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – A numerical array of int or float type. For output, the array
 will be reshaped to a 2D array, keeping the length of the last axis.</li>
-<li><strong>fmt</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a><em>, </em><em>optional</em>) – A format string compatible with the array data type.
+<li><strong>fmt</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a><em>, </em><em>optional</em>) – A format string compatible with the array data type.
 If not provided, the data are written using <code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.tofile()</span></code>.
 If provided, the data are written in text mode using
 <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.savetxt.html#numpy.savetxt" title="(in NumPy v1.19)"><code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.savetxt()</span></code></a> with the specified <cite>fmt</cite>. The <cite>sep</cite> string
@@ -454,12 +478,12 @@ The format string should contain a valid format converter for a
 a single data item. It may also contain the necessary spacing or
 separator. Examples are ‘%5i ‘ for int data and ‘%f,’ or ‘%10.3e’
 for float data.</li>
-<li><strong>sep</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a><em>, </em><em>optional</em>) – A string to be used as separator between single items.
+<li><strong>sep</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a><em>, </em><em>optional</em>) – A string to be used as separator between single items.
 If an empty string and no <cite>fmt</cite> is provided, the data are written
 in binary mode. This is the default.
 For any other string, the data are written in ascii mode with
 the specified string inserted as separator between any two items.</li>
-<li><strong>end</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a><em>, </em><em>optional</em>) – A string to be written at the end of the data block (if no <cite>fmt</cite>)
+<li><strong>end</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a><em>, </em><em>optional</em>) – A string to be written at the end of the data block (if no <cite>fmt</cite>)
 or at the end of each row (with <cite>fmt</cite>). The default value is a newline
 character.</li>
 </ul>
@@ -503,7 +527,7 @@ character.</li>
 the write(bytes) method, like a file opened in binary write mode.</li>
 <li><strong>data</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – A numerical array of int or float type. For output, the array
 will be reshaped to a 2D array, keeping the length of the last axis.</li>
-<li><strong>fmt</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – A format string compatible with the array data type.
+<li><strong>fmt</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – A format string compatible with the array data type.
 The data are written in text mode using
 <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.savetxt.html#numpy.savetxt" title="(in NumPy v1.19)"><code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.savetxt()</span></code></a> with the specified <cite>fmt</cite>. The <cite>sep</cite> string
 is inserted as delimiter between individual items and the <cite>end</cite>
@@ -516,12 +540,12 @@ for float data.</li>
 should be equal to the numbe of rows in the (2D-reshaped) <cite>data</cite>
 array. If a single int, it specifies the index for the first row,
 and the value will be automatically incremented for the other rows.</li>
-<li><strong>sep</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a><em>, </em><em>optional</em>) – A string to be used as separator between single items.
+<li><strong>sep</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a><em>, </em><em>optional</em>) – A string to be used as separator between single items.
 If an empty string and no <cite>fmt</cite> is provided, the data are written
 in binary mode. This is the default.
 For any other string, the data are written in ascii mode with
 the specified string inserted as separator between any two items.</li>
-<li><strong>end</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a><em>, </em><em>optional</em>) – A string to be written at the end of the data block (if no <cite>fmt</cite>)
+<li><strong>end</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a><em>, </em><em>optional</em>) – A string to be written at the end of the data block (if no <cite>fmt</cite>)
 or at the end of each row (with <cite>fmt</cite>). The default value is a newline
 character.</li>
 </ul>
@@ -571,7 +595,7 @@ character.</li>
         <li class="right" >
           <a href="fileread.html" title="16. fileread — Read geometry from files in a number of formats."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -579,7 +603,7 @@ character.</li>
     <span class="left">
         &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Sep 17, 2020.
+      Last updated on Oct 24, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

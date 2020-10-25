@@ -1,6 +1,6 @@
 #
 ##
-##  This file is part of pyFormex 2.0  (Mon Sep 14 12:29:05 CEST 2020)
+##  This file is part of pyFormex 2.1  (Sat Oct 24 14:52:22 CEST 2020)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: http://pyformex.org
@@ -121,8 +121,8 @@ def writeOFF(fn, mesh):
     coords = mesh.coords
     elems = mesh.elems
     with utils.File(fn, 'wb') as fil:
-        fil.write(b"OFF\n")
-        fil.write(b"%d %d 0\n" % (coords.shape[0], elems.shape[0]))
+        writeText(fil, "OFF\n")
+        writeText(fil, "%d %d 0\n" % (coords.shape[0], elems.shape[0]))
         writeData(fil, coords, fmt='%s', sep=' ')
         nelems = np.full_like(elems[:, :1], elems.shape[1])
         elemdata = np.column_stack([nelems, elems])
@@ -337,12 +337,12 @@ def writeGTS(fn, surf):
     edges = surf.getEdges()
     faces = surf.getElemEdges()
     with utils.File(fn, 'wb') as fil:
-        fil.write(f"{coords.shape[0]} {edges.shape[0]} "
-                  f"{faces.shape[0]}\n".encode('latin1'))
+        writeText(fil, f"{coords.shape[0]} {edges.shape[0]} "
+                       f"{faces.shape[0]}\n")
         writeData(fil, coords, fmt='%f', sep=' ')
         writeData(fil, edges+1, fmt='%i', sep=' ')
         writeData(fil, faces+1, fmt='%i', sep=' ')
-        fil.write(f"#GTS file written by {pf.Version()}\n".encode('latin1'))
+        writeText(fil, f"#GTS file written by {pf.Version()}\n")
     pf.verbose(2, f"File size: {fn.size()} bytes")
 
 
@@ -543,14 +543,12 @@ def writeData(fil, data, fmt=None, sep='', end='\n'):
         will be reshaped to a 2D array, keeping the length of the last axis.
     fmt: str, optional
         A format string compatible with the array data type.
-        If not provided, the data are written using :func:`numpy.tofile`.
-        If provided, the data are written in text mode using
-        :func:`numpy.savetxt` with the specified `fmt`. The `sep` string
-        is inserted as delimiter between individual items and the `end`
-        string is inserted at the end of each row.
-        The format string should contain a valid format converter for a
-        a single data item. It may also contain the necessary spacing or
-        separator. Examples are '%5i ' for int data and '%f,' or '%10.3e'
+        If not provided, the data are written as a single block
+        using :func:`numpy.tofile`.
+        If provided, the format string should contain a valid format
+        converter for a single data item. It may also contain the necessary
+        spacing or separator.
+        Examples are '%5i ' for int data and '%f,' or '%10.3e'
         for float data.
     sep: str, optional
         A string to be used as separator between single items.
@@ -567,13 +565,13 @@ def writeData(fil, data, fmt=None, sep='', end='\n'):
     --------
     >>> i = np.eye(3)
     >>> f = Path('test_filewrite.out')
-    >>> with f.open('w') as fil:
+    >>> with f.open('wb') as fil:
     ...     writeData(fil,i,sep=' ')
     >>> f.size()
     35
     >>> print(f.read_text())
     1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0
-    >>> with f.open('w') as fil:
+    >>> with f.open('wb') as fil:
     ...     writeData(fil,i,fmt='%.4f',sep=' ')
     >>> f.size()
     63
@@ -581,14 +579,26 @@ def writeData(fil, data, fmt=None, sep='', end='\n'):
     1.0000 0.0000 0.0000
     0.0000 1.0000 0.0000
     0.0000 0.0000 1.0000
-    <BLANKLINE>
+    >>> i = np.arange(24).reshape(2,3,4)
+    >>> with f.open('wb') as fil:
+    ...     writeData(fil,i,fmt='%.4f',sep=' ')
+    >>> print(f.read_text())
+    0.0000 1.0000 2.0000 3.0000
+    4.0000 5.0000 6.0000 7.0000
+    8.0000 9.0000 10.0000 11.0000
+    12.0000 13.0000 14.0000 15.0000
+    16.0000 17.0000 18.0000 19.0000
+    20.0000 21.0000 22.0000 23.0000
     >>> f.remove()
     """
     if fmt is None:
         data.tofile(fil, sep)
     else:
-        np.savetxt(fil, data, fmt=fmt, delimiter=sep, newline=end, header='',
-                   footer='', comments='# ')  # REMOVED encoding=None)
+        ncols = data.shape[-1]
+        val = data.reshape(-1, ncols)
+        template = sep.join([fmt] * ncols) + end
+        for v in val:
+            writeText(fil, template % tuple(v))
 
 
 def writeIData(fil, data, fmt, ind=1, sep=' ', end='\n'):
@@ -604,10 +614,6 @@ def writeIData(fil, data, fmt, ind=1, sep=' ', end='\n'):
         will be reshaped to a 2D array, keeping the length of the last axis.
     fmt: str
         A format string compatible with the array data type.
-        The data are written in text mode using
-        :func:`numpy.savetxt` with the specified `fmt`. The `sep` string
-        is inserted as delimiter between individual items and the `end`
-        string is inserted at the end of each row.
         The format string should contain a valid format converter for a
         a single data item. It may also contain the necessary spacing or
         separator. Examples are '%5i ' for int data and '%f,' or '%10.3e'
@@ -619,10 +625,6 @@ def writeIData(fil, data, fmt, ind=1, sep=' ', end='\n'):
         and the value will be automatically incremented for the other rows.
     sep: str, optional
         A string to be used as separator between single items.
-        If an empty string and no `fmt` is provided, the data are written
-        in binary mode. This is the default.
-        For any other string, the data are written in ascii mode with
-        the specified string inserted as separator between any two items.
     end: str, optional
         A string to be written at the end of the data block (if no `fmt`)
         or at the end of each row (with `fmt`). The default value is a newline
@@ -632,7 +634,7 @@ def writeIData(fil, data, fmt, ind=1, sep=' ', end='\n'):
     --------
     >>> i = np.eye(3)
     >>> f = Path('test_filewrite.out')
-    >>> with f.open('w') as fil:
+    >>> with f.open('wb') as fil:
     ...     writeIData(fil,i,fmt='%.4f',sep=' ')
     >>> f.size()
     72
@@ -640,10 +642,10 @@ def writeIData(fil, data, fmt, ind=1, sep=' ', end='\n'):
     1  1.0000 0.0000 0.0000
     2  0.0000 1.0000 0.0000
     3  0.0000 0.0000 1.0000
-    <BLANKLINE>
     >>> f.remove()
     """
-    val = data.reshape(-1, data.shape[-1])
+    ncols = data.shape[-1]
+    val = data.reshape(-1, ncols)
     nrows = val.shape[0]
     if at.isInt(ind):
         ind = ind + np.arange(nrows)
@@ -651,12 +653,28 @@ def writeIData(fil, data, fmt, ind=1, sep=' ', end='\n'):
         ind = ind.reshape(-1)
         if ind.shape[0] != nrows:
             raise ValueError("Index should have same length as data")
-    # We need to write row by row
-    for i in range(nrows):
-        fil.write(f"{ind[i]:d}  ")
-        np.savetxt(fil, val[i].reshape(1, -1), fmt=fmt,
-                   delimiter=sep, newline=end)
+    template = "%d  " + sep.join([fmt] * ncols) + end
+    for i, v in zip(ind, val):
+        writeText(fil, template % (i, *v))
 
+
+def writeText(fil, text):
+    """Write text to a file opened in text or binary mode
+
+    text can be either str or bytes. If not matching the open mode,
+    text is encoded to/decoded from utf-8
+    """
+    if 'b' in fil.mode:
+        if isinstance(text, bytes):
+            out = text
+        else:
+            out = text.encode('utf-8')
+    else:
+        if isinstance(text, bytes):
+            out = text.decode('utf-8')
+        else:
+            out = text
+    fil.write(out)
 
 
 # End

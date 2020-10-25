@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>12. connectivity — A class and functions for handling nodal connectivity. &#8212; pyFormex 2.0 documentation</title>
+    <title>12. connectivity — A class and functions for handling nodal connectivity. &#8212; pyFormex 2.1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="cmdtools.html" title="11. cmdtools — pyFormex command line tools"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -148,10 +148,10 @@ are called duplicates.</p>
 shape <code class="docutils literal notranslate"><span class="pre">(nelems,nplex)</span></code>, where <code class="docutils literal notranslate"><span class="pre">nelems</span></code> is the number of elements and
 <code class="docutils literal notranslate"><span class="pre">nplex</span></code> is the plexitude of the elements.</li>
 <li><strong>dtyp</strong> (<em>float datatype</em><em>, </em><em>optional</em>) – It not provided, the datatype of <code class="docutils literal notranslate"><span class="pre">data</span></code> is used.</li>
-<li><strong>copy</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, the data are copied. The default setting will try to use
+<li><strong>copy</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, the data are copied. The default setting will try to use
 the original data if possible, e.g. if <code class="docutils literal notranslate"><span class="pre">data</span></code> is a correctly shaped
 and typed <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.19)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>.</li>
-<li><strong>nplex</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>, </em><em>optional</em>) – The plexitude of the data. This can be specified to force a check on
+<li><strong>nplex</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em>, </em><em>optional</em>) – The plexitude of the data. This can be specified to force a check on
 the plexitude of the data, or to set the plexitude for an empty
 Connectivity.
 If an <code class="docutils literal notranslate"><span class="pre">eltype</span></code> is specified, the plexitude of the element type
@@ -167,7 +167,7 @@ or not be important.</li>
 </ul>
 </td>
 </tr>
-<tr class="field-even field"><th class="field-name">Raises:</th><td class="field-body"><p class="first last"><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.8)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a> – If <code class="docutils literal notranslate"><span class="pre">nplex</span></code> is provided and the specified <code class="docutils literal notranslate"><span class="pre">data</span></code> do not match the
+<tr class="field-even field"><th class="field-name">Raises:</th><td class="field-body"><p class="first last"><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#ValueError" title="(in Python v3.9)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a> – If <code class="docutils literal notranslate"><span class="pre">nplex</span></code> is provided and the specified <code class="docutils literal notranslate"><span class="pre">data</span></code> do not match the
 specified plexitude.</p>
 </td>
 </tr>
@@ -359,7 +359,7 @@ non-degenerate elements.</td>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>permutations</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – <p>Defines which permutations of the row data are allowed while still
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>permutations</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – <p>Defines which permutations of the row data are allowed while still
 considering the rows equal. Possible values are:</p>
 <ul class="simple">
 <li>’none’: no permutations are allowed: rows must match the same date
@@ -496,7 +496,7 @@ table that meets the specified ordering requirements.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>order</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a><em> or </em><em>list of ints</em>) – <p>Specifies how to reorder the elements. It is either one
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>order</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a><em> or </em><em>list of ints</em>) – <p>Specifies how to reorder the elements. It is either one
 of the special string values defined below, or else it is an index
 with length equal to the number of elements. The index should be
 a permutation of the numbers in <code class="docutils literal notranslate"><span class="pre">range(self.nelems()</span></code>. Each value
@@ -555,7 +555,7 @@ value.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>start</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Lowest node number to be used in the renumbered Connectivity.</td>
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>start</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Lowest node number to be used in the renumbered Connectivity.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><ul class="simple">
 <li><strong>elems</strong> (<em>Connectivity</em>) – The renumbered Connectivity</li>
@@ -642,7 +642,7 @@ Unused node numbers will have a count of zero.</td>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>nodes</strong> (int or int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – One or more node numbers to check for connections in the table.</li>
-<li><strong>return_ncon</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, also return the number of connections for each element.</li>
+<li><strong>return_ncon</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, also return the number of connections for each element.</li>
 </ul>
 </td>
 </tr>
@@ -675,7 +675,7 @@ This is only provided if <code class="docutils literal notranslate"><span class=
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>nodes</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> or </em><em>list of ints</em>) – One or more node numbers.</td>
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>nodes</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em> or </em><em>list of ints</em>) – One or more node numbers.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>int array (nelems,)</em> – An int array holding the number of nodes from the specified
 input that are contained in each of the elements.</td>
@@ -783,7 +783,7 @@ one element containing both nodes.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>else</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> or </em><em>list of ints</em>) – The element number(s) for which to compute the adjacent elements</li>
+<li><strong>else</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em> or </em><em>list of ints</em>) – The element number(s) for which to compute the adjacent elements</li>
 <li><strong>mask</strong> (<em>bool array</em><em> or </em><em>int index</em><em>, </em><em>optional</em>) – <p>Node selector. If provided (with <code class="docutils literal notranslate"><span class="pre">kind=='e'</span></code>) this defines
 by a bool flag array or int index numbers the list of nodes
 that are to be considered connectors between elements. The default
@@ -884,11 +884,11 @@ which an element is reached is recorded and returned.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>startat</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> or </em><em>list of ints</em>) – Initial element number(s) in the front.</li>
-<li><strong>frontinc</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Increment for the front number on each frontal step.</li>
-<li><strong>partinc</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Increment for the front number when the front gets empty and
+<li><strong>startat</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em> or </em><em>list of ints</em>) – Initial element number(s) in the front.</li>
+<li><strong>frontinc</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Increment for the front number on each frontal step.</li>
+<li><strong>partinc</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Increment for the front number when the front gets empty and
 a new part is started.</li>
-<li><strong>maxval</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Maximum frontal value. If negative (default) the walk will
+<li><strong>maxval</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Maximum frontal value. If negative (default) the walk will
 continue until all elements have been reached. If non-negative,
 walking will stop as soon as the frontal value reaches this
 maximum.</li>
@@ -919,9 +919,9 @@ the element was reached by the walker.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>startat</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> or </em><em>list od ints</em>) – Element number(s) or a list of element numbers. The list of
+<li><strong>startat</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em> or </em><em>list od ints</em>) – Element number(s) or a list of element numbers. The list of
 elements to find the next front for.</li>
-<li><strong>add</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, the <cite>startat</cite> elements wil be included in the
+<li><strong>add</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, the <cite>startat</cite> elements wil be included in the
 return value. The default (False) will only return the elements
 in the next front line.</li>
 </ul>
@@ -1006,7 +1006,7 @@ int array. Examples are a tuple of local node numbers, or a list
 of such tuples all having the same length.
 Each row of <cite>selector</cite> holds a list of the local node numbers that
 should be retained in the new Connectivity table.</li>
-<li><strong>permutations</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – <p>Defines which permutations of the row data are allowed while still
+<li><strong>permutations</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.9)"><em>None</em></a>) – <p>Defines which permutations of the row data are allowed while still
 considering the rows equal. Equal rows in the intermediate level
 are collapsed into single items. Possible values are:</p>
 <ul>
@@ -1030,12 +1030,12 @@ If the <code class="docutils literal notranslate"><span class="pre">selector</sp
 inherit the same <code class="docutils literal notranslate"><span class="pre">eltype</span></code> value.</li>
 <li><em>The resulting node numbering of the created intermediate entities</em></li>
 <li>(the <cite>lo</cite> return value) respects the numbering order of the original</li>
-<li><em>elements and the applied the selector, but in case of collapsing</em></li>
+<li><em>elements and the applied selector, but in case of collapsing</em></li>
 <li><em>duplicate rows, it is undefined which of the collapsed sequences is</em></li>
 <li><em>returned.</em></li>
 <li><em>Because the precise order of the data in the collapsed rows is lost,</em></li>
 <li><em>it is in general not possible to restore the exact original table</em></li>
-<li><em>from the two result tables.</em></li>
+<li><em>from the two resulting tables.</em></li>
 <li>See however <a class="reference internal" href="mesh.html#mesh.Mesh.getBorder" title="mesh.Mesh.getBorder"><code class="xref py py-meth docutils literal notranslate"><span class="pre">mesh.Mesh.getBorder()</span></code></a> for an application where an</li>
 <li><em>inverse operation is possible, because the border only contains</em></li>
 <li><em>unique rows.</em></li>
@@ -1151,8 +1151,8 @@ empty.</td>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Number of copies to make.</li>
-<li><strong>inc</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Increment in node numbers for each copy.</li>
+<li><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Number of copies to make.</li>
+<li><strong>inc</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Increment in node numbers for each copy.</li>
 </ul>
 </td>
 </tr>
@@ -1194,7 +1194,7 @@ numbers as an interior node. A chain may start and end
 at such a node. A special value ‘branch’ will set the disconnect
 array to all the nodes owned by more than two elements. This will
 split all chains at branching points.</li>
-<li><strong>return_conn</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, also return the list of Connectivities corresponding with
+<li><strong>return_conn</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True, also return the list of Connectivities corresponding with
 the chains.</li>
 </ul>
 </td>
@@ -1322,7 +1322,7 @@ second return value. It is equivalent with:</p>
 which node of the elements will be used in the connect operation.</li>
 <li><strong>bias</strong> (int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>, optional) – List of element bias values, same length as <code class="docutils literal notranslate"><span class="pre">clist</span></code>. If provided,
 then element looping will start at this number instead of at zero.</li>
-<li><strong>loop</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If False (default), new element generation will stop as soon as
+<li><strong>loop</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If False (default), new element generation will stop as soon as
 the shortest Connectivity runs out of elements. If set to True,
 the shorter lists will wrap around until all elements of all
 Connectivities have been used.</li>
@@ -1392,7 +1392,7 @@ length in of the Connectivities in <code class="docutils literal notranslate"><s
         <li class="right" >
           <a href="cmdtools.html" title="11. cmdtools — pyFormex command line tools"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1400,7 +1400,7 @@ length in of the Connectivities in <code class="docutils literal notranslate"><s
     <span class="left">
         &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Sep 17, 2020.
+      Last updated on Oct 24, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

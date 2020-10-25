@@ -1,6 +1,6 @@
 #
 ##
-##  This file is part of pyFormex 2.0  (Mon Sep 14 12:29:05 CEST 2020)
+##  This file is part of pyFormex 2.1  (Sat Oct 24 14:52:22 CEST 2020)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: http://pyformex.org
@@ -241,6 +241,9 @@ def run(args, *, capture_output=True, encoding='utf-8', **kargs):
     if shell and 'executable' not in kargs:
         kargs['executable'] = os.environ.get('SHELL', '/bin/sh')
 
+    if 'stdout' not in kargs and 'stderr' not in kargs:
+        kargs['capture_output'] = capture_output
+
     # TODO: remove this when we make Python 3.7 the minimum
     # FIX FOR PYTHON 3.6 (has no capture_output parameter)
     import sys
@@ -251,10 +254,8 @@ def run(args, *, capture_output=True, encoding='utf-8', **kargs):
                                  'with capture_output.')
             kargs['stdout'] = subprocess.PIPE
             kargs['stderr'] = subprocess.PIPE
+        del kargs['capture_output']
     # REMOVE till here
-
-    if 'stdout' not in kargs and 'stderr' not in kargs:
-        kargs['capture_output'] = capture_output
 
     if encoding:
         kargs['encoding'] = encoding

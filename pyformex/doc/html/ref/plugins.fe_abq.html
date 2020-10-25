@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>62. plugins.fe_abq — Export finite element models in Abaqus™ input file format. &#8212; pyFormex 2.0 documentation</title>
+    <title>62. plugins.fe_abq — Export finite element models in Abaqus™ input file format. &#8212; pyFormex 2.1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="plugins.fe.html" title="61. plugins.fe — Finite Element Models in pyFormex."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -303,13 +303,13 @@ boundary conditions) pretaining to the FEModel.</li>
 <li><strong>steps</strong> (list of <cite>Step</cite>) – A list of load/boundary conditions to be applied to the model.</li>
 <li><strong>res</strong> (list of <cite>Result</cite>) – A list of result requests to be applied on all steps.</li>
 <li><strong>out</strong> (list of <cite>Output</cite>) – A list of output requests to be applied on all steps.</li>
-<li><strong>initial</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.8)"><em>list</em></a>) – A tag or a list of initial data, such as boundary conditions, that
+<li><strong>initial</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.9)"><em>list</em></a>) – A tag or a list of initial data, such as boundary conditions, that
 will be applied as initial conditions (i.e. before the first step
 is applied. The default is to apply ALL boundary conditions initially.
 Specify a (possibly non-existing) tag to override the default.</li>
-<li><strong>eofs</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – An offset for the element numbering. Default value is 1.</li>
-<li><strong>nofs</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – An offset for the node numbering. Default value is 1.</li>
-<li><strong>extra</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – A (multiline) string to be added as is to the .inp file at the
+<li><strong>eofs</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – An offset for the element numbering. Default value is 1.</li>
+<li><strong>nofs</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – An offset for the node numbering. Default value is 1.</li>
+<li><strong>extra</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – A (multiline) string to be added as is to the .inp file at the
 model level.</li>
 </ul>
 </td>
@@ -353,7 +353,7 @@ followed by an assembly of that part.</li>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>job</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a><em> or </em><a class="reference internal" href="path.html#path.Path" title="path.Path"><em>Path</em></a>) – The job name or input file name, with or without a directory
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>job</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a><em> or </em><a class="reference internal" href="path.html#path.Path" title="path.Path"><em>Path</em></a>) – The job name or input file name, with or without a directory
 part, with or without a suffix ‘.inp’.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><ul class="simple">
@@ -476,7 +476,7 @@ Also note that the order in which the options appear is unspecified.</p>
 <p>The pyFormex watermark contains the version used to create the output.
 This should always be the first line of the output file.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fmtWatermark</span><span class="p">())</span>
-<span class="go">** Abaqus input file created by pyFormex 2.0 (http://pyformex.org)</span>
+<span class="go">** Abaqus input file created by pyFormex 2.1 (http://pyformex.org)</span>
 <span class="go">**</span>
 <span class="go">&lt;BLANKLINE&gt;</span>
 </pre></div>
@@ -1624,7 +1624,7 @@ This should be used to set a correct Abaqus element type matching the mesh.</p>
         <li class="right" >
           <a href="plugins.fe.html" title="61. plugins.fe — Finite Element Models in pyFormex."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1632,7 +1632,7 @@ This should be used to set a correct Abaqus element type matching the mesh.</p>
     <span class="left">
         &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Sep 17, 2020.
+      Last updated on Oct 24, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

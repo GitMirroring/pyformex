@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>gui.draw &#8212; pyFormex 2.0 documentation</title>
+    <title>gui.draw &#8212; pyFormex 2.1 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,7 +97,7 @@
   <h1>Source code for gui.draw</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 2.0  (Mon Sep 14 12:29:05 CEST 2020)</span>
+<span class="c1">##  This file is part of pyFormex 2.1  (Sat Oct 24 14:52:22 CEST 2020)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
@@ -284,7 +284,7 @@
     <span class="k">if</span> <span class="n">mono</span><span class="p">:</span>
         <span class="n">font</span> <span class="o">=</span> <span class="s2">&quot;DejaVu Sans Mono&quot;</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">font</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">font</span> <span class="o">=</span> <span class="s2">&quot;DejaVu Sans&quot;</span>
     <span class="n">w</span> <span class="o">=</span> <span class="n">Dialog</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mf">0.75</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">),</span>
         <span class="n">items</span><span class="o">=</span><span class="p">[</span><span class="n">_I</span><span class="p">(</span><span class="s1">&#39;text&#39;</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="n">itemtype</span><span class="o">=</span><span class="n">itemtype</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="n">font</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">))],</span>
         <span class="n">modal</span><span class="o">=</span><span class="n">modal</span><span class="p">,</span>
@@ -298,7 +298,7 @@
         <span class="k">return</span> <span class="n">w</span></div>
 
 
-<div class="viewcode-block" id="showFile"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.showFile">[docs]</a><span class="k">def</span> <span class="nf">showFile</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">mono</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+<div class="viewcode-block" id="showFile"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.showFile">[docs]</a><span class="k">def</span> <span class="nf">showFile</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">mono</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Display a text file.</span>
 
 <span class="sd">    This will use the :func:`showText()` function to display a text read</span>
@@ -307,11 +307,52 @@
 <span class="sd">    Other arguments may also be passed to ShowText.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">)</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fil</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">mono</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">mono</span> <span class="o">=</span> <span class="ow">not</span> <span class="n">filename</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">&#39;.rst&#39;</span><span class="p">)</span>
+            <span class="n">showText</span><span class="p">(</span><span class="n">fil</span><span class="o">.</span><span class="n">read</span><span class="p">(),</span> <span class="n">mono</span><span class="o">=</span><span class="n">mono</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
     <span class="k">except</span> <span class="ne">IOError</span><span class="p">:</span>
-        <span class="k">return</span>
-    <span class="n">showText</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">(),</span> <span class="n">mono</span><span class="o">=</span><span class="n">mono</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
-    <span class="n">f</span><span class="o">.</span><span class="n">close</span><span class="p">()</span></div>
+        <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Could not read file &#39;</span><span class="si">{filename}</span><span class="s2">&#39;&quot;</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="showURL"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.showURL">[docs]</a><span class="k">def</span> <span class="nf">showURL</span><span class="p">(</span><span class="n">url</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Show an URL in the browser.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    url: URL</span>
+<span class="sd">        The URL to be shown in the browser. The URL is checked with</span>
+<span class="sd">        :func:`utils.okURL`. If this returns True, it is passed</span>
+<span class="sd">        as parameter to the command configured in pf.cfg[&#39;browser&#39;],</span>
+<span class="sd">        which is executed as an external command without</span>
+<span class="sd">        waiting for its result. Else, nothing is done.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    bool</span>
+<span class="sd">        True if ``url`` was actually passed to the browser command,</span>
+<span class="sd">        False if not.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">ok</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">okURL</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">ok</span><span class="p">:</span>
+        <span class="n">cmd</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;browser&#39;</span><span class="p">]</span>
+        <span class="n">utils</span><span class="o">.</span><span class="n">system</span><span class="p">([</span><span class="n">cmd</span><span class="p">,</span> <span class="n">url</span><span class="p">],</span> <span class="n">wait</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">ok</span></div>
+
+
+<div class="viewcode-block" id="showHTML"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.showHTML">[docs]</a><span class="k">def</span> <span class="nf">showHTML</span><span class="p">(</span><span class="n">fn</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Show a local .html file in the browser.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    fn: filename</span>
+<span class="sd">        The name of the file to be displayed. If not specified, a dialog</span>
+<span class="sd">        will pop up to select a .html file.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">fn</span><span class="p">:</span>
+        <span class="n">fn</span> <span class="o">=</span> <span class="n">askFilename</span><span class="p">(</span><span class="nb">filter</span><span class="o">=</span><span class="s1">&#39;html&#39;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">fn</span><span class="p">:</span>
+        <span class="n">showURL</span><span class="p">(</span><span class="s1">&#39;file:</span><span class="si">%s</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="n">fn</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="showDoc"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.showDoc">[docs]</a><span class="k">def</span> <span class="nf">showDoc</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">rst</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">modal</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
@@ -1436,27 +1477,6 @@
                 <span class="n">the_multiWebGL</span> <span class="o">=</span> <span class="kc">None</span>
 
     <span class="k">return</span> <span class="n">ret</span></div>
-
-
-<div class="viewcode-block" id="showURL"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.showURL">[docs]</a><span class="k">def</span> <span class="nf">showURL</span><span class="p">(</span><span class="n">url</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Show an URL in the browser</span>
-
-<span class="sd">    - `url`: url to load</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="kn">from</span> <span class="nn">pyformex.gui.menus.Help</span> <span class="k">import</span> <span class="n">help</span>
-    <span class="n">help</span><span class="p">(</span><span class="n">url</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="showHTML"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.showHTML">[docs]</a><span class="k">def</span> <span class="nf">showHTML</span><span class="p">(</span><span class="n">fn</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Show a local .html file in the browser</span>
-
-<span class="sd">    - `fn`: name of a local .html file. If unspecified, a FileDialog</span>
-<span class="sd">      dialog is popped up to select a file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">fn</span><span class="p">:</span>
-        <span class="n">fn</span> <span class="o">=</span> <span class="n">askFilename</span><span class="p">(</span><span class="nb">filter</span><span class="o">=</span><span class="s1">&#39;html&#39;</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">fn</span><span class="p">:</span>
-        <span class="n">showURL</span><span class="p">(</span><span class="s1">&#39;file:</span><span class="si">%s</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="n">fn</span><span class="p">)</span></div>
 
 
 <span class="c1">################################</span>
@@ -2879,7 +2899,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -2887,7 +2907,7 @@
     <span class="left">
         &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Sep 20, 2020.
+      Last updated on Oct 24, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>connectivity &#8212; pyFormex 2.0 documentation</title>
+    <title>connectivity &#8212; pyFormex 2.1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,7 +97,7 @@
   <h1>Source code for connectivity</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 2.0  (Mon Sep 14 12:29:05 CEST 2020)</span>
+<span class="c1">##  This file is part of pyFormex 2.1  (Sat Oct 24 14:52:22 CEST 2020)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
@@ -1294,7 +1294,7 @@
 <span class="sd">            of such tuples all having the same length.</span>
 <span class="sd">            Each row of `selector` holds a list of the local node numbers that</span>
 <span class="sd">            should be retained in the new Connectivity table.</span>
-<span class="sd">        permutations: str</span>
+<span class="sd">        permutations: str or None</span>
 <span class="sd">            Defines which permutations of the row data are allowed while still</span>
 <span class="sd">            considering the rows equal. Equal rows in the intermediate level</span>
 <span class="sd">            are collapsed into single items. Possible values are:</span>
@@ -1319,12 +1319,12 @@
 
 <span class="sd">        The resulting node numbering of the created intermediate entities</span>
 <span class="sd">        (the `lo` return value) respects the numbering order of the original</span>
-<span class="sd">        elements and the applied the selector, but in case of collapsing</span>
+<span class="sd">        elements and the applied selector, but in case of collapsing</span>
 <span class="sd">        duplicate rows, it is undefined which of the collapsed sequences is</span>
 <span class="sd">        returned.</span>
 <span class="sd">        Because the precise order of the data in the collapsed rows is lost,</span>
 <span class="sd">        it is in general not possible to restore the exact original table</span>
-<span class="sd">        from the two result tables.</span>
+<span class="sd">        from the two resulting tables.</span>
 <span class="sd">        See however :meth:`mesh.Mesh.getBorder` for an application where an</span>
 <span class="sd">        inverse operation is possible, because the border only contains</span>
 <span class="sd">        unique rows.</span>
@@ -1890,7 +1890,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -1898,7 +1898,7 @@
     <span class="left">
         &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Sep 20, 2020.
+      Last updated on Oct 24, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

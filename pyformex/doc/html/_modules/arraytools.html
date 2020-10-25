@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>arraytools &#8212; pyFormex 2.0 documentation</title>
+    <title>arraytools &#8212; pyFormex 2.1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,7 +97,7 @@
   <h1>Source code for arraytools</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 2.0  (Mon Sep 14 12:29:05 CEST 2020)</span>
+<span class="c1">##  This file is part of pyFormex 2.1  (Sat Oct 24 14:52:22 CEST 2020)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
@@ -143,7 +143,7 @@
 <span class="c1"># these work very differently on multidimensional arrays and have other</span>
 <span class="c1"># optional arguments.</span>
 <span class="kn">from</span> <span class="nn">numpy</span> <span class="k">import</span> <span class="p">(</span><span class="n">pi</span><span class="p">,</span> <span class="n">sin</span><span class="p">,</span> <span class="n">cos</span><span class="p">,</span> <span class="n">tan</span><span class="p">,</span> <span class="n">arcsin</span><span class="p">,</span> <span class="n">arccos</span><span class="p">,</span> <span class="n">arctan</span><span class="p">,</span>  <span class="c1"># noqa: F401</span>
-                   <span class="n">arctan2</span><span class="p">,</span> <span class="n">sqrt</span><span class="p">,</span> <span class="nb">abs</span><span class="p">)</span>
+                   <span class="n">arctan2</span><span class="p">,</span> <span class="n">sqrt</span><span class="p">,</span> <span class="nb">abs</span><span class="p">,</span> <span class="n">inf</span><span class="p">,</span> <span class="n">nan</span><span class="p">)</span>
 
 <span class="n">_attributes_</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Float&#39;</span><span class="p">,</span> <span class="s1">&#39;Int&#39;</span><span class="p">,</span> <span class="s1">&#39;DEG&#39;</span><span class="p">,</span> <span class="s1">&#39;RAD&#39;</span><span class="p">,</span> <span class="s1">&#39;golden_ratio&#39;</span><span class="p">]</span>
 
@@ -1168,7 +1168,7 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="kn">import</span> <span class="nn">re</span>
     <span class="kn">from</span> <span class="nn">numpy.core</span> <span class="k">import</span> <span class="n">arrayprint</span>
-    <span class="k">return</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;, dtype=[^u]\w*&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">arrayprint</span><span class="o">.</span><span class="n">array_repr</span><span class="p">(</span><span class="n">a</span><span class="p">))</span></div>
+    <span class="k">return</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;, dtype=[^u]\w*&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array_repr</span><span class="p">(</span><span class="n">a</span><span class="p">))</span></div>
 
 
 <div class="viewcode-block" id="printar"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.printar">[docs]</a><span class="k">def</span> <span class="nf">printar</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">a</span><span class="p">):</span>
@@ -2675,7 +2675,7 @@
 <span class="sd">    ...     X = np.random.rand(nsys, ndof, nrhs)</span>
 <span class="sd">    ...     B = np.stack([np.dot(a,x) for a,x in zip(A,X)])</span>
 <span class="sd">    ...     Y = solveMany(A,B)</span>
-<span class="sd">    ...     return np.allclose(X,Y,atol=1.e-4)</span>
+<span class="sd">    ...     return np.allclose(X,Y,atol=1.e-3)</span>
 <span class="sd">    &gt;&gt;&gt; nsys, nrhs = 10, 5</span>
 <span class="sd">    &gt;&gt;&gt; print([solveRandom(nsys,ndof,nrhs) for ndof in [1,2,3,4]])</span>
 <span class="sd">    [True, True, True, True]</span>
@@ -3169,6 +3169,42 @@
         <span class="k">return</span> <span class="n">col</span></div>
 
 
+<div class="viewcode-block" id="binsum"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.binsum">[docs]</a><span class="k">def</span> <span class="nf">binsum</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="n">vbin</span><span class="p">,</span> <span class="n">nbins</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Sum values in separate bins</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    val: 1-dim array_like (nval)</span>
+<span class="sd">        The values to sum over the bins</span>
+<span class="sd">    vbin: 1-dim int array_like (nval)</span>
+<span class="sd">        The bin number to which each of the values has to be added.</span>
+<span class="sd">        Bin numbers should not be negative.</span>
+<span class="sd">    nbins: int, optional</span>
+<span class="sd">        The number of bins. If not specified, it is set to vbin.max()+1.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    array (nbins)</span>
+<span class="sd">        The sums of the values dropped in the respective bins. The data</span>
+<span class="sd">        type is the same as the input values.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; val = [1,2,3,4,5,6,7,8,9]</span>
+<span class="sd">    &gt;&gt;&gt; binsum(val, [0,1,2,3,4,3,2,1,0])</span>
+<span class="sd">    array([10, 10, 10, 10,  5])</span>
+<span class="sd">    &gt;&gt;&gt; binsum(val, [0,1,0,3,4,3,0,1,0], nbins=6)</span>
+<span class="sd">    array([20, 10,  0, 10,  5,  0])</span>
+<span class="sd">    &gt;&gt;&gt; binsum(np.arange(6)/3.,[0,0,0,1,1,1])</span>
+<span class="sd">    array([ 1.,  4.])</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">val</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="n">ndim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">vbin</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">vbin</span><span class="p">,</span> <span class="n">ndim</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">val</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">nbins</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">nbins</span> <span class="o">=</span> <span class="n">vbin</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">+</span><span class="mi">1</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">val</span><span class="p">[</span><span class="n">vbin</span> <span class="o">==</span> <span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nbins</span><span class="p">)])</span></div>
+
+
 <div class="viewcode-block" id="complement"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.complement">[docs]</a><span class="k">def</span> <span class="nf">complement</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">n</span><span class="o">=-</span><span class="mi">1</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Return the complement of an index in a range(0,n).</span>
 
@@ -3330,7 +3366,7 @@
     <span class="k">return</span> <span class="o">-</span><span class="mi">1</span></div>
 
 
-<div class="viewcode-block" id="findEqualRows"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.findEqualRows">[docs]</a><span class="k">def</span> <span class="nf">findEqualRows</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">permutations</span><span class="o">=</span><span class="s1">&#39;none&#39;</span><span class="p">):</span>
+<div class="viewcode-block" id="findEqualRows"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.findEqualRows">[docs]</a><span class="k">def</span> <span class="nf">findEqualRows</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">permutations</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">return_perm</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Find equal rows in a 2-dim array.</span>
 
 <span class="sd">    Parameters</span>
@@ -3341,12 +3377,15 @@
 <span class="sd">        Defines which permutations of the row data are allowed while still</span>
 <span class="sd">        considering the rows equal. Possible values are:</span>
 
-<span class="sd">        - &#39;none&#39;: no permutations are allowed: rows must match the same data</span>
-<span class="sd">          at the same positions. This is the default;</span>
 <span class="sd">        - &#39;roll&#39;: rolling is allowed. Rows that can be transformed into</span>
 <span class="sd">          each other by rolling are considered equal;</span>
 <span class="sd">        - &#39;all&#39;: any permutation of the same data will be considered an</span>
 <span class="sd">          equal row.</span>
+
+<span class="sd">        Any other value will not allow permutations: rows must match</span>
+<span class="sd">        exactly, with the same data at the same positions. This is the default.</span>
+<span class="sd">    return_perm: also returns an index identifying the permutation that</span>
+<span class="sd">        was performed for each row.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -3357,6 +3396,13 @@
 <span class="sd">        An array flagging the rows in the order of ``index`` with True if</span>
 <span class="sd">        it is the first row of a group of equal rows, or with False if the</span>
 <span class="sd">        row is equal to the previous.</span>
+<span class="sd">    perm: None, 1-dim or 2-dim int array</span>
+<span class="sd">        The permutations that were done on the rows to obtain equal rows.</span>
+<span class="sd">        For permutations=&#39;all&#39;, this is a 2-dim array with for every row</span>
+<span class="sd">        the original positions of the elements of the sorted rows. For</span>
+<span class="sd">        permutations=&#39;roll&#39; it is the number of positions the array was</span>
+<span class="sd">        rolled to be identical to the sorted row. If no permutations are</span>
+<span class="sd">        allowed, a None is returned.</span>
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
@@ -3386,16 +3432,24 @@
     <span class="n">a</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">ndim</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">permutations</span> <span class="o">==</span> <span class="s1">&#39;all&#39;</span><span class="p">:</span>
         <span class="c1"># Sort the rows</span>
-        <span class="n">a</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-        <span class="n">a</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">perm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">take_along_axis</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">perm</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
     <span class="k">elif</span> <span class="n">permutations</span> <span class="o">==</span> <span class="s1">&#39;roll&#39;</span><span class="p">:</span>
         <span class="c1"># Roll the rows until smallest is in front</span>
-        <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">roll</span><span class="p">(</span><span class="n">ai</span><span class="p">,</span> <span class="o">-</span><span class="n">minroll</span><span class="p">(</span><span class="n">ai</span><span class="p">))</span> <span class="k">for</span> <span class="n">ai</span> <span class="ow">in</span> <span class="n">a</span><span class="p">])</span>
+        <span class="n">perm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">minroll</span><span class="p">(</span><span class="n">ai</span><span class="p">)</span> <span class="k">for</span> <span class="n">ai</span> <span class="ow">in</span> <span class="n">a</span><span class="p">])</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]):</span>
+            <span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">roll</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="o">-</span><span class="n">perm</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">perm</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">ind</span> <span class="o">=</span> <span class="n">sortByColumns</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>  <span class="c1"># groups the equal rows together</span>
     <span class="n">a</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">take</span><span class="p">(</span><span class="n">ind</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
     <span class="n">ok</span> <span class="o">=</span> <span class="p">(</span><span class="n">a</span> <span class="o">!=</span> <span class="n">np</span><span class="o">.</span><span class="n">roll</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
     <span class="n">ok</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
-    <span class="k">return</span> <span class="n">ind</span><span class="p">,</span> <span class="n">ok</span></div>
+    <span class="k">if</span> <span class="n">return_perm</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">ind</span><span class="p">,</span> <span class="n">ok</span><span class="p">,</span> <span class="n">perm</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">ind</span><span class="p">,</span> <span class="n">ok</span></div>
 
 
 <div class="viewcode-block" id="equalRows"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.equalRows">[docs]</a><span class="k">def</span> <span class="nf">equalRows</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">permutations</span><span class="o">=</span><span class="s1">&#39;none&#39;</span><span class="p">):</span>
@@ -5030,7 +5084,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -5038,7 +5092,7 @@
     <span class="left">
         &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Sep 20, 2020.
+      Last updated on Oct 24, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

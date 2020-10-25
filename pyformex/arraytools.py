@@ -1,6 +1,6 @@
 #
 ##
-##  This file is part of pyFormex 2.0  (Mon Sep 14 12:29:05 CEST 2020)
+##  This file is part of pyFormex 2.1  (Sat Oct 24 14:52:22 CEST 2020)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: http://pyformex.org
@@ -39,6 +39,24 @@ Note
 import warnings
 
 import numpy as np
+
+def numpy_version():
+    """Return the numpy version as a tuple of ints.
+
+    This allow easy comparison with some required version.
+
+    Returns
+    -------
+    tuple
+        A tuple of three ints with the version of the loaded numpy module.
+
+    Examples
+    --------
+    >>> numpy_version() > (1, 9, 2)
+    True
+    """
+    return tuple(map(int, np.__version__.split('.')))
+
 
 # NOTE: this overrides the Python builtin function abs. This is no
 # problem because np.abs works just like abs on a simple values and arrays.
@@ -866,10 +884,10 @@ def splitar(a, nblk, axis=0, close=False):
     >>> X = np.array([[0.,1.,2.],[3.,4.,5.]])
     >>> splitar(X,2)
     [array([[ 0.,  1.,  2.]]), array([[ 3.,  4.,  5.]])]
-    >>> splitar(np.matrix(X),2,axis=-1)
-    [matrix([[ 0.,  1.],
-             [ 3.,  4.]]), matrix([[ 2.],
-             [ 5.]])]
+    >>> splitar(X,2,axis=-1)
+    [array([[ 0.,  1.],
+            [ 3.,  4.]]), array([[ 2.],
+            [ 5.]])]
     >>> splitar(X,3)
     [array([[ 0.,  1.,  2.],
            [ 3.,  4.,  5.]])]
@@ -3335,8 +3353,13 @@ def findEqualRows(a, permutations='', return_perm=False):
     a = checkArray(a, ndim=2)
     if permutations == 'all':
         # Sort the rows
-        perm = np.argsort(a, axis=1)
-        a = np.take_along_axis(a, perm, 1)
+        if numpy_version() >= (1, 15, 0):
+            perm = np.argsort(a, axis=1)
+            a = np.take_along_axis(a, perm, 1)
+        else:
+            # Older numpy does not have take_along_axis
+            a = a.copy()
+            a.sort(axis=1)
     elif permutations == 'roll':
         # Roll the rows until smallest is in front
         perm = np.array([minroll(ai) for ai in a])

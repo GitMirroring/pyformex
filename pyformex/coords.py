@@ -1,6 +1,6 @@
 #
 ##
-##  This file is part of pyFormex 2.0  (Mon Sep 14 12:29:05 CEST 2020)
+##  This file is part of pyFormex 2.1  (Sat Oct 24 14:52:22 CEST 2020)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: http://pyformex.org
@@ -221,7 +221,7 @@ class Coords(np.ndarray):
     # the general array class:   e.g.   return asarray(T)
     #
     # This could probably NOT be done in an __array_finalize__ method
-    # Maybe by oveloading __getitem__, but should we bother???
+    # Maybe by overloading __getitem__, but should we bother???
     #
 
     def __new__(clas, data=None, dtyp=at.Float, copy=False):
@@ -308,7 +308,7 @@ class Coords(np.ndarray):
         of all the points.
 
         """
-        return self.view(type=np.ndarray)
+        return self.view(np.ndarray)
 
     @property
     def x(self):
@@ -338,7 +338,7 @@ class Coords(np.ndarray):
         on the Z-coordinates of all the points.
 
         """
-        return self[..., 2].view(type=np.ndarray)
+        return self[..., 2].view(np.ndarray)
 
     @property
     def xy(self):

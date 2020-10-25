@@ -1,6 +1,6 @@
 #
 ##
-##  This file is part of pyFormex 2.0  (Mon Sep 14 12:29:05 CEST 2020)
+##  This file is part of pyFormex 2.1  (Sat Oct 24 14:52:22 CEST 2020)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: http://pyformex.org
@@ -44,25 +44,21 @@ d = M.coords.distanceFromPlane([0.,0.,0.],[1.,0.,0.])
 #     >>> print(M.elems)
 #     [[0 2 3 1]
 #      [2 4 5 3]]
+f1 = Field(M,'node',d)
+f2 = f1.convert('elemn')
+f3 = f2.convert('elemc')
 
 def test_Field_init_node():
-    f1 = Field(M,'node',d)
-    assert str(f1) == """Field 'field-0', type 'node', shape (6,), nnodes=6, nelems=2, nplex=4
-[0. 0. 1. 1. 2. 2.]"""
+    assert str(f1).split('\n')[0] == "Field 'field-0', type 'node', shape (6,), nnodes=6, nelems=2, nplex=4"
+    assert (f1.data == np.array([0., 0., 1., 1., 2., 2.])).all()
 
 def test_Field_convert_node_elemn():
-    f1 = Field(M,'node',d)
-    f2 = f1.convert('elemn')
-    assert str(f2) == """Field 'field-2', type 'elemn', shape (2, 4), nnodes=6, nelems=2, nplex=4
-[[0. 1. 1. 0.]
- [1. 2. 2. 1.]]"""
+    assert str(f2).split('\n')[0] == "Field 'field-1', type 'elemn', shape (2, 4), nnodes=6, nelems=2, nplex=4"
+    assert (f2.data == np.array([[0., 1., 1., 0.], [1., 2., 2., 1.]])).all()
 
 def test_Field_convert_elemn_elemc():
-    f1 = Field(M,'node',d)
-    f2 = f1.convert('elemn')
-    f3 = f2.convert('elemc')
-    assert str(f3) == """Field 'field-5', type 'elemc', shape (2,), nnodes=6, nelems=2, nplex=4
-[0.5 1.5]"""
+    assert str(f3).split('\n')[0] == "Field 'field-2', type 'elemc', shape (2,), nnodes=6, nelems=2, nplex=4"
+    assert (f3.data == np.array([0.5, 1.5])).all()
 
 
     # >>> d1 = M.coords.distanceFromPlane([0.,0.,0.],[0.,1.,0.])

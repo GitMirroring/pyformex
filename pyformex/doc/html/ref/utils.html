@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>28. utils — A collection of miscellaneous utility functions. &#8212; pyFormex 2.0 documentation</title>
+    <title>28. utils — A collection of miscellaneous utility functions. &#8212; pyFormex 2.1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="trisurface.html" title="27. trisurface — Operations on triangulated surfaces."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -191,10 +191,10 @@ an instance of <a class="reference internal" href="#utils.FileType" title="utils
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
-<li><strong>key</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – A short and unique mnemonic string, by preference lower case,
+<li><strong>key</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – A short and unique mnemonic string, by preference lower case,
 that wil be used as lookup key for this FileType definition
 in the global <a class="reference internal" href="#utils.FileTypes" title="utils.FileTypes"><code class="xref py py-attr docutils literal notranslate"><span class="pre">FileTypes</span></code></a> collection.</li>
-<li><strong>text</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – A textual description of the file type.</li>
+<li><strong>text</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – A textual description of the file type.</li>
 <li><strong>*suffixes</strong> (<em>sequence of str</em>) – All remaining parameters are file suffixes that should be used
 to filter files that are supposed to be of this type. Any number
 of suffixes is allowed. If None are provided, all files will match
@@ -219,7 +219,7 @@ the file type.</li>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>compr</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, the file suffixes for compressed files of this type
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>compr</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True, the file suffixes for compressed files of this type
 are automatically added.</td>
 </tr>
 </tbody>
@@ -243,7 +243,7 @@ are automatically added.</td>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>compr</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, the file suffixes for compressed files of this type
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>compr</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True, the file suffixes for compressed files of this type
 are automatically added.</td>
 </tr>
 </tbody>
@@ -267,7 +267,7 @@ are automatically added.</td>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>compr</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, the file patterns for compressed files are automatically
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>compr</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True, the file patterns for compressed files are automatically
 added.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>str</em> – A string that can be directly used in the Qt File Dialog
@@ -303,10 +303,54 @@ format:<div class="highlight-default notranslate"><div class="highlight"><pre><s
 <p>This is a wrapper around Python’s tempfile.TemporaryDirectory,
 with the following differences:</p>
 <ul class="simple">
-<li>the default value for prefix is set to ‘pyf_’,</li>
+<li>the default value for prefix is set to ‘<a href="#id1"><span class="problematic" id="id2">pyf_</span></a>’,</li>
 <li>it has an extra attribute ‘.path’ returning the directory name as a Path,</li>
 <li>the context manager returns a Path instead of a str.</li>
 </ul>
+</dd></dl>
+
+<dl class="class">
+<dt id="utils.ChDir">
+<em class="property">class </em><code class="descclassname">utils.</code><code class="descname">ChDir</code><span class="sig-paren">(</span><em>dirname=None</em>, <em>create=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#ChDir"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.ChDir" title="Permalink to this definition">¶</a></dt>
+<dd><p>A context manager to temporarily change the working directory.</p>
+<p>The context manager changes the current working directory and guarantees
+to come back to the previous, even if an exception occurs.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>dirname</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a> | None) – The relative or absolute path name of the directory to change into.
+If the directory does not exist, it will be created, unless
+<code class="docutils literal notranslate"><span class="pre">create=False</span></code> was specified.
+If None, a temporary working directory will be created and used,
+and be deleted with all its contents on leaving the contex.</li>
+<li><strong>create</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True(default), the directory (including missing parents) will be
+created if it does not exist.
+If False, and a path was specified for <code class="docutils literal notranslate"><span class="pre">dirname</span></code>, the directory
+should exist and be accessible.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first"><em>context</em> – A context manager object that can be used in a with statement.
+On entry , it changes into the specified or temporary directory,
+and on exit it change back to the previous working directory.</p>
+</td>
+</tr>
+<tr class="field-odd field"><th class="field-name">Raises:</th><td class="field-body"><p class="first last"><em>OSError or subclass</em> – If the specified path can no be changed into or can not be created.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">olddir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">ChDir</span><span class="p">()</span> <span class="k">as</span> <span class="n">newdir</span><span class="p">:</span>
+<span class="gp">... </span>   <span class="nb">print</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">()</span><span class="o">==</span><span class="n">newdir</span><span class="p">,</span> <span class="n">newdir</span><span class="o">!=</span><span class="n">olddir</span><span class="p">)</span>
+<span class="go">True True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">()</span><span class="o">==</span><span class="n">olddir</span>
+<span class="go">True</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="class">
@@ -340,17 +384,17 @@ The code can just stay the same as above.</p>
 <li><strong>filename</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – Path of the file to open.
 If the filename ends with ‘.gz’ or ‘.bz2’, transparent (de)compression
 will be used, with gzip or bzip2 compression algorithms respectively.</li>
-<li><strong>mode</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – File open mode: ‘r’ for read, ‘w’ for write or ‘a’ for
+<li><strong>mode</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – File open mode: ‘r’ for read, ‘w’ for write or ‘a’ for
 append mode. See also the Python documentation for the
-<a class="reference external" href="https://docs.python.org/3/library/functions.html#open" title="(in Python v3.8)"><code class="xref py py-func docutils literal notranslate"><span class="pre">open()</span></code></a> builtin function.
+<a class="reference external" href="https://docs.python.org/3/library/functions.html#open" title="(in Python v3.9)"><code class="xref py py-func docutils literal notranslate"><span class="pre">open()</span></code></a> builtin function.
 For compressed files, append mode is not yet available.</li>
 <li><strong>compr</strong> (<em>'gz' | 'bz2'</em>) – The compression algorithm to be used: gzip or bzip2.
 If not provided and the file name ends with ‘.gz’ or ‘.bz2’,
 <cite>compr</cite> is set automatically from the extension.</li>
-<li><strong>level</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> (</em><em>1..9</em><em>)</em>) – Compression level for gzip/bzip2.
+<li><strong>level</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em> (</em><em>1..9</em><em>)</em>) – Compression level for gzip/bzip2.
 Higher values result in smaller files, but require longer compression
 times. The default of 5 gives already a fairly good compression ratio.</li>
-<li><strong>delete_temp</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True (default), the temporary files needed to
+<li><strong>delete_temp</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True (default), the temporary files needed to
 do the (de)compression are deleted when the File instance is closed.</li>
 </ul>
 </td>
@@ -434,7 +478,7 @@ name (by the next() function).</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
-<li><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – Base of the names to be generated. The name is split in three parts
+<li><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – Base of the names to be generated. The name is split in three parts
 (prefix, numeric, suffix), where numeric only contains digits and
 suffix does not contain any digits. Thus, numeric is the last numeric
 part in the string. The prefix and suffix are invariable parts, while
@@ -444,7 +488,7 @@ Use <code class="docutils literal notranslate"><span class="pre">ext</span></cod
 If <code class="docutils literal notranslate"><span class="pre">name</span></code> does not contain any numeric part, it is split as a file
 name in stem and suffix, and ‘-0’ is appended to the stem.
 If <code class="docutils literal notranslate"><span class="pre">name</span></code> is empty, it will be replaced with ‘0’.</li>
-<li><strong>ext</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a><em>, </em><em>optional</em>) – If provided, this is an invariable string added to the suffix from
+<li><strong>ext</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a><em>, </em><em>optional</em>) – If provided, this is an invariable string added to the suffix from
 <code class="docutils literal notranslate"><span class="pre">name</span></code> to construct the full name template. This may contain
 numeric parts, allowing the variable numeric part at any place
 in the full template.</li>
@@ -523,8 +567,8 @@ UNIX-like shell command to select all the generated file names.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
-<li><strong>current_dict</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.8)"><em>dict</em></a>) – </li>
-<li><strong>past_dict</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.8)"><em>dict</em></a>) – </li>
+<li><strong>current_dict</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.9)"><em>dict</em></a>) – </li>
+<li><strong>past_dict</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.9)"><em>dict</em></a>) – </li>
 <li><strong>differences are reported as sets of keys</strong> (<em>The</em>) – </li>
 <li><strong>items added</strong> (<em>-</em>) – </li>
 <li><strong>items removed</strong> (<em>-</em>) – </li>
@@ -586,7 +630,7 @@ UNIX-like shell command to select all the generated file names.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>dictionary</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.8)"><em>dict</em></a>) – The dict in which to lookup a value</li>
+<li><strong>dictionary</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.9)"><em>dict</em></a>) – The dict in which to lookup a value</li>
 <li><strong>value</strong> (<em>anything</em>) – The value to lookup in the dict</li>
 <li><strong>default</strong> (<em>anything</em>) – The key to return if the value was not found</li>
 </ul>
@@ -693,14 +737,14 @@ aimed particularly at the pyFormex GUI user:</p>
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>args</strong> (<em>string</em><em> or </em><em>sequence of program arguments.</em>) – The command to be executed. It is passed together with <cite>**kargs</cite>
 to process.run or process.start.</li>
-<li><strong>wait</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True (default) the command is executed by process.run, waiting
+<li><strong>wait</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True (default) the command is executed by process.run, waiting
 for the outcome. If False, the command is executed by process.start,
 returning immediately and not waiting for the result</li>
-<li><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, the command and (in case of failure, timeout or error exit)
+<li><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True, the command and (in case of failure, timeout or error exit)
 a report of its outcome, are written to stdout.</li>
 <li><strong>**kargs</strong> (<em>keyword arguments</em>) – Any keyword arguments accepted by <a class="reference internal" href="process.html#process.run" title="process.run"><code class="xref py py-func docutils literal notranslate"><span class="pre">process.run()</span></code></a> (if <cite>wait</cite>
 is True) or <a class="reference internal" href="process.html#process.start" title="process.start"><code class="xref py py-func docutils literal notranslate"><span class="pre">process.start()</span></code></a> (if <cite>wait</cite> is False).
-See the Python documentation for <a class="reference external" href="https://docs.python.org/3/library/subprocess.html#subprocess.run" title="(in Python v3.8)"><code class="xref py py-func docutils literal notranslate"><span class="pre">subprocess.run()</span></code></a> for full info.</li>
+See the Python documentation for <a class="reference external" href="https://docs.python.org/3/library/subprocess.html#subprocess.run" title="(in Python v3.9)"><code class="xref py py-func docutils literal notranslate"><span class="pre">subprocess.run()</span></code></a> for full info.</li>
 </ul>
 </td>
 </tr>
@@ -773,7 +817,7 @@ verbose=True and check=True options on by default.</p>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
 <li><strong>pids</strong> (<em>list of int</em>) – List of process ids to be killed.</li>
-<li><strong>signal</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Signal to be send to the processes. The default (15) will
+<li><strong>signal</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Signal to be send to the processes. The default (15) will
 try to terminate the process in a friendly way.
 See <code class="docutils literal notranslate"><span class="pre">man</span> <span class="pre">kill</span></code> for more values.</li>
 </ul>
@@ -792,8 +836,8 @@ See <code class="docutils literal notranslate"><span class="pre">man</span> <spa
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
-<li><strong>script</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – A string containing some executable Python/pyFormex code.</li>
-<li><strong>glob</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.8)"><em>dict</em></a><em>, </em><em>optional</em>) – A dict with globals specifying the environment in which the
+<li><strong>script</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – A string containing some executable Python/pyFormex code.</li>
+<li><strong>glob</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.9)"><em>dict</em></a><em>, </em><em>optional</em>) – A dict with globals specifying the environment in which the
 source code is executed.</li>
 </ul>
 </td>
@@ -840,7 +884,7 @@ source code is executed.</li>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>ftype</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a><em> or </em><em>list of str</em>) – The file type (or types) for which a description is requested.
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>ftype</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a><em> or </em><em>list of str</em>) – The file type (or types) for which a description is requested.
 The case of the string(s) is ignored: it is converted to lower case.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>str of list of str</em> – The file description(s) corresponding with the specified file type(s).
@@ -884,8 +928,8 @@ his filters himself.</li>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>ftype</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – The file type (see <a class="reference internal" href="#utils.fileDescription" title="utils.fileDescription"><code class="xref py py-func docutils literal notranslate"><span class="pre">fileDescription()</span></code></a>.</li>
-<li><strong>compr</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>,</em><em>optional</em>) – If True, the compressed file types are automatically added.</li>
+<li><strong>ftype</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – The file type (see <a class="reference internal" href="#utils.fileDescription" title="utils.fileDescription"><code class="xref py py-func docutils literal notranslate"><span class="pre">fileDescription()</span></code></a>.</li>
+<li><strong>compr</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a><em>,</em><em>optional</em>) – If True, the compressed file types are automatically added.</li>
 </ul>
 </td>
 </tr>
@@ -919,8 +963,8 @@ This is the format as returned by <a class="reference internal" href="#utils.Fil
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>fdesc</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – A file descriptor string.</li>
-<li><strong>compr</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>,</em><em>optional</em>) – If True, the compressed file types are automatically added.</li>
+<li><strong>fdesc</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – A file descriptor string.</li>
+<li><strong>compr</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a><em>,</em><em>optional</em>) – If True, the compressed file types are automatically added.</li>
 </ul>
 </td>
 </tr>
@@ -941,6 +985,23 @@ starts with a ‘.’.</li>
 <span class="go">[&#39;pgf&#39;, &#39;pgf.gz&#39;, &#39;pgf.bz2&#39;]</span>
 </pre></div>
 </div>
+</dd></dl>
+
+<dl class="function">
+<dt id="utils.okURL">
+<code class="descclassname">utils.</code><code class="descname">okURL</code><span class="sig-paren">(</span><em>url</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#okURL"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.okURL" title="Permalink to this definition">¶</a></dt>
+<dd><p>Check that an URL is displayable in the browser.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>url</strong> (<em>URL</em>) – The URL to be checked.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>bool</em> – True if <code class="docutils literal notranslate"><span class="pre">url</span></code> starts with a protocol that is either
+‘http:’, ‘https:’ or ‘file:’; else False</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="function">
@@ -968,7 +1029,7 @@ It is equivalent with Path(fn).stem</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – Name of the icon: this is the stem fof the filename.</td>
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – Name of the icon: this is the stem fof the filename.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>str</em> – The full path name of an icon file with the specified name, found
 in the pyFormex icon folder, or the question mark icon file, if
@@ -1027,10 +1088,10 @@ Only names of icons having one of these suffixes are returned.</li>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>relative</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, returned filenames are relative to the current directory.</li>
-<li><strong>symlinks</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If False, files that are symbolic links are retained in the
+<li><strong>relative</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True, returned filenames are relative to the current directory.</li>
+<li><strong>symlinks</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If False, files that are symbolic links are retained in the
 list. The default is to remove them.</li>
-<li><strong>extended</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, also return the .py files in all the paths in the configured
+<li><strong>extended</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True, also return the .py files in all the paths in the configured
 appdirs and scriptdirs.</li>
 </ul>
 </td>
@@ -1085,10 +1146,10 @@ does not have a source file.</p>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>path</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – A path name inside the file system to be probed.</li>
-<li><strong>units</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – If provided, results are reported in this units. See
+<li><strong>units</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – If provided, results are reported in this units. See
 <a class="reference internal" href="#utils.humanSize" title="utils.humanSize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">humanSize()</span></code></a> for possible values. The default
 is to return the number of bytes.</li>
-<li><strong>ndigits</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – If provided, and also <code class="docutils literal notranslate"><span class="pre">units</span></code> is provided, specifies the number
+<li><strong>ndigits</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – If provided, and also <code class="docutils literal notranslate"><span class="pre">units</span></code> is provided, specifies the number
 of decimal digits to report. See <a class="reference internal" href="#utils.humanSize" title="utils.humanSize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">humanSize()</span></code></a> for details.</li>
 </ul>
 </td>
@@ -1120,12 +1181,12 @@ size as a number with the specified prefix.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>size</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.8)"><em>float</em></a>) – A number to be converted to human readable form.</li>
-<li><strong>units</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – A string specifying the target units. The first character should
+<li><strong>size</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a>) – A number to be converted to human readable form.</li>
+<li><strong>units</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – A string specifying the target units. The first character should
 be one of k,K,M,G,T,P,E,Z,Y. ‘k’ and ‘K’ are equivalent. A second
 character ‘i’ can be added to use binary (K=1024) prefixes instead of
 decimal (k=1000).</li>
-<li><strong>ndigits</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a><em>, </em><em>optional</em>) – If provided and &gt;=0, the result will be rounded to this number of
+<li><strong>ndigits</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em>, </em><em>optional</em>) – If provided and &gt;=0, the result will be rounded to this number of
 decimal digits.</li>
 </ul>
 </td>
@@ -1303,7 +1364,7 @@ left, center or right.</li>
 <li><strong>gzipped</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>, optional) – The output file name. If not specified, it will be set to
 the input file name + ‘.’ + <cite>compr</cite>. An existing output file will be
 overwritten.</li>
-<li><strong>remove</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True (default), the input file is removed after
+<li><strong>remove</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True (default), the input file is removed after
 successful compression.</li>
 <li><strong>level</strong> (<em>int 1..9</em>) – The gzip/bzip2 compression level.
 Higher values result in smaller files, but require longer compression
@@ -1363,7 +1424,7 @@ generated. Since you will normally want to read something from the
 decompressed file, this temporary file is not deleted after closing.
 It is up to the user to delete it (using the returned file name) when
 the file has been dealt with.</li>
-<li><strong>remove</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True (default), the input file is removed after successful
+<li><strong>remove</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True (default), the input file is removed after successful
 decompression. You probably want to set this to False when
 decompressing to a temporary file.</li>
 <li><strong>compr</strong> (<em>'gz' | 'bz2'</em>) – The compression algorithm used in the input file.
@@ -1531,7 +1592,7 @@ named throughout pyFormex.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>clas</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a><em> or </em><em>class</em><em> or </em><a class="reference external" href="https://docs.python.org/3/library/functions.html#object" title="(in Python v3.8)"><em>object</em></a>) – The object class name. If a str, it is the class name. If a class,
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>clas</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a><em> or </em><em>class</em><em> or </em><a class="reference external" href="https://docs.python.org/3/library/functions.html#object" title="(in Python v3.9)"><em>object</em></a>) – The object class name. If a str, it is the class name. If a class,
 the name is found from it. If an object, the name is taken from
 the object’s class. In all cases the name is converted to lower
 case</td>
@@ -1563,8 +1624,8 @@ with the specified class.</td>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>d</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.8)"><em>dict</em></a>) – A dict where all keys are strings.</li>
-<li><strong>prefix</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – A string to prepend to all keys in the dict.</li>
+<li><strong>d</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.9)"><em>dict</em></a>) – A dict where all keys are strings.</li>
+<li><strong>prefix</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – A string to prepend to all keys in the dict.</li>
 </ul>
 </td>
 </tr>
@@ -1590,9 +1651,9 @@ have been prefixed with the given prefix string.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>d</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.8)"><em>dict</em></a>) – A dict where all the keys are strings.</li>
-<li><strong>prefix</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – The string that is to be found at the start of the keys.</li>
-<li><strong>strip</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True (default), the prefix is stripped from the keys.</li>
+<li><strong>d</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.9)"><em>dict</em></a>) – A dict where all the keys are strings.</li>
+<li><strong>prefix</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – The string that is to be found at the start of the keys.</li>
+<li><strong>strip</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True (default), the prefix is stripped from the keys.</li>
 </ul>
 </td>
 </tr>
@@ -1621,11 +1682,11 @@ stripped off, unless strip=False is specified.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>d</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.8)"><em>dict</em></a>) – The dict to select items from.</li>
+<li><strong>d</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.9)"><em>dict</em></a>) – The dict to select items from.</li>
 <li><strong>keys</strong> (<em>set of str</em>) – The keys to select from <code class="docutils literal notranslate"><span class="pre">d</span></code>. This can be a set or list of key
 values, or another dict, or any object having the <code class="docutils literal notranslate"><span class="pre">key</span> <span class="pre">in</span> <span class="pre">object</span></code>
 interface.</li>
-<li><strong>remove</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, the selected keys are removed from the input dict.</li>
+<li><strong>remove</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True, the selected keys are removed from the input dict.</li>
 </ul>
 </td>
 </tr>
@@ -1664,7 +1725,7 @@ interface.</li>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>d</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.8)"><em>dict</em></a>) – The dict to select items from.</li>
+<li><strong>d</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.9)"><em>dict</em></a>) – The dict to select items from.</li>
 <li><strong>keys</strong> (<em>set of str</em>) – The keys to select from <code class="docutils literal notranslate"><span class="pre">d</span></code>. This can be a set or list of key
 values, or another dict, or any object having the <code class="docutils literal notranslate"><span class="pre">key</span> <span class="pre">in</span> <span class="pre">object</span></code>
 interface.</li>
@@ -1755,7 +1816,7 @@ printing of some special key values.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>mono</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, only returns the monospace fonts. Default is to return all
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>mono</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True, only returns the monospace fonts. Default is to return all
 fonts.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body">list of <code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code> – A list of the font files found on the system.</td>
@@ -1862,7 +1923,7 @@ To search other containers, add handlers to iterate over their contents:</p>
         <li class="right" >
           <a href="trisurface.html" title="27. trisurface — Operations on triangulated surfaces."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1870,7 +1931,7 @@ To search other containers, add handlers to iterate over their contents:</p>
     <span class="left">
         &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Sep 20, 2020.
+      Last updated on Oct 24, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>70. plugins.nurbs — Using NURBS in pyFormex. &#8212; pyFormex 2.0 documentation</title>
+    <title>70. plugins.nurbs — Using NURBS in pyFormex. &#8212; pyFormex 2.1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="plugins.neu_exp.html" title="69. plugins.neu_exp — Gambit neutral file exporter."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -164,7 +164,7 @@ homogeneous data such that the last component becomes w.</li>
 <li><strong>dtyp</strong> (<em>data-type</em><em>, </em><em>optional</em>) – The datatype to be used. It not specified, the datatype of <cite>data</cite>
 is used, or the default <code class="xref py py-data docutils literal notranslate"><span class="pre">Float</span></code> (which is equivalent to
 <code class="xref py py-data docutils literal notranslate"><span class="pre">numpy.float32</span></code>).</li>
-<li><strong>copy</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>, </em><em>optional</em>) – If <code class="docutils literal notranslate"><span class="pre">True</span></code>, the data are copied. By default, the original data
+<li><strong>copy</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a><em>, </em><em>optional</em>) – If <code class="docutils literal notranslate"><span class="pre">True</span></code>, the data are copied. By default, the original data
 are used if possible, e.g. if a correctly shaped and typed
 <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.19)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a> is provided.</li>
 </ul>
@@ -388,7 +388,7 @@ a knot vector with nknots = nctrl+degree+1 parameter values.</p>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
 <li><strong>control</strong> (<em>Coords-like</em><em> (</em><em>nctrl</em><em>,</em><em>3</em><em>)</em>) – The vertices of the control polygon.</li>
-<li><strong>degree</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – The degree of the Nurbs curve. If not specified, it is
+<li><strong>degree</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – The degree of the Nurbs curve. If not specified, it is
 derived from the length of the knot vector (<cite>knots</cite>).</li>
 <li><strong>wts</strong> (<em>float array</em><em> (</em><em>nctrl</em><em>)</em>) – Weights to be attributed to the control
 points. Default is to attribute a weight 1.0 to all points. Using
@@ -404,9 +404,9 @@ by calling <a class="reference internal" href="#plugins.nurbs.genKnotVector" tit
 If no knots are given and no degree is specified, the degree is set to
 the nctrl-1 if the curve is blended. If not blended, the degree is not
 set larger than 3.</li>
-<li><strong>closed</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>, </em><em>optional</em>) – Determines whether the curve is closed. Default is False.
+<li><strong>closed</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a><em>, </em><em>optional</em>) – Determines whether the curve is closed. Default is False.
 The use of closed NurbsCurves is currently very limited.</li>
-<li><strong>blended</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a><em>, </em><em>optional</em>) – Determines that the curve is blended. Default is True.
+<li><strong>blended</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a><em>, </em><em>optional</em>) – Determines that the curve is blended. Default is True.
 Set blended==False to define a nonblended curve.
 A nonblended curve is a chain of independent curves, Bezier
 curves if the weights are all ones. See also <a class="reference internal" href="#plugins.nurbs.NurbsCurve.decompose" title="plugins.nurbs.NurbsCurve.decompose"><code class="xref py py-meth docutils literal notranslate"><span class="pre">decompose()</span></code></a>.
@@ -529,7 +529,7 @@ which to compute points and derivatives.</p>
 at which to evaluate the points and derivatives of the curve.
 The points are equally spaced in parameter space.</p>
 </li>
-<li><strong>d</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – The highest derivative to compute.</li>
+<li><strong>d</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – The highest derivative to compute.</li>
 </ul>
 </td>
 </tr>
@@ -1101,7 +1101,7 @@ if <cite>d3</cite> was provided.</li>
         <li class="right" >
           <a href="plugins.neu_exp.html" title="69. plugins.neu_exp — Gambit neutral file exporter."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1109,7 +1109,7 @@ if <cite>d3</cite> was provided.</li>
     <span class="left">
         &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Sep 17, 2020.
+      Last updated on Oct 24, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

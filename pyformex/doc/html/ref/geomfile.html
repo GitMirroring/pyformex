@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>19. geomfile — Export/import of files in pyFormex’s native PGF format &#8212; pyFormex 2.0 documentation</title>
+    <title>19. geomfile — Export/import of files in pyFormex’s native PGF format &#8212; pyFormex 2.1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="geometry.html" title="18. geometry — A generic interface to the Coords transformation methods"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -164,16 +164,16 @@ suffix.</li>
 <li><strong>level</strong> (<em>int 1..9</em>) – Compression level for gzip/bzip2. Higher values result in smaller
 files, but require longer compression times. The default of 5 gives
 already a fairly good compression ratio.</li>
-<li><strong>delete_temp</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True (default), the temporary files needed to do the (de)compression
+<li><strong>delete_temp</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True (default), the temporary files needed to do the (de)compression
 are deleted when the GeometryFile is closed.</li>
-<li><strong>sep</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – Separator string to be used when writing numpy arrays to the file.
+<li><strong>sep</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – Separator string to be used when writing numpy arrays to the file.
 An empty string will make the arrays being written in
 binary format. Any other string will force text mode, and the <code class="docutils literal notranslate"><span class="pre">sep</span></code>
 string is used as a separator between subsequent array elements.
 See also <code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.tofile()</span></code>.</li>
-<li><strong>ifmt</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – Format for integer items when writing in text mode.</li>
-<li><strong>ffmt</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – Format for float items when writing in test mode.</li>
-<li><strong>version</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – Version of PGF format to use when writing. Currently available are
+<li><strong>ifmt</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – Format for integer items when writing in text mode.</li>
+<li><strong>ffmt</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – Format for float items when writing in test mode.</li>
+<li><strong>version</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – Version of PGF format to use when writing. Currently available are
 ‘1.9’, ‘2.0’, ‘2.1’. The default is ‘2.1’.</li>
 </ul>
 </td>
@@ -236,7 +236,7 @@ If fmt is specified, each</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>geom</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#object" title="(in Python v3.8)"><em>object</em></a>) – An object of one the supported Geometry data types
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>geom</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#object" title="(in Python v3.9)"><em>object</em></a>) – An object of one the supported Geometry data types
 or a list or dict of such objects, or a WebGL objdict.
 Currently exported geometry objects are
 <code class="xref py py-class docutils literal notranslate"><span class="pre">Coords</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Formex</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code>,
@@ -264,13 +264,13 @@ specified name and separator.</p>
 <code class="xref py py-class docutils literal notranslate"><span class="pre">TriSurface</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">PolyLine</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">BezierSpline</span></code>.
 Other types are skipped, and a message is written, but processing
 continues.</li>
-<li><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a><em>, </em><em>optional</em>) – The name of the object to be stored in the file.
+<li><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a><em>, </em><em>optional</em>) – The name of the object to be stored in the file.
 If not specified, and the object has an <cite>attrib</cite> dict containing
 a name, that value is used. Else an object name is generated
 from the file name.
 On readback, the object names are used as keys to store the objects
 in a dict.</li>
-<li><strong>sep</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – The separator to be used for writing this
+<li><strong>sep</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – The separator to be used for writing this
 object. If not specified, the value given in the constructor will
 be used. This argument allows to override it on a per object base.</li>
 <li><strong>1 if the object has been written</strong><strong>, </strong><strong>0 otherwise.</strong> (<em>Returns</em>) – </li>
@@ -291,8 +291,8 @@ be used. This argument allows to override it on a per object base.</li>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
 <li><strong>F</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">Formex</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code> or <code class="xref py py-class docutils literal notranslate"><span class="pre">TriSurface</span></code>) – The object to be written.</li>
-<li><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – See <a class="reference internal" href="#geomfile.GeometryFile.writeGeometry" title="geomfile.GeometryFile.writeGeometry"><code class="xref py py-meth docutils literal notranslate"><span class="pre">writeGeometry()</span></code></a></li>
-<li><strong>sep</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – See <a class="reference internal" href="#geomfile.GeometryFile.writeGeometry" title="geomfile.GeometryFile.writeGeometry"><code class="xref py py-meth docutils literal notranslate"><span class="pre">writeGeometry()</span></code></a></li>
+<li><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – See <a class="reference internal" href="#geomfile.GeometryFile.writeGeometry" title="geomfile.GeometryFile.writeGeometry"><code class="xref py py-meth docutils literal notranslate"><span class="pre">writeGeometry()</span></code></a></li>
+<li><strong>sep</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – See <a class="reference internal" href="#geomfile.GeometryFile.writeGeometry" title="geomfile.GeometryFile.writeGeometry"><code class="xref py py-meth docutils literal notranslate"><span class="pre">writeGeometry()</span></code></a></li>
 </ul>
 </td>
 </tr>
@@ -544,7 +544,7 @@ be skipped.</p>
         <li class="right" >
           <a href="geometry.html" title="18. geometry — A generic interface to the Coords transformation methods"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -552,7 +552,7 @@ be skipped.</p>
     <span class="left">
         &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Sep 17, 2020.
+      Last updated on Oct 24, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

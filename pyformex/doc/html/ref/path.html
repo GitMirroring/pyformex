@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>37. path — Object oriented filesystem paths. &#8212; pyFormex 2.0 documentation</title>
+    <title>37. path — Object oriented filesystem paths. &#8212; pyFormex 2.1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="process.html" title="36. process — Executing external commands."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -122,11 +122,11 @@
 <p>This module defines the Path class which is used throughout pyFormex
 for handling filesystem paths.</p>
 <p>The Path class provides object oriented handling of filesystem paths.
-It has many similarities to the classes in the <a class="reference external" href="https://docs.python.org/3/library/pathlib.html#module-pathlib" title="(in Python v3.8)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pathlib</span></code></a> module of
+It has many similarities to the classes in the <a class="reference external" href="https://docs.python.org/3/library/pathlib.html#module-pathlib" title="(in Python v3.9)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pathlib</span></code></a> module of
 Python3. But there are some important differences and these are
 mostly inpired by the specialized requirements of pyFormex as opposed
 to the more general requirements of Python.</p>
-<p>Our Path class derives from Python’s <a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>. This was almost a necessity,
+<p>Our Path class derives from Python’s <a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>. This was almost a necessity,
 because pyFormex uses a lot of external programs with their own file
 naming rules. Very often we need string methods to build the proper
 file names. The constant switching between Path and str is a real
@@ -198,12 +198,12 @@ specified, the last one is used.</td>
 </div>
 <div class="admonition note">
 <p class="first admonition-title">Note</p>
-<p class="last">The collapsing of double dots is different from the <a class="reference external" href="https://docs.python.org/3/library/pathlib.html#module-pathlib" title="(in Python v3.8)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pathlib</span></code></a> behavior.
-Our Path class follows the <a class="reference external" href="https://docs.python.org/3/library/os.path.html#os.path.normpath" title="(in Python v3.8)"><code class="xref py py-func docutils literal notranslate"><span class="pre">os.path.normpath()</span></code></a> behavior here.</p>
+<p class="last">The collapsing of double dots is different from the <a class="reference external" href="https://docs.python.org/3/library/pathlib.html#module-pathlib" title="(in Python v3.9)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pathlib</span></code></a> behavior.
+Our Path class follows the <a class="reference external" href="https://docs.python.org/3/library/os.path.html#os.path.normpath" title="(in Python v3.9)"><code class="xref py py-func docutils literal notranslate"><span class="pre">os.path.normpath()</span></code></a> behavior here.</p>
 </div>
 <p><strong>Operators</strong>:
 The slash operator helps create child paths, similarly to
-<a class="reference external" href="https://docs.python.org/3/library/os.path.html#os.path.join" title="(in Python v3.8)"><code class="xref py py-func docutils literal notranslate"><span class="pre">os.path.join()</span></code></a>.
+<a class="reference external" href="https://docs.python.org/3/library/os.path.html#os.path.join" title="(in Python v3.9)"><code class="xref py py-func docutils literal notranslate"><span class="pre">os.path.join()</span></code></a>.
 The plus operator can be used to add a trailing part without a slash
 separator. The equal operator allows comparing paths.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">p</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">&#39;/etc&#39;</span><span class="p">)</span> <span class="o">/</span> <span class="s1">&#39;init.d&#39;</span> <span class="o">/</span> <span class="s1">&#39;apache2&#39;</span>
@@ -218,7 +218,7 @@ separator. The equal operator allows comparing paths.</p>
 </div>
 <div class="admonition note">
 <p class="first admonition-title">Note</p>
-<p class="last">Unlike the <a class="reference external" href="https://docs.python.org/3/library/pathlib.html#module-pathlib" title="(in Python v3.8)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pathlib</span></code></a>, our Path class does not provide the possibility
+<p class="last">Unlike the <a class="reference external" href="https://docs.python.org/3/library/pathlib.html#module-pathlib" title="(in Python v3.9)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pathlib</span></code></a>, our Path class does not provide the possibility
 to join a str and a Path with a slash operator: the first component must
 be a Path.</p>
 </div>
@@ -522,7 +522,7 @@ of the component.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – Name to replace the last component of the Path</td>
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – Name to replace the last component of the Path</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>Path</em> – A Path where the last component has been changed to <code class="docutils literal notranslate"><span class="pre">name</span></code>.</td>
 </tr>
@@ -543,7 +543,7 @@ of the component.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>suffix</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – Suffix to replace the last component’s <a class="reference internal" href="#path.Path.suffix" title="path.Path.suffix"><code class="xref py py-meth docutils literal notranslate"><span class="pre">suffix()</span></code></a>.
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>suffix</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – Suffix to replace the last component’s <a class="reference internal" href="#path.Path.suffix" title="path.Path.suffix"><code class="xref py py-meth docutils literal notranslate"><span class="pre">suffix()</span></code></a>.
 The replacement string will normally start with a dot.
 If it doesn’t, not dot is added. See Examples.</td>
 </tr>
@@ -583,9 +583,9 @@ Path does not exist. It does not resolve symlinks.</td>
 </div>
 <p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Path</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">absolute</span><span class="p">()</span> <span class="c1"># doctest: +ELLIPSIS</span>
-<span class="go">Path(&#39;/home/.../pyformex&#39;)</span>
+<span class="go">Path(&#39;.../pyformex&#39;)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">Path</span><span class="p">(</span><span class="s1">&#39;something&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">absolute</span><span class="p">()</span> <span class="c1"># doctest: +ELLIPSIS</span>
-<span class="go">Path(&#39;/home/.../pyformex/something&#39;)</span>
+<span class="go">Path(&#39;.../pyformex/something&#39;)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -604,10 +604,9 @@ This also works if any of the Path components does not exist.</td>
 </tbody>
 </table>
 <p class="rubric">Examples</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Path</span><span class="p">(</span><span class="s1">&#39;/var/run&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
-<span class="go">Path(&#39;/run&#39;)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">Path</span><span class="p">(</span><span class="s1">&#39;something/inside&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span> <span class="c1"># doctest: +ELLIPSIS</span>
-<span class="go">Path(&#39;/home/.../pyformex/something/inside&#39;)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">p</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">&#39;something/inside&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">p</span> <span class="o">==</span> <span class="n">Path</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;{os.getcwd()}/something/inside&quot;</span><span class="p">)</span>
+<span class="go">True</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -629,10 +628,13 @@ exists.</td>
 </tbody>
 </table>
 <p class="rubric">Examples</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Path</span><span class="p">(</span><span class="s1">&#39;~&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">expanduser</span><span class="p">()</span> <span class="c1"># doctest: +ELLIPSIS</span>
-<span class="go">Path(&#39;/home/...&#39;)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">Path</span><span class="p">(</span><span class="s1">&#39;~root&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">expanduser</span><span class="p">()</span>
-<span class="go">Path(&#39;/root&#39;)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span> <span class="nn">getpass</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">user</span> <span class="o">=</span> <span class="n">getpass</span><span class="o">.</span><span class="n">getuser</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">p</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">&#39;~&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">expanduser</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">p1</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;~</span><span class="si">{user}</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">expanduser</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">p2</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;</span><span class="si">{os.environ[&#39;HOME&#39;]}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">p</span> <span class="o">==</span> <span class="n">p1</span> <span class="o">==</span> <span class="n">p2</span>
+<span class="go">True</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -652,8 +654,9 @@ absolute path of the Path. Also ~ and ~user are expanded
 </tbody>
 </table>
 <p class="rubric">Examples</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Path</span><span class="p">(</span><span class="s1">&#39;~/some/file.html&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">as_uri</span><span class="p">()</span> <span class="c1"># doctest: +ELLIPSIS</span>
-<span class="go">&#39;file:///home/.../some/file.html&#39;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">p</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">&#39;~/some/file.html&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">as_uri</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">p</span> <span class="o">==</span> <span class="n">f</span><span class="s2">&quot;file://</span><span class="si">{os.environ[&#39;HOME&#39;]}</span><span class="s2">/some/file.html&quot;</span>
+<span class="go">True</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -775,12 +778,8 @@ useful if the components are a computed and/or long sequence.</p>
 </dl>
 </div>
 <p class="rubric">Examples</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">p1</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">&#39;/usr/local/bin&#39;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">p2</span> <span class="o">=</span> <span class="n">p1</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="s1">&#39;/usr/bin&#39;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">p2</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Path</span><span class="p">(</span><span class="s1">&#39;/usr/local/bin&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="s1">&#39;/usr/bin&#39;</span><span class="p">)</span>
 <span class="go">Path(&#39;../local/bin&#39;)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">p2</span><span class="o">.</span><span class="n">absolute</span><span class="p">()</span> <span class="c1"># doctest: +ELLIPSIS</span>
-<span class="go">Path(&#39;/home/.../local/bin&#39;)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -794,10 +793,10 @@ useful if the components are a computed and/or long sequence.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
-<li><strong>mode</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – The mode to be set on the created directory.</li>
-<li><strong>parents</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, nonexisting intermediate directories will also be
+<li><strong>mode</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – The mode to be set on the created directory.</li>
+<li><strong>parents</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True, nonexisting intermediate directories will also be
 created. The default requires all parent directories to exist.</li>
-<li><strong>exist_ok</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True and the target already exist and is a directory, it will
+<li><strong>exist_ok</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True and the target already exist and is a directory, it will
 be silently accepted. The default (False) will raise an exeption
 if the target exists.</li>
 </ul>
@@ -833,7 +832,7 @@ if the target exists.</li>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>top</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True (default), the top level directory will be removed as well.
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>top</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True (default), the top level directory will be removed as well.
 If False, the top level directory will be kept, and only its
 contents will be removed.</td>
 </tr>
@@ -915,7 +914,7 @@ If the file exists, its contents is erased.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>mode</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.8)"><em>int</em></a>) – Permission mode to set on the file. This is usually given as
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>mode</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Permission mode to set on the file. This is usually given as
 an octal number reflecting the access mode bitfield. Typical
 values in a trusted environment are 0o664 for files and 0o775
 for directories. If you want to deny all access for others,
@@ -971,7 +970,7 @@ Often used values can also be got from Path methods <a class="reference internal
 <dt id="path.Path.open">
 <code class="descname">open</code><span class="sig-paren">(</span><em>mode='r'</em>, <em>buffering=-1</em>, <em>encoding=None</em>, <em>errors=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/path.html#Path.open"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#path.Path.open" title="Permalink to this definition">¶</a></dt>
 <dd><p>Open the file pointed to by the Path.</p>
-<p>Parameters are like in Python’s built-in <a class="reference external" href="https://docs.python.org/3/library/functions.html#open" title="(in Python v3.8)"><code class="xref py py-func docutils literal notranslate"><span class="pre">open()</span></code></a> function.</p>
+<p>Parameters are like in Python’s built-in <a class="reference external" href="https://docs.python.org/3/library/functions.html#open" title="(in Python v3.9)"><code class="xref py py-func docutils literal notranslate"><span class="pre">open()</span></code></a> function.</p>
 </dd></dl>
 
 <dl class="method">
@@ -1011,7 +1010,7 @@ Often used values can also be got from Path methods <a class="reference internal
 <code class="descname">walk</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/path.html#Path.walk"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#path.Path.walk" title="Permalink to this definition">¶</a></dt>
 <dd><p>Recursively walk through a directory.</p>
 <p>This walks top-down through the directory, yielding tuples
-<code class="docutils literal notranslate"><span class="pre">root,</span> <span class="pre">dirs,</span> <span class="pre">files</span></code>, like <a class="reference external" href="https://docs.python.org/3/library/os.html#os.walk" title="(in Python v3.8)"><code class="xref py py-func docutils literal notranslate"><span class="pre">os.walk()</span></code></a>.</p>
+<code class="docutils literal notranslate"><span class="pre">root,</span> <span class="pre">dirs,</span> <span class="pre">files</span></code>, like <a class="reference external" href="https://docs.python.org/3/library/os.html#os.walk" title="(in Python v3.9)"><code class="xref py py-func docutils literal notranslate"><span class="pre">os.walk()</span></code></a>.</p>
 </dd></dl>
 
 <dl class="method">
@@ -1076,15 +1075,15 @@ subdirectories.</p>
 </table>
 <div class="admonition note">
 <p class="first admonition-title">Note</p>
-<p class="last">This method works differently from <a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path.glob" title="(in Python v3.8)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">pathlib.Path.glob()</span></code></a>.
+<p class="last">This method works differently from <a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path.glob" title="(in Python v3.9)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">pathlib.Path.glob()</span></code></a>.
 The wildcards are part of the calling input Path and operation is
-like that of <a class="reference external" href="https://docs.python.org/3/library/glob.html#glob.glob" title="(in Python v3.8)"><code class="xref py py-func docutils literal notranslate"><span class="pre">glob.glob()</span></code></a>.</p>
+like that of <a class="reference external" href="https://docs.python.org/3/library/glob.html#glob.glob" title="(in Python v3.9)"><code class="xref py py-func docutils literal notranslate"><span class="pre">glob.glob()</span></code></a>.</p>
 </div>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>recursive</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, operation is recursive and a ‘**’ wildcard matches
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>recursive</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True, operation is recursive and a ‘**’ wildcard matches
 all files and zero or any subdirectories.</td>
 </tr>
 </tbody>
@@ -1124,18 +1123,18 @@ regular expressions.</p>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>listdirs</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, matching directories are listed as well. The default
+<li><strong>listdirs</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True, matching directories are listed as well. The default
 is to only list files.</li>
-<li><strong>topdown</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True (default) the directories are scanned top down, and files
+<li><strong>topdown</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True (default) the directories are scanned top down, and files
 are listed in that order.</li>
-<li><strong>sorted</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, directories on the same level and files within a
+<li><strong>sorted</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True, directories on the same level and files within a
 directory, will be sorted. The default is to treat items on the
 same level in an undefined order.</li>
 <li><strong>excludedirs</strong> (<a class="reference internal" href="../glossary.html#term-re"><span class="xref std std-term">re</span></a> or list of re’s) – Regular expression(s) for dirnames to exclude from the tree scan.</li>
 <li><strong>excludefiles</strong> (<a class="reference internal" href="../glossary.html#term-re"><span class="xref std std-term">re</span></a>) – Regular expression(s) for filenames to exclude from the file list.</li>
 <li><strong>includedirs</strong> (<a class="reference internal" href="../glossary.html#term-re"><span class="xref std std-term">re</span></a> or list of re’s, optional) – Regular expression(s) for dirnames to include in the tree scan.</li>
 <li><strong>includefiles</strong> (<a class="reference internal" href="../glossary.html#term-re"><span class="xref std std-term">re</span></a>) – Regular expression(s) for filenames to include in the file list.</li>
-<li><strong>symlinks</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.8)"><em>bool</em></a>) – If True, symlinks are included in the listed results. If False,
+<li><strong>symlinks</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True, symlinks are included in the listed results. If False,
 symlinks are removed.</li>
 </ul>
 </td>
@@ -1282,7 +1281,7 @@ variable HOME.</td>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>target</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.8)"><em>str</em></a>) – String to match with the regular expressions.</li>
+<li><strong>target</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – String to match with the regular expressions.</li>
 <li><strong>*regexp</strong> (<em>sequence of regular expressions.</em>) – The regular expressions to match the target string.</li>
 </ul>
 </td>
@@ -1329,7 +1328,7 @@ expressions. False if no matches.</p>
         <li class="right" >
           <a href="process.html" title="36. process — Executing external commands."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.0 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1337,7 +1336,7 @@ expressions. False if no matches.</p>
     <span class="left">
         &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Sep 20, 2020.
+      Last updated on Oct 24, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
