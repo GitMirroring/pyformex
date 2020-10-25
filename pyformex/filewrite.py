@@ -120,7 +120,7 @@ def writeOFF(fn, mesh):
     pf.verbose(1, f"Write OFF file {fn}")
     coords = mesh.coords
     elems = mesh.elems
-    with utils.File(fn, 'w') as fil:
+    with utils.File(fn, 'wb') as fil:
         writeText(fil, "OFF\n")
         writeText(fil, "%d %d 0\n" % (coords.shape[0], elems.shape[0]))
         writeData(fil, coords, fmt='%s', sep=' ')
@@ -336,7 +336,7 @@ def writeGTS(fn, surf):
     coords = surf.coords
     edges = surf.getEdges()
     faces = surf.getElemEdges()
-    with utils.File(fn, 'w') as fil:
+    with utils.File(fn, 'wb') as fil:
         writeText(fil, f"{coords.shape[0]} {edges.shape[0]} "
                        f"{faces.shape[0]}\n")
         writeData(fil, coords, fmt='%f', sep=' ')
