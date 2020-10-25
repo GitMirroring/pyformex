@@ -642,7 +642,7 @@ def writeIData(fil, data, fmt, ind=1, sep=' ', end='\n'):
     --------
     >>> i = np.eye(3)
     >>> f = Path('test_filewrite.out')
-    >>> with f.open('w') as fil:
+    >>> with f.open('wb') as fil:
     ...     writeIData(fil,i,fmt='%.4f',sep=' ')
     >>> f.size()
     72
@@ -650,7 +650,6 @@ def writeIData(fil, data, fmt, ind=1, sep=' ', end='\n'):
     1  1.0000 0.0000 0.0000
     2  0.0000 1.0000 0.0000
     3  0.0000 0.0000 1.0000
-    <BLANKLINE>
     >>> f.remove()
     """
     val = data.reshape(-1, data.shape[-1])
@@ -663,7 +662,7 @@ def writeIData(fil, data, fmt, ind=1, sep=' ', end='\n'):
             raise ValueError("Index should have same length as data")
     # We need to write row by row
     for i in range(nrows):
-        fil.write(f"{ind[i]:d}  ")
+        fil.write(f"{ind[i]:d}  ".encode('utf-8'))
         np.savetxt(fil, val[i].reshape(1, -1), fmt=fmt,
                    delimiter=sep, newline=end)
 
