@@ -543,14 +543,12 @@ def writeData(fil, data, fmt=None, sep='', end='\n'):
         will be reshaped to a 2D array, keeping the length of the last axis.
     fmt: str, optional
         A format string compatible with the array data type.
-        If not provided, the data are written using :func:`numpy.tofile`.
-        If provided, the data are written in text mode using
-        :func:`numpy.savetxt` with the specified `fmt`. The `sep` string
-        is inserted as delimiter between individual items and the `end`
-        string is inserted at the end of each row.
-        The format string should contain a valid format converter for a
-        a single data item. It may also contain the necessary spacing or
-        separator. Examples are '%5i ' for int data and '%f,' or '%10.3e'
+        If not provided, the data are written as a single block
+        using :func:`numpy.tofile`.
+        If provided, the format string should contain a valid format
+        converter for a single data item. It may also contain the necessary
+        spacing or separator.
+        Examples are '%5i ' for int data and '%f,' or '%10.3e'
         for float data.
     sep: str, optional
         A string to be used as separator between single items.
@@ -596,9 +594,11 @@ def writeData(fil, data, fmt=None, sep='', end='\n'):
     if fmt is None:
         data.tofile(fil, sep)
     else:
-        val = data.reshape(-1, data.shape[-1])
-        np.savetxt(fil, val, fmt=fmt, delimiter=sep, newline=end, header='',
-                   footer='', comments='# ')  # REMOVED encoding=None)
+        ncols = data.shape[-1]
+        val = data.reshape(-1, ncols)
+        template = sep.join([fmt] * ncols) + end
+        for v in val:
+            writeText(fil, template % tuple(v))
 
 
 def writeIData(fil, data, fmt, ind=1, sep=' ', end='\n'):
@@ -614,10 +614,6 @@ def writeIData(fil, data, fmt, ind=1, sep=' ', end='\n'):
         will be reshaped to a 2D array, keeping the length of the last axis.
     fmt: str
         A format string compatible with the array data type.
-        The data are written in text mode using
-        :func:`numpy.savetxt` with the specified `fmt`. The `sep` string
-        is inserted as delimiter between individual items and the `end`
-        string is inserted at the end of each row.
         The format string should contain a valid format converter for a
         a single data item. It may also contain the necessary spacing or
         separator. Examples are '%5i ' for int data and '%f,' or '%10.3e'
@@ -629,10 +625,6 @@ def writeIData(fil, data, fmt, ind=1, sep=' ', end='\n'):
         and the value will be automatically incremented for the other rows.
     sep: str, optional
         A string to be used as separator between single items.
-        If an empty string and no `fmt` is provided, the data are written
-        in binary mode. This is the default.
-        For any other string, the data are written in ascii mode with
-        the specified string inserted as separator between any two items.
     end: str, optional
         A string to be written at the end of the data block (if no `fmt`)
         or at the end of each row (with `fmt`). The default value is a newline
@@ -652,7 +644,8 @@ def writeIData(fil, data, fmt, ind=1, sep=' ', end='\n'):
     3  0.0000 0.0000 1.0000
     >>> f.remove()
     """
-    val = data.reshape(-1, data.shape[-1])
+    ncols = data.shape[-1]
+    val = data.reshape(-1, ncols)
     nrows = val.shape[0]
     if at.isInt(ind):
         ind = ind + np.arange(nrows)
@@ -660,11 +653,9 @@ def writeIData(fil, data, fmt, ind=1, sep=' ', end='\n'):
         ind = ind.reshape(-1)
         if ind.shape[0] != nrows:
             raise ValueError("Index should have same length as data")
-    # We need to write row by row
-    for i in range(nrows):
-        writeText(fil, f"{ind[i]:d}  ")
-        np.savetxt(fil, val[i].reshape(1, -1), fmt=fmt,
-                   delimiter=sep, newline=end)
+    template = "%d  " + sep.join([fmt] * ncols) + end
+    for i, v in zip(ind, val):
+        writeText(fil, template % (i, *v))
 
 
 def writeText(fil, text):
