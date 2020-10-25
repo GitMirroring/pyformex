@@ -567,7 +567,7 @@ def writeData(fil, data, fmt=None, sep='', end='\n'):
     --------
     >>> i = np.eye(3)
     >>> f = Path('test_filewrite.out')
-    >>> with f.open('w') as fil:
+    >>> with f.open('wb') as fil:
     ...     writeData(fil,i,sep=' ')
     >>> f.size()
     35
