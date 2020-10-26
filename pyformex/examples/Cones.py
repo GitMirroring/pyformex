@@ -126,11 +126,11 @@ def run():
         ] + [
         widgets.simpleInputItem('diag', diag, itemtype='radio', choices=['', 'u', 'd'])
         ]
-    dialog = widgets.InputDialog(items)
+    dia = widgets.InputDialog(items)
 
 
-    while not dialog.result() == widgets.TIMEOUT:
-        res = dialog.getResults()
+    while not dia.result() == widgets.TIMEOUT:
+        res = dia.getResults()
         if not res:
             break
 

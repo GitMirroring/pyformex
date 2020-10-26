@@ -911,7 +911,7 @@ class Gui(QtWidgets.QMainWindow):
                            }, name='gui')
 
 
-    # TODO: this can be removed?
+    # TODO: remove this
     def processEvents(self):
         """Process interactive GUI events."""
         if pf.app:
