@@ -20,7 +20,7 @@ test_ubuntu:
 test_ubuntu_18:
   stage: test
   image: ubuntu:18.04
-  script
+  script:
     - sh apt_install_deps ubuntu:18.04
     - sh run_tests version doctest pytest
   when: manual
