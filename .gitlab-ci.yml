@@ -29,7 +29,7 @@ test_mint_19:
   stage: test
   image: linuxmintd/mint19.3-amd64
   script:
-    - sh apt_install_deps
+    - sh apt_install_deps ubuntu:18.04
     - sh run_tests version doctest pytest
   when: manual
 
