@@ -28,6 +28,7 @@ pyFormex GUI. The user can apply them to change the GUI or to add
 interactive widgets to his scripts. Of course he can also use all the
 Qt widgets directly.
 """
+from collections import OrderedDict
 
 import pyformex as pf
 from pyformex import Path
@@ -37,8 +38,8 @@ from pyformex import utils
 from pyformex import arraytools as at
 from pyformex import gui
 from pyformex.gui import QtCore, QtGui, QtWidgets, QPixmap, QImage
+from pyformex.gui import signals
 from pyformex.opengl import colors
-from collections import OrderedDict
 
 # timeout value for all widgets providing timeout feature
 #  (currently: InputDialog, MessageBox)
@@ -54,10 +55,6 @@ def setInputTimeout(timeout):
 ACCEPTED = QtWidgets.QDialog.Accepted
 REJECTED = QtWidgets.QDialog.Rejected
 TIMEOUT = -1        # the return value if a widget timed out
-
-## # slots
-## Accept = QtCore.SLOT("accept()")
-## Reject = QtCore.SLOT("reject()")
 
 # QT List selection mode
 selection_mode = {
@@ -263,6 +260,7 @@ class InputItem(QtWidgets.QWidget):
     def __init__(self, name, *args, **kargs):
         """Create a widget with a horizontal box layout"""
         QtWidgets.QWidget.__init__(self, *args)
+        self.error = None
         #setExpanding(self)
         #addStyle(self,bgcolor='red')
         layout = QtWidgets.QHBoxLayout()
@@ -330,6 +328,21 @@ class InputItem(QtWidgets.QWidget):
 
         if 'r' in spacer:
             layout.addStretch()
+
+
+    def showError(self, show):
+        if self.error is None:
+            if show:
+                self.error = QtWidgets.QPushButton()
+                icon_name = 'SP_MessageBoxCritical'
+                icon = self.style().standardIcon(getattr(QtWidgets.QStyle, icon_name))
+                self.error.setIcon(icon)
+                self.layout().insertWidget(0,self.error)
+        else:
+            if show:
+                self.error.show()
+            else:
+                self.error.hide()
 
 
     def name(self):
@@ -1325,7 +1338,7 @@ class InputFilename(InputButton):
 
     Extra parameters:
 
-    - `filter`: the filter for the filenames to accept.
+    - `filter`: the filter for the filenames to accept(.
       See askFilename.
     - `exist`: boolean. Specifies whether the file should exist,
       or a new one can be created (default).
@@ -1381,7 +1394,7 @@ class InputFile(InputItem):
 
 
 class InputWidget(InputItem):
-    """An input item containing any other widget.
+    """An input item containing another widget.
 
     The widget should have:
 
@@ -1663,6 +1676,8 @@ class InputDialog(QtWidgets.QDialog):
             parent = pf.GUI
         QtWidgets.QDialog.__init__(self, parent)
 
+        self.signals = signals.Signals()
+
         if caption is None:
             caption = 'pyFormex-dialog'
         else:
@@ -1925,7 +1940,7 @@ class InputDialog(QtWidgets.QDialog):
 
     def timeout(self):
         """Hide the dialog and set the result code to TIMEOUT"""
-        pf.debug("TIMEOUT")
+        pf.debug("TIMEOUT", pf.DEBUG.GUI)
         self.acceptData(TIMEOUT)
 
 
@@ -1956,38 +1971,7 @@ class InputDialog(QtWidgets.QDialog):
         #self.setMaximumHeight(800)
         #print self.maximumHeight()
         QtWidgets.QDialog.show(self)
-
         addTimeOut(self, timeout, timeoutfunc)
-
-
-    ## def close(self):
-    ##     """Close and delete the dialog.
-
-    ##     """
-    ##     QtWidgets.QDialog.close(self)
-    ##     print self.parent()
-    ##     print self.parent().children()
-    ##     self.parent().removeChild(self)
-
-
-    def acceptData(self, result=ACCEPTED):
-        """Update the dialog's return value from the field values.
-
-        This function is connected to the 'accepted()' signal.
-        Modal dialogs should normally not need to call it.
-        In non-modal dialogs however, you can call it to update the
-        results without having to raise the accepted() signal (which
-        would close the dialog).
-        """
-        self.results = OrderedDict()
-        self.results.update([(fld.name(), fld.value()) for fld in self.fields])
-        #print(self.results)
-        ## if self.report_pos:
-        ##     self.results.update({'__pos__':self.pos()})
-        if result == TIMEOUT:
-            self.done(result)
-        else:
-            self.setResult(result)
 
 
     def updateData(self, d):
@@ -2002,8 +1986,48 @@ class InputDialog(QtWidgets.QDialog):
                 f.setValue(d[n])
 
 
+    def validate(self):
+        """Update the dialog's return value from the field values.
+
+        This function is connected to the 'accepted()' signal.
+        Modal dialogs should normally not need to call it.
+        In non-modal dialogs however, you can call it to update the
+        results without having to raise the accepted() signal (which
+        would close the dialog).
+        """
+        self.results = OrderedDict()
+        self.validated = True
+        for fld in self.fields:
+            try:
+                val = fld.value()
+            except:
+                val = None
+                self.validated = False
+            fld.showError(val==None)
+            self.results[fld.name()] = val
+
+
+    @utils.warning("acceptData_deprecated")
+    def acceptData(self, result=ACCEPTED):
+        """Update the dialog's return value from the field values.
+
+        This function is connected to the 'accepted()' signal.
+        Modal dialogs should normally not need to call it.
+        In non-modal dialogs however, you can call it to update the
+        results without having to raise the accepted() signal (which
+        would close the dialog).
+        """
+        self.validate()
+
+        if result == TIMEOUT:
+            self.done(result)
+        else:
+            self.setResult(result)
+
+
+    @utils.warning("getResults_deprecated")
     def getResults(self, timeout=None):
-        """ Get the results from the input dialog.
+        """ Get the results from an input dialog.
 
         This fuction is used to present a modal dialog to the user (i.e. a
         dialog that must be ended before the user can continue with the
@@ -2025,15 +2049,56 @@ class InputDialog(QtWidgets.QDialog):
         """
         self.results = OrderedDict()
         self.setResult(0)
+        # TODO: move this somewhere else
         if self._pos is not None:
             self.restoreGeometry(self._pos)
 
         self.show(timeout, modal=True)
         self.exec_()
-        #self.activateWindow()
-        #self.raise_()
         pf.app.processEvents()
-        self._pos = self.saveGeometry()
+        # self._pos = self.saveGeometry()
+        return self.results
+
+
+    def accept(self):
+        print("Dialog.accept")
+        self.validate()
+        if self.validated:
+            self.signals.VALIDATED.emit()
+
+
+    # def reject(self):
+    #     print("Dialog.reject")
+    #     self.results = OrderedDict()
+
+
+    def waitResults(self, timeout=None):
+        """ Get the results from an input dialog.
+
+        This fuction is used to present a modal dialog to the user (i.e. a
+        dialog that must be ended before the user can continue with the
+        program. The dialog is shown and user interaction is processed.
+        The user ends the interaction either by accepting the data (e.g. by
+        pressing the OK button or the ENTER key) or by rejecting them (CANCEL
+        button or ESC key).
+        On accept, a dictionary with all the fields and their values is
+        returned. On reject, an empty dictionary is returned.
+
+        If a timeout (in seconds) is given, a timer will be started and if no
+        user input is detected during this period, the input dialog returns
+        with the default values set.
+        A value 0 will timeout immediately, a negative value will never timeout.
+        The default is to use the global variable input_timeout.
+
+        The result() method can be used to find out how the dialog was ended.
+        Its value will be one of ACCEPTED, REJECTED ot TIMEOUT.
+        """
+        loop = QtCore.QEventLoop()
+        self.signals.VALIDATED.connect(loop.quit)
+        self.signals.VALIDATED.connect(self.close)
+        self.rejected.connect(loop.quit)
+        self.rejected.connect(self.close)
+        loop.exec_()
         return self.results
 
 
