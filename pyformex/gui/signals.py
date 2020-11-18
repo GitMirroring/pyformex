@@ -56,7 +56,6 @@ class Signals(QtCore.QObject):
     - TIMEOUT: terminate what was going on
     - SAVE: save current rendering
     - FULLSCREEN: toggle fullscreen mode
-    - VALIDATE: all the data in the dialog were validated
     """
     CANCEL = Signal()
     DONE   = Signal()
@@ -65,7 +64,6 @@ class Signals(QtCore.QObject):
     TIMEOUT = Signal()
     SAVE = Signal()
     FULLSCREEN = Signal()
-    VALIDATED = Signal()
 
 
 
