@@ -239,7 +239,7 @@ class Text(Actor):
     """
 
     def __init__(self, text, pos, gravity=None, size=18, width=None, font=None,
-                 lineskip=1.0, grid=None, texmode=4, rotate=0, **kargs):
+                 lineskip=1.0, grid=None, texmode=4, rotate=None, **kargs):
         """Initialize the Text actor."""
 
         # split the string on newlines
@@ -295,7 +295,7 @@ class Text(Actor):
         if grid is None:
             grid = Formex('4:0123').replic(max(lt))
             grid = grid.scale([width, size, 0.])
-        if rotate:
+        if rotate is not None:
             grid = grid.rotate(rotate)
 
         # create the actor for the first line
