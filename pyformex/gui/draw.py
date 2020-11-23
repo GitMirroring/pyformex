@@ -117,15 +117,6 @@ def showMessage(text, actions=['OK'], level='info', modal=True, align='00', **ka
         w.move(100, 100)
     if modal:
         return w.getResults()
-    # else:
-    #     w.show()
-    #     while not w.result() == 3:
-    #         print(w.result())
-    #         pf.app.processEvents()
-    #         sleep(1)
-    #     print(w.result())
-    #     w.accept()
-    #     return 'exit'
 
 
 def showInfo(text, actions=['OK'], modal=True):
@@ -155,7 +146,8 @@ def ack(question, **kargs):
     return ask(question, ['Yes', 'No'], **kargs) == 'Yes'
 
 
-def showText(text, itemtype='text', actions=[('OK', None)], modal=True, mono=False):
+def showText(text, itemtype='text', actions=[('OK', None)], modal=True,
+             mono=False):
     """Display a text in a dialog window.
 
     Creates a dialog window displaying some text. The dialog can be modal
@@ -343,7 +335,7 @@ def editFile(fn, exist=False):
 _dialog_widget = None
 _dialog_result = None
 
-def askItems(items, timeout=None, **kargs):
+def askItems(items, *, timeout=None, modal=True, **kargs):
     """Ask the value of some items to the user.
 
     Create an interactive widget to let the user set the value of some items.
@@ -373,12 +365,12 @@ def askItems(items, timeout=None, **kargs):
     global _dialog_widget, _dialog_result
 
     w = widgets.InputDialog(items, **kargs)
-
     _dialog_widget = w
     _dialog_result = None
-    res = w.getResults(timeout)
+    res = w.getResults(modal=modal, timeout=timeout)
     _dialog_widget = None
-    _dialog_result = w.result()
+    # The dialog result is currently not available
+    #_dialog_result = w.closure
     return res
 
 
@@ -391,17 +383,40 @@ def currentDialog():
     """
     return _dialog_widget
 
-def dialogAccepted():
-    """Returns True if the last askItems() dialog was accepted."""
-    return _dialog_result == widgets.ACCEPTED
+# def dialogAccepted():
+#     """Returns True if the last askItems() dialog was accepted."""
+#     return _dialog_result == widgets.ACCEPTED
 
-def dialogRejected():
-    """Returns True if the last askItems() dialog was rejected."""
-    return _dialog_result == widgets.REJECTED
+# def dialogRejected():
+#     """Returns True if the last askItems() dialog was rejected."""
+#     return _dialog_result == widgets.REJECTED
 
-def dialogTimedOut():
-    """Returns True if the last askItems() dialog timed out."""
-    return _dialog_result == widgets.TIMEOUT
+# def dialogTimedOut():
+#     """Returns True if the last askItems() dialog timed out."""
+#     return _dialog_result == widgets.TIMEOUT
+
+
+def selectItems(choices, caption='Select from list', default=[], single=False,
+                check=False, sort=False, **kargs):
+     """Ask the user to select one or more items from a list.
+
+     This is a convenience function presenting a dialog with a single
+     input item: an InputList. It allows the user to select one or more items
+     from a list.
+
+     Returns
+     -------
+     list
+         A list with the selected items
+     """
+     res = askItems([
+         _I(name='input', value=default, itemtype='list', choices=choices,
+            text='', single=single, check=check, sort=sort, **kargs),
+     ], caption=caption)
+     res = res['input'] if res else []
+     if sort:
+         res.sort()
+     return res
 
 
 def askFile(cur=None, filter='all', exist=True, multi=False, compr=False,

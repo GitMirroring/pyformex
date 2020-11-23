@@ -216,7 +216,8 @@ def close():
 
 
 def show(all=False):
-    dialog.acceptData()
+    if not dialog.validate():
+        return
     res = dialog.results
     if res['AutoUpVector']:
         res['UpVector'] = None
@@ -255,8 +256,7 @@ def run():
         #print pf.PF['_Curves_data_']
         dialog.updateData(pf.PF['_Curves_data_'])
 
-    dialog.timeout = timeOut
-    dialog.show()
+    dialog.show(timeoutfunc=timeOut)
     # Block other scripts
     scriptLock(__file__)
 

@@ -193,11 +193,11 @@ class Objects(object):
         choices = self.listAll()
         if not choices:
             return None
-        res = widgets.ListSelection(
+        res = selectItems(
             caption='Known %sobjects' % self.object_type(),
             choices=self.listAll(),
             default=self.names,
-            sort=True).getResults()
+            sort=True)
         if res is None:
             res = []
         self.set(res)

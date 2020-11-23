@@ -221,9 +221,9 @@ def edit_point(pt):
     def close():
         dia.close()
     def accept():
-        dia.acceptData()
-        res = dia.results
-        return [res[i] for i in 'xyz']
+        if dia.validate():
+            res = dia.results
+            return [res[i] for i in 'xyz']
 
     dia = widgets.InputDialog(
         items = [_I(x=x, y=y, z=z), ]

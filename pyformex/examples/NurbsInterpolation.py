@@ -127,20 +127,23 @@ def close():
 
 
 def show():
-    dialog.acceptData()
-    res = dialog.results
-    export({'_Nurbs_data_': res})
-    drawNurbs(**res)
+    if dialog.validate():
+        res = dialog.results
+        export({'_Nurbs_data_': res})
+        drawNurbs(**res)
 
 def showAll():
-    dialog.acceptData()
-    res = dialog.results
-    export({'_Nurbs_data_': res})
-    for points in point_ids:
-        print(res)
-        res['points'] = points
-        drawNurbs(**res)
-        sleep(1)
+    if dialog.validate():
+        res = dialog.results
+        export({'_Nurbs_data_': res})
+        for points in point_ids:
+            if len(points) <= res['degree']:
+                print(f"Skipping point set: {points}: {len(points) + 1}"
+                      f" points required for degree {res['degree']}")
+                continue
+            res['points'] = points
+            drawNurbs(**res)
+            sleep(1)
 
 
 def timeOut():
@@ -177,8 +180,7 @@ def run():
     if '_Nurbs_data_' in pf.PF:
         dialog.updateData(pf.PF['_Nurbs_data_'])
 
-    dialog.timeout = timeOut
-    dialog.show()
+    dialog.show(timeoutfunc=timeOut)
 
     # Block other scripts
     scriptLock(__file__)

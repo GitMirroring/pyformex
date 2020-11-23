@@ -106,7 +106,8 @@ dialog = None
 
 def show():
     """Accept the data and draw according to them"""
-    dialog.acceptData()
+    if not dialog.validate():
+        return
     res = dialog.results
     res['nplex'] = int(res['nplex'])
     globals().update(res)
@@ -143,8 +144,7 @@ def run():
     lights(False)
     # Create the non-modal dialog widget and show it
     dialog = Dialog(items, caption='Drawing parameters', actions = [('Close', close), ('Show', show)], default='Show')
-    dialog.timeout = timeOut
-    dialog.show()
+    dialog.show(timeoutfunc=timeOut)
     scriptLock(__file__)
 
 if __name__ == '__draw__':

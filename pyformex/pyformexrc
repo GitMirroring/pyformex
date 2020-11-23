@@ -206,6 +206,9 @@ mouse_mod_set = 'SHIFT'
 mouse_mod_add = 'NONE'
 mouse_mod_remove = 'CTRL'
 
+# Put buttons at the top in dialogs
+buttonsattop = True
+
 startup_warning = 'warn_default_gl'
 easter_egg = True
 

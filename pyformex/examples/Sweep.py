@@ -27,7 +27,6 @@ This example illustrates the creation of spiral curves and the sweeping
 of a plane cross section along thay curve.
 """
 
-
 _status = 'checked'
 _level = 'normal'
 _topics = ['geometry', 'curve', 'mesh']
@@ -149,8 +148,9 @@ def createSpiralCurve(turns, nmod):
 
 def show():
     """Accept the data and draw according to them"""
+    if not dialog.validate():
+        return
     clear()
-    dialog.acceptData()
     globals().update(dialog.results)
 
     PL = createSpiralCurve(turns, nmod)
@@ -222,16 +222,13 @@ def createDialog():
     if '_Sweep_data_' in pf.PF:
         dialog.updateData(pf.PF['_Sweep_data_'])
 
-    # Always install a timeout in official examples!
-    dialog.timeout = timeOut
-
 
 def run():
     # Show the dialog and let the user have fun
     linewidth(2)
     clear()
     createDialog()
-    dialog.show()
+    dialog.show(timeoutfunc=timeOut)
     scriptLock(__file__)
 
 if __name__ == '__draw__':

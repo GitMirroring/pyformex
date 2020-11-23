@@ -104,7 +104,8 @@ def setBgColor():
     viewer = widgets.ImageView(cur, maxheight=200)
 
     def changeColor(field):
-        bgcolor_dialog.acceptData()
+        if not bgcolor_dialog.validate():
+            return
         res = bgcolor_dialog.results
         if res:
             setBackground(**res)
@@ -219,7 +220,8 @@ def canvasSettings():
 
 
     def accept(save=False):
-        dia.acceptData()
+        if not dia.validate():
+            return
         res = dia.results
         vp = getVp(res['viewport'])
         pf.debug("Changing Canvas settings for viewport %s to:\n%s"%(pf.GUI.viewports.viewIndex(vp), res), pf.DEBUG.CANVAS)
@@ -348,8 +350,8 @@ def cameraSettings():
 def openglSettings():
     dia = None
     def apply_():
-        dia.acceptData()
-        canvas.glSettings(dia.results)
+        if dia.validateData():
+            canvas.glSettings(dia.results)
     def close():
         dia.close()
 

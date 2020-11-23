@@ -67,9 +67,9 @@ def loadImage(fn):
     w, h = image.width(), image.height()
     print("size = %sx%s" % (w, h))
 
-    diag = currentDialog()
-    if diag:
-        diag.updateData({'nx': w, 'ny': h})
+    dialog = currentDialog()
+    if dialog:
+        dialog.updateData({'nx': w, 'ny': h})
 
     maxsiz = 40000.
     if w*h > maxsiz:
@@ -107,7 +107,7 @@ def run():
         viewer,   # image previewing widget
         _I('nx', w, text='width'),
         _I('ny', h, text='height'),
-        _I('transform', itemtype='vradio', choices=tuple(transforms.keys())),
+        _I('transform', itemtype='hradio', choices=tuple(transforms.keys())),
         ])
 
 
