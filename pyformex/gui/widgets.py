@@ -28,6 +28,7 @@ pyFormex GUI. The user can apply them to change the GUI or to add
 interactive widgets to his scripts. Of course he can also use all the
 Qt widgets directly.
 """
+from collections import OrderedDict
 
 import pyformex as pf
 from pyformex import Path
@@ -35,15 +36,16 @@ from pyformex.mydict import Dict
 from pyformex import olist
 from pyformex import utils
 from pyformex import arraytools as at
+from pyformex.exceptions import ValidationError
 from pyformex import gui
 from pyformex.gui import QtCore, QtGui, QtWidgets, QPixmap, QImage
+from pyformex.gui import signals
 from pyformex.opengl import colors
-from collections import OrderedDict
 
 # timeout value for all widgets providing timeout feature
 #  (currently: InputDialog, MessageBox)
 
-input_timeout = -1  # default timeout value : -1 means no timeout
+input_timeout = -1.0  # default timeout value : -1 means no timeout
 
 def setInputTimeout(timeout):
     global input_timeout
@@ -54,10 +56,6 @@ def setInputTimeout(timeout):
 ACCEPTED = QtWidgets.QDialog.Accepted
 REJECTED = QtWidgets.QDialog.Rejected
 TIMEOUT = -1        # the return value if a widget timed out
-
-## # slots
-## Accept = QtCore.SLOT("accept()")
-## Reject = QtCore.SLOT("reject()")
 
 # QT List selection mode
 selection_mode = {
@@ -245,7 +243,10 @@ class InputItem(QtWidgets.QWidget):
       displayed text.
     - value(): if the value of the input field is not given by
       ``self.input.text()``, i.e. in most cases. This method should
-      return the value of the input field.
+      return the value of the input field. In many cases this is different
+      from the string displayed in the input field. Thus an InputInteger
+      should return an int. If the currenttly displayed input can not be
+      validated, a ValidationError should be raised.
     - setValue(val): always, unless the field is readonly. This method should
       change the value of the input widget to the specified value.
 
@@ -263,6 +264,7 @@ class InputItem(QtWidgets.QWidget):
     def __init__(self, name, *args, **kargs):
         """Create a widget with a horizontal box layout"""
         QtWidgets.QWidget.__init__(self, *args)
+        self.error = None
         #setExpanding(self)
         #addStyle(self,bgcolor='red')
         layout = QtWidgets.QHBoxLayout()
@@ -317,19 +319,29 @@ class InputItem(QtWidgets.QWidget):
         if 'tooltip' in kargs:
             self.setToolTip(kargs['tooltip'])
 
-        ##     if hasattr(self,'label'):
-        ##         self.label.setToolTip(kargs['tooltip'])
-        ## try:
-        ##     self.input.setToolTip(kargs['tooltip'])
-        ## except Exception:
-        ##     pass
-
         if 'buttons' in kargs and kargs['buttons']:
             self.buttons = ButtonBox(actions=kargs['buttons'], parent=self)
             layout.addWidget(self.buttons)
 
         if 'r' in spacer:
             layout.addStretch()
+
+
+    def showError(self, show, msg=''):
+        if self.error is None:
+            if show:
+                self.error = QtWidgets.QPushButton()
+                icon_name = 'SP_MessageBoxCritical'
+                icon = self.style().standardIcon(getattr(QtWidgets.QStyle, icon_name))
+                self.error.setIcon(icon)
+                self.error.setToolTip(msg)
+                self.layout().insertWidget(0,self.error)
+        else:
+            self.error.setToolTip(msg)
+            if show:
+                self.error.show()
+            else:
+                self.error.hide()
 
 
     def name(self):
@@ -979,7 +991,18 @@ class InputInteger(InputItem):
 
     def value(self):
         """Return the widget's value."""
-        return int(self.input.text())
+        try:
+            txt = self.input.text()
+            val = int(txt)
+        except ValueError:
+            raise ValidationError(f"Expected an integer value, got '{txt}'")
+        valid = self.validator.validate(txt, 0)
+        if valid[0] != QtGui.QValidator.State.Acceptable:
+            raise ValidationError(
+                f"Value out of range ({self.validator.bottom()} to"
+                f" {self.validator.top()})")
+        return val
+
 
     def setValue(self, val):
         """Change the widget's value."""
@@ -1325,7 +1348,7 @@ class InputFilename(InputButton):
 
     Extra parameters:
 
-    - `filter`: the filter for the filenames to accept.
+    - `filter`: the filter for the filenames to accept(.
       See askFilename.
     - `exist`: boolean. Specifies whether the file should exist,
       or a new one can be created (default).
@@ -1381,7 +1404,7 @@ class InputFile(InputItem):
 
 
 class InputWidget(InputItem):
-    """An input item containing any other widget.
+    """An input item containing another widget.
 
     The widget should have:
 
@@ -1656,12 +1679,14 @@ class InputDialog(QtWidgets.QDialog):
     def __init__(self, items, caption=None, parent=None, flags=None,
                  actions=None, default=None, store=None, prefix='',
                  autoprefix=False, flat=None, modal=None, enablers=[],
-                 scroll=False, buttonsattop=False, size=None,
-                 align_right=False):
+                 scroll=False, buttonsattop=pf.cfg['gui/buttonsattop'],
+                 size=None, align_right=False):
         """Create a dialog asking the user for the value of items."""
         if parent is None:
             parent = pf.GUI
         QtWidgets.QDialog.__init__(self, parent)
+
+        self.signals = signals.Signals()
 
         if caption is None:
             caption = 'pyFormex-dialog'
@@ -1700,7 +1725,9 @@ class InputDialog(QtWidgets.QDialog):
         # add needed widgets to layout
         self.fields = []
         self.groups = {}
+        self.valid = None
         self.results = OrderedDict()
+        # self.closure = None
         self._pos = None
         self.store = store
         self.autoname = utils.autoName('input')
@@ -1725,7 +1752,7 @@ class InputDialog(QtWidgets.QDialog):
         if not buttonsattop:
             self.form.addWidget(but)
 
-        self.accepted.connect(self.acceptData)
+        #self.accepted.connect(self.acceptData)
 
         # add the enablers
         init_signals = []
@@ -1923,25 +1950,36 @@ class InputDialog(QtWidgets.QDialog):
             #return self.groups.get(name,None)
 
 
-    def timeout(self):
-        """Hide the dialog and set the result code to TIMEOUT"""
-        pf.debug("TIMEOUT")
-        self.acceptData(TIMEOUT)
+    def updateData(self, d):
+        """Update a dialog from the data in given dictionary.
+
+        d is a dictionary where the keys are field names in the dialog.
+        The values will be set in the corresponding input items.
+        """
+        for f in self.fields:
+            n = f.name()
+            if n in d:
+                f.setValue(d[n])
 
 
-    def timedOut(self):
-        """Returns True if the result code was set to TIMEOUT"""
-        return self.result() == TIMEOUT
-
-
-    def show(self, timeout=None, timeoutfunc=None, modal=False):
+    def show(self, *, modal=False, timeout=None, timeoutfunc=None):
         """Show the dialog.
 
-        For a non-modal dialog, the user has to call this function to
-        display the dialog.
-        For a modal dialog, this is implicitely executed by getResults().
+        Parameters
+        ----------
+        modal: bool
+            If True, the Dialog is shown as a modal one, meaning that the
+            user will have to complete (accept or reject) this Dialog before
+            he can continue with other windows.
+            The default is to show a modeless dialog.
+        timeout: int
+            Timeout in seconds for the Dialog. If specified and larger that
+            zero, the current data will be accepted automatically (if they
+            can be validated) after the given period.
+            A value 0 will timeout immediately, a negative value will never
+            timeout.  There will also be no timeout if the current data contain
+            some invalid item.
 
-        If a timeout is given, start the timeout timer.
         """
         # Set the keyboard focus to the first input field
         #self.fields[0].input.setFocus()
@@ -1956,21 +1994,10 @@ class InputDialog(QtWidgets.QDialog):
         #self.setMaximumHeight(800)
         #print self.maximumHeight()
         QtWidgets.QDialog.show(self)
-
         addTimeOut(self, timeout, timeoutfunc)
 
 
-    ## def close(self):
-    ##     """Close and delete the dialog.
-
-    ##     """
-    ##     QtWidgets.QDialog.close(self)
-    ##     print self.parent()
-    ##     print self.parent().children()
-    ##     self.parent().removeChild(self)
-
-
-    def acceptData(self, result=ACCEPTED):
+    def validate(self):
         """Update the dialog's return value from the field values.
 
         This function is connected to the 'accepted()' signal.
@@ -1980,37 +2007,73 @@ class InputDialog(QtWidgets.QDialog):
         would close the dialog).
         """
         self.results = OrderedDict()
-        self.results.update([(fld.name(), fld.value()) for fld in self.fields])
-        #print(self.results)
-        ## if self.report_pos:
-        ##     self.results.update({'__pos__':self.pos()})
-        if result == TIMEOUT:
-            self.done(result)
+        self.valid = True
+        for fld in self.fields:
+            try:
+                val = fld.value()
+                if hasattr(fld, 'showError'):
+                    fld.showError(False)
+            except ValidationError as e:
+                val = None
+                self.valid = False
+                fld.showError(True, msg=str(e))
+            self.results[fld.name()] = val
+        return self.valid
+
+
+    def acceptData(self):
+        """Accept the dialog if the results are valid"""
+        if self.validate(): # or accept_invalid?
+            self.signals.VALIDATED.emit()
         else:
-            self.setResult(result)
+            self.results = OrderedDict()
+
+    accept = acceptData
 
 
-    def updateData(self, d):
-        """Update a dialog from the data in given dictionary.
+    def timeout(self):
+        """What to do when the dialog times out"""
+        pf.debug("TIMEOUT", pf.DEBUG.GUI)
+        if self.validate():
+            self.signals.VALIDATED.emit()
+        else:
+            self.results = OrderedDict()
+        # self.closure = TIMEOUT
+        self.close()
 
-        d is a dictionary where the keys are field names in the dialog.
-        The values will be set in the corresponding input items.
+
+    def waitResults(self):
+        """ Get the results from an input dialog.
+
+        Processes the user interaction with the dialog until the user
+        either rejects the dialog, or accepts the dialog with valid results.
+
+        The user can accept the dialog by pressing the OK button or the ENTER
+        key, and reject the dialog with the CANCEL button or the ESC key.
+        On accept, the current input data are validated and if some data is
+        invalid, the accept is refused and a marker is displayed on the invalid
+        field(s).
+
+        The result() method can be used to find out how the dialog was ended.
+        Its value will be one of ACCEPTED, REJECTED ot TIMEOUT.
         """
-        for f in self.fields:
-            n = f.name()
-            if n in d:
-                f.setValue(d[n])
+        loop = QtCore.QEventLoop()
+        self.signals.VALIDATED.connect(loop.quit)
+        self.rejected.connect(loop.quit)
+        loop.exec_()
+        self.close()
+        return self.results
 
 
-    def getResults(self, timeout=None):
-        """ Get the results from the input dialog.
+    def getResults(self, modal=True, timeout=None):
+        """Wait for the results from an input dialog.
 
-        This fuction is used to present a modal dialog to the user (i.e. a
+        This function is used to present a modal dialog to the user (i.e. a
         dialog that must be ended before the user can continue with the
         program. The dialog is shown and user interaction is processed.
         The user ends the interaction either by accepting the data (e.g. by
-        pressing the OK button or the ENTER key) or by rejecting them (CANCEL
-        button or ESC key).
+        pressing the OK button or the ENTER key) or by rejecting them
+        (CANCEL button or ESC key).
         On accept, a dictionary with all the fields and their values is
         returned. On reject, an empty dictionary is returned.
 
@@ -2023,18 +2086,8 @@ class InputDialog(QtWidgets.QDialog):
         The result() method can be used to find out how the dialog was ended.
         Its value will be one of ACCEPTED, REJECTED ot TIMEOUT.
         """
-        self.results = OrderedDict()
-        self.setResult(0)
-        if self._pos is not None:
-            self.restoreGeometry(self._pos)
-
-        self.show(timeout, modal=True)
-        self.exec_()
-        #self.activateWindow()
-        #self.raise_()
-        pf.app.processEvents()
-        self._pos = self.saveGeometry()
-        return self.results
+        self.show(modal=modal, timeout=timeout)
+        return self.waitResults()
 
 
 # Create a dict with itemtype <-> InputItem mapping
@@ -2176,8 +2229,6 @@ class ListWidget(QtWidgets.QListWidget):
     def sizeHint(self):
         if self.maxh > 0:
             w, h = objSize(QtWidgets.QListWidget.sizeHint(self))
-            print(w)
-            print(h)
             print("QListWidget hints size %s,%s" % (w, h), pf.DEBUG.WIDGET)
             h = max(h, self.maxh)
             return QtCore.QSize(w, h)
@@ -2737,7 +2788,7 @@ class FileDialog(QtWidgets.QFileDialog):
         key 'fn' and the selected filename(s) as value.
         If the user hits CANCEL or ESC, an empty dict is returned.
         """
-        self.show(timeout, modal=True)
+        self.show(timeout=timeout, modal=True)
         self.exec_()
         res = Dict()
         if self.result() == ACCEPTED:
@@ -2754,7 +2805,7 @@ class FileDialog(QtWidgets.QFileDialog):
             The filename(s) selected by the user if the user accepts the
             selection. Returns None if the user hits CANCEL or ESC.
         """
-        res = self.getResults(timeout)
+        res = self.getResults(timeout=timeout)
         if res:
             return res.fn
 
@@ -2994,50 +3045,6 @@ def selectFont():
         return font
     else:
         return None
-
-
-
-class ListSelection(InputDialog):
-    """A dialog for selecting one or more items from a list.
-
-    This is a convenient class which constructs an input dialog with a single
-    input item: an InputList. It allows the user to select one or more items
-    from a list. The constructor supports all arguments of the InputDialog and
-    the InputList classes. The return value is the value of the InputList,
-    not the result of the InputDialog.
-    """
-    def __init__(self, choices, caption='ListSelection', default=[], single=False, check=False, sort=False, *args, **kargs):
-        """Create the SelectionList dialog."""
-        InputDialog.__init__(self, caption=caption, items = [
-            dict(name='input', value=default, itemtype='list', choices=choices,
-                 text='', single=single, check=check, sort=sort, *args, **kargs),
-            ],)
-
-
-    def setValue(self, selected):
-        """Mark the specified items as selected."""
-        self['input'].setValue(selected)
-
-
-    def value(self):
-        """Return the selected items."""
-        return self['input'].value()
-
-
-    def getResults(self):
-        """Show the modal dialog and return the list of selected values.
-
-        If the user cancels the selection operation, the return value is None.
-        Else, the result is always a list, possibly empty or with a single
-        value.
-        """
-        self.exec_()
-        if self.result() == ACCEPTED:
-            return self.value()
-        else:
-            return None
-
-
 
 
 # !! The QtWidgets.QColorDialog can not be instantiated or subclassed.

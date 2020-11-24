@@ -717,10 +717,8 @@ def checkDB():
     return isinstance(DB, FeResult)
 
 
-def dialog_getresults():
+def shortkey_results(data):
     """Return the dialog data with short keys."""
-    dialog.acceptData()
-    data = dialog.results
     # TODO sanitize the use of list
     data['resindex'] = list(result_types.values()).index(data['restype'])
     return data
@@ -735,8 +733,9 @@ def dialog_reset(data=None):
 
 def show():
     """Show the results """
-    data = dialog_getresults()
-    show_results(data)
+    if dialog.validate():
+        data = shortkey_results(dialog.results)
+        show_results(data)
 
 
 def show_results(data):
@@ -908,7 +907,9 @@ def open_dialog():
 def close_dialog():
     global dialog
     if dialog:
-        pf.PF['PostProcMenu_data'] = dialog_getresults()
+        if dialog.validate():
+            data = shortkey_results(dialog.results)
+            pf.PF['PostProcMenu_data'] = data
         dialog.close()
         dialog = None
     if tbl:

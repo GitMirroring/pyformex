@@ -178,10 +178,8 @@ def drawObject2D(mode, npoints=-1, zvalue=0., coords=None):
 
 def selectObject(mode=None):
     selection = objects.drawAble(like=mode+'-')
-    res = widgets.ListSelection(
-        selection.listAll(),
-        caption='Known %ss' % mode,
-        sort=True).getResults()
+    res = selectItems(selection.listAll(), caption='Known %ss' % mode,
+        sort=True)
     # UNFINISHED
 
 ###################################

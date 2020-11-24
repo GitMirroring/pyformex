@@ -123,7 +123,9 @@ def settings():
         dia.close()
 
     def accept(save=False):
-        dia.acceptData()
+        if not dia.validate():
+            print("Invalid data! Changes not accepted!")
+            return
         res = dia.results
         res['_save_'] = save
         ok_plugins = utils.subDict(res, '_plugins/')
@@ -377,7 +379,8 @@ def setRendering():
         dia.close()
 
     def accept(save=False):
-        dia.acceptData()
+        if not dia.validate():
+            return
         print("RESULTS", dia.results)
         if dia.results['render/mode'].startswith('smooth'):
             res = utils.subDict(dia.results, 'render/', strip=False)

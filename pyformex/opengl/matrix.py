@@ -34,25 +34,38 @@ import pyformex.arraytools as at
 DTYPE = at.Float
 
 
+#TODO: replace with Coords4
+
 class Vector4(np.ndarray):
-    """One or more homogeneous coordinates
+    """A set of homogeneous coordinates
+
+    The input can be 3D or 4D coordinates. The results is always
+    a 2-dimensional array: a single point has nrows=1.
 
     Examples
     --------
     >>> Vector4([1, 2, 3])
-    Vector4([ 1.,  2.,  3.,  1.])
-    >>> Vector4([1, 2, 3, 0])
-    Vector4([ 1.,  2.,  3.,  0.])
-    >>> Vector4([1,2,3]).dtype
+    Vector4([[ 1.,  2.,  3.,  1.]])
+    >>> Vector4([[1, 2, 3],[4, 5, 6]])
+    Vector4([[ 1.,  2.,  3.,  1.],
+             [ 4.,  5.,  6.,  1.]])
+    >>> Vector4([[1, 2, 3, 0], [4., 5., 6., 1.]])
+    Vector4([[ 1.,  2.,  3.,  0.],
+             [ 4.,  5.,  6.,  1.]])
+    >>> Vector4([[1,2,3]]).dtype
     dtype('float32')
 
     """
     def __new__(clas, data=None):
         """Create a new Vector4 instance"""
-        data = at.checkArray(data, (-1,), 'f', 'i').astype(DTYPE)
-        if data.size == 4:
+        data = at.checkArray(data, kind='f', allow='i').astype(DTYPE)
+        if data.ndim == 1:
+            data = data.reshape(-1,data.shape[-1])
+        elif data.ndim > 2:
+            raise ValueError("Expected 1-d or 2-d input array")
+        if data.shape[-1] == 4:
             pass
-        elif data.size == 3:
+        elif data.shape[-1] == 3:
             data = at.growAxis(data, 1, fill=1)
         else:
             raise ValueError("Expected length 3 or 4 for last axis")

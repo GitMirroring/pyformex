@@ -77,8 +77,8 @@ input_data = [
     ]
 input_enablers = [
     ('valrange', 'Minimum-Medium-Maximum', 'medval'),
-    ('custom', False, 'palet'),
     ('paltype', '3-color', 'medcol'),
+    ('custom', False, 'palet'),
     ('autosize', False, 'size'),
     ('autopos', False, 'position'),
     ]
@@ -89,9 +89,10 @@ def show():
     """Accept the data and draw according to them"""
     global medval, medcol, palet, paltype, minexp, grid, nlabels, dialog
 
+    if not dialog.validate():
+        return
     clear()
     lights(False)
-    dialog.acceptData()
     pf.PF['_ColorScale_data_'] = dialog.results
 
     res = dialog.results
@@ -141,7 +142,7 @@ def close():
 
 
 def timeOut():
-    """What to do on a InputDialog timeout event.
+    """What to do on a Dialog timeout event.
 
     As a policy, all pyFormex examples should behave well on a
     dialog timeout.
@@ -178,12 +179,9 @@ def run():
     if '_ColorScale_data_' in pf.PF:
         dialog.updateData(pf.PF['_ColorScale_data_'])
 
-    # Examples style requires a timeout action
-    dialog.timeout = timeOut
-
     # Show the dialog and let the user have fun
     #dialog = widgets.ScrollDialog(dialog)
-    dialog.show()
+    dialog.show(timeoutfunc=timeOut)
 
     # Block other scripts
     scriptLock(__file__)

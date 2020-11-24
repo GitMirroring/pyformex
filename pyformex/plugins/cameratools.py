@@ -41,12 +41,12 @@ def getCameraSettings(cam):
 
 def apply():
     global dialog
-    dialog.acceptData()
-    settings = dialog.results
-    #print settings
-    cam = pf.canvas.camera
-    cam.setClip(settings['near'], settings['far'])
-    pf.canvas.update()
+    if dialog.validate():
+        settings = dialog.results
+        #print settings
+        cam = pf.canvas.camera
+        cam.setClip(settings['near'], settings['far'])
+        pf.canvas.update()
 
 
 def close():
@@ -105,13 +105,10 @@ def showCameraTool():
                     default='Close',
                     )
 
-    dialog.show()
-
     cam.modelview_callback = updateSettings
 
 
 if __name__ == '__draw__':
     showCameraTool()
-    dialog.timeout = close
 
 # End

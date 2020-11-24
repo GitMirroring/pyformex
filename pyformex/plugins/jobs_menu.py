@@ -63,7 +63,8 @@ def configure():
         dia.close()
 
     def accept(save=False):
-        dia.acceptData()
+        if not dia.validate():
+            return
         res = dia.results
         res['_save_'] = save
         if res['_addhost_']:
