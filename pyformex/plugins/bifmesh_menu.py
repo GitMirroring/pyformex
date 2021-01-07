@@ -449,7 +449,8 @@ def inputLongitudinalSeeds():
         """Show the current seeds"""
         global dialog, SA
         undraw(SA)
-        dialog.acceptData()
+        if not dialog.validate():
+            return
         res = dialog.results
         if not res:
             return

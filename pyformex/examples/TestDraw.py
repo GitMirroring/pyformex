@@ -26,7 +26,6 @@
 Example for testing the low level drawing functions
 """
 
-
 _status = 'checked'
 _level = 'normal'
 _topics = ['geometry', 'mesh', 'drawing']
@@ -80,7 +79,7 @@ def select_geom(geom, nplex, eltype):
 def select_color(F, color):
     """Create a set of colors for object F"""
     if color == 'single':
-        shape = (1, 3)
+        shape = (3,)
     elif color == 'element':
         shape = (F.nelems(), 3)
     elif color == 'vertex':
@@ -96,9 +95,9 @@ color = 'element'
 pos = None
 items = [
     _I('geom', geom, 'radio', choices=geom_mode, text='Geometry Model'),
-    _I('nplex', nplex, 'select', choices=plexitude, text='Plexitude'),
-    _I('eltype', eltype, 'select', choices=element_type, text='Element Type'),
-    _I('color', color, 'select', choices=color_mode, text='Color Mode'),
+    _I('nplex', nplex, 'combo', choices=plexitude, text='Plexitude'),
+    _I('eltype', eltype, 'combo', choices=element_type, text='Element Type'),
+    _I('color', color, 'combo', choices=color_mode, text='Color Mode'),
     ]
 
 dialog = None
@@ -106,7 +105,8 @@ dialog = None
 
 def show():
     """Accept the data and draw according to them"""
-    dialog.acceptData()
+    if not dialog.validate():
+        return
     res = dialog.results
     res['nplex'] = int(res['nplex'])
     globals().update(res)
@@ -116,6 +116,7 @@ def show():
     C = select_color(G, color)
     if C is not None:
         print("COLORS: shape=%s" % str(C.shape))
+        print(C)
     draw(G, color=C, clear=True)
 
 
@@ -128,7 +129,7 @@ def close():
 
 
 def timeOut():
-    """What to do on a InputDialog timeout event.
+    """What to do on a Dialog timeout event.
 
     As a policy, all pyFormex examples should behave well on a
     dialog timeout.
@@ -143,8 +144,7 @@ def run():
     lights(False)
     # Create the non-modal dialog widget and show it
     dialog = Dialog(items, caption='Drawing parameters', actions = [('Close', close), ('Show', show)], default='Show')
-    dialog.timeout = timeOut
-    dialog.show()
+    dialog.show(timeoutfunc=timeOut)
     scriptLock(__file__)
 
 if __name__ == '__draw__':

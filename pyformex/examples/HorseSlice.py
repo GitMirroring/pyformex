@@ -51,11 +51,11 @@ def run():
     SA = draw(S)
 
     res = askItems([
-        ('direction', [1., 0., 0.]),
-        ('number of sections', 20),
-        ('color', 'red'),
-        ('ontop', False),
-        ('remove surface', False),
+        _I('direction', [1., 0., 0.]),
+        _I('number of sections', 20),
+        _I('color', 'red'),
+        _I('ontop', False),
+        _I('remove surface', False),
         ])
     if not res:
         return

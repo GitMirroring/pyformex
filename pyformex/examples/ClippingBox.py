@@ -61,12 +61,12 @@ def run():
         if key in result:
             draw(result[key])
 
-    dia = Dialog(caption="ClippingBox", items=[
+    dialog = Dialog(caption="ClippingBox", items=[
         _I('info', "Which surface to display?", itemtype='label', text=''),
         _I('key', choices=list(result.keys()), itemtype='hpush', func=show,
            text=''),
     ], actions=[('Cancel',)])
-    dia.show()
+    dialog.show()
 
 
 if __name__ == '__draw__':

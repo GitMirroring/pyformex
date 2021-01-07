@@ -32,7 +32,6 @@ objects. Attributes that can be changed include color, opacity, visibility,
 
 """
 
-
 _status = 'checked'
 _level = 'normal'
 _topics = ['export']
@@ -66,9 +65,9 @@ def run():
     zoomAll()
 
     # create an object dialog
-    dia = objectDialog(drawn_objects)
-    if dia:
-        dia.show()
+    dialog = objectDialog(drawn_objects)
+    if dialog:
+        dialog.show()
 
 
 if __name__ == '__draw__':

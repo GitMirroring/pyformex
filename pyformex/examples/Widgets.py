@@ -56,6 +56,9 @@ A text in ReST
 
     print(ask("Answer this question with yes or no", ['Yes', 'No']))
 
+
+    print(selectItems(["a", "ccc", "bb", "dddd"], sort=True))
+
 if __name__ == '__draw__':
     run()
 # End

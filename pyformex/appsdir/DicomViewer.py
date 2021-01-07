@@ -72,13 +72,13 @@ def changeColorDirect(i):
 
 def setFrame(item):
     i = item.value()
-    dia.acceptData()
-    res = dia.results
-    changeColorDirect(i)
+    if dialog.validate:
+        #res = dialog.results
+        changeColorDirect(i)
 
 
 def run():
-    global width, height, FA, dia, dotsize
+    global width, height, FA, dialog, dotsize
     clear()
     smooth()
     lights(False)
@@ -143,7 +143,8 @@ def run():
         else:
             # Do not use: does not work well for large data sets
             base = '4:0123'
-        F = Formex(base).replic2(nx, ny).toMesh().reflect(1)  # Image rows are top down, should change in DicomStack
+        # TODO: Image rows are top down, should change in DicomStack
+        F = Formex(base).replic2(nx, ny).toMesh().reflect(1)
 
         for iz in range(nz):
             color = pixar[:, :, iz] / Float(maxval)
@@ -154,11 +155,11 @@ def run():
 
     nframes = nz
     frame = 0
-    dia = Dialog([
+    dialog = Dialog([
         _I('frame', frame, itemtype='slider', min=0, max=nframes-1, func=setFrame),
         ])
-    dia['frame'].setMinimumWidth(800)
-    dia.show()
+    dialog['frame'].setMinimumWidth(800)
+    dialog.show()
 
 
 if __name__ == '__draw__':

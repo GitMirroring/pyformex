@@ -79,9 +79,9 @@ def run():
     # And now something more fancy: connect 1 out of 15 points of the circles
 
     res = askItems([
-        ('Connect circles', True),
-        ('Create Triangles', True),
-        ('Fly Through', True),
+        _I('Connect circles', True),
+        _I('Create Triangles', True),
+        _I('Fly Through', True),
         ])
 
     if res:

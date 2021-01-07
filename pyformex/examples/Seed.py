@@ -24,9 +24,7 @@
 """Seed
 
 Graphical feedback to the creeation of non-uniform seeds.
-
 """
-
 
 _status = 'checked'
 _level = 'normal'
@@ -35,9 +33,7 @@ _techniques = ['seed', 'dialog', 'fslider', 'undraw']
 
 from pyformex.gui.draw import *
 
-
 # globals
-
 base = None
 seed_ticks = None
 x = None
@@ -92,10 +88,10 @@ def do_slider(fld):
 
 def show():
     """Accept data, redraw seeds"""
-    dialog.acceptData()
-    e0 = dialog.results['e0']
-    e1 = dialog.results['e1']
-    redraw(e0, e1)
+    if dialog.validate():
+        e0 = dialog.results['e0']
+        e1 = dialog.results['e1']
+        redraw(e0, e1)
 
 
 def close():
@@ -104,6 +100,7 @@ def close():
         dialog.close()
         dialog = None
     unlockCamera()
+    print("Releasing lock")
     scriptRelease(__file__)
 
 
@@ -131,8 +128,7 @@ def create_dialog():
         default = 'Show',
     )
     # Always install a timeout in official examples!
-    dialog.timeout = timeOut
-    dialog.show()
+    dialog.show(timeoutfunc=timeOut)
     size = dialog.size()
     w, h = size.width(), size.height()
     dialog.resize(2*w, h)

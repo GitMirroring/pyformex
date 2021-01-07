@@ -162,14 +162,13 @@ viewportmenu = True  # add viewport menu
 cameramenu = True    # add camera menu
 viewmenu = True      # add views menu
 examplesmenu = True  # add examples menu
-runalloption = False  # add a menu option to run all scripts
 
 camerabar = 'top'     # add camera toolbar to top toolbar space
 modebar = 'top'       # add rendemode toolbar to top toolbar space
 viewbar = 'left'      # add views toolbar to left toolbar space
 
 # Default action buttons for current app
-#actionbuttons = [ 'play', 'rerun', 'step', 'continue', 'stop', 'edit', 'info' ]
+all_actionbuttons = ['play', 'rerun', 'step', 'continue', 'stop', 'edit', 'info' ]
 actionbuttons = ['play', 'rerun', 'continue', 'edit', 'info']
 
 wirebutton = True    # add wire button to toolbar
@@ -206,11 +205,14 @@ mouse_mod_set = 'SHIFT'
 mouse_mod_add = 'NONE'
 mouse_mod_remove = 'CTRL'
 
-startup_warning = 'warn_default_gl'
+# Put buttons at the top in dialogs
+buttonsattop = True
+allow_old_dialog_items = False
+showfocus = True
 easter_egg = True
+startup_warning = 'warn_default_gl'
 
 layout = 1
-showfocus = True
 
 wireframe_mode = 'smart'    # set to 'gl' for old behavior
 

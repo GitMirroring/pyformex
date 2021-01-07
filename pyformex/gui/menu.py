@@ -486,7 +486,7 @@ class ActionList(object):
 
     def removeAll(self):
         """Remove all actions from self"""
-        for name in self.actions:
+        for name in self.names():
             self.remove(name)
 
 

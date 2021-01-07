@@ -106,20 +106,20 @@ def run():
 
     # what to draw
     options = askItems(store=globals(), items=[
-        ('draw_points',),
-        ('draw_surf',),
-        ('draw_curves',),
-        ('draw_curvepoints', ),
-        ('draw_isocurves', ),
-        ('draw_tangents', ),
-        ('draw_randompoints', ),
+        _I('draw_points',),
+        _I('draw_surf',),
+        _I('draw_curves',),
+        _I('draw_curvepoints', ),
+        _I('draw_isocurves', ),
+        _I('draw_tangents', ),
+        _I('draw_randompoints', ),
         ])
 
     if not options:
         return
 
     globals().update(options)
-    print(options)
+    print(f"Options: {options}")
 
     ###########################
     ####   CONTROL GRID

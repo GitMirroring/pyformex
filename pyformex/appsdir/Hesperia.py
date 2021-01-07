@@ -846,18 +846,19 @@ def postCalpy():
     frc_desc = [c[1] for c in frc_contents]
 
     # Ask the user which results he wants
-    res = askItems([('Type of result', None, 'select', frc_desc),
-                    ('Load case', 0),
-                    ('Autocalculate deformation scale', True),
-                    ('Deformation scale', 100.),
-                    ('Show undeformed configuration', False),
-                    ('Animate results', False),
-                    ('Amplitude shape', 'linear', 'select', ['linear', 'sine']),
-                    ('Animation cycle', 'updown', 'select', ['up', 'updown', 'revert']),
-                    ('Number of cycles', 5),
-                    ('Number of frames', 10),
-                    ('Animation sleeptime', 0.1),
-                    ])
+    res = askItems([
+        _I('Type of result', choices=frc_desc),
+        _I('Load case', 0),
+        _I('Autocalculate deformation scale', True),
+        _I('Deformation scale', 100.),
+        _I('Show undeformed configuration', False),
+        _I('Animate results', False),
+        _I('Amplitude shape', 'linear', choices=['linear', 'sine']),
+        _I('Animation cycle', 'updown', choices=['up', 'updown', 'revert']),
+        _I('Number of cycles', 5),
+        _I('Number of frames', 10),
+        _I('Animation sleeptime', 0.1),
+    ])
     if res:
         frcindex = frc_desc.index(res['Type of result'])
         loadcase = res['Load case']
@@ -926,6 +927,7 @@ def show_menu():
     """Show the menu."""
     if not pf.GUI.menu.item('Hesperia'):
         create_menu()
+        showInfo("The Hesperia menu is now loaded")
 
 def close_menu():
     """Close the menu."""
