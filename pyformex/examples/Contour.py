@@ -24,15 +24,11 @@
 
 """Contour
 
-This example demonstrates the use of FTGL library to render text as 3D objects.
-To be able to run it, you need to have the FTGL library and its Python bindings
-installed.
-
-The pyFormex source repository contains a directory pyformex/extra/pyftgl
-containing a Makefile to install the libraries.
+This example demonstrates the use of the freetype library to render text
+as 3D objects. Most Linux installations have freetype installed.
+The Python bindings to freetype by Nicolas P. Rougier are included
+with pyFormex.
 """
-
-
 _status = 'checked'
 _level = 'advanced'
 _topics = ['text']
@@ -109,13 +105,20 @@ def drawChar(font, c):
     drawNumbers(X)
 
 
-def callback(item):
-    c = item.value()
-    drawChar(font, c)
+def setFont(font, size=24):
+    """Set the global font to the specified font file"""
+    global the_font
+    the_font = FontOutline(font, 24)
 
-def setFont(default):
-    global font
-    font = FontOutline(default, 24)
+
+def on_font_change(item):
+    """Change the global font to the value of the input item"""
+    setFont(item.value())
+
+
+def on_char_change(item):
+    """Draw the current character of the input item"""
+    drawChar(the_font, item.value())
 
 
 def run():
@@ -125,15 +128,16 @@ def run():
 
     choices = [chr(i) for i in range(32, 127)]
     res = askItems([
-        _I('font', choices=fonts, value=default, onselect=setFont),
-        _I('char', itemtype='hpush', choices=choices, value='@', func=callback, count=16),
+        _I('font', choices=fonts, value=default, func=on_font_change),
+        _I('char', choices=choices, itemtype='push', value='@',
+           func=on_char_change, count=16),
         ])
     if not res:
         return
     default = res['font']
     setFont(default)
     c = res['char']
-    drawChar(font, c)
+    drawChar(the_font, c)
 
 
 if __name__ == '__draw__':

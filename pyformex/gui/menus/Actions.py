@@ -113,7 +113,6 @@ MenuData = (_('&Actions'), [
     (_('&Stop'), draw.raiseExit),
     ("---", None),
     (_('&App Info'), draw.showDoc),
-    ## (_('&Run All Examples'),runAllExamples),
     ("---", None),
     ## (_('&Reset Picking Mode'),resetPick),
     (_('&Reset GUI'), draw.resetGUI),

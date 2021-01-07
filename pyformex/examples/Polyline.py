@@ -27,7 +27,6 @@ Examples of PolyLine approximation of curves and coarsening of PolyLines.
 
 """
 
-
 _status = 'checked'
 _level = 'normal'
 _topics = ['geometry', 'curve']
@@ -130,7 +129,8 @@ def close():
 
 def show():
     global Maxlen
-    dialog.acceptData()
+    if not dialog.validate():
+        return
     res = dialog.results
     globals().update(res)
     if not UseMaxlen:
@@ -163,8 +163,7 @@ def run():
         #print pf.PF['_Curves_data_']
         dialog.updateData(pf.PF['_Curves_data_'])
 
-    dialog.timeout = timeOut
-    dialog.show()
+    dialog.show(timeoutfunc=timeOut)
     # Block other scripts
     scriptLock(__file__)
 

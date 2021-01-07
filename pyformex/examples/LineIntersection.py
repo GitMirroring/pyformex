@@ -26,7 +26,6 @@
 Find the intersection points of polylines
 """
 
-
 _status = 'checked'
 _level = 'normal'
 _topics = ['curve']
@@ -61,6 +60,8 @@ def intersection(F1, F2):
 
     # Compute all intersection points of the lines
     t1, t2 = gt.intersectLineWithLine(q1, m1, q2, m2, mode='all', times=True)
+    t1 = np.nan_to_num(t1)
+    t2 = np.nan_to_num(t2)
     X1 = pointsAtLines(q1[:, newaxis], m1[:, newaxis], t1)
     X2 = pointsAtLines(q2, m2, t2)
 

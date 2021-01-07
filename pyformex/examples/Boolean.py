@@ -72,9 +72,8 @@ def close():
     scriptRelease(__file__)
 
 def show():
-    dialog.acceptData()
-    res = dialog.results
-    drawResults(**res)
+    if dialog.validate():
+        drawResults(**dialog.results)
 
 def timeOut():
     show()
@@ -113,8 +112,7 @@ def run():
         actions=[('Close', close), ('Show', show)],
         default='Show')
 
-    dialog.timeout=timeOut
-    dialog.show()
+    dialog.show(timeoutfunc=timeOut)
 
 
 if __name__ == '__draw__':

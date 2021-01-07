@@ -140,19 +140,19 @@ def close():
 
 
 def show():
-    dialog.acceptData()
-    res = dialog.results
-    export({'_Nurbs_data_': res})
-    drawNurbs(**res)
+    if dialog.validate():
+        res = dialog.results
+        export({'_Nurbs_data_': res})
+        drawNurbs(**res)
 
 def showAll():
-    dialog.acceptData()
-    res = dialog.results
-    export({'_Nurbs_data_': res})
-    for points in predefined:
-        print(res)
-        res['points'] = points
-        drawNurbs(**res)
+    if dialog.validate():
+        res = dialog.results
+        export({'_Nurbs_data_': res})
+        for points in predefined:
+            print(res)
+            res['points'] = points
+            drawNurbs(**res)
 
 
 def timeOut():
@@ -227,8 +227,7 @@ def run():
     if '_Nurbs_data_' in pf.PF:
         dialog.updateData(pf.PF['_Nurbs_data_'])
 
-    dialog.timeout = timeOut
-    dialog.show()
+    dialog.show(timeoutfunc=timeOut)
 
     # Block other scripts
     scriptLock(__file__)

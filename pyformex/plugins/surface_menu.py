@@ -587,7 +587,8 @@ Most likely because 'python-scipy' is not installed on your system.""")
 
 
 def _show_stats(domain, dist):
-    _stat_dia.acceptData()
+    if not _stat_dia.validate():
+        return
     res = _stat_dia.results
     key = res['Value']
     if dist and res['Cumulative Distribution']:
@@ -996,7 +997,8 @@ def cutWithPlane():
             selection.set(['%s/pos' % n for n in selection] + ['%s/neg' % n for n in selection])
             selection.draw()
         else:
-            selection.changeValues([F.cutWithPlane(P, N, newprops=p, side=side, atol=atol) for F in FL])
+            selection.changeValues([F.cutWithPlane(
+                P, N, newprops=p, side=side, atol=atol) for F in FL])
             selection.drawChanges()
 
 
@@ -1011,12 +1013,17 @@ def cutSelectionByPlanes():
         warning("You have to define some planes first.")
         return
 
-    res1 = widgets.ListSelection(planes, caption='Known %sobjects' % selection.object_type(), sort=True).getResults()
+    res1 = selectItems(planes,
+                       caption='Known %sobjects' % selection.object_type(),
+                       sort=True)
     if res1:
-        res2 = askItems([_I('Tolerance', 0.),
-                         _I('Color by', 'side', itemtype='radio', choices=['side', 'element type']),
-                         _I('Side', 'both', itemtype='radio', choices=['positive', 'negative', 'both']),
-                         ], caption = 'Cutting parameters')
+        res2 = askItems([
+            _I('Tolerance', 0.),
+            _I('Color by', 'side', itemtype='radio',
+               choices=['side', 'element type']),
+            _I('Side', 'both', itemtype='radio',
+               choices=['positive', 'negative', 'both']),
+        ], caption = 'Cutting parameters')
         if res2:
             planes = [named(r) for r in res1]
             p = [plane.P for plane in planes]

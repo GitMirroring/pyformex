@@ -328,18 +328,19 @@ class Gui(QtWidgets.QMainWindow):
         self.setWindowTitle(windowname)
         # add widgets to the main window
 
-
         # The status bar
         pf.debug('Creating Status Bar', pf.DEBUG.GUI)
         self.statusbar = self.statusBar()
-        #self.statusbar.setSizePolicy(QtWidgets.QSizePolicy.Minimum,QtWidgets.QSizePolicy.Minimum)
-        #self.statusbar.setFixedHeight(32)
-        #self.statusbar.setContentsMargins(0,0,0,0)
-        #widgets.addEffect(self.statusbar,color=(255,0,0))
-        from pyformex.gui.menus import File
-        self.curproj = widgets.ButtonBox('Project:', [('None', File.openExistingProject)])
-        self.curfile = widgets.ButtonBox('', [('Script:', toggleAppScript), ('None', File.openScript)])
-        self.curdir = widgets.ButtonBox('Cwd:', [('None', draw.askDirname)])
+        # self._statusbar_funcs = {}
+
+        self.curproj = self.addStatusbarButtons(
+            'Project:', actions=[('None', File.openExistingProject)])
+        self.curfile = self.addStatusbarButtons(
+            '', actions=[('Script:', toggleAppScript),
+                         ('None', File.openScript)])
+        self.curdir = self.addStatusbarButtons(
+            'Cwd:', actions=[('None', draw.askDirname)])
+
         self.canPlay = False
         self.canEdit = False
 
@@ -516,13 +517,25 @@ class Gui(QtWidgets.QMainWindow):
 
         self.filewatch = FileWatcher()
 
-
         # Set up hot keys: hitting the key will emit the corresponding signal
         self.hotkey  = {
             QtCore.Qt.Key_F2: self.signals.SAVE,
-#            QtCore.Qt.Key_F5: self.signals.FULLSCREEN,
             QtCore.Qt.Key_F11: self.signals.FULLSCREEN,
             }
+
+
+    def addStatusbarButtons(self, name, actions, **kargs):
+        """Install a group of buttons in the statusbar"""
+        w = widgets.ButtonBox(name=name, actions=actions,
+                              parent=self.statusbar, spacer='', **kargs)
+        self.addStatusbarWidget(w)
+        return w
+
+
+    def addStatusbarWidget(self, w):
+        self.statusbar.addWidget(w)
+        r = self.statusbar.childrenRect()
+        self.statusbar.setFixedHeight(r.height()+6)
 
 
     def createConsole(self, config):
@@ -702,13 +715,6 @@ class Gui(QtWidgets.QMainWindow):
 
         return toolbar
 
-
-    def addStatusBarButtons(self):
-        self.statusbar.addWidget(self.curproj)
-        self.statusbar.addWidget(self.curfile)
-        self.statusbar.addWidget(self.curdir)
-        r = self.statusbar.childrenRect()
-        self.statusbar.setFixedHeight(r.height()+4)
 
 
     def addInputBox(self):
@@ -1532,7 +1538,7 @@ pyFormex comes with ABSOLUTELY NO WARRANTY. This is free software, and you are w
     # cleanup
     if splash is not None:
         splash.showMessage("Set status bar");
-    pf.GUI.addStatusBarButtons()
+    #pf.GUI.addStatusBarButtons()
 
     pf.debug("Showing the GUI", pf.DEBUG.GUI)
     if splash is not None:

@@ -27,7 +27,6 @@ This examples shows how to interactively change the colors displayed
 on an object.
 """
 
-
 _status = 'checked'
 _level = 'normal'
 _topics = ['image']
@@ -57,7 +56,7 @@ def setFrame(item):
 
 
 def run():
-    global width, height, FA, dia, dotsize, model
+    global width, height, FA, dialog, dotsize, model
     clear()
     smooth()
     lights(False)
@@ -77,6 +76,9 @@ def run():
 
     # Create a 2D grid of nx*ny elements
     res = askItems([_I('model', itemtype='hradio', choices=['Dots', 'Quads'])])
+    if not res:
+        return
+
     model = res['model']
     dotsize = 3
     if model == 'Dots':
@@ -112,11 +114,13 @@ def run():
         F.addField(fldtype, fld, 'color_%s' % i)
 
     frame = 0
-    dia = Dialog([
-        _I('frame', frame, itemtype='slider', min=0, max=nframes-1, ticks=1, func=setFrame, tooltip="Move the slider to see one of the color fields displayed on the original Actor"),
+    dialog = Dialog([
+        _I('frame', frame, itemtype='slider', min=0, max=nframes-1, ticks=1,
+           func=setFrame, tooltip="Move the slider to see one of the color"
+           "fields displayed on the original Actor"),
         ])
-    dia.show()
-    dia.setMinimumWidth(500)
+    dialog.setMinimumWidth(500)
+    dialog.show()
 
 
 if __name__ == '__draw__':

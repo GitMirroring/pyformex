@@ -37,7 +37,7 @@ _techniques = ['rectangular', 'seed', 'layout']
 
 
 from pyformex.gui.draw import *
-from pyformex.plugins.mesh_ext import *
+from pyformex.mesh import rectangle
 from pyformex.gui.menus.Viewport import clearAll
 
 
@@ -49,9 +49,14 @@ def run():
     clearAll()
     smoothwire()
     fgcolor(red)
+    print(pf.canvas.settings)
     layout(6, 3)
 
+    # Viewports are not correctly initialized!
+    # we need to reset canvas settings
     viewport(0)
+    smoothwire()
+    fgcolor(red)
     M = rectangle(1., 1., 6, 3)
     draw(M)
 
@@ -60,18 +65,26 @@ def run():
     draw(M)
 
     viewport(2)
+    smoothwire()
+    fgcolor(red)
     M = rectangle(1., 1., (6, 0.3), (6, -0.5))
     draw(M)
 
     viewport(3)
+    smoothwire()
+    fgcolor(red)
     M = rectangle(1., 1., (6, 0.5, 0.5), (6, 1, 1))
     draw(M)
 
     viewport(4)
+    smoothwire()
+    fgcolor(red)
     M = rectangle(1., 1., (6, -1, -1), (6, -1, -1))
     draw(M)
 
     viewport(5)
+    smoothwire()
+    fgcolor(red)
     M = rectangle(2., 1., (6, -1, -1), (6, -1, -1))
     draw(M)
 

@@ -34,7 +34,7 @@ _topics = ['save']
 _techniques = ['pzf', 'field', 'savePZF', 'loadPZF']
 
 from pyformex.gui.draw import *
-from pyformex.plugins.saveload import *
+from pyformex.saveload import *
 from pyformex.simple import cylinder
 from pyformex.mesh import rectangleWithHole
 from pyformex.examples.Spirals import createSpiral

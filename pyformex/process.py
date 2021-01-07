@@ -132,7 +132,8 @@ def run(args, *, capture_output=True, encoding='utf-8', **kargs):
     - If a string is passed as `args` and `shell` is False, the string is
       automatically tokenized into an args list.
 
-    - The output of the command is captured by default.
+    - If no stdout nor stderr are specified, the output of the command
+      is captured by default. Use capture_output=False to not capture.
 
     - The `encoding` is set to 'utf-8' by default, so that stdout
       and stderr return as strings.
@@ -205,6 +206,10 @@ def run(args, *, capture_output=True, encoding='utf-8', **kargs):
     >>> P.stdout.strip('\\n') == os.getcwd()
     True
 
+    >>> P = run("pwd", stdout=subprocess.PIPE)
+    >>> P.stdout.strip('\\n') == os.getcwd()
+    True
+
     >>> P = run("echo 'This is stderr' > /dev/stderr", shell=True)
     >>> P.stderr
     'This is stderr\\n'
@@ -234,28 +239,24 @@ def run(args, *, capture_output=True, encoding='utf-8', **kargs):
     <BLANKLINE>
 
     """
+    # TODO: remove this when we make Python 3.7 the minimum
+    # FIX FOR PYTHON 3.6 (has no capture_output parameter)
+    import sys
+    if sys.hexversion < 0x03070000:
+        if capture_output and 'stdout' not in kargs and 'stderr' not in kargs:
+            kargs['stdout'] = subprocess.PIPE
+            kargs['stderr'] = subprocess.PIPE
+    else:
+        # REMOVE till here
+        if capture_output and 'stdout' not in kargs and 'stderr' not in kargs:
+            kargs['capture_output'] = True
+
     shell = bool(kargs.get('shell', False))
     if isinstance(args, str) and shell is False:
         # Tokenize the command line
         args = shlex.split(args)
     if shell and 'executable' not in kargs:
         kargs['executable'] = os.environ.get('SHELL', '/bin/sh')
-
-    if 'stdout' not in kargs and 'stderr' not in kargs:
-        kargs['capture_output'] = capture_output
-
-    # TODO: remove this when we make Python 3.7 the minimum
-    # FIX FOR PYTHON 3.6 (has no capture_output parameter)
-    import sys
-    if sys.hexversion < 0x03070000:
-        if capture_output:
-            if ('stdout' in kargs) or ('stderr' in kargs):
-                raise ValueError('stdout and stderr arguments may not be used '
-                                 'with capture_output.')
-            kargs['stdout'] = subprocess.PIPE
-            kargs['stderr'] = subprocess.PIPE
-        del kargs['capture_output']
-    # REMOVE till here
 
     if encoding:
         kargs['encoding'] = encoding
