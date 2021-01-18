@@ -1114,7 +1114,7 @@ class TempDir(tempfile.TemporaryDirectory):
     This is a wrapper around Python's tempfile.TemporaryDirectory,
     with the following differences:
 
-    - the default value for prefix is set to 'pyf_',
+    - the default value for prefix is set to ``pyf_``,
     - it has an extra attribute '.path' returning the directory name as a Path,
     - the context manager returns a Path instead of a str.
 
@@ -1338,6 +1338,56 @@ else:
    pyFormex messages) in a much nicer layout!
 
 """ + text
+
+
+def convertText(text, format=''):
+    """Convert a text to a format recognized by Qt.
+
+    Input text format is plain, html or reStructuredText.
+    Output text format is plain or html, with reStructuredText being
+    converted to html.
+
+    Parameters
+    ----------
+    text: str
+        A multiline string in one of the supported formats:
+        plain text, html or reStructuredText.
+    format: str, optional
+        The format of the text: one of 'plain', 'html' ot 'rest'. The
+        default '' will autorecognize the supported formats.
+
+    Returns
+    -------
+    text: str
+        The converted text, being either plain or html.
+
+    Notes
+    -----
+    For the conversion of reStructuredText to work,
+    the Python docutils have to be installed on the system.
+
+    Examples
+    --------
+    >>> convertText('''..
+    ...     Header
+    ...     ------
+    ... ''').startswith('<?xml')
+    True
+    """
+    if format not in ['plain', 'html', 'rest']:
+        # autorecognition of 'rest'
+        if isinstance(text, str) and text.startswith('..'):
+            format = 'rest'
+
+    # conversion
+    if format == 'rest' and pf.cfg['gui/rst2html']:
+        # Try conversion to html
+        text = rst2html(text)
+
+    if isinstance(text, bytes):
+        text = text.decode()
+
+    return text
 
 
 def forceReST(text, underline=False):

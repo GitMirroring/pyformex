@@ -552,7 +552,7 @@ def openDialog():
         _I('Explain', Explain, text='Show explanation'),
         ]
 
-    dialog = widgets.InputDialog(
+    dialog = widgets.Dialog(
         data_items,
         caption='Optical illusions',
         actions = [('Done', close),

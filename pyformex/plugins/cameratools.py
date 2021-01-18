@@ -28,9 +28,8 @@
 Some extra tools to handle the camera.
 """
 
-
 import pyformex as pf
-from pyformex.gui.widgets import simpleInputItem as _I, InputDialog as Dialog
+from pyformex.gui.widgets import simpleInputItem as _I, Dialog
 from pyformex.arraytools import stuur
 
 dialog = None

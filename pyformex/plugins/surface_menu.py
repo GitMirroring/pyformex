@@ -631,7 +631,7 @@ def showStatisticsDialog():
 
     dispmodes = ['On Domain', 'Histogram', 'Cumulative Histogram']
     keys = list(SelectableStatsValues.keys())
-    _stat_dia = widgets.InputDialog(
+    _stat_dia = widgets.Dialog(
         caption='Surface Statistics', items=[
             _H('', [
                 _I('Value', itemtype='vradio', choices=keys),
@@ -641,7 +641,7 @@ def showStatisticsDialog():
             _H('', [
                 _I('clip', itemtype='hradio', choices=['None', 'Top', 'Bottom', 'Both']),
                 _I('Clip Mode', itemtype='hradio', choices=['Range', 'Percentile']),
-                _G('Clip Values', checkable=True, items=[
+                _G('Clip Values', check=True, items=[
                     _I('Top', 1.0),
                     _I('Bottom', 0.0),
                 ]),
@@ -1137,18 +1137,17 @@ def smooth():
     """Smooth the selected surface."""
     S = selection.check(single=True)
     if S:
-        res = askItems(
-            [_I('method', 'lowpass', itemtype='select', choices=['lowpass', 'laplace']),
-              _I('iterations', 1, min=1),
-              _I('lambda_value', 0.5, min=0.0, max=1.0),
-              _I('neighbourhood', 1),
-              _I('alpha', 0.0),
-              _I('beta', 0.2),
-              ], enablers=[
-                ('method', 'lowpass', 'neighbourhood'),
-                ('method', 'laplace', 'alpha', 'beta'),
-                ],
-            )
+        res = askItems([
+            _I('method', choices=['lowpass', 'laplace']),
+            _I('iterations', 1, min=1),
+            _I('lambda_value', 0.5, min=0.0, max=1.0),
+            _I('neighbourhood', 1),
+            _I('alpha', 0.0),
+            _I('beta', 0.2),
+        ], enablers=[
+            ('method', 'lowpass', 'neighbourhood'),
+            ('method', 'laplace', 'alpha', 'beta'),
+        ])
         if res:
             if not 0.0 <= res['lambda_value'] <= 1.0:
                 warning("Lambda should be between 0 and 1.")

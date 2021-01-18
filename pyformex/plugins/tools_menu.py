@@ -225,7 +225,7 @@ def edit_point(pt):
             res = dia.results
             return [res[i] for i in 'xyz']
 
-    dia = widgets.InputDialog(
+    dia = widgets.Dialog(
         items = [_I(x=x, y=y, z=z), ]
         )
     dia.show()

@@ -47,7 +47,7 @@ from pyformex.gui import drawlock
 from pyformex.opengl import colors, actors, decors
 
 # Extra things that we want in the scripting language
-Dialog = widgets.InputDialog
+Dialog = widgets.Dialog
 _I = widgets.simpleInputItem
 _G = widgets.groupInputItem
 _H = widgets.hboxInputItem
@@ -95,7 +95,7 @@ def closeGui():
 def closeDialog(name):
     """Close the named dialog.
 
-    Closes the InputDialog with the given name. If multiple dialogs are
+    Closes the Dialog with the given name. If multiple dialogs are
     open with the same name, all these dialogs are closed.
 
     This only works for dialogs owned by the pyFormex GUI.
@@ -146,7 +146,7 @@ def ack(question, **kargs):
     return ask(question, ['Yes', 'No'], **kargs) == 'Yes'
 
 
-def showText(text, itemtype='text', actions=[('OK', None)], modal=True,
+def showText(text, itemtype='text', actions=[('OK',)], modal=True,
              mono=False):
     """Display a text in a dialog window.
 
@@ -349,14 +349,14 @@ def askItems(items, *, timeout=None, modal=True, **kargs):
     A tuple (key,value) will be transformed to a dict
     {'key':key, 'value':value}.
 
-    See the widgets.InputDialog class for complete description of the
+    See the widgets.Dialog class for complete description of the
     available input items.
 
     A timeout (in seconds) can be specified to have the input dialog
     interrupted automatically and return the default values.
 
     The remaining arguments are keyword arguments that are passed to the
-    widgets.InputDialog.getResult method.
+    widgets.Dialog.getResult method.
 
     Returns a dictionary with the results: for each input item there is a
     (key,value) pair. Returns an empty dictionary if the dialog was canceled.
@@ -364,7 +364,7 @@ def askItems(items, *, timeout=None, modal=True, **kargs):
     """
     global _dialog_widget, _dialog_result
 
-    w = widgets.InputDialog(items, **kargs)
+    w = widgets.Dialog(items, **kargs)
     _dialog_widget = w
     _dialog_result = None
     res = w.getResults(modal=modal, timeout=timeout)
@@ -1143,21 +1143,21 @@ def pick(mode='actor', filter=None, oneshot=False, func=None, pickable=None, pro
 
     subsel_values = {'any': 'any vertex', 'all': 'all vertices'}
 
-    def _set_selection_filter(s):
+    def _set_selection_filter(item):
         """Set the selection filter mode
 
         This function is used to change the selection filter from the
         selection InputCombo widget.
         s is one of the strings in selection_filters.
         """
-        s = str(s)
+        s = item.value()
         if pf.canvas.pick_mode is not None and s in pf.canvas.selection_filters:
             pf.canvas.start_selection(None, s)
 
 
-    def _set_subsel_mode(val):
+    def _set_subsel_mode(item):
         """Toggle the value of the subsel mode"""
-        pf.canvas.pick_mode_subsel = str(val)[:3]
+        pf.canvas.pick_mode_subsel = item.value()[:3]
 
 
     if pf.canvas.pick_mode is not None:
@@ -1165,23 +1165,28 @@ def pick(mode='actor', filter=None, oneshot=False, func=None, pickable=None, pro
         return
 
     if mode not in pf.canvas.getPickModes():
-        warning("Invalid picking mode: %s. Expected one of %s." % (mode, pf.canvas.getPickModes()))
+        warning("Invalid picking mode: %s. Expected one of %s." % (
+            mode, pf.canvas.getPickModes()))
         return
 
-    pick_buttons = widgets.ButtonBox('Selection:', [('Cancel', pf.canvas.cancel_selection), ('OK', pf.canvas.accept_selection)])
+    pick_buttons = widgets.ButtonBox('Selection:', [
+        ('Cancel', pf.canvas.cancel_selection),
+        ('OK', pf.canvas.accept_selection)])
 
     if mode == 'element':
         filters = pf.canvas.selection_filters
     else:
         filters = pf.canvas.selection_filters[:3]
-    filter_combo = widgets.InputCombo('Filter:', None, choices=filters, onselect=_set_selection_filter)
+    filter_combo = widgets.InputCombo(
+        'Filter:', None, choices=filters, func=_set_selection_filter)
     if filter is not None and filter in pf.canvas.selection_filters:
         filter_combo.setValue(filter)
 
     if mode in ['actor', 'element', 'face', 'edge']:
         txt = subsel_values[pf.canvas.pick_mode_subsel]
-        #subsel_button = widgets.ButtonBox('Pick by ', [(txt, _toggle_subsel_mode), ])
-        subsel_button = widgets.InputCombo('Pick by ', txt, choices=list(subsel_values.values()), onselect=_set_subsel_mode)
+        subsel_button = widgets.InputCombo(
+            'Pick by ', txt, choices=list(subsel_values.values()),
+            func=_set_subsel_mode)
     else:
         subsel_button = None
 
@@ -1275,14 +1280,6 @@ def pickFocus():
 LineDrawing = None
 edit_modes = ['undo', 'clear', 'close']
 
-
-def set_edit_mode(s):
-    """Set the drawing edit mode."""
-    s = str(s)
-    if s in edit_modes:
-        pf.canvas.edit_drawing(s)
-
-
 def drawLinesInter(mode ='line', single=False, func=None):
     """Enter interactive drawing mode and return the line drawing.
 
@@ -1290,17 +1287,28 @@ def drawLinesInter(mode ='line', single=False, func=None):
     This function differs in that it provides default displaying
     during the drawing operation and a button to stop the drawing operation.
 
-    The drawing can be edited using the methods 'undo', 'clear' and 'close', which
-    are presented in a combobox.
+    The drawing can be edited using the methods 'undo', 'clear' and 'close',
+    which are presented in a combobox.
     """
+    def _set_edit_mode(item):
+        """Set the drawing edit mode."""
+        s = item.value()
+        if s in edit_modes:
+            pf.canvas.edit_drawing(s)
+        if pf.canvas.drawing_mode is not None:
+            warning("You need to finish the previous drawing operation first!")
+
     if pf.canvas.drawing_mode is not None:
         warning("You need to finish the previous drawing operation first!")
         return
     if func is None:
         func = showLineDrawing
-    drawing_buttons = widgets.ButtonBox('Drawing:', [('Cancel', pf.canvas.cancel_drawing), ('OK', pf.canvas.accept_drawing)])
+    drawing_buttons = widgets.ButtonBox('Drawing:', [
+        ('Cancel', pf.canvas.cancel_drawing),
+        ('OK', pf.canvas.accept_drawing)])
     pf.GUI.statusbar.addWidget(drawing_buttons)
-    edit_combo = widgets.InputCombo('Edit:', None, choices=edit_modes, onselect=set_edit_mode)
+    edit_combo = widgets.InputCombo(
+        'Edit:', None, choices=edit_modes, func=_set_edit_mode)
     pf.GUI.statusbar.addWidget(edit_combo)
     lines = pf.canvas.drawLinesInter(mode, single, func)
     pf.GUI.statusbar.removeWidget(drawing_buttons)

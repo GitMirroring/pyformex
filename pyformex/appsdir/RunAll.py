@@ -66,7 +66,7 @@ def runAll(self, startfrom='A', stopat='[', count=-1, recursive=True,
 
 
 def run():
-    my_name = pf.GUI.curfile.buttons[1].text()
+    my_name = pf.GUI.curfile.bg.buttons()[1].text()
     appmenu = pf.GUI.menu['App']
     ex_menu = appmenu['Examples']['Byname']
     res = askItems([

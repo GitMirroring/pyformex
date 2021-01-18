@@ -21,15 +21,14 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-"""A collection of custom widgets used in the pyFormex GUI
+"""Widgets and dialogs for the pyFormex GUI
 
-The widgets in this module were primarily created in function of the
-pyFormex GUI. The user can apply them to change the GUI or to add
-interactive widgets to his scripts. Of course he can also use all the
-Qt widgets directly.
+This module provides widgets and dialogs to easily extend the pyFormex
+GUI with user defined interaction. It allows to build quite complex
+dialogs with a minimal effort. Like the rest of the pyFormex GUI, it is
+based on the Qt toolkit. Using this module however makes creating user
+dialogs very simple, even without any knowledge of Qt.
 """
-from collections import OrderedDict
-
 import pyformex as pf
 from pyformex import Path
 from pyformex.mydict import Dict
@@ -43,7 +42,7 @@ from pyformex.gui import signals
 from pyformex.opengl import colors
 
 # timeout value for all widgets providing timeout feature
-#  (currently: InputDialog, MessageBox)
+#  (currently: Dialog, MessageBox)
 
 input_timeout = -1.0  # default timeout value : -1 means no timeout
 
@@ -51,11 +50,10 @@ def setInputTimeout(timeout):
     global input_timeout
     input_timeout = timeout
 
-
-# result values for dialogs
-ACCEPTED = QtWidgets.QDialog.Accepted
-REJECTED = QtWidgets.QDialog.Rejected
-TIMEOUT = -1        # the return value if a widget timed out
+# possible values of the returncode/result() after closing a widget
+ACCEPTED = QtWidgets.QDialog.Accepted  # values were accepted
+REJECTED = QtWidgets.QDialog.Rejected  # values were rejected
+TIMEOUT = -1        # the dialog timed out
 
 # QT List selection mode
 selection_mode = {
@@ -69,6 +67,21 @@ selection_mode = {
 
 # icons
 def standardIcon(label):
+    """Load a standard Qt icon.
+
+    Parameters
+    ----------
+    icon: str
+        One of 'noicon', 'info', 'warning', 'error', 'question'.
+        These are the standard icon strings accpted by
+        QtWidgets.QMessageBox.standardIcon.
+
+    Returns
+    -------
+    QIcon
+        A QIcon as used by QtWidgets.QMessageBox, or the input string
+        itself if it is not accepted.
+    """
     try:
         icon = ['noicon', 'info', 'warning', 'error', 'question'].index(label)
         return QtWidgets.QMessageBox.standardIcon(icon)
@@ -77,10 +90,19 @@ def standardIcon(label):
 
 
 def pyformexIcon(icon):
-    """Create a pyFormex icon.
+    """Load a pyFormex icon.
 
-    Returns a QIcon with an image taken from the pyFormex icons
-    directory. `icon` is the basename of the image file (.xpm or .png).
+    Parameters
+    ----------
+    icon: str
+        The basename without extension of one of the image files in
+        the pyformex icons directory. Only .xpm and .png image files
+        are accepted.
+
+    Returns
+    -------
+    QIcon
+        A QIcon with an image loaded from the pyFormex icons directory.
     """
     return QtGui.QIcon(QPixmap(utils.findIcon(icon)))
 
@@ -88,17 +110,35 @@ def pyformexIcon(icon):
 def objSize(object):
     """Return the width and height of an object.
 
-    Returns a tuple w,h for any object that has width and height methods.
+    Parameters
+    ----------
+    object:
+        Any object that has width and height methods, for example
+        :class:`QWidget` instances.
+
+    Returns
+    -------
+    w: int
+        The width of the object
+    h: int
+        The height of the object
     """
     return object.width(), object.height()
 
 
 def maxWinSize():
-    """Return the maximum widget size.
+    """Return the maximum window size.
 
-    The maximum widget size is the maximum size for a window on the screen.
-    The available size may be smaller than the physical screen size (e.g.
-    it may exclude the space for docking panels).
+    The returned size is the maximum size for a window on the screen.
+    This may be smaller than the physical screen size: for example,
+    it may exclude the space for docking panels.
+
+    Returns
+    -------
+    w: int
+        Maximum window width
+    h: int
+        Maximum window height
     """
     return objSize(pf.app.desktop().availableGeometry())
 
@@ -113,12 +153,12 @@ def addTimeOut(widget, timeout=None, timeoutfunc=None):
     ----------
     widget: QWidget
         The widget to set the timeout function for.
-    timeoutfunc: callable, optional
-        Function to be called after the widget times out.
-        If None, and the widget has a `timeout` method, that will be used.
     timeout: float, optional
         The time in seconds to wait before calling the timeout function.
         If None, it will be set to to the global :attr:`widgets.input_timeout`.
+    timeoutfunc: callable, optional
+        Function to be called after the widget times out.
+        If None, and the widget has a `timeout` method, that will be used.
 
     Notes
     -----
@@ -154,8 +194,8 @@ def setExpanding(w):
     w.adjustSize()
 
 def hspacer():
-    spacer = QtWidgets.QSpacerItem(0, 0, QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Minimum)
-    return spacer
+    return QtWidgets.QSpacerItem(0, 0, QtWidgets.QSizePolicy.Expanding,
+                                 QtWidgets.QSizePolicy.Minimum)
 
 
 #####################################################################
@@ -164,76 +204,126 @@ def hspacer():
 
 
 class InputItem(QtWidgets.QWidget):
-    """A single input item.
+    """A single input item in a Dialog.
 
-    This is the base class for widgets holding a single input item.
-    A single input item is any item that is treated as a unit and
-    refered to by a single name.
+    This is the base class for all input items in an Dialog.
+    An InputItem in the dialog is treated as a unit and refered
+    to by a single unique name.
 
-    This base class is rarely used directly. Most of the components
-    of an InputDialog are subclasses of hereof, each specialized in
+    The InputItem class is rarely used directly. Most of the components
+    of an Dialog are subclasses of it, each specialized in
     some form of input data or representation. There is e.g. an
     InputInteger class to input an integer number and an InputString
-    for the input of a string.
-    The base class groups the functionality that is common to the
-    different input widgets.
+    for the input of a string. The base class groups the functionality
+    that is common to the different input widgets. Even the subclasses
+    are seldomly used directly by the normal user. Most of the time
+    an Dialog is created by just specifying the proper data using
+    the helper function _I, _G, _T, _H defined in :mod:`draw`.
+    See :doc:`../input-dialogs` for more guidelines.
 
     The InputItem widget holds a horizontal layout box (QHBoxLayout)
-    to group its its components. In most cases there are just two components:
+    to group its components. In most cases there are just two components:
     a label with the name of the field, and the actual input field.
     Other components, such as buttons or sliders, may be added. This is
     often done in subclasses.
 
-    The constructor has one required argument: `name`. Other
-    (optional) positional parameters are passed to the QtWidgets.QWidget
-    constructor. The remaining keyword parameters are options that
-    somehow change the default behavior of the InputItem class.
+    The constructor has one required argument: ``name``.
+    The remaining are keyword parameters. Some of them are used by all
+    subclasses, others are only for some subclass(es). Some of the
+    parameters are handled by this base class, others are handled by the
+    individual subclass. All InputItem classes use the \*\*kargs syntax, so
+    accept all option. They just act on the useful ones.
 
-    Parameters:
+    For reference, we add here the full list of keyword options in use.
 
-    - `name`: the name used to identify the item. It should be unique for
-      all InputItems in the same InputDialog. It will be used as a key in
-      the dictionary that returns all the input values in the dialog. It will
-      also be used as the label to display in front of the input field, in
-      case no `text` value was specified.
-    - `text`: if specified, this text will be displayed in the label in front
-      of the input field. This allows for showing descriptive texts for the
-      input fields in the dialog, while keeping short and simple names for
-      the items in the programming.
-      `text` can be set to an empty string to suppress the creation of a label
-      in front of the input field. This is useful if the input field
-      widget itself already provides a label (see e.g. InputBool).
-      `text` can also be a QPixmap, allowing for icons to be used
-      as labels.
-    - `buttons`: a list of (label,function) tuples. For each tuple a button
+    Parameters
+    ----------
+    name: str
+        The name used to identify the item. It should be unique for
+        all InputItems in the same Dialog. It is used as a key in
+        the dictionary that returns all the input values in the dialog.
+        It is also the default label displayed in front of the input
+        field if no ``text`` is specified.
+    value: data
+        The initial value of the field. The data type is dependent
+        on the itemtype. In simple cases the data type will
+        determine the itemtype if it is not specified: int, float,
+        str. Required in most cases, though some itemtypes have a default
+        value (see ``choices``).
+    itemtype: str
+        The type of input field. This will determine the type
+        of data to be specified as value, the type of data returned,
+        and the subclass of InputItem used to accept the data. For a
+        string 'abc' the subclass used is InputAbc.
+    text: str | QPixmap
+        A text string or icon that is displayed next to the input area,
+        instead of the default name.
+        Use this field to display a more descriptive text for the user,
+        while using a short name for handling the return value.
+        Set it to an empty string to suppress the creation of a label.
+        This is useful if the input field widget itself already provides
+        a label (see InputBool).
+    tooltip: str
+        A string that will be shown when the user hovers the mouse over the
+        InputItem widget. It can be used to give more comprehensive
+        explanation to first time users.
+    choices: list
+        A list of strings which are options to choose from. If specified
+        and no itemtype is given, the options are presented as a combo box.
+        Alternatively, one can use itemtype 'hradio', 'vradio', or 'push'.
+        If choices are given and no value is specified, the default value
+        is set to the first item in the choices list. If a value is given
+        that does not appear in choices, the value will be added as the
+        first option in choices.
+    min: data
+        The minimum value for the data to be entered. Useful with 'int' and
+        'float' types. If specified, you will not be able to return a lower
+        value.
+    max: data
+        The maximum value for the data to be entered. Useful with 'int' and
+        'float' types. If specified, you will not be able to return a higher
+        value.
+    func: callable
+        A callable taking an InputItem as parameter.
+        If specified, it is called whenever the value of the item is
+        changed. Many InputItems support this feature. Some even require it.
+        From the passed InputItem, all information about the item and even
+        the whole dialog (through its parent attribute) can be accessed.
+    data: data
+         Any extra data that you want to be stored into the widget.
+         These data are not displayed, but can be useful in the functioning of
+         the widget (for example as extra information for ``func``).
+    enabled: bool
+         If False, the InputItem will not be enabled, meaning that the user
+         can not enter or change any values there. Disabled fields are usually
+         displayed in a greyed-out fashion. Default is True.
+    readonly: bool
+         If True, the data are read-only and can not be changed by the user.
+         Unlike disabled items, they are displayed in a normal fashion.
+         Default is False.
+    spacer: str
+         Only the characters 'l', 'r' and 'c' are relevant.
+         If the string contains an 'l', a spacer is inserted before the label.
+         If the string contains an 'r', a spacer in inserted after the input
+         field. If the string contains a 'c', a spacer in inserted between
+         the label and the input filed.
+    width: int
+         The minimum width in pixels of the input field
+    buttons: a list of (label,function) tuples. For each tuple a button
       will be added after the input field. The button displays the text and
       when pressed, the specified function will be executed. The function
       takes no arguments.
-    - `data`: any extra data that you want to be stored into the widget.
-      These data are not displayed, but can be useful in the functioning of
-      the widget.
-    - `enabled`: boolean. If False, the InputItem will not be enabled, meaning
-      that the user can not enter any values there. Disabled fields are usually
-      displayed in a greyed-out fashion.
-    - `readonly`: boolean. If True, the data are read-only and can not be
-      changed by the user. Unlike disabled items, they are displayed in a
-      normal fashion.
-    - `tooltip`: A descriptive text which is only shown when the user pauses
-      the cursor for some time on the widget. It can be used to give
-      more comprehensive explanation to first time users.
-    - `spacer`: string. Only the characters 'l', 'r' and 'c' are relevant.
-      If the string contains an 'l', a spacer in inserted before the label.
-      If the string contains an 'r', a spacer in inserted after the input field.
-      If the string contains a 'c', a spacer in inserted between the label and
-      the input filed.
+
+    Notes
+    -----
 
     Subclasses should have an ``__init__()`` method which first constructs
     a proper widget for the input field, and stores it in the attribute
     ``self.input``. Then the baseclass should be properly initialized, passing
-    any optional parameters::
+    it the name and any optional parameters::
 
       self.input = SomeInputWidget()
-      InputItem.__init__(self,name,*args,**kargs)
+      super().__init__(name, **kargs)
 
     Subclasses should also override the following default methods of
     the InputItem base class:
@@ -261,22 +351,27 @@ class InputItem(QtWidgets.QWidget):
     input field on display of the dialog.
     """
 
-    def __init__(self, name, *args, **kargs):
+    autoname = utils.autoName('item')
+
+    def __init__(self, name, **kargs):
         """Create a widget with a horizontal box layout"""
-        QtWidgets.QWidget.__init__(self, *args)
+        if not hasattr(self,'input'):
+            raise ValueError("Subclass should define self.input before"
+                             " calling superclass initialization")
+        super().__init__()
         self.error = None
-        #setExpanding(self)
-        #addStyle(self,bgcolor='red')
+
+        # set the layout
         layout = QtWidgets.QHBoxLayout()
         s = pf.cfg['gui/spacing']
         layout.setContentsMargins(s, s, s, s)
         self.setLayout(layout)
-        spacer = kargs.get('spacer', '')
-        if 'l' in spacer:
-            layout.addStretch()
 
+        # Key for return value
         self.key = str(name)
-        if 'text' in kargs:
+
+        # Create the label
+        if 'text' in kargs and kargs['text'] is not None:
             text = kargs['text']
         else:
             text = self.key
@@ -287,15 +382,27 @@ class InputItem(QtWidgets.QWidget):
                 self.label.setPixmap(text)
             else:
                 self.label.setText(text)
-            ## if 'b' in kargs.get('stretch',''):
-            ##     layout.addStretch()
-            layout.addWidget(self.label)
-            ## if 'a' in kargs.get('stretch',''):
-            ##     print('test')
-            ##     layout.addStretch()
-            if 'c' in spacer:
-                layout.addStretch()
+        else:
+            self.label = None
 
+        # Insert the label and input widgets, possibly with spacers
+        spacer = kargs.get('spacer', '')
+        if 'l' in spacer:
+             layout.addItem(hspacer())
+
+        if self.label:
+            layout.addWidget(self.label)
+            if 'c' in spacer:
+                layout.addItem(hspacer())
+
+        layout.addWidget(self.input)
+        if 'r' in spacer:
+             layout.addItem(hspacer())
+
+        # Install callback function
+        self.func = None
+        if 'func' in kargs and callable(kargs['func']):
+            self.func = kargs['func']
 
         if 'data' in kargs:
             self.data = kargs['data']
@@ -311,7 +418,6 @@ class InputItem(QtWidgets.QWidget):
 
         if 'width' in kargs:
             try:
-                print('SETTING WIDTH', self.input)
                 self.input.setMinimumWidth(kargs['width'])
             except Exception:
                 pass
@@ -319,12 +425,16 @@ class InputItem(QtWidgets.QWidget):
         if 'tooltip' in kargs:
             self.setToolTip(kargs['tooltip'])
 
-        if 'buttons' in kargs and kargs['buttons']:
-            self.buttons = ButtonBox(actions=kargs['buttons'], parent=self)
+        if 'buttons' in kargs:
+            buttons = kargs['buttons']
+            if isinstance(buttons, tuple):
+                self.buttons = ButtonBox(
+                    '', choices = buttons[0], func = buttons[1],
+                    icons = buttons[2] if len(buttons) == 3 else None,
+                    parent=self)
+            elif isinstance(buttons, list):
+                self.buttons = ButtonBox('', actions=buttons, parent=self)
             layout.addWidget(self.buttons)
-
-        if 'r' in spacer:
-            layout.addStretch()
 
 
     def showError(self, show, msg=''):
@@ -335,7 +445,8 @@ class InputItem(QtWidgets.QWidget):
                 icon = self.style().standardIcon(getattr(QtWidgets.QStyle, icon_name))
                 self.error.setIcon(icon)
                 self.error.setToolTip(msg)
-                self.layout().insertWidget(0,self.error)
+                pos = self.layout().indexOf(self.input)
+                self.layout().insertWidget(pos,self.error)
         else:
             self.error.setToolTip(msg)
             if show:
@@ -343,6 +454,21 @@ class InputItem(QtWidgets.QWidget):
             else:
                 self.error.hide()
 
+    def dialog(self):
+        """Return the Dialog to which this InputItem belongs
+
+        Returns
+        -------
+        Dialog
+            The Dialog this item is part of, or None if the
+            InputItem was not constructed as part of a Dialog.
+        """
+        dia = self
+        while dia is not None:
+            if isinstance(dia, Dialog):
+                break
+            dia = dia.parent()
+        return dia
 
     def name(self):
         """Return the name of the InputItem."""
@@ -363,132 +489,135 @@ class InputItem(QtWidgets.QWidget):
         """Change the widget's value."""
         self.input.setText(str(val))
 
-
-class InputInfo(InputItem):
-    """An unchangeable input field with a label in front.
-
-    It is just like an InputString, but the text can not be edited.
-    The value should be a simple string without newlines.
-
-    There are no specific options.
-    """
-    def __init__(self, name, value, *args, **kargs):
-        """Initialize the input item."""
-        self.input = QtWidgets.QLineEdit(str(value))
-        self.input.setReadOnly(True)
-        InputItem.__init__(self, name, *args, **kargs)
-        self._value_ = value
-        if self._value_ is not None:
-            self.layout().insertWidget(1, self.input)
-
-    def value(self):
-        """Return the widget's value."""
-        return self._value_
+    def on_value_change(self, **kargs):
+        """Call the installed func with self as parameter"""
+        if self.func:
+            self.func(self)
 
 
 class InputLabel(InputItem):
     """An unchangeable information field.
 
-    The value is displayed as a string, but may contain more complex texts.
+    Unlike the other InputItem subclasses, this is actually not an input
+    widget and also does not return a value.
+    It is mostly used to present information to the user.
 
-    By default, the text format will be guessed to be either plain text,
-    ReStructuredText ot html. Specify plain=True to display in plain text.
+    Parameters
+    ----------
+    name: str
+        The name of the field.
+    value: str
+        The contents to be displayed. This may be plain text, html or
+        reStructuredText. The latter is detected if it starts with a
+        line containing two dots, followed with an empty line.
+        It is converted to html before being displayed.
     """
-    def __init__(self, name, value, *args, **kargs):
+    def __init__(self, name, value, format='', **kargs):
         """Initialize the input item."""
-        self._plain = kargs.get('plain', False)
-        self.input =  QtWidgets.QLabel()
-        #maxw,maxh = self.maxSize()
-        #self.input.setMaximumSize(0.6*maxw,0.6*maxh)
-        #self.input.setMinimumSize(0.2*maxw,0.2*maxh)
-        setExpanding(self.input)
-        InputItem.__init__(self, name, *args, **kargs)
-        self.setValue(value)
-        self.layout().insertWidget(1, self.input)
- #       self.setSize()
+        if value is None:
+            value = ''
+        self.input = QtWidgets.QLabel()
+        self.input.setText(utils.convertText(value, format))
+        super().__init__(name, **kargs)
 
-    def setValue(self, val):
-        """Change the widget's value."""
-        val = str(val)
-        if self._plain:
-            self.input.setText(val)
-            self.input.setWordWrap(False)
-        else:
-            updateText(self.input, val)
-            self.input.setWordWrap(True)
+    def value(self):
+        return None
 
 
-##     def layoutMinimumWidth(self):
-## #        self.input.activate()
-##         return self.totalMinimumSize().width()
+class InputInfo(InputItem):
+    """An unchangeable input field.
 
+    It is just like an :class:`InputString`, but the text can not be edited.
+    The value should be a simple string without newlines.
 
-##     def setSize(self):
-##         maxw,maxh = maxSize()
-##         maxw -= 40
-
-##         self.input.setWordWrap(False) # makes the label return min size
-##         width = self.layoutMinimumWidth()
-##         #print "min size: %s" % width
-##         self.input.setWordWrap(True)
+    Parameters
+    ----------
+    name: str
+        The name of the field.
+    value: str
+        The string to be displayed and returned as a value.
+    """
+    def __init__(self, name, value, **kargs):
+        """Initialize the input item."""
+        if value is None:
+            value = ''
+        self.input = QtWidgets.QLineEdit(str(value))
+        kargs['readonly'] = True
+        super().__init__(name, **kargs)
 
 
 class InputString(InputItem):
-    """A string input field with a label in front.
+    """An editable string input field.
 
-    If the type of value is not a string, the input string
-    will be eval'ed before returning.
-
-    Options:
-
-    - `max`: the maximum number of characters in the string.
+    Parameters
+    ----------
+    name: str
+        The name of the field.
+    value: str | object
+        The initial value of the InputItem. This is normally a string type.
+        If not, it is converted to a string before displaying, and the
+        displayed string will be eval'ed before returning its value.
+        This allows e.g for editing compound objects like tuples and lists.
+    max: int, optional
+        If specified, the displayed string can not be made longer than this
+        number of characters.
     """
-    def __init__(self, name, value, max=None, *args, **kargs):
+    def __init__(self, name, value, max=None, **kargs):
         """Initialize the input item."""
         self.input = QtWidgets.QLineEdit(str(value))
-        InputItem.__init__(self, name, *args, **kargs)
+        super().__init__(name, **kargs)
         if isinstance(max, int) and max > 0:
             self.input.setMaxLength(max)
         self._is_string_ = isinstance(value, str)
-        self.layout().insertWidget(1, self.input)
 
     def show(self, *args):
-        """Select all text on first display."""
         InputItem.show(self, *args)
+        # Select all text on first display.
         self.input.selectAll()
 
     def value(self):
         """Return the widget's value."""
         s = str(self.input.text())
-        if self._is_string_:
-            return s
-        else:
-            return eval(s)
+        if not self._is_string_:
+            try:
+                s = eval(s)
+            except Exception as e:
+                raise ValidationError(
+                    "Input should be a valid Python expression")
+        return s
 
 
 class InputText(InputItem):
-    """A scrollable text input field with a label in front.
+    """A scrollable text input field.
 
-    By default, the text format will be guessed to be either plain text,
-    ReStructuredText ot html.
+    Shows a multiline text in the input field. Rich text formats (html, rst)
+    can be displayed in nice rendering mode.
 
-    Specify plain=True to display in plain text.
-
-    If the type of value is not a string, the input text will be eval'ed
-    before returning.
+    Parameters
+    ----------
+    name: str
+        The name of the field.
+    value: str
+        The text to be displayed. Rich text formats (html, rst) can be
+        displayed in nice rendering mode (at the expense of not being editable).
+    format: str, optional
+        The format of the text: 'plain', 'html' or 'rst'. The default is to use
+        autodetection. ReStructuredText is detected if text start with '..'.
+        Specify format='plain' to force display in plain text and make rich
+        text formats editable.
+    ret_format: str, optional
+        The format of the return value: 'plain' or 'html'. The default is
+        'plain'. 'rst' can not yet be returned.
     """
-    def __init__(self, name, value, *args, **kargs):
+    def __init__(self, name, value, format='', ret_format='plain', **kargs):
         """Initialize the input item."""
         self._is_string_ = isinstance(value, str)
-        self._plain = kargs.get('plain', False)
+        self._format = format
+        self._retformat = ret_format
         self.input =  QtWidgets.QTextEdit()
-#        maxw,maxh = maxSize()
-#        self.input.setMaximumSize(0.6*maxw,0.6*maxh)
-#        self.input.setMinimumSize(0.2*maxw,0.2*maxh)
         setExpanding(self.input)
-        InputItem.__init__(self, name, *args, **kargs)
+        super().__init__(name, **kargs)
         self.setValue(value)
-        self.layout().insertWidget(1, self.input)
         if 'font' in kargs:
             try:
                 self.setFont(QtGui.QFont(kargs['font']))
@@ -497,75 +626,62 @@ class InputText(InputItem):
         if 'size' in kargs:
             self._size = kargs['size']
 
-
     def sizeHint(self):
         if hasattr(self, '_size'):
             width, height = self._size
             docsize = self.input.document().size().toSize()
-            #print "docsize = %s" % docsize
+            #print(f"docsize = {docsize}")
             font = self.input.font()
             if width < 0:
-                #print "Pixelsize = %s" % font.pixelSize()
-                #print "Pointsize = %s" % font.pointSize()
                 width = max(80 * font.pixelSize(), 50* font.pointSize())
-                #width = docsize.width() + (self.input.width() - self.input.viewport().width())
             if height < 0:
-                height = docsize.height() + (self.input.height() - self.input.viewport().height())
+                height = docsize.height() + (
+                    self.input.height() - self.input.viewport().height())
                 height = max(height, 0.75*width)
             size = QtCore.QSize(width, height)
-            #print "newsize = %s" % size
         else:
             size = QtWidgets.QTextEdit.sizeHint(self.input)
-
         return size
 
-
     def show(self, *args):
-        """Select all text on first display."""
         InputItem.show(self, *args)
+        # Select all text on first display.
         self.input.selectAll()
 
     def value(self):
         """Return the widget's value."""
-        s = str(self.input.toPlainText())
-        if self._is_string_:
-            return s
+        if self._retformat == 'html':
+            s = self.input.toHtml()
+        # TODO: Markdown is not yet available; use pandoc??
+        # elif self._retformat == 'markdown':
+        #     s = self.input.toMarkdown()
         else:
-            return eval(s)
+            s = self.input.toPlainText()
+        return s
 
     def setValue(self, val):
         """Change the widget's value."""
         val = str(val)
-        if self._plain:
-            self.input.setPlainText(val)
-            ## self.input.setLineWrapMode(QtWidgets.QTextEdit.FixedColumnWidth)
-            ## self.input.setLineWrapColumnOrWidth(200)
-        else:
-            updateText(self.input, val)
-            ## self.input.setLineWrapMode(QtWidgets.QTextEdit.FixedPixelWidth)
-            ## self.input.setLineWrapColumnOrWidth(600)
+        self.input.setText(utils.convertText(val,self._format))
         self.input.adjustSize()
 
 
 class InputBool(InputItem):
     """A boolean input item.
 
-    Creates a new checkbox for the input of a boolean value.
+    Creates a checkbox for the input of a boolean value.
 
-    Displays the name next to a checkbox, which will initially be set
-    if value evaluates to True. (Does not use the label)
-    The value is either True or False,depending on the setting
-    of the checkbox.
-
-    Options:
-
-    - `func`: an optional function to be called whenever the value is
-      changed. The function receives the input field as argument. With
-      this argument, the fields attributes like name, value, text, can
-      be retrieved.
+    Parameters
+    ----------
+    name: str
+        The name of the field.
+    value: bool
+        The initial value. If True, the checkbox is checked upon display.
+    func: callable
+        Called with then InputBool as parameter whenever the value is changed.
     """
 
-    def __init__(self, name, value, *args, **kargs):
+    def __init__(self, name, value, **kargs):
         """Initialize the input item."""
         if 'text' in kargs:
             text = kargs['text']
@@ -573,10 +689,8 @@ class InputBool(InputItem):
             text = str(name)
         kargs['text'] = ''  # Force no label
         self.input = QtWidgets.QCheckBox(text)
-        InputItem.__init__(self, name, *args, **kargs)
+        super().__init__(name, **kargs)
         self.setValue(value)
-        self.layout().insertWidget(1, self.input)
-        self.func = kargs.get('func', None)
         if 'func' in kargs:
             self.input.stateChanged.connect(self.on_value_change)
 
@@ -595,45 +709,48 @@ class InputBool(InputItem):
         else:
             self.input.setCheckState(QtCore.Qt.Unchecked)
 
-    def on_value_change(self, val):
-        if self.func:
-            self.func(self)
 
+class InputSelect(InputItem):
+    """An InputItem to select from a list of choices.
 
-class InputList(InputItem):
-    """A list selection InputItem.
+    InputSelect allows the selection of zero, one or more
+    items from a list of choices.
 
-    A list selection is a widget allowing the selection of zero, one or more
-    items from a list.
+    Parameters
+    ----------
+    name: str
+        The name of the field.
+    value: list of str
+        The initially selected choices. Values that are not in the choices
+        list are ignored. Default is an empty list.
+    choices: list of str
+        The list of possible choices.
+    single: bool
+        If True, only a single item can be selected. Default False.
+    maxh: int
+        If -1, the widget has a fixed height that holds all the items in the
+        list. This is the default and works well for small lists.
+        If 0, the widget will try to show all the items, but gets scrollbars if
+        the space is not sufficient. With maxh>0, the widget will show
+        exactly this number of items, and provide scrollbars to show the rest.
+    check: bool, optional
+        Default False. If True, all items have a checkbox and only the checked
+        items are returned. This option forces single==False.
+    fast_sel: bool, optional
+        Default False. If True, two extra buttons are added to the InputItem,
+        to select or deseledt all options at once.
 
-    choices is a list/tuple of possible values.
-    default is the initial/default list of selected items.
-    Values in default that are not in the choices list, are ignored.
-    If default is None or an empty list, nothing is selected initially.
-
-    By default, the user can select multiple items and the return value is
-    a list of all currently selected items.
-    If single is True, only a single item can be selected.
-
-    If maxh==-1, the widget gets a fixed height to precisely take the number of
-    items in the list. If maxh>=0, the widget will get scrollbars when the
-    height is not sufficient to show all items. With maxh>0, the item will
-    get the specified height (in pixels), while maxh==0 will try to give the
-    widget the required height to show all items
-
-    If check is True, all items have a checkbox and only the checked items
-    are returned. This option sets single==False.
+    See Also
+    --------
+    InputCombo: select exactly one value from a list of choices
     """
-
-
-    def __init__(self, name, default=[], choices=[], sort=False, single=False, check=False, fast_sel=False, maxh=-1, *args, **kargs):
+    def __init__(self, name, value=[], choices=[], sort=False, single=False,
+                 check=False, fast_sel=False, maxh=-1, **kargs):
         """Initialize the input item."""
-        try:
-            choices = list(choices)
-        except Exception:
-            raise ValueError("Choices should be a list or tuple, got %s" % type(choices))
-        if len(choices) == 0:
-            raise ValueError("List of choices should not empty.")
+        if not isinstance(choices, (list,tuple)):
+            raise ValueError("Choices should be a list or tuple")
+        # if len(choices) == 0:
+        #     raise ValueError("List of choices should not empty.")
         self._choices_ = [str(s) for s in choices]
         self.input = ListWidget(maxh=maxh)
 
@@ -643,7 +760,7 @@ class InputList(InputItem):
                 kargs['buttons'].extend(but)
             else:
                 kargs['buttons'] = but
-        InputItem.__init__(self, name, *args, **kargs)
+        super().__init__(name, **kargs)
         self.input.addItems(self._choices_)
         if sort:
             self.input.sortItems()
@@ -657,26 +774,26 @@ class InputList(InputItem):
             mode = 'single'
 
         self.input.setSelectionMode(selection_mode[mode])
-        self.setValue(default)
+        self.setValue(value)
 
         self.input.setSize()
         if maxh > -1:
-            #self.input.updateGeometry()
+            # TODO: move this to InputItem
+            pos = self.layout().indexOf(self.input)
+            self.layout().removeWidget(self.input)
             self.scroll = QtWidgets.QScrollArea()
             if maxh > 0:
-                self.scroll.setSizePolicy(QtWidgets.QSizePolicy.Maximum, QtWidgets.QSizePolicy.Expanding)
+                self.scroll.setSizePolicy(QtWidgets.QSizePolicy.Maximum,
+                                          QtWidgets.QSizePolicy.Expanding)
             else:
-                self.scroll.setSizePolicy(QtWidgets.QSizePolicy.Maximum, QtWidgets.QSizePolicy.Maximum)
+                self.scroll.setSizePolicy(QtWidgets.QSizePolicy.Maximum,
+                                          QtWidgets.QSizePolicy.Maximum)
             self.scroll.setBackgroundRole(QtGui.QPalette.Dark)
             self.scroll.setWidgetResizable(False)
             self.scroll.setWidget(self.input)
-            self.layout().insertWidget(1, self.scroll)
-        else:
-            self.input.updateGeometry()
-            self.layout().insertWidget(1, self.input)
+            self.layout().insertWidget(pos, self.scroll)
 
         self.updateGeometry()
-        #self.input.setSizeHint(QtCore.QSize(self.input.width(),10))
 
     def setSelected(self, selected, flag=True):
         """Mark the specified items as selected or not."""
@@ -699,7 +816,8 @@ class InputList(InputItem):
         return [str(i.text()) for i in self.input.selectedItems()]
 
     def getChecked(self):
-        return [str(i.text()) for i in self.input.allItems() if i.checkState()==QtCore.Qt.Checked]
+        return [str(i.text()) for i in self.input.allItems()
+                if i.checkState()==QtCore.Qt.Checked]
 
     def value(self):
         """Return the widget's value."""
@@ -730,27 +848,52 @@ class InputList(InputItem):
 class InputCombo(InputItem):
     """A combobox InputItem.
 
-    A combobox is a widget allowing the selection of an item from a drop
-    down list.
+    A combobox allows the selection of a single item from a drop down list.
 
     choices is a list/tuple of possible values.
-    value is the initial/default choice.
     If value is not in the choices list, it is prepended.
 
     The choices are presented to the user as a combobox, which will
     initially be set to the default value.
 
-    An optional `onselect` function may be specified, which will be called
-    whenever the current selection changes. The function is passed the
-    selected option string
+    Parameters
+    ----------
+    name: str
+        Name of the field.
+    value: bool
+        The initially selected value. In not specified, the first item
+        of choices is used.
+    choices: list
+        A list of strings which are the options to choose from. If value
+        is not in the list, it is prepended.
+    func: callable, optional
+        A callable taking a single argument. If specified, the
+        function will be called with the InputItem as parameter
+        whenever the current selection changes.
+
+    Notes
+    -----
+    For compatibility, 'onselect' is still accepted as alias for 'func',
+    but is deprecated.
+
+    See Also
+    --------
+    InputRadio: alternate single selection widget using radio buttons
+    InputPush: alternate single selection widget using push buttons
+    InputSelect: selection widget allowing zero, one or more selected items
+
     """
 
-    def __init__(self, name, value, choices=[], onselect=None, func=None, *args, **kargs):
+    def __init__(self, name, value, choices=[], func=None, **kargs):
         """Initialize the input item."""
         try:
             choices = list(choices)
         except Exception:
-            raise ValueError("Choices should be a list or tuple, got %s" % type(choices))
+            raise ValueError(
+                "Choices should be a list or tuple, got %s" % type(choices))
+        if 'onselect' in kargs:
+            utils.warn("warn_inputcombo_onselect")
+            func = kargs['onselect']
         if len(choices) == 0:
             raise ValueError("List of choices should not empty.")
         if value is None:
@@ -758,14 +901,12 @@ class InputCombo(InputItem):
         if value not in choices:
             choices[0:0] = [value]
         self.input = QtWidgets.QComboBox()
-        InputItem.__init__(self, name, *args, **kargs)
+        super().__init__(name, func=func, **kargs)
         self._choices_ = []
         self.setChoices(choices)
-        if callable(onselect):
-            # BEWARE: onselect now returns index of selection instead of string
-            self.input.currentIndexChanged['QString'].connect(onselect)
+        if self.func:
+            self.input.currentTextChanged.connect(self.on_value_change)
         self.setValue(value)
-        self.layout().insertWidget(1, self.input)
 
     def value(self):
         """Return the widget's value."""
@@ -798,22 +939,34 @@ class InputRadio(InputItem):
 
     Radio buttons are a set of buttons used to select a value from a list.
 
-    choices is a list/tuple of possible values.
-    value is the initial/default choice.
-    If value is not in the choices list, it is prepended.
-    If value is None, the first item of choices is taken as the default.
+    Parameters
+    ----------
+    name: str
+        Name of the field.
+    value: bool
+        The initially selected value. In not specified, the first item
+        of choices is used.
+    choices: list
+        A list of strings which are the options to choose from. If value
+        is not in the list, it is prepended.
+    direction: 'h' | 'v'
+        The default 'h' displays the radio buttons in a horizontal box.
+        Specifying 'v' puts them in a vertical box.
 
-    The choices are presented to the user as a hbox with radio buttons,
-    of which the default will initially be pressed.
-    If direction == 'v', the options are in a vbox.
+    See Also
+    --------
+    InputCombo: alternate selection widget using a combo box
+    InputPush: alternate selection widget using push buttons
+    InputSelect: selection widget allowing zero, one or more selected items
     """
 
-    def __init__(self, name, value, choices=[], direction='h', *args, **kargs):
+    def __init__(self, name, value, choices=[], direction='h', **kargs):
         """Initialize the input item."""
         try:
             choices = list(choices)
         except Exception:
-            raise ValueError("Choices should be a list or tuple, got %s" % type(choices))
+            raise ValueError(
+                "Choices should be a list or tuple, got %s" % type(choices))
         if len(choices) == 0:
             raise ValueError("List of choices should not empty.")
         if value is None:
@@ -821,24 +974,23 @@ class InputRadio(InputItem):
         elif value not in choices:
             choices[0:0] = [value]
         self.input = QtWidgets.QGroupBox()
-        InputItem.__init__(self, name, *args, **kargs)
+        super().__init__(name, **kargs)
         if direction == 'v':
-            self.hbox = QtWidgets.QVBoxLayout()
-            self.hbox.setContentsMargins(0, 10, 0, 10)
+            self.box = QtWidgets.QVBoxLayout()
+            self.box.setContentsMargins(0, 10, 0, 10)
         else:
-            self.hbox = QtWidgets.QHBoxLayout()
-            self.hbox.setContentsMargins(10, 0, 10, 0)
+            self.box = QtWidgets.QHBoxLayout()
+            self.box.setContentsMargins(10, 0, 10, 0)
         self.rb = []
-        self.hbox.addStretch(1)
+        self.box.addStretch(1)
 
         for v in choices:
             rb = QtWidgets.QRadioButton(v)
-            self.hbox.addWidget(rb)
+            self.box.addWidget(rb)
             self.rb.append(rb)
 
         self.rb[choices.index(value)].setChecked(True)
-        self.input.setLayout(self.hbox)
-        self.layout().insertWidget(1, self.input)
+        self.input.setLayout(self.box)
 
     def value(self):
         """Return the widget's value."""
@@ -856,90 +1008,114 @@ class InputRadio(InputItem):
                 break
 
 
-#
-# TODO: THIS SHOULD BE MERGED WITH ButtonBox
-#
 class InputPush(InputItem):
-    """A pushbuttons InputItem.
+    """A push buttons InputItem.
 
-    Creates pushbuttons for the selection of a value from a list.
+    Use push buttons to select of a value from a list of choices.
+    The choices are presented to the user as a box with mutually
+    exclusive push buttons. The buttons can display a text, an icon
+    or both.
 
-    choices is a list/tuple of possible values.
-    value is the initial/default choice.
-    If value is not in the choices list, it is prepended.
-    If value is None, the first item of choices is taken as the default.
+    Parameters
+    ----------
+    name: str
+        Name of the item.
+    value: str, optional
+        The initially selected value.
+        If not specified, it is set to the first item of ``choices``.
+    choices: list, optional
+        The list of possible values. If ``value`` is specified and not
+        contained in ``choices``, it is prepended to it. If not specified,
+        it is set to a list containing only the specified ``value``.
+    func: callable, optional
+        A function that will be called whenever the currently selected value
+        is changed.
+    icons: list, optional
+        List of icon names to display on the buttons. The list should have
+        the same length as choices. A None may be used for buttons that do
+        not need an icon.
+    iconsonly: bool, optional
+        If True, only the icons are displayed on the buttons. The default
+        False will display both text and icon.
+    direction: 'h' | 'v', optional
+        By default the buttons are grouped in a horizontal box.
+        Specifying 'v' will order the buttons vertically.
+    count: int, optional
+        The maximum number of buttons to display in the main ordering
+        direction.
+    small: bool, optional
+        If True, small buttons are used instead of the normal ones. This may
+        be a good option if you have a lot of choices.
+    func: callable
+        The function to call when the button is clicked. The function
+        receives the input field as argument. From this argument, the field's
+        attributes like name, value(), text, can be retrieved.
+        The function should return the value to be set, or None if it is to be
+        unchanged. If no function is specified, the value can not be changed.
 
-    The choices are presented to the user as a hbox with push buttons,
-    of which the default will initially be selected.
-    If direction == 'v', the options are in a vbox.
+    Raises
+    ------
+    ValueError: If neither value nor choices are specified.
 
-    Extra parameters:
-
-    - `func`: the function to call when the button is clicked. The function
-      receives the input field as argument. From this argument, the fields
-      attributes like name, value, text, can be retrieved.
-      The function should return the value to be set, or None if it is to be
-      unchanged. If no function is specified, the value can not be changed.
+    See Also
+    --------
+    InputCombo: alternate selection widget using a combo box
+    InputRadio: alternate selection widget using radio buttons
+    InputSelect: selection widget allowing zero, one or more selected items
 
     """
-
-    def __init__(self, name, value=None, choices=[], direction='h', count=0, icon=None, iconsonly=False, func=None, *args, **kargs):
+    def __init__(self, name, value=None, choices=[], func=None, icons=None,
+                 iconsonly=False, direction='h', count=0,
+                 small=False, **kargs):
         """Initialize the input item."""
-        try:
-            choices = list(choices)
-        except Exception:
-            raise ValueError("Choices should be a list or tuple, got %s" % type(choices))
-        if len(choices) == 0:
-            raise ValueError("List of choices should not empty.")
-        if value is None:
-            value = choices[0]
-        elif value not in choices:
-            choices[0:0] = [value]
-        self.input = QtWidgets.QGroupBox()
-        self.input.setStyleSheet("QGroupBox { border: 0px;}")
-        InputItem.__init__(self, name, *args, **kargs)
-        self.input.setFlat(True)
-        if direction == 'v' and count <= 0:
-            self.hbox = QtWidgets.QVBoxLayout()
-            self.hbox.setContentsMargins(0, 10, 0, 10)
-        elif direction == 'h' and count <= 0:
-            self.hbox = QtWidgets.QHBoxLayout()
-            self.hbox.setContentsMargins(5, 0, 5, 0)
+        value, choices = Dialog.sanitize_value_choices(value, choices)
+        self.input = QtWidgets.QWidget()
+        # The vertical layouts do not seem to work in a simple QWidget
+        #self.input = QtWidgets.QGroupBox()
+        #self.input.setFlat(True)
+        #self.input.setStyleSheet("QGroupBox { border: 0px;}")
+        super().__init__(name, func=func, **kargs)
+        if direction[0] == 'v' and count <= 0:
+            self.box = QtWidgets.QVBoxLayout()
+            self.box.setContentsMargins(0, 10, 0, 10)
+        elif direction[0] == 'h' and count <= 0:
+            self.box = QtWidgets.QHBoxLayout()
+            self.box.setContentsMargins(2, 0, 2, 0)
         else:
-            self.hbox = QtWidgets.QGridLayout()
-
-        self.hbox.setSpacing(0)
-        self.func = func
+            self.box = QtWidgets.QGridLayout()
+        self.box.setSpacing(0)
 
         self.bg = QtWidgets.QButtonGroup()
+        self.choices = choices
         for i, v in enumerate(choices):
-            if icon and iconsonly:
+            if small:
                 b = QtWidgets.QToolButton()
-                b.setContentsMargins(0, 0, 0, 0)
-                b.setStyleSheet("* { margin: 0px; padding: 0px; }")
-                b.setText(v)
-                b.setIcon(pyformexIcon(icon[i]))
-                b.setUsesTextLabel(False)
             else:
-                b = QtWidgets.QPushButton(v)
-                if icon:
-                    b.setIcon(pyformexIcon(icon[i]))
+                b = QtWidgets.QPushButton()
+                b.setAutoDefault(False)
 
-            if self.func:
-                b.clicked.connect(self.doFunc)
+            if not iconsonly:
+                b.setText(v)
 
             b.setCheckable(True)
+            if icons and icons[i]:
+                b.setIcon(pyformexIcon(icons[i]))
+
             if v == value:
                 b.setChecked(True)
+
+            if self.func:
+                b.clicked.connect(self.on_value_change)
+
             self.bg.addButton(b, i)
+
             if count <= 0:
-                self.hbox.addWidget(b)
+                self.box.addWidget(b)
             else:
                 r, c = divmod(i, count)
-                self.hbox.addWidget(b, r, c)
+                self.box.addWidget(b, r, c)
 
-        self.input.setLayout(self.hbox)
-        self.layout().insertWidget(1, self.input)
+        self.input.setLayout(self.box)
 
     def setText(self, text, index=0):
         """Change the text on button index."""
@@ -947,11 +1123,17 @@ class InputPush(InputItem):
 
     def setIcon(self, icon, index=0):
         """Change the icon on button index."""
-        self.bg.button(index).setIcon(pyformexIcon(icon))
+        if isinstance(icon, str):
+            icon = pyformexIcon(icon)
+        self.bg.button(index).setIcon(icon)
+
+    def checkedId(self):
+        """Return the number of the checked button"""
+        return self.bg.checkedId()
 
     def value(self):
         """Return the widget's value."""
-        return str(self.bg.checkedButton().text())
+        return self.choices[self.bg.checkedId()]
 
     def setValue(self, val):
         """Change the widget's value."""
@@ -959,50 +1141,49 @@ class InputPush(InputItem):
         for b in self.bg.buttons():
             b.setChecked(b.text() == val)
 
-    def doFunc(self):
-        """Set the value by calling the button's func"""
-        self.func(self)
-
 
 class InputInteger(InputItem):
     """An integer input item.
 
-    Options:
+    A text edit widget allowing to enter an integer number.
 
-    - `min`, `max`: range of the scale (integer)
+    Parameters
+    ----------
+    name: str
+        Name of the item.
+    value: int
+        The initially value.
+    min: int, optional
+        If specified, this is the lowest acceptable value.
+    max: int, optional
+        If specifieid, this is the highest acceptable value.
     """
 
-    def __init__(self, name, value, *args, **kargs):
+    def __init__(self, name, value, **kargs):
         """Initialize the input item."""
         self.input = QtWidgets.QLineEdit(str(value))
-        InputItem.__init__(self, name, *args, **kargs)
+        super().__init__(name, **kargs)
         self.validator = QtGui.QIntValidator(self)
         if 'min' in kargs:
             self.validator.setBottom(int(kargs['min']))
         if 'max' in kargs:
             self.validator.setTop(int(kargs['max']))
         self.input.setValidator(self.validator)
-        self.layout().insertWidget(1, self.input)
 
     def show(self):
-        """Select all text on first display."""
         InputItem.show(self)
+        # Select all text on first display
         self.input.selectAll()
 
     def value(self):
         """Return the widget's value."""
-        try:
-            txt = self.input.text()
-            val = int(txt)
-        except ValueError:
-            raise ValidationError(f"Expected an integer value, got '{txt}'")
+        txt = self.input.text()
         valid = self.validator.validate(txt, 0)
         if valid[0] != QtGui.QValidator.State.Acceptable:
             raise ValidationError(
-                f"Value out of range ({self.validator.bottom()} to"
-                f" {self.validator.top()})")
-        return val
-
+                f"Input should be an int in the range "
+                f"({self.validator.bottom()} to {self.validator.top()})")
+        return int(txt)
 
     def setValue(self, val):
         """Change the widget's value."""
@@ -1011,12 +1192,28 @@ class InputInteger(InputItem):
 
 
 class InputFloat(InputItem):
-    """A float input item."""
+    """A float input item.
 
-    def __init__(self, name, value, *args, **kargs):
+    A text edit widget allowing to enter an integer number.
+
+    Parameters
+    ----------
+    name: str
+        Name of the item.
+    value: float
+        The initially value.
+    min: float, optional
+        If specified, this is the lowest acceptable value.
+    max: float, optional
+        If specifieid, this is the highest acceptable value.
+    dec: int, optional
+        If specified, the maximum number of decimal digits.
+    """
+
+    def __init__(self, name, value, **kargs):
         """Initialize the input item."""
         self.input = QtWidgets.QLineEdit(str(value))
-        InputItem.__init__(self, name, *args, **kargs)
+        super().__init__(name, **kargs)
         self.validator = QtGui.QDoubleValidator(self)
         if 'min' in kargs:
             self.validator.setBottom(float(kargs['min']))
@@ -1025,16 +1222,21 @@ class InputFloat(InputItem):
         if 'dec' in kargs:
             self.validator.setDecimals(int(kargs['dec']))
         self.input.setValidator(self.validator)
-        self.layout().insertWidget(1, self.input)
 
     def show(self):
-        """Select all text on first display."""
         InputItem.show(self)
+        # Select all text on first display
         self.input.selectAll()
 
     def value(self):
         """Return the widget's value."""
-        return float(self.input.text())
+        txt = self.input.text()
+        valid = self.validator.validate(txt, 0)
+        if valid[0] != QtGui.QValidator.State.Acceptable:
+            raise ValidationError(
+                f"Input should be a float in the range "
+                f"({self.validator.bottom()} to {self.validator.top()})")
+        return float(txt)
 
     def setValue(self, val):
         """Change the widget's value."""
@@ -1042,63 +1244,37 @@ class InputFloat(InputItem):
         self.input.setText(str(val))
 
 
-class InputTable(InputItem):
-    """An input item for tabular data.
-
-    - `value`: a 2-D array of items, with `nrow` rows and `ncol` columns.
-
-      If `value` is an numpy array, the Table will use the ArrayModel:
-      editing the data will directly change the input data array; all
-      items are of the same type; the size of the table can not be changed.
-
-      Else a TableModel is used. Rows and columns can be added to or removed
-      from the table. Item type can be set per row or per column or for the
-      whole table.
-    - `autowidth`:
-    - additionally, all keyword parameters of the TableModel or ArrayModel
-      may be passed
-    """
-
-    def __init__(self, name, value, chead=None, rhead=None, celltype=None, rowtype=None, coltype=None, edit=True, resize=None, autowidth=True, *args, **kargs):
-        """Initialize the input item."""
-        self.input = Table(value, chead=chead, rhead=rhead, celltype=celltype, rowtype=rowtype, coltype=coltype, edit=edit, resize=resize, autowidth=autowidth)
-        InputItem.__init__(self, name, *args, **kargs)
-        self.layout().addWidget(self.input)
-
-
-    def value(self):
-        """Return the widget's value."""
-        return self.input.value()
-
-    # TODO: need to implement
-    ## def setValue(self,val):
-    ##     """Change the widget's value."""
-    ##     self.input.setText(str(val))
-
-
-
 class InputSlider(InputInteger):
-    """An integer input item using a slider.
+    """An integer input item with a slider.
 
-    Options:
+    An InputInteger with an added slider to change the value.
 
-    - `min`, `max`: range of the scale (integer)
-    - `ticks`: step for the tick marks (default range length / 10)
-    - `func`: an optional function to be called whenever the value is
-      changed. The function receives the input field as argument. With
-      this argument, the fields attributes like name, value, text, can
-      be retrieved.
-    - `tracking`: bool. If True (default), `func` is called repeatedly
-      while the slider is being dragged. If False, `func` is only called
-      when the user releases the slider.
+    Parameters
+    ----------
+    name: str
+        Name of the item.
+    value: int
+        The inital value.
+    min: int, optional
+        The lowest acceptable value. Default 0.
+    max: int, optional
+        The highest acceptable value. Default 100.
+    ticks: int, optional
+        The step length between ticks on the slider. Default is
+        (max-min)//10.
+    func: callable, optional
+        Function called whenever the value is changed.
+    tracking: bool, optional
+        If True (default), func is called repeatedly while the slider is
+        being dragged. If False, func is only called when the user releases
+        the slider.
     """
 
-    def __init__(self, name, value, *args, **kargs):
+    def __init__(self, name, value, **kargs):
         """Initialize the input item."""
-        InputInteger.__init__(self, name, value, *args, **kargs)
+        super().__init__(name, value, **kargs)
         self.slider = QtWidgets.QSlider(QtCore.Qt.Horizontal)
         self.slider.setTickPosition(QtWidgets.QSlider.TicksBelow)
-        self.func = kargs.get('func', None)
 
         vmin = kargs.get('min', 0)
         vmax = kargs.get('max', 100)
@@ -1122,29 +1298,40 @@ class InputSlider(InputInteger):
 
 
 class InputFSlider(InputFloat):
-    """A float input item using a slider.
+    """A float input item with a slider.
 
-    Options:
+    An InputFloat with an added slider to change the value.
 
-    - `min`, `max`: range of the scale (integer)
-    - `scale`: scale factor to compute the float value
-    - `ticks`: step for the tick marks (default range length / 10)
-    - `func`: an optional function to be called whenever the value is
-      changed. The function receives the input field as argument. With
-      this argument, the fields attributes like name, value, text, can
-      be retrieved.
-    - `tracking`: bool. If True (default), `func` is called repeatedly
-      while the slider is being dragged. If False, `func` is only called
-      when the user releases the slider.
+    Parameters
+    ----------
+    name: str
+        Name of the item.
+    value: int
+        The inital value.
+    min: int, optional
+        The lowest acceptable value for the slider. Default 0.
+    max: int, optional
+        The highest acceptable value for the slider. Default 100.
+    scale: float, optional
+        The scale factor to compute the float value from the
+        integer slider value. Default is 1.0.
+    ticks: int, optional
+        The step length between ticks on the slider. Default is
+        (max-min)//10.
+    func: callable, optional
+        Function called whenever the value is changed.
+    tracking: bool, optional
+        If True (default), func is called repeatedly while the slider is
+        being dragged. If False, func is only called when the user releases
+        the slider.
     """
 
-    def __init__(self, name, value, *args, **kargs):
+    def __init__(self, name, value, **kargs):
         """Initialize the input item."""
-        InputFloat.__init__(self, name, value, *args, **kargs)
+        super().__init__(name, value, **kargs)
         self.slider = QtWidgets.QSlider(QtCore.Qt.Horizontal)
         self.slider.setTickPosition(QtWidgets.QSlider.TicksBelow)
         self.scale = kargs.get('scale', 1.0)
-        self.func = kargs.get('func', None)
 
         vmin = kargs.get('min', 0)
         vmax = kargs.get('max', 100)
@@ -1170,17 +1357,79 @@ class InputFSlider(InputFloat):
             self.func(self)
 
 
-class InputPoint(InputItem):
-    """A 2D/3D point/vector input item.
+class InputTable(InputItem):
+    """An input item for tabular data.
 
-    The default gives fields x, y and z. With ndim=2, only x and y.
+    Parameters
+    ----------
+    name: str
+        Name of the item.
+    value: :term:`array_like`
+        A 2-D array of items, with `nrow` rows and `ncol` columns.
+
+        If it is an NumPy array, InputTable will use the ArrayModel:
+        editing the data will directly change the input data array; all
+        items are of the same type; the size of the table can not be changed.
+
+        Else a TableModel is used. Rows and columns can be added to or removed
+        from the table. Item type can be set per row or per column or for the
+        whole table.
+    chead: list, optional
+        List of column headers
+    rhead: list, optional
+        List of row headers
+    celltype:
+    rowtype:
+    coltype:
+    edit: bool
+    resize:
+    autowidth:
+    **kargs:
+        Aditionally, all keyword parameters of the TableModel or ArrayModel
+        may be passed
     """
 
-    def __init__(self, name, value, ndim=3, *args, **kargs):
+    def __init__(self, name, value, chead=None, rhead=None, celltype=None,
+                 rowtype=None, coltype=None, edit=True, resize=None,
+                 autowidth=True, **kargs):
         """Initialize the input item."""
-        self.input = CoordsBox(ndim=ndim)
-        InputItem.__init__(self, name, *args, **kargs)
-        self.layout().insertWidget(1, self.input)
+        self.input = Table(value, chead=chead, rhead=rhead, celltype=celltype,
+                           rowtype=rowtype, coltype=coltype, edit=edit,
+                           resize=resize, autowidth=autowidth)
+        super().__init__(name, **kargs)
+        self.layout().addWidget(self.input)
+
+
+    def value(self):
+        """Return the widget's value."""
+        return self.input.value()
+
+    # TODO: need to implement
+    ## def setValue(self,val):
+    ##     """Change the widget's value."""
+    ##     self.input.setText(str(val))
+
+
+class InputPoint(InputItem):
+    """A 2D or 3D point or vector input item.
+
+    An input field holding a :class:`CoordsBox` widget.
+    The default gives fields x, y and z. With ndim=2, only x and y.
+
+    Parameters
+    ----------
+    name: str
+        Name of the item.
+    value: list of float
+        A list of two or three floats that are the initial values of the
+        vector components. The dimension of the vector is determined from
+        the length.
+    """
+
+    def __init__(self, name, value, **kargs):
+        """Initialize the input item."""
+        self.input = CoordsBox(ndim=len(value))
+        super().__init__(name, **kargs)
         self.setValue(value)
 
     def value(self):
@@ -1193,9 +1442,19 @@ class InputPoint(InputItem):
 
 
 class InputIVector(InputItem):
-    """A vector of int values."""
+    """A vector of int values.
 
-    def __init__(self, name, value, *args, **kargs):
+    Parameters
+    ----------
+    name: str
+        Name of the item.
+    value: list of int
+        The initial values of the integers in the list. The values can
+        be changed, but no values can be added or deleted.
+
+    """
+
+    def __init__(self, name, value, **kargs):
         """Initialize the input item."""
         self.ndim = len(value)
         if 'fields' in kargs:
@@ -1203,19 +1462,16 @@ class InputIVector(InputItem):
         else:
             fields = [str(i) for i in range(self.ndim)]
 
-        self.input = QtWidgets.QWidget(*args)
-        InputItem.__init__(self, name, *args, **kargs)
-        #self.layout().insertWidget(1,self.input)
+        self.input = QtWidgets.QWidget()
+        super().__init__(name, **kargs)
 
-        #layout = QtWidgets.QHBoxLayout(self)
-        #self.input.setLayout(layout)
+        # TODO: allow self.input to be a list
         layout = self.layout()
         self.fields = []
         for fld, val in zip(fields, value):
             f = InputInteger(fld, val)
             self.fields.append(f)
             layout.addWidget(f)
-
 
     def value(self):
         """Return the widget's value."""
@@ -1234,75 +1490,70 @@ class InputButton(InputItem):
     Clicking on the button executes a function responsible for changing
     the value.
 
-    Extra parameters:
+    Warning
+    -------
+    The use of this item is deprecated. Use InputPush instead.
 
-    - `func`: the function to call when the button is clicked. The function
-      receives the input field as argument. From this argument, the fields
-      attributes like name, value, text, can be retrieved.
-      The function should return the value to be set, or None if it is to be
-      unchanged. If no function is specified, the value can not be changed.
+    Parameters
+    ----------
+    name: str
+        Name of the item.
+    value: str
+        Text to display on the button
+    func: callable
+        A function to be called when the button is clicked. The function
+        receives the InputItem as argument. From this argument, the fields
+        attributes like name, value, text, can be retrieved.
 
     """
 
-    def __init__(self, name, value, *args, **kargs):
+    @utils.deprecated_by('InputButton', 'InputPush')
+    def __init__(self, name, value, **kargs):
         """Initialize the input item."""
         value = str(value)
         self.input = QtWidgets.QPushButton(value)
-        self.func = kargs.get('func', None)
-        InputItem.__init__(self, name, *args, **kargs)
+        super().__init__(name, **kargs)
         self.setValue(value)
         if self.func:
-            self.input.clicked.connect(self.doFunc)
-        self.layout().insertWidget(1, self.input)
+            self.input.clicked.connect(self.on_value_change)
 
 
-    def doFunc(self):
-        """Set the value by calling the button's func"""
-        val = self.func(self)
-        if val is not None:
-            self.setValue(val)
-
-
+# TODO: This could be subclassed from InputPush
 class InputColor(InputItem):
     """A color input item.
-    Creates a new color input field with a label in front.
 
-    The color input field is a button displaying the current color.
-    Clicking on the button opens a color dialog, and the returned
+    An InpuItem specialized in selecting a color.
+    The input field is a button displaying the current color.
+    Clicking on the button opens a color dialog, and the returned color
     value is set in the button.
 
-    Options:
-
-    - `func`: an optional function to be called whenever the value is
-      changed. The function receives the input field as argument. With
-      this argument, the fields attributes like name, value, text, can
-      be retrieved.
+    Parameters
+    ----------
+    name: str
+        Name of the item.
+    value: :term:`color_like`
+        The initial color.
     """
-    def __init__(self, name, value, *args, **kargs):
+    def __init__(self, name, value, **kargs):
         """Initialize the input item."""
         if value is None:
             value = 'black'
         color = colors.colorName(value)
         self.input = QtWidgets.QPushButton(color)
-        InputItem.__init__(self, name, *args, **kargs)
+        super().__init__(name, **kargs)
         self.setValue(color)
         self.input.clicked.connect(self.setColor)
-        self.layout().insertWidget(1, self.input)
-        self.func = kargs.get('func', None)
-
 
     def setColor(self):
         dia = QtWidgets.QColorDialog(QtGui.QColor(self.input.text()), self)
         dia.currentColorChanged.connect(self.set_value)
         dia.open()
 
-
     def set_value(self, val):
         color = colors.colorName(val)
         self.setValue(color)
         if self.func:
             self.func(self)
-
 
     def setValue(self, value):
         """Change the widget's value."""
@@ -1321,17 +1572,28 @@ class InputColor(InputItem):
 
 
 class InputFont(InputItem):
-    """An input item to select a font."""
-    def __init__(self, name, value, *args, **kargs):
+    """An input item to select a font.
+
+    An InpuItem specialized in selecting a font.
+    The input field is a button displaying the current text font.
+    Clicking on the button opens a font dialog, and the returned font name
+    is displayed in the button.
+
+    Parameters
+    ----------
+    name: str
+        Name of the item.
+    value: str
+        The initial font name.
+    """
+    def __init__(self, name, value, **kargs):
         """Initialize the input item."""
         if value is None:
             value = pf.app.font().toString()
         self.input = QtWidgets.QPushButton(value)
-        InputItem.__init__(self, name, *args, **kargs)
+        super().__init__(name, **kargs)
         self.setValue(value)
         self.input.clicked.connect(self.setFont)
-        self.layout().insertWidget(1, self.input)
-
 
     def setFont(self):
         font = selectFont()
@@ -1340,31 +1602,45 @@ class InputFont(InputItem):
             #pf.GUI.setFont(font)
 
 
-class InputFilename(InputButton):
+class InputFilename(InputPush):
     """A filename input item.
 
-    This is a button input field displaying a file name.
-    Clicking on the button pops up a file dialog.
+    An InpuItem specialized in selecting a file.
+    The input field is a button displaying the file name.
+    Clicking on the button opens a file selection dialog, and the
+    returned file name is displayed in the button.
 
-    Extra parameters:
+    Parameters
+    ----------
+    name: str
+        Name of the item.
+    value: str
+        The initial file name.
+    filter: str
+        The filter for the acceptaed filenames. See also :func:`askFilename`.
+        Default is '*'.
+    exist: boolean
+        If True, the file should exist. If False (default) new files can
+        be created.
+    preview: ImageView, optional
+        A widget having a `showImage` method. This can be used with image
+        files to show a preview of the selected file. In most cases the
+        preview widget is inserted in a dialog directly below the
+        InputFilename field.
 
-    - `filter`: the filter for the filenames to accept(.
-      See askFilename.
-    - `exist`: boolean. Specifies whether the file should exist,
-      or a new one can be created (default).
-    - `preview`: an :class:`ImageView` widget, or another widget having
-      a `showImage` method. This can be used with image files to show a
-      preview of the selected file. In most cases the preview widget is
-      inserted in a dialog directly below the `InputFilename` field.
+    See Also
+    --------
+    InputFile: a file selection dialog integrated in the InputItem
 
     """
-    def __init__(self, name, value, filter='*', exist=False, preview=None, **kargs):
+    def __init__(self, name, value, filter='*', exist=False, preview=None,
+                 **kargs):
         """Initialize the input item."""
         kargs['func'] = InputFilename.changeFilename
         self._filter = filter
         self._exist = exist
         self._preview = preview
-        InputButton.__init__(self, name, value, **kargs)
+        super().__init__(name, value, **kargs)
 
 
     def changeFilename(self):
@@ -1380,19 +1656,29 @@ class InputFilename(InputButton):
 class InputFile(InputItem):
     """An input item to select a file.
 
-    The following arguments are passed to the FileDialog widget:
-    value,pattern,exist,multi,dir,compr.
+    A filename input field with Integrated file selection dialog.
+
+    Parameters
+    ----------
+    name: str
+        Name of the item.
+    value: str
+        The initial file name.
+    value, pattern, exist, multi, dir, compr:
+        Arguments are passed to the FileDialog widget.
+
+    See Also
+    --------
+    InputFilename: a filename input field with popup file selection dialog
     """
-    def __init__(self, name, value, pattern='*', exist=False, multi=False, dir=False, compr=False, *args, **kargs):
+    def __init__(self, name, value, pattern='*', exist=False, multi=False,
+                 dir=False, compr=False, **kargs):
         """Initialize the input item."""
         self.input = FileDialog(value, pattern, exist, multi, dir, compr)
         # remove the dialog buttons, since the widget is embedded
         for b in self.input.findChildren(QtWidgets.QPushButton):
             b.close()
-
-        InputItem.__init__(self, name, *args, **kargs)
-        self.layout().insertWidget(1, self.input)
-
+        super().__init__(name, **kargs)
 
     def value(self):
         """Return the widget's value."""
@@ -1406,23 +1692,24 @@ class InputFile(InputItem):
 class InputWidget(InputItem):
     """An input item containing another widget.
 
-    The widget should have:
+    Parameters
+    ----------
+    name: str
+        Name of the item.
+    value: widget
+        Another widget, often an InputItem. The widget should have at
+        least the following methods:
 
-    - a results attribute that is set to a dict with the resulting input
-      values when the widget's acceptData() is called.
-    - an acceptData() method, that sets the widgets results dict.
-    - a setValue(dict) method that sets the widgets values to those
-      specified in the dict.
-
-    The return value of this item is an OrderedDict.
+        - value(): returns the value of the accepted data in the widget.
+        - setValue(dict): updates the value(s) in the widget with those
+          in the passed dict.
     """
 
-    def __init__(self, name, value, *args, **kargs):
+    def __init__(self, name, value, **kargs):
         """Initialize the input item."""
         kargs['text'] = ''  # Force no label
         self.input = value
-        InputItem.__init__(self, name, *args, **kargs)
-        self.layout().insertWidget(1, self.input)
+        super().__init__(name, **kargs)
 
     def text(self):
         """Return the displayed text."""
@@ -1439,20 +1726,37 @@ class InputWidget(InputItem):
 
 
 class InputGroup(QtWidgets.QGroupBox):
-    """A boxed group of InputItems."""
+    """A boxed group of InputItems.
 
-    def __init__(self, name, *args, **kargs):
+    An InputGroup groups multiple InputItems in a box with label.
+    It contains it's own InputForm in which the items can be layed out
+    instead of in the Dialog's main form.
+    The InputGroup is normally created by using the :func:`_G` function
+    in the Dialog items argument.
+
+    Parameters
+    ----------
+    name: str
+        Name of the group.
+    check: bool, optional
+        If True, the group label has a check widget to enable/disable all
+        items in the group at once.
+    enabled: bool, optional
+        If True (default), the group is enabled initially.
+    """
+
+    def __init__(self, name, **kargs):
         """Initialize the input item."""
-        QtWidgets.QGroupBox.__init__(self, *args)
+        super().__init__()
         self.key = name
         self.input = self
         self.tab = None
         self.form = InputForm()
         self.setLayout(self.form)
         self.setTitle(kargs.get('text', name))
-        if 'checked' in kargs:
+        if 'check' in kargs:
             self.setCheckable(True)
-            self.setChecked(kargs['checked'])
+            self.setChecked(kargs['check'])
         if 'enabled' in kargs:
             self.setEnabled(kargs['enabled'])
 
@@ -1473,16 +1777,29 @@ class InputGroup(QtWidgets.QGroupBox):
 
 
 class InputHBox(QtWidgets.QWidget):
-    """A column in a hbox input form."""
+    """A column of items in a hbox input form.
 
-    def __init__(self, name, hbox, *args, **kargs):
+    Usually, all InputItems in a Dialog are put vertically in the form.
+    Using the :func:`_H` function in the Dialog input, a horizontal box
+    is created in the form, which each can be filled with multiple columns
+    of InputItems.
+
+    Parameters
+    ----------
+    name: str
+        Name of the hbox.
+    """
+
+    def __init__(self, name, hbox, **kargs):
         """Initialize the input item."""
-        QtWidgets.QWidget.__init__(self, *args)
+        super().__init__()
         self.key = name
         self.form = InputForm()
         self.setLayout(self.form)
         if 'maxwidth' in kargs:
             self.setMaximumWidth(kargs['maxwidth'])
+        if kargs.get('spacer',False):
+            hbox.addItem(hspacer())
         hbox.addWidget(self)
 
     def name(self):
@@ -1490,11 +1807,24 @@ class InputHBox(QtWidgets.QWidget):
 
 
 class InputTab(QtWidgets.QWidget):
-    """A tab page in an input form."""
+    """A tab page in an input form.
 
-    def __init__(self, name, tab, *args, **kargs):
+    An InputTab groups multiple InputItems in a tab page with a label.
+    It contains it's own InputForm in which items can be layed out
+    instead of in the Dialog's main form. The label has a check box
+    to enable/disable the whole set of items as a group.
+    The InputTab is normally created by using the :func:`_T` function
+    in the Dialog items argument.
+
+    Parameters
+    ----------
+    name: str
+        Name of the tab.
+    """
+
+    def __init__(self, name, tab, **kargs):
         """Initialize the input item."""
-        QtWidgets.QWidget.__init__(self, *args)
+        super().__init__()
         self.key = name
         self.form = InputForm()
         self.setLayout(self.form)
@@ -1507,22 +1837,26 @@ class InputTab(QtWidgets.QWidget):
 def defaultItemType(item):
     """Guess the InputItem type from the value"""
     if 'choices' in item:
-        itemtype = 'select'
+        itemtype = 'combo'
     else:
-        itemtype = type(item['value'])
+        itemtype = type(item['value']).__name__
     if itemtype is None:
         itemtype = str
     return itemtype
 
 
-def simpleInputItem(name, value=None, itemtype=None, **kargs):
+def simpleInputItem(name=None, value=None, itemtype=None, **kargs):
     """A convenience function to create an InputItem dictionary"""
+    if name is None:
+        name = next(InputItem.autoname)
     kargs['name'] = name
     if value is not None:
         kargs['value'] = value
     if itemtype is not None:
         kargs['itemtype'] = itemtype
     return kargs
+
+_I = simpleInputItem
 
 def groupInputItem(name, items=[], **kargs):
     """A convenience function to create an InputItem dictionary"""
@@ -1546,30 +1880,32 @@ def tabInputItem(name, items=[], **kargs):
     return kargs
 
 
-def convertInputItem(item):
-    """Convert InputItem item to a dict or a widget.
+# def convertInputItem(item):
+#     """Convert InputItem item to a dict or a widget.
 
-    This function tries to convert some old style or sloppy InputItem item
-    to a proper InputItem item dict.
+#     This function tries to convert some old style or sloppy InputItem item
+#     to a proper InputItem arguments dict.
 
-    The conversion does the following:
+#     The conversion does the following:
 
-    - if `item` is a dict, it is considered a proper item and returned as is.
-    - if `item` is a QWidget, it is also returned as is.
-    - if `item` is a tuple or a list, conversion with simpleInputItem
-      is tried, using the item items as arguments.
-    - if neither succeeds, an error is raised.
-    """
-    if isinstance(item, dict):
-        return item
-    elif isinstance(item, QtWidgets.QWidget):
-        return item
-    elif type(item) in [list, tuple]:
-        try:
-            return simpleInputItem(*item)
-        except Exception:
-            pass
-    raise ValueError("Invalid InputItem item: %s" % str(item))
+#     - if `item` is a dict, it is considered a proper item and returned as is.
+#     - if `item` is a QWidget, it is also returned as is.
+#     - if `item` is a tuple or a list, conversion with simpleInputItem
+#       is tried, using the item items as arguments.
+#     - if neither succeeds, an error is raised.
+#     """
+#     if isinstance(item, dict):
+#         return item
+#     elif isinstance(item, QtWidgets.QWidget):
+#         return item
+#     elif type(item) in [list, tuple]:
+#         #utils.warn("warn_input_item")
+#         #raise ValueError("warn_input_item")
+#         try:
+#             return simpleInputItem(*item)
+#         except Exception:
+#             pass
+#     raise ValueError("Invalid InputItem item: %s" % str(item))
 
 
 # define a function to have the same enabling name as for InputItem
@@ -1586,105 +1922,158 @@ InputItem.enableItem = enableItem
 QtWidgets.QGroupBox.enableItem = enableItem
 QtWidgets.QTabWidget.enableItem = enableItem
 
-## def nameGroupBox(self):
-##     return self.title()
-## QtWidgets.QGroupBox.name = nameGroupBox
-## QtWidgets.QTabWidget.disable = disableGroup
-
-
-default_dialog_flags = QtCore.Qt.WindowMaximizeButtonHint | QtCore.Qt.CustomizeWindowHint
-
 
 class InputForm(QtWidgets.QVBoxLayout):
     """An input form.
 
-    The input form is a layout box in which the items are layed out
-    vertically. The layout can also contain any number of tab widgets
-    in which items can be layed out using tab pages.
+    The input form is a layout box in which the InputItems are normally
+    layed out vertically. The form can contain hboxes, which create multiple
+    columns of vertically layed out items. Furthermore, the form can consist
+    of multiple tabs which each can be filled with (columns of ) input items.
     """
 
     def __init__(self):
         """Initialize the InputForm."""
-        QtWidgets.QVBoxLayout.__init__(self)
+        super().__init__()
         self.tabs = []      # list of tab widgets in this form
         self.hboxes = []    # list of hbox widgets in this form
         self.last = None    # last added itemtype
 
 
-class InputDialog(QtWidgets.QDialog):
-    """A dialog widget to interactively set the value of one or more items.
+class Dialog(QtWidgets.QDialog):
+    """A popup window to edit, accept or reject input values.
 
-    Overview
-
-    The pyFormex user has full access to the Qt framework on which the
-    GUI was built. Therefore he can built input dialogs as complex and
-    powerful as he can imagine. However, directly dealing with the
-    Qt libraries requires some skills and, for simple input widgets,
-    more effort than needed.
-
-    The InputDialog class presents a unified system for quick and easy
+    The Dialog class presents a unified system for quick and easy
     creation of common dialog types. The provided dialog can become
     quite sophisticated with tabbed pages, groupboxes and custom widgets.
     Both modal and modeless (non-modal) dialogs can be created.
 
-    Items
+    Parameters
+    ----------
+    items: list
+        A list of items to be put in the dialog form.
+        Each item is either an input item, meaning it can return a value
+        to the program, or a plain :class:`QtWidgets.QWidget`, which can
+        be used in an auxiliary role, but does not return a value.
+        Input items are specified as a dict, containing all the required
+        keyword arguments to construct one of the :class:`InputItem`
+        subclasses. Because these dicts can become quite verbal,
+        the :mod:`gui.draw` module contains some shortcut functions that
+        help in reducting the required input.
+        Each InputItem at least has an attribute 'name' and a method 'value()'.
+        The dialog returns its results as a dict where the value() of each
+        input item is stored with its name as key. The name can also be used
+        as an index in the Dialog to get the corresponding InputItem.
+    actions: list of tuples, optional
+        A list of pushbutton definitions, acceptable as actions argument in
+        the :class:`ButtonBox` class. The generated buttons are added to
+        dialog window above or below the normal input form. They are generally
+        used to perform some overall action on the input dialog, like accepting
+        the values or rejecting them, and close the dialog window, but they can
+        be used for anything. Overall actions could also be triggered
+        from buttons in the normal dialog form, but it is convenient for the
+        user to make them stand off from the normal input form.
+        If no actions are specified, a default will be created containing two
+        buttons: Cancel and OK, to either reject or accept the input values.
+        This is most valuable in modal dialogs, where some button is needed
+        to end the modal dialog.
+    default: str, optional
+        The text of the default action. This should be one of the actions
+        defined in the actions parameter. If not specified, it is set to the
+        first of the actions. If no actions were defined either, it is set
+        to 'OK'.
+    enablers: list of tuples, optional
+        Each item is a tuple of the form (key,value,key1,...) defining a field
+        whose value will enable other fields. If the input itemm named key
+        has the specified value, the the fields key1,... are enabled.
+        Currently, key should be a field of type boolean, [radio],
+        combo or group. Also, any input field should only have one enabler,
+        or incorrect operation may result.
+        Note: this feature is currently scheduled for revision.
+    caption: str, optional
+        The title to be shown in the window decoration. Default is
+        'pyFormex-dialog'.
+    parent: QWidget, optional
+        The parent widget. Setting this will destroy the dialog when the parent
+        is destroyed. The default is the pyFormex main window.
+    modal: bool, optional
+        If True, the dialog is a modal one, meaning all other windows of the
+        application are blocked until the user finishes the dialog by
+        either accepting or rejecting the data, which will close the window.
+        If False, the dialog is modeless and the user can continue working
+        with other windows while the dialog stays open. The default is to not
+        set any option and expect it to be specified when the dialog is
+        shown (see :meth:`show`).
+    store: dict, optional
+        A dict where the initial values of all items are stored. If
+        specified, the items argument does not need to specify the initial
+        value of each item: it will be taken from the store, with the
+        name of the item as key.
+    prefix: str, optional
+        If specified, the names of the input items will be prefixed with
+        this string in the returned dialog results.
+    autoprefix: bool, optional
+        If True, the names of items inside tabs and group boxes will
+        get prefixed with the tab and group names, separated with a '/'.
+        The default (False) will just use the specified item name.
+    flat: bool, optional
+        If True, the results are returned in a single (flat) dictionary,
+        with keys being the specified or autoprefixed ones.
+        If False, the results will be structured: the value of a tab
+        or a group is a dictionary with the results of its fields.
+        The default value is equal to the value of autoprefix.
+    scroll: bool, optional
+        If True, the input form will be put inside a scroll area, making
+        the form scrollable in case it has so many fields that theyt are
+        not all visible at once on the screen.
+        The default is to no use a scroll area. Some parts of the input form
+        may than fall off the screen and the user has to shift the window to
+        make them accessible. It is better to limit the form size by putting
+        items in multiple columns using hboxes, or in separate pages using
+        tabs.
+    buttonsattop: bool, optional
+        If True, the action buttons are put above the input form. If False,
+        they are at the bottom. The default is configured in the user settings.
+    size: tuple (int, int)
+        Initial size of the window (width, height) in pixels. The default
+        is automatically defined by the size policies.
 
-    Each basic input item is a dictionary, where the fields have the
-    following meaning:
+    Attributes
+    ----------
+    returncode: int
+        A code depending on how the Dialog was closed. It's value is one of
 
-    - name:  the name of the field,
-    - value: the initial or default value of the field,
-    - itemtype: the type of values the field can accept,
-    - options: a dict with options for the field.
-    - text: if specified, the text value will be displayed instead of
-      the name. The name value will remain the key in the return dict.
-      Use this field to display a more descriptive text for the user,
-      while using a short name for handling the value in your script.
-    - buttons:
-    - tooltip:
-    - min:
-    - max:
-    - scale:
-    - func:
+        - widgets.ACCEPTED: if the Dialog was accepted.
+        - widgets.REJECTED: if the Dialog was rejected.
+        - widgets.TIMEOUT: if the Dialog timed out.
 
-    For convenience, simple items can also be specified as a tuple.
-    A tuple (key,value) will be transformed to a dict
-    {'key':key, 'value':value}.
+    results: dict
+        Contains the resulting values of all input fields.
+        With a returncode REJECTED, it is an empty dict.
+        With ACCEPTED, all values will be validated.
+        With TIMEOUT, it contains None values for those fields
+        that were invalid at the time of the timeout. Since the default
+        operation modus is to not use a timeout, the user can just test
+        the results dict, and if it contains anything, it are valid results.
 
-    Other arguments
+    Examples
+    --------
 
-    - caption: the window title to be shown in the window decoration
-    - actions: a list of action buttons to be added at the bottom of the
-      input form. By default, a Cancel and Ok button will be added, to either
-      reject or accept the input values.
-    - default: the default action
-    - parent: the parent widget (by default, this is the pyFormex main window)
-    - autoprefix: if True, the names of items inside tabs and group boxes will
-      get prefixed with the tab and group names, separated with a '/'.
-    - flat: if True, the results are returned in a single (flat) dictionary,
-      with keys being the specified or autoprefixed ones. If False, the results
-      will be structured: the value of a tab or a group is a dictionary with
-      the results of its fields. The default value is equal to the value of
-      autoprefix.
-    - flags:
-    - modal:
-
-    - `enablers`: a list of tuples (key,value,key1,...) where the first two
-      items indicate the key and value of the enabler, and the next items
-      are keys of fields that are enabled when the field key has the specified
-      value. Currentley, key should be a field of type boolean, [radio],
-      combo or group. Also, any input field should only have one enabler!
+    See the :doc:`../input-dialogs`.
 
     """
-    def __init__(self, items, caption=None, parent=None, flags=None,
-                 actions=None, default=None, store=None, prefix='',
-                 autoprefix=False, flat=None, modal=None, enablers=[],
+
+
+    def __init__(self, items, *, actions=None, default=None, enablers=[],
+                 caption=None, parent=None, modal=None, #flags=None,
+                 store=None, prefix='', autoprefix=False, flat=None,
                  scroll=False, buttonsattop=pf.cfg['gui/buttonsattop'],
-                 size=None, align_right=False):
-        """Create a dialog asking the user for the value of items."""
+                 size=None, #align_right=False,
+    ):
+        """Create a dialog window to let the user input some values."""
         if parent is None:
             parent = pf.GUI
-        QtWidgets.QDialog.__init__(self, parent)
+        super().__init__(parent)
 
         self.signals = signals.Signals()
 
@@ -1726,8 +2115,8 @@ class InputDialog(QtWidgets.QDialog):
         self.fields = []
         self.groups = {}
         self.valid = None
-        self.results = OrderedDict()
-        # self.closure = None
+        self.results = {}
+        self.returncode = None
         self._pos = None
         self.store = store
         self.autoname = utils.autoName('input')
@@ -1738,21 +2127,27 @@ class InputDialog(QtWidgets.QDialog):
         else:
             self.flat = flat
         self.tab = None  # tabwidget for all the tabs in this form
-
-        # add the action buttons
-        but = ButtonBox(actions=actions, default=default, parent=self, stretch=[0, 1])
-        if buttonsattop:
-            self.form.addWidget(but)
+        self.actions = None # The actions box for this form
 
         # add the items to the input form
-        # converting first allows for sloppy input
-        items = [convertInputItem(i) for i in items]
-        self.add_items(items, self.form, self.prefix)
+        if pf.cfg['gui/allow_old_dialog_items']:
+            # converting old tuple items
+            items = [ _I(*i) if isinstance(i, tuple) else i for i in items]
+        self.add_items(self.form, self.prefix, items)
 
-        if not buttonsattop:
-            self.form.addWidget(but)
-
-        #self.accepted.connect(self.acceptData)
+        # add the action buttons
+        if actions is None:
+            actions = [('Cancel',), ('OK',)]
+            if default is None:
+                default = 'OK'
+        if actions:
+            self.actions = ButtonBox(
+                actions=actions, value=default, parent=self, spacer='l')
+            if buttonsattop:
+                self.form.insertWidget(0, self.actions)
+            else:
+                self.form.addWidget(self.actions)
+            #self.actions.setFocus()
 
         # add the enablers
         init_signals = []
@@ -1781,8 +2176,9 @@ class InputDialog(QtWidgets.QDialog):
                         elif isinstance(src, InputGroup):
                             signal = src.input.clicked[bool]
                         else:
-                            raise ValueError("Can not enable from a %s input field" % type(src.input))
-
+                            raise ValueError(
+                                f"Can not enable from a {type(src.input)}"
+                                f" input field")
 
                         if signal:
                             init_signals.append(signal)
@@ -1798,11 +2194,21 @@ class InputDialog(QtWidgets.QDialog):
         self.setLayout(self._layout);
 
 
-    def add_items(self, items, form, prefix=''):
-        """Add input items to form.
+    def add_items(self, form, prefix, items):
+        """Add input items to a form in the Dialog.
 
-        items is a list of input item data
-        layout is the widget layout where the input widgets will be added
+        Parameters
+        ----------
+        form: InputForm
+            The form to which the items will be added.
+        prefix: str
+            A string to be prepended to all item names.
+        items: list of input items
+            The items to be put in the form. Each item is normally a dict
+            with the keyword parameters to construct an instance of one
+            of the InputItem subclasses, InputGroup, InputHbox, InputTab.
+            It can however also be a QWidget, allowing highly customizable
+            Dialogs.
         """
         for item in items:
 
@@ -1810,16 +2216,16 @@ class InputDialog(QtWidgets.QDialog):
                 itemtype = item.get('itemtype', None)
 
                 if itemtype == 'tab':
-                    self.add_tab(form, prefix=prefix, **item)
+                    self.add_tab(form, prefix, **item)
 
                 elif itemtype == 'group':
-                    self.add_group(form, prefix=prefix, **item)
+                    self.add_group(form, prefix, **item)
 
                 elif itemtype == 'hbox':
-                    self.add_hbox(form, prefix=prefix, **item)
+                    self.add_hbox(form, prefix, **item)
 
                 else:
-                    self.add_input(form, prefix=prefix, **item)
+                    self.add_input(form, prefix, **item)
 
                 form.last = itemtype
 
@@ -1830,23 +2236,55 @@ class InputDialog(QtWidgets.QDialog):
                 form.last = None
 
             else:
-                raise ValueError("Invalid input item (type %s). Expected a dict or a QWidget." % type(item))
+                raise ValueError(
+                    f"Invalid input item type ({type(item)})."
+                    " Expected a dict or a QWidget.")
 
 
-    def add_group(self, form, prefix, name, items, **extra):
-        """Add a group of input items."""
-        w = InputGroup(prefix+name, **extra)
+    def add_group(self, form, prefix, name, items, **kargs):
+        """Add a group of input items.
+
+        Parameters
+        ----------
+        form: InputForm
+            The form in which to add the items.
+        prefix: str
+            A string to be prepended to all item names.
+        name: str
+            Name of the group.
+        items: list of dict
+            A list a keyword parameters for constructing InputItems to be
+            put in the group.
+        **kargs: keyword arguments
+            Extra arguments passed to the InputGroup initialization.
+        """
+        w = InputGroup(prefix+name, **kargs)
         form.addWidget(w)
         if w.isCheckable:
             self.fields.append(w)
 
         if self.autoprefix:
             prefix += name+'/'
-        self.add_items(items, w.form, prefix=prefix)
+        self.add_items(w.form, prefix, items)
 
 
-    def add_hbox(self, form, prefix, name, items, **extra):
-        """Add a hbox of input items."""
+    def add_hbox(self, form, prefix, name, items, **kargs):
+        """Add a hbox with input items.
+
+        Parameters
+        ----------
+        form: InputForm
+            The form in which to add the items.
+        prefix: str
+            A string to be prepended to all item names.
+        name: str
+            Name of the hbox.
+        items: list of dict
+            A list a keyword parameters for constructing InputItems to be
+            put in the hbox.
+        **kargs: keyword arguments
+            Extra arguments passed to the InputHbox initialization.
+        """
         if form.last == 'hbox':
             # Add to previous hbox widget
             hbox = form.hboxes[-1]
@@ -1858,16 +2296,31 @@ class InputDialog(QtWidgets.QDialog):
             form.addWidget(w)
             form.hboxes.append(hbox)
 
-        w = InputHBox(prefix+name, hbox, **extra)
+        w = InputHBox(prefix+name, hbox, **kargs)
         #w.resize(1000,w.height())
         if self.autoprefix:
             prefix += name+'/'
-        self.add_items(items, w.form, prefix=prefix)
+        self.add_items(w.form, prefix, items)
         w.form.addStretch()  # makes items in hbox align to top
 
 
-    def add_tab(self, form, prefix, name, items, **extra):
-        """Add a Tab page of input items."""
+    def add_tab(self, form, prefix, name, items, **kargs):
+        """Add a Tab page with input items.
+
+        Parameters
+        ----------
+        form: InputForm
+            The form in which to add the items.
+        prefix: str
+            A string to be prepended to all item names.
+        name: str
+            Name of the tab.
+        items: list of dict
+            A list a keyword parameters for constructing InputItems to be
+            put in the tab.
+        **kargs: keyword arguments
+            Extra arguments passed to the InputTab initialization.
+        """
         if form.last == 'tab':
             # Add to previous tab widget
             tab = form.tabs[-1]
@@ -1877,37 +2330,44 @@ class InputDialog(QtWidgets.QDialog):
             form.addWidget(tab)
             form.tabs.append(tab)
 
-        w = InputTab(prefix+name, tab, **extra)
+        w = InputTab(prefix+name, tab, **kargs)
         if self.autoprefix:
             prefix += name+'/'
-        self.add_items(items, w.form, prefix=prefix)
+        self.add_items(w.form, prefix, items)
         w.form.addStretch()  # makes items in tab align to top
 
 
     def add_input(self, form, prefix, **item):
-        """Add a single input item to the form."""
-        #print item
-        item['name'] = prefix + item.get('name', next(self.autoname))
-        if not 'value' in item:
-            # no value: try to find one
-            if 'choices' in item:
-                choices = item['choices']
-                if not isinstance(choices, (list, tuple)):
-                    raise ValueError("Choices should be a list or tuple")
-                if len(choices) == 0:
-                    raise ValueError("List of choices should not empty.")
-                # First item
-                item['value'] = choices[0]
-            # DO NOT USE A TEST  if self.store:  HERE
-            # THAT DOES NOT SEEM TO WORK: ALWAYS RETURNS FALSE
-            try:
-                item['value'] = self.store[item['name']]
-            except Exception:
-                pass
+        """Add a single input item to the form.
 
-        # we should have a value now, or we can't continue!
-        if not 'value' in item:
-            raise ValueError("No value specified for item '%s'" % item['name'])
+        Parameters
+        ----------
+        form: InputForm
+            The form in which to add the items.
+        prefix: str
+            A string to be prepended to all item names.
+        **item:
+            Keyword arguments for the initialization of the InputItem.
+        """
+        item['name'] = prefix + item.get('name', next(self.autoname))
+        # if 'value' in item:
+        #     print(f"VALUE of {item['name']} is {item['value']}")
+        # else:
+        #     print(f"NO VALUE for {item['name']}")
+        if 'value' not in item:
+            item['value'] = None
+        if item['value'] is None:
+           if self.store is not None:
+                # DO NOT USE item['name'] in self.store HERE
+                # because a Config might be used  as store
+                try:
+                    item['value'] = self.store[item['name']]
+                except KeyError:
+                    pass
+
+        if 'choices' in item:
+            item['value'], item['choices'] = Dialog.sanitize_value_choices(
+                item['value'], item['choices'] )
 
         if not 'itemtype' in item or item['itemtype'] is None:
             item['itemtype'] = defaultItemType(item)
@@ -1919,10 +2379,9 @@ class InputDialog(QtWidgets.QDialog):
                 if itemtype[0] in 'hv':
                     item['direction'] = itemtype[0]
                     item['itemtype'] = itemtype[1:]
-                else:
+                elif 'direction' not in item:
                     # default horizontal
                     item['direction'] = 'h'
-
 
             if itemtype == 'slider':
                 value = item['value']
@@ -1935,9 +2394,49 @@ class InputDialog(QtWidgets.QDialog):
 
         item['parent'] = self
 
-        field = inputAny(**item)
+        # Create the InputItem
+        #print(f"CREATE InputItem {item}")
+        itemtype = item['itemtype']  # Make sure we have the final value
+        i = InputItems[itemtype] if itemtype in InputItems else InputString
+        field = i(**item)
         self.fields.append(field)
         form.addWidget(field)
+
+
+    @staticmethod
+    def sanitize_value_choices(value=None, choices=[]):
+        """Sanitize the value and choices parameters
+
+        Make sure the value is one of the choices.
+        value is a single value, choices is a list or tuple of values.
+        If no value given, the first item of choices becomes the value.
+        If value is not in choices, it is added at the beginning of the
+        choiecs list.
+
+        Returns a tuple (value, choices) where value is guaranteed to be
+        in the choices list.
+
+        An exception is raised:
+
+        - if choices is not a list or tuple,
+        - if choices is empty and no value is given.
+        """
+        try:
+            choices = list(choices)
+        except TypeError:
+            raise ValueError(
+                f"Choices should be a iterable, got {type(choices)}")
+        if len(choices) == 0:
+            if value is None:
+                raise ValueError(
+                    "List of choices should not be empty if no value given.")
+            else:
+                choices.insert(0, value)
+        if value is None:
+            value = choices[0]
+        elif value not in choices:
+            choices.insert(0, value)
+        return value, choices
 
 
     def __getitem__(self, name):
@@ -1953,8 +2452,16 @@ class InputDialog(QtWidgets.QDialog):
     def updateData(self, d):
         """Update a dialog from the data in given dictionary.
 
-        d is a dictionary where the keys are field names in the dialog.
-        The values will be set in the corresponding input items.
+        This can be used to programmatorically change the data in an
+        already open dialog.
+
+        Parameters
+        ----------
+        d: dict
+            A dictionary where the keys are field names in the dialog.
+            The values will be set in the corresponding input items.
+            The dict does not need to contain all the dialog fields.
+            Keys that are not anmes of input items are silently ignored.
         """
         for f in self.fields:
             n = f.name()
@@ -2006,9 +2513,11 @@ class InputDialog(QtWidgets.QDialog):
         results without having to raise the accepted() signal (which
         would close the dialog).
         """
-        self.results = OrderedDict()
+        #print("VALIDATE")
+        self.results = {}
         self.valid = True
         for fld in self.fields:
+            #print(fld.name())
             try:
                 val = fld.value()
                 if hasattr(fld, 'showError'):
@@ -2021,29 +2530,44 @@ class InputDialog(QtWidgets.QDialog):
         return self.valid
 
 
-    def acceptData(self):
-        """Accept the dialog if the results are valid"""
+    def accept(self):
+        """Accept the dialog if the results are valid.
+
+        This calls :meth:`validate` to check the current input field values.
+        If all values are valid, they are stored in the results, and the
+        dialog is closed. If there are invalid values, they are flagged in
+        the dialog, and the dialog remains open to let the user fix the
+        problems.
+        """
         if self.validate(): # or accept_invalid?
+            self.returncode = ACCEPTED
             self.signals.VALIDATED.emit()
         else:
-            self.results = OrderedDict()
-
-    accept = acceptData
+            self.returncode = REJECTED
+            self.results = {}
 
 
     def timeout(self):
-        """What to do when the dialog times out"""
+        """Called when the dialog times out.
+
+        This validates and stores the results, and then closes
+        the dialog. Unlike :meth:`accept`, the dialog is always closed,
+        even if some input fields are not valid. In that case the results
+        will contain a value None for the invalid fields.
+        """
+        # TODO: we should check the default action, and not return results
+        # in case it is a 'CANCEL'.
         pf.debug("TIMEOUT", pf.DEBUG.GUI)
         if self.validate():
             self.signals.VALIDATED.emit()
         else:
-            self.results = OrderedDict()
-        # self.closure = TIMEOUT
+            self.results ={}
+        self.returncode = TIMEOUT
         self.close()
 
 
     def waitResults(self):
-        """ Get the results from an input dialog.
+        """Wait for the results from an input dialog.
 
         Processes the user interaction with the dialog until the user
         either rejects the dialog, or accepts the dialog with valid results.
@@ -2055,7 +2579,8 @@ class InputDialog(QtWidgets.QDialog):
         field(s).
 
         The result() method can be used to find out how the dialog was ended.
-        Its value will be one of ACCEPTED, REJECTED ot TIMEOUT.
+        Its value will be one of :attr:`ACCEPTED`, :attr:`REJECTED` or
+        :attr:`TIMEOUT`.
         """
         loop = QtCore.QEventLoop()
         self.signals.VALIDATED.connect(loop.quit)
@@ -2065,28 +2590,14 @@ class InputDialog(QtWidgets.QDialog):
         return self.results
 
 
-    def getResults(self, modal=True, timeout=None):
-        """Wait for the results from an input dialog.
+    def getResults(self,**kargs):
+        """Show the dialog and wait for the results.
 
-        This function is used to present a modal dialog to the user (i.e. a
-        dialog that must be ended before the user can continue with the
-        program. The dialog is shown and user interaction is processed.
-        The user ends the interaction either by accepting the data (e.g. by
-        pressing the OK button or the ENTER key) or by rejecting them
-        (CANCEL button or ESC key).
-        On accept, a dictionary with all the fields and their values is
-        returned. On reject, an empty dictionary is returned.
-
-        If a timeout (in seconds) is given, a timer will be started and if no
-        user input is detected during this period, the input dialog returns
-        with the default values set.
-        A value 0 will timeout immediately, a negative value will never timeout.
-        The default is to use the global variable input_timeout.
-
-        The result() method can be used to find out how the dialog was ended.
-        Its value will be one of ACCEPTED, REJECTED ot TIMEOUT.
+        Parameters: same as for :meth:`show`. This is a convenience function
+        calling :meth:`show` with the provided parameters, and the calls
+        :meth:`waitResults` and returns the results.
         """
-        self.show(modal=modal, timeout=timeout)
+        self.show(**kargs)
         return self.waitResults()
 
 
@@ -2106,86 +2617,169 @@ InputItems = getInputItemDict()
 
 # some itemtypes are not strings but Python type objects.
 # also add some name mismatches
+# TODO: all itemtypes should become strings
 InputItems.update({
     None: InputItem,
     bool: InputBool,
     int: InputInteger,
     float: InputFloat,
     str: InputString,
-    'select': InputCombo,
 })
-
-#
-# TODO: all itemtypes should become strings. Sorting mixed types
-#       will not work in Python3
-#
-#keys = sorted(InputItems)
-## DO WE USE THIS ANYWHERE?
-
-
-def inputAny(name, value, itemtype, **options):
-    """Create an InputItem of any type, depending on the arguments.
-
-    Arguments: only name, value and itemtype are required
-
-    - name: name of the item, also the key for the return value
-    - value: initial value,
-    - itemtype: one of the available itemtypes
-    """
-    try:
-        f = InputItems[itemtype]
-    except Exception:
-        f = InputString  # default convert to string
-    return f(name, value, **options)
-
-
-def updateDialogItems(data, newdata):
-    """Update the input data fields with new data values
-
-    - data: a list of dialog items, as required by an InputDialog.
-    - newdata: a dictionary with new values for (some of) the items.
-
-    The data items with a name occurring as a key in newdata will have
-    their value replaced with the corresponding value in newdata, unless
-    this value is None.
-
-    The user should make sure to set only values of the proper type!
-    """
-    if newdata:
-        # check for old format
-        if isinstance(data, dict):
-            return updateOldDialogItems(data, newdata)
-        for d in data:
-            if not isinstance(d, dict):
-                return updateOldDialogItems(data, newdata)
-        # new format
-        for d in data:
-            if d.get('itemtype', None) in ['group', 'tab']:
-                updateDialogItems(d['items'], newdata)
-            else:
-                newval = newdata.get(d['name'], None)
-                if newval is not None:
-                    d['value'] = newval
-
-
-def updateOldDialogItems(data, newdata):
-    """_Update the input data fields with new data values."""
-    utils.warn("warn_widgets_updatedialogitems")
-    if newdata:
-        if isinstance(data, dict):
-            for d in data:
-                updateOldDialogItems(data[d], newdata)
-        else:
-            for d in data:
-                v = newdata.get(d[0], None)
-                if v is not None:
-                    d[1] = v
-
 
 
 ####################################################################
 ########### Specialized Widgets #####################################
 #####################################################################
+
+
+class ButtonBox(QtWidgets.QWidget):
+    """A horizontal box with action buttons.
+
+    This creates a horizontal box of push buttons, which each execute
+    some functionality when pushed.
+    The ButtonBox can be created in two ways: using the actions parameter
+    with a list of tuples (text, func, icon), or using three parameters
+    choices, func, icons, where choices and icons are lists, and func is
+    a single function.Thus the following are equivalent::
+
+        ButtonBox(actions=[(text1, func1, icon1), (text2, func2, icon2)])
+        ButtonBox(choices=[text1, text2], func=func, icon=[icon1, icon2])
+
+    if the equivalent func would be defined as follows::
+
+        def func(id):
+            if id == 0:
+                func1()
+            elif id == 1:
+                func2()
+
+    Parameters
+    ----------
+    actions: list of tuples, optional
+        Each action is a tuple (text, func, icon) or (text, func) or (text,),
+        where text is the string to be displayed on the button, func is a
+        parameterless callable, and icon is an icon name to be displayed on
+        the button. If icon is omitted, the button only shows text. If func
+        is omitted and text is a recognized standard value, a default func
+        is is installed (see parent parameter below)
+        If the actions parameter is used, the choices, func and icons
+        parameters should not be specified.
+    parent: Dialog or :class:`QtWidget.QDialog`, optional
+        The parent dialog to which the ButtonBox is added. If specified,
+        some default actions are defined for often used button texts:
+
+        - 'Cancel': reject (and close) the parent dialog
+        - 'OK': accept the data in the parent dialog and close it
+        - 'Close': close the parent dialog
+
+    value: str, optional
+        The test of the default button. The default button is the button
+        that will be pressed when the user presses ENTER on the keyboard.
+        If not specified, there is no default action.
+    choices: list of str, optional
+        The list of strings to appear on the buttons.
+    func: callable, optional
+        A function that will be called whenever a button is push. The function
+        receives the index of the button as a parameter.
+    icons: list of icon names, optional
+        A list of strings that specify the icons to be placed on the buttons.
+        A None by be used for buttons not needing an icon.
+    iconsonly: bool, optional
+        If True, only icons will be shown on the button, without text.
+        The default False shows both text and icon.
+
+    Notes
+    -----
+    Since both ButtonBox and InputPush are implemented as a
+    :class:`QButtonGroup` with :class:`QPushButton` elements,
+    it is tempting to merge the two classes.
+    We have not (yet?) done it because in the InputPush the buttons are
+    exclusive, and we use that feature to store and return the value of the
+    set of buttons. Furthermore, the exclusive button group has other focus
+    behavior, unwanted for action buttons (keyboard focus can not be cycled
+    through the different buttons). The ButtonBox therefore has non-exclusive
+    buttons and can not store a value. We could implement this ourselves
+    (remember which button was pushed last) but it is not considered urgent.
+    """
+
+    def __init__(self, name='', actions=None, parent=None,
+                 value=None, choices=[], func=None, icons=None,
+                 iconsonly=False, spacing=2, spacer='l', **kargs):
+        """Initialize the input item."""
+        from itertools import zip_longest
+        super().__init__(parent=parent)
+        self.parent = parent
+        if actions is not None:
+            cfi = zip_longest(*actions)
+            choices = next(cfi)
+            try:
+                self.funcs = list(next(cfi))
+            except StopIteration:
+                self.funcs = [ None ] * len(choices)
+            try:
+                icons = next(cfi)
+            except StopIteration:
+                icons = None
+            self.func = self.myFunc
+        else:
+            self.func = func
+            if icons and len(icons) != len(choices):
+                raise ValueError("choices and icons should have same length")
+
+        #value, choices = Dialog.sanitize_value_choices(value, choices)
+        layout = QtWidgets.QHBoxLayout()
+        layout.setContentsMargins(2, 2, 2, 2)
+        layout.setSpacing(spacing)
+        if 'l' in spacer:
+             layout.addItem(hspacer())
+        if name:
+            lbl = QtWidgets.QLabel(name)
+            layout.addWidget(lbl)
+            if 'l' in spacer:
+                layout.addItem(hspacer())
+        self.bg = QtWidgets.QButtonGroup()
+        for i, v in enumerate(choices):
+            b = QtWidgets.QPushButton()
+            b.setAutoDefault(v==value)
+            if not iconsonly:
+                b.setText(v)
+            if icons and icons[i]:
+                b.setIcon(pyformexIcon(icons[i]))
+            if self.funcs[i] is None:
+                if v == 'Cancel':
+                    self.funcs[i] = self.parent.reject
+                elif v == 'OK':
+                    self.funcs[i] = self.parent.accept
+                elif v == 'Close':
+                    self.funcs[i] = self.parent.close
+
+            self.bg.setId(b, i)
+            self.bg.addButton(b, i)
+            layout.addWidget(b)
+        if 'r' in spacer:
+             layout.addItem(hspacer())
+        self.bg.buttonClicked.connect(self.func)
+        self.setLayout(layout)
+
+
+    def setText(self, text, index=0):
+        """Change the text on button index."""
+        self.bg.button(index).setText(text)
+
+    def setIcon(self, icon, index=0):
+        """Change the icon on button index."""
+        if isinstance(icon, str):
+            icon = pyformexIcon(icon)
+        self.bg.button(index).setIcon(icon)
+
+    def checkedId(self):
+        """Return the number of the checked button"""
+        return self.bg.checkedId()
+
+    def myFunc(self, but):
+        f = self.funcs[self.bg.id(but)]
+        if callable(f):
+            f()
 
 
 class ListWidget(QtWidgets.QListWidget):
@@ -2194,7 +2788,7 @@ class ListWidget(QtWidgets.QListWidget):
     """
     def __init__(self, maxh=0):
         """Initialize the ListWidget"""
-        QtWidgets.QListWidget.__init__(self)
+        super().__init__()
         self.maxh = maxh
         self._size = QtWidgets.QListWidget.sizeHint(self)
 
@@ -2244,40 +2838,55 @@ _EDITROLE = QtCore.Qt.EditRole
 class TableModel(QtCore.QAbstractTableModel):
     """A model representing a two-dimensional array of items.
 
-    - `data`: any tabular data organized in a fixed number of rows and colums.
-      This means that an item at row i and column j can be addressed as
-      data[i][j]. Thus it can be a list of lists, or a list of tuples or
-      a 2D numpy array. The data will always be returned as a list of lists
-      though.
-      Unless otherwise specified by the use of a `celltype`, `coltype` or
-      `rowtype` argument, all items are converted to strings and will be
-      returned as strings.
-      Item storage order is row by row.
-    - `chead`: optional list of (ncols) column headers
-    - `rhead`: optional list of (nrows) row headers
-    - `celltype`: callable: if specified, it is used to map all items.
-      This is only used if neither `rowtype` nor `coltype` are specified.
-      If unspecified, it will be set to 'str', unless `data` is a numpy array,
-      in which case it will be set to the datatype of the array.
-    - `rowtype`: list of nrows callables: if specified, the items of each row
-      are mapped by the corresponding callable.
-      This overrides `celltype` and is only used if `coltype` ais not specified.
-    - `coltype`: list of ncols callables: if specified, the items of each
-      column are mapped by the corresponding callable.
-      This overrides `celltype` and `rowtype`.
-    - `edit`: bool: if True (default), the table is editable. Set to False
-      to make the data readonly.
-    - `resize`: bool: if True, the table can be resized: rows and columns can be
-      added or removed. If False, the size of the table can not be changed.
-      The default value is equal to the value of `edit`.
-      If `coltype` is specified, the number of columns can not be changed.
-      If `rowtype` is specified, the number of rows can not be changed.
+    Parameters
+    ----------
+    data: :term:`array_like`
+        Any tabular data organized in a fixed number of rows and colums.
+        This means that an item at row i and column j can be addressed as
+        data[i][j]. Thus it can be a list of lists, or a list of tuples or
+        a 2D numpy array. The data will always be returned as a list of lists
+        though.
+        Unless otherwise specified by the use of a `celltype`, `coltype` or
+        `rowtype` argument, all items are converted to strings and will be
+        returned as strings.
+        Item storage order is row by row.
+    chead: list of str, optional
+        A list of ``ncols`` column headers.
+    rhead: list of str, optional
+        A list of ``nrows`` row headers.
+    celltype: callable, optional
+        A function to tranform the editable string of a cell to the cell data.
+        If specified, and no ``rowtype`` nor ``coltype`` are specified,
+        each edited item will be translated this function before storing it
+        in the output table.
+        If data is a numpy array, the default is the datatype of the array.
+        Else the default is str.
+    rowtype: list of nrows callables, optional
+        If specified, the items of each row are mapped by the corresponding
+        callable. This overrides `celltype` and is only used if `coltype` is
+        not specified.
+    coltype: list of ncols callables, optional
+        If specified, the items of each column are mapped by the corresponding
+        callable. This overrides `celltype` and `rowtype`.
+    edit: bool, optional
+        If True (default), the table is editable. Set to False to make the
+        data readonly.
+    resize: bool, optional
+        If True, the table can be resized: rows and columns can be
+        added or removed. If False, the size of the table can not be changed.
+        The default value is equal to the value of `edit`.
+        If `coltype` is specified, the number of columns can not be changed.
+        If `rowtype` is specified, the number of rows can not be changed.
+
+    See Also
+    --------
+    ArrayModel: a more efficient but not resizeable model for numpy arrays
     """
 
     def __init__(self, data, chead=None, rhead=None, celltype=None, rowtype=None, coltype=None, edit=True, resize=None):
         """Initialize the TableModel"""
         import numpy as np
-        QtCore.QAbstractTableModel.__init__(self)
+        super().__init__()
         self.celltype = self.rowtype = self.coltype = None
         if coltype is not None:
             self.coltype = coltype
@@ -2428,16 +3037,26 @@ _generic_nptype = {
 class ArrayModel(QtCore.QAbstractTableModel):
     """A model representing a two-dimensional numpy array.
 
-    - `data`: a numpy array with two dimensions.
-    - `chead`, `rhead`: column and row headers. The default will show column
-      and row numbers.
-    - `edit`: if True (default), the data can be edited. Set to False to make
-      the data readonly.
+    Parameters
+    ----------
+    data: 2D numpy array
+        The input data: a 2D int or float numpy array of shape (nrows, ncols).
+    chead: list of str, optional
+        A list of ncol column headers. Default will show the column number.
+    rhead: list of str, optional
+        A list of nrow row headers. Default will show the row number.
+    edit: bool, optional
+        If True (default), the table is editable. Set to False to make the
+        data readonly.
+
+    See Also
+    --------
+    TableModel: a more general (resizable) 2D table model
     """
 
     def __init__(self, data, chead=None, rhead=None, edit=True):
         import numpy as np
-        QtCore.QAbstractTableModel.__init__(self)
+        super().__init__()
         self._data = np.asarray(data)
         self.generictype = _generic_nptype[self._data.dtype.kind]
         if rhead is None:
@@ -2526,34 +3145,43 @@ class ArrayModel(QtCore.QAbstractTableModel):
 class Table(QtWidgets.QTableView):
     """A widget to show/edit a two-dimensional array of items.
 
-    - `data`: a 2-D array of items, with `nrow` rows and `ncol` columns.
+    Parameters
+    ----------
+    data: :term:`array_like`
+        A 2-D array of items, with ``nrow`` rows and ``ncol`` columns.
 
-      If `data` is an numpy array, the Table will use the ArrayModel:
-      editing the data will directly change the input data array; all
-      items are of the same type; the size of the table can not be changed.
+        If ``data`` is a numpy array, the Table will use the ArrayModel:
+        editing the data will directly change the input data array; all
+        items are of the same type; the size of the table can not be changed.
 
-      Else a TableModel is used. Rows and columns can be added to or removed
-      from the table. Item type can be set per row or per column or for the
-      whole table.
-    - `label`: currently unused (intended to display an optional label
-      in the upper left corner if both `chead` and `rhead` are specified.
-    - `parent`:
-    - `autowidth`:
-    - additionally, all other parameters for the initialization of the
-      TableModel or ArrayModel may be passed
+        Else a TableModel is used. Rows and columns can be added to or removed
+        from the table. Item type can be set per row or per column or for the
+        whole table.
+    label: currently unused (intended to display an optional label
+        in the upper left corner if both `chead` and `rhead` are specified.
+    parent: widget
+        The parent widget
+    autowidth: bool
+        If True (default), columns are resized to the content width.
+    chead, rhead, delltype, rowtype, edit, resize: optional
+        Parameters passed to the ArrayModel or TableModel.
     """
-    def __init__(self, data, chead=None, rhead=None, label=None, celltype=None, rowtype=None, coltype=None, edit=True, resize=None, parent=None, autowidth=True):
+    def __init__(self, data, *, chead=None, rhead=None, label=None,
+                 celltype=None, rowtype=None, coltype=None, edit=True,
+                 resize=None, parent=None, autowidth=True):
         """Initialize the Table widget."""
         import numpy as np
-        QtWidgets.QTableView.__init__(self, parent)
+        super().__init__(parent)
         if isinstance(data, np.ndarray):
             self.tm = ArrayModel(data, chead, rhead, edit=edit)
         else:
-            self.tm = TableModel(data, chead, rhead, celltype, rowtype, coltype, edit=edit, resize=resize)
+            self.tm = TableModel(data, chead, rhead, celltype, rowtype, coltype,
+                                 edit=edit, resize=resize)
         self.setModel(self.tm)
         self.horizontalHeader().setVisible(chead is not None)
         self.verticalHeader().setVisible(rhead is not None)
-        self.setSizePolicy(QtWidgets.QSizePolicy.MinimumExpanding, QtWidgets.QSizePolicy.MinimumExpanding)
+        self.setSizePolicy(QtWidgets.QSizePolicy.MinimumExpanding,
+                           QtWidgets.QSizePolicy.MinimumExpanding)
         #self.connect(tm,dataChanged
         self.autowidth = autowidth
         if self.autowidth:
@@ -2592,7 +3220,6 @@ class Table(QtWidgets.QTableView):
     sizeHint = minimumSizeHint
 
     def dataChanged(self, ind1, ind2):
-        print("DATA CHANGED")
         QtWidgets.QTableView.dataChanged(self, ind1, ind2)
         self.update()
 
@@ -2638,38 +3265,46 @@ class FileDialog(QtWidgets.QFileDialog):
     that allows to interactively select a file or directory from the file
     system, possibly even multiple files, create new files or directories.
 
-    Parameters:
+    Parameters
+    ----------
+    path: :term:`path_like`
+        The file name shown on initial display of the dialog. It should
+        be an existing path in the file system. The default is '.' for the
+        current directory.
+    pattern: str | list of str
+        One or more UNIX glob patterns, used to limit the set of displayed
+        filenames to those matching the glob. Each string can have the
+        following format, containing one or more globs in parentheses and
+        an optional explanation string in front::
 
-    - `path`: the path shown on initial display of the dialog. It should
-      be an existing path in the file system. The default is '.' for the
-      current directory.
-    - `pattern`: a string or a list of strings: specifies one or more UNIX
-      glob patterns, used to limit the set of displayed filenames to those
-      matching the glob. Each string can contain multiple globs, and an
-      explanation string can be place in front::
+           'Image files (*.png *.jpg)'
 
-        'Image files (*.png *.jpg)'
-
-      The `pattern` argument is passed to the :func:`utils.fileDescription`
-      function, together with the `compr` argument, to generate the actual
+      The ``pattern`` argument is passed to the :func:`utils.fileDescription`
+      function, together with the ``compr`` argument, to generate the actual
       pattern set. This allows the creation of filters for common file types
       with a minimal input.
 
-      If a list of multiple strings is given, a combo box will allow the
+      If a list of strings is given, a combo box will allow the
       user to select between one of them.
-    - `exist`: bool: if True, the filename must exist. The default will
-      allow any new filename to be created.
-    - `multi`: bool: if True, multiple files can be selected. The default is
-      to allow only a single file.
-    - `dir`: bool: if True, only directories can be selected. If dir evaluates
-      to True, but is not the value True, either a directory or a filename can
-      be selected.
-    - `compr`: bool: if True, compressed files of the specified type will be
-      selectable as well. This is passed together with the `pattern` argument
-      to the :func:`utils.fileDescription` to generate the actual patterns.
-    - `button`: string: the label to be displayed on the accept button. The
-      default is set to 'Save' if new files are allowed or 'Open' if only
-      existing files can be selected.
+    exist: bool
+        If True, the filename must exist. The default (False) will
+        allow any new filename to be created.
+    multi: bool
+        If True, multiple files can be selected. The default (False) is
+        to allow only a single file.
+    dir: bool
+        If True, only directories can be selected. If False (default), only
+        files can be selected. If ``dir`` evaluates to True, but is not the
+        value True, either a directory or a filename can be selected.
+    compr: bool
+        If True, compressed files of the specified type(s) will be
+        selectable as well. This is passed together with the ``pattern``
+        argument to the :func:`utils.fileDescription` to generate the
+        actual patterns.
+    button: str
+        The label to be displayed on the accept button. The
+        default is set to 'Save' if new files are allowed or 'Open' if only
+        existing files can be selected.
 
     """
 
@@ -2682,7 +3317,7 @@ class FileDialog(QtWidgets.QFileDialog):
 
     def __init__(self, path='.', pattern='*', exist=False, multi=False, dir=False, compr=False, button=None, sidebar=None, caption=None, native=False, **kargs):
         """The constructor shows the widget."""
-        QtWidgets.QFileDialog.__init__(self, **kargs)
+        super().__init__(**kargs)
         if not native:
             # native file dialogs can not be customized !!!
             # therefore we use non-native by default
@@ -2783,10 +3418,12 @@ class FileDialog(QtWidgets.QFileDialog):
     def getResults(self, timeout=None):
         """Ask the user to fill in the dialog.
 
-        Returns a dict.
-        If the user accepts the results, the dict has a single entry with
-        key 'fn' and the selected filename(s) as value.
-        If the user hits CANCEL or ESC, an empty dict is returned.
+        Returns
+        -------
+        dict:
+            If the user accepts the results, the dict has a single entry with
+            key 'fn' and the selected filename(s) as value.
+            If the user hits CANCEL or ESC, an empty dict is returned.
         """
         self.show(timeout=timeout, modal=True)
         self.exec_()
@@ -2823,7 +3460,7 @@ class GeometryFileDialog(FileDialog):
             path = pf.cfg['workdir']
         if pattern is None:
             pattern = 'pgf'
-        FileDialog.__init__(self, path, pattern, exist, **kargs)
+        super().__init__(path, pattern, exist, **kargs)
         grid = self.layout()
         nr = grid.rowCount()
 
@@ -2882,7 +3519,7 @@ class ProjectSelection(FileDialog):
             path = pf.cfg['workdir']
         if pattern is None:
             pattern = 'pyf'
-        FileDialog.__init__(self, path, pattern, exist)
+        super().__init__(path, pattern, exist)
         grid = self.layout()
         nr = grid.rowCount()
 
@@ -2931,10 +3568,10 @@ class ProjectSelection(FileDialog):
 
 
 class SaveImageDialog(FileDialog):
-    """A dialog for saving to an image file.
+    """A dialog for saving an image to a file.
 
-    The dialog contains the normal file selection widget plus some
-    extra fields to set the Save Image parameters:
+    The dialog contains the normal file selection widget from
+    FileDialog plus some extra fields to set the Save Image parameters:
 
     - `Grab Screen`: If checked, the image will be cropped from the
       screen video buffers. This is implied by the 'Whole Window'
@@ -2942,6 +3579,8 @@ class SaveImageDialog(FileDialog):
 
     - `Whole Window`: If checked, the whole pyFormex main window will be
       saved. If unchecked, only the current OpenGL viewport is saved.
+
+    Parameters: see FileDialog
 
     """
     default_size = None
@@ -2952,7 +3591,7 @@ class SaveImageDialog(FileDialog):
             path = pf.cfg['workdir']
         if pattern is None:
             pattern = ['img', 'icon', 'all']
-        FileDialog.__init__(self, path, pattern, exist)
+        super().__init__(path, pattern, exist)
         grid = self.layout()
         nr = grid.rowCount()
         try:
@@ -3030,15 +3669,20 @@ class SaveImageDialog(FileDialog):
 def selectFont():
     """Ask the user to select a font.
 
-    A font selection dialog widget is displayed and the user is requested
-    to select a font.
-    Returns a font if the user exited the dialog with the :guilabel:`OK`
-    button.
-    Returns None if the user clicked :guilabel:`CANCEL`.
+    Shows the :class:`QFontDialog` widget, offering the user to select
+    a font.
+
+    Returns
+    -------
+    QFont | None
+        A font if the user exited the dialog with the :guilabel:`OK`
+        button or None if the user clicked :guilabel:`CANCEL`.
     """
     font = pf.GUI.font()
     # This if ok for pyside2! Don't kn ow for pyqt5
-    ok, font = QtWidgets.QFontDialog.getFont(font, parent=None, title="", options=QtWidgets.QFontDialog.DontUseNativeDialog)
+    ok, font = QtWidgets.QFontDialog.getFont(
+        font, parent=None, title="",
+        options=QtWidgets.QFontDialog.DontUseNativeDialog)
     if pf.gui.bindings in ['pyside', 'pyqt4']:
         ok, font = font, ok      # values were in other order
     if ok:
@@ -3067,153 +3711,63 @@ def getColor(col=None, caption=None):
         return None
 
 
-# Can be replaced with InputDialog??
-class GenericDialog(QtWidgets.QDialog):
-    """A generic dialog widget.
-
-    The dialog is formed by a number of widgets stacked in a vertical box
-    layout. At the bottom is a horizontal button box with possible actions.
-
-    - `widgets`: a list of widgets to include in the dialog
-    - `title`: the window title for the dialog
-    - `parent`: the parent widget. If None, it is set to pf.GUI.
-    - `actions`: the actions to include in the bottom button box. By default,
-      an 'OK' button is displayed to close the dialog. Can be set to None
-      to avoid creation of a button box.
-    - `default`: the default action, 'OK' by default.
-    """
-
-    def __init__(self, widgets, title=None, parent=None, actions=[('OK',)], default='OK'):
-        """Create the Dialog"""
-        if parent is None:
-            parent = pf.GUI
-        QtWidgets.QDialog.__init__(self, parent)
-        if title is None:
-            title = 'pyFormex Dialog'
-        self.setWindowTitle(str(title))
-
-        self.form = QtWidgets.QVBoxLayout()
-        self.add(widgets)
-
-        if actions is not None:
-            but = ButtonBox(actions=actions, default=default, parent=self)
-            self.form.addWidget(but)
-
-        self.setLayout(self.form)
-
-
-    def add(self, widgets, pos=-1):
-        if not isinstance(widgets, list):
-            widgets = [widgets]
-        for w in widgets:
-            if pos >= 0:
-                ind = pos
-            else:
-                ind = pos+self.form.count()
-            self.form.insertWidget(ind, w)
-
-
 #####################################################################
 ########### Text Display Widgets ####################################
 #####################################################################
-
-
-def updateText(widget, text, format=''):
-    """Update the text of a text display widget.
-
-    - `widget`: a widget that has the :meth:`setText`, :meth:`setPlainText`
-      and :meth:`setHtml` methods to set the widget's text.
-      Examples are :class:`QMessageBox` and :class:`QTextEdit`.
-    - `text`: a multiline string with the text to be displayed.
-    - `format`: the format of the text. If empty, autorecognition will be
-      tried. Currently available formats are: ``plain``, ``html`` and
-      ``rest`` (reStructuredText).
-
-    This function allows to display other text formats besides the
-    plain text and html supported by the widget.
-    Any format other than ``plain`` or ``html`` will be converted to one
-    of these before sending it to the widget. Currently, we convert the
-    following formats:
-
-    - ``rest`` (reStructuredText):
-      If the :mod:docutils is available, `rest` text is converted to `html`,
-      otherwise it will be displayed as plain text.
-      A text is autorecognized as reStructuredText if its first
-      line starts with '..'. Note: If you add a '..' line to your text to
-      have it autorecognized as reST, be sure to have it followed with a
-      blank line, or your first paragraph could be turned into comments.
-
-    """
-    # autorecognition
-    if format not in ['plain', 'html', 'rest']:
-        if isinstance(text, str) and text.startswith('..'):
-            format = 'rest'
-
-    # conversion
-    if format == 'rest' and pf.cfg['gui/rst2html']:
-        # Try conversion to html
-        text = utils.rst2html(text)
-        format = ''
-        # We leave the format undefined, because we are not sure
-        # that the conversion succeeded. QT will found out
-
-    if format == 'plain':
-        widget.setPlainText(text)
-    elif format == 'html':
-        widget.setHtml(text)
-    else:
-        # Default is to use QT's autorecognition
-        if isinstance(text, bytes):
-            text = text.decode()
-        widget.setText(text)
 
 
 class MessageBox(QtWidgets.QMessageBox):
     """A message box is a widget displaying a short text for the user.
 
     The message box displays a text, an optional icon depending on the level
-    and a number of push buttons.
+    and a number of action buttons.
 
-    - `text`: the text to be shown. This can be either plain text or html
-      or reStructuredText.
-    - `format`: the text format: either 'plain', 'html' or 'rest'.
-      Any other value will try automatic recognition.
-      Recognition of plain text and html is automatic.
-      A text is autorecognized to be reStructuredText if its first
-      line starts with '..' and is followed by a blank line.
-    - `level`: defines the icon that will be shown together with the text.
-      If one of 'question', 'info', 'warning' or 'error', a matching icon
-      will be shown to hint the user about the type of message. Any other
-      value will suppress the icon.
-    - `actions`: a list of strings. For each string a pushbutton will be
-      created which can be used to exit the dialog and remove the message.
-      By default there is a single button labeled 'OK'.
+    Parameters
+    ----------
+    text: str
+        the text to be shown. This can be either plain text or html
+        or reStructuredText.
+    format: str
+        The text format: either 'plain', 'html' or 'rest'.
+        Any other value will trigger automatic recognition.
+        Recognition of plain text and html is automatic.
+        A text is autorecognized to be reStructuredText if its first
+        line starts with '..' (usually followed by a blank line).
+    level: str
+        Defines the icon that will be shown together with the text.
+        If one of 'question', 'info', 'warning' or 'error', a matching icon
+        will be shown to hint the user about the type of message. Any other
+        value will suppress the icon.
+    actions: list of str
+        For each string a pushbutton will be created which can be used
+        to exit the dialog and remove the message.
+        By default there is a single button labeled 'OK'.
 
+    Notes
+    -----
     When the MessageBox is displayed with the :meth:`getResults()` method,
     a modal dialog is created, i.e. the user will have to click a button
     or hit the ESC key before he can continue.
 
     If you want a modeless dialog, allowing the user to continue while the
-    message stays open, use the :meth:`show()` method to display it.
+    message stays open, use the :meth:`show` method to display it.
     """
-    # TODO: This could be replaced with a generic InputDialog
+    # TODO: This could be replaced with a generic Dialog
     # Beware: the check option is used in warnings
-    def __init__(self, text, format='', level='info', actions=['OK'], default=None, timeout=None, modal=None, parent=None, check=None):
+    def __init__(self, text, format='', level='info', actions=['OK'],
+                 default=None, timeout=None, modal=None, parent=None,
+                 check=None):
         if parent is None:
             parent = pf.GUI
-        QtWidgets.QMessageBox.__init__(self, parent)
+        super().__init__(parent)
         if modal is not None:
             self.setModal(modal)
         if default is None:
             default = actions[-1]
-        updateText(self, text, format)
+        self.updateText(text, format)
         icon = self.getIcon(level)
         if icon:
             self.setIcon(icon)
-
-        # Get the buttons layout
-        #layout = self.layout().itemAtPosition(2,0).widget().layout()
-        #self._buttons = addActionButtons(layout, actions)
 
         for a in actions:
             b = self.addButton(a, QtWidgets.QMessageBox.AcceptRole)
@@ -3278,8 +3832,10 @@ class MessageBox(QtWidgets.QMessageBox):
 
 
     def updateText(self, text, format=''):
-        updateText(self._t, text, format)
+        self.setText(utils.convertText(text, format))
 
+
+# TODO: can be replaced with a normal Dialog and a label item
 
 class TextBox(QtWidgets.QDialog):
     """Display a text and wait for user response.
@@ -3291,7 +3847,7 @@ class TextBox(QtWidgets.QDialog):
     def __init__(self, text, format=None, actions=[('OK',)], modal=None, parent=None, caption=None, mono=False, timeout=None, flags=None):
         if parent is None:
             parent = pf.GUI
-        QtWidgets.QDialog.__init__(self, parent)
+        super().__init__(parent)
         if flags is not None:
             self.setWindowFlags(flags)
         if caption is None:
@@ -3301,7 +3857,7 @@ class TextBox(QtWidgets.QDialog):
             self.setModal(modal)
         self._t = QtWidgets.QTextEdit()
         self._t.setReadOnly(True)
-        updateText(self._t, text, format)
+        self.updateText(text, format)
         self._b = ButtonBox(actions=actions, parent=self)  # ,stretch=[1,1])
         l = QtWidgets.QVBoxLayout()
         l.addWidget(self._t)
@@ -3319,137 +3875,12 @@ class TextBox(QtWidgets.QDialog):
         return self.exec_() == ACCEPTED
 
     def updateText(self, text, format=''):
-        updateText(self._t, text, format)
-
-
-############################# Button box ###########################
-
-
-def addActionButtons(layout, actions=[('Cancel',), ('OK',)], default=None,
-                     parent=None):
-    """Add a set of action buttons to a layout
-
-    layout is a QLayout
-
-    actions is a list of tuples (name,) or (name,function).
-    If a function is specified, it will be executed on pressing the button.
-    If no function is specified, and name is one of 'ok' or 'cancel' (case
-    is ignored), the button will be bound to the dialog's 'accept'
-    or 'reject' slot.
-    If actions is None (default), it will be set to the default
-    ``[('Cancel',),('OK',)]``.
-
-    default is the name of the action to set as the default. If no default
-    is given, it is set to the LAST button.
-
-    Returns a list of QPushButtons.
-    """
-    if pf.gui.bindings == 'pyqt4':
-        # In pyqt4, the clicked signal always sends a bool
-        # We therefore provide a stripper function
-        # We make the fist argument optional in case we get a case
-        # that does not send the bool
-        def stripFirstArg(func):
-            def strippedFunc(bool=False):
-                return func()
-            return strippedFunc
-
-    if actions is None:
-        actions = [('Cancel',), ('OK',)]
-    if actions and default is None:
-        default = actions[-1][0].lower()
-    blist = []
-    for a in actions:
-        name = a[0]
-        if name == '---':
-            spacer = QtWidgets.QSpacerItem(20, 0, QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Minimum)
-            layout.addItem(spacer)
-        else:
-            if len(a) > 2:
-                icon = a[2]
-                icon = pyformexIcon(icon)
-                b = QtWidgets.QPushButton(icon, '', parent)
-            else:
-                b = QtWidgets.QPushButton(name, parent)
-            n = name.lower()
-            if len(a) > 1 and callable(a[1]):
-                slot = a[1]
-            elif parent:
-                if n == 'ok':
-                    slot = parent.accept
-                elif n == 'cancel':
-                    slot = parent.reject
-                else:
-                    slot = parent.reject
-            if pf.gui.bindings == 'pyqt4':
-                # strip off the bool arg
-                slot = stripFirstArg(slot)
-            b.clicked.connect(slot)
-            if n == default.lower():
-                b.setDefault(True)
-            layout.addWidget(b)
-            blist.append(b)
-    return blist
-
-
-def addEffect(w, color=None):
-    if color is not None:
-        effect = QtWidgets.QGraphicsColorizeEffect()
-        effect.setColor(QtGui.QColor(color))
-        w.setGraphicsEffect(effect)
-
-def addStyle(w, bgcolor=None):
-    if bgcolor is not None:
-        w.setStyleSheet("* { background-color: rgb(%s,%s,%s); }" % bgcolor)
-
-
-class ButtonBox(QtWidgets.QWidget):
-    """A box with action buttons.
-
-    - `name`: a label to be displayed in front of the button box. An empty
-      string will suppress it.
-    - `actions`: a list of (button label, button function) tuples. The button
-      function can be a normal callable function, or one of the values
-      widgets.ACCEPTED or widgets.REJECTED. In the latter case, `parent`
-      should be specified.
-    - `default`: name of the action to set as the default. If no default
-      is given, it will be set to the LAST button.
-    - `parent`: the parent dialog holding this button box. It should be
-      specified if one of the buttons actions is not specified or is
-      widgets.ACCEPTED or widgets.REJECTED.
-    """
-    def __init__(self, name='', actions=None, default=None, parent=None,
-                 spacer=False, stretch=[-1, -1], cmargin=(2, 2, 2, 2)):
-        QtWidgets.QWidget.__init__(self, parent=parent)
-        self.setContentsMargins(0, 0, 0, 0)
-        layout = QtWidgets.QHBoxLayout()
-        if name:
-            self.label = QtWidgets.QLabel(name)
-            layout.addWidget(self.label)
-        if spacer:
-            spacer = QtWidgets.QSpacerItem(0, 0, QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Minimum)
-            layout.addItem(spacer)
-        for i in [0, -1]:
-            if stretch[i] >= 0:
-                layout.insertStretch(i, stretch[i])
-        layout.setSpacing(0)
-        #layout.setMargin(20)
-        layout.setContentsMargins(*cmargin)
-        self.buttons = addActionButtons(layout, actions, default, parent)
-        self.setLayout(layout)
-
-    def setText(self, text, index=0):
-        """Change the text on button index."""
-        self.buttons[index].setText(text)
-
-    def setIcon(self, icon, index=0):
-        """Change the icon on button index."""
-        self.buttons[index].setIcon(icon)
+        self._t.setText(utils.convertText(text, format))
 
 
 ############################# Coords box ###########################
 
-# BV: this should be merged into InputPoint
+# TODO: this should be merged into InputPoint
 
 class CoordsBox(QtWidgets.QWidget):
     """A widget displaying the coordinates of a point.
@@ -3457,7 +3888,7 @@ class CoordsBox(QtWidgets.QWidget):
 
     """
     def __init__(self, ndim=3, readonly=False, *args):
-        QtWidgets.QWidget.__init__(self, *args)
+        super().__init__(*args)
         layout = QtWidgets.QHBoxLayout(self)
         self.validator = QtGui.QDoubleValidator(self)
         self.values = []
@@ -3491,7 +3922,7 @@ class ImageView(QtWidgets.QLabel):
 
     def __init__(self, image=None, maxheight=None, parent=None):
         """Create a new ImageView widget."""
-        QtWidgets.QLabel.__init__(self, parent)
+        super().__init__(parent)
         self.setBackgroundRole(QtGui.QPalette.Base)
         self.setSizePolicy(QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Minimum)
         if maxheight:
@@ -3538,6 +3969,10 @@ class ImageView(QtWidgets.QLabel):
 
 #FileSelection = FileDialog
 #GeometryFileSelection = GeometryFileDialog
+
+
+# Deprecated but still accepted
+InputDialog = Dialog
 
 # initialize custom colors in color dialog
 custom_colors = None

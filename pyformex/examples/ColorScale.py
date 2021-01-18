@@ -39,13 +39,14 @@ from pyformex.opengl.decors import ColorLegend
 
 input_data = [
     _H('', [
-        _I('valrange', text='Value range type', itemtype='select', choices=['Minimum-Medium-Maximum', 'Minimum-Maximum']),
+        _I('valrange', text='Value range type', choices=['Minimum-Medium-Maximum', 'Minimum-Maximum']),
         _I('maxval', 12.0, text='Maximum value'),
         _I('medval', 0.0, text='Medium value'),
         _I('minval', -6.0, text='Minimum value'),
-        _I('palet', text='Predefined color palette', value='RAINBOW', choices=list(Palette.keys())),
+        _I('palet', text='Predefined color palette', value='RAINBOW',
+            choices=list(Palette.keys())),
         _G('custom', text='Custom color palette', items=[
-            _I('paltype', text='Palette type', itemtype='select', choices=['3-color', '2-color']),
+            _I('paltype', text='Palette type', choices=['3-color', '2-color']),
             _I('maxcol', [1., 0., 0.], text='Maximum color', itemtype='color'),
             _I('medcol', [1., 1., 0.], text='Medium color', itemtype='color'),
             _I('mincol', [1., 1., 1.], text='Minimum color', itemtype='color'),
@@ -63,8 +64,10 @@ input_data = [
             _I('scale', 0, text='Scaling exponent'),
             _I('lefttext', True, text='Text left of colorscale'),
             _I('textsize', 18, text='Text height'),
-            _I('textcolor', pf.canvas.settings['fgcolor'], text='Text color', itemtype='color'),
-            _I('header', 'Currently not displayed', text='Header', enabled=False),
+            _I('textcolor', pf.canvas.settings['fgcolor'], text='Text color',
+                itemtype='color'),
+            _I('header', 'Currently not displayed', text='Header',
+                enabled=False),
             _I('gravity', 'Notused', text='Gravity', enabled=False),
             ]),
         _T('Position/Size', [
@@ -98,7 +101,6 @@ def show():
     res = dialog.results
     globals().update(res)
 
-
     if valrange == 'Minimum-Maximum':
         medval = None
         minexp = None
@@ -107,7 +109,6 @@ def show():
         palet = tuple(GLcolor(i) for i in (mincol, medcol, maxcol))
         if paltype == '2-color':
             palet = (palet[0], None, palet[2])
-
 
     mw, mh = pf.canvas.getSize()
     x, y = position
@@ -118,7 +119,6 @@ def show():
         w, h = size
     if autopos:
         x = 100
-
 
     # ok, now draw it
     drawColorScale(palet, minval, maxval, medval, maxexp, minexp, ncolors, dec, scale, ngrid, linewidth, nlabel, lefttext, textsize, GLcolor(textcolor), x, y, w, h)
@@ -165,12 +165,6 @@ def run():
         return
 
     clear()
-    ## # Update the data items from saved values
-    ## try:
-    ##     saved_data = named('ColorScale_data')
-    ##     widgets.updateDialogItems(input_data,saved_data)
-    ## except Exception:
-    ##     pass
 
     # Create the modeless dialog widget
     dialog = Dialog(input_data, enablers=input_enablers, caption='ColorScale Dialog', actions = [('Close', close), ('Show', show)], default='Show')
@@ -180,7 +174,6 @@ def run():
         dialog.updateData(pf.PF['_ColorScale_data_'])
 
     # Show the dialog and let the user have fun
-    #dialog = widgets.ScrollDialog(dialog)
     dialog.show(timeoutfunc=timeOut)
 
     # Block other scripts

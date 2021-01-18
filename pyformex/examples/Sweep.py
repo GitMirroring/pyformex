@@ -78,10 +78,13 @@ dialog_items = [
     _I('spiral3d', 0.0, text='Out of plane factor'),
     _I('spread', False, text='Spread points evenly along spiral'),
     _I('nwires', 1, text='Number of spirals'),
-    _G('sweep', text='Sweep Data', checked=True, items= [
-        _I('cross_section', 'cross', 'select', text='Shape of cross section', choices=cross_sections.keys()),
-        _I('cross_rotate', 0., text='Cross section rotation angle before sweeping'),
-        _I('cross_upvector', '2', text='Cross section vector that keeps its orientation'),
+    _G('sweep', text='Sweep Data', check=True, items= [
+        _I('cross_section', 'cross', choices=listcross_sections.keys(),
+            text='Shape of cross section'),
+        _I('cross_rotate', 0.,
+            text='Cross section rotation angle before sweeping'),
+        _I('cross_upvector', '2',
+            text='Cross section vector that keeps its orientation'),
         _I('cross_scale', 0., text='Cross section scaling factor'),
         ]),
     _I('flyalong', False, text='Fly along the spiral'),
@@ -197,7 +200,7 @@ def close():
 
 
 def timeOut():
-    """What to do on a InputDialog timeout event.
+    """What to do on a Dialog timeout event.
 
     As a policy, all pyFormex examples should behave well on a
     dialog timeout. This is important for developers.

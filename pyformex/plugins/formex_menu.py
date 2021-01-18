@@ -36,14 +36,12 @@ from pyformex.gui.draw import *
 from pyformex.plugins import objects, partition, sectionize
 
 
-
 ##################### select, read and write ##########################
 
 selection = pf.GUI.selection['formex']
 
 setSelection = selection.set
 drawSelection = selection.draw
-
 
 #################### CoordPlanes ####################################
 
@@ -157,7 +155,12 @@ def clipSelection():
     """Clip the selection."""
     FL = selection.check()
     if FL:
-        res = askItems([['axis', 0], ['begin', 0.0], ['end', 1.0], ['nodes', 'all', 'select', ['all', 'any', 'none']]], caption='Clipping Parameters')
+        res = askItems([
+            _I('axis', 0),
+            _I('begin', 0.0),
+            _I('end', 1.0),
+            _I('nodes', 'all', choices=['all', 'any', 'none']),
+        ], caption='Clipping Parameters')
         if res:
             bb = bbox(FL)
             axis = int(res['axis'])
@@ -166,7 +169,8 @@ def clipSelection():
             dx = xma-xmi
             xc1 = xmi + float(res['begin']) * dx
             xc2 = xmi + float(res['end']) * dx
-            selection.changeValues([F.clip(F.test(nodes=res['nodes'], dir=axis, min=xc1, max=xc2)) for F in FL])
+            selection.changeValues([F.clip(F.test(
+                nodes=res['nodes'], dir=axis, min=xc1, max=xc2)) for F in FL])
             selection.drawChanges()
 
 
@@ -175,7 +179,8 @@ def cutSelection():
     FL = selection.check()
     FLnot = [F for F in FL if F.nplex() not in [2, 3]]
     if FLnot:
-        warning("Currently I can only cut Formices with plexitude 2 or 3.\nPlease change your selection.")
+        warning("Currently I can only cut Formices with plexitude 2 or 3.\n"
+                "Please change your selection.")
         return
 
     dsize = bbox(FL).dsize()

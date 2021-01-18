@@ -36,7 +36,6 @@ from pyformex.opengl import canvas
 from pyformex.gui.draw import _I
 from .Settings import updateSettings
 
-
 def setTriade():
     try:
         pos = pf.canvas.triade.pos
@@ -46,7 +45,8 @@ def setTriade():
         size = 50
     res = draw.askItems([
         _I('triade', True),
-        _I('pos', pos, choices=['lt', 'lc', 'lb', 'ct', 'cc', 'cb', 'rt', 'rc', 'rb']),
+        _I('pos', pos, choices=[
+            'lt', 'lc', 'lb', 'ct', 'cc', 'cb', 'rt', 'rc', 'rb']),
         _I('size', size),
         ])
     if res:
@@ -110,7 +110,7 @@ def setBgColor():
         if res:
             setBackground(**res)
 
-    bgcolor_dialog = widgets.InputDialog(
+    bgcolor_dialog = widgets.Dialog(
         [
             _I('mode', mode, choices=bgmodes),
             _I('color1', color[0], itemtype='color', func=changeColor, text='Background color 1 (Bottom Left)'),
@@ -238,7 +238,8 @@ def canvasSettings():
     def acceptAndSave():
         accept(save=True)
 
-    def changeViewport(vp):
+    def changeViewport(item):
+        vp = item.value()
         if vp == 'current':
             vp = pf.GUI.viewports.current
         elif vp == 'focus':
@@ -252,11 +253,13 @@ def canvasSettings():
     pf.debug("Focus: %s; Current: %s" % (canv, vp), pf.DEBUG.CANVAS)
     s = canv.settings
 
-    dia = widgets.InputDialog(
+    vp_choices = ['focus', 'current'] + [
+        str(i) for i in range(len(pf.GUI.viewports.all))]
+    dia = widgets.Dialog(
         caption='Canvas Settings',
         store=canv.settings,
         items=[
-            _I('viewport', choices=['focus', 'current']+[str(i) for i in range(len(pf.GUI.viewports.all))], onselect=changeViewport),
+            _I('viewport', choices=vp_choices, func=changeViewport),
             _I('pointsize',),
             _I('linewidth',),
             _I('linestipple',),
@@ -355,7 +358,7 @@ def openglSettings():
     def close():
         dia.close()
 
-    dia = widgets.InputDialog(
+    dia = widgets.Dialog(
         caption='OpenGL Settings',
         items=[
             _I('Line Smoothing', 'Off', itemtype='radio', choices=['On', 'Off']),

@@ -184,7 +184,7 @@ predefined = [
 
 data_items = [
     _I('points', text='Point set', choices=predefined),
-    _I('pointtype', text='Point type', itemtype='select', choices=['Control', 'OnCurve']),
+    _I('pointtype', text='Point type', choices=['Control', 'OnCurve']),
     _I('degree', 3),
     _I('strategy', 0.5),
     _I('closed', False),

@@ -24,14 +24,13 @@
 """Postprocessing Menu
 
 """
+from collections import OrderedDict
 
-from numpy import *
+import numpy as np
 
 import pyformex as pf
 from pyformex import utils
 from pyformex.gui import menu, QtGui, QtCore, QtWidgets
-
-from collections import OrderedDict
 from pyformex.lazy import *
 from pyformex.gui.colorscale import ColorScale
 from pyformex.opengl.decors import ColorLegend
@@ -834,7 +833,8 @@ def open_dialog():
         return
     close_dialog()
 
-    def set_inc_choices(step):
+    def set_inc_choices(item):
+        step = item.value()
         if step:  # to avoid an error when called before data set
             print("  Incs for step %s: %s" % (step, DB.getIncs(int(step))))
             dialog['inc'].setChoices(DB.getIncs(int(step)))
@@ -842,7 +842,7 @@ def open_dialog():
     input_items = [
         _T('Result', [
             _I('feresult', text='FE Result DB', value='', itemtype='info'),
-            _I('step', text='Step', choices=DB.getSteps(), onselect=set_inc_choices),
+            _I('step', text='Step', choices=DB.getSteps(), func=set_inc_choices),
             _I('inc', text='Increment', choices=[1]),
             _I('elgroup', text='Element Group', choices=['--ALL--', ]),
             _I('restype', text='Type of result', choices=list(result_types.values())),

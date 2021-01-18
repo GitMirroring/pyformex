@@ -39,7 +39,11 @@ def run():
 
     m=n=6
     f=0.8
-    res = askItems([('m', m), ('n', n), ('f', f)])
+    res = askItems([
+        _I('m', m),
+        _I('n', n),
+        _I('f', f),
+    ])
     if not res:
         return
 

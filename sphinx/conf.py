@@ -46,6 +46,7 @@ needs_sphinx = '1.4'
 # documentation root, use os.path.abspath to make it absolute, like shown here.
 sys.path.insert(0,os.path.abspath('../pyformex'))
 sys.path.insert(0,os.path.abspath('..'))
+sys.path.append(os.path.abspath('exts'))
 
 parentdir = os.path.abspath(os.path.dirname(os.path.dirname(__file__)))
 print("Parent dir: %s" % parentdir)
@@ -685,7 +686,7 @@ else:
 extensions = [
     'sphinx.ext.autodoc', 'sphinx.ext.imgmath', 'sphinx.ext.autosummary',
     'sphinx.ext.intersphinx', 'sphinx.ext.napoleon', 'sphinx.ext.doctest',
-    'sphinx.ext.viewcode' ]
+    'sphinx.ext.viewcode', 'sphinx_qt_documentation' ]
 #  'sphinx.ext.linkcode' #'sphinx.ext.jsmath',
 
 #render_class_autosummary = False
@@ -771,9 +772,13 @@ napoleon_use_rtype = False
 intersphinx_mapping = {
     'blog': ('http://docs.python.org/3', None),
     'numpy': ('http://docs.scipy.org/doc/numpy', None),
+    'PyQt5': ('https://www.riverbankcomputing.com/static/Docs/PyQt5', None),
+#    'PyQt5': ('https://doc.qt.io/qt-5/', None),
 #    'scipy': ('http://docs.scipy.org/doc/scipy/reference', None),
 #    'matplotlib': ('http://matplotlib.sourceforge.net', None),
 }
+
+qt_documentation = "PySide2"
 
 # linkcode config
 def linkcode_resolve(domain, info):
