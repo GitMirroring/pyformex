@@ -32,10 +32,10 @@ a movie from these images.
 from OpenGL import GL
 
 import pyformex as pf
+from pyformex import utils
 from pyformex import Path
 from pyformex.gui import QtGui
-from pyformex import utils
-from pyformex.gui.qtutils import relPos
+from pyformex.gui import qtutils
 
 
 # The image formats recognized by pyFormex
@@ -257,16 +257,18 @@ if gl2ps:
         return 0
 
 
-def save_window(filename, format, quality=-1, windowname=None, crop=None):
-    """Save a window as an image file.
+def saveWindow(filename, format, quality=-1, windowname=None, crop=None):
+    """Save (part of) a window as an image file.
 
     This function needs a filename AND format.
     If a window is specified, the named window is saved.
     Else, the main pyFormex window is saved.
 
     If crop is given, the specified rectangle is cropped.
-    If crop='canvas', windowname is set to main pyFormex window
-    and crop to canvas rectangle.
+    If crop='all', windowname is set to main pyFormex window
+    and crop to the whole central widget rectangle.
+    If crop='vp', windowname is set to main pyFormex window
+    and crop to the current viewport rectangle.
 
     In all cases, the GUI and current canvas are raised.
     """
@@ -280,9 +282,13 @@ def save_window(filename, format, quality=-1, windowname=None, crop=None):
     pf.app.processEvents()
 
     if crop == 'canvas':
+        crop = 'all'
+    if crop in ['all', 'vp']:
         windowname = pf.GUI.windowTitle()
-        x, y = relPos(pf.canvas)
-        crop = (x, y, pf.canvas.width(), pf.canvas.height())
+        widget = pf.GUI.central if crop=='all' else pf.canvas
+        x, y = qtutils.relPos(widget)
+        w, h = qtutils.Size(widget)
+        crop = (x, y, w, h)
 
     if windowname is None:
         windowname = pf.GUI.windowTitle()
@@ -409,7 +415,7 @@ def save(filename=None, window=False, multi=False, hotkey=True, autosave=False, 
                 windowname = None
                 crop = 'canvas'
 
-            sta = save_window(filename, format, quality, windowname=windowname, crop=crop)
+            sta = saveWindow(filename, format, quality, windowname=windowname, crop=crop)
         else:
             # Get from OpenGL rendering
             if size == pf.canvas.getSize():
