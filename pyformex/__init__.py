@@ -403,6 +403,11 @@ def debugt(s, level):
     debug(f"{time.time()}: {s}")
 
 
+def verbosity(verbose):
+    """Check that verbosity is equal or higher than given value"""
+    return options.verbose >= verbose
+
+
 def verbose(verbose, *args, **kargs):
     """Print a message if the verbosity is high enough"""
     if options.verbose >= verbose:

@@ -33,7 +33,7 @@ from pyformex import gui
 from pyformex import plugins
 from pyformex.gui import widgets, toolbar, draw
 from pyformex.cmdtools import savePreferences
-from pyformex.gui.draw import _I, _G, _H, _T
+from pyformex.gui.draw import _I, _G, _C, _T
 
 
 def updateSettings(res, save=None):
@@ -218,12 +218,12 @@ def settings():
     gui_settings = [
         _G('Appearance', gui_appearance),
         _G('Components', [
-            _H('col1', gui_components),
-            _H('col2', gui_buttons, spacer=True),
+            _C('col1', gui_components),
+            _C('col2', gui_buttons, spacer=True),
         ]),
         _G('Options', [
-            _H('col1',gui_options1),
-            _H('col2',gui_options2),
+            _C('col1',gui_options1),
+            _C('col2',gui_options2),
         ]),
     ]
 
@@ -599,7 +599,7 @@ def setDebug():
     values = [getattr(pf.DEBUG, o) for o in options]
     items = [_I(o, bool(pf.options.debuglevel & v)) for o, v in zip(options, values)]
     n = (len(options)+1) // 2
-    cols = [_H('col', items[:n]), _H('col', items[n:]), ]
+    cols = [_C('col', items[:n]), _C('col', items[n:]), ]
     res = draw.askItems(cols)
     if res:
         print(res)

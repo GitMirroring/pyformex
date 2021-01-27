@@ -322,7 +322,7 @@ class Gui(QtWidgets.QMainWindow):
         on top, and a statusbar at the bottom.
         """
         pf.debug('Creating Main Window', pf.DEBUG.GUI)
-        self.on_exit = []
+        self.on_exit = set()
         QtWidgets.QMainWindow.__init__(self)
         self.fullscreen = False
         self.setWindowTitle(windowname)
@@ -876,7 +876,7 @@ class Gui(QtWidgets.QMainWindow):
         This substitute function will find the correct position from
         the xwininfo command output.
         """
-        res = xwininfo(self.winId())
+        res = xwininfo(windowid=self.winId())
         ax, ay, rx, ry = [int(res[key]) for key in [
             'Absolute upper-left X', 'Absolute upper-left Y',
             'Relative upper-left X', 'Relative upper-left Y',
@@ -884,16 +884,26 @@ class Gui(QtWidgets.QMainWindow):
         return ax-rx, ay-ry
 
 
-    def XGeometry(self):
-        """Get the main window position and size from the xwininfo command.
+    def XGeometry(self, border=True):
+        """Get the main window position and size.
 
+        Parameters
+        ----------
+        border: bool
+            If True (default), the returned geometry includes the
+            border frame. If set to False, the border is excluded.
+
+        Returns
+        -------
+        tuple (x,y,w,h)
+            A tuple of int with the top left position and the size
+            of the window geometry.
         """
-        res = xwininfo(self.winId())
-        x, y, w, h = [int(res[key]) for key in [
-            'Absolute upper-left X', 'Absolute upper-left Y',
-            'Width', 'Height',
-            ]]
-        return x, y, w, h
+        if border:
+            geom = self.frameGeometry()
+        else:
+            geom = self.geometry()
+        return geom.getRect()
 
 
     def writeSettings(self):
@@ -1013,8 +1023,17 @@ class Gui(QtWidgets.QMainWindow):
 
 
     def onExit(self, func):
-        """Register a function for execution on exit"""
-        self.on_exit.append(func)
+        """Register a function for execution on exit of the GUI.
+
+        Parameters
+        ----------
+        func: callable
+            A function to be called on exit of the GUI. There is
+            no guaranteed order of execution of the exit functions.
+        """
+        if not callable(func):
+            raise ValueError('func should be a callable')
+        self.on_exit.add(func)
 
 
     def closeEvent(self, event):
@@ -1036,6 +1055,12 @@ class Gui(QtWidgets.QMainWindow):
             script.force_finish()
         if exitDialog():
             self.drawlock.free()
+            pf.debug("Executing registered exit functions", pf.DEBUG.GUI)
+            for f in self.on_exit:
+                pf.debug(f, pf.DEBUG.GUI)
+                f()
+            self.writeSettings()
+            # allow user to see result before shutting down
             dooze = pf.cfg['gui/dooze']
             if dooze > 0:
                 print("Exiting in %s seconds" % dooze)
@@ -1045,11 +1070,6 @@ class Gui(QtWidgets.QMainWindow):
             sys.stdout.flush()
             sys.stderr = sys.__stderr__
             sys.stdout = sys.__stdout__
-            pf.debug("Executing registered exit functions", pf.DEBUG.GUI)
-            for f in self.on_exit:
-                pf.debug(f, pf.DEBUG.GUI)
-                f()
-            self.writeSettings()
             event.accept()
         else:
             event.ignore()
@@ -1139,10 +1159,37 @@ def exitDialog():
     return True
 
 
-def xwininfo(windowid=None, name=None):
-    """Returns the X window info parsed as a dict.
+def xwininfo(*, windowid=None, name=None):
+    """Get information about an X window.
 
-    Either the windowid or the window name has to be specified.
+    Returns the information about an X11 window as obtained from
+    the ``xwininfo`` command, but parsed as a dict. The window can
+    be specified by its id or by its name. If neither is provided,
+    the user needs to interactively select a window by clicking the
+    mouse in that window.
+
+    Parameters
+    ----------
+    windowid: str, optional
+        A hex string with the window id.
+    name: str
+        The window name, usually displayed in the top border decoration.
+    check_only: bool
+        If True, only check whether the window exists, but do not return
+        the info.
+
+    Returns
+    -------
+    dict
+        Return all the information obtained from calling
+        ``xwininfo`` for the specified or picked window.
+        If a window id or name is specified that does not exist,
+        an empty dict is returned.
+
+    Notes
+    -----
+    The window id of the pyFormex main window can be obtained from
+    pf.GUI.winId(). The name of the window is pf.Version().
     """
     cmd = 'xwininfo %s'
     if windowid is not None:
@@ -1195,17 +1242,6 @@ def pidofxwin(windowid):
         return int(pid)
 
     return None
-
-
-def windowExists(windowname):
-    """Check if a GUI window with the given name exists.
-
-    On X-Window systems, we can use the xwininfo command to find out whether
-    a window with the specified name exists.
-    """
-    P = process.run('xwininfo -name "%s" > /dev/null 2>&1' % windowname,
-                     shell=True)
-    return P.returncode == 0
 
 
 def findOldProcesses(max=16):

@@ -27,15 +27,16 @@
 
 import pyformex as pf
 
-def Size(widget):
+def Size(w):
     """Return the size of a widget as a tuple."""
-    s = widget.size()
-    return s.width(), s.height()
+    return w.width(), w.height()
 
-def Pos(widget):
-    """Return the position of a widget as a tuple."""
-    p = widget.pos()
-    return p.x(), p.y()
+def Pos(w):
+    """Return the relative position of a widget as a tuple.
+
+    This is the position relative to its parent.
+    """
+    return w.x(), w.y()
 
 def relPos(w, parent=None):
     """Return the position of a widget relative to a parent.
@@ -55,6 +56,19 @@ def relPos(w, parent=None):
         if not w:
             break
     return x, y
+
+def absRect(w):
+    """Return the absolute rectangle geometry of the widget as a tuple
+
+    Returns
+    -------
+    tuple:
+        (x,y,w,h) where x,y is the position relative to the screen origin.
+    """
+    x0, y0 = Pos(pf.GUI)
+    x, y = relPos(w)
+    w, h = Size(w)
+    return x+x0, y+y0, w, h
 
 def MaxSize(*args):
     """Return the maximum of a list of sizes"""

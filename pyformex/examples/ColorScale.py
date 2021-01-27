@@ -38,7 +38,7 @@ from pyformex.gui.colorscale import ColorScale, Palette
 from pyformex.opengl.decors import ColorLegend
 
 input_data = [
-    _H('', [
+    _C('', [
         _I('valrange', text='Value range type', choices=['Minimum-Medium-Maximum', 'Minimum-Maximum']),
         _I('maxval', 12.0, text='Maximum value'),
         _I('medval', 0.0, text='Medium value'),
@@ -55,7 +55,7 @@ input_data = [
         _I('minexp', 1.0, text='Low exponent'),
         _I('ncolors', 200, text='Number of colors'),
     ]),
-    _H('', [
+    _C('', [
         _T('Grid/Label', [
             _I('ngrid', -1, text='Number of grid intervals'),
             _I('linewidth', 1.5, text='Line width'),

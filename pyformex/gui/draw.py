@@ -47,11 +47,7 @@ from pyformex.gui import drawlock
 from pyformex.opengl import colors, actors, decors
 
 # Extra things that we want in the scripting language
-Dialog = widgets.Dialog
-_I = widgets.simpleInputItem
-_G = widgets.groupInputItem
-_H = widgets.hboxInputItem
-_T = widgets.tabInputItem
+from pyformex.gui.widgets import Dialog, _I, _G, _C, _T
 from pyformex.script import *
 from pyformex.lazy import *
 from pyformex.opengl.colors import *
@@ -1001,7 +997,8 @@ def flyAlong(path, upvector=[0., 1., 0.], sleeptime=None):
         wait()
         pf.canvas.display()
         pf.canvas.update()
-        image.saveNext()
+        if image.autoSaveOn():
+            image.saveNext()
 
     delay(saved)
     pf.GUI.enableButtons(pf.GUI.actions, ['Continue'], saved1)
@@ -2802,9 +2799,9 @@ def shrink(onoff, factor=None):
 
 
 ###########################################################################
-# Make _I, _G, _H, _T be included when doing 'from gui.draw import *'
+# Make _I, _G, _C, _T be included when doing 'from gui.draw import *'
 #
 
-__all__ = [n for n in list(globals().keys()) if not n.startswith('_')] + ['_I', '_G', '_H', '_T']
+__all__ = [n for n in list(globals().keys()) if not n.startswith('_')] + ['_I', '_G', '_C', '_T']
 
 ## End
