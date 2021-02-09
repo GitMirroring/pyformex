@@ -221,7 +221,7 @@ DIST_FILES = [
              includefiles=['.*\.py$'],
              ) + \
     listTree('pyformex/icons',
-             includefiles=['README','.*\.xpm$','.*\.png$']
+             includefiles=['README','.*\.xpm$','.*\.png$','.*\.gif$']
              ) + \
     listTree('pyformex/lib',
              includefiles=['.*\.c$','.*\.py$']

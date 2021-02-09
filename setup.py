@@ -164,6 +164,7 @@ def run_setup(with_cext):
         'pyformexrc',
         'icons/README',
         'icons/*.xpm',
+        'icons/*.gif',
         'icons/pyformex*.png',
         'icons/64x64/*',
         'fonts/*',
