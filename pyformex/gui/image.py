@@ -31,8 +31,8 @@ directly to a video file.
 
 The most important functions in this module are
 
-:func:`saveImage`: save (parts of) the GUI to an image file
-:func:`recordSession`: record (parts of) the GUI to a video file
+- :func:`saveImage`: save (parts of) the GUI to an image file
+- :func:`recordSession`: record (parts of) the GUI to a video file
 
 Attributes
 ----------
