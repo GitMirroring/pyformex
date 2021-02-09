@@ -125,9 +125,8 @@
 <span class="sd">Some extra tools to handle the camera.</span>
 <span class="sd">&quot;&quot;&quot;</span>
 
-
 <span class="kn">import</span> <span class="nn">pyformex</span> <span class="k">as</span> <span class="nn">pf</span>
-<span class="kn">from</span> <span class="nn">pyformex.gui.widgets</span> <span class="k">import</span> <span class="n">simpleInputItem</span> <span class="k">as</span> <span class="n">_I</span><span class="p">,</span> <span class="n">InputDialog</span> <span class="k">as</span> <span class="n">Dialog</span>
+<span class="kn">from</span> <span class="nn">pyformex.gui.widgets</span> <span class="k">import</span> <span class="n">simpleInputItem</span> <span class="k">as</span> <span class="n">_I</span><span class="p">,</span> <span class="n">Dialog</span>
 <span class="kn">from</span> <span class="nn">pyformex.arraytools</span> <span class="k">import</span> <span class="n">stuur</span>
 
 <span class="n">dialog</span> <span class="o">=</span> <span class="kc">None</span>
@@ -138,12 +137,12 @@
 
 <span class="k">def</span> <span class="nf">apply</span><span class="p">():</span>
     <span class="k">global</span> <span class="n">dialog</span>
-    <span class="n">dialog</span><span class="o">.</span><span class="n">acceptData</span><span class="p">()</span>
-    <span class="n">settings</span> <span class="o">=</span> <span class="n">dialog</span><span class="o">.</span><span class="n">results</span>
-    <span class="c1">#print settings</span>
-    <span class="n">cam</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">camera</span>
-    <span class="n">cam</span><span class="o">.</span><span class="n">setClip</span><span class="p">(</span><span class="n">settings</span><span class="p">[</span><span class="s1">&#39;near&#39;</span><span class="p">],</span> <span class="n">settings</span><span class="p">[</span><span class="s1">&#39;far&#39;</span><span class="p">])</span>
-    <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">update</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">dialog</span><span class="o">.</span><span class="n">validate</span><span class="p">():</span>
+        <span class="n">settings</span> <span class="o">=</span> <span class="n">dialog</span><span class="o">.</span><span class="n">results</span>
+        <span class="c1">#print settings</span>
+        <span class="n">cam</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">camera</span>
+        <span class="n">cam</span><span class="o">.</span><span class="n">setClip</span><span class="p">(</span><span class="n">settings</span><span class="p">[</span><span class="s1">&#39;near&#39;</span><span class="p">],</span> <span class="n">settings</span><span class="p">[</span><span class="s1">&#39;far&#39;</span><span class="p">])</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">update</span><span class="p">()</span>
 
 
 <span class="k">def</span> <span class="nf">close</span><span class="p">():</span>
@@ -202,14 +201,11 @@
                     <span class="n">default</span><span class="o">=</span><span class="s1">&#39;Close&#39;</span><span class="p">,</span>
                     <span class="p">)</span>
 
-    <span class="n">dialog</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-
     <span class="n">cam</span><span class="o">.</span><span class="n">modelview_callback</span> <span class="o">=</span> <span class="n">updateSettings</span></div>
 
 
 <span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__draw__&#39;</span><span class="p">:</span>
     <span class="n">showCameraTool</span><span class="p">()</span>
-    <span class="n">dialog</span><span class="o">.</span><span class="n">timeout</span> <span class="o">=</span> <span class="n">close</span>
 
 <span class="c1"># End</span>
 </pre></div>
@@ -237,7 +233,7 @@
     <span class="left">
         &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Oct 24, 2020.
+      Last updated on Feb 09, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

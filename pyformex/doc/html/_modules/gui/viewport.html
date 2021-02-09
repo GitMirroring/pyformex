@@ -478,8 +478,6 @@
 
         <span class="c1"># Define our private signals</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">signals</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">Communicate</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">CANCEL</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">CANCEL</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">DONE</span>   <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">DONE</span>
         <span class="c1">#</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">setMinimumSize</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="mi">32</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">setSizePolicy</span><span class="p">(</span><span class="n">QtWidgets</span><span class="o">.</span><span class="n">QSizePolicy</span><span class="o">.</span><span class="n">MinimumExpanding</span><span class="p">,</span> <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QSizePolicy</span><span class="o">.</span><span class="n">MinimumExpanding</span><span class="p">)</span>
@@ -886,8 +884,8 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">setMouse</span><span class="p">(</span><span class="n">LEFT</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">mouse_pick</span><span class="p">,</span> <span class="n">CTRL</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">setMouse</span><span class="p">(</span><span class="n">RIGHT</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">emit_done</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">setMouse</span><span class="p">(</span><span class="n">RIGHT</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">emit_cancel</span><span class="p">,</span> <span class="n">SHIFT</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">DONE</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">accept_selection</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">CANCEL</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cancel_selection</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">DONE</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">accept_selection</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">CANCEL</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cancel_selection</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">pick_mode</span> <span class="o">=</span> <span class="n">mode</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">pickable</span> <span class="o">=</span> <span class="n">pickable</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">selection_front</span> <span class="o">=</span> <span class="kc">None</span>
@@ -926,8 +924,8 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">resetMouse</span><span class="p">(</span><span class="n">LEFT</span><span class="p">,</span> <span class="n">CTRL</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">resetMouse</span><span class="p">(</span><span class="n">RIGHT</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">resetMouse</span><span class="p">(</span><span class="n">RIGHT</span><span class="p">,</span> <span class="n">SHIFT</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">DONE</span><span class="o">.</span><span class="n">disconnect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">accept_selection</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">CANCEL</span><span class="o">.</span><span class="n">disconnect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cancel_selection</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">DONE</span><span class="o">.</span><span class="n">disconnect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">accept_selection</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">CANCEL</span><span class="o">.</span><span class="n">disconnect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cancel_selection</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">pick_mode</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">pickable</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;FINISH SELECTION DONE&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">GUI</span><span class="p">)</span></div>
@@ -1165,8 +1163,8 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">setMouse</span><span class="p">(</span><span class="n">LEFT</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">mouse_draw</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">setMouse</span><span class="p">(</span><span class="n">RIGHT</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">emit_done</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">setMouse</span><span class="p">(</span><span class="n">RIGHT</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">emit_cancel</span><span class="p">,</span> <span class="n">SHIFT</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">DONE</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">accept_draw</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">CANCEL</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cancel_draw</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">DONE</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">accept_draw</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">CANCEL</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cancel_draw</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">drawmode</span> <span class="o">=</span> <span class="n">mode</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">zplane</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">zplane</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">drawing</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">coords</span><span class="p">)</span></div>
@@ -1176,8 +1174,8 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">resetMouse</span><span class="p">(</span><span class="n">LEFT</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">resetMouse</span><span class="p">(</span><span class="n">RIGHT</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">resetMouse</span><span class="p">(</span><span class="n">RIGHT</span><span class="p">,</span> <span class="n">SHIFT</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">DONE</span><span class="o">.</span><span class="n">disconnect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">accept_draw</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">CANCEL</span><span class="o">.</span><span class="n">disconnect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cancel_draw</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">DONE</span><span class="o">.</span><span class="n">disconnect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">accept_draw</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">CANCEL</span><span class="o">.</span><span class="n">disconnect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cancel_draw</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">drawmode</span> <span class="o">=</span> <span class="kc">None</span></div>
 
 <div class="viewcode-block" id="QtCanvas.accept_draw"><a class="viewcode-back" href="../../ref/gui.viewport.html#gui.viewport.QtCanvas.accept_draw">[docs]</a>    <span class="k">def</span> <span class="nf">accept_draw</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">clear</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
@@ -1279,8 +1277,8 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">setMouse</span><span class="p">(</span><span class="n">LEFT</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">mouse_draw_line</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">setMouse</span><span class="p">(</span><span class="n">RIGHT</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">emit_done</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">setMouse</span><span class="p">(</span><span class="n">RIGHT</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">emit_cancel</span><span class="p">,</span> <span class="n">SHIFT</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">DONE</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">accept_drawing</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">CANCEL</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cancel_drawing</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">DONE</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">accept_drawing</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">CANCEL</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cancel_drawing</span><span class="p">)</span>
         <span class="c1">#self.setCursorShape(&#39;pick&#39;)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">drawing_mode</span> <span class="o">=</span> <span class="n">mode</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">edit_mode</span> <span class="o">=</span> <span class="kc">None</span>
@@ -1301,8 +1299,8 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">resetMouse</span><span class="p">(</span><span class="n">LEFT</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">resetMouse</span><span class="p">(</span><span class="n">RIGHT</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">resetMouse</span><span class="p">(</span><span class="n">RIGHT</span><span class="p">,</span> <span class="n">SHIFT</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">DONE</span><span class="o">.</span><span class="n">disconnect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">accept_drawing</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">CANCEL</span><span class="o">.</span><span class="n">disconnect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cancel_drawing</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">DONE</span><span class="o">.</span><span class="n">disconnect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">accept_drawing</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">CANCEL</span><span class="o">.</span><span class="n">disconnect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cancel_drawing</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">drawing_mode</span> <span class="o">=</span> <span class="kc">None</span></div>
 
 <div class="viewcode-block" id="QtCanvas.accept_drawing"><a class="viewcode-back" href="../../ref/gui.viewport.html#gui.viewport.QtCanvas.accept_drawing">[docs]</a>    <span class="k">def</span> <span class="nf">accept_drawing</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">clear</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
@@ -1474,14 +1472,14 @@
 
 <span class="sd">        This is equivalent to pressing the ENTER button.&quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="n">action</span> <span class="o">==</span> <span class="n">RELEASE</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">DONE</span><span class="o">.</span><span class="n">emit</span><span class="p">()</span></div>
+            <span class="bp">self</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">DONE</span><span class="o">.</span><span class="n">emit</span><span class="p">()</span></div>
 
 <div class="viewcode-block" id="QtCanvas.emit_cancel"><a class="viewcode-back" href="../../ref/gui.viewport.html#gui.viewport.QtCanvas.emit_cancel">[docs]</a>    <span class="k">def</span> <span class="nf">emit_cancel</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">action</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Emit a CANCEL event by clicking the mouse.</span>
 
 <span class="sd">        This is equivalent to pressing the ESC button.&quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="n">action</span> <span class="o">==</span> <span class="n">RELEASE</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">CANCEL</span><span class="o">.</span><span class="n">emit</span><span class="p">()</span></div>
+            <span class="bp">self</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">CANCEL</span><span class="o">.</span><span class="n">emit</span><span class="p">()</span></div>
 
 
 <div class="viewcode-block" id="QtCanvas.draw_state_rect"><a class="viewcode-back" href="../../ref/gui.viewport.html#gui.viewport.QtCanvas.draw_state_rect">[docs]</a>    <span class="k">def</span> <span class="nf">draw_state_rect</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
@@ -1629,10 +1627,10 @@
         <span class="c1"># Make the clicked viewport the current one</span>
         <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">WAKEUP</span><span class="o">.</span><span class="n">emit</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">e</span><span class="o">.</span><span class="n">key</span><span class="p">()</span> <span class="o">==</span> <span class="n">ESC</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">CANCEL</span><span class="o">.</span><span class="n">emit</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">CANCEL</span><span class="o">.</span><span class="n">emit</span><span class="p">()</span>
             <span class="n">e</span><span class="o">.</span><span class="n">accept</span><span class="p">()</span>
         <span class="k">elif</span> <span class="n">e</span><span class="o">.</span><span class="n">key</span><span class="p">()</span> <span class="o">==</span> <span class="n">ENTER</span> <span class="ow">or</span> <span class="n">e</span><span class="o">.</span><span class="n">key</span><span class="p">()</span> <span class="o">==</span> <span class="n">RETURN</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">DONE</span><span class="o">.</span><span class="n">emit</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">DONE</span><span class="o">.</span><span class="n">emit</span><span class="p">()</span>
             <span class="n">e</span><span class="o">.</span><span class="n">accept</span><span class="p">()</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">e</span><span class="o">.</span><span class="n">ignore</span><span class="p">()</span></div>
@@ -2009,7 +2007,7 @@
     <span class="left">
         &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Oct 24, 2020.
+      Last updated on Feb 09, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

@@ -169,6 +169,7 @@
 <span class="sd">surface = &#39;Surface models (*.off *.gts *.stl)&#39;</span>
 <span class="sd">tetsurf = &#39;Tetgen surface (*.smesh)&#39;</span>
 <span class="sd">tetgen = &#39;Tetgen files (*.poly *.smesh *.ele *.face *.edge *.node *.neigh)&#39;</span>
+<span class="sd">video = &#39;Video (*.mp4)&#39;</span>
 <span class="sd">vtk = &#39;VTK types (*.vtk *.vtp)&#39;</span>
 <span class="sd">vtp = &#39;vtkPolyData file (*.vtp)&#39;</span>
 
@@ -529,9 +530,9 @@
     <span class="sd">&quot;&quot;&quot;Run an external command in a user friendly way.</span>
 
 <span class="sd">    This is equivalent with the :func:`system` function but has</span>
-<span class="sd">    verbose=True and check=True options on by default.</span>
+<span class="sd">    verbose=True option on by default.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="n">system</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="n">verbose</span><span class="p">,</span> <span class="n">check</span><span class="o">=</span><span class="n">check</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">system</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="n">verbose</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="killProcesses"><a class="viewcode-back" href="../ref/utils.html#utils.killProcesses">[docs]</a><span class="k">def</span> <span class="nf">killProcesses</span><span class="p">(</span><span class="n">pids</span><span class="p">,</span> <span class="n">signal</span><span class="o">=</span><span class="mi">15</span><span class="p">):</span>
@@ -752,6 +753,7 @@
 <span class="n">FileType</span><span class="p">(</span><span class="s1">&#39;tetsurf&#39;</span><span class="p">,</span> <span class="s1">&#39;Tetgen surface&#39;</span><span class="p">,</span> <span class="s1">&#39;smesh&#39;</span><span class="p">)</span>
 <span class="n">FileType</span><span class="p">(</span><span class="s1">&#39;tetgen&#39;</span><span class="p">,</span> <span class="s1">&#39;Tetgen files&#39;</span><span class="p">,</span> <span class="s1">&#39;poly&#39;</span><span class="p">,</span> <span class="s1">&#39;smesh&#39;</span><span class="p">,</span> <span class="s1">&#39;ele&#39;</span><span class="p">,</span> <span class="s1">&#39;face&#39;</span><span class="p">,</span>
          <span class="s1">&#39;edge&#39;</span><span class="p">,</span> <span class="s1">&#39;node&#39;</span><span class="p">,</span> <span class="s1">&#39;neigh&#39;</span><span class="p">)</span>
+<span class="n">FileType</span><span class="p">(</span><span class="s1">&#39;video&#39;</span><span class="p">,</span> <span class="s1">&#39;Video&#39;</span><span class="p">,</span> <span class="s1">&#39;mp4&#39;</span><span class="p">)</span>
 <span class="n">FileType</span><span class="p">(</span><span class="s1">&#39;vtk&#39;</span><span class="p">,</span> <span class="s1">&#39;VTK types&#39;</span><span class="p">,</span> <span class="s1">&#39;vtk&#39;</span><span class="p">,</span> <span class="s1">&#39;vtp&#39;</span><span class="p">)</span>
 <span class="n">FileType</span><span class="p">(</span><span class="s1">&#39;vtp&#39;</span><span class="p">,</span> <span class="s1">&#39;vtkPolyData file&#39;</span><span class="p">,</span> <span class="s1">&#39;vtp&#39;</span><span class="p">)</span>
 
@@ -790,17 +792,16 @@
 <span class="sd">    &#39;Abaqus or CalCuliX input files (*.inp)&#39;</span>
 <span class="sd">    &gt;&gt;&gt; fileDescription(&#39;doc&#39;)</span>
 <span class="sd">    &#39;DOC files (*.doc)&#39;</span>
-<span class="sd">    &gt;&gt;&gt; fileDescription(&#39;*.inp&#39;)</span>
-<span class="sd">    &#39;*.inp&#39;</span>
+<span class="sd">    &gt;&gt;&gt; fileDescription(&#39;Video (*.mp4 *.ogv)&#39;)</span>
+<span class="sd">    &#39;Video (*.mp4 *.ogv)&#39;</span>
 <span class="sd">    &gt;&gt;&gt; fileDescription(&#39;pgf&#39;,compr=True)</span>
 <span class="sd">    &#39;pyFormex geometry files (*.pgf *.pgf.gz *.pgf.bz2)&#39;</span>
-
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ftype</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
-        <span class="k">return</span> <span class="p">[</span><span class="n">FileTypes</span><span class="p">[</span><span class="n">f</span><span class="p">]</span><span class="o">.</span><span class="n">desc</span><span class="p">(</span><span class="n">compr</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">ftype</span><span class="p">]</span>
-    <span class="n">ftype</span> <span class="o">=</span> <span class="n">ftype</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
-    <span class="k">if</span> <span class="n">ftype</span> <span class="ow">in</span> <span class="n">FileTypes</span><span class="p">:</span>
-        <span class="n">ret</span> <span class="o">=</span> <span class="n">FileTypes</span><span class="p">[</span><span class="n">ftype</span><span class="p">]</span><span class="o">.</span><span class="n">desc</span><span class="p">(</span><span class="n">compr</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">fileDescription</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">compr</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">ftype</span><span class="p">]</span>
+    <span class="n">ltype</span> <span class="o">=</span> <span class="n">ftype</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">ltype</span> <span class="ow">in</span> <span class="n">FileTypes</span><span class="p">:</span>
+        <span class="n">ret</span> <span class="o">=</span> <span class="n">FileTypes</span><span class="p">[</span><span class="n">ltype</span><span class="p">]</span><span class="o">.</span><span class="n">desc</span><span class="p">(</span><span class="n">compr</span><span class="p">)</span>
     <span class="k">elif</span> <span class="n">ftype</span><span class="o">.</span><span class="n">isalnum</span><span class="p">():</span>
         <span class="n">ret</span> <span class="o">=</span> <span class="n">f</span><span class="s2">&quot;{ftype.upper()} files (*.</span><span class="si">{ftype}</span><span class="s2">)&quot;</span>
     <span class="k">else</span><span class="p">:</span>
@@ -936,6 +937,7 @@
 <span class="sd">    icons/64x64/right.png</span>
 <span class="sd">    &gt;&gt;&gt; print(findIcon(&#39;xyz&#39;).relative_to(pf.cfg[&#39;pyformexdir&#39;]))</span>
 <span class="sd">    icons/question.xpm</span>
+<span class="sd">    &gt;&gt;&gt; print(findIcon(&#39;recording&#39;).relative_to(pf.cfg[&#39;pyformexdir&#39;]))</span>
 
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">for</span> <span class="n">icondir</span> <span class="ow">in</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;gui/icondirs&#39;</span><span class="p">]:</span>
@@ -1211,7 +1213,7 @@
 <span class="sd">    This is a wrapper around Python&#39;s tempfile.TemporaryDirectory,</span>
 <span class="sd">    with the following differences:</span>
 
-<span class="sd">    - the default value for prefix is set to &#39;pyf_&#39;,</span>
+<span class="sd">    - the default value for prefix is set to ``pyf_``,</span>
 <span class="sd">    - it has an extra attribute &#39;.path&#39; returning the directory name as a Path,</span>
 <span class="sd">    - the context manager returns a Path instead of a str.</span>
 
@@ -1435,6 +1437,56 @@
 <span class="s2">   pyFormex messages) in a much nicer layout!</span>
 
 <span class="s2">&quot;&quot;&quot;</span> <span class="o">+</span> <span class="n">text</span>
+
+
+<div class="viewcode-block" id="convertText"><a class="viewcode-back" href="../ref/utils.html#utils.convertText">[docs]</a><span class="k">def</span> <span class="nf">convertText</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Convert a text to a format recognized by Qt.</span>
+
+<span class="sd">    Input text format is plain, html or reStructuredText.</span>
+<span class="sd">    Output text format is plain or html, with reStructuredText being</span>
+<span class="sd">    converted to html.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    text: str</span>
+<span class="sd">        A multiline string in one of the supported formats:</span>
+<span class="sd">        plain text, html or reStructuredText.</span>
+<span class="sd">    format: str, optional</span>
+<span class="sd">        The format of the text: one of &#39;plain&#39;, &#39;html&#39; ot &#39;rest&#39;. The</span>
+<span class="sd">        default &#39;&#39; will autorecognize the supported formats.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    text: str</span>
+<span class="sd">        The converted text, being either plain or html.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    For the conversion of reStructuredText to work,</span>
+<span class="sd">    the Python docutils have to be installed on the system.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; convertText(&#39;&#39;&#39;..</span>
+<span class="sd">    ...     Header</span>
+<span class="sd">    ...     ------</span>
+<span class="sd">    ... &#39;&#39;&#39;).startswith(&#39;&lt;?xml&#39;)</span>
+<span class="sd">    True</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="nb">format</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;plain&#39;</span><span class="p">,</span> <span class="s1">&#39;html&#39;</span><span class="p">,</span> <span class="s1">&#39;rest&#39;</span><span class="p">]:</span>
+        <span class="c1"># autorecognition of &#39;rest&#39;</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">text</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;..&#39;</span><span class="p">):</span>
+            <span class="nb">format</span> <span class="o">=</span> <span class="s1">&#39;rest&#39;</span>
+
+    <span class="c1"># conversion</span>
+    <span class="k">if</span> <span class="nb">format</span> <span class="o">==</span> <span class="s1">&#39;rest&#39;</span> <span class="ow">and</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;gui/rst2html&#39;</span><span class="p">]:</span>
+        <span class="c1"># Try conversion to html</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="n">rst2html</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">):</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span>
+
+    <span class="k">return</span> <span class="n">text</span></div>
 
 
 <div class="viewcode-block" id="forceReST"><a class="viewcode-back" href="../ref/utils.html#utils.forceReST">[docs]</a><span class="k">def</span> <span class="nf">forceReST</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">underline</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
@@ -2800,7 +2852,7 @@
     <span class="left">
         &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Oct 24, 2020.
+      Last updated on Feb 09, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

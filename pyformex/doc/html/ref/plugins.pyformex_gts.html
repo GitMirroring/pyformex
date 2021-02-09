@@ -204,6 +204,21 @@ intersection curve(s).</p>
 </dd></dl>
 
 <dl class="function">
+<dt id="plugins.pyformex_gts.gtsset">
+<code class="descclassname">plugins.pyformex_gts.</code><code class="descname">gtsset</code><span class="sig-paren">(</span><em>self</em>, <em>surf</em>, <em>op</em>, <em>filt=''</em>, <em>ext=''</em>, <em>curve=False</em>, <em>check=False</em>, <em>verbose=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/pyformex_gts.html#gtsset"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.pyformex_gts.gtsset" title="Permalink to this definition">¶</a></dt>
+<dd><p>Perform boolean/intersection methods on TriSurfaces.</p>
+<p>See the boolean/intersection methods for more info.
+Parameters not explained there:</p>
+<ul class="simple">
+<li><cite>filt</cite>: a filter command to be executed on the gtsset output</li>
+<li><cite>ext</cite>: extension of the result file</li>
+<li>curve: if True, an intersection curve is computed, else the surface.</li>
+</ul>
+<p>Returns the resulting TriSurface (curve=False), or Mesh with eltype
+Line2 (curve=True), or None if the input surfaces do not intersect.</p>
+</dd></dl>
+
+<dl class="function">
 <dt id="plugins.pyformex_gts.inside">
 <code class="descclassname">plugins.pyformex_gts.</code><code class="descname">inside</code><span class="sig-paren">(</span><em>self</em>, <em>pts</em>, <em>atol='auto'</em>, <em>multi=True</em>, <em>tmpdir=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/pyformex_gts.html#inside"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.pyformex_gts.inside" title="Permalink to this definition">¶</a></dt>
 <dd><p>Test which of the points pts are inside the surface.</p>
@@ -250,7 +265,7 @@ of points as obtained from pts.points().</p>
     <span class="left">
         &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Oct 24, 2020.
+      Last updated on Feb 02, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

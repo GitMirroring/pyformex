@@ -128,15 +128,6 @@
 <span class="kn">from</span> <span class="nn">pyformex.gui</span> <span class="k">import</span> <span class="n">QtCore</span>
 <span class="kn">from</span> <span class="nn">pyformex.gui</span> <span class="k">import</span> <span class="n">Signal</span>
 
-<span class="c1"># These have to disappear</span>
-<span class="n">SIGNAL</span> <span class="o">=</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">SIGNAL</span>
-
-<span class="c1"># signals</span>
-<span class="n">CANCEL</span> <span class="o">=</span> <span class="n">SIGNAL</span><span class="p">(</span><span class="s2">&quot;Cancel&quot;</span><span class="p">)</span>   <span class="c1"># cancel the operation, undoing it</span>
-<span class="n">DONE</span>   <span class="o">=</span> <span class="n">SIGNAL</span><span class="p">(</span><span class="s2">&quot;Done&quot;</span><span class="p">)</span>     <span class="c1"># accept and finish the operation</span>
-<span class="n">TIMEOUT</span> <span class="o">=</span> <span class="n">SIGNAL</span><span class="p">(</span><span class="s2">&quot;Timeout&quot;</span><span class="p">)</span>  <span class="c1"># terminate what was going on</span>
-
-
 
 <div class="viewcode-block" id="Signals"><a class="viewcode-back" href="../../ref/gui.signals.html#gui.signals.Signals">[docs]</a><span class="k">class</span> <span class="nc">Signals</span><span class="p">(</span><span class="n">QtCore</span><span class="o">.</span><span class="n">QObject</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;A class with all custom signals in pyFormex.</span>
@@ -153,6 +144,7 @@
 <span class="sd">    - TIMEOUT: terminate what was going on</span>
 <span class="sd">    - SAVE: save current rendering</span>
 <span class="sd">    - FULLSCREEN: toggle fullscreen mode</span>
+<span class="sd">    - VALIDATED: the dialog data were validated</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">CANCEL</span> <span class="o">=</span> <span class="n">Signal</span><span class="p">()</span>
     <span class="n">DONE</span>   <span class="o">=</span> <span class="n">Signal</span><span class="p">()</span>
@@ -160,7 +152,8 @@
     <span class="n">WAKEUP</span> <span class="o">=</span> <span class="n">Signal</span><span class="p">()</span>
     <span class="n">TIMEOUT</span> <span class="o">=</span> <span class="n">Signal</span><span class="p">()</span>
     <span class="n">SAVE</span> <span class="o">=</span> <span class="n">Signal</span><span class="p">()</span>
-    <span class="n">FULLSCREEN</span> <span class="o">=</span> <span class="n">Signal</span><span class="p">()</span></div>
+    <span class="n">FULLSCREEN</span> <span class="o">=</span> <span class="n">Signal</span><span class="p">()</span>
+    <span class="n">VALIDATED</span> <span class="o">=</span> <span class="n">Signal</span><span class="p">()</span></div>
 
 
 
@@ -190,7 +183,7 @@
     <span class="left">
         &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Oct 24, 2020.
+      Last updated on Feb 09, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

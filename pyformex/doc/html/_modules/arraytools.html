@@ -137,6 +137,24 @@
 
 <span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 
+<div class="viewcode-block" id="numpy_version"><a class="viewcode-back" href="../ref/arraytools.html#arraytools.numpy_version">[docs]</a><span class="k">def</span> <span class="nf">numpy_version</span><span class="p">():</span>
+    <span class="sd">&quot;&quot;&quot;Return the numpy version as a tuple of ints.</span>
+
+<span class="sd">    This allow easy comparison with some required version.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    tuple</span>
+<span class="sd">        A tuple of three ints with the version of the loaded numpy module.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; numpy_version() &gt; (1, 9, 2)</span>
+<span class="sd">    True</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">__version__</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">)))</span></div>
+
+
 <span class="c1"># NOTE: this overrides the Python builtin function abs. This is no</span>
 <span class="c1"># problem because np.abs works just like abs on a simple values and arrays.</span>
 <span class="c1"># But do not be tempted to override Python&#39;s sum with np.sum, because</span>
@@ -963,10 +981,10 @@
 <span class="sd">    &gt;&gt;&gt; X = np.array([[0.,1.,2.],[3.,4.,5.]])</span>
 <span class="sd">    &gt;&gt;&gt; splitar(X,2)</span>
 <span class="sd">    [array([[ 0.,  1.,  2.]]), array([[ 3.,  4.,  5.]])]</span>
-<span class="sd">    &gt;&gt;&gt; splitar(np.matrix(X),2,axis=-1)</span>
-<span class="sd">    [matrix([[ 0.,  1.],</span>
-<span class="sd">             [ 3.,  4.]]), matrix([[ 2.],</span>
-<span class="sd">             [ 5.]])]</span>
+<span class="sd">    &gt;&gt;&gt; splitar(X,2,axis=-1)</span>
+<span class="sd">    [array([[ 0.,  1.],</span>
+<span class="sd">            [ 3.,  4.]]), array([[ 2.],</span>
+<span class="sd">            [ 5.]])]</span>
 <span class="sd">    &gt;&gt;&gt; splitar(X,3)</span>
 <span class="sd">    [array([[ 0.,  1.,  2.],</span>
 <span class="sd">           [ 3.,  4.,  5.]])]</span>
@@ -3432,8 +3450,13 @@
     <span class="n">a</span> <span class="o">=</span> <span class="n">checkArray</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">ndim</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">permutations</span> <span class="o">==</span> <span class="s1">&#39;all&#39;</span><span class="p">:</span>
         <span class="c1"># Sort the rows</span>
-        <span class="n">perm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-        <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">take_along_axis</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">perm</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">numpy_version</span><span class="p">()</span> <span class="o">&gt;=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">0</span><span class="p">):</span>
+            <span class="n">perm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+            <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">take_along_axis</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">perm</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># Older numpy does not have take_along_axis</span>
+            <span class="n">a</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+            <span class="n">a</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
     <span class="k">elif</span> <span class="n">permutations</span> <span class="o">==</span> <span class="s1">&#39;roll&#39;</span><span class="p">:</span>
         <span class="c1"># Roll the rows until smallest is in front</span>
         <span class="n">perm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">minroll</span><span class="p">(</span><span class="n">ai</span><span class="p">)</span> <span class="k">for</span> <span class="n">ai</span> <span class="ow">in</span> <span class="n">a</span><span class="p">])</span>
@@ -5092,7 +5115,7 @@
     <span class="left">
         &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Oct 24, 2020.
+      Last updated on Feb 09, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

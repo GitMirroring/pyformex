@@ -142,7 +142,7 @@ pyFormex.</p>
 <dt id="gui.draw.closeDialog">
 <code class="descclassname">gui.draw.</code><code class="descname">closeDialog</code><span class="sig-paren">(</span><em>name</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#closeDialog"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.closeDialog" title="Permalink to this definition">¶</a></dt>
 <dd><p>Close the named dialog.</p>
-<p>Closes the InputDialog with the given name. If multiple dialogs are
+<p>Closes the Dialog with the given name. If multiple dialogs are
 open with the same name, all these dialogs are closed.</p>
 <p>This only works for dialogs owned by the pyFormex GUI.</p>
 </dd></dl>
@@ -192,7 +192,7 @@ The remaining arguments are passed to <a class="reference internal" href="#gui.d
 
 <dl class="function">
 <dt id="gui.draw.showText">
-<code class="descclassname">gui.draw.</code><code class="descname">showText</code><span class="sig-paren">(</span><em>text, itemtype='text', actions=[('OK', None)], modal=True, mono=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#showText"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.showText" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">showText</code><span class="sig-paren">(</span><em>text, itemtype='text', actions=[('OK',)], modal=True, mono=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#showText"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.showText" title="Permalink to this definition">¶</a></dt>
 <dd><p>Display a text in a dialog window.</p>
 <p>Creates a dialog window displaying some text. The dialog can be modal
 (blocking user input to the main window) or modeless.
@@ -307,7 +307,7 @@ to load the files in a running copy of Emacs.</p>
 
 <dl class="function">
 <dt id="gui.draw.askItems">
-<code class="descclassname">gui.draw.</code><code class="descname">askItems</code><span class="sig-paren">(</span><em>items</em>, <em>timeout=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#askItems"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.askItems" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">gui.draw.</code><code class="descname">askItems</code><span class="sig-paren">(</span><em>items</em>, <em>*</em>, <em>timeout=None</em>, <em>modal=True</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#askItems"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.askItems" title="Permalink to this definition">¶</a></dt>
 <dd><p>Ask the value of some items to the user.</p>
 <p>Create an interactive widget to let the user set the value of some items.
 The items are specified as a list of dictionaries. Each dictionary
@@ -318,12 +318,12 @@ simpleInputItem, a groupInputItem or a tabInputItem.</p>
 <p>For convenience, simple items can also be specified as a tuple.
 A tuple (key,value) will be transformed to a dict
 {‘key’:key, ‘value’:value}.</p>
-<p>See the widgets.InputDialog class for complete description of the
+<p>See the widgets.Dialog class for complete description of the
 available input items.</p>
 <p>A timeout (in seconds) can be specified to have the input dialog
 interrupted automatically and return the default values.</p>
 <p>The remaining arguments are keyword arguments that are passed to the
-widgets.InputDialog.getResult method.</p>
+widgets.Dialog.getResult method.</p>
 <p>Returns a dictionary with the results: for each input item there is a
 (key,value) pair. Returns an empty dictionary if the dialog was canceled.
 Sets the dialog timeout and accepted status in global variables.</p>
@@ -339,21 +339,20 @@ or if the user already closed the dialog, None is returned.</p>
 </dd></dl>
 
 <dl class="function">
-<dt id="gui.draw.dialogAccepted">
-<code class="descclassname">gui.draw.</code><code class="descname">dialogAccepted</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#dialogAccepted"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.dialogAccepted" title="Permalink to this definition">¶</a></dt>
-<dd><p>Returns True if the last askItems() dialog was accepted.</p>
-</dd></dl>
-
-<dl class="function">
-<dt id="gui.draw.dialogRejected">
-<code class="descclassname">gui.draw.</code><code class="descname">dialogRejected</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#dialogRejected"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.dialogRejected" title="Permalink to this definition">¶</a></dt>
-<dd><p>Returns True if the last askItems() dialog was rejected.</p>
-</dd></dl>
-
-<dl class="function">
-<dt id="gui.draw.dialogTimedOut">
-<code class="descclassname">gui.draw.</code><code class="descname">dialogTimedOut</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#dialogTimedOut"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.dialogTimedOut" title="Permalink to this definition">¶</a></dt>
-<dd><p>Returns True if the last askItems() dialog timed out.</p>
+<dt id="gui.draw.selectItems">
+<code class="descclassname">gui.draw.</code><code class="descname">selectItems</code><span class="sig-paren">(</span><em>choices</em>, <em>caption='Select from list'</em>, <em>default=[]</em>, <em>single=False</em>, <em>check=False</em>, <em>sort=False</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#selectItems"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.selectItems" title="Permalink to this definition">¶</a></dt>
+<dd><p>Ask the user to select one or more items from a list.</p>
+<p>This is a convenience function presenting a dialog with a single
+input item: an InputList. It allows the user to select one or more items
+from a list.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><em>list</em> – A list with the selected items</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="function">
@@ -779,20 +778,14 @@ sets the focus to the center of the picked points.</p>
 </dd></dl>
 
 <dl class="function">
-<dt id="gui.draw.set_edit_mode">
-<code class="descclassname">gui.draw.</code><code class="descname">set_edit_mode</code><span class="sig-paren">(</span><em>s</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#set_edit_mode"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.set_edit_mode" title="Permalink to this definition">¶</a></dt>
-<dd><p>Set the drawing edit mode.</p>
-</dd></dl>
-
-<dl class="function">
 <dt id="gui.draw.drawLinesInter">
 <code class="descclassname">gui.draw.</code><code class="descname">drawLinesInter</code><span class="sig-paren">(</span><em>mode='line'</em>, <em>single=False</em>, <em>func=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/draw.html#drawLinesInter"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.draw.drawLinesInter" title="Permalink to this definition">¶</a></dt>
 <dd><p>Enter interactive drawing mode and return the line drawing.</p>
 <p>See viewport.py for more details.
 This function differs in that it provides default displaying
 during the drawing operation and a button to stop the drawing operation.</p>
-<p>The drawing can be edited using the methods ‘undo’, ‘clear’ and ‘close’, which
-are presented in a combobox.</p>
+<p>The drawing can be edited using the methods ‘undo’, ‘clear’ and ‘close’,
+which are presented in a combobox.</p>
 </dd></dl>
 
 <dl class="function">
@@ -1662,7 +1655,7 @@ not reset it.</p>
     <span class="left">
         &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Oct 24, 2020.
+      Last updated on Feb 09, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

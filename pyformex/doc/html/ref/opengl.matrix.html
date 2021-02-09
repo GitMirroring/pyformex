@@ -120,17 +120,27 @@
   <div class="section" id="module-opengl.matrix">
 <span id="opengl-matrix-opengl-matrix-py"></span><span id="sec-ref-opengl-matrix"></span><h1>91. <a class="reference internal" href="#module-opengl.matrix" title="opengl.matrix: opengl/matrix.py"><code class="xref py py-mod docutils literal notranslate"><span class="pre">opengl.matrix</span></code></a> — opengl/matrix.py<a class="headerlink" href="#module-opengl.matrix" title="Permalink to this headline">¶</a></h1>
 <p>Python OpenGL framework for pyFormex</p>
-<p>This OpenGL framework is intended to replace (in due time)
-the current OpenGL framework in pyFormex.</p>
-<ol class="upperalpha simple" start="3">
-<li>2013 Benedict Verhegghe and the pyFormex project.</li>
-</ol>
 <div class="section" id="classes-defined-in-module-opengl-matrix">
 <h2>91.1. Classes defined in module opengl.matrix<a class="headerlink" href="#classes-defined-in-module-opengl-matrix" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="opengl.matrix.Vector4">
 <em class="property">class </em><code class="descclassname">opengl.matrix.</code><code class="descname">Vector4</code><a class="reference internal" href="../_modules/opengl/matrix.html#Vector4"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.matrix.Vector4" title="Permalink to this definition">¶</a></dt>
-<dd><p>One or more homogeneous coordinates</p>
+<dd><p>A set of homogeneous coordinates</p>
+<p>The input can be 3D or 4D coordinates. The results is always
+a 2-dimensional array: a single point has nrows=1.</p>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Vector4</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
+<span class="go">Vector4([[ 1.,  2.,  3.,  1.]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Vector4</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]])</span>
+<span class="go">Vector4([[ 1.,  2.,  3.,  1.],</span>
+<span class="go">         [ 4.,  5.,  6.,  1.]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Vector4</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mf">4.</span><span class="p">,</span> <span class="mf">5.</span><span class="p">,</span> <span class="mf">6.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">]])</span>
+<span class="go">Vector4([[ 1.,  2.,  3.,  0.],</span>
+<span class="go">         [ 4.,  5.,  6.,  1.]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Vector4</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">]])</span><span class="o">.</span><span class="n">dtype</span>
+<span class="go">dtype(&#39;float32&#39;)</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="class">
@@ -139,11 +149,16 @@ the current OpenGL framework in pyFormex.</p>
 <dd><p>A 4x4 transformation matrix for homogeneous coordinates.</p>
 <p>The matrix is to be used with post-multiplication on
 row vectors (i.e. OpenGL convention).</p>
-<ul class="simple">
-<li><cite>data</cite>: if specified, should be a (4,4) float array or compatible. Else
-a 4x4 identity matrix is created.</li>
-</ul>
-<p>Example:</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>data</strong> (<em>array_like</em><em> (</em><em>4</em><em>,</em><em>4</em><em>)</em><em>, </em><em>optional</em>) – If specified, should be a (4,4) float array or compatible. Else
+a 4x4 identity matrix is created.</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">I</span> <span class="o">=</span> <span class="n">Matrix4</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">I</span><span class="p">)</span>
 <span class="go">[[ 1.  0.  0.  0.]</span>
@@ -156,11 +171,11 @@ a 4x4 identity matrix is created.</li>
 another scaling factor):</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">scale</span><span class="p">([</span><span class="mf">4.</span><span class="p">,</span><span class="mf">4.</span><span class="p">,</span><span class="mf">4.</span><span class="p">])</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="mf">45.</span><span class="p">,[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="n">I</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="mf">45.</span><span class="p">,[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">])</span><span class="o">.</span><span class="n">scale</span><span class="p">([</span><span class="mf">2.</span><span class="p">,</span><span class="mf">2.</span><span class="p">,</span><span class="mf">2.</span><span class="p">])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
-<span class="go">[[ 0.  4.  0.  0.]</span>
-<span class="go"> [-4.  0.  0.  0.]</span>
-<span class="go"> [ 0.  0.  8.  0.]</span>
-<span class="go"> [ 0.  0.  0.  1.]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span>
+<span class="go">Matrix4([[ 0.,  4.,  0.,  0.],</span>
+<span class="go">         [-4.,  0.,  0.,  0.],</span>
+<span class="go">         [ 0.,  0.,  8.,  0.],</span>
+<span class="go">         [ 0.,  0.,  0.,  1.]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="p">(</span><span class="n">a</span><span class="o">==</span><span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
 <span class="go">True</span>
 </pre></div>
@@ -340,7 +355,7 @@ assumed to be 1, and the product is computed in an optimized way.</p>
     <span class="left">
         &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Oct 24, 2020.
+      Last updated on Jan 09, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

@@ -218,8 +218,8 @@
     <span class="n">coords</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">coords</span>
     <span class="n">elems</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">elems</span>
     <span class="k">with</span> <span class="n">utils</span><span class="o">.</span><span class="n">File</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="s1">&#39;wb&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fil</span><span class="p">:</span>
-        <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;OFF</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
-        <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;</span><span class="si">%d</span><span class="s2"> </span><span class="si">%d</span><span class="s2"> 0</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">coords</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">elems</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+        <span class="n">writeText</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="s2">&quot;OFF</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">writeText</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="s2">&quot;</span><span class="si">%d</span><span class="s2"> </span><span class="si">%d</span><span class="s2"> 0</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">coords</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">elems</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
         <span class="n">writeData</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="n">coords</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s1">&#39;</span><span class="si">%s</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">)</span>
         <span class="n">nelems</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full_like</span><span class="p">(</span><span class="n">elems</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">1</span><span class="p">],</span> <span class="n">elems</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
         <span class="n">elemdata</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">nelems</span><span class="p">,</span> <span class="n">elems</span><span class="p">])</span>
@@ -434,12 +434,12 @@
     <span class="n">edges</span> <span class="o">=</span> <span class="n">surf</span><span class="o">.</span><span class="n">getEdges</span><span class="p">()</span>
     <span class="n">faces</span> <span class="o">=</span> <span class="n">surf</span><span class="o">.</span><span class="n">getElemEdges</span><span class="p">()</span>
     <span class="k">with</span> <span class="n">utils</span><span class="o">.</span><span class="n">File</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="s1">&#39;wb&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fil</span><span class="p">:</span>
-        <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;</span><span class="si">{coords.shape[0]}</span><span class="s2"> </span><span class="si">{edges.shape[0]}</span><span class="s2"> &quot;</span>
-                  <span class="n">f</span><span class="s2">&quot;</span><span class="si">{faces.shape[0]}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s1">&#39;latin1&#39;</span><span class="p">))</span>
+        <span class="n">writeText</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="n">f</span><span class="s2">&quot;</span><span class="si">{coords.shape[0]}</span><span class="s2"> </span><span class="si">{edges.shape[0]}</span><span class="s2"> &quot;</span>
+                       <span class="n">f</span><span class="s2">&quot;</span><span class="si">{faces.shape[0]}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
         <span class="n">writeData</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="n">coords</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s1">&#39;</span><span class="si">%f</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">)</span>
         <span class="n">writeData</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="n">edges</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s1">&#39;</span><span class="si">%i</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">)</span>
         <span class="n">writeData</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="n">faces</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s1">&#39;</span><span class="si">%i</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">)</span>
-        <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;#GTS file written by {pf.Version()}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s1">&#39;latin1&#39;</span><span class="p">))</span>
+        <span class="n">writeText</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="n">f</span><span class="s2">&quot;#GTS file written by {pf.Version()}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">verbose</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">f</span><span class="s2">&quot;File size: {fn.size()} bytes&quot;</span><span class="p">)</span></div>
 
 
@@ -640,14 +640,12 @@
 <span class="sd">        will be reshaped to a 2D array, keeping the length of the last axis.</span>
 <span class="sd">    fmt: str, optional</span>
 <span class="sd">        A format string compatible with the array data type.</span>
-<span class="sd">        If not provided, the data are written using :func:`numpy.tofile`.</span>
-<span class="sd">        If provided, the data are written in text mode using</span>
-<span class="sd">        :func:`numpy.savetxt` with the specified `fmt`. The `sep` string</span>
-<span class="sd">        is inserted as delimiter between individual items and the `end`</span>
-<span class="sd">        string is inserted at the end of each row.</span>
-<span class="sd">        The format string should contain a valid format converter for a</span>
-<span class="sd">        a single data item. It may also contain the necessary spacing or</span>
-<span class="sd">        separator. Examples are &#39;%5i &#39; for int data and &#39;%f,&#39; or &#39;%10.3e&#39;</span>
+<span class="sd">        If not provided, the data are written as a single block</span>
+<span class="sd">        using :func:`numpy.tofile`.</span>
+<span class="sd">        If provided, the format string should contain a valid format</span>
+<span class="sd">        converter for a single data item. It may also contain the necessary</span>
+<span class="sd">        spacing or separator.</span>
+<span class="sd">        Examples are &#39;%5i &#39; for int data and &#39;%f,&#39; or &#39;%10.3e&#39;</span>
 <span class="sd">        for float data.</span>
 <span class="sd">    sep: str, optional</span>
 <span class="sd">        A string to be used as separator between single items.</span>
@@ -664,13 +662,13 @@
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; i = np.eye(3)</span>
 <span class="sd">    &gt;&gt;&gt; f = Path(&#39;test_filewrite.out&#39;)</span>
-<span class="sd">    &gt;&gt;&gt; with f.open(&#39;w&#39;) as fil:</span>
+<span class="sd">    &gt;&gt;&gt; with f.open(&#39;wb&#39;) as fil:</span>
 <span class="sd">    ...     writeData(fil,i,sep=&#39; &#39;)</span>
 <span class="sd">    &gt;&gt;&gt; f.size()</span>
 <span class="sd">    35</span>
 <span class="sd">    &gt;&gt;&gt; print(f.read_text())</span>
 <span class="sd">    1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0</span>
-<span class="sd">    &gt;&gt;&gt; with f.open(&#39;w&#39;) as fil:</span>
+<span class="sd">    &gt;&gt;&gt; with f.open(&#39;wb&#39;) as fil:</span>
 <span class="sd">    ...     writeData(fil,i,fmt=&#39;%.4f&#39;,sep=&#39; &#39;)</span>
 <span class="sd">    &gt;&gt;&gt; f.size()</span>
 <span class="sd">    63</span>
@@ -678,14 +676,26 @@
 <span class="sd">    1.0000 0.0000 0.0000</span>
 <span class="sd">    0.0000 1.0000 0.0000</span>
 <span class="sd">    0.0000 0.0000 1.0000</span>
-<span class="sd">    &lt;BLANKLINE&gt;</span>
+<span class="sd">    &gt;&gt;&gt; i = np.arange(24).reshape(2,3,4)</span>
+<span class="sd">    &gt;&gt;&gt; with f.open(&#39;wb&#39;) as fil:</span>
+<span class="sd">    ...     writeData(fil,i,fmt=&#39;%.4f&#39;,sep=&#39; &#39;)</span>
+<span class="sd">    &gt;&gt;&gt; print(f.read_text())</span>
+<span class="sd">    0.0000 1.0000 2.0000 3.0000</span>
+<span class="sd">    4.0000 5.0000 6.0000 7.0000</span>
+<span class="sd">    8.0000 9.0000 10.0000 11.0000</span>
+<span class="sd">    12.0000 13.0000 14.0000 15.0000</span>
+<span class="sd">    16.0000 17.0000 18.0000 19.0000</span>
+<span class="sd">    20.0000 21.0000 22.0000 23.0000</span>
 <span class="sd">    &gt;&gt;&gt; f.remove()</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="n">fmt</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">data</span><span class="o">.</span><span class="n">tofile</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="n">sep</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">np</span><span class="o">.</span><span class="n">savetxt</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="n">fmt</span><span class="p">,</span> <span class="n">delimiter</span><span class="o">=</span><span class="n">sep</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="n">end</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span>
-                   <span class="n">footer</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">comments</span><span class="o">=</span><span class="s1">&#39;# &#39;</span><span class="p">)</span>  <span class="c1"># REMOVED encoding=None)</span></div>
+        <span class="n">ncols</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">val</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">ncols</span><span class="p">)</span>
+        <span class="n">template</span> <span class="o">=</span> <span class="n">sep</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">fmt</span><span class="p">]</span> <span class="o">*</span> <span class="n">ncols</span><span class="p">)</span> <span class="o">+</span> <span class="n">end</span>
+        <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">val</span><span class="p">:</span>
+            <span class="n">writeText</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="n">template</span> <span class="o">%</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">v</span><span class="p">))</span></div>
 
 
 <div class="viewcode-block" id="writeIData"><a class="viewcode-back" href="../ref/filewrite.html#filewrite.writeIData">[docs]</a><span class="k">def</span> <span class="nf">writeIData</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">fmt</span><span class="p">,</span> <span class="n">ind</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">):</span>
@@ -701,10 +711,6 @@
 <span class="sd">        will be reshaped to a 2D array, keeping the length of the last axis.</span>
 <span class="sd">    fmt: str</span>
 <span class="sd">        A format string compatible with the array data type.</span>
-<span class="sd">        The data are written in text mode using</span>
-<span class="sd">        :func:`numpy.savetxt` with the specified `fmt`. The `sep` string</span>
-<span class="sd">        is inserted as delimiter between individual items and the `end`</span>
-<span class="sd">        string is inserted at the end of each row.</span>
 <span class="sd">        The format string should contain a valid format converter for a</span>
 <span class="sd">        a single data item. It may also contain the necessary spacing or</span>
 <span class="sd">        separator. Examples are &#39;%5i &#39; for int data and &#39;%f,&#39; or &#39;%10.3e&#39;</span>
@@ -716,10 +722,6 @@
 <span class="sd">        and the value will be automatically incremented for the other rows.</span>
 <span class="sd">    sep: str, optional</span>
 <span class="sd">        A string to be used as separator between single items.</span>
-<span class="sd">        If an empty string and no `fmt` is provided, the data are written</span>
-<span class="sd">        in binary mode. This is the default.</span>
-<span class="sd">        For any other string, the data are written in ascii mode with</span>
-<span class="sd">        the specified string inserted as separator between any two items.</span>
 <span class="sd">    end: str, optional</span>
 <span class="sd">        A string to be written at the end of the data block (if no `fmt`)</span>
 <span class="sd">        or at the end of each row (with `fmt`). The default value is a newline</span>
@@ -729,7 +731,7 @@
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; i = np.eye(3)</span>
 <span class="sd">    &gt;&gt;&gt; f = Path(&#39;test_filewrite.out&#39;)</span>
-<span class="sd">    &gt;&gt;&gt; with f.open(&#39;w&#39;) as fil:</span>
+<span class="sd">    &gt;&gt;&gt; with f.open(&#39;wb&#39;) as fil:</span>
 <span class="sd">    ...     writeIData(fil,i,fmt=&#39;%.4f&#39;,sep=&#39; &#39;)</span>
 <span class="sd">    &gt;&gt;&gt; f.size()</span>
 <span class="sd">    72</span>
@@ -737,10 +739,10 @@
 <span class="sd">    1  1.0000 0.0000 0.0000</span>
 <span class="sd">    2  0.0000 1.0000 0.0000</span>
 <span class="sd">    3  0.0000 0.0000 1.0000</span>
-<span class="sd">    &lt;BLANKLINE&gt;</span>
 <span class="sd">    &gt;&gt;&gt; f.remove()</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">val</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+    <span class="n">ncols</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">val</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">ncols</span><span class="p">)</span>
     <span class="n">nrows</span> <span class="o">=</span> <span class="n">val</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
     <span class="k">if</span> <span class="n">at</span><span class="o">.</span><span class="n">isInt</span><span class="p">(</span><span class="n">ind</span><span class="p">):</span>
         <span class="n">ind</span> <span class="o">=</span> <span class="n">ind</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">nrows</span><span class="p">)</span>
@@ -748,12 +750,28 @@
         <span class="n">ind</span> <span class="o">=</span> <span class="n">ind</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">ind</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">nrows</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Index should have same length as data&quot;</span><span class="p">)</span>
-    <span class="c1"># We need to write row by row</span>
-    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nrows</span><span class="p">):</span>
-        <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;</span><span class="si">{ind[i]:d}</span><span class="s2">  &quot;</span><span class="p">)</span>
-        <span class="n">np</span><span class="o">.</span><span class="n">savetxt</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="n">val</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="n">fmt</span><span class="o">=</span><span class="n">fmt</span><span class="p">,</span>
-                   <span class="n">delimiter</span><span class="o">=</span><span class="n">sep</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="n">end</span><span class="p">)</span></div>
+    <span class="n">template</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="si">%d</span><span class="s2">  &quot;</span> <span class="o">+</span> <span class="n">sep</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">fmt</span><span class="p">]</span> <span class="o">*</span> <span class="n">ncols</span><span class="p">)</span> <span class="o">+</span> <span class="n">end</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">ind</span><span class="p">,</span> <span class="n">val</span><span class="p">):</span>
+        <span class="n">writeText</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="n">template</span> <span class="o">%</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="o">*</span><span class="n">v</span><span class="p">))</span></div>
 
+
+<div class="viewcode-block" id="writeText"><a class="viewcode-back" href="../ref/filewrite.html#filewrite.writeText">[docs]</a><span class="k">def</span> <span class="nf">writeText</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Write text to a file opened in text or binary mode</span>
+
+<span class="sd">    text can be either str or bytes. If not matching the open mode,</span>
+<span class="sd">    text is encoded to/decoded from utf-8</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="s1">&#39;b&#39;</span> <span class="ow">in</span> <span class="n">fil</span><span class="o">.</span><span class="n">mode</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">):</span>
+            <span class="n">out</span> <span class="o">=</span> <span class="n">text</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">out</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s1">&#39;utf-8&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">):</span>
+            <span class="n">out</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s1">&#39;utf-8&#39;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">out</span> <span class="o">=</span> <span class="n">text</span>
+    <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">out</span><span class="p">)</span></div>
 
 
 <span class="c1"># End</span>
@@ -782,7 +800,7 @@
     <span class="left">
         &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Oct 24, 2020.
+      Last updated on Feb 09, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

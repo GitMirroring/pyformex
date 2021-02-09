@@ -469,14 +469,12 @@ the write(bytes) method, like a file opened in binary write mode.</li>
 <li><strong>data</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – A numerical array of int or float type. For output, the array
 will be reshaped to a 2D array, keeping the length of the last axis.</li>
 <li><strong>fmt</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a><em>, </em><em>optional</em>) – A format string compatible with the array data type.
-If not provided, the data are written using <code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.tofile()</span></code>.
-If provided, the data are written in text mode using
-<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.savetxt.html#numpy.savetxt" title="(in NumPy v1.19)"><code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.savetxt()</span></code></a> with the specified <cite>fmt</cite>. The <cite>sep</cite> string
-is inserted as delimiter between individual items and the <cite>end</cite>
-string is inserted at the end of each row.
-The format string should contain a valid format converter for a
-a single data item. It may also contain the necessary spacing or
-separator. Examples are ‘%5i ‘ for int data and ‘%f,’ or ‘%10.3e’
+If not provided, the data are written as a single block
+using <code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.tofile()</span></code>.
+If provided, the format string should contain a valid format
+converter for a single data item. It may also contain the necessary
+spacing or separator.
+Examples are ‘%5i ‘ for int data and ‘%f,’ or ‘%10.3e’
 for float data.</li>
 <li><strong>sep</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a><em>, </em><em>optional</em>) – A string to be used as separator between single items.
 If an empty string and no <cite>fmt</cite> is provided, the data are written
@@ -494,13 +492,13 @@ character.</li>
 <p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">i</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">&#39;test_filewrite.out&#39;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">f</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fil</span><span class="p">:</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">f</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s1">&#39;wb&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fil</span><span class="p">:</span>
 <span class="gp">... </span>    <span class="n">writeData</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span><span class="n">i</span><span class="p">,</span><span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">size</span><span class="p">()</span>
 <span class="go">35</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
 <span class="go">1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">f</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fil</span><span class="p">:</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">f</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s1">&#39;wb&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fil</span><span class="p">:</span>
 <span class="gp">... </span>    <span class="n">writeData</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span><span class="n">i</span><span class="p">,</span><span class="n">fmt</span><span class="o">=</span><span class="s1">&#39;</span><span class="si">%.4f</span><span class="s1">&#39;</span><span class="p">,</span><span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">size</span><span class="p">()</span>
 <span class="go">63</span>
@@ -508,7 +506,16 @@ character.</li>
 <span class="go">1.0000 0.0000 0.0000</span>
 <span class="go">0.0000 1.0000 0.0000</span>
 <span class="go">0.0000 0.0000 1.0000</span>
-<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">i</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">24</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">f</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s1">&#39;wb&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fil</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="n">writeData</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span><span class="n">i</span><span class="p">,</span><span class="n">fmt</span><span class="o">=</span><span class="s1">&#39;</span><span class="si">%.4f</span><span class="s1">&#39;</span><span class="p">,</span><span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+<span class="go">0.0000 1.0000 2.0000 3.0000</span>
+<span class="go">4.0000 5.0000 6.0000 7.0000</span>
+<span class="go">8.0000 9.0000 10.0000 11.0000</span>
+<span class="go">12.0000 13.0000 14.0000 15.0000</span>
+<span class="go">16.0000 17.0000 18.0000 19.0000</span>
+<span class="go">20.0000 21.0000 22.0000 23.0000</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">remove</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -528,10 +535,6 @@ the write(bytes) method, like a file opened in binary write mode.</li>
 <li><strong>data</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – A numerical array of int or float type. For output, the array
 will be reshaped to a 2D array, keeping the length of the last axis.</li>
 <li><strong>fmt</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – A format string compatible with the array data type.
-The data are written in text mode using
-<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.savetxt.html#numpy.savetxt" title="(in NumPy v1.19)"><code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.savetxt()</span></code></a> with the specified <cite>fmt</cite>. The <cite>sep</cite> string
-is inserted as delimiter between individual items and the <cite>end</cite>
-string is inserted at the end of each row.
 The format string should contain a valid format converter for a
 a single data item. It may also contain the necessary spacing or
 separator. Examples are ‘%5i ‘ for int data and ‘%f,’ or ‘%10.3e’
@@ -540,11 +543,7 @@ for float data.</li>
 should be equal to the numbe of rows in the (2D-reshaped) <cite>data</cite>
 array. If a single int, it specifies the index for the first row,
 and the value will be automatically incremented for the other rows.</li>
-<li><strong>sep</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a><em>, </em><em>optional</em>) – A string to be used as separator between single items.
-If an empty string and no <cite>fmt</cite> is provided, the data are written
-in binary mode. This is the default.
-For any other string, the data are written in ascii mode with
-the specified string inserted as separator between any two items.</li>
+<li><strong>sep</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a><em>, </em><em>optional</em>) – A string to be used as separator between single items.</li>
 <li><strong>end</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a><em>, </em><em>optional</em>) – A string to be written at the end of the data block (if no <cite>fmt</cite>)
 or at the end of each row (with <cite>fmt</cite>). The default value is a newline
 character.</li>
@@ -556,7 +555,7 @@ character.</li>
 <p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">i</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">&#39;test_filewrite.out&#39;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">f</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fil</span><span class="p">:</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">f</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s1">&#39;wb&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fil</span><span class="p">:</span>
 <span class="gp">... </span>    <span class="n">writeIData</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span><span class="n">i</span><span class="p">,</span><span class="n">fmt</span><span class="o">=</span><span class="s1">&#39;</span><span class="si">%.4f</span><span class="s1">&#39;</span><span class="p">,</span><span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">size</span><span class="p">()</span>
 <span class="go">72</span>
@@ -564,10 +563,17 @@ character.</li>
 <span class="go">1  1.0000 0.0000 0.0000</span>
 <span class="go">2  0.0000 1.0000 0.0000</span>
 <span class="go">3  0.0000 0.0000 1.0000</span>
-<span class="go">&lt;BLANKLINE&gt;</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">remove</span><span class="p">()</span>
 </pre></div>
 </div>
+</dd></dl>
+
+<dl class="function">
+<dt id="filewrite.writeText">
+<code class="descclassname">filewrite.</code><code class="descname">writeText</code><span class="sig-paren">(</span><em>fil</em>, <em>text</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/filewrite.html#writeText"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#filewrite.writeText" title="Permalink to this definition">¶</a></dt>
+<dd><p>Write text to a file opened in text or binary mode</p>
+<p>text can be either str or bytes. If not matching the open mode,
+text is encoded to/decoded from utf-8</p>
 </dd></dl>
 
 </div>
@@ -603,7 +609,7 @@ character.</li>
     <span class="left">
         &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Oct 24, 2020.
+      Last updated on Dec 15, 2020.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

@@ -123,7 +123,7 @@
 <h2>40.1. Classes defined in module gui.appMenu<a class="headerlink" href="#classes-defined-in-module-gui-appmenu" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="gui.appMenu.AppMenu">
-<em class="property">class </em><code class="descclassname">gui.appMenu.</code><code class="descname">AppMenu</code><span class="sig-paren">(</span><em>title</em>, <em>dir=None</em>, <em>files=None</em>, <em>mode='app'</em>, <em>ext=None</em>, <em>recursive=None</em>, <em>max=0</em>, <em>autoplay=False</em>, <em>toplevel=True</em>, <em>parent=None</em>, <em>before=None</em>, <em>runall=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#AppMenu"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.AppMenu" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">gui.appMenu.</code><code class="descname">AppMenu</code><span class="sig-paren">(</span><em>title</em>, <em>dir=None</em>, <em>files=None</em>, <em>mode='app'</em>, <em>ext=None</em>, <em>recursive=None</em>, <em>max=0</em>, <em>autoplay=False</em>, <em>toplevel=True</em>, <em>parent=None</em>, <em>before=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#AppMenu"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.AppMenu" title="Permalink to this definition">¶</a></dt>
 <dd><p>A menu of pyFormex applications in a directory or list.</p>
 <p>This class creates a menu of pyFormex applications or scripts
 collected from a directory or specified as a list of modules.
@@ -226,6 +226,14 @@ when you created a new script file.</p>
 </dd></dl>
 
 <dl class="method">
+<dt id="gui.appMenu.AppMenu.listApps">
+<code class="descname">listApps</code><span class="sig-paren">(</span><em>recursive=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#AppMenu.listApps"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.AppMenu.listApps" title="Permalink to this definition">¶</a></dt>
+<dd><p>Returns the full AppNAme of all apps under this menu.</p>
+<p>The default recursive=True includes all apps under submenus as well.</p>
+<p>This is only for app mode menus!</p>
+</dd></dl>
+
+<dl class="method">
 <dt id="gui.appMenu.AppMenu.run">
 <code class="descname">run</code><span class="sig-paren">(</span><em>action</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#AppMenu.run"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.AppMenu.run" title="Permalink to this definition">¶</a></dt>
 <dd><p>Run the selected app.</p>
@@ -242,42 +250,14 @@ and run it if play==True.</p>
 
 <dl class="method">
 <dt id="gui.appMenu.AppMenu.runAll">
-<code class="descname">runAll</code><span class="sig-paren">(</span><em>startfrom='A'</em>, <em>stopat='['</em>, <em>count=-1</em>, <em>recursive=True</em>, <em>random=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#AppMenu.runAll"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.AppMenu.runAll" title="Permalink to this definition">¶</a></dt>
-<dd><p>Run all apps with a name in the range [startfrom,stopat].</p>
+<code class="descname">runAll</code><span class="sig-paren">(</span><em>startfrom='A'</em>, <em>stopat='['</em>, <em>count=-1</em>, <em>recursive=True</em>, <em>timeout=1.0</em>, <em>pause=1.0</em>, <em>random=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#AppMenu.runAll"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.AppMenu.runAll" title="Permalink to this definition">¶</a></dt>
+<dd><p>Run all apps with a name in the range [startfrom,stopat[.</p>
 <p>Runs the apps with a name &gt;= <cite>startfrom</cite> and &lt; <cite>stopat</cite>.
 The default will run all apps starting with a capital (like
 the examples). Specify None to disable the limit.
 If count is positive, at most count scripts are executed.
 If recursive is True, also the files in submenu are played.
 If random is True, the files in any submenu are shuffled before running.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.appMenu.AppMenu.runAllNext">
-<code class="descname">runAllNext</code><span class="sig-paren">(</span><em>offset=1</em>, <em>count=-1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#AppMenu.runAllNext"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.AppMenu.runAllNext" title="Permalink to this definition">¶</a></dt>
-<dd><p>Run a sequence of apps, starting with the current plus offset.</p>
-<p>If a positive count is specified, at most count scripts
-will be run.
-A nonzero offset may be specified to not start with the current
-script.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.appMenu.AppMenu.runCurrent">
-<code class="descname">runCurrent</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#AppMenu.runCurrent"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.AppMenu.runCurrent" title="Permalink to this definition">¶</a></dt>
-<dd><p>Run the current app, or the first if none was played yet.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.appMenu.AppMenu.runNextApp">
-<code class="descname">runNextApp</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#AppMenu.runNextApp"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.AppMenu.runNextApp" title="Permalink to this definition">¶</a></dt>
-<dd><p>Run the next app, or the first if none was played yet.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.appMenu.AppMenu.runRandom">
-<code class="descname">runRandom</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#AppMenu.runRandom"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.AppMenu.runRandom" title="Permalink to this definition">¶</a></dt>
-<dd><p>Run a random script.</p>
 </dd></dl>
 
 <dl class="method">
@@ -397,7 +377,7 @@ replaced.</p>
     <span class="left">
         &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Oct 24, 2020.
+      Last updated on Jan 09, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

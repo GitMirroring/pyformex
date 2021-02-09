@@ -229,7 +229,8 @@
 <span class="sd">    - If a string is passed as `args` and `shell` is False, the string is</span>
 <span class="sd">      automatically tokenized into an args list.</span>
 
-<span class="sd">    - The output of the command is captured by default.</span>
+<span class="sd">    - If no stdout nor stderr are specified, the output of the command</span>
+<span class="sd">      is captured by default. Use capture_output=False to not capture.</span>
 
 <span class="sd">    - The `encoding` is set to &#39;utf-8&#39; by default, so that stdout</span>
 <span class="sd">      and stderr return as strings.</span>
@@ -302,6 +303,10 @@
 <span class="sd">    &gt;&gt;&gt; P.stdout.strip(&#39;\\n&#39;) == os.getcwd()</span>
 <span class="sd">    True</span>
 
+<span class="sd">    &gt;&gt;&gt; P = run(&quot;pwd&quot;, stdout=subprocess.PIPE)</span>
+<span class="sd">    &gt;&gt;&gt; P.stdout.strip(&#39;\\n&#39;) == os.getcwd()</span>
+<span class="sd">    True</span>
+
 <span class="sd">    &gt;&gt;&gt; P = run(&quot;echo &#39;This is stderr&#39; &gt; /dev/stderr&quot;, shell=True)</span>
 <span class="sd">    &gt;&gt;&gt; P.stderr</span>
 <span class="sd">    &#39;This is stderr\\n&#39;</span>
@@ -331,27 +336,24 @@
 <span class="sd">    &lt;BLANKLINE&gt;</span>
 
 <span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># TODO: remove this when we make Python 3.7 the minimum</span>
+    <span class="c1"># FIX FOR PYTHON 3.6 (has no capture_output parameter)</span>
+    <span class="kn">import</span> <span class="nn">sys</span>
+    <span class="k">if</span> <span class="n">sys</span><span class="o">.</span><span class="n">hexversion</span> <span class="o">&lt;</span> <span class="mh">0x03070000</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">capture_output</span> <span class="ow">and</span> <span class="s1">&#39;stdout&#39;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kargs</span> <span class="ow">and</span> <span class="s1">&#39;stderr&#39;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kargs</span><span class="p">:</span>
+            <span class="n">kargs</span><span class="p">[</span><span class="s1">&#39;stdout&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">PIPE</span>
+            <span class="n">kargs</span><span class="p">[</span><span class="s1">&#39;stderr&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">PIPE</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="c1"># REMOVE till here</span>
+        <span class="k">if</span> <span class="n">capture_output</span> <span class="ow">and</span> <span class="s1">&#39;stdout&#39;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kargs</span> <span class="ow">and</span> <span class="s1">&#39;stderr&#39;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kargs</span><span class="p">:</span>
+            <span class="n">kargs</span><span class="p">[</span><span class="s1">&#39;capture_output&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+
     <span class="n">shell</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">kargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;shell&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">))</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">args</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">shell</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
         <span class="c1"># Tokenize the command line</span>
         <span class="n">args</span> <span class="o">=</span> <span class="n">shlex</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">shell</span> <span class="ow">and</span> <span class="s1">&#39;executable&#39;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kargs</span><span class="p">:</span>
         <span class="n">kargs</span><span class="p">[</span><span class="s1">&#39;executable&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;SHELL&#39;</span><span class="p">,</span> <span class="s1">&#39;/bin/sh&#39;</span><span class="p">)</span>
-
-    <span class="c1"># TODO: remove this when we make Python 3.7 the minimum</span>
-    <span class="c1"># FIX FOR PYTHON 3.6 (has no capture_output parameter)</span>
-    <span class="kn">import</span> <span class="nn">sys</span>
-    <span class="k">if</span> <span class="n">sys</span><span class="o">.</span><span class="n">hexversion</span> <span class="o">&lt;</span> <span class="mh">0x03070000</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">capture_output</span><span class="p">:</span>
-            <span class="k">if</span> <span class="p">(</span><span class="s1">&#39;stdout&#39;</span> <span class="ow">in</span> <span class="n">kargs</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="s1">&#39;stderr&#39;</span> <span class="ow">in</span> <span class="n">kargs</span><span class="p">):</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;stdout and stderr arguments may not be used &#39;</span>
-                                 <span class="s1">&#39;with capture_output.&#39;</span><span class="p">)</span>
-            <span class="n">kargs</span><span class="p">[</span><span class="s1">&#39;stdout&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">PIPE</span>
-            <span class="n">kargs</span><span class="p">[</span><span class="s1">&#39;stderr&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">PIPE</span>
-    <span class="c1"># REMOVE till here</span>
-
-    <span class="k">if</span> <span class="s1">&#39;stdout&#39;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kargs</span> <span class="ow">and</span> <span class="s1">&#39;stderr&#39;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kargs</span><span class="p">:</span>
-        <span class="n">kargs</span><span class="p">[</span><span class="s1">&#39;capture_output&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">capture_output</span>
 
     <span class="k">if</span> <span class="n">encoding</span><span class="p">:</span>
         <span class="n">kargs</span><span class="p">[</span><span class="s1">&#39;encoding&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">encoding</span>
@@ -399,7 +401,7 @@
 <span class="sd">    Note</span>
 <span class="sd">    ----</span>
 <span class="sd">    This function will immediately return after creating the subprocess</span>
-<span class="sd">    and thus not wait for the command to terminate, nor return its</span>
+<span class="sd">    and does not wait for the command to terminate, nor return its</span>
 <span class="sd">    outcome. The user if fully responsible for handling the communication</span>
 <span class="sd">    with the process, its termination, and the capture of its outcome.</span>
 <span class="sd">    If you just want to wait for the command to finish, and capture</span>
@@ -493,7 +495,7 @@
     <span class="left">
         &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Oct 24, 2020.
+      Last updated on Feb 09, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

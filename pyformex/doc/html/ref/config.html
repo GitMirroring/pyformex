@@ -247,6 +247,8 @@ method calls.</p>
 <span class="go">Dict({&#39;aa&#39;: &#39;aa&#39;, &#39;rng&#39;: [0, 1, 2]})</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">C</span><span class="p">[</span><span class="s1">&#39;cc/aa&#39;</span><span class="p">]</span>
 <span class="go">&#39;aa&#39;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span>
+<span class="go">[&#39;aa&#39;, &#39;bb&#39;, &#39;cc&#39;, &#39;cc/aa&#39;, &#39;cc/rng&#39;]</span>
 </pre></div>
 </div>
 <p>Create a new Config with default lookup in C</p>
@@ -261,6 +263,8 @@ method calls.</p>
 <span class="go">&#39;aa&#39;</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">D</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;cc/aa&#39;</span><span class="p">,</span><span class="s1">&#39;zorro&#39;</span><span class="p">)</span>      <span class="c1"># but get method does not cascade!</span>
 <span class="go">&#39;zorro&#39;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">D</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span>
+<span class="go">[]</span>
 </pre></div>
 </div>
 <p>Setting values in D will store them in D while C remains unchanged.</p>
@@ -323,7 +327,7 @@ removeLocals to false.</p>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>filename</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – Path of a text file in Config format.</td>
 </tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>Config</em> – Returns the Config self, update with the settings read from
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>Config</em> – Returns the Config self, updated with the settings read from
 the specified file.</td>
 </tr>
 </tbody>
@@ -364,7 +368,17 @@ line separators, if you want to be able to read it back.</p>
 <dt id="config.Config.keys">
 <code class="descname">keys</code><span class="sig-paren">(</span><em>descend=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/config.html#Config.keys"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#config.Config.keys" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the keys in the config.</p>
-<p>By default this descends one level of Dicts.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>descend</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a><em>, </em><em>optional</em>) – If True (default) also reports the keys in Dict objects with
+the combined section/item keys. This is the proper use for a
+Config with optional sections.
+If False, no keys in sections are reported, only the section names.</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="method">
@@ -426,7 +440,7 @@ on a file and executed.</p>
     <span class="left">
         &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Oct 24, 2020.
+      Last updated on Feb 02, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

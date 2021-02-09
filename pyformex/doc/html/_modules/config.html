@@ -284,6 +284,8 @@
 <span class="sd">    Dict({&#39;aa&#39;: &#39;aa&#39;, &#39;rng&#39;: [0, 1, 2]})</span>
 <span class="sd">    &gt;&gt;&gt; C[&#39;cc/aa&#39;]</span>
 <span class="sd">    &#39;aa&#39;</span>
+<span class="sd">    &gt;&gt;&gt; C.keys()</span>
+<span class="sd">    [&#39;aa&#39;, &#39;bb&#39;, &#39;cc&#39;, &#39;cc/aa&#39;, &#39;cc/rng&#39;]</span>
 
 <span class="sd">    Create a new Config with default lookup in C</span>
 
@@ -298,6 +300,8 @@
 <span class="sd">    &#39;aa&#39;</span>
 <span class="sd">    &gt;&gt;&gt; D.get(&#39;cc/aa&#39;,&#39;zorro&#39;)      # but get method does not cascade!</span>
 <span class="sd">    &#39;zorro&#39;</span>
+<span class="sd">    &gt;&gt;&gt; D.keys()</span>
+<span class="sd">    []</span>
 
 <span class="sd">    Setting values in D will store them in D while C remains unchanged.</span>
 
@@ -400,7 +404,7 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        Config</span>
-<span class="sd">            Returns the Config self, update with the settings read from</span>
+<span class="sd">            Returns the Config self, updated with the settings read from</span>
 <span class="sd">            the specified file.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">Config</span><span class="o">.</span><span class="n">_filename</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
@@ -589,7 +593,13 @@
 <div class="viewcode-block" id="Config.keys"><a class="viewcode-back" href="../ref/config.html#config.Config.keys">[docs]</a>    <span class="k">def</span> <span class="nf">keys</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">descend</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the keys in the config.</span>
 
-<span class="sd">        By default this descends one level of Dicts.</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        descend: bool, optional</span>
+<span class="sd">            If True (default) also reports the keys in Dict objects with</span>
+<span class="sd">            the combined section/item keys. This is the proper use for a</span>
+<span class="sd">            Config with optional sections.</span>
+<span class="sd">            If False, no keys in sections are reported, only the section names.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">keys</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">Dict</span><span class="o">.</span><span class="n">keys</span><span class="p">(</span><span class="bp">self</span><span class="p">))</span>
         <span class="k">if</span> <span class="n">descend</span><span class="p">:</span>
@@ -636,7 +646,7 @@
     <span class="left">
         &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Oct 24, 2020.
+      Last updated on Feb 09, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

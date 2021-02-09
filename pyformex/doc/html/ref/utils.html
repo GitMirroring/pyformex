@@ -175,6 +175,7 @@ an instance of <a class="reference internal" href="#utils.FileType" title="utils
 <span class="go">surface = &#39;Surface models (*.off *.gts *.stl)&#39;</span>
 <span class="go">tetsurf = &#39;Tetgen surface (*.smesh)&#39;</span>
 <span class="go">tetgen = &#39;Tetgen files (*.poly *.smesh *.ele *.face *.edge *.node *.neigh)&#39;</span>
+<span class="go">video = &#39;Video (*.mp4)&#39;</span>
 <span class="go">vtk = &#39;VTK types (*.vtk *.vtp)&#39;</span>
 <span class="go">vtp = &#39;vtkPolyData file (*.vtp)&#39;</span>
 </pre></div>
@@ -303,7 +304,7 @@ format:<div class="highlight-default notranslate"><div class="highlight"><pre><s
 <p>This is a wrapper around Python’s tempfile.TemporaryDirectory,
 with the following differences:</p>
 <ul class="simple">
-<li>the default value for prefix is set to ‘<a href="#id1"><span class="problematic" id="id2">pyf_</span></a>’,</li>
+<li>the default value for prefix is set to <code class="docutils literal notranslate"><span class="pre">pyf_</span></code>,</li>
 <li>it has an extra attribute ‘.path’ returning the directory name as a Path,</li>
 <li>the context manager returns a Path instead of a str.</li>
 </ul>
@@ -804,7 +805,7 @@ communicate with the started subprocess.</p>
 <code class="descclassname">utils.</code><code class="descname">command</code><span class="sig-paren">(</span><em>cmd</em>, <em>verbose=True</em>, <em>check=True</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#command"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.command" title="Permalink to this definition">¶</a></dt>
 <dd><p>Run an external command in a user friendly way.</p>
 <p>This is equivalent with the <a class="reference internal" href="#utils.system" title="utils.system"><code class="xref py py-func docutils literal notranslate"><span class="pre">system()</span></code></a> function but has
-verbose=True and check=True options on by default.</p>
+verbose=True option on by default.</p>
 </dd></dl>
 
 <dl class="function">
@@ -911,8 +912,8 @@ his filters himself.</li>
 <span class="go">&#39;Abaqus or CalCuliX input files (*.inp)&#39;</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">fileDescription</span><span class="p">(</span><span class="s1">&#39;doc&#39;</span><span class="p">)</span>
 <span class="go">&#39;DOC files (*.doc)&#39;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">fileDescription</span><span class="p">(</span><span class="s1">&#39;*.inp&#39;</span><span class="p">)</span>
-<span class="go">&#39;*.inp&#39;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fileDescription</span><span class="p">(</span><span class="s1">&#39;Video (*.mp4 *.ogv)&#39;</span><span class="p">)</span>
+<span class="go">&#39;Video (*.mp4 *.ogv)&#39;</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">fileDescription</span><span class="p">(</span><span class="s1">&#39;pgf&#39;</span><span class="p">,</span><span class="n">compr</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="go">&#39;pyFormex geometry files (*.pgf *.pgf.gz *.pgf.bz2)&#39;</span>
 </pre></div>
@@ -1044,6 +1045,7 @@ no match was found.</td>
 <span class="go">icons/64x64/right.png</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">findIcon</span><span class="p">(</span><span class="s1">&#39;xyz&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;pyformexdir&#39;</span><span class="p">]))</span>
 <span class="go">icons/question.xpm</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">findIcon</span><span class="p">(</span><span class="s1">&#39;recording&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;pyformexdir&#39;</span><span class="p">]))</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1279,6 +1281,43 @@ call this function when pyFormex is starting up.</p>
 ‘http-example-com-blog-some-article-s-title’
 &gt;&gt;&gt; slugify(“&amp;MenuItem”)
 ‘menuitem’</p>
+</dd></dl>
+
+<dl class="function">
+<dt id="utils.convertText">
+<code class="descclassname">utils.</code><code class="descname">convertText</code><span class="sig-paren">(</span><em>text</em>, <em>format=''</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#convertText"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.convertText" title="Permalink to this definition">¶</a></dt>
+<dd><p>Convert a text to a format recognized by Qt.</p>
+<p>Input text format is plain, html or reStructuredText.
+Output text format is plain or html, with reStructuredText being
+converted to html.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>text</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – A multiline string in one of the supported formats:
+plain text, html or reStructuredText.</li>
+<li><strong>format</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a><em>, </em><em>optional</em>) – The format of the text: one of ‘plain’, ‘html’ ot ‘rest’. The
+default ‘’ will autorecognize the supported formats.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><strong>text</strong> (<em>str</em>) – The converted text, being either plain or html.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Notes</p>
+<p>For the conversion of reStructuredText to work,
+the Python docutils have to be installed on the system.</p>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">convertText</span><span class="p">(</span><span class="s1">&#39;&#39;&#39;..</span>
+<span class="gp">... </span><span class="s1">    Header</span>
+<span class="gp">... </span><span class="s1">    ------</span>
+<span class="gp">... </span><span class="s1">&#39;&#39;&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;&lt;?xml&#39;</span><span class="p">)</span>
+<span class="go">True</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="function">
@@ -1931,7 +1970,7 @@ To search other containers, add handlers to iterate over their contents:</p>
     <span class="left">
         &copy; Copyright 2004-2020, Benedict Verhegghe.
     </span>
-      Last updated on Oct 24, 2020.
+      Last updated on Feb 09, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
