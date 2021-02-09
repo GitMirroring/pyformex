@@ -841,7 +841,7 @@ def findIcon(name):
     >>> print(findIcon('xyz').relative_to(pf.cfg['pyformexdir']))
     icons/question.xpm
     >>> print(findIcon('recording').relative_to(pf.cfg['pyformexdir']))
-
+    icons/recording.gif
     """
     for icondir in pf.cfg['gui/icondirs']:
         for icontype in pf.cfg['gui/icontypes']:
@@ -875,7 +875,7 @@ def listIconNames(dirs=None, types=None):
     >>> listIconNames([pf.cfg['icondir'] / '64x64'])[:4]
     ['down', 'ff', 'info', 'lamp']
     >>> listIconNames(types=['.xpm'])[:4]
-    ['clock', 'dist-angle', 'down', 'far']
+    ['clock', 'dist-angle', 'down', 'empty']
     """
     if dirs is None:
         dirs = pf.cfg['gui/icondirs']
