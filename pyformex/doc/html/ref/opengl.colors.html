@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>7. opengl.colors — Playing with colors. &#8212; pyFormex 2.1 documentation</title>
+    <title>7. opengl.colors — Playing with colors. &#8212; pyFormex 2.1-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="gui.draw.html" title="6. gui.draw — Create 3D graphical representations."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -148,33 +148,47 @@ RGB values in 0..1 range and luminance.</p>
 <dt id="opengl.colors.GLcolor">
 <code class="descclassname">opengl.colors.</code><code class="descname">GLcolor</code><span class="sig-paren">(</span><em>color</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/colors.html#GLcolor"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.colors.GLcolor" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert a color to an OpenGL RGB color.</p>
-<p>The output is a tuple of three RGB float values ranging from 0.0 to 1.0.
-The input can be any of the following:</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>color</strong> (<a class="reference internal" href="../glossary.html#term-color-like"><span class="xref std std-term">color_like</span></a>) – <p>Data specifying an RGB color. THis can be any of the following:</p>
 <ul class="simple">
 <li>a QColor</li>
 <li>a string specifying the X11 name of the color</li>
 <li>a hex string ‘#RGB’ with 1 to 4 hexadecimal digits per color</li>
 <li>a tuple or list of 3 integer values in the range 0..255</li>
 <li>a tuple or list of 3 float values in the range 0.0..1.0</li>
+<li>a single float value in the range 0.0..1.0: this will be converted
+to a grey value</li>
 </ul>
-<p>Any other input may give unpredictable results.</p>
-<p>Examples:
-&gt;&gt;&gt; GLcolor(‘red’)
-(1.0, 0.0, 0.0)
-&gt;&gt;&gt; GLcolor(‘indianred’) # doctest: +ELLIPSIS
-(0.8039…, 0.3607…, 0.3607…)
-&gt;&gt;&gt; GLcolor(‘grey90’) # doctest: +ELLIPSIS
-(0.8980…,  0.8980…,  0.8980…)
-&gt;&gt;&gt; print(GLcolor(‘#ff0000’))
-(1.0, 0.0, 0.0)
-&gt;&gt;&gt; GLcolor(red)
-(1.0, 0.0, 0.0)
-&gt;&gt;&gt; GLcolor([200,200,255])
-(0.7843137254901961, 0.7843137254901961, 1.0)
-&gt;&gt;&gt; GLcolor([1.,1.,1.])
-(1.0, 1.0, 1.0)
-&gt;&gt;&gt; GLcolor(0.6)
-(0.6, 0.6, 0.6)</p>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>tuple</em> – A tuple of three RGB float values in the range 0.0..1.0.</td>
+</tr>
+<tr class="field-odd field"><th class="field-name">Raises:</th><td class="field-body">ValueError: If the input is not one of the accepted data.</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">GLcolor</span><span class="p">(</span><span class="s1">&#39;red&#39;</span><span class="p">)</span>
+<span class="go">(1.0, 0.0, 0.0)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">GLcolor</span><span class="p">(</span><span class="s1">&#39;indianred&#39;</span><span class="p">)</span> <span class="c1"># doctest: +ELLIPSIS</span>
+<span class="go">(0.8039..., 0.3607..., 0.3607...)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">GLcolor</span><span class="p">(</span><span class="s1">&#39;grey90&#39;</span><span class="p">)</span> <span class="c1"># doctest: +ELLIPSIS</span>
+<span class="go">(0.8980...,  0.8980...,  0.8980...)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">GLcolor</span><span class="p">(</span><span class="s1">&#39;#ff0000&#39;</span><span class="p">))</span>
+<span class="go">(1.0, 0.0, 0.0)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">GLcolor</span><span class="p">(</span><span class="n">red</span><span class="p">)</span>
+<span class="go">(1.0, 0.0, 0.0)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">GLcolor</span><span class="p">([</span><span class="mi">200</span><span class="p">,</span><span class="mi">200</span><span class="p">,</span><span class="mi">255</span><span class="p">])</span>
+<span class="go">(0.7843137254901961, 0.7843137254901961, 1.0)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">GLcolor</span><span class="p">([</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">1.</span><span class="p">])</span>
+<span class="go">(1.0, 1.0, 1.0)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">GLcolor</span><span class="p">(</span><span class="mf">0.6</span><span class="p">)</span>
+<span class="go">(0.6, 0.6, 0.6)</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="function">
@@ -331,15 +345,15 @@ contrast better with black.</p>
         <li class="right" >
           <a href="gui.draw.html" title="6. gui.draw — Create 3D graphical representations."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
-        &copy; Copyright 2004-2020, Benedict Verhegghe.
+        &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Oct 24, 2020.
+      Last updated on Feb 09, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

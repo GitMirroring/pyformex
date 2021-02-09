@@ -36,7 +36,7 @@ from pyformex.opengl.textext import *
 
 def run():
     reset()
-    smoothwire()
+    smooth()
 
     res = askItems([
         _I('w', 3, text='width', tooltip='Number of unit squares along the width'),

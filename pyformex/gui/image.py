@@ -25,42 +25,40 @@
 
 This module defines some functions that can be used to save the
 OpenGL rendering and the pyFormex GUI to image files. There are even
-provisions for automatic saving to a series of files and creating
-a movie from these images.
+functions for automatically saving multiple renderings to a series of
+files, for creating a movie from these images and for recording the GUI
+directly to a video file.
+
+The most important functions in this module are
+
+- :func:`saveImage`: save (parts of) the GUI to an image file
+- :func:`recordSession`: record (parts of) the GUI to a video file
+
+Attributes
+----------
+extent_choices: list of str.
+    A list of the available window extents that can be saved. Currently it
+    contains the following options:
+
+    - 'canvas': the current OpenGL viewport (pf.canvas),
+    - 'all': all the OpenGL viewports,
+    - 'central': the central widget of the GUI, including all the OpenGL
+      viewports at once,
+    - 'window': the pyFormex GUI main window,
+    - 'border': the pyFormex GUI main window including the border decorations,
+    - 'screen': the full X11 (primary) screen.
+tool_choices: list of str
+    A list of the available tools for saving images.
 """
 
 from OpenGL import GL
+from PIL import Image
 
 import pyformex as pf
+from pyformex import utils
 from pyformex import Path
 from pyformex.gui import QtGui
-from pyformex import utils
-from pyformex.gui.qtutils import relPos
-
-
-# The image formats recognized by pyFormex
-image_formats_qt = []
-image_formats_qtr = []
-image_formats_gl2ps = []
-image_formats_fromeps = []
-
-
-def imageFormats(mode='w'):
-    """Return a list of the valid image formats.
-
-    image formats are lower case strings as 'png', 'gif', 'ppm', 'eps', etc.
-    The available image formats are derived from the installed software.
-
-    Parameters:
-
-    - `mode`: 'w' or 'r', for formats that can be written or read.
-    """
-    if mode == 'r':
-        return image_formats_qtr
-    else:
-        return image_formats_qt + image_formats_gl2ps + image_formats_fromeps
-
-
+from pyformex.gui import qtutils
 
 # global parameters for multisave mode
 multisave = None
@@ -68,24 +66,100 @@ multisave = None
 # imported module
 gl2ps = None
 
-def initialize():
-    """Initialize the image module."""
-    global image_formats_qt, image_formats_qtr, image_formats_gl2ps, image_formats_fromeps, gl2ps, _producer, _gl2ps_types
+# The image formats recognized by pyFormex
+image_formats = {
+    'qt': None,
+    'pil': None,
+    'magick': None,
+    'gl2ps': None,
+}
 
-    # Find interesting supporting software
-    utils.External.has('imagemagick')
-    # Set some globals
-    pf.debug("Loading Image Formats", pf.DEBUG.IMAGE)
-    image_formats_qt = [f.toStr() for f in QtGui.QImageWriter.supportedImageFormats()]
-    image_formats_qtr = [f.toStr() for f in QtGui.QImageReader.supportedImageFormats()]
-    if pf.cfg['gui/imagesfromeps']:
-        pf.image_formats_qt = []
 
+def get_image_formats_qt():
+    """List the image formats supported by :class:`~Qt.QtGui.QImage`
+
+    Returns
+    -------
+    formats_r: list of str
+        List of image formats that can be read by QImage
+    formats_w: list of str
+        List of image formats that can be written by QImage
+    """
+    formats_r = [f.toStr() for f in QtGui.QImageReader.supportedImageFormats()]
+    formats_w = [f.toStr() for f in QtGui.QImageWriter.supportedImageFormats()]
+    return formats_r, formats_w
+
+
+def get_image_formats_pil():
+    """List the image formats supported by PIL
+
+    Returns
+    -------
+    formats_r: list of str
+        List of image formats that can be read by PIL
+    formats_w: list of str
+        List of image formats that can be written by PIL
+    """
+    Image.init()
+    formats_r = [f.strip('.') for f in Image.EXTENSION]
+    formats_w = formats_r
+    return formats_r, formats_w
+
+
+def get_image_formats_magick():
+    """List the image formats supported by ImageMagick
+
+    Returns
+    -------
+    formats_r: list of str
+        List of image formats that can be read by ImageMagick
+    formats_w: list of str
+        List of image formats that can be written by ImageMagick
+    """
+    if not utils.External.has('imagemagick'):
+        # ImageMagick not installed/detected
+        return [], []
+    # Detection with external ImageMagick command
+    P = utils.system("identify -list format")
+    if P.returncode != 0:
+        return [], []
+    formats_r = []
+    formats_w = []
+    ok = False
+    for line in P.stdout.split('\n'):
+        if line[:8] == '-'*8:
+            ok = True
+            continue
+        s = line.split()
+        if len(s) > 3:
+            fmt, mod, sup = s[:3]
+            if fmt == '*':
+                break
+            if len(sup) != 3:
+                continue
+            fmt = fmt.strip('*').lower()
+            if sup[0] == 'r':
+                formats_r.append(fmt)
+            if sup[1] == 'w':
+                formats_w.append(fmt)
+    return formats_r, formats_w
+
+
+def get_image_formats_gl2ps():
+    """List the image formats supported by gl2ps
+
+    Returns
+    -------
+    formats_r: list of str
+        An empty list, since gl2ps is write only.
+    formats_w: list of str
+        List of image formats that can be written by gl2ps
+    """
+    global gl2ps, _producer, _gl2ps_types
     if utils.Module.has('gl2ps'):
-
         import gl2ps
-
-        _producer = pf.Version() + ' (%s)' % pf.cfg['help/website', '']
+        # set some globals
+        _producer = f"{pf.Version()} ({pf.cfg['help/website']})"
         _gl2ps_types = {
             'ps': gl2ps.GL2PS_PS,
             'eps': gl2ps.GL2PS_EPS,
@@ -97,118 +171,233 @@ def initialize():
                 'svg': gl2ps.GL2PS_SVG,
                 'pgf': gl2ps.GL2PS_PGF,
                 })
-        image_formats_gl2ps = [fmt for fmt in _gl2ps_types]
-        image_formats_fromeps = ['ppm', 'png', 'jpeg', 'rast', 'tiff',
-                                     'xwd', 'y4m']
-    pf.debug("""
-Qt image types for saving: %s
-Qt image types for input: %s
-gl2ps image types: %s
-image types converted from EPS: %s""" % (image_formats_qt, image_formats_qtr, image_formats_gl2ps, image_formats_fromeps), pf.DEBUG.IMAGE|pf.DEBUG.INFO)
+        return [], [fmt for fmt in _gl2ps_types]
+    else:
+        return [], []
 
 
-def checkImageFormat(fmt, verbose=True):
-    """Checks image format; if verbose, warn if it is not.
+def get_image_formats(tool):
+    """Return the image formats supported by a specific tool.
 
-    Returns the image format, or None if it is not OK.
+    Detects and stores the formats or returns the already detected
+    and stored formats.
+
+    Parameters
+    ----------
+    tool: str
+        The key corresponding with the tool to be used to read/write
+        the image file.
+        It should be one of 'qt', 'pil', 'magick', 'gl2ps'.
+
+    Returns
+    -------
+    formats_r: list of str
+        List of the supported formats in read operations.
+    formats_w: list of str
+        List of the supported formats in write operations.
+
+    Notes
+    -----
+    The returned formats are lower case strings corresponding with the
+    conventional filename extension without the leading dot.
+    Examples: 'png', 'gif'.
     """
-    pf.debug("Format requested: %s" % fmt, pf.DEBUG.IMAGE)
-    pf.debug("Formats available: %s" % imageFormats(), pf.DEBUG.IMAGE)
-    if fmt in imageFormats():
+    if image_formats[tool] is None:
+        detect = globals()['get_image_formats_' + str(tool)]
+        image_formats[tool] = detect()
+        pf.debug(f"Detected image formats for {tool}:"
+                 f" {image_formats[tool]}", pf.DEBUG.IMAGE)
+    return image_formats[tool]
+
+
+def imageFormats(tool=None, mode=None):
+    """Detect and return the list of supported image formats.
+
+    pyFormex supports reading and writing image files through different
+    underlying tools: 'qt', 'PIL', 'ImageMagick', 'gl2ps'.
+    Each tool has its own supported set of image formats, often different
+    for reading and writing.
+    In pyFormex, image formats are lowercase strings corresponding with the
+    conventional filename extension without the leading dot. Examples are
+    'png', 'gif', 'ppm', 'eps', 'jpg', 'jpeg'.
+
+    Parameters
+    ----------
+    tool: str, optional
+        If specified, it is a key corresponding with the underlying tool
+        to be used to read/write the image file. It should be one of
+        'qt', 'pil', 'magick', 'gl2ps'. If not specified, returns
+        a dict with results for all tools.
+    mode: 'r' | 'w', optional
+        The purpose of the format: read or write. If not specified, returns
+        results for both. This parameter can only be used if tool is specified
+        as well.
+
+    Returns
+    -------
+    list, tuple or dict
+        If both tool and mode are specified, returns a list with the
+        supported formats by that tool for the specified mode. The list
+        contains lower case strings corresponding with the conventional
+        filename extension without the leading dot. Examples are
+        'png', 'gif', 'ppm', 'eps', 'jpg', 'jpeg'.
+
+        If mode is not specified, returns a tuple (formats_r, formats_w)
+        where formats_r is the list of supported formats for reading, and
+        formats_w for writing.
+
+        Without parameters, returns a dict where the keys are the valid
+        tool names and the values are the corresponding (formats_r, formats_w)
+        tuples.
+
+    """
+    if tool is None:
+        for tool in image_formats:
+            get_image_formats(tool)
+        return image_formats
+
+    get_image_formats(tool)
+    formats = image_formats[tool]
+    if mode == 'r':
+        return formats[0]
+    elif mode == 'w':
+        return formats[1]
+    else:
+        return formats
+
+
+def checkImageFormat(tool, mode, fmt, verbose=True):
+    """Check that an image format is supported by tool and mode.
+
+    Parameters
+    ----------
+    tool: str
+        The key corresponding with the tool to be used to read/write
+        the image file.
+        It should be one of 'qt', 'pil', 'magick', 'gl2ps'.
+    mode: 'r' | 'w'
+        The purpose of the format: read or write.
+    fmt: str
+        The image format to check.
+    verbose: bool
+        If True, a warning message will be displayed to the user
+        if the format is not supported.
+
+    Returns
+    -------
+    str | None
+        The image format if it is supported by the specified
+        tool and mode, or else None.
+    """
+    pf.debug(f"Format requested: {tool}, {mode}, {fmt}", pf.DEBUG.IMAGE)
+    if fmt in imageFormats(tool, mode):
         if fmt == 'tex' and verbose:
-            pf.warning("This will only write a LaTeX fragment to include the 'eps' image\nYou have to create the .eps image file separately.\n")
+            pf.warning("This will only write a LaTeX fragment to include"
+                       " the 'eps' image\nYou have to create the .eps"
+                       " image file separately.\n")
         return fmt
     else:
         if verbose:
             from pyformex.gui import draw
-            draw.error("Sorry, can not save in %s format!\n"
-                       "I suggest you use 'png' format ;)"%fmt)
+            draw.error(f"Sorry, can not save in {fmt} format!\n"
+                       "I suggest you use 'png' format ;)")
         return None
 
 
-def imageFormatFromExt(ext):
-    """Determine the image format from an extension.
+# TODO: should we keep this undocumented old functionality?
+def convertEPS(epsfile, tofile, fmt):
+    epsfile = Path(epsfile)
+    if epsfile.exists():
+        cmd = f"pstopnm -portrait -stdout {epsfile}"
+        if fmt != 'ppm':
+            cmd += f" | pnmto{fmt} > {tofile}"
+        utils.command(cmd, shell=True)
 
-    The extension may or may not have an initial dot and may be in upper or
-    lower case. The format is equal to the extension characters in lower case.
-    If the supplied extension is empty, the default format 'png' is returned.
+
+######## LOW LEVEL FUNCTIONS ###############
+
+def save_qt(filename, format, quality=-1, canvas=None, size=None, alpha=False):
+    """Save an OpenGL canvas rendering as an image file.
+
+    Saves a :class:`~gui.viewport.QtCanvas` rendering using the Qt library
+    functions. This provides the 'qt' tool functionality of :func:`saveImage`,
+    which is the prefered user level function for saving pyFormex renderings
+    to image files.
+
+    Parameters
+    ----------
+    filename: :term:`path_like`
+        The file path to which to save the image.
+    format: str
+        One of the supported image formats. Any format supported by QImage
+        for writing. The list can be got from ``imageFormats('qt', 'w')``.
+    quality: int, optional
+        The image quality for compressed formats.
+    canvas: :class:`~gui.viewport.QtCanvas`, optional
+        The canvas to be saved. If not specified, the current active canvas
+        is used.
+    size: tuple of int, optional
+        A tuple (width, height) specifying the size of the output image.
+        The default is to use the canvas size
+
+    See Also
+    --------
+    saveImage: the recommended high level versatile image saving function
+    save_window: save the pyFormex window as image file
+    save_gl2ps: save the OpenGL rendering in a vector format
     """
-    if len(ext) > 0:
-        if ext[0] == '.':
-            ext = ext[1:]
-        fmt = ext.lower()
-    else:
-        fmt = 'png'
-    return fmt
-
-
-##### LOW LEVEL FUNCTIONS ##########
-
-def save_canvas(canvas, fn, fmt=None, quality=-1, size=None, alpha=False):
-    """Save the rendering on canvas as an image file.
-
-    canvas specifies the qtcanvas rendering window.
-    fn is the name of the file
-    fmt is the image file format. The default is taken from the filename.
-    """
+    pf.debug(f"save_qt", pf.DEBUG.IMAGE)
     # make sure we have the current content displayed (on top)
     canvas.makeCurrent()
     canvas.raise_()
     canvas.display()
     pf.app.processEvents()
 
-    fn = Path(fn)
-    if fmt is None:
-        fmt = fn.lsuffix.strip('.')
-    if fmt in image_formats_qt:
+    sta = 1  # Flag failure
+    filename = Path(filename)
+    if format is None:
+        format = filename.lsuffix.strip('.')
+    if format in imageFormats('qt', 'w'):
         pf.debug("Image format can be saved by Qt", pf.DEBUG.IMAGE)
-        if size is None:
+        if size is None or size == canvas.getSize():
             #
             # Use direct grabbing from current buffer
+            # TODO: We could grab from the OpenGL buffers here!!
             #
             GL.glFlush()
-            pf.debug("Saving image from opengl buffer with size %sx%s" % canvas.getSize(), pf.DEBUG.IMAGE)
+            pf.debug(f"Saving image from opengl buffer with"
+                     f"size {canvas.getSize()}", pf.DEBUG.IMAGE)
             qim = canvas.grabFrameBuffer(withAlpha=alpha)
         else:
+            # Render in an off-screen buffer and grab from there
+            # TODO: the offscreen buffer should be properly initialized
+            # according to the current canvas
+            #
             wc, hc = canvas.getSize()
             try:
                 w, h = size
             except Exception:
                 w, h = wc, hc
-            pf.debug("Saving image from virtual buffer with size %sx%s" % (w, h), pf.DEBUG.IMAGE)
+            pf.debug(f"Saving image from virtual buffer with size {w}x{h}",
+                     pf.DEBUG.IMAGE)
             qim = canvas.image(w, h, remove_alpha=not alpha)
 
-        pf.debug("Image has alpha channel: %s" % qim.hasAlphaChannel())
-        print("SAVING %s in format %s with quality %s" % (fn, fmt, quality))
-        if qim.save(fn, fmt, quality):
+        pf.debug(f"Image has alpha channel: {qim.hasAlphaChannel()}",
+                 pf.DEBUG.IMAGE)
+        pf.debug(f"Saving canvas to {filename} in format {format}"
+                 f" with quality {quality}", pf.DEBUG.IMAGE)
+        if qim.save(filename, format, quality):
             sta = 0
-        else:
-            sta = 1
-
-    elif fmt in image_formats_gl2ps:
-        pf.debug("Image format can be saved by gl2ps", pf.DEBUG.IMAGE)
-        sta = save_PS(canvas, fn, fmt)
-
-    elif fmt in image_formats_fromeps:
-        pf.debug("Image format can be converted from eps", pf.DEBUG.IMAGE)
-        tmpeps = utils.TempFile(suffix='.eps')
-        fneps = tmpeps.path
-        save_PS(canvas, fneps, 'eps')
-        if fneps.exists():
-            cmd = 'pstopnm -portrait -stdout %s' % fneps
-            if fmt != 'ppm':
-                cmd += '| pnmto%s > %s' % (fmt, fn)
-            utils.command(cmd, shell=True)
 
     return sta
 
-# initialize()
 
+if gl2ps or pf.sphinx:
 
-if gl2ps:
-
-    def save_PS(canvas, filename, filetype=None, title='', producer='', viewport=None):
-        """ Export OpenGL rendering to PostScript/PDF/TeX format.
+    def save_gl2ps(filename, format=None, canvas=None, title='', producer='',
+               # viewport=None
+    ):
+        """ Export the OpenGL rendering to PostScript/PDF/TeX format.
 
         Exporting OpenGL renderings to PostScript is based on the PS2GL
         library by Christophe Geuzaine (http://geuz.org/gl2ps/), linked
@@ -216,33 +405,67 @@ if gl2ps:
         (http://www.esc.cam.ac.uk/~twhi03/software/python-gl2ps-1.1.2.tar.gz)
 
         This function is only defined if the gl2ps module is found.
+        It provides the 'gl2ps' tool functionality of :func:`saveImage`,
+        which is the prefered user level function for saving pyFormex
+        renderings to image files.
 
-        The filetype should be one of 'ps', 'eps', 'pdf' or 'tex'.
-        If not specified, the type is derived from the file extension.
-        In case of the 'tex' filetype, two files are written: one with
-        the .tex extension, and one with .eps extension.
+        Parameters
+        ----------
+        filename: :term:`path_like`
+            The file path to which to save the image.
+        format: str
+            One of the supported image formats. Any format supported by gl2ps.
+            The list can be got from ``imageFormats('gl2ps', 'w')``,
+            but at least includes 'ps', 'eps', 'pdf' and 'tex'.
+            In the case of 'tex', two files are actually written: one with
+            the .tex extension, and one with .eps extension.
+            If format is not specified, it is derived from the filename
+            extension.
+        canvas: :class:`~gui.viewport.QtCanvas`, optional
+            The canvas to be saved. If not specified, the current active canvas
+            is used.
+        title: str, optional
+            An optional title to be written into the image file.
+        producer: str, optional
+            A producer string to be written in the image file. Default
+            is a pyFormex identification.
+
+        See Also
+        --------
+        saveImage: the recommended high level versatile image saving function
+        save_qt: save the OpenGL rendering as a raster image
+        save_window: save the pyFormex window as image file
         """
-        fp = open(filename, "wb")
-        if filetype:
+        pf.debug(f"save_window_gl2ps", pf.DEBUG.IMAGE)
+        # make sure we have the current content displayed (on top)
+        canvas.makeCurrent()
+        canvas.raise_()
+        canvas.display()
+        pf.app.processEvents()
+
+        filename = Path(filename)
+        if format is None:
+            format = filename.lsuffix.strip('.')
+        if format in imageFormats('gl2ps', 'w'):
+            pf.debug("Image format can be saved by gl2ps", pf.DEBUG.IMAGE)
             filetype = _gl2ps_types[filetype]
-        else:
-            s = filename.lower()
-            for ext in _gl2ps_types:
-                if s.endswith('.'+ext):
-                    filetype = _gl2ps_types[ext]
-                    break
-            if not filetype:
-                filetype = gl2ps.GL2PS_EPS
+
+        fp = open(filename, "wb")
         if not title:
             title = filename
-        if not viewport:
-            viewport = GL.glGetIntegerv(GL.GL_VIEWPORT)
+        if not producer:
+            producer = pf.fullVersion()
+        # if not viewport:
+        #     viewport = GL.glGetIntegerv(GL.GL_VIEWPORT)
         bufsize = 0
         state = gl2ps.GL2PS_OVERFLOW
-        opts = gl2ps.GL2PS_SILENT | gl2ps.GL2PS_SIMPLE_LINE_OFFSET | gl2ps.GL2PS_USE_CURRENT_VIEWPORT
+        opts = ( gl2ps.GL2PS_SILENT |
+                 gl2ps.GL2PS_SIMPLE_LINE_OFFSET |
+                 gl2ps.GL2PS_USE_CURRENT_VIEWPORT
+                 )
         ##| gl2ps.GL2PS_NO_BLENDING | gl2ps.GL2PS_OCCLUSION_CULL | gl2ps.GL2PS_BEST_ROOT
         ##color = GL[[0.,0.,0.,0.]]
-        #print("VIEWPORT %s" % str(viewport))
+        #print(f"VIEWPORT {viewport}")
         #print(fp)
         viewport=None
         while state == gl2ps.GL2PS_OVERFLOW:
@@ -258,18 +481,52 @@ if gl2ps:
 
 
 def save_window(filename, format, quality=-1, windowname=None, crop=None):
-    """Save a window as an image file.
+    """Save (part of) a window as an image file.
 
-    This function needs a filename AND format.
-    If a window is specified, the named window is saved.
-    Else, the main pyFormex window is saved.
+    Saves any window or part of it to an image file. This uses the 'import'
+    command from ImageMagick and can save in any format supported by it.
+    It provides the 'magick' tool functionality of :func:`saveImage`,
+    which is the prefered user level function for saving the pyFormex window
+    to image files.
 
-    If crop is given, the specified rectangle is cropped.
-    If crop='canvas', windowname is set to main pyFormex window
-    and crop to canvas rectangle.
+    Parameters
+    ----------
+    filename: :term:`path_like`
+        The filename on which to save the image.
+    format: str
+        One of the supported image formats. See ImageMagick. The format needs
+        to be specified. It is currently not derived from the file name.
+    quality: int, optional
+        See :func:`save_window_rect`
+    windowname: str, optional
+        The name of the window to be saved. The windowid or name of the window
+        you want to save. To find the id/name of an open window, you can run
+        the command xwininfo and click on the window. If not specified, the
+        pyFormex main window is used. A value 'root' will save the full
+        desktop window.
+    crop: tuple|str|None, optional
+        Define a subregion of the window to be saved. A subregion can
+        be specified as a tuple (x,y,w,h) defining the rectangle to be saved:
+        (x,y) is the position of the upper left corner with respect to the
+        window origin; (w,h) are the width and height of the rectangle.
+        Some subregions can also be conveniently specified by a string:
+        'all' will save all viewports of the central widget, 'vp' will save
+        only the current viewport. The default None will
+        save the whole window (without border decorations).
 
-    In all cases, the GUI and current canvas are raised.
+    Notes
+    -----
+    While this function can be used to save any window, it is primarily provided
+    to save pyFormex windows. Therefore, in all cases, the pyFormex GUI and
+    current canvas are raised and updated before saving.
+
+    See Also
+    --------
+    saveImage: the recommended high level versatile image saving function
+    save_qt: save the OpenGL rendering as a raster image
+    save_gl2ps: save the OpenGL rendering in a vector format
     """
+    pf.debug(f"save_window", pf.DEBUG.IMAGE)
     pf.GUI.raise_()
     pf.GUI.repaint()
     pf.GUI.toolbar.repaint()
@@ -278,254 +535,396 @@ def save_window(filename, format, quality=-1, windowname=None, crop=None):
     pf.canvas.raise_()
     pf.canvas.update()
     pf.app.processEvents()
-
+    # Deprecated value 'canvas'
     if crop == 'canvas':
+        utils.warn("crop='canvas' is deprecated. Use crop='all' instead")
+        crop = 'all'
+    if crop in ['all', 'vp']:
         windowname = pf.GUI.windowTitle()
-        x, y = relPos(pf.canvas)
-        crop = (x, y, pf.canvas.width(), pf.canvas.height())
-
+        widget = pf.GUI.central if crop=='all' else pf.canvas
+        x, y = qtutils.relPos(widget)
+        w, h = qtutils.Size(widget)
+        crop = (x, y, w, h)
     if windowname is None:
         windowname = pf.GUI.windowTitle()
-
     return save_window_rect(filename, format, quality, windowname, crop)
 
 
 def save_window_rect(filename, format, quality=-1, window='root', crop=None):
     """Save a rectangular part of the screen to a an image file.
 
-    crop: (x,y,w,h)
+    This uses the external program 'import' from Imagemagick to save a
+    rectangle from any window on the screen.
+
+    Parameters
+    ----------
+    filename: :term:`path_like`
+        The name of the file on which to save the image.
+    format: str
+        The format of the image file. The available formats can be
+        obtained from `imageFormats('magick', 'w')`.
+    quality: int
+        For compressed images, this defines the quality in percent.
+        For PNG images, this is a value 0..9, where 0 is uncompressed
+        and 9 is maximal compression. For JPEG, this is a value 1..100
+        where 100 is maximum quality.
+        A value -1 selects the default quality, which is 0 for PNG and
+        90 for JPEG.
+    crop: tuple of int, optional
+        A tuple (x,y,w,h) specifying the rectangle to be saved from
+        the window. (x,y,) is the top left corner relative to the
+        window. (w,h) is the size of the rectangle. The default is
+        to save the whole window.
+
+    See Also
+    --------
+    saveImage: the recommended high level versatile image saving function
+    save_window: save the pyFormex window to an image file
+    record_rect: record a screen rectangle to a video file
     """
-    options = ''
+    pf.debug(f"save_window_rect({filename!r}, {format!r},"
+             f" quality={quality}, window={window!r}, crop={crop})",
+             pf.DEBUG.IMAGE)
+    utils.External.require('imagemagick')
+    format = format.lower()
+    cmd = ['import', '-window', window]
     if crop:
         x, y, w, h = crop
-        options += ' -crop "%sx%s+%s+%s"' % (w, h, x, y)
-    cmd = 'import -window "%s" %s %s:%s' % (window, options, format, filename)
-    # We need to use shell=True because window name might contain spaces
-    # thus we need to add quotes, but these are not stripped off when
-    # splitting the command line.
-    # TODO: utils should probably be changed to strip quotes after splitting
-    P = utils.command(cmd, shell=True)
-    if P.returncode:   # He, isn't this standard with utils.command?
-        print(P.returncode)
-        print(P.stderr)
-        print(P.stdout)
+        cmd += ['-crop', f"{w}x{h}+{x}+{y}"]
+    if quality == -1:
+        if format == 'png':
+            quality = 0
+        elif format in ['jpg', 'jpeg']:
+            quality = 90
+        cmd += ['-quality', f"{quality}"]
+    cmd += [f"{format}:{filename}"]
+    P = utils.system(cmd)
     return P.returncode
 
+######## saveImage ######################
 
-#### USER FUNCTIONS ################
+tool_choices = []
+extent_choices = []
 
-def save(filename=None, window=False, multi=False, hotkey=True, autosave=False, border=False, grab=False, format=None, quality=-1, size=None, verbose=False, alpha=True, rootcrop=None):
-    """Saves an image to file or Starts/stops multisave mode.
+extent_choices = ['canvas', 'central', 'window', 'border', 'screen']
 
-    With a filename and multi==False (default), the current viewport rendering
-    is saved to the named file.
+tool_extent_choices = {}
 
-    With a filename and multi==True, multisave mode is started.
-    Without a filename, multisave mode is turned off.
-    Two subsequent calls starting multisave mode without an intermediate call
-    to turn it off, do not cause an error. The first multisave mode will
-    implicitely be ended before starting the second.
+def add_tool_choices(tool, extents):
+    if tool not in tool_choices:
+        tool_choices.append(tool)
+        tool_extent_choices[tool] = extents
+        for c in extents:
+            if c not in extent_choices:
+                extent_choices.append(c)
 
-    In multisave mode, each call to saveNext() will save an image to the
-    next generated file name.
-    Filenames are generated by incrementing a numeric part of the name.
-    If the supplied filename (after removing the extension) has a trailing
-    numeric part, subsequent images will be numbered continuing from this
-    number. Otherwise a numeric part '-000' will be added to the filename.
 
-    If window is True, the full pyFormex window is saved.
-    If window and border are True, the window decorations will be included.
-    If window is False, only the current canvas viewport is saved.
+def extent_tool_choices(extent):
+    return [t for t in tool_choices if extent in tool_extent_choices[t]]
 
-    If grab is True, the external 'import' program is used to grab the
-    window from the screen buffers. This is required by the border and
-    window options.
 
-    If hotkey is True, a new image will be saved by hitting the 'S' key.
-    If autosave is True, a new image will be saved on each execution of
-    the 'draw' function.
-    If neither hotkey nor autosave are True, images can only be saved by
-    executing the saveNext() function from a script.
+def initialize():
+    add_tool_choices('qt', ['canvas', 'allvps'])
+    if utils.External.has('imagemagick'):
+        add_tool_choices(
+            'magick', ['canvas', 'central', 'window', 'border', 'screen'])
+    if utils.Module.has('gl2ps'):
+        add_tool_choices('gl2ps', ['canvas'])
 
- If no format is specified, it is derived from the filename extension.
-    fmt should be one of the valid formats as returned by imageFormats()
 
-    If verbose=True, error/warnings are activated. This is usually done when
-    this function is called from the GUI.
+initialize()
+
+
+def saveImage(filename=None,
+              extent='canvas', tool='qt',
+              format=None, quality=-1, size=None, alpha=True,
+              multi=False, hotkey=True, autosave=False,
+              verbose=False):
+    """Save the pyFormex rendering or window to an image file.
+
+    This is the recommended high level function for saving a pyFormex
+    canvas rendering or even the whole pyFormex GUI window to an
+    image file in one of the many supported formats.
+
+    This function can also be used to start/stop multisave mode, which can
+    save a series of images.
+
+    Parameters
+    ----------
+    filename: :term:`path_like` or :class:`~utils.NameSequence`
+        The path where the image is to be saved. If it is a NameSequence,
+        the actual filename will be ``next(filename)``.
+        If no filename is specified, nothing is saved and multisave mode
+        is turned off if it was on (see also ``multi``).
+    extent: str
+        Identifies which part of the GUI is to be saved. It should be
+        one of the strings in :attr:`extent_choices`:
+
+        - 'canvas': saves the current OpenGL viewport
+        - 'allvps': saves all OpenGL viewports in their own file.
+          If there is more than one viewport, actual file names are derived
+          from the specified filename by adding '_vp#' (where # is the
+          viewport number) before the file extension
+        - 'central': saves all viewports in a single image
+        - 'window': saves the whole pyFormex window, without the border
+        - 'border': saves the pyFormex window including border decorations
+        - 'screen': saves the full primary X11 screen
+
+    tool: 'qt' | 'magick' | 'gl2ps'
+        The tool to be used to save the image. 'qt' is always available.
+        The others depend on your installation. The actually available
+        tools are in :attr:`tool_choices`. The tool defines the possible
+        values of ``extent``:
+
+        - qt: 'canvas', 'all'
+        - magick: 'canvas', 'central', 'window', 'border'
+        - gl2ps: 'canvas'
+
+    format: str
+        One of the supported image formats. The list of supported
+        image formats depends on ``tool`` and can be found from
+        ``imageFormats('qt', 'w')``.
+        If not specified, it is derived from the filename extension,
+        converted to lower case and without the leading dot.
+    quality: int, optional
+        See :func:`save_window_rect`.
+    size: tuple (w,h), optional
+        A tuple of width and height specifying the requested image size.
+        The default is to use the size of the current onscreen rendering
+        as this ensures the best quality.
+        If the output size is not equal to the actual rendering size,
+        the image is rendered offscreen and some OpenGL features might
+        not be shown correctly.
+    alpha: bool, optional
+        This is an experimental feature not ready for use.
+    multi: bool, optional
+        If True and a filename was specified, multisave mode is switched on.
+        In multisave mode, images will repeatedly be saved on demand or
+        automatically. The filename is turned into a
+        :class:`~utils.NameSequence`
+        to generate consecutive file names for the images. The images are saved
+        with the same format, quality and size. In multisave mode, each call
+        to :func:`saveNext` will save an image to the next generated file name.
+        The starting of multisave mode in itself does not save any image.
+        See also the ``hotkey`` and ``autosave`` options.
+        Multisave mode can be turned off from the GUI File menu or by calling
+        saveImage without a filename. Starting a new multisave mode
+        will also quietly stop a previous multisave.
+    hotkey: bool, optional
+        If True (default) when multisave mode is activated, a new image can
+        be saved by hitting a hotkey (configurable in the settings).
+    autosave: bool, optional
+        If True, a new image will be saved on each execution of the
+        :func:`~gui.draw` function.
+    verbose: True, optional
+        If True, additional error or warning messages may be displayed.
+
+    See Also
+    --------
+    save_window: save the pyFormex window to an image file
+    save_qt: save the OpenGL rendering as a raster image
+    save_gl2ps: save the OpenGL rendering in a vector format
 
     """
-    #print "SAVE: quality=%s" % quality
     global multisave
-
-    if rootcrop is not None:
-        pf.warning("image.save does no longer support the 'rootcrop' option")
 
     # Leave multisave mode if no filename or starting new multisave mode
     if multisave and (filename is None or multi):
         print("Leave multisave mode")
-        if multisave[6]:
+        if multisave['hotkey']:
             pf.GUI.signals.SAVE.disconnect(saveNext)
         multisave = None
 
     if filename is None:
         return
 
+    if isinstance(filename, utils.NameSequence) and not multi:
+        fileseq = filename
+        filename = next(fileseq)
+    else:
+        fileseq = None
     filename = Path(filename)
+    # Check tool/extent
+    if tool not in tool_choices or extent not in tool_extent_choices[tool]:
+        pf.warning("Invalid combination of tool/extent parameters")
+        return
+
     # Get/Check format
     if format is None:
         format = filename.lsuffix.strip('.')
-    format = checkImageFormat(format)
+    format = checkImageFormat('qt', 'w', format)
     if not format:
+        pf.warning(f"Can not save image in format {format}")
         return
 
     if multi:  # Start multisave mode
-        names = utils.NameSequence(filename)
-        while Path(names.peek()).exists():
-            next(names)
-        print("Start multisave mode to files: %s (%s)" % (names.name, format))
+        fileseq = utils.NameSequence(filename)
+        while Path(fileseq.peek()).exists():
+            next(fileseq)
+        print(f"Start multisave mode to files: {fileseq.template} ({format})")
         if hotkey:
              pf.GUI.signals.SAVE.connect(saveNext)
              if verbose:
-                 pf.warning("Each time you hit the '%s' key,\nthe image will be saved to the next number." % pf.cfg['keys/save'])
-        multisave = (names, format, quality, size, window, border, hotkey, autosave, grab)
-        print("MULTISAVE %s "% str(multisave))
+                 pf.warning(
+                     f"Each time you hit the {pf.cfg['keys/save']} key,"
+                     f" the image will be saved to the next numbered file.")
+        multisave = {'filename': fileseq, 'tool': tool, 'extent': extent,
+                     'format': format, 'quality': quality, 'size': size,
+                     'alpha': alpha, 'hotkey': hotkey, 'autosave': autosave}
+        # verbosity 2
+        if pf.verbosity(2):
+            print(f"Multisave params: {multisave}")
         return multisave is None
 
     else:
         # Save the image
-        if grab:
-            # Grab from X server buffers (needs external)
-            #
-            # TODO: configure command to grab screen rectangle
-            #
-            if window:
-                if border:
-                    windowname = 'root'
-                    crop = pf.GUI.frameGeometry().getRect()
-                else:
-                    windowname = None
-                    crop = None
+        sta = -1
+        if tool == 'magick':
+            # Grab from X server buffers (needs external ImageMagick)
+            utils.External.require('imagemagick')
+            windowname = None  # use pyFormex window
+            if extent == 'canvas':
+                crop = 'vp'
+            elif extent == 'central':
+                crop = 'all'
+            elif extent == 'window':
+                crop = None  # use whole window
+            elif extent == 'border':
+                windowname = 'root'
+                crop = pf.GUI.frameGeometry().getRect()
+            elif extent == 'screen':
+                windowname = 'root'
+                crop = pf.app.primaryScreen().geometry().getRect()
+            sta = save_window(filename, format, quality, windowname=windowname,
+                              crop=crop)
+        elif tool == 'qt':
+            if extent == 'canvas':
+                sta = save_qt(filename, format, quality, canvas=pf.canvas,
+                              size=size, alpha=alpha)
+            elif extent == 'allvps':
+                suffix = filename.lsuffix
+                fileseq = utils.NameSequence(
+                    filename.with_suffix('_vp0'), suffix)
+                sta = 0
+                for vp in pf.GUI.viewports.all:
+                    filename = next(fileseq)
+                    sta += save_qt(filename, format, quality, canvas=vp,
+                                   size=size, alpha=alpha)
+                    if sta == 0:
+                        print(f"Image file {filename} written")
+                    else:
+                        break
+
+
+        elif tool == 'ps2gl':
+            sta = save_ps(pf.canvas, filename, filetype=format)
+
+        if sta == 0 and extent != 'allvps':
+            print(f"Image file {filename} written")
+        else:
+            pf.debug("Error while saving image {filename}", pf.DEBUG.IMAGE)
+
+
+@utils.deprecated_by('image.save', 'image.saveImage')
+def save(filename=None,
+         grab=False, window=False, border=False,
+         format=None, quality=-1, size=None, alpha=True,
+         multi=False, hotkey=True, autosave=False,
+         verbose=False):
+    """Save the pyFormex rendering to an image file.
+
+    This is a wrapper around :func:`saveImage`, using a slightly
+    different (but deprecated) interface with reduced functionality.
+    We describe here only the parameters that are different.
+    The ``extent`` and ``tool`` parameters are missing and are
+    replaced with ``window``, ``border`` and ``grab``.
+
+    Parameters
+    ----------
+    window: bool
+        If True, the full pyFormex window is saved. The default (False)
+        only saves the central widget with the OpenGL rendering. If there
+        are multiple viewports, only the current viewport is saved.
+    border: bool
+        If True, and also ``window`` is True, the image will also contain
+        the window border decorations.
+    grab: bool
+        If True, the external 'import' program is used to grab the
+        window from the screen buffers. This mode is also forced by
+        the ``window=True`` option. The default (False) saves the
+        image directly using the Qt GUI libraries.
+
+    """
+    if grab:
+        tool = 'magick'
+        if window:
+            if border:
+                extent = 'bordered'
             else:
-                windowname = None
-                crop = 'canvas'
-
-            sta = save_window(filename, format, quality, windowname=windowname, crop=crop)
+                extent = 'window'
         else:
-            # Get from OpenGL rendering
-            if size == pf.canvas.getSize():
-                # TODO:
-                # We could grab from the OpenGL buffers here!!
-                size = None
-            # Render in an off-screen buffer and grab from there
-            #
-            # TODO: the offscreen buffer should be properly initialized
-            # according to the current canvas
-            #
-            sta = save_canvas(pf.canvas, filename, format, quality, size, alpha)
-
-        if sta:
-            pf.debug("Error while saving image %s" % filename, pf.DEBUG.IMAGE)
-        else:
-            print("Image file %s written" % filename)
-        return
-
-
-# Keep the old name for compatibility
-saveImage = save
+            extent = 'current viewport'
+    else:
+        tool = 'qt'
+        extent = 'current viewport'
+    saveImage(filename=filename, extent=extent, tool=tool,
+              format=format, quality=quality, size=size, alpha=alpha,
+              multi=multi, hotkey=hotkey, autosave=autosave,
+              verbose=verbose)
 
 
 def saveNext():
-    """In multisave mode, saves the next image.
+    """In multisave mode, save the next image.
 
     This is a quiet function that does nothing if multisave was not activated.
     It can thus safely be called on regular places in scripts where one would
-    like to have a saved image and then either activate the multisave mode
-    or not.
+    like to have a saved image. In interactive use, the user then has to be
+    asked only once whether to activate the multisave mode or not.
     """
     if multisave:
-        names, format, quality, size, window, border, hotkey, autosave, grab = multisave
-        name = next(names)
-        save(name, window, False, hotkey, autosave, border, grab, format, quality, size, False)
-
-
-def changeBackgroundColorXPM(fn, color):
-    """Changes the background color of an .xpm image.
-
-    This changes the background color of an .xpm image to the given value.
-    fn is the filename of an .xpm image.
-    color is a string with the new background color, e.g. in web format
-    ('#FFF' or '#FFFFFF' is white). A special value 'None' may be used
-    to set a transparent background.
-    The current background color is selected from the lower left pixel.
-    """
-    t = open(fn).readlines()
-    c = ''
-    for l in t[::-1]:
-        if l.startswith('"'):
-            c = l[1]
-            print("Found '%s' as background character" % c)
-            break
-    if not c:
-        print("Can not change background color of '%s' " % fn)
-        return
-    for i, l in enumerate(t):
-        if l.startswith('"%s c ' % c):
-            t[i] = '"%s c None",\n' % c
-            break
-    f = open(fn, 'w')
-    f.writelines(t)
-    f.close()
-
-
-def saveIcon(fn, size=32, transparent=True):
-    """Save the current rendering as an icon."""
-
-    if not fn.endswith('.xpm'):
-        fn += '.xpm'
-    save_canvas(pf.canvas, fn, fmt='xpm', size=(size, size))
-    print("Saved icon to file %s in %s" % (fn, Path.cwd()))
-    if transparent:
-        changeBackgroundColorXPM(fn, 'None')
+        saveImage(multi=False, verbose=False, **multisave)
 
 
 def autoSaveOn():
     """Returns True if autosave multisave mode is currently on.
 
-    Use this function instead of directly accessing the autosave variable.
+    Use this function instead of directly accessing the multisave variable.
     """
-    return multisave and multisave[-2]
+    return multisave and multisave['autosave']
 
 
 def createMovie(files, encoder='convert', outfn='output', **kargs):
     """Create a movie from a saved sequence of images.
 
-    Parameters:
+    Parameters
+    ----------
+    files: list of str
+        A list of filenames, or a string with one or more filenames
+        separated by whitespace. The filenames can also contain wildcards
+        interpreted by the shell.
+    encoder: str
+        The external program to be used to create the movie.
+        This will also define the type of output file, and the extra parameters
+        that can be passed. The external program has to be installed on the
+        computer. The default is 'convert', which will create animated gif.
+        Other possible values are 'mencoder' and 'ffmeg', creating meg4
+        encode movies from jpeg input files.
+    outfn: str
+        output file name (not including the extension).
+        Default is 'output'.
+    **kargs:
+        Other parameters may be passed and may be needed, depending on the
+       converter program used. Thus, for the default 'convert' program,
+       each extra keyword parameter will be translated to an option
+       ``-keyword value`` for the command. Example::
 
-    - `files`: a list of filenames, or a string with one or more filenames
-      separated by whitespace. The filenames can also contain wildcards
-      interpreted by the shell.
-    - `encoder`: string: the external program to be used to create the movie.
-      This will also define the type of output file, and the extra parameters
-      that can be passed. The external program has to be installed on the
-      computer. The default is `convert`, which will create animated gif.
-      Other possible values are 'mencoder' and 'ffmeg', creating meg4
-      encode movies from jpeg input files.
-    - `outfn`: string: output file name (not including the extension).
-      Default is output.
+           createMovie('images*.png',delay=1,colors=256)
 
-    Other parameters may be passed and may be needed, depending on the
-    converter program used. Thus, for the default 'convert' program,
-    each extra keyword parameter will be translated to an option
-    '-keyword value' for the command.
-
-    Example::
-
-      createMovie('images*.png',delay=1,colors=256)
-
-    will create an animated gif 'output.gif'.
+       will create an animated gif 'output.gif'.
     """
     outfn = path(outfn)
-    print("Encoding %s" % files)
+    if pf.verbosity(2):
+        print(f"Encoding {files}")
     if isinstance(files, list):
         files = ' '.join(files)
 
@@ -542,14 +941,103 @@ def createMovie(files, encoder='convert', outfn='output', **kargs):
         cmd = f"ffmpeg -qscale 1 -r 1 -i {files} output.mp4"
         pf.debug(cmd, pf.DEBUG.IMAGE)
     P = utils.command(cmd)
-    print("Created file %s" % outfile.resolve())
+    if pf.verbosity(1):
+        print(f"Created video file {outfile.resolve()}")
     return P.returncode
 
 
-def saveMovie(filename, format, windowname=None):
-    """Create a movie from the pyFormex window."""
-    if windowname is None:
-        windowname = pf.GUI.windowTitle()
+def changeBackgroundColorXPM(fn, color):
+    """Change the background color of an .xpm image.
+
+    Parameters
+    ----------
+    fn: :term:`path_like`
+        The file name of an .xpm image file.
+    color: str
+        The color to be set as background color. It is an X11 color name or
+        a web format hexadecimal color ('#FFF' or '#FFFFFF' is white).
+        A special value 'None' may be used to set a transparent background.
+
+    Notes
+    -----
+    The current background color is selected from the lower left pixel.
+    All pixels having that color will be changed.
+
+    This function is mainly intended for use by :func:`saveIcon`.
+    """
+    with open(fn,'r') as fil:
+        t = fil.readlines()
+    c = ''
+    for l in t[::-1]:
+        if l.startswith('"'):
+            c = l[1]
+            if pf.verbosity(2):
+                print(f"Found '{c}' as background character")
+            break
+    if not c and pf.verbosity(1):
+        print(f"Can not change background color of '{fn}'")
+        return
+    for i, l in enumerate(t):
+        if l.startswith(f'"{c} c '):
+            t[i] = f'"{c} c None",\n'
+            break
+    with open(fn, 'w') as fil:
+        fil.writelines(t)
+
+
+def saveIcon(fn, size=32, transparent=True):
+    """Save the current rendering as an icon.
+
+    Saves the current rendering as an .xpm image file.
+
+    Parameters
+    ----------
+    fn: :term:`path_like`
+        File name of the target image file. If it does not end with '.xpm',
+        this extension will be appended.
+    size: int
+        Pixel size of the output image.
+    transparent: bool
+        If True (default), the background will be set to transparent.
+
+    Notes
+    -----
+    This function is primarily intended for creating icons for the
+    pyFormex GUI.
+    """
+
+    if not fn.endswith('.xpm'):
+        fn += '.xpm'
+    save_qt(fn, format='xpm', canvas=pf.canvas, size=(size, size))
+    if pf.verbosity(1):
+        print(f"Saved icon to file {fn} in {Path.cwd()}")
+    if transparent:
+        changeBackgroundColorXPM(fn, 'None')
+
+
+_recording_P = None
+_recording_button = None
+record_extents = ['canvas', 'central', 'window', 'border', 'screen']
+
+def recordSession(filename, extent='window', framerate=25):
+    """Create a video from the pyFormex window or another zone on the screen.
+
+    This uses ffmpeg to record a rectangular area of the screen to a video file.
+
+    Parameters
+    ----------
+    filename: :term:`path_like`
+        The path to the file to save. The filename should have an extension
+        .mp4 for the 'ffmpeg' tool, and '.ogv' for the 'recordmydesktop'
+        tool.
+    extent: str
+        The part
+    """
+    global _recording_P, _recording_button
+    if _recording_P:
+        pf.warning("Another recorder is already running!")
+        return _recording_P
+    print(f"Recording your session to file {filename}")
     pf.GUI.raise_()
     pf.GUI.repaint()
     pf.GUI.toolbar.repaint()
@@ -558,14 +1046,86 @@ def saveMovie(filename, format, windowname=None):
     pf.canvas.raise_()
     pf.canvas.update()
     pf.app.processEvents()
-    windowid = windowname
-    cmd = "xvidcap --fps 5 --window %s --file %s" % (windowid, filename)
+    # we need screen offsets, so get the main window geometry first
+    if extent == 'canvas':
+        geom = qtutils.absRect(pf.canvas)
+    elif extent == 'central':
+        geom = qtutils.absRect(pf.GUI.central)
+    elif extent == 'window':
+        geom = pf.GUI.geometry().getRect()
+    elif extent == 'border':
+        geom = pf.GUI.frameGeometry().getRect()
+    elif extent == 'screen':
+        geom = pf.app.primaryScreen().geometry().getRect()
+    print(f"Geometry: geom")
+    x, y, w, h = geom
+    cmd = (f"ffmpeg -video_size {w}x{h} -framerate {framerate} -f x11grab"
+           f" -i :0.0+{x},{y} -y {filename}")
     pf.debug(cmd, pf.DEBUG.IMAGE)
-    P = utils.command(cmd)
+    _recording_P = utils.command(cmd, wait=False)
+    if _recording_P:
+        pf.GUI.onExit(stopRecording)
+        _recording_button = pf.GUI.addStatusbarButtons(
+            ':movie:recording', actions=[('REC', stopRecording)], spacing=0)
+    return _recording_P
+
+
+def stopRecording():
+    global _recording_P, _recording_button
+    if _recording_P:
+        # Was recording: finish it
+        _recording_P.terminate()
+        returncode = _recording_P.wait()
+        pf.debug(f"Recording stopped with code {returncode}")
+        _recording_P = None
+    if _recording_button:
+        pf.GUI.statusbar.removeWidget(_recording_button)
+        _recording_button = None
+    return returncode
+
+
+def record_rect(filename, size, pos, framerate=25):
+    """Record a rectangular part of the screen to a a video file.
+
+    This uses the external program 'ffmpeg' to record a
+    rectangle from any window on the screen.
+
+    Parameters
+    ----------
+    filename: :term:`path_like`
+        The name of the file on which to save the image. This should by
+        preference be a .mp4 file. If you want another format, one can
+        always convert afterwards.
+    size: tuple of int
+        A tuple (w,h) specifying the width and height of the rectangle to grab.
+        It is also the size of the output video. If you need another output
+        size, convert the video afterwards.
+    pos: tuple of int
+        A tuple (x,y) with the position of the top left corner of the rectangle
+        to grab. The values are relative to the primary screen origin.
+    framerate: int, optional
+        The number of frames to capture per second.
+
+    See Also
+    --------
+    recordSession: the recommended high level video recording function
+    save_window_rect: save a screen rectangle to an image file
+    """
+    pf.debug(f"record_rect size={size} pos={pos} framerate={framerate}",
+             pf.DEBUG.IMAGE)
+    x, y, w, h = geom
+    cmd = (f"ffmpeg -video_size {w}x{h} -framerate {framerate} -f x11grab"
+           f" -i :0.0+{x},{y} -y {filename}")
+    cmd = f"import -window '{window}' {options} {format}:{filename}"
+    # We need to use shell=True because window name might contain spaces
+    # thus we need to add quotes, but these are not stripped off when
+    # splitting the command line.
+    # TODO: utils should probably be changed to strip quotes after splitting
+    P = utils.command(cmd, shell=True)
+    if P.returncode:   # He, isn't this standard with utils.command?
+        print(P.returncode)
+        print(P.stderr)
+        print(P.stdout)
     return P.returncode
-
-if not pf.sphinx:
-    initialize()
-
 
 ### End

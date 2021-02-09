@@ -304,7 +304,7 @@ def start(args, *, verbose=False, **kargs):
     Note
     ----
     This function will immediately return after creating the subprocess
-    and thus not wait for the command to terminate, nor return its
+    and does not wait for the command to terminate, nor return its
     outcome. The user if fully responsible for handling the communication
     with the process, its termination, and the capture of its outcome.
     If you just want to wait for the command to finish, and capture

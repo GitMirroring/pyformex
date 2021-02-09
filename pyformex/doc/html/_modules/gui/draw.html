@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>gui.draw &#8212; pyFormex 2.1 documentation</title>
+    <title>gui.draw &#8212; pyFormex 2.1-r1 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.1-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -144,11 +144,7 @@
 <span class="kn">from</span> <span class="nn">pyformex.opengl</span> <span class="k">import</span> <span class="n">colors</span><span class="p">,</span> <span class="n">actors</span><span class="p">,</span> <span class="n">decors</span>
 
 <span class="c1"># Extra things that we want in the scripting language</span>
-<span class="n">Dialog</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">InputDialog</span>
-<span class="n">_I</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">simpleInputItem</span>
-<span class="n">_G</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">groupInputItem</span>
-<span class="n">_H</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">hboxInputItem</span>
-<span class="n">_T</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">tabInputItem</span>
+<span class="kn">from</span> <span class="nn">pyformex.gui.widgets</span> <span class="k">import</span> <span class="n">Dialog</span><span class="p">,</span> <span class="n">_I</span><span class="p">,</span> <span class="n">_G</span><span class="p">,</span> <span class="n">_C</span><span class="p">,</span> <span class="n">_T</span>
 <span class="kn">from</span> <span class="nn">pyformex.script</span> <span class="k">import</span> <span class="o">*</span>
 <span class="kn">from</span> <span class="nn">pyformex.lazy</span> <span class="k">import</span> <span class="o">*</span>
 <span class="kn">from</span> <span class="nn">pyformex.opengl.colors</span> <span class="k">import</span> <span class="o">*</span>
@@ -192,7 +188,7 @@
 <div class="viewcode-block" id="closeDialog"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.closeDialog">[docs]</a><span class="k">def</span> <span class="nf">closeDialog</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Close the named dialog.</span>
 
-<span class="sd">    Closes the InputDialog with the given name. If multiple dialogs are</span>
+<span class="sd">    Closes the Dialog with the given name. If multiple dialogs are</span>
 <span class="sd">    open with the same name, all these dialogs are closed.</span>
 
 <span class="sd">    This only works for dialogs owned by the pyFormex GUI.</span>
@@ -214,15 +210,6 @@
         <span class="n">w</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">modal</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">w</span><span class="o">.</span><span class="n">getResults</span><span class="p">()</span></div>
-    <span class="c1"># else:</span>
-    <span class="c1">#     w.show()</span>
-    <span class="c1">#     while not w.result() == 3:</span>
-    <span class="c1">#         print(w.result())</span>
-    <span class="c1">#         pf.app.processEvents()</span>
-    <span class="c1">#         sleep(1)</span>
-    <span class="c1">#     print(w.result())</span>
-    <span class="c1">#     w.accept()</span>
-    <span class="c1">#     return &#39;exit&#39;</span>
 
 
 <div class="viewcode-block" id="showInfo"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.showInfo">[docs]</a><span class="k">def</span> <span class="nf">showInfo</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">actions</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;OK&#39;</span><span class="p">],</span> <span class="n">modal</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
@@ -252,7 +239,8 @@
     <span class="k">return</span> <span class="n">ask</span><span class="p">(</span><span class="n">question</span><span class="p">,</span> <span class="p">[</span><span class="s1">&#39;Yes&#39;</span><span class="p">,</span> <span class="s1">&#39;No&#39;</span><span class="p">],</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span> <span class="o">==</span> <span class="s1">&#39;Yes&#39;</span></div>
 
 
-<div class="viewcode-block" id="showText"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.showText">[docs]</a><span class="k">def</span> <span class="nf">showText</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">itemtype</span><span class="o">=</span><span class="s1">&#39;text&#39;</span><span class="p">,</span> <span class="n">actions</span><span class="o">=</span><span class="p">[(</span><span class="s1">&#39;OK&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)],</span> <span class="n">modal</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">mono</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="showText"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.showText">[docs]</a><span class="k">def</span> <span class="nf">showText</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">itemtype</span><span class="o">=</span><span class="s1">&#39;text&#39;</span><span class="p">,</span> <span class="n">actions</span><span class="o">=</span><span class="p">[(</span><span class="s1">&#39;OK&#39;</span><span class="p">,)],</span> <span class="n">modal</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+             <span class="n">mono</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Display a text in a dialog window.</span>
 
 <span class="sd">    Creates a dialog window displaying some text. The dialog can be modal</span>
@@ -440,7 +428,7 @@
 <span class="n">_dialog_widget</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="n">_dialog_result</span> <span class="o">=</span> <span class="kc">None</span>
 
-<div class="viewcode-block" id="askItems"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.askItems">[docs]</a><span class="k">def</span> <span class="nf">askItems</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+<div class="viewcode-block" id="askItems"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.askItems">[docs]</a><span class="k">def</span> <span class="nf">askItems</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">modal</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Ask the value of some items to the user.</span>
 
 <span class="sd">    Create an interactive widget to let the user set the value of some items.</span>
@@ -454,14 +442,14 @@
 <span class="sd">    A tuple (key,value) will be transformed to a dict</span>
 <span class="sd">    {&#39;key&#39;:key, &#39;value&#39;:value}.</span>
 
-<span class="sd">    See the widgets.InputDialog class for complete description of the</span>
+<span class="sd">    See the widgets.Dialog class for complete description of the</span>
 <span class="sd">    available input items.</span>
 
 <span class="sd">    A timeout (in seconds) can be specified to have the input dialog</span>
 <span class="sd">    interrupted automatically and return the default values.</span>
 
 <span class="sd">    The remaining arguments are keyword arguments that are passed to the</span>
-<span class="sd">    widgets.InputDialog.getResult method.</span>
+<span class="sd">    widgets.Dialog.getResult method.</span>
 
 <span class="sd">    Returns a dictionary with the results: for each input item there is a</span>
 <span class="sd">    (key,value) pair. Returns an empty dictionary if the dialog was canceled.</span>
@@ -469,13 +457,13 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">global</span> <span class="n">_dialog_widget</span><span class="p">,</span> <span class="n">_dialog_result</span>
 
-    <span class="n">w</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">InputDialog</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
-
+    <span class="n">w</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">Dialog</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
     <span class="n">_dialog_widget</span> <span class="o">=</span> <span class="n">w</span>
     <span class="n">_dialog_result</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="n">res</span> <span class="o">=</span> <span class="n">w</span><span class="o">.</span><span class="n">getResults</span><span class="p">(</span><span class="n">timeout</span><span class="p">)</span>
+    <span class="n">res</span> <span class="o">=</span> <span class="n">w</span><span class="o">.</span><span class="n">getResults</span><span class="p">(</span><span class="n">modal</span><span class="o">=</span><span class="n">modal</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="n">timeout</span><span class="p">)</span>
     <span class="n">_dialog_widget</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="n">_dialog_result</span> <span class="o">=</span> <span class="n">w</span><span class="o">.</span><span class="n">result</span><span class="p">()</span>
+    <span class="c1"># The dialog result is currently not available</span>
+    <span class="c1">#_dialog_result = w.closure</span>
     <span class="k">return</span> <span class="n">res</span></div>
 
 
@@ -488,17 +476,40 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">return</span> <span class="n">_dialog_widget</span></div>
 
-<div class="viewcode-block" id="dialogAccepted"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.dialogAccepted">[docs]</a><span class="k">def</span> <span class="nf">dialogAccepted</span><span class="p">():</span>
-    <span class="sd">&quot;&quot;&quot;Returns True if the last askItems() dialog was accepted.&quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="n">_dialog_result</span> <span class="o">==</span> <span class="n">widgets</span><span class="o">.</span><span class="n">ACCEPTED</span></div>
+<span class="c1"># def dialogAccepted():</span>
+<span class="c1">#     &quot;&quot;&quot;Returns True if the last askItems() dialog was accepted.&quot;&quot;&quot;</span>
+<span class="c1">#     return _dialog_result == widgets.ACCEPTED</span>
 
-<div class="viewcode-block" id="dialogRejected"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.dialogRejected">[docs]</a><span class="k">def</span> <span class="nf">dialogRejected</span><span class="p">():</span>
-    <span class="sd">&quot;&quot;&quot;Returns True if the last askItems() dialog was rejected.&quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="n">_dialog_result</span> <span class="o">==</span> <span class="n">widgets</span><span class="o">.</span><span class="n">REJECTED</span></div>
+<span class="c1"># def dialogRejected():</span>
+<span class="c1">#     &quot;&quot;&quot;Returns True if the last askItems() dialog was rejected.&quot;&quot;&quot;</span>
+<span class="c1">#     return _dialog_result == widgets.REJECTED</span>
 
-<div class="viewcode-block" id="dialogTimedOut"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.dialogTimedOut">[docs]</a><span class="k">def</span> <span class="nf">dialogTimedOut</span><span class="p">():</span>
-    <span class="sd">&quot;&quot;&quot;Returns True if the last askItems() dialog timed out.&quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="n">_dialog_result</span> <span class="o">==</span> <span class="n">widgets</span><span class="o">.</span><span class="n">TIMEOUT</span></div>
+<span class="c1"># def dialogTimedOut():</span>
+<span class="c1">#     &quot;&quot;&quot;Returns True if the last askItems() dialog timed out.&quot;&quot;&quot;</span>
+<span class="c1">#     return _dialog_result == widgets.TIMEOUT</span>
+
+
+<div class="viewcode-block" id="selectItems"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.selectItems">[docs]</a><span class="k">def</span> <span class="nf">selectItems</span><span class="p">(</span><span class="n">choices</span><span class="p">,</span> <span class="n">caption</span><span class="o">=</span><span class="s1">&#39;Select from list&#39;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="p">[],</span> <span class="n">single</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                <span class="n">check</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">sort</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+     <span class="sd">&quot;&quot;&quot;Ask the user to select one or more items from a list.</span>
+
+<span class="sd">     This is a convenience function presenting a dialog with a single</span>
+<span class="sd">     input item: an InputList. It allows the user to select one or more items</span>
+<span class="sd">     from a list.</span>
+
+<span class="sd">     Returns</span>
+<span class="sd">     -------</span>
+<span class="sd">     list</span>
+<span class="sd">         A list with the selected items</span>
+<span class="sd">     &quot;&quot;&quot;</span>
+     <span class="n">res</span> <span class="o">=</span> <span class="n">askItems</span><span class="p">([</span>
+         <span class="n">_I</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;input&#39;</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">default</span><span class="p">,</span> <span class="n">itemtype</span><span class="o">=</span><span class="s1">&#39;list&#39;</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="n">choices</span><span class="p">,</span>
+            <span class="n">text</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">single</span><span class="o">=</span><span class="n">single</span><span class="p">,</span> <span class="n">check</span><span class="o">=</span><span class="n">check</span><span class="p">,</span> <span class="n">sort</span><span class="o">=</span><span class="n">sort</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">),</span>
+     <span class="p">],</span> <span class="n">caption</span><span class="o">=</span><span class="n">caption</span><span class="p">)</span>
+     <span class="n">res</span> <span class="o">=</span> <span class="n">res</span><span class="p">[</span><span class="s1">&#39;input&#39;</span><span class="p">]</span> <span class="k">if</span> <span class="n">res</span> <span class="k">else</span> <span class="p">[]</span>
+     <span class="k">if</span> <span class="n">sort</span><span class="p">:</span>
+         <span class="n">res</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
+     <span class="k">return</span> <span class="n">res</span></div>
 
 
 <div class="viewcode-block" id="askFile"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.askFile">[docs]</a><span class="k">def</span> <span class="nf">askFile</span><span class="p">(</span><span class="n">cur</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">,</span> <span class="n">exist</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">multi</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">compr</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
@@ -1083,7 +1094,8 @@
         <span class="n">wait</span><span class="p">()</span>
         <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">display</span><span class="p">()</span>
         <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">update</span><span class="p">()</span>
-        <span class="n">image</span><span class="o">.</span><span class="n">saveNext</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">image</span><span class="o">.</span><span class="n">autoSaveOn</span><span class="p">():</span>
+            <span class="n">image</span><span class="o">.</span><span class="n">saveNext</span><span class="p">()</span>
 
     <span class="n">delay</span><span class="p">(</span><span class="n">saved</span><span class="p">)</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">enableButtons</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">actions</span><span class="p">,</span> <span class="p">[</span><span class="s1">&#39;Continue&#39;</span><span class="p">],</span> <span class="n">saved1</span><span class="p">)</span>
@@ -1225,21 +1237,21 @@
 
     <span class="n">subsel_values</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;any&#39;</span><span class="p">:</span> <span class="s1">&#39;any vertex&#39;</span><span class="p">,</span> <span class="s1">&#39;all&#39;</span><span class="p">:</span> <span class="s1">&#39;all vertices&#39;</span><span class="p">}</span>
 
-    <span class="k">def</span> <span class="nf">_set_selection_filter</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">_set_selection_filter</span><span class="p">(</span><span class="n">item</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Set the selection filter mode</span>
 
 <span class="sd">        This function is used to change the selection filter from the</span>
 <span class="sd">        selection InputCombo widget.</span>
 <span class="sd">        s is one of the strings in selection_filters.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">s</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="n">item</span><span class="o">.</span><span class="n">value</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">pick_mode</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">selection_filters</span><span class="p">:</span>
             <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">start_selection</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span>
 
 
-    <span class="k">def</span> <span class="nf">_set_subsel_mode</span><span class="p">(</span><span class="n">val</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">_set_subsel_mode</span><span class="p">(</span><span class="n">item</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Toggle the value of the subsel mode&quot;&quot;&quot;</span>
-        <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">pick_mode_subsel</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">val</span><span class="p">)[:</span><span class="mi">3</span><span class="p">]</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">pick_mode_subsel</span> <span class="o">=</span> <span class="n">item</span><span class="o">.</span><span class="n">value</span><span class="p">()[:</span><span class="mi">3</span><span class="p">]</span>
 
 
     <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">pick_mode</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -1247,23 +1259,28 @@
         <span class="k">return</span>
 
     <span class="k">if</span> <span class="n">mode</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">getPickModes</span><span class="p">():</span>
-        <span class="n">warning</span><span class="p">(</span><span class="s2">&quot;Invalid picking mode: </span><span class="si">%s</span><span class="s2">. Expected one of </span><span class="si">%s</span><span class="s2">.&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">mode</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">getPickModes</span><span class="p">()))</span>
+        <span class="n">warning</span><span class="p">(</span><span class="s2">&quot;Invalid picking mode: </span><span class="si">%s</span><span class="s2">. Expected one of </span><span class="si">%s</span><span class="s2">.&quot;</span> <span class="o">%</span> <span class="p">(</span>
+            <span class="n">mode</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">getPickModes</span><span class="p">()))</span>
         <span class="k">return</span>
 
-    <span class="n">pick_buttons</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">ButtonBox</span><span class="p">(</span><span class="s1">&#39;Selection:&#39;</span><span class="p">,</span> <span class="p">[(</span><span class="s1">&#39;Cancel&#39;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">cancel_selection</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;OK&#39;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">accept_selection</span><span class="p">)])</span>
+    <span class="n">pick_buttons</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">ButtonBox</span><span class="p">(</span><span class="s1">&#39;Selection:&#39;</span><span class="p">,</span> <span class="p">[</span>
+        <span class="p">(</span><span class="s1">&#39;Cancel&#39;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">cancel_selection</span><span class="p">),</span>
+        <span class="p">(</span><span class="s1">&#39;OK&#39;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">accept_selection</span><span class="p">)])</span>
 
     <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s1">&#39;element&#39;</span><span class="p">:</span>
         <span class="n">filters</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">selection_filters</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">filters</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">selection_filters</span><span class="p">[:</span><span class="mi">3</span><span class="p">]</span>
-    <span class="n">filter_combo</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">InputCombo</span><span class="p">(</span><span class="s1">&#39;Filter:&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="n">filters</span><span class="p">,</span> <span class="n">onselect</span><span class="o">=</span><span class="n">_set_selection_filter</span><span class="p">)</span>
+    <span class="n">filter_combo</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">InputCombo</span><span class="p">(</span>
+        <span class="s1">&#39;Filter:&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="n">filters</span><span class="p">,</span> <span class="n">func</span><span class="o">=</span><span class="n">_set_selection_filter</span><span class="p">)</span>
     <span class="k">if</span> <span class="nb">filter</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">filter</span> <span class="ow">in</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">selection_filters</span><span class="p">:</span>
         <span class="n">filter_combo</span><span class="o">.</span><span class="n">setValue</span><span class="p">(</span><span class="nb">filter</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">mode</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;actor&#39;</span><span class="p">,</span> <span class="s1">&#39;element&#39;</span><span class="p">,</span> <span class="s1">&#39;face&#39;</span><span class="p">,</span> <span class="s1">&#39;edge&#39;</span><span class="p">]:</span>
         <span class="n">txt</span> <span class="o">=</span> <span class="n">subsel_values</span><span class="p">[</span><span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">pick_mode_subsel</span><span class="p">]</span>
-        <span class="c1">#subsel_button = widgets.ButtonBox(&#39;Pick by &#39;, [(txt, _toggle_subsel_mode), ])</span>
-        <span class="n">subsel_button</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">InputCombo</span><span class="p">(</span><span class="s1">&#39;Pick by &#39;</span><span class="p">,</span> <span class="n">txt</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">subsel_values</span><span class="o">.</span><span class="n">values</span><span class="p">()),</span> <span class="n">onselect</span><span class="o">=</span><span class="n">_set_subsel_mode</span><span class="p">)</span>
+        <span class="n">subsel_button</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">InputCombo</span><span class="p">(</span>
+            <span class="s1">&#39;Pick by &#39;</span><span class="p">,</span> <span class="n">txt</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">subsel_values</span><span class="o">.</span><span class="n">values</span><span class="p">()),</span>
+            <span class="n">func</span><span class="o">=</span><span class="n">_set_subsel_mode</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">subsel_button</span> <span class="o">=</span> <span class="kc">None</span>
 
@@ -1357,14 +1374,6 @@
 <span class="n">LineDrawing</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="n">edit_modes</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;undo&#39;</span><span class="p">,</span> <span class="s1">&#39;clear&#39;</span><span class="p">,</span> <span class="s1">&#39;close&#39;</span><span class="p">]</span>
 
-
-<div class="viewcode-block" id="set_edit_mode"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.set_edit_mode">[docs]</a><span class="k">def</span> <span class="nf">set_edit_mode</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Set the drawing edit mode.&quot;&quot;&quot;</span>
-    <span class="n">s</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">edit_modes</span><span class="p">:</span>
-        <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">edit_drawing</span><span class="p">(</span><span class="n">s</span><span class="p">)</span></div>
-
-
 <div class="viewcode-block" id="drawLinesInter"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.drawLinesInter">[docs]</a><span class="k">def</span> <span class="nf">drawLinesInter</span><span class="p">(</span><span class="n">mode</span> <span class="o">=</span><span class="s1">&#39;line&#39;</span><span class="p">,</span> <span class="n">single</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">func</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Enter interactive drawing mode and return the line drawing.</span>
 
@@ -1372,17 +1381,28 @@
 <span class="sd">    This function differs in that it provides default displaying</span>
 <span class="sd">    during the drawing operation and a button to stop the drawing operation.</span>
 
-<span class="sd">    The drawing can be edited using the methods &#39;undo&#39;, &#39;clear&#39; and &#39;close&#39;, which</span>
-<span class="sd">    are presented in a combobox.</span>
+<span class="sd">    The drawing can be edited using the methods &#39;undo&#39;, &#39;clear&#39; and &#39;close&#39;,</span>
+<span class="sd">    which are presented in a combobox.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">def</span> <span class="nf">_set_edit_mode</span><span class="p">(</span><span class="n">item</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Set the drawing edit mode.&quot;&quot;&quot;</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="n">item</span><span class="o">.</span><span class="n">value</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">edit_modes</span><span class="p">:</span>
+            <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">edit_drawing</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">drawing_mode</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">warning</span><span class="p">(</span><span class="s2">&quot;You need to finish the previous drawing operation first!&quot;</span><span class="p">)</span>
+
     <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">drawing_mode</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">warning</span><span class="p">(</span><span class="s2">&quot;You need to finish the previous drawing operation first!&quot;</span><span class="p">)</span>
         <span class="k">return</span>
     <span class="k">if</span> <span class="n">func</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">func</span> <span class="o">=</span> <span class="n">showLineDrawing</span>
-    <span class="n">drawing_buttons</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">ButtonBox</span><span class="p">(</span><span class="s1">&#39;Drawing:&#39;</span><span class="p">,</span> <span class="p">[(</span><span class="s1">&#39;Cancel&#39;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">cancel_drawing</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;OK&#39;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">accept_drawing</span><span class="p">)])</span>
+    <span class="n">drawing_buttons</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">ButtonBox</span><span class="p">(</span><span class="s1">&#39;Drawing:&#39;</span><span class="p">,</span> <span class="p">[</span>
+        <span class="p">(</span><span class="s1">&#39;Cancel&#39;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">cancel_drawing</span><span class="p">),</span>
+        <span class="p">(</span><span class="s1">&#39;OK&#39;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">accept_drawing</span><span class="p">)])</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">statusbar</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="n">drawing_buttons</span><span class="p">)</span>
-    <span class="n">edit_combo</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">InputCombo</span><span class="p">(</span><span class="s1">&#39;Edit:&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="n">edit_modes</span><span class="p">,</span> <span class="n">onselect</span><span class="o">=</span><span class="n">set_edit_mode</span><span class="p">)</span>
+    <span class="n">edit_combo</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">InputCombo</span><span class="p">(</span>
+        <span class="s1">&#39;Edit:&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="n">edit_modes</span><span class="p">,</span> <span class="n">func</span><span class="o">=</span><span class="n">_set_edit_mode</span><span class="p">)</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">statusbar</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="n">edit_combo</span><span class="p">)</span>
     <span class="n">lines</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">drawLinesInter</span><span class="p">(</span><span class="n">mode</span><span class="p">,</span> <span class="n">single</span><span class="p">,</span> <span class="n">func</span><span class="p">)</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">statusbar</span><span class="o">.</span><span class="n">removeWidget</span><span class="p">(</span><span class="n">drawing_buttons</span><span class="p">)</span>
@@ -2876,10 +2896,10 @@
 
 
 <span class="c1">###########################################################################</span>
-<span class="c1"># Make _I, _G, _H, _T be included when doing &#39;from gui.draw import *&#39;</span>
+<span class="c1"># Make _I, _G, _C, _T be included when doing &#39;from gui.draw import *&#39;</span>
 <span class="c1">#</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="nb">globals</span><span class="p">()</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">n</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;_&#39;</span><span class="p">)]</span> <span class="o">+</span> <span class="p">[</span><span class="s1">&#39;_I&#39;</span><span class="p">,</span> <span class="s1">&#39;_G&#39;</span><span class="p">,</span> <span class="s1">&#39;_H&#39;</span><span class="p">,</span> <span class="s1">&#39;_T&#39;</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="nb">globals</span><span class="p">()</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">n</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;_&#39;</span><span class="p">)]</span> <span class="o">+</span> <span class="p">[</span><span class="s1">&#39;_I&#39;</span><span class="p">,</span> <span class="s1">&#39;_G&#39;</span><span class="p">,</span> <span class="s1">&#39;_C&#39;</span><span class="p">,</span> <span class="s1">&#39;_T&#39;</span><span class="p">]</span>
 
 <span class="c1">## End</span>
 </pre></div>
@@ -2899,15 +2919,15 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.1-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
-        &copy; Copyright 2004-2020, Benedict Verhegghe.
+        &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Oct 24, 2020.
+      Last updated on Feb 09, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

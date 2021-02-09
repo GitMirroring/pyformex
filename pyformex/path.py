@@ -501,7 +501,7 @@ class Path(str):
         suffix: str
             Suffix to replace the last component's :meth:`suffix`.
             The replacement string will normally start with a dot.
-            If it doesn't, not dot is added. See Examples.
+            If it doesn't, no dot is added. See Examples.
 
         Returns
         -------

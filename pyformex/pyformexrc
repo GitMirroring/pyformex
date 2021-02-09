@@ -122,7 +122,6 @@ bindings = 'any'   # allows any binding
 # Available bindings (in order of preference)
 # 'pyside2', 'pyside', 'pyqt5', 'pyqt4'
 
-imagesfromeps = False
 fortune = False  # show a fortune cookie on startup
 redirect = False
 history = []
@@ -133,7 +132,7 @@ history_max = 20
 # icondirs: list of paths to search for icons, first match wins
 icondirs = [icondir/'64x64', icondir]
 # icontypes: list of icon types, first match wins
-icontypes = ['.png', '.xpm']
+icontypes = ['.png', '.xpm', '.gif']
 # splash image
 splash = icondir / 'pyformex-splash.png'
 

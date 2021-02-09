@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>script &#8212; pyFormex 2.1 documentation</title>
+    <title>script &#8212; pyFormex 2.1-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -553,7 +553,7 @@
     <span class="k">return</span> <span class="n">res</span></div>
 
 
-<div class="viewcode-block" id="runApp"><a class="viewcode-back" href="../ref/script.html#script.runApp">[docs]</a><span class="k">def</span> <span class="nf">runApp</span><span class="p">(</span><span class="n">appname</span><span class="p">,</span> <span class="n">argv</span><span class="o">=</span><span class="p">[],</span> <span class="n">refresh</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">lock</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<div class="viewcode-block" id="runApp"><a class="viewcode-back" href="../ref/script.html#script.runApp">[docs]</a><span class="k">def</span> <span class="nf">runApp</span><span class="p">(</span><span class="n">appname</span><span class="p">,</span> <span class="n">argv</span><span class="o">=</span><span class="p">[],</span> <span class="n">refresh</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">lock</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">wait</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Run a pyFormex application.</span>
 
 <span class="sd">    A pyFormex application is a Python module that can be loaded in</span>
@@ -573,10 +573,15 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;runApp &#39;</span><span class="si">{appname}</span><span class="s2">&#39;&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">APPS</span><span class="p">)</span>
     <span class="k">global</span> <span class="n">exitrequested</span>
-    <span class="k">if</span> <span class="n">check</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">scriptlock</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;!!Not executing because a script lock has been set: &quot;</span>
-              <span class="n">f</span><span class="s2">&quot;</span><span class="si">{pf.scriptlock}</span><span class="s2">&quot;</span><span class="p">)</span>
-        <span class="k">return</span>
+    <span class="k">if</span> <span class="n">check</span><span class="p">:</span>
+        <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">scriptlock</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">wait</span><span class="p">:</span>
+                 <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;!!Waiting for lock </span><span class="si">{pf.scriptlock}</span><span class="s2"> to be released&quot;</span><span class="p">)</span>
+                 <span class="n">sleep</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;!!Not executing because a script lock has been set: &quot;</span>
+                       <span class="n">f</span><span class="s2">&quot;</span><span class="si">{pf.scriptlock}</span><span class="s2">&quot;</span><span class="p">)</span>
+                 <span class="k">return</span>
 
     <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">apps</span>
     <span class="kn">from</span> <span class="nn">pyformex.timer</span> <span class="k">import</span> <span class="n">Timer</span>
@@ -584,7 +589,7 @@
     <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Loading application </span><span class="si">{appname}</span><span class="s2"> with refresh=</span><span class="si">{refresh}</span><span class="s2">&quot;</span><span class="p">)</span>
     <span class="n">app</span> <span class="o">=</span> <span class="n">apps</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">appname</span><span class="p">,</span> <span class="n">refresh</span><span class="o">=</span><span class="n">refresh</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">app</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">errmsg</span> <span class="o">=</span> <span class="s2">&quot;An  error occurred while loading application </span><span class="si">{appname}</span><span class="s2">&quot;</span>
+        <span class="n">errmsg</span> <span class="o">=</span> <span class="s2">&quot;An error occurred while loading application </span><span class="si">{appname}</span><span class="s2">&quot;</span>
         <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">apps</span><span class="o">.</span><span class="n">_traceback</span> <span class="ow">and</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;showapploaderrors&#39;</span><span class="p">]:</span>
                 <span class="nb">print</span><span class="p">(</span><span class="n">apps</span><span class="o">.</span><span class="n">_traceback</span><span class="p">)</span>
@@ -667,7 +672,7 @@
     <span class="k">return</span> <span class="n">res</span></div>
 
 
-<div class="viewcode-block" id="runAny"><a class="viewcode-back" href="../ref/script.html#script.runAny">[docs]</a><span class="k">def</span> <span class="nf">runAny</span><span class="p">(</span><span class="n">appname</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">argv</span><span class="o">=</span><span class="p">[],</span> <span class="n">step</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">refresh</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">remember</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<div class="viewcode-block" id="runAny"><a class="viewcode-back" href="../ref/script.html#script.runAny">[docs]</a><span class="k">def</span> <span class="nf">runAny</span><span class="p">(</span><span class="n">appname</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">argv</span><span class="o">=</span><span class="p">[],</span> <span class="n">step</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">refresh</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">remember</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">wait</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Run the current pyFormex application or script file.</span>
 
 <span class="sd">    Parameters:</span>
@@ -697,7 +702,7 @@
     <span class="k">if</span> <span class="n">utils</span><span class="o">.</span><span class="n">is_script</span><span class="p">(</span><span class="n">appname</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">runScript</span><span class="p">(</span><span class="n">appname</span><span class="p">,</span> <span class="n">argv</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">runApp</span><span class="p">(</span><span class="n">appname</span><span class="p">,</span> <span class="n">argv</span><span class="p">,</span> <span class="n">refresh</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="n">runApp</span><span class="p">(</span><span class="n">appname</span><span class="p">,</span> <span class="n">argv</span><span class="p">,</span> <span class="n">refresh</span><span class="p">,</span> <span class="n">wait</span><span class="o">=</span><span class="n">wait</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="exit"><a class="viewcode-back" href="../ref/script.html#script.exit">[docs]</a><span class="k">def</span> <span class="nf">exit</span><span class="p">(</span><span class="nb">all</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
@@ -929,15 +934,15 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
-        &copy; Copyright 2004-2020, Benedict Verhegghe.
+        &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Oct 24, 2020.
+      Last updated on Feb 09, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

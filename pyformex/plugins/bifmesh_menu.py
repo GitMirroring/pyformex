@@ -420,7 +420,7 @@ def seeding3zones(nseeds=[10, 10], zonesizes=[0.3, 0.3]):
     #geometrical series: nextsegment = previoussegment**power
     ntransseeds= ((log(near1/near0)) / log((transzone+near1)/(transzone+near0))) -1.
     powertrans=(near1/near0)**(1./(ntransseeds+1.))
-    napproxseeds=round(ntransseeds)
+    napproxseeds=int(round(ntransseeds))
     xtrans= near0*array([(powertrans**i) for i in range(1, napproxseeds+1)])
     xtrans= cumsum(xtrans)
     xtrans=xtrans[:-1]*transzone/xtrans[-1]

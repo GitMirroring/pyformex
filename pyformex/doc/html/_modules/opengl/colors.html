@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>opengl.colors &#8212; pyFormex 2.1 documentation</title>
+    <title>opengl.colors &#8212; pyFormex 2.1-r1 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.1-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -157,18 +157,30 @@
 <div class="viewcode-block" id="GLcolor"><a class="viewcode-back" href="../../ref/opengl.colors.html#opengl.colors.GLcolor">[docs]</a><span class="k">def</span> <span class="nf">GLcolor</span><span class="p">(</span><span class="n">color</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Convert a color to an OpenGL RGB color.</span>
 
-<span class="sd">    The output is a tuple of three RGB float values ranging from 0.0 to 1.0.</span>
-<span class="sd">    The input can be any of the following:</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    color: :term:`color_like`</span>
+<span class="sd">        Data specifying an RGB color. THis can be any of the following:</span>
 
-<span class="sd">    - a QColor</span>
-<span class="sd">    - a string specifying the X11 name of the color</span>
-<span class="sd">    - a hex string &#39;#RGB&#39; with 1 to 4 hexadecimal digits per color</span>
-<span class="sd">    - a tuple or list of 3 integer values in the range 0..255</span>
-<span class="sd">    - a tuple or list of 3 float values in the range 0.0..1.0</span>
+<span class="sd">        - a QColor</span>
+<span class="sd">        - a string specifying the X11 name of the color</span>
+<span class="sd">        - a hex string &#39;#RGB&#39; with 1 to 4 hexadecimal digits per color</span>
+<span class="sd">        - a tuple or list of 3 integer values in the range 0..255</span>
+<span class="sd">        - a tuple or list of 3 float values in the range 0.0..1.0</span>
+<span class="sd">        - a single float value in the range 0.0..1.0: this will be converted</span>
+<span class="sd">          to a grey value</span>
 
-<span class="sd">    Any other input may give unpredictable results.</span>
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    tuple</span>
+<span class="sd">        A tuple of three RGB float values in the range 0.0..1.0.</span>
 
-<span class="sd">    Examples:</span>
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError: If the input is not one of the accepted data.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; GLcolor(&#39;red&#39;)</span>
 <span class="sd">    (1.0, 0.0, 0.0)</span>
 <span class="sd">    &gt;&gt;&gt; GLcolor(&#39;indianred&#39;) # doctest: +ELLIPSIS</span>
@@ -493,15 +505,15 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.1-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
-        &copy; Copyright 2004-2020, Benedict Verhegghe.
+        &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Oct 24, 2020.
+      Last updated on Feb 09, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

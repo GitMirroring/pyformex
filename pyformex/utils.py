@@ -72,6 +72,7 @@ stlb = 'Binary STL files (*.stl)'
 surface = 'Surface models (*.off *.gts *.stl)'
 tetsurf = 'Tetgen surface (*.smesh)'
 tetgen = 'Tetgen files (*.poly *.smesh *.ele *.face *.edge *.node *.neigh)'
+video = 'Video (*.mp4)'
 vtk = 'VTK types (*.vtk *.vtp)'
 vtp = 'vtkPolyData file (*.vtp)'
 
@@ -432,9 +433,9 @@ def command(cmd, verbose=True, check=True, **kargs):
     """Run an external command in a user friendly way.
 
     This is equivalent with the :func:`system` function but has
-    verbose=True and check=True options on by default.
+    verbose=True option on by default.
     """
-    return system(cmd, verbose=verbose, check=check, **kargs)
+    return system(cmd, verbose=verbose, **kargs)
 
 
 def killProcesses(pids, signal=15):
@@ -655,6 +656,7 @@ FileType('surface', 'Surface models', 'off', 'gts', 'stl')
 FileType('tetsurf', 'Tetgen surface', 'smesh')
 FileType('tetgen', 'Tetgen files', 'poly', 'smesh', 'ele', 'face',
          'edge', 'node', 'neigh')
+FileType('video', 'Video', 'mp4')
 FileType('vtk', 'VTK types', 'vtk', 'vtp')
 FileType('vtp', 'vtkPolyData file', 'vtp')
 
@@ -693,17 +695,16 @@ def fileDescription(ftype, compr=False):
     'Abaqus or CalCuliX input files (*.inp)'
     >>> fileDescription('doc')
     'DOC files (*.doc)'
-    >>> fileDescription('*.inp')
-    '*.inp'
+    >>> fileDescription('Video (*.mp4 *.ogv)')
+    'Video (*.mp4 *.ogv)'
     >>> fileDescription('pgf',compr=True)
     'pyFormex geometry files (*.pgf *.pgf.gz *.pgf.bz2)'
-
     """
     if isinstance(ftype, list):
-        return [FileTypes[f].desc(compr) for f in ftype]
-    ftype = ftype.lower()
-    if ftype in FileTypes:
-        ret = FileTypes[ftype].desc(compr)
+        return [fileDescription(f, compr) for f in ftype]
+    ltype = ftype.lower()
+    if ltype in FileTypes:
+        ret = FileTypes[ltype].desc(compr)
     elif ftype.isalnum():
         ret = f"{ftype.upper()} files (*.{ftype})"
     else:
@@ -839,7 +840,8 @@ def findIcon(name):
     icons/64x64/right.png
     >>> print(findIcon('xyz').relative_to(pf.cfg['pyformexdir']))
     icons/question.xpm
-
+    >>> print(findIcon('recording').relative_to(pf.cfg['pyformexdir']))
+    icons/recording.gif
     """
     for icondir in pf.cfg['gui/icondirs']:
         for icontype in pf.cfg['gui/icontypes']:
@@ -873,7 +875,7 @@ def listIconNames(dirs=None, types=None):
     >>> listIconNames([pf.cfg['icondir'] / '64x64'])[:4]
     ['down', 'ff', 'info', 'lamp']
     >>> listIconNames(types=['.xpm'])[:4]
-    ['clock', 'dist-angle', 'down', 'far']
+    ['clock', 'dist-angle', 'down', 'empty']
     """
     if dirs is None:
         dirs = pf.cfg['gui/icondirs']

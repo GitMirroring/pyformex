@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>opengl.matrix &#8212; pyFormex 2.1 documentation</title>
+    <title>opengl.matrix &#8212; pyFormex 2.1-r1 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.1-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -122,50 +122,68 @@
 
 <span class="sd">Python OpenGL framework for pyFormex</span>
 
-<span class="sd">This OpenGL framework is intended to replace (in due time)</span>
-<span class="sd">the current OpenGL framework in pyFormex.</span>
-
-<span class="sd">(C) 2013 Benedict Verhegghe and the pyFormex project.</span>
-
 <span class="sd">&quot;&quot;&quot;</span>
 
 <span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 <span class="kn">import</span> <span class="nn">pyformex.arraytools</span> <span class="k">as</span> <span class="nn">at</span>
 
 
-<span class="c1">#TODO: Remove the dependence on np.matrix, which is deprecated</span>
+<span class="n">DTYPE</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">Float</span>
 
 
-<div class="viewcode-block" id="Vector4"><a class="viewcode-back" href="../../ref/opengl.matrix.html#opengl.matrix.Vector4">[docs]</a><span class="k">class</span> <span class="nc">Vector4</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">matrix</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;One or more homogeneous coordinates</span>
+<span class="c1">#TODO: replace with Coords4</span>
+
+<div class="viewcode-block" id="Vector4"><a class="viewcode-back" href="../../ref/opengl.matrix.html#opengl.matrix.Vector4">[docs]</a><span class="k">class</span> <span class="nc">Vector4</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;A set of homogeneous coordinates</span>
+
+<span class="sd">    The input can be 3D or 4D coordinates. The results is always</span>
+<span class="sd">    a 2-dimensional array: a single point has nrows=1.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; Vector4([1, 2, 3])</span>
+<span class="sd">    Vector4([[ 1.,  2.,  3.,  1.]])</span>
+<span class="sd">    &gt;&gt;&gt; Vector4([[1, 2, 3],[4, 5, 6]])</span>
+<span class="sd">    Vector4([[ 1.,  2.,  3.,  1.],</span>
+<span class="sd">             [ 4.,  5.,  6.,  1.]])</span>
+<span class="sd">    &gt;&gt;&gt; Vector4([[1, 2, 3, 0], [4., 5., 6., 1.]])</span>
+<span class="sd">    Vector4([[ 1.,  2.,  3.,  0.],</span>
+<span class="sd">             [ 4.,  5.,  6.,  1.]])</span>
+<span class="sd">    &gt;&gt;&gt; Vector4([[1,2,3]]).dtype</span>
+<span class="sd">    dtype(&#39;float32&#39;)</span>
 
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">def</span> <span class="nf">__new__</span><span class="p">(</span><span class="n">clas</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Create a new Vector4 instance&quot;&quot;&quot;</span>
-        <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asanyarray</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">ndim</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">data</span><span class="o">.</span><span class="n">ndim</span> <span class="o">&gt;</span> <span class="mi">2</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Expected 1 or 2-dimensinal data&quot;</span><span class="p">)</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">checkArray</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s1">&#39;f&#39;</span><span class="p">,</span> <span class="n">allow</span><span class="o">=</span><span class="s1">&#39;i&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">DTYPE</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+        <span class="k">elif</span> <span class="n">data</span><span class="o">.</span><span class="n">ndim</span> <span class="o">&gt;</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Expected 1-d or 2-d input array&quot;</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="mi">4</span><span class="p">:</span>
             <span class="k">pass</span>
         <span class="k">elif</span> <span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
             <span class="n">data</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">growAxis</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Expected length 3 or 4 fro last axis&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Expected length 3 or 4 for last axis&quot;</span><span class="p">)</span>
         <span class="n">ar</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">clas</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">ar</span></div>
 
 
-<div class="viewcode-block" id="Matrix4"><a class="viewcode-back" href="../../ref/opengl.matrix.html#opengl.matrix.Matrix4">[docs]</a><span class="k">class</span> <span class="nc">Matrix4</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">matrix</span><span class="p">):</span>
+<div class="viewcode-block" id="Matrix4"><a class="viewcode-back" href="../../ref/opengl.matrix.html#opengl.matrix.Matrix4">[docs]</a><span class="k">class</span> <span class="nc">Matrix4</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;A 4x4 transformation matrix for homogeneous coordinates.</span>
 
 <span class="sd">    The matrix is to be used with post-multiplication on</span>
 <span class="sd">    row vectors (i.e. OpenGL convention).</span>
 
-<span class="sd">    - `data`: if specified, should be a (4,4) float array or compatible. Else</span>
-<span class="sd">      a 4x4 identity matrix is created.</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    data: array_like (4,4), optional</span>
+<span class="sd">        If specified, should be a (4,4) float array or compatible. Else</span>
+<span class="sd">        a 4x4 identity matrix is created.</span>
 
-<span class="sd">    Example:</span>
-
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; I = Matrix4()</span>
 <span class="sd">    &gt;&gt;&gt; print(I)</span>
 <span class="sd">    [[ 1.  0.  0.  0.]</span>
@@ -178,22 +196,21 @@
 
 <span class="sd">    &gt;&gt;&gt; a = I.scale([4.,4.,4.]).rotate(45.,[0.,0.,1.])</span>
 <span class="sd">    &gt;&gt;&gt; b = I.rotate(45.,[0.,0.,1.]).scale([2.,2.,2.])</span>
-<span class="sd">    &gt;&gt;&gt; print(a)</span>
-<span class="sd">    [[ 0.  4.  0.  0.]</span>
-<span class="sd">     [-4.  0.  0.  0.]</span>
-<span class="sd">     [ 0.  0.  8.  0.]</span>
-<span class="sd">     [ 0.  0.  0.  1.]]</span>
+<span class="sd">    &gt;&gt;&gt; a</span>
+<span class="sd">    Matrix4([[ 0.,  4.,  0.,  0.],</span>
+<span class="sd">             [-4.,  0.,  0.,  0.],</span>
+<span class="sd">             [ 0.,  0.,  8.,  0.],</span>
+<span class="sd">             [ 0.,  0.,  0.,  1.]])</span>
 <span class="sd">    &gt;&gt;&gt; (a==b).all()</span>
 <span class="sd">    True</span>
-
 <span class="sd">    &quot;&quot;&quot;</span>
 
     <span class="k">def</span> <span class="nf">__new__</span><span class="p">(</span><span class="n">clas</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Create a new Matrix instance&quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="n">data</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+            <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">DTYPE</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">data</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">checkArray</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="s1">&#39;f&#39;</span><span class="p">)</span>
+            <span class="n">data</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">checkArray</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="s1">&#39;f&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">DTYPE</span><span class="p">)</span>
         <span class="n">ar</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">clas</span><span class="p">)</span>
         <span class="n">ar</span><span class="o">.</span><span class="n">_gl</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">return</span> <span class="n">ar</span>
@@ -206,7 +223,17 @@
 <span class="sd">        :meth:`__new__` method) defines new attributes, these atttributes</span>
 <span class="sd">        need to be reset in this method.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">obj</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_gl</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="s1">&#39;_gl&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+
+
+    <span class="k">def</span> <span class="nf">__array_wrap__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">out_arr</span><span class="p">,</span> <span class="n">context</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="n">res</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">__array_wrap__</span><span class="p">(</span><span class="n">out_arr</span><span class="p">,</span> <span class="n">context</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">res</span><span class="p">)</span> <span class="o">==</span> <span class="n">Matrix4</span> <span class="ow">and</span> <span class="p">(</span>
+                <span class="n">res</span><span class="o">.</span><span class="n">dtype</span> <span class="o">!=</span> <span class="n">DTYPE</span> <span class="ow">or</span> <span class="n">res</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="mi">4</span><span class="p">)</span> <span class="p">):</span>
+            <span class="n">res</span> <span class="o">=</span> <span class="n">res</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">res</span>
 
 
 <div class="viewcode-block" id="Matrix4.gl"><a class="viewcode-back" href="../../ref/opengl.matrix.html#opengl.matrix.Matrix4.gl">[docs]</a>    <span class="k">def</span> <span class="nf">gl</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -253,7 +280,7 @@
 
 <div class="viewcode-block" id="Matrix4.identity"><a class="viewcode-back" href="../../ref/opengl.matrix.html#opengl.matrix.Matrix4.identity">[docs]</a>    <span class="k">def</span> <span class="nf">identity</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Reset the matrix to a 4x4 identity matrix.&quot;&quot;&quot;</span>
-        <span class="bp">self</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">matrix</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+        <span class="bp">self</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_gl</span> <span class="o">=</span> <span class="kc">None</span></div>
 
 
@@ -273,7 +300,7 @@
 <span class="sd">                 [ 1.,  2.,  3.,  1.]])</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">vector</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">checkArray</span><span class="p">(</span><span class="n">vector</span><span class="p">,</span> <span class="p">(</span><span class="mi">3</span><span class="p">,),</span> <span class="s1">&#39;f&#39;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">trl</span> <span class="o">+=</span> <span class="n">vector</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">rot</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">trl</span> <span class="o">+=</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">vector</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">rot</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span></div>
 
 
@@ -316,8 +343,8 @@
                 <span class="n">rot</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">checkArray</span><span class="p">(</span><span class="n">angle</span><span class="p">,</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s1">&#39;f&#39;</span><span class="p">)</span>
             <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
                 <span class="n">angle</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">checkFloat</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>
-                <span class="n">rot</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">matrix</span><span class="p">(</span><span class="n">at</span><span class="o">.</span><span class="n">rotationMatrix</span><span class="p">(</span><span class="n">angle</span><span class="p">,</span> <span class="n">axis</span><span class="p">))</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">rot</span> <span class="o">=</span> <span class="n">rot</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">rot</span>
+                <span class="n">rot</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">rotationMatrix</span><span class="p">(</span><span class="n">angle</span><span class="p">,</span> <span class="n">axis</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rot</span> <span class="o">=</span> <span class="n">rot</span> <span class="o">@</span> <span class="bp">self</span><span class="o">.</span><span class="n">rot</span>
         <span class="k">return</span> <span class="bp">self</span></div>
 
 
@@ -395,7 +422,7 @@
 <span class="sd">        - `x`: a (3,) or (4,) vector.</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="n">Vector4</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">inverse</span><span class="p">()</span></div>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">Vector4</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">inverse</span><span class="p">())</span></div>
 
 
 <div class="viewcode-block" id="Matrix4.transinv"><a class="viewcode-back" href="../../ref/opengl.matrix.html#opengl.matrix.Matrix4.transinv">[docs]</a>    <span class="k">def</span> <span class="nf">transinv</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -421,15 +448,15 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.1-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
-        &copy; Copyright 2004-2020, Benedict Verhegghe.
+        &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Oct 24, 2020.
+      Last updated on Feb 09, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

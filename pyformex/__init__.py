@@ -37,10 +37,10 @@ import logging
 import logging.config
 
 __prog__ = "pyformex"
-__version__ = "2.1"
+__version__ = "2.1-r1"
 __revision__ = __version__
 __branch__ = "master"
-Copyright = 'Copyright (C) 2004-2020 Benedict Verhegghe'
+Copyright = 'Copyright (C) 2004-2021 Benedict Verhegghe'
 Url = 'http://pyformex.org'
 Description = ("pyFormex is a tool for generating, manipulating and "
                "transforming large geometrical models of 3D structures "
@@ -401,6 +401,11 @@ def debug(s, level=DEBUG.ALL):
 def debugt(s, level):
     """Print a debug message with timer"""
     debug(f"{time.time()}: {s}")
+
+
+def verbosity(verbose):
+    """Check that verbosity is equal or higher than given value"""
+    return options.verbose >= verbose
 
 
 def verbose(verbose, *args, **kargs):

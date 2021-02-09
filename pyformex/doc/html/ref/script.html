@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>5. script — Basic pyFormex script functions &#8212; pyFormex 2.1 documentation</title>
+    <title>5. script — Basic pyFormex script functions &#8212; pyFormex 2.1-r1 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="arraytools.html" title="4. arraytools — A collection of numerical utilities."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -283,7 +283,7 @@ is returned to the caller.</p>
 
 <dl class="function">
 <dt id="script.runApp">
-<code class="descclassname">script.</code><code class="descname">runApp</code><span class="sig-paren">(</span><em>appname</em>, <em>argv=[]</em>, <em>refresh=False</em>, <em>lock=True</em>, <em>check=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/script.html#runApp"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#script.runApp" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">script.</code><code class="descname">runApp</code><span class="sig-paren">(</span><em>appname</em>, <em>argv=[]</em>, <em>refresh=False</em>, <em>lock=True</em>, <em>check=True</em>, <em>wait=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/script.html#runApp"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#script.runApp" title="Permalink to this definition">¶</a></dt>
 <dd><p>Run a pyFormex application.</p>
 <p>A pyFormex application is a Python module that can be loaded in
 pyFormex and that contains a function ‘run()’. Running the application
@@ -301,7 +301,7 @@ to mean a normal exit.</p>
 
 <dl class="function">
 <dt id="script.runAny">
-<code class="descclassname">script.</code><code class="descname">runAny</code><span class="sig-paren">(</span><em>appname=None</em>, <em>argv=[]</em>, <em>step=False</em>, <em>refresh=False</em>, <em>remember=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/script.html#runAny"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#script.runAny" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">script.</code><code class="descname">runAny</code><span class="sig-paren">(</span><em>appname=None</em>, <em>argv=[]</em>, <em>step=False</em>, <em>refresh=False</em>, <em>remember=True</em>, <em>wait=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/script.html#runAny"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#script.runAny" title="Permalink to this definition">¶</a></dt>
 <dd><p>Run the current pyFormex application or script file.</p>
 <p>Parameters:</p>
 <ul class="simple">
@@ -475,15 +475,15 @@ Raises an exception in the following cases:</p>
         <li class="right" >
           <a href="arraytools.html" title="4. arraytools — A collection of numerical utilities."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.1-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
-        &copy; Copyright 2004-2020, Benedict Verhegghe.
+        &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Oct 24, 2020.
+      Last updated on Feb 09, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

@@ -633,12 +633,12 @@ def showStatisticsDialog():
     keys = list(SelectableStatsValues.keys())
     _stat_dia = widgets.Dialog(
         caption='Surface Statistics', items=[
-            _H('', [
+            _C('', [
                 _I('Value', itemtype='vradio', choices=keys),
                 _I('neighbours', text='Curvature Neighbourhood', value=1),
                 _I('curval', text='Curvature Value', itemtype='vradio', choices=CurvatureValues),
             ]),
-            _H('', [
+            _C('', [
                 _I('clip', itemtype='hradio', choices=['None', 'Top', 'Bottom', 'Both']),
                 _I('Clip Mode', itemtype='hradio', choices=['Range', 'Percentile']),
                 _G('Clip Values', check=True, items=[

@@ -69,8 +69,8 @@ input_select_2 = [
 ]
 
 input_select = [
-    _H('sel', input_select_1, maxwidth=600),
-    _H('sel', input_select_2, maxwidth=600),
+    _C('sel', input_select_1, maxwidth=600),
+    _C('sel', input_select_2, maxwidth=600),
     ]
 
 input_numerical = [
@@ -87,12 +87,12 @@ input_special = [
     _I('color', colors.pyformex_pink, itemtype='color', text="Color", tooltip="An inputfield allowing to select a color. The current color is pyFormex pink."),
     _I('font', '', itemtype='font'),
     _I('point', [0., 0., 0.], itemtype='point'),
-    _H('column1', [
+    _C('column1', [
         _I('point1', [0., 0., 0.], itemtype='point'),
         _I('point2', [0., 0., 0.], itemtype='point'),
         _I('point3', [0., 0., 0.], itemtype='point'),
        ], maxwidth=500),
-    _H('column2', [
+    _C('column2', [
         _I('point4', [0., 0., 0.], itemtype='point'),
         _I('point5', [0., 0., 0.], itemtype='point'),
        ], maxwidth=500),

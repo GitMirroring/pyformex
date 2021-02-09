@@ -39,6 +39,7 @@ from pyformex.exceptions import ValidationError
 from pyformex import gui
 from pyformex.gui import QtCore, QtGui, QtWidgets, QPixmap, QImage
 from pyformex.gui import signals
+from pyformex.gui import image
 from pyformex.opengl import colors
 
 # timeout value for all widgets providing timeout feature
@@ -218,7 +219,7 @@ class InputItem(QtWidgets.QWidget):
     that is common to the different input widgets. Even the subclasses
     are seldomly used directly by the normal user. Most of the time
     an Dialog is created by just specifying the proper data using
-    the helper function _I, _G, _T, _H defined in :mod:`draw`.
+    the helper function _I, _G, _T, _C defined in :mod:`draw`.
     See :doc:`../input-dialogs` for more guidelines.
 
     The InputItem widget holds a horizontal layout box (QHBoxLayout)
@@ -1617,7 +1618,7 @@ class InputFilename(InputPush):
     value: str
         The initial file name.
     filter: str
-        The filter for the acceptaed filenames. See also :func:`askFilename`.
+        The filter for the accepted filenames. See also :func:`askFilename`.
         Default is '*'.
     exist: boolean
         If True, the file should exist. If False (default) new files can
@@ -1671,10 +1672,14 @@ class InputFile(InputItem):
     --------
     InputFilename: a filename input field with popup file selection dialog
     """
-    def __init__(self, name, value, pattern='*', exist=False, multi=False,
+    def __init__(self, name, value, filter='*', exist=False, multi=False,
                  dir=False, compr=False, **kargs):
         """Initialize the input item."""
-        self.input = FileDialog(value, pattern, exist, multi, dir, compr)
+        if 'pattern' in kargs:
+            utils.warn(
+                "InputFile: 'pattern' is deprecated. Use 'filter' instead")
+            filter = kargs['pattern']
+        self.input = FileDialog(value, filter, exist, multi, dir, compr)
         # remove the dialog buttons, since the widget is embedded
         for b in self.input.findChildren(QtWidgets.QPushButton):
             b.close()
@@ -1682,8 +1687,12 @@ class InputFile(InputItem):
 
     def value(self):
         """Return the widget's value."""
-        #self.input.accept()
-        return self.input.value()
+        val = self.input.value()
+        if val is None:
+            raise ValidationError(
+                f"A filename should be specified")
+        return val
+
 
     def setValue(self, value):
         self.input.selectFile(value)
@@ -1780,7 +1789,7 @@ class InputHBox(QtWidgets.QWidget):
     """A column of items in a hbox input form.
 
     Usually, all InputItems in a Dialog are put vertically in the form.
-    Using the :func:`_H` function in the Dialog input, a horizontal box
+    Using the :func:`_C` function in the Dialog input, a horizontal box
     is created in the form, which each can be filled with multiple columns
     of InputItems.
 
@@ -1855,8 +1864,8 @@ def simpleInputItem(name=None, value=None, itemtype=None, **kargs):
     if itemtype is not None:
         kargs['itemtype'] = itemtype
     return kargs
-
 _I = simpleInputItem
+
 
 def groupInputItem(name, items=[], **kargs):
     """A convenience function to create an InputItem dictionary"""
@@ -1864,13 +1873,15 @@ def groupInputItem(name, items=[], **kargs):
     kargs['items'] = items
     kargs['itemtype'] = 'group'
     return kargs
+_G = groupInputItem
 
-def hboxInputItem(name, items=[], **kargs):
+def columnInputItem(name, items=[], **kargs):
     """A convenience function to create an InputItem dictionary"""
     kargs['name'] = name
     kargs['items'] = items
     kargs['itemtype'] = 'hbox'
     return kargs
+_C = columnInputItem
 
 def tabInputItem(name, items=[], **kargs):
     """A convenience function to create an InputItem dictionary"""
@@ -1878,34 +1889,7 @@ def tabInputItem(name, items=[], **kargs):
     kargs['items'] = items
     kargs['itemtype'] = 'tab'
     return kargs
-
-
-# def convertInputItem(item):
-#     """Convert InputItem item to a dict or a widget.
-
-#     This function tries to convert some old style or sloppy InputItem item
-#     to a proper InputItem arguments dict.
-
-#     The conversion does the following:
-
-#     - if `item` is a dict, it is considered a proper item and returned as is.
-#     - if `item` is a QWidget, it is also returned as is.
-#     - if `item` is a tuple or a list, conversion with simpleInputItem
-#       is tried, using the item items as arguments.
-#     - if neither succeeds, an error is raised.
-#     """
-#     if isinstance(item, dict):
-#         return item
-#     elif isinstance(item, QtWidgets.QWidget):
-#         return item
-#     elif type(item) in [list, tuple]:
-#         #utils.warn("warn_input_item")
-#         #raise ValueError("warn_input_item")
-#         try:
-#             return simpleInputItem(*item)
-#         except Exception:
-#             pass
-#     raise ValueError("Invalid InputItem item: %s" % str(item))
+_T = tabInputItem
 
 
 # define a function to have the same enabling name as for InputItem
@@ -2269,7 +2253,7 @@ class Dialog(QtWidgets.QDialog):
 
 
     def add_hbox(self, form, prefix, name, items, **kargs):
-        """Add a hbox with input items.
+        """Add a column with input items.
 
         Parameters
         ----------
@@ -2632,6 +2616,19 @@ InputItems.update({
 #####################################################################
 
 
+# def setIcon(button, icon):
+#     iconfile = utils.findIcon(icon)
+#     print(iconfile)
+#     if iconfile.endswith('.gif'):
+#         button.movie = QtGui.QMovie(iconfile)
+#         button.frameChanged.connect(button.movie,[=]{
+#             pushButton->setIcon(movie->currentPixmap());
+# });
+# movie->start();
+
+#         else:
+#       QtGui.QIcon(QPixmap(utils.findIcon(icon)))
+
 class ButtonBox(QtWidgets.QWidget):
     """A horizontal box with action buttons.
 
@@ -2733,7 +2730,14 @@ class ButtonBox(QtWidgets.QWidget):
         if 'l' in spacer:
              layout.addItem(hspacer())
         if name:
-            lbl = QtWidgets.QLabel(name)
+            lbl = QtWidgets.QLabel()
+            if name.startswith(':movie:'):
+                moviefile = utils.findIcon(name[7:])
+                movie = QtGui.QMovie(moviefile)
+                lbl.setMovie(movie)
+                movie.start()
+            else:
+                lbl.setText(name)
             layout.addWidget(lbl)
             if 'l' in spacer:
                 layout.addItem(hspacer())
@@ -3315,7 +3319,9 @@ class FileDialog(QtWidgets.QFileDialog):
     timeout = accept_any
 
 
-    def __init__(self, path='.', pattern='*', exist=False, multi=False, dir=False, compr=False, button=None, sidebar=None, caption=None, native=False, **kargs):
+    def __init__(self, path='.', pattern='*', exist=False, multi=False,
+                 dir=False, compr=False, button=None, sidebar=None,
+                 caption=None, native=False, **kargs):
         """The constructor shows the widget."""
         super().__init__(**kargs)
         if not native:
@@ -3410,6 +3416,9 @@ class FileDialog(QtWidgets.QFileDialog):
             # not multiple selection
             if len(ret) > 0:
                 ret = ret[0]
+                if (self.fileMode() == QtWidgets.QFileDialog.AnyFile and
+                    ret.is_dir()):
+                    ret = None
             else:
                 ret = None
         return ret
@@ -3567,103 +3576,135 @@ class ProjectSelection(FileDialog):
         return res
 
 
-class SaveImageDialog(FileDialog):
+class SaveImageDialog(Dialog):
     """A dialog for saving an image to a file.
 
-    The dialog contains the normal file selection widget from
-    FileDialog plus some extra fields to set the Save Image parameters:
+    This is a specialized Dialog for the input of all data required to
+    save the current pyFormex rendering to an image file. It is a
+    convenient interactive frontend for the :func:`image.saveImage`
+    function. The Dialog ask for the target file name and all the
+    other parameters accepted by that function.
 
-    - `Grab Screen`: If checked, the image will be cropped from the
-      screen video buffers. This is implied by the 'Whole Window'
-      and 'Add Border' options
-
-    - `Whole Window`: If checked, the whole pyFormex main window will be
-      saved. If unchecked, only the current OpenGL viewport is saved.
-
-    Parameters: see FileDialog
+    Parameters
+    ----------
+    path: :term:`path_like`
+        The initial path displayed in the file selector widget.
+        See FileDialog.
+    filer: list of str
+        The filters for the files selectable in the file selecter widget.
+        See FileDialog.
+    multi: bool
+        If True, the dialog will show the multisave option initially
+        checked.
 
     """
     default_size = None
 
-    def __init__(self, path=None, pattern=None, exist=False, multi=False):
+    def __init__(self, path=None, filter=None, multi=False):
         """Create the dialog."""
         if path is None:
             path = pf.cfg['workdir']
-        if pattern is None:
-            pattern = ['img', 'icon', 'all']
-        super().__init__(path, pattern, exist)
-        grid = self.layout()
-        nr = grid.rowCount()
-        try:
-            w, h = SaveImageDialog.default_size
-        except Exception:
-            w, h = pf.canvas.getSize()
-        from pyformex.gui import image
-        formats = ['From Extension'] + image.imageFormats()
-        self.fmt = InputCombo("Format:", None, choices=formats)
-        self.qua = InputInteger("Quality:", -1)
-        self.alp = QtWidgets.QCheckBox("Keep Alpha")
-        self.ssz = InputCombo("Set Size:", None, choices=['None', 'Width', 'Height', 'Both'])
-        self.siz = InputIVector("Size:", [w, h], fields=['W', 'H'])
-        self.grb = QtWidgets.QCheckBox("Grab Screen")
-        self.win = QtWidgets.QCheckBox("Whole Window")
-        self.bor = QtWidgets.QCheckBox("Add Border")
-        self.mul = QtWidgets.QCheckBox("Multi mode")
-        self.hot = QtWidgets.QCheckBox("Activate '%s' hotkey" % pf.cfg['keys/save'])
-        self.aut = QtWidgets.QCheckBox('Autosave mode')
-        self.mul.setChecked(multi)
-        self.hot.setChecked(multi)
-        self.ssz.setToolTip("Adjust one or both image dimensions. Beware, this may result in incorrect results if transparency is used.")
-        self.alp.setToolTip("Keep the alpha channel in the result (Not intended for normal use!).")
-        self.grb.setToolTip("If checked, the image will be grabbed from the screen.\nThis requires that you have ImageMagick installed.")
-        self.win.setToolTip("If checked in 'Grab Screen' mode,\nthe whole window is saved instead of just the canvas.")
-        self.bor.setToolTip("If checked in `Whole Window' mode,\nthe window decorations will be included as well.")
-        self.mul.setToolTip("If checked, multiple images can be saved\nwith autogenerated names.")
-        self.hot.setToolTip("If checked, a new image can be saved\nby hitting the 'S' key when focus is in the Canvas.")
-        self.aut.setToolTip("If checked, a new image will saved\non each draw() operation")
+        if filter is None:
+            filter = ['img', 'icon', 'all']
+        if SaveImageDialog.default_size is None:
+            # Late initialization because pf.canvas needed
+            SaveImageDialog.default_size = pf.canvas.getSize()
 
-        grid.addWidget(self.fmt, nr, 0)
-        grid.addWidget(self.qua, nr, 1)
-        grid.addWidget(self.alp, nr, 2)
-        nr += 1
-        grid.addWidget(self.ssz, nr, 0)
-        grid.addWidget(self.siz, nr, 1, 2)
-        nr += 1
-        grid.addWidget(self.grb, nr, 0)
-        grid.addWidget(self.win, nr, 1)
-        grid.addWidget(self.bor, nr, 2)
-        nr += 1
-        grid.addWidget(self.mul, nr, 0)
-        grid.addWidget(self.hot, nr, 1)
-        grid.addWidget(self.aut, nr, 2)
+        items=[
+            _I('filename', path, itemtype='file', filter=filter, exist=False,
+               dir=False, text="Filename:", ),
+            _C('',[
+                _I('extent', choices=image.extent_choices,
+                   func=self.change_extent,
+                   text="Extent:",
+                   tooltip="The part(s) of the pyFormex window to be saved"),
+                _I('tool', choices=image.tool_choices,
+                   text="Tool:",
+                   tooltip="The tool to be used for saving the image."
+                   " The possible extents and formats depend on it."),
+                _I('set_size', choices=['No', 'Width', 'Height', 'Both'],
+                   text='Set Size:',
+                   tooltip="Adjust one or both image dimensions. Beware, "
+                   " this may give incorrect results if transparency is used."),
+                _I('size', itemtype='ivector',
+                   value=SaveImageDialog.default_size,
+                   fields=['W', 'H'],
+                   text="Size:",
+                   tooltip="The size of the save image."),
+            ]),
+            _C('',[
+                _I('format', choices=['From Extension'],
+                   text="Format:",
+                   tooltip="The image format to be used. Normally derived from"
+                   "extension"),
+                _I('quality', -1, min=-1, max=100,
+                   text="Quality:",
+                   tooltip="For compressed image formats (like JPG), specifies"
+                   " the compression level (PNG:0..9; JPEG: 1..100"),
+                _I('alpha', False, text="Keep Alpha",
+                   tooltip="Keep the alpha channel in the result (Experimental!)"),
+            ], spacer='l'),
+            _C('',[
+                _I('multi', False,
+                   text="Multisave mode",
+                   tooltip="In multisave mode you can save sequences of images,"
+                   " by pressing a hotkey and/or automatically on drawing"),
+                _I('hotkey', True,
+                   text="Activate hotkey",
+                   tooltip=f"A new image will be saved every time you hit the hotkey"
+                   f" ({pf.cfg['keys/save']}) while the focus is on the canvas"),
+                _I('autosave', False,
+                   text="Activate ausave mode",
+                   tooltip="In autosave mode, a new image will be saved"
+                   " at each draw operation"),
+            ], spacer='l'),
+        ]
+        enablers=[
+            ('multi', True, 'hotkey', 'autosave'),
+            ('set_size', 'Width', 'size'),
+            ('set_size', 'Height', 'size'),
+            ('set_size', 'Both', 'size'),
+        ]
+
+        super().__init__(items=items, enablers=enablers, modal=False,
+                       caption="pyFormex Save Image Dialog")
+        self.change_extent(self['extent'])
 
 
-    def getResults(self):
-        self.exec_()
-        res = Dict()
-        if self.result() == ACCEPTED:
-            res.fm = self.fmt.value()
-            res.qu = SaveImageDialog.default_size = self.qua.value()
-            res.al = self.alp.isChecked()
-            w, h = self.siz.value()
-            resize = self.ssz.value()[0]
+    def change_tool(self, item):
+        tool = item.value()
+        self['extent'].setChoices(tool_extent_choices[tool])
+        formats = ['From Extension'] + image.imageFormats(tool, 'w')
+        self['format'].setChoices(formats)
+
+
+    def change_extent(self, item):
+        extent = item.value()
+        tools = image.extent_tool_choices(extent)
+        self['tool'].setChoices(tools)
+        self['tool'].setValue(tools[0])
+        formats = ['From Extension'] + image.imageFormats(tools[0], 'w')
+        self['format'].setChoices(formats)
+
+
+    def validate(self):
+        if super().validate():
+            w, h = SaveImageDialog.default_size = self.results['size']
+            resize = self.results['set_size'][0]
             if resize == 'W':
                 h = -1
             elif resize == 'H':
                 w = -1
             elif resize == 'N':
-                w = h = -1
-            res.sz = (w, h)
+                w = h = -1    # This would use unscaled offline rendering
+            self.results['size'] = (w, h)
             if resize == 'N':
-                res.sz = None  # THis forces grab from screen buffer
-            res.fn = str(self.selectedFiles()[0])
-            res.gr = self.grb.isChecked()
-            res.wi = self.win.isChecked()
-            res.bo = self.bor.isChecked()
-            res.mu = self.mul.isChecked()
-            res.hk = self.hot.isChecked()
-            res.au = self.aut.isChecked()
-        return res
+                self.results['size'] = None  # Instead grab from screen buffer
+            if self.results['format'] == 'From Extension':
+                if self.results['filename'].suffix == '':
+                    self.results['filename'] = self.results['filename'].with_suffix('.png')
+                self.results['format'] = None
+        return self.valid
 
 
 def selectFont():
@@ -3679,7 +3720,7 @@ def selectFont():
         button or None if the user clicked :guilabel:`CANCEL`.
     """
     font = pf.GUI.font()
-    # This if ok for pyside2! Don't kn ow for pyqt5
+    # This if ok for pyside2! Don't know for pyqt5
     ok, font = QtWidgets.QFontDialog.getFont(
         font, parent=None, title="",
         options=QtWidgets.QFontDialog.DontUseNativeDialog)
@@ -3915,6 +3956,10 @@ class CoordsBox(QtWidgets.QWidget):
 
 ############################# ImageView ###########################
 
+# TODO: put this into an InputImage?
+# TODO: this should not have a value(). If value() is needed,
+#       InputFilename could be used, Or a derived InputImage?
+
 class ImageView(QtWidgets.QLabel):
     """A widget displaying an image.
 
@@ -3936,10 +3981,15 @@ class ImageView(QtWidgets.QLabel):
     def showImage(self, image, maxheight=None):
         """Show an image in the viewer.
 
-        image: either a filename or an existing QImage instance. If a filename,
-        it should be an image file that can be read by the QImage constructor.
-        Most image formats are understood by QImage. The variable
-        gui.image.image_formats_qtr provides a list.
+        Parameters
+        ----------
+        image:
+            Either a filename or an existing QImage instance. If a filename,
+            it should be an image file that can be read by the QImage
+            constructor.
+            Most image formats are understood by QImage. The list of supported
+            formats can be obtained with :func:`gui.image.imageFormats` with
+            parameters ('qt', 'r').
         """
         if isinstance(image, QImage):
             filename = None
@@ -3963,12 +4013,6 @@ class ImageView(QtWidgets.QLabel):
 
     def value(self):
         return self.filename
-
-
-# Deprecated aliases
-
-#FileSelection = FileDialog
-#GeometryFileSelection = GeometryFileDialog
 
 
 # Deprecated but still accepted

@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>gui.guimain &#8212; pyFormex 2.1 documentation</title>
+    <title>gui.guimain &#8212; pyFormex 2.1-r1 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.1-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -419,24 +419,25 @@
 <span class="sd">        on top, and a statusbar at the bottom.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">&#39;Creating Main Window&#39;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">GUI</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">on_exit</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">on_exit</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
         <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QMainWindow</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">fullscreen</span> <span class="o">=</span> <span class="kc">False</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">setWindowTitle</span><span class="p">(</span><span class="n">windowname</span><span class="p">)</span>
         <span class="c1"># add widgets to the main window</span>
 
-
         <span class="c1"># The status bar</span>
         <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">&#39;Creating Status Bar&#39;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">GUI</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">statusbar</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">statusBar</span><span class="p">()</span>
-        <span class="c1">#self.statusbar.setSizePolicy(QtWidgets.QSizePolicy.Minimum,QtWidgets.QSizePolicy.Minimum)</span>
-        <span class="c1">#self.statusbar.setFixedHeight(32)</span>
-        <span class="c1">#self.statusbar.setContentsMargins(0,0,0,0)</span>
-        <span class="c1">#widgets.addEffect(self.statusbar,color=(255,0,0))</span>
-        <span class="kn">from</span> <span class="nn">pyformex.gui.menus</span> <span class="k">import</span> <span class="n">File</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">curproj</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">ButtonBox</span><span class="p">(</span><span class="s1">&#39;Project:&#39;</span><span class="p">,</span> <span class="p">[(</span><span class="s1">&#39;None&#39;</span><span class="p">,</span> <span class="n">File</span><span class="o">.</span><span class="n">openExistingProject</span><span class="p">)])</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">curfile</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">ButtonBox</span><span class="p">(</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="p">[(</span><span class="s1">&#39;Script:&#39;</span><span class="p">,</span> <span class="n">toggleAppScript</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;None&#39;</span><span class="p">,</span> <span class="n">File</span><span class="o">.</span><span class="n">openScript</span><span class="p">)])</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">curdir</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">ButtonBox</span><span class="p">(</span><span class="s1">&#39;Cwd:&#39;</span><span class="p">,</span> <span class="p">[(</span><span class="s1">&#39;None&#39;</span><span class="p">,</span> <span class="n">draw</span><span class="o">.</span><span class="n">askDirname</span><span class="p">)])</span>
+        <span class="c1"># self._statusbar_funcs = {}</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">curproj</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">addStatusbarButtons</span><span class="p">(</span>
+            <span class="s1">&#39;Project:&#39;</span><span class="p">,</span> <span class="n">actions</span><span class="o">=</span><span class="p">[(</span><span class="s1">&#39;None&#39;</span><span class="p">,</span> <span class="n">File</span><span class="o">.</span><span class="n">openExistingProject</span><span class="p">)])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">curfile</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">addStatusbarButtons</span><span class="p">(</span>
+            <span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">actions</span><span class="o">=</span><span class="p">[(</span><span class="s1">&#39;Script:&#39;</span><span class="p">,</span> <span class="n">toggleAppScript</span><span class="p">),</span>
+                         <span class="p">(</span><span class="s1">&#39;None&#39;</span><span class="p">,</span> <span class="n">File</span><span class="o">.</span><span class="n">openScript</span><span class="p">)])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">curdir</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">addStatusbarButtons</span><span class="p">(</span>
+            <span class="s1">&#39;Cwd:&#39;</span><span class="p">,</span> <span class="n">actions</span><span class="o">=</span><span class="p">[(</span><span class="s1">&#39;None&#39;</span><span class="p">,</span> <span class="n">draw</span><span class="o">.</span><span class="n">askDirname</span><span class="p">)])</span>
+
         <span class="bp">self</span><span class="o">.</span><span class="n">canPlay</span> <span class="o">=</span> <span class="kc">False</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">canEdit</span> <span class="o">=</span> <span class="kc">False</span>
 
@@ -613,13 +614,25 @@
 
         <span class="bp">self</span><span class="o">.</span><span class="n">filewatch</span> <span class="o">=</span> <span class="n">FileWatcher</span><span class="p">()</span>
 
-
         <span class="c1"># Set up hot keys: hitting the key will emit the corresponding signal</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">hotkey</span>  <span class="o">=</span> <span class="p">{</span>
             <span class="n">QtCore</span><span class="o">.</span><span class="n">Qt</span><span class="o">.</span><span class="n">Key_F2</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">SAVE</span><span class="p">,</span>
-<span class="c1">#            QtCore.Qt.Key_F5: self.signals.FULLSCREEN,</span>
             <span class="n">QtCore</span><span class="o">.</span><span class="n">Qt</span><span class="o">.</span><span class="n">Key_F11</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">FULLSCREEN</span><span class="p">,</span>
             <span class="p">}</span>
+
+
+<div class="viewcode-block" id="Gui.addStatusbarButtons"><a class="viewcode-back" href="../../ref/gui.guimain.html#gui.guimain.Gui.addStatusbarButtons">[docs]</a>    <span class="k">def</span> <span class="nf">addStatusbarButtons</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">actions</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Install a group of buttons in the statusbar&quot;&quot;&quot;</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">ButtonBox</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">actions</span><span class="o">=</span><span class="n">actions</span><span class="p">,</span>
+                              <span class="n">parent</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">statusbar</span><span class="p">,</span> <span class="n">spacer</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">addStatusbarWidget</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">w</span></div>
+
+
+    <span class="k">def</span> <span class="nf">addStatusbarWidget</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">w</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">statusbar</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">statusbar</span><span class="o">.</span><span class="n">childrenRect</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">statusbar</span><span class="o">.</span><span class="n">setFixedHeight</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">height</span><span class="p">()</span><span class="o">+</span><span class="mi">6</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="Gui.createConsole"><a class="viewcode-back" href="../../ref/gui.guimain.html#gui.guimain.Gui.createConsole">[docs]</a>    <span class="k">def</span> <span class="nf">createConsole</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">):</span>
@@ -800,13 +813,6 @@
         <span class="k">return</span> <span class="n">toolbar</span></div>
 
 
-    <span class="k">def</span> <span class="nf">addStatusBarButtons</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">statusbar</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">curproj</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">statusbar</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">curfile</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">statusbar</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">curdir</span><span class="p">)</span>
-        <span class="n">r</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">statusbar</span><span class="o">.</span><span class="n">childrenRect</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">statusbar</span><span class="o">.</span><span class="n">setFixedHeight</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">height</span><span class="p">()</span><span class="o">+</span><span class="mi">4</span><span class="p">)</span>
-
 
     <span class="k">def</span> <span class="nf">addInputBox</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">input</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">InputString</span><span class="p">(</span><span class="s1">&#39;Input:&#39;</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">)</span>
@@ -967,7 +973,7 @@
 <span class="sd">        This substitute function will find the correct position from</span>
 <span class="sd">        the xwininfo command output.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">res</span> <span class="o">=</span> <span class="n">xwininfo</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">winId</span><span class="p">())</span>
+        <span class="n">res</span> <span class="o">=</span> <span class="n">xwininfo</span><span class="p">(</span><span class="n">windowid</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">winId</span><span class="p">())</span>
         <span class="n">ax</span><span class="p">,</span> <span class="n">ay</span><span class="p">,</span> <span class="n">rx</span><span class="p">,</span> <span class="n">ry</span> <span class="o">=</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">res</span><span class="p">[</span><span class="n">key</span><span class="p">])</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">[</span>
             <span class="s1">&#39;Absolute upper-left X&#39;</span><span class="p">,</span> <span class="s1">&#39;Absolute upper-left Y&#39;</span><span class="p">,</span>
             <span class="s1">&#39;Relative upper-left X&#39;</span><span class="p">,</span> <span class="s1">&#39;Relative upper-left Y&#39;</span><span class="p">,</span>
@@ -975,16 +981,26 @@
         <span class="k">return</span> <span class="n">ax</span><span class="o">-</span><span class="n">rx</span><span class="p">,</span> <span class="n">ay</span><span class="o">-</span><span class="n">ry</span></div>
 
 
-<div class="viewcode-block" id="Gui.XGeometry"><a class="viewcode-back" href="../../ref/gui.guimain.html#gui.guimain.Gui.XGeometry">[docs]</a>    <span class="k">def</span> <span class="nf">XGeometry</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Get the main window position and size from the xwininfo command.</span>
+<div class="viewcode-block" id="Gui.XGeometry"><a class="viewcode-back" href="../../ref/gui.guimain.html#gui.guimain.Gui.XGeometry">[docs]</a>    <span class="k">def</span> <span class="nf">XGeometry</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">border</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Get the main window position and size.</span>
 
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        border: bool</span>
+<span class="sd">            If True (default), the returned geometry includes the</span>
+<span class="sd">            border frame. If set to False, the border is excluded.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        tuple (x,y,w,h)</span>
+<span class="sd">            A tuple of int with the top left position and the size</span>
+<span class="sd">            of the window geometry.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">res</span> <span class="o">=</span> <span class="n">xwininfo</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">winId</span><span class="p">())</span>
-        <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">h</span> <span class="o">=</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">res</span><span class="p">[</span><span class="n">key</span><span class="p">])</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">[</span>
-            <span class="s1">&#39;Absolute upper-left X&#39;</span><span class="p">,</span> <span class="s1">&#39;Absolute upper-left Y&#39;</span><span class="p">,</span>
-            <span class="s1">&#39;Width&#39;</span><span class="p">,</span> <span class="s1">&#39;Height&#39;</span><span class="p">,</span>
-            <span class="p">]]</span>
-        <span class="k">return</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">h</span></div>
+        <span class="k">if</span> <span class="n">border</span><span class="p">:</span>
+            <span class="n">geom</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">frameGeometry</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">geom</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">geometry</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">geom</span><span class="o">.</span><span class="n">getRect</span><span class="p">()</span></div>
 
 
 <div class="viewcode-block" id="Gui.writeSettings"><a class="viewcode-back" href="../../ref/gui.guimain.html#gui.guimain.Gui.writeSettings">[docs]</a>    <span class="k">def</span> <span class="nf">writeSettings</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -1016,17 +1032,17 @@
 
 
 <div class="viewcode-block" id="Gui.findDialog"><a class="viewcode-back" href="../../ref/gui.guimain.html#gui.guimain.Gui.findDialog">[docs]</a>    <span class="k">def</span> <span class="nf">findDialog</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Find the InputDialog with the specified name.</span>
+        <span class="sd">&quot;&quot;&quot;Find the Dialog with the specified name.</span>
 
-<span class="sd">        Returns the list with maching dialogs, possibly empty.</span>
+<span class="sd">        Returns the list with matching dialogs, possibly empty.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">findChildren</span><span class="p">(</span><span class="n">widgets</span><span class="o">.</span><span class="n">InputDialog</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">))</span></div>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">findChildren</span><span class="p">(</span><span class="n">widgets</span><span class="o">.</span><span class="n">Dialog</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">))</span></div>
 
 
 <div class="viewcode-block" id="Gui.closeDialog"><a class="viewcode-back" href="../../ref/gui.guimain.html#gui.guimain.Gui.closeDialog">[docs]</a>    <span class="k">def</span> <span class="nf">closeDialog</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Close the InputDialog with the specified name.</span>
+        <span class="sd">&quot;&quot;&quot;Close the Dialog with the specified name.</span>
 
-<span class="sd">        Closest all the InputDialogs with the specified caption</span>
+<span class="sd">        Closest all the Dialogs with the specified caption</span>
 <span class="sd">        owned by the GUI.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">findDialog</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
@@ -1104,8 +1120,17 @@
 
 
 <div class="viewcode-block" id="Gui.onExit"><a class="viewcode-back" href="../../ref/gui.guimain.html#gui.guimain.Gui.onExit">[docs]</a>    <span class="k">def</span> <span class="nf">onExit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">func</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Register a function for execution on exit&quot;&quot;&quot;</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">on_exit</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">func</span><span class="p">)</span></div>
+        <span class="sd">&quot;&quot;&quot;Register a function for execution on exit of the GUI.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        func: callable</span>
+<span class="sd">            A function to be called on exit of the GUI. There is</span>
+<span class="sd">            no guaranteed order of execution of the exit functions.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">callable</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;func should be a callable&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">on_exit</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">func</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Gui.closeEvent"><a class="viewcode-back" href="../../ref/gui.guimain.html#gui.guimain.Gui.closeEvent">[docs]</a>    <span class="k">def</span> <span class="nf">closeEvent</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">event</span><span class="p">):</span>
@@ -1127,6 +1152,12 @@
             <span class="n">script</span><span class="o">.</span><span class="n">force_finish</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">exitDialog</span><span class="p">():</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">drawlock</span><span class="o">.</span><span class="n">free</span><span class="p">()</span>
+            <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Executing registered exit functions&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">GUI</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">on_exit</span><span class="p">:</span>
+                <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">GUI</span><span class="p">)</span>
+                <span class="n">f</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">writeSettings</span><span class="p">()</span>
+            <span class="c1"># allow user to see result before shutting down</span>
             <span class="n">dooze</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;gui/dooze&#39;</span><span class="p">]</span>
             <span class="k">if</span> <span class="n">dooze</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
                 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Exiting in </span><span class="si">%s</span><span class="s2"> seconds&quot;</span> <span class="o">%</span> <span class="n">dooze</span><span class="p">)</span>
@@ -1136,11 +1167,6 @@
             <span class="n">sys</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">flush</span><span class="p">()</span>
             <span class="n">sys</span><span class="o">.</span><span class="n">stderr</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">__stderr__</span>
             <span class="n">sys</span><span class="o">.</span><span class="n">stdout</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">__stdout__</span>
-            <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Executing registered exit functions&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">GUI</span><span class="p">)</span>
-            <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">on_exit</span><span class="p">:</span>
-                <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">GUI</span><span class="p">)</span>
-                <span class="n">f</span><span class="p">()</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">writeSettings</span><span class="p">()</span>
             <span class="n">event</span><span class="o">.</span><span class="n">accept</span><span class="p">()</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">event</span><span class="o">.</span><span class="n">ignore</span><span class="p">()</span></div>
@@ -1230,10 +1256,37 @@
     <span class="k">return</span> <span class="kc">True</span></div>
 
 
-<div class="viewcode-block" id="xwininfo"><a class="viewcode-back" href="../../ref/gui.guimain.html#gui.guimain.xwininfo">[docs]</a><span class="k">def</span> <span class="nf">xwininfo</span><span class="p">(</span><span class="n">windowid</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Returns the X window info parsed as a dict.</span>
+<div class="viewcode-block" id="xwininfo"><a class="viewcode-back" href="../../ref/gui.guimain.html#gui.guimain.xwininfo">[docs]</a><span class="k">def</span> <span class="nf">xwininfo</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">windowid</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Get information about an X window.</span>
 
-<span class="sd">    Either the windowid or the window name has to be specified.</span>
+<span class="sd">    Returns the information about an X11 window as obtained from</span>
+<span class="sd">    the ``xwininfo`` command, but parsed as a dict. The window can</span>
+<span class="sd">    be specified by its id or by its name. If neither is provided,</span>
+<span class="sd">    the user needs to interactively select a window by clicking the</span>
+<span class="sd">    mouse in that window.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    windowid: str, optional</span>
+<span class="sd">        A hex string with the window id.</span>
+<span class="sd">    name: str</span>
+<span class="sd">        The window name, usually displayed in the top border decoration.</span>
+<span class="sd">    check_only: bool</span>
+<span class="sd">        If True, only check whether the window exists, but do not return</span>
+<span class="sd">        the info.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    dict</span>
+<span class="sd">        Return all the information obtained from calling</span>
+<span class="sd">        ``xwininfo`` for the specified or picked window.</span>
+<span class="sd">        If a window id or name is specified that does not exist,</span>
+<span class="sd">        an empty dict is returned.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    The window id of the pyFormex main window can be obtained from</span>
+<span class="sd">    pf.GUI.winId(). The name of the window is pf.Version().</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">cmd</span> <span class="o">=</span> <span class="s1">&#39;xwininfo </span><span class="si">%s</span><span class="s1">&#39;</span>
     <span class="k">if</span> <span class="n">windowid</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -1286,17 +1339,6 @@
         <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">pid</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="kc">None</span></div>
-
-
-<div class="viewcode-block" id="windowExists"><a class="viewcode-back" href="../../ref/gui.guimain.html#gui.guimain.windowExists">[docs]</a><span class="k">def</span> <span class="nf">windowExists</span><span class="p">(</span><span class="n">windowname</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Check if a GUI window with the given name exists.</span>
-
-<span class="sd">    On X-Window systems, we can use the xwininfo command to find out whether</span>
-<span class="sd">    a window with the specified name exists.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">P</span> <span class="o">=</span> <span class="n">process</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="s1">&#39;xwininfo -name &quot;</span><span class="si">%s</span><span class="s1">&quot; &gt; /dev/null 2&gt;&amp;1&#39;</span> <span class="o">%</span> <span class="n">windowname</span><span class="p">,</span>
-                     <span class="n">shell</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">P</span><span class="o">.</span><span class="n">returncode</span> <span class="o">==</span> <span class="mi">0</span></div>
 
 
 <div class="viewcode-block" id="findOldProcesses"><a class="viewcode-back" href="../../ref/gui.guimain.html#gui.guimain.findOldProcesses">[docs]</a><span class="k">def</span> <span class="nf">findOldProcesses</span><span class="p">(</span><span class="nb">max</span><span class="o">=</span><span class="mi">16</span><span class="p">):</span>
@@ -1629,7 +1671,7 @@
     <span class="c1"># cleanup</span>
     <span class="k">if</span> <span class="n">splash</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">splash</span><span class="o">.</span><span class="n">showMessage</span><span class="p">(</span><span class="s2">&quot;Set status bar&quot;</span><span class="p">);</span>
-    <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">addStatusBarButtons</span><span class="p">()</span>
+    <span class="c1">#pf.GUI.addStatusBarButtons()</span>
 
     <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Showing the GUI&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">GUI</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">splash</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -1753,15 +1795,15 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.1 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.1-r1 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
-        &copy; Copyright 2004-2020, Benedict Verhegghe.
+        &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Oct 24, 2020.
+      Last updated on Feb 09, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

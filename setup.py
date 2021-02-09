@@ -48,7 +48,7 @@ from distutils.util import change_root, convert_path
 import manifest
 
 # pyFormex release
-__RELEASE__ = '2.1'
+__RELEASE__ = '2.1-r1'
 
 # The acceleration libraries
 LIB_MODULES = [ 'misc_', 'nurbs_' ]
@@ -164,6 +164,7 @@ def run_setup(with_cext):
         'pyformexrc',
         'icons/README',
         'icons/*.xpm',
+        'icons/*.gif',
         'icons/pyformex*.png',
         'icons/64x64/*',
         'fonts/*',
