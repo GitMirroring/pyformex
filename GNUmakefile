@@ -1,6 +1,6 @@
 #
 ##
-##  This file is part of pyFormex 2.1  (Sat Oct 24 14:52:22 CEST 2020)
+##  This file is part of pyFormex 2.2  (Wed Feb 10 14:59:35 CET 2021)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: http://pyformex.org
@@ -318,7 +318,7 @@ upload:
 
 # Tag the release in the git repository
 tag:
-	git tag -s -a release-${RELEASE} -m "This is the ${RELEASE} release of the 'pyFormex' project."
+	git tag -s -a release-${RELEASE} -m "This is the ${RELEASE} release of pyFormex"
 
 # Push the release tag to origin
 pushtag:
