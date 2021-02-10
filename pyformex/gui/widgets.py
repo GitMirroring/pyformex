@@ -214,7 +214,7 @@ class InputItem(QtWidgets.QWidget):
     The InputItem class is rarely used directly. Most of the components
     of an Dialog are subclasses of it, each specialized in
     some form of input data or representation. There is e.g. an
-    InputInteger class to input an integer number and an InputString
+    InputInt class to input an integer number and an InputString
     for the input of a string. The base class groups the functionality
     that is common to the different input widgets. Even the subclasses
     are seldomly used directly by the normal user. Most of the time
@@ -335,7 +335,7 @@ class InputItem(QtWidgets.QWidget):
     - value(): if the value of the input field is not given by
       ``self.input.text()``, i.e. in most cases. This method should
       return the value of the input field. In many cases this is different
-      from the string displayed in the input field. Thus an InputInteger
+      from the string displayed in the input field. Thus an InputInt
       should return an int. If the currenttly displayed input can not be
       validated, a ValidationError should be raised.
     - setValue(val): always, unless the field is readonly. This method should
@@ -456,7 +456,7 @@ class InputItem(QtWidgets.QWidget):
                 self.error.hide()
 
     def dialog(self):
-        """Return the Dialog to which this InputItem belongs
+        """Return the :class:`Dialog` to which this InputItem belongs
 
         Returns
         -------
@@ -1143,7 +1143,7 @@ class InputPush(InputItem):
             b.setChecked(b.text() == val)
 
 
-class InputInteger(InputItem):
+class InputInt(InputItem):
     """An integer input item.
 
     A text edit widget allowing to enter an integer number.
@@ -1157,7 +1157,7 @@ class InputInteger(InputItem):
     min: int, optional
         If specified, this is the lowest acceptable value.
     max: int, optional
-        If specifieid, this is the highest acceptable value.
+        If specified, this is the highest acceptable value.
     """
 
     def __init__(self, name, value, **kargs):
@@ -1245,10 +1245,10 @@ class InputFloat(InputItem):
         self.input.setText(str(val))
 
 
-class InputSlider(InputInteger):
+class InputSlider(InputInt):
     """An integer input item with a slider.
 
-    An InputInteger with an added slider to change the value.
+    An InputInt with an added slider to change the value.
 
     Parameters
     ----------
@@ -1470,7 +1470,7 @@ class InputIVector(InputItem):
         layout = self.layout()
         self.fields = []
         for fld, val in zip(fields, value):
-            f = InputInteger(fld, val)
+            f = InputInt(fld, val)
             self.fields.append(f)
             layout.addWidget(f)
 
@@ -2605,7 +2605,7 @@ InputItems = getInputItemDict()
 InputItems.update({
     None: InputItem,
     bool: InputBool,
-    int: InputInteger,
+    int: InputInt,
     float: InputFloat,
     str: InputString,
 })
@@ -3550,7 +3550,7 @@ class ProjectSelection(FileDialog):
                 protocol = project.default_protocol
             tooltip = "Use at most protocol 2 if you need to read the project back from Python2 version"
 
-            self.pro = InputInteger("Protocol", protocol, min=0, max=pickle.HIGHEST_PROTOCOL, ticks=1, tooltip=tooltip)
+            self.pro = InputInt("Protocol", protocol, min=0, max=pickle.HIGHEST_PROTOCOL, ticks=1, tooltip=tooltip)
             grid.addWidget(self.pro, nr, 0, 1, -1)
             nr += 1
 
