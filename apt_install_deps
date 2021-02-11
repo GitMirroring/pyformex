@@ -22,7 +22,7 @@ if [ -n "$target" ]; then
     esac
 fi
 
-pkgs="python3 make gcc git \
+pkgs="python3 make gcc git rsync \
   python3-numpy python3-scipy python3-pil python3-opengl \
   ${bindings} \
   python3-matplotlib python3-docutils python3-sphinx \
