@@ -44,6 +44,22 @@ build:
       - pyformex-test.lst
     expire_in: 1 week
 
+buildweb:
+  stage: deploy
+  script:
+    - sh apt_install_deps
+    - make website-ci
+    - cp -r website/_build/html/ public/
+  only:
+    refs:
+      - master
+      - schedules
+    variables:
+      - $CI_COMMIT_MESSAGE =~ /website/i
+  artifacts:
+    paths:
+      - public
+
 pages:
   stage: deploy
   script:
