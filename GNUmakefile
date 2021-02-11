@@ -166,13 +166,13 @@ lib3:
 	rm -rf build
 
 
-# Create the minutes of the user meeting
-minutes:
-	make -C user
-
 # Create the website
 website:
-	make -C website
+	make -C website html
+
+# Create the website from CI/CD script
+website-ci:
+	make -C website html SPHINXOPTS="-W -E --keep-going"
 
 showversion:
 	@echo "Current Version is $$(grep '^VERSION=' RELEASE), $$(grep '^RELEASE=' RELEASE)"

@@ -49,7 +49,7 @@ buildweb:
   script:
     - sh apt_install_deps
     - make website-ci
-    - cp -r website/_build/html/ public/
+    - rsync -rt website/_build/html/ public
   only:
     refs:
       - master

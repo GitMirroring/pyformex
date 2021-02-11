@@ -86,7 +86,7 @@ master_doc = 'index'
 
 # General information about the project.
 project = u'pyFormex'
-copyright = u'2004-2019, Benedict Verhegghe'
+copyright = u'2004-2021, Benedict Verhegghe'
 
 # The version info for the project you're documenting, acts as replacement for
 # |version| and |release|, also used in various other places throughout the
