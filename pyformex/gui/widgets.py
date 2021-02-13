@@ -2046,8 +2046,6 @@ class Dialog(QtWidgets.QDialog):
     See the :doc:`../input-dialogs`.
 
     """
-
-
     def __init__(self, items, *, actions=None, default=None, enablers=[],
                  caption=None, parent=None, modal=None, #flags=None,
                  store=None, prefix='', autoprefix=False, flat=None,
@@ -2065,6 +2063,17 @@ class Dialog(QtWidgets.QDialog):
             caption = 'pyFormex-dialog'
         else:
             caption = str(caption)
+        # Disallow multiple windows with same name
+        print(parent)
+        if parent == pf.GUI:
+            d = pf.GUI.dialog(caption)
+            if d is None:
+                pf.GUI.dialogs.append(self)
+            else:
+                d.raise_()
+                raise ValueError(
+                    f"A Dialog with the name '{caption}' already exists")
+
         self.setObjectName(caption)
         self.setWindowTitle(caption)
         if modal is not None:
@@ -2421,6 +2430,17 @@ class Dialog(QtWidgets.QDialog):
         elif value not in choices:
             choices.insert(0, value)
         return value, choices
+
+
+    def close(self):
+        """Close the Dialog.
+
+        This unregisters the Dialog from the GUI and then closes
+        the Dialog window.
+        """
+        if self in pf.GUI.dialogs:
+            pf.GUI.dialogs.remove(self)
+        return super().close()
 
 
     def __getitem__(self, name):

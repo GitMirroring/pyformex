@@ -314,7 +314,6 @@ class Gui(QtWidgets.QMainWindow):
                      }
 
 
-
     def __init__(self, windowname, size=(800, 600), pos=(0, 0), bdsize=(0, 0)):
         """Constructs the GUI.
 
@@ -522,6 +521,29 @@ class Gui(QtWidgets.QMainWindow):
             QtCore.Qt.Key_F2: self.signals.SAVE,
             QtCore.Qt.Key_F11: self.signals.FULLSCREEN,
             }
+
+        # keep a list of the Dialog children
+        self.dialogs = []
+
+
+    def dialog(self, caption):
+        """Return the dialog with the named caption
+
+        Parameters
+        ----------
+        caption: str
+            The window caption to find.
+
+        Returns
+        -------
+        Dialog | None
+            The dialog with the specified caption, or None if there is no
+            such dialog.
+        """
+        for d in self.dialogs:
+            if d.windowTitle() == caption:
+                return d
+        return None
 
 
     def addStatusbarButtons(self, name, actions, **kargs):
@@ -1311,10 +1333,18 @@ does not seem to work, use the KILL(9) signal.
 
 
 class Application(QtWidgets.QApplication):
-    """The interactive Qt application"""
+    """The interactive Qt application
+
+    It sets the default locale to 'C' and rejects thousands separators.
+    This is the only sensible thing to do for processing numbers in
+    a scientific international community.
+    """
 
     def __init__(self, args):
         QtWidgets.QApplication.__init__(self, args)
+        locale = QtCore.QLocale.c()
+        locale.setNumberOptions(QtCore.QLocale.RejectGroupSeparator)
+        QtCore.QLocale.setDefault(locale)
 
 
     def currentStyle(self):
@@ -1323,7 +1353,6 @@ class Application(QtWidgets.QApplication):
 
     def getStyles(self):
         return [str(k) for k in QtWidgets.QStyleFactory().keys()]
-
 
 
 def showSplash():

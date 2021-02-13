@@ -1267,8 +1267,9 @@ def setSaneLocale(localestring=''):
     import locale
     if localestring:
         locale.setlocale(locale.LC_ALL, localestring)
-    locale.setlocale(locale.LC_NUMERIC, 'C')
-    locale.setlocale(locale.LC_COLLATE, 'C')
+    #locale.setlocale(locale.LC_NUMERIC, 'C')
+    #locale.setlocale(locale.LC_COLLATE, 'C')
+    locale.setlocale(locale.LC_ALL, 'C')
 
 
 ##########################################################################
