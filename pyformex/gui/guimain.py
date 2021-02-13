@@ -1311,10 +1311,18 @@ does not seem to work, use the KILL(9) signal.
 
 
 class Application(QtWidgets.QApplication):
-    """The interactive Qt application"""
+    """The interactive Qt application
+
+    It sets the default locale to 'C' and rejects thousands separators.
+    This is the only sensible thing to do for processing numbers in
+    a scientific international community.
+    """
 
     def __init__(self, args):
         QtWidgets.QApplication.__init__(self, args)
+        locale = QtCore.QLocale.c()
+        locale.setNumberOptions(QtCore.QLocale.RejectGroupSeparator)
+        QtCore.QLocale.setDefault(locale)
 
 
     def currentStyle(self):
@@ -1323,7 +1331,6 @@ class Application(QtWidgets.QApplication):
 
     def getStyles(self):
         return [str(k) for k in QtWidgets.QStyleFactory().keys()]
-
 
 
 def showSplash():
