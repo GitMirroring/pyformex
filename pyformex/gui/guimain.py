@@ -314,7 +314,6 @@ class Gui(QtWidgets.QMainWindow):
                      }
 
 
-
     def __init__(self, windowname, size=(800, 600), pos=(0, 0), bdsize=(0, 0)):
         """Constructs the GUI.
 
@@ -522,6 +521,29 @@ class Gui(QtWidgets.QMainWindow):
             QtCore.Qt.Key_F2: self.signals.SAVE,
             QtCore.Qt.Key_F11: self.signals.FULLSCREEN,
             }
+
+        # keep a list of the Dialog children
+        self.dialogs = []
+
+
+    def dialog(self, caption):
+        """Return the dialog with the named caption
+
+        Parameters
+        ----------
+        caption: str
+            The window caption to find.
+
+        Returns
+        -------
+        Dialog | None
+            The dialog with the specified caption, or None if there is no
+            such dialog.
+        """
+        for d in self.dialogs:
+            if d.windowTitle() == caption:
+                return d
+        return None
 
 
     def addStatusbarButtons(self, name, actions, **kargs):
