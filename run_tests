@@ -10,8 +10,27 @@ version() {
 
 # run doctests
 doctest() {
-    pyformex/pyformex --doctest | tee doctest.out
-    tail -n 1 doctest.out | grep -Fq 'failed=0 tests' || exit 1
+    if [[ "compressed.gz" =~ ^(.*)(\.[a-z]{1,5})$ ]];
+    then
+      echo ${BASH_REMATCH[2]} ;
+    else
+      echo "Not proper format";
+    fi
+    ##pyformex/pyformex --doctest | tee doctest.out
+    lastline="$(tail -n 1 doctest.out)"
+    echo "$lastline"
+    pat='^Totals:.*failed=([0-9]+) tests.*FAILED=([0-9]+) modules.*$'
+    if [[ "$lastline" =~ $pat ]]; then
+	if [ "${BASH_REMATCH[1]}" -gt 0 -o "${BASH_REMATCH[2]}" -gt 4 ]; then
+	    echo "Too many errors in testing"
+	    exit 1
+	else
+	    echo "Doctests seem OK"
+	fi
+    else
+    	echo "Invalid outcome of doctests"
+    	exit 1
+    fi
 }
 
 # run pytests
