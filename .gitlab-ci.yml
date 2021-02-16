@@ -1,5 +1,5 @@
 default:
-  image: debian:10.5
+  image: debian:latest
 
 stages:
   - test
@@ -9,8 +9,13 @@ stages:
 test:
   stage: test
   script:
-    - sh apt_install_deps
-    - sh run_tests version doctest pytest
+    - bash apt_install_deps
+    - bash run_tests version doctest pytest
+
+test_testing:
+  extends: test
+  image: debian:testing
+  when: manual
 
 test_ubuntu:
   extends: test
@@ -21,22 +26,22 @@ test_ubuntu_18:
   stage: test
   image: ubuntu:18.04
   script:
-    - sh apt_install_deps ubuntu:18.04
-    - sh run_tests version doctest pytest
+    - bash apt_install_deps ubuntu:18.04
+    - bash run_tests version doctest pytest
   when: manual
 
 test_mint_19:
   stage: test
   image: linuxmintd/mint19.3-amd64
   script:
-    - sh apt_install_deps ubuntu:18.04
-    - sh run_tests version doctest pytest
+    - bash apt_install_deps ubuntu:18.04
+    - bash run_tests version doctest pytest
   when: manual
 
 build:
   stage: build
   script:
-    - sh apt_install_deps
+    - bash apt_install_deps
     - make testdist
   artifacts:
     paths:
