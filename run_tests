@@ -21,7 +21,7 @@ doctest() {
     echo "$lastline"
     pat='^Totals:.*failed=([0-9]+) tests.*FAILED=([0-9]+) modules.*$'
     if [[ "$lastline" =~ $pat ]]; then
-	if [ "${BASH_REMATCH[1]}" -gt 0 -o "${BASH_REMATCH[2]}" -gt 4 ]; then
+	if [ "${BASH_REMATCH[1]}" -gt 0 -o "${BASH_REMATCH[2]}" -gt 5 ]; then
 	    echo "Too many errors in testing"
 	    exit 1
 	else
