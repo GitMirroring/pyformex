@@ -6,7 +6,7 @@ stages:
   - build
   - deploy
 
-test_stable:
+test:
   stage: test
   script:
     - bash apt_install_deps
