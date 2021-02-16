@@ -525,7 +525,7 @@ class Path(str):
         Returns
         -------
         Path
-            The absolute filesystem path of the Path. This also works if the
+            The absolute filesystem path of the Path. This alsorks if the
             Path does not exist. It does not resolve symlinks.
 
         See Also
@@ -535,9 +535,9 @@ class Path(str):
         Examples
         --------
         >>> Path('.').absolute() # doctest: +ELLIPSIS
-        Path('.../pyformex')
+        Path('...')
         >>> Path('something').absolute() # doctest: +ELLIPSIS
-        Path('.../pyformex/something')
+        Path('.../something')
         """
         return Path(os.path.abspath(self))
 
