@@ -10,13 +10,7 @@ version() {
 
 # run doctests
 doctest() {
-    if [[ "compressed.gz" =~ ^(.*)(\.[a-z]{1,5})$ ]];
-    then
-      echo ${BASH_REMATCH[2]} ;
-    else
-      echo "Not proper format";
-    fi
-    ##pyformex/pyformex --doctest | tee doctest.out
+    pyformex/pyformex --doctest | tee doctest.out
     lastline="$(tail -n 1 doctest.out)"
     echo "$lastline"
     pat='^Totals:.*failed=([0-9]+) tests.*FAILED=([0-9]+) modules.*$'
