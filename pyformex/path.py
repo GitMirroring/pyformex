@@ -1042,7 +1042,7 @@ class Path(str):
         [Path('pyformex/path.py'), Path('pyformex/plugins/partition.py')]
         >>> Path('**/q*.py').glob()
         []
-        >>> Path('**/q*.py').glob(recursive=True)
+        >>> Path('pyformex/*/q*.py').glob(recursive=True)
         [Path('pyformex/gui/qtutils.py')]
         """
         import glob

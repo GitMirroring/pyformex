@@ -20,7 +20,7 @@ test_testing:
 test_ubuntu:
   extends: test
   image: ubuntu:20.04
-  when: manual
+#  when: manual
 
 test_ubuntu_18:
   extends: test
@@ -36,7 +36,8 @@ build:
   stage: build
   script:
     - bash apt_install_deps
-    - make testdist
+    - make ci_build PKGDIR=_install
+    - make ci_install PKGDIR=_install
   artifacts:
     paths:
       - pyformex-test.tar.gz

@@ -131,11 +131,13 @@ STAMP= stamp
 VERSIONSTRING= __version__ = ".*"
 NEWVERSIONSTRING= __version__ = "${RELEASE}"
 
-PKGVER= ${PKGNAME}-${RELEASE}.tar.gz
+PKGVER= ${PKGNAME}-${RELEASE}
+PKG= ${PKGVER}.tar.gz
+PKGLST= ${PKGVER}.lst
 PKGDIR= dist
 PUBDIR= dist
 LATEST= ${PKGNAME}-latest.tar.gz
-PUBFILES= ${addprefix ${PUBDIR}/, ${PKGVER} ${PKGVER}.sig ${LATEST}}
+PUBFILES= ${addprefix ${PUBDIR}/, ${PKG} ${PKG}.sig ${LATEST}}
 
 # our local ftp server
 FTPLOCAL= bumps:/var/ftp/pub/pyformex
@@ -253,44 +255,55 @@ autopep8:
 # Create the distribution
 cleandist:
 	mkdir -p ${PKGDIR}
-	rm -f ${PKGDIR}/${PKGVER}
+	rm -f ${PKGDIR}/${PKG}
 
 dist: cleandist manpages sdist clean
 
+sdist: ${PKGDIR}/${PKG}
+
+pkglist: ${PKGDIR}/${PKGLST}
+
+signdist: ${PKGDIR}/${PKG}.sig
+
 latest: ${PKGDIR}/${LATEST}
 
-# Test install
-test_install: ${PKGDIR}/${PKGVER}
-	mkdir -p _install
-	rm -rf _install/*
-	tar tzf $< > _install/pyformex-test.lst
-	tar xvzf $< -C _install
-	cd _install
-	make build
-	sudo make install
+# For CI pipeline
+ci_build: ${PKGDIR}/${PKGLST}
 
-pyformex-test.tar.gz: ${PKGDIR}/${PKGVER}
-	mkdir -p _install
-	mv ${PKGDIR}/${PKGVER} $@
+ci_install: ${PKGDIR}/${PKG}
+	cd ${PKGDIR} ;\
+	tar xvzf ${PKG} ;\
+	cd ${PKGVER} ;\
+	make build ;\
+	${SUDO} make install
+	which pyformex
+	pyformex --version
+	pyformex --whereami
+	pyformex --detect
+	pyformex --doctest
+	pyformex --pytest
 
-# Sign the distribution
-signdist: ${PKGDIR}/${PKGVER}.sig
+ci_test:
+	cd ${PKGDIR}/${PKGVER}
+	pyformex/pyformex --whereami
 
-${PKGDIR}/${LATEST}: ${PKGDIR}/${PKGVER}
-	ln -sfn ${PKGVER} ${PKGDIR}/${LATEST}
+# Atoms
 
-${PKGDIR}/${PKGVER}: RELEASE
-	make sdist
+${PKGDIR}/${LATEST}: ${PKGDIR}/${PKG}
+	ln -sfn ${PKG} ${PKGDIR}/${LATEST}
 
-sdist:
-	@echo "Creating ${PKGDIR}/${PKGVER}"
-	( ${PYTHON} setup.py sdist --no-defaults && \
+${PKGDIR}/${PKG}: RELEASE
+	@echo "Creating ${PKGDIR}/${PKG}"
+	( ${PYTHON} setup.py sdist --no-defaults --dist-dir ${PKGDIR} && \
 	${PYTHON} manifest_check.py ) | tee makedist.log
 
-${PKGDIR}/${PKGVER}.sig: ${PKGDIR}/${PKGVER}
-	cd ${PKGDIR}; gpg --detach-sign ${PKGVER}
-	chmod -w ${PKGDIR}/${PKGVER}
-	chmod -w ${PKGDIR}/${PKGVER}.sig
+${PKGDIR}/${PKG}.sig: ${PKGDIR}/${PKG}
+	cd ${PKGDIR}; gpg --detach-sign ${PKG}
+	chmod -w ${PKGDIR}/${PKG}
+	chmod -w ${PKGDIR}/${PKG}.sig
+
+${PKGDIR}/${PKGLST}: ${PKGDIR}/${PKG}
+	tar tzf $< > $@
 
 # Create all our manpages
 manpages:
@@ -309,12 +322,12 @@ publocal: ${PUBFILES}
 # Publish the distribution to Savannah
 #
 
-pubn: ${PUBDIR}/${PKGVER}.sig
+pubn: ${PUBDIR}/${PKG}.sig
 	echo "DRY RUN PUBLICATION!!!"
 	rsync -ltvn ${PUBFILES} ${FTPPUB}
 	rsync -ltvn ${PUBDIR}/doc/* ${FTPPUB}/doc
 
-pub: ${PUBDIR}/${PKGVER}.sig
+pub: ${PUBDIR}/${PKG}.sig
 	rsync -ltv ${PUBFILES} ${FTPPUB}
 	rsync -ltv ${PUBDIR}/doc/* ${FTPPUB}/doc
 
