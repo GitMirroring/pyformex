@@ -45,8 +45,8 @@ build:
 #    - make ci_install PKGDIR=_install
   artifacts:
     paths:
-      - pyformex-$(cat release.txt).tar.gz
-      - pyformex-$(cat release.txt).lst
+      - _install/pyformex-$(cat release.txt).tar.gz
+      - _install/pyformex-$(cat release.txt).lst
     expire_in: 1 week
 
 pages:
