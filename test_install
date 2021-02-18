@@ -1,9 +1,9 @@
 #!/bin/bash
 
-cd $(dirname $0)
-pwd
-mkdir -p install
-cd install
+INSTALL=_install
+
+mkdir -p $INSTALL
+cd $INSTALL
 rm -rf *
 tar xvzf ../dist/pyformex-2.0.tar.gz
 cd pyformex-2.0

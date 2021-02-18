@@ -259,11 +259,18 @@ dist: cleandist manpages sdist clean
 
 latest: ${PKGDIR}/${LATEST}
 
-# TESTDIST
-testdist: pyformex-test.tar.gz
-	tar tzf $< > pyformex-test.lst
+# Test install
+test_install: ${PKGDIR}/${PKGVER}
+	mkdir -p _install
+	rm -rf _install/*
+	tar tzf $< > _install/pyformex-test.lst
+	tar xvzf $< -C _install
+	cd _install
+	make build
+	sudo make install
 
 pyformex-test.tar.gz: ${PKGDIR}/${PKGVER}
+	mkdir -p _install
 	mv ${PKGDIR}/${PKGVER} $@
 
 # Sign the distribution
@@ -282,6 +289,8 @@ sdist:
 
 ${PKGDIR}/${PKGVER}.sig: ${PKGDIR}/${PKGVER}
 	cd ${PKGDIR}; gpg --detach-sign ${PKGVER}
+	chmod -w ${PKGDIR}/${PKGVER}
+	chmod -w ${PKGDIR}/${PKGVER}.sig
 
 # Create all our manpages
 manpages:
