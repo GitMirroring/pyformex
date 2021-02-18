@@ -31,8 +31,6 @@ probe() {
 	}
     distro="$(lsb_release -s -i)"
     release="$(lsb_release -s -r)"
-    echo $distro
-    echo $release
     target="$distro":"$release"
     echo "Probed OS is $target"
 }
@@ -76,6 +74,8 @@ target=$1
 
 equivalent
 echo "Installing pyFormex dependencies for $target"
+
+config
 
 pkgs="python3 make gcc git lsb-release \
   python3-numpy python3-scipy python3-pil python3-opengl \
