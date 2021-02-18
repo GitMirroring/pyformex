@@ -6,6 +6,10 @@ stages:
   - build
   - deploy
 
+before_script:
+  - source RELEASE
+  - echo "$RELEASE" > release.txt
+
 test:
   stage: test
   script:
@@ -38,12 +42,11 @@ build:
     - bash apt_install_deps
     - source RELEASE
     - make ci_build PKGDIR=_install
-    - cp _install/pyformex-${VERSION}.tar.gz pyformex-test.tar.gz
 #    - make ci_install PKGDIR=_install
   artifacts:
     paths:
-      - pyformex-test.tar.gz
-      - pyformex-test.lst
+      - pyformex-$(cat release.txt).tar.gz
+      - pyformex-$(cat release.txt).lst
     expire_in: 1 week
 
 pages:
