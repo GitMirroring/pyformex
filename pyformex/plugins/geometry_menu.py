@@ -134,11 +134,13 @@ def readGeometry(filename, filetype=None):
         with their name.
     'surface': a global filetype for any of the following surface formats:
         'stl', 'gts', 'off', 'neu'
+    'obj': .obj files (3- and 4-plex meshes only, no fancy things)
     'inp': Abaqus and CalculiX input format
     'tetgen':
     """
     filename = Path(filename)
     res = {}
+    compr = None
     if filetype is None:
         filetype, compr = filename.ftype_compr()
 
@@ -154,6 +156,15 @@ def readGeometry(filename, filetype=None):
         surf = TriSurface.read(filename)
         name = next(utils.autoName(TriSurface))
         res = {name: surf}
+
+    elif filetype == 'obj':
+        coords, elems = fileread.readOBJ(filename)
+        nplex = elems.shape[1]
+        coords = Coords(coords)
+        elems = Elems(elems, eltype=None)
+        mesh = Mesh(coords, elems)
+        name = next(utils.autoName(Mesh))
+        res = {name: mesh}
 
     elif filetype == 'inp':
         parts = fileread.readInpFile(filename)
@@ -185,7 +196,7 @@ def importGeometry(select=True, draw=True, ftype=None, compr=False):
     If select and draw are True (default), the selection is drawn.
     """
     if ftype is None:
-        ftype = ['pgf', 'pyf', 'pzf', 'surface', 'off', 'stl', 'gts', 'smesh', 'neu', 'inp', 'all']
+        ftype = ['pgf', 'pyf', 'pzf', 'surface', 'off', 'stl', 'gts', 'obj', 'smesh', 'neu', 'inp', 'all']
     elif isinstance(ftype, list):
         pass
     else:
@@ -233,6 +244,9 @@ def importPzf(_canvas=True, _camera=True):
 
 def importSurface():
     importGeometry(ftype=['surface', 'pgf', 'vtk', 'all'], compr=True)
+
+def importObj():
+    importGeometry(ftype='obj')
 
 def importInp():
     importGeometry(ftype='inp')
@@ -1179,7 +1193,8 @@ def create_menu():
             (utils.fileDescription('pgf').replace('g', '&g'), importPgf),
             ('&'+utils.fileDescription('surface'), importSurface),
             ('&'+utils.fileDescription('tetgen'), importTetgen),
-            ("&Abaqus/Calculix FE model (*.inp)", importInp),
+            ('&'+utils.fileDescription('obj'), importObj),
+            ('&'+utils.fileDescription('inp'), importInp),
             ("All known geometry formats", importAny),
             ("Abaqus .inp", [
                 ("&Convert Abaqus .inp file", readInp),

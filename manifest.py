@@ -167,7 +167,7 @@ EXTRA_FILES = listTree(
         'postabq',
         'pygl2ps',
         ],
-    excludefiles=['.*~$','.*\.1\.rst'],
+    excludefiles=['.*~$'],
     includefiles=[
         'README',
         'Makefile',
