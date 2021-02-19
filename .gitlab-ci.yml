@@ -6,6 +6,10 @@ stages:
   - build
   - deploy
 
+before_script:
+  - source RELEASE
+  - echo "$RELEASE" > release.txt
+
 test:
   stage: test
   script:
@@ -23,30 +27,26 @@ test_ubuntu:
   when: manual
 
 test_ubuntu_18:
-  stage: test
+  extends: test
   image: ubuntu:18.04
-  script:
-    - bash apt_install_deps ubuntu:18.04
-    - bash run_tests version doctest pytest
   when: manual
 
 test_mint_19:
-  stage: test
+  extends: test
   image: linuxmintd/mint19.3-amd64
-  script:
-    - bash apt_install_deps ubuntu:18.04
-    - bash run_tests version doctest pytest
   when: manual
 
 build:
   stage: build
   script:
     - bash apt_install_deps
-    - make testdist
+    - source RELEASE
+    - make ci_build PKGDIR=_install
+#    - make ci_install PKGDIR=_install
   artifacts:
     paths:
-      - pyformex-test.tar.gz
-      - pyformex-test.lst
+      - _install/pyformex-$(cat release.txt).tar.gz
+      - _install/pyformex-$(cat release.txt).lst
     expire_in: 1 week
 
 pages:

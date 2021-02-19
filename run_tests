@@ -1,6 +1,20 @@
-#!/bin/sh
+#!/bin/bash
 
 # This script is intended for executing tests in the gitlab pipeline
+
+usage() {
+    cat <<EOF
+Usage: run_tests TEST...
+
+Runs the specified sets of pyFormex tests. Available tests:
+
+  version     display Python and pyFormex versions, and pyFormex installation
+  doctest     run the pyFormex doctests
+  pytest      run the pyFormex pytests
+  all         run all of the above
+
+EOF
+}
 
 version() {
     python3 --version
@@ -12,7 +26,6 @@ version() {
 doctest() {
     pyformex/pyformex --doctest | tee doctest.out
     lastline="$(tail -n 1 doctest.out)"
-    echo "$lastline"
     pat='^Totals:.*failed=([0-9]+) tests.*FAILED=([0-9]+) modules.*$'
     if [[ "$lastline" =~ $pat ]]; then
 	if [ "${BASH_REMATCH[1]}" -gt 0 -o "${BASH_REMATCH[2]}" -gt 5 ]; then
@@ -34,7 +47,17 @@ pytest() {
     python3 -m pytest || exit 2
 }
 
-# Execute the specified tests
+all() {
+    version
+    doctest
+    pytest
+}
+
+# Execution starts here
+
+[ -n "$1" ] || { usage; exit; }
+
+ Execute the specified tests
 for arg in "$@"; do
     $arg
 done

@@ -1311,6 +1311,25 @@ The following should currently not be used.
     _do publocal
 
 
+Test installation on other distributions
+----------------------------------------
+- Run other distribution from a docker image. Example::
+
+    $ docker run -it ubuntu:18.04
+
+- In the docker image::
+
+    # apt update
+    # apt install lsb_release wget
+    # wget http://download.savannah.nongnu.org/releases/pyformex/pyformex-2.2.tar.gz
+    # tar xvzf pyformex-2.2.tar.gz
+    # cd pyformex-2.2
+    # bash apt_install_deps
+
+- If this fails with *pyside2* packages not found, try::
+
+    # bash apt_install_deps debian:9
+
 Remove old packages from mini-dinstall repository
 -------------------------------------------------
 On bumps in /srv/package do

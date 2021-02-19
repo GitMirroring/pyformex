@@ -41,7 +41,7 @@ from pyformex.connectivity import Connectivity
 from pyformex.coords import Coords
 from pyformex.mesh import Mesh
 
-__all__ = ['readPGF', 'readOFF', 'readGTS', 'readSTL']
+__all__ = ['readPGF', 'readOFF', 'readOBJ', 'readGTS', 'readSTL']
 
 
 def readPGF(filename, count=-1):
@@ -118,6 +118,79 @@ def readOFF(fn):
         elems = np.fromfile(file=fil, dtype=np.int32, count=4 * nelems, sep=' ')
     pf.verbose(2, f"Got {nnodes} nodes and {nelems} elems")
     return nodes.reshape((-1, 3)), elems.reshape((-1, 4))[:, 1:]
+
+
+def readOBJ(fn):
+    """Read a mesh from an OBJ file.
+
+    Reads the mesh data from a wavefront .obj file.
+    Currently only handles 'tri3' or 'quad4' mesh data.
+    It does not handle relative indexing, subobjects, groups, lines,
+    splines, beziers, materials.
+
+    Parameters
+    ----------
+    fn: :term:`path_like`
+        The name of a file in OBJ format, commonly having a suffix '.obj'.
+        If the name ends with '.obj.gz' or '.obj.bz2', the file will
+        transparently be uncompressed during reading.
+
+    Returns
+    -------
+    coords: float array (ncoords, 3)
+        The coordinates of all vertices.
+    elems: int array (nelems, nplex)
+        The element connectivity table, of eltype 'tri3' or 'quad4'
+
+    Notes
+    -----
+    Currently, our version only returns the vertex coordinates, and throws
+    away the normals and texture data.
+
+    Examples
+    --------
+    >>> from .filewrite import writeOBJ
+    >>> f = Path('test_filewrite.obj')
+    >>> M = Mesh(eltype='quad4')
+    >>> writeOBJ(f, M)
+    >>> coords, elems = readOBJ(f)
+    >>> print(coords)
+    [[ 0.  0.  0.]
+     [ 1.  0.  0.]
+     [ 1.  1.  0.]
+     [ 0.  1.  0.]]
+    >>> print(elems)
+    [[0 1 2 3]]
+    """
+    def vertex_data(s):
+        t = s.split('/')
+        vid = int(t[0])
+        tid = int(t[1]) if len(t) > 1 and t[1] else -1
+        nid = int(t[2]) if len(t) > 2 else -1
+        return vid, tid, nid
+
+    fn = Path(fn)
+    pf.verbose(1, f"Read OBJ file {fn.absolute()}")
+    coords = { '':[], 'n':[], 't':[] } # storage for coords + normals + texture
+    elems = [] # storage for polygon data
+    with utils.File(fn, 'r') as fil:
+        for line in fil:
+            s = line.split()
+            if len(s) == 0:
+                continue
+            typ, *data = s
+            if typ[0] == 'v':
+                coords[typ[1:2]].append([float(d) for d in data])
+            elif typ == 'f':
+                elems.append([vertex_data(d) for d in data])
+    try:
+        coords = np.array(coords[''], dtype=at.Float)
+        elems = np.array(elems, dtype=at.Int)
+    except:
+        raise ValueError("This file is too complex for our current .OBJ reader")
+
+    pf.verbose(2, f"Got {coords.shape[0]} nodes and {elems.shape} elems")
+    return coords, elems[..., 0] - 1
 
 
 def readGTS(fn):
