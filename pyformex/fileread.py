@@ -160,7 +160,7 @@ def readOBJ(fn):
      [ 1.  1.  0.]
      [ 0.  1.  0.]]
     >>> print(elems)
-    [[1 2 3 4]]
+    [[0 1 2 3]]
     """
     def vertex_data(s):
         t = s.split('/')
