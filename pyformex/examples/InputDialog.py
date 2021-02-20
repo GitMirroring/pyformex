@@ -55,13 +55,13 @@ The label text is empty.
 
 input_select_1 = [
     _I('bool', False, text="itemtype bool", stretch='ba', tooltip="This is a boolean field that can only get the values True or False, by checking or unchecking the box"),
-    _I('list', ['First', 'Third'], text="itemtype 'list'", itemtype='list', choices=['First', 'Second', 'Third', 'Fourth'], tooltip="This is a an input field allowing you to select one or more of a set of predefined values"),
-    _I('slist', ['First', 'Third'], text="itemtype 'list' (single)", itemtype='list', choices=['First', 'Second', 'Third', 'Fourth'], single=True, tooltip="This is like 'list', but allowing only a single value to be selected"),
-    _I('clist', ['First', 'Third'], text="itemtype 'list' (check)", itemtype='list', choices=['First', 'Second', 'Third', 'Fourth'], check=True, tooltip="This is a an input field allowing you to select one of a set of predefined values"),
+    _I('select', ['First', 'Third'], text="itemtype 'select'", itemtype='select', choices=['First', 'Second', 'Third', 'Fourth'], tooltip="This is a an input field allowing you to select one or more of a set of predefined values"),
+    _I('select_single', ['First', 'Third'], text="itemtype 'select' (single)", itemtype='select', choices=['First', 'Second', 'Third', 'Fourth'], single=True, tooltip="This is like 'list', but allowing only a single value to be selected"),
+    _I('select_check', ['First', 'Third'], text="itemtype 'select' (check)", itemtype='select', choices=['First', 'Second', 'Third', 'Fourth'], check=True, tooltip="This is a an input field allowing you to select one of a set of predefined values"),
 ]
 
 input_select_2 = [
-    _I('select', 'Third', text="itemtype 'combo'", itemtype='combo', choices=['First', 'Second', 'Third', 'Fourth'], tooltip="This is a an input field allowing you to select one of a set of predefined values"),
+    _I('combo', 'Third', text="itemtype 'combo'", itemtype='combo', choices=['First', 'Second', 'Third', 'Fourth'], tooltip="This is a an input field allowing you to select one of a set of predefined values"),
     _I('radio', 'Third', text="itemtype (h)radio", itemtype='radio', choices=['First', 'Second', 'Third', 'Fourth'], tooltip="Like 'select', this allows selecting one of a set of predefined values"),
     _I('vradio', 'Third', text="itemtype (v)radio", itemtype='vradio', choices=['First', 'Second', 'Third', 'Fourth'], tooltip="Like 'radio', but items are placed vertically"),
         _I('push','Third',text="itemtype (h)push",itemtype='push', choices=['First','Second','Third','Fourth'],tooltip="Yet another method to select one of a set of predefined values"),
@@ -84,6 +84,7 @@ input_numerical = [
     ]
 
 input_special = [
+    _I('file', __file__, itemtype='filename'),
     _I('color', colors.pyformex_pink, itemtype='color', text="Color", tooltip="An inputfield allowing to select a color. The current color is pyFormex pink."),
     _I('font', '', itemtype='font'),
     _I('point', [0., 0., 0.], itemtype='point'),

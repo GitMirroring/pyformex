@@ -23,9 +23,8 @@
 ##
 """Operations on triangulated surfaces using GTS functions.
 
-This module provides access to GTS from insisde pyFormex.
+This module provides access to GTS from inside pyFormex.
 """
-
 import pyformex as pf
 from pyformex.lazy import *
 from pyformex import utils

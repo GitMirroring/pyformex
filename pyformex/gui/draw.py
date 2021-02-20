@@ -406,7 +406,7 @@ def selectItems(choices, caption='Select from list', default=[], single=False,
          A list with the selected items
      """
      res = askItems([
-         _I(name='input', value=default, itemtype='list', choices=choices,
+         _I(name='input', value=default, itemtype='select', choices=choices,
             text='', single=single, check=check, sort=sort, **kargs),
      ], caption=caption)
      res = res['input'] if res else []
@@ -451,17 +451,17 @@ def askFile(cur=None, filter='all', exist=True, multi=False, compr=False,
     _dialog_result = w.result()  # Accepted, rejected or timeout
     if res:
         fn = res.fn
-        print("Original: {fn}")
+        print(f"Original: {fn}")
         if not exist and not multi:
             # Check and force extension for single new file
             filtr = w.selectedNameFilter()
+            #print(filtr)
             okext = utils.fileTypesFromFilter(filtr)
-            print(f"Selected filter: {w.selectedNameFilter()}")
+            #print(f"Selected filter: {w.selectedNameFilter()}")
             print(f"Accepted extensions: {okext}")
-            ok = fn.filetype() in okext
-            if not ok:
-                print(f"Got filename {fn}")
+            if not ('' in okext or fn.filetype() in okext):
                 res.fn = fn = fn.with_suffix('.'+okext[0])
+            print(f"Got filename {fn}")
 
         if fn and change:
             if multi:

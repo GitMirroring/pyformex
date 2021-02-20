@@ -229,7 +229,7 @@ def importProject():
         keys = proj.contents()
         res = draw.askItems(
             [_I('mode', choices=['All', 'Defined', 'Undefined', 'Selected', 'None'], itemtype='radio'),
-                _I('selected', choices=keys, itemtype='list'),
+                _I('selected', choices=keys, itemtype='select'),
                 ],
             caption='Select variables to import',
             )

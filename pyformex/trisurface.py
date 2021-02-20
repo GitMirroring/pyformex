@@ -376,47 +376,65 @@ class TriSurface(Mesh):
         return TriSurface(*data)
 
 
-    def write(self, fname, ftype=None, color=None):
+    def write(self, fn, *, ftype=None, color=None, name=None):
         """Write the surface to file.
 
-        If no filetype is given, it is deduced from the filename extension.
-        If the filename has no extension, the 'off' file type is used.
-        For a file with extension 'stl', the ftype may be 'stla' or 'stlb'
-        to force ascii or binary STL format.
-        The color is only useful for 'stlb' format.
+        Parameters
+        ----------
+        fn: :term:`path_like`
+            The output file name.
+        ftype: str
+            The output file format.
+            If not provided, it is determined from the suffix of the output
+            file name. If ``fn`` does not have a suffix, 'off' format is used.
+            Available formats are: 'pgf', 'gts', 'off',
+            'stl', 'stla', 'stlb', 'obj', 'smesh', 'vtp', 'vtk'.
+            For a 'stl' types, the ftype may be set to 'stla' or 'stlb'
+            to force ascii or binary STL format.
+            Most formats accept transparent compression if a filename ending
+            in 'gz' or 'bz2' is specified.
+        color:
+            The color to be written in the output file (only used with
+            'stlb' format).
+        name: str
+            A name for the model to be written into the output file
+            (currently only used with 'obj' format).
         """
-        fname = Path(fname)
+        fn = Path(fn)
         if ftype is None:
-            ftype, compr = fname.ftype_compr()
+            ftype, compr = fn.ftype_compr()
         else:
             ftype, compr = Path('a.'+ftype).ftype_compr()
 
         if compr and ftype in ['smesh', 'vtp', 'vtk']:
             raise ValueError("Compressed surface export is not active (yet)")
 
-        print(f"Writing surface to file {fname} ({ftype})")
+        print(f"Writing surface to file {fn} ({ftype})")
         if ftype == 'pgf':
-            Geometry.write(self, fname)
+            Geometry.write(self, fn)
         elif ftype == 'gts':
-            filewrite.writeGTS(fname, self)
+            filewrite.writeGTS(fn, self)
             print("Wrote {} vertices, {} edges, {} faces".format(*self.shape()))
-        elif ftype in ['stl', 'stla', 'stlb', 'off', 'smesh', 'vtp', 'vtk']:
-            if ftype in ['stl', 'stla']:
-                filewrite.writeSTL(fname, self.coords[self.elems], binary=False)
+        elif ftype in [
+                'off', 'stl', 'stla', 'stlb', 'obj', 'smesh', 'vtp', 'vtk']:
+            if ftype == 'off':
+                filewrite.writeOFF(fn, self)
+            elif ftype in ['stl', 'stla']:
+                filewrite.writeSTL(fn, self.coords[self.elems], binary=False)
             elif ftype == 'stlb':
-                filewrite.writeSTL(fname, self.coords[self.elems], binary=True,
+                filewrite.writeSTL(fn, self.coords[self.elems], binary=True,
                                    color=color)
-            elif ftype == 'off':
-                filewrite.writeOFF(fname, self)
+            elif ftype == 'obj':
+                filewrite.writeOBJ(fn, self, name)
             elif ftype == 'smesh':
                 from pyformex.plugins import tetgen
-                tetgen.writeSurface(fname, self.coords, self.elems)
+                tetgen.writeSurface(fn, self.coords, self.elems)
             elif ftype == 'vtp' or ftype == 'vtk':
                 from pyformex.plugins import vtk_itf
-                vtk_itf.writeVTP(fname, self, checkMesh=False)
-            print(f"Wrote {self.ncoords()} vertices, {self.nelems()} elems")
+                vtk_itf.writeVTP(fn, self, checkMesh=False)
+            print(f"Wrote {self.ncoords()} vertices, {self.nelems()} faces")
         else:
-            print(f"Cannot save TriSurface as file {fname}")
+            print(f"Cannot save TriSurface as file {fn}")
 
     ####################### TriSurface Data ######################
 
@@ -2516,7 +2534,6 @@ Quality: {qual.min()} .. {qual.max()}
         return res['tetgen.ele']
 
 
-
     # Set TriSurface methods defined elsewhere
     from pyformex.plugins.webgl import surface2webgl
     webgl = surface2webgl
@@ -2660,6 +2677,72 @@ def fillBorder(border, method='radial', dir=None):
         raise ValueError("Strategy should be either 'radial', 'border' or 'planar'")
 
     return TriSurface(coords, elems)
+
+
+def tri2quad(input, *, output=None, scale=None, faces=None, vertices=None):
+    """Convert a TriSurface to a quad4 Mesh.
+
+    Uses 'Instant Meshes' to convert a tri3 surface in a .obj file
+    to a quad4 surface, also stored in .obj format.
+
+    Parameters
+    ----------
+    input: :term:`path_like` | TriSurface
+        The input Trisurface. If is either an .obj file containing a pure
+        tri3 mesh, or a TriSurface. In the latter case, the model will be
+        written to a temporary .obj file first.
+    output: :term:`path_like`
+        The output .obj file with the quad Mesh. If not specified, it is
+        generated from the input file with the .obj suffix replaced with
+        _quad.obj.
+    scale: float
+        The intended edge length of the quad elements.
+    faces: int
+        The intended number of quads in the output mesh.
+    vertices: int
+        The intended number of vertices in the output mesh.
+
+    Returns
+    -------
+    Path | TriSurface
+        If the input was a filename, returns the name of the output file.
+        If it was a TriSurface, returns the converted quad4 Mesh
+    """
+    utils.External.require('instant-meshes')
+    options = []
+    if scale:
+        options += f'--scale {scale}'
+    if faces:
+        options += f'--faces {faces}'
+    if vertices:
+        options += f'--vertices {scale}'
+    if isinstance(input, TriSurface):
+        fil = utils.TempFile(prefix='pyformex-', suffix='.obj')
+        print(fil.path)
+        input.write(fil.path)
+
+
+        # print(f"Performing boolean operation {op}")
+        # cmd = f"cd {tmpdir} && gtsset {options} {op} {tmp} {tmp1} {filt}"
+        # P = utils.system(
+        #     cmd, stdout=open(tmp2, 'w'), shell=True, verbose=verbose)
+        # if P.returncode or verbose:
+        #     print(P.stdout)
+        # if P.returncode:
+        #     print(P.stderr)
+        #     print("""The boolean procedure didn't return any results.""")
+        #     return None
+        # if curve:
+        #     res = read_gts_intersectioncurve(tmp2)
+        # elif op=='all':
+        #     res = {}
+        #     for k in ['s1in2', 's1out2', 's2in1', 's2out1']:
+        #         res[k] = TriSurface.read(tmpdir / (k+'.gts'))
+        # else:
+        #     res = TriSurface.read(tmp2)
+        # return res
+
+
 
 
 ##########################################################################

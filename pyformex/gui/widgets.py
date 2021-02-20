@@ -1491,10 +1491,6 @@ class InputButton(InputItem):
     Clicking on the button executes a function responsible for changing
     the value.
 
-    Warning
-    -------
-    The use of this item is deprecated. Use InputPush instead.
-
     Parameters
     ----------
     name: str
@@ -1507,8 +1503,8 @@ class InputButton(InputItem):
         attributes like name, value, text, can be retrieved.
 
     """
-
-    @utils.deprecated_by('InputButton', 'InputPush')
+    # Revived from deprecation
+    # @utils.deprecated_by('InputButton', 'InputPush')
     def __init__(self, name, value, **kargs):
         """Initialize the input item."""
         value = str(value)
@@ -1519,7 +1515,7 @@ class InputButton(InputItem):
             self.input.clicked.connect(self.on_value_change)
 
 
-# TODO: This could be subclassed from InputPush
+# TODO: This could be subclassed from InputButton
 class InputColor(InputItem):
     """A color input item.
 
@@ -1603,7 +1599,7 @@ class InputFont(InputItem):
             #pf.GUI.setFont(font)
 
 
-class InputFilename(InputPush):
+class InputFilename(InputButton):
     """A filename input item.
 
     An InpuItem specialized in selecting a file.
@@ -1637,21 +1633,28 @@ class InputFilename(InputPush):
     def __init__(self, name, value, filter='*', exist=False, preview=None,
                  **kargs):
         """Initialize the input item."""
-        kargs['func'] = InputFilename.changeFilename
+        if 'func' not in kargs:
+            kargs['func'] = InputFilename.changeFilename
         self._filter = filter
         self._exist = exist
         self._preview = preview
-        super().__init__(name, value, **kargs)
+        super().__init__(name, value=value, **kargs)
 
 
     def changeFilename(self):
         """Pop up a FileDialog to change the filename"""
         from pyformex.gui.draw import askFilename
         fn = askFilename(self.value(), filter=self._filter, exist=self._exist)
+        print(f"filename {fn}")
         if fn:
             self.setValue(fn)
             if self._preview:
                 self._preview.showImage(fn)
+
+
+    def value(self):
+        """Return the widget's value."""
+        return Path(super().value())
 
 
 class InputFile(InputItem):
@@ -1844,13 +1847,16 @@ class InputTab(QtWidgets.QWidget):
 
 
 def defaultItemType(item):
-    """Guess the InputItem type from the value"""
+    """Guess the InputItem type from the value/choices"""
     if 'choices' in item:
-        itemtype = 'combo'
+        if 'value' in item and isinstance(item['value'], (tuple, list)):
+            itemtype = 'select'
+        else:
+            itemtype = 'combo'
     else:
         itemtype = type(item['value']).__name__
-    if itemtype is None:
-        itemtype = str
+    if itemtype not in InputItems:
+        itemtype = 'str'
     return itemtype
 
 
@@ -2064,7 +2070,6 @@ class Dialog(QtWidgets.QDialog):
         else:
             caption = str(caption)
         # Disallow multiple windows with same name
-        print(parent)
         if parent == pf.GUI:
             d = pf.GUI.dialog(caption)
             if d is None:
@@ -2136,10 +2141,11 @@ class Dialog(QtWidgets.QDialog):
         if actions:
             self.actions = ButtonBox(
                 actions=actions, value=default, parent=self, spacer='l')
-            if buttonsattop:
-                self.form.insertWidget(0, self.actions)
-            else:
-                self.form.addWidget(self.actions)
+            # MOVED actions to self._layout instead of input form
+            # if buttonsattop:
+            #     self.form.insertWidget(0, self.actions)
+            # else:
+            #     self.form.addWidget(self.actions)
             #self.actions.setFocus()
 
         # add the enablers
@@ -2182,8 +2188,12 @@ class Dialog(QtWidgets.QDialog):
             signal.emit(0)
 
         # Add a layout for QDialog and add the scroll/inputarea widget to it
-        self._layout = QtWidgets.QHBoxLayout(self)
+        self._layout = QtWidgets.QVBoxLayout(self)
+        if self.actions and buttonsattop:
+            self._layout.addWidget(self.actions)
         self._layout.addWidget(self.scroll)
+        if self.actions and not buttonsattop:
+            self._layout.addWidget(self.actions)
         self.setLayout(self._layout);
 
 
@@ -2388,8 +2398,15 @@ class Dialog(QtWidgets.QDialog):
         item['parent'] = self
 
         # Create the InputItem
-        #print(f"CREATE InputItem {item}")
+        print(f"CREATE InputItem {item}")
         itemtype = item['itemtype']  # Make sure we have the final value
+        if itemtype == 'list':
+            utils.warn("""..
+
+- itemtype='list' is deprecated and has been replaced with itemtype='select'
+- the old itemtype='select' widget is now obtained with itemtype='combo'
+""")
+            itemtype = 'select'
         i = InputItems[itemtype] if itemtype in InputItems else InputString
         field = i(**item)
         self.fields.append(field)
@@ -2424,10 +2441,14 @@ class Dialog(QtWidgets.QDialog):
                 raise ValueError(
                     "List of choices should not be empty if no value given.")
             else:
-                choices.insert(0, value)
+                choices = list(value)
         if value is None:
             value = choices[0]
-        elif value not in choices:
+        elif isinstance(value, (list, tuple)):
+            for val in value:
+                if val not in choices:
+                    choices.apend(val)
+        else:
             choices.insert(0, value)
         return value, choices
 
@@ -2619,16 +2640,15 @@ def getInputItemDict(base=InputItem):
 
 InputItems = getInputItemDict()
 
+
 # some itemtypes are not strings but Python type objects.
 # also add some name mismatches
 # TODO: all itemtypes should become strings
 InputItems.update({
-    None: InputItem,
-    bool: InputBool,
-    int: InputInt,
-    float: InputFloat,
-    str: InputString,
+    # None: InputItem,
+    'str': InputString,
 })
+#print(list(InputItems.keys()))
 
 
 ####################################################################

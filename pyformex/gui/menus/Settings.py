@@ -160,7 +160,8 @@ def settings():
         _I('editor', tooltip="The command to be used to edit a script file. The command will be executed with the path to the script file as argument."),
         _I('viewer', tooltip="The command to be used to view an HTML file. The command will be executed with the path to the HTML file as argument."),
         _I('browser', tooltip="The command to be used to browse the internet. The command will be executed with an URL as argument."),
-        _I('help/docs'),
+       # Don't do this: it makes the dialog way too wide!
+       # _I('help/docs'),
         _I('autorun', text='Startup script', tooltip='This script will automatically be run at pyFormex startup'),
         _I('scriptdirs', text='Script Paths', tooltip='pyFormex will look for scripts in these directories', buttons=[('Edit', changeScriptDirs)]),
         _I('appdirs', text='Applicationt Paths', tooltip='pyFormex will look for applications in these directories', buttons=[('Edit', changeAppDirs)]),
@@ -240,8 +241,8 @@ def settings():
         _I('draw/disable_depth_test', pf.cfg['draw/disable_depth_test'], text='Disable depth testing for transparent actors'),
         _I('render/avgnormaltreshold', pf.cfg['render/avgnormaltreshold']),
         _I('_info_00_', '', itemtype='info', text='Changes to the options below will only become effective after restarting pyFormex!'),
-        _I('draw/quadline', text='Draw as quadratic lines', itemtype='list', check=True, choices=ElementType.list(1), tooltip='Line elements checked here will be drawn as quadratic lines whenever possible.'),
-        _I('draw/quadsurf', text='Draw as quadratic surfaces', itemtype='list', check=True, choices=ElementType.list(2)+ElementType.list(3), tooltip='Surface and volume elements checked here will be drawn as quadratic surfaces whenever possible.'),
+        _I('draw/quadline', text='Draw as quadratic lines', itemtype='select', check=True, choices=ElementType.list(1), tooltip='Line elements checked here will be drawn as quadratic lines whenever possible.'),
+        _I('draw/quadsurf', text='Draw as quadratic surfaces', itemtype='select', check=True, choices=ElementType.list(2)+ElementType.list(3), tooltip='Surface and volume elements checked here will be drawn as quadratic surfaces whenever possible.'),
 
     ]
     ##### MOUSE settings #####
@@ -339,7 +340,7 @@ def askConfigPreferences(items, prefix=None, store=None):
     itemlist = [_I(i, store[i]) for i in items] + [
         _I('_save_', True, text='Save changes')
         ]
-    res = widgets.Dialog(itemlist, 'Config Dialog', pf.GUI).getResults()
+    res = widgets.Dialog(itemlist, caption='pyFormex User Preferences').getResults()
     #pf.debug(res,pf.DEBUG.CONFIG)
     if res and store==pf.cfg:
         updateSettings(res)

@@ -1450,12 +1450,57 @@ def intersection():
         draw(SC, color=red, linewidth=3)
 
 
-################## misc functions ##################
-
 def voxelize():
     """Voxelize"""
     pass
 
+
+###################  Operations using instant-meshes  ########################
+
+
+def tri2quad():
+    """Convert a TriSurface to a quad4 Mesh"""
+    if not selection.check():
+        selection.ask()
+
+    if not selection.names:
+        return
+
+
+def install_instant_meshes():
+    """Install the Instant Meshes helper program"""
+    pf.showText("""..
+
+Instant Meshes is a program that can create quality quad surfaces
+from a TriSurface.
+
+The automatic installation of Instant is not ready yet. You can
+however install it yourself by doing the following:
+
+- download the program from https://github.com/wjakob/instant-meshes.
+  (comes as a zipped ready to run binary)
+- unzip the downloaded file somewhere in an executable path, e.g.
+  your ~/bin, if that is in your PATH environment
+- rename or symlink the 'Instant Meshes' binary to 'instant-meshes'
+
+In commands:
+
+  $ wget https://instant-meshes.s3.eu-central-1.amazonaws.com/instant-meshes-linux.zip
+  $ unzip instant-meshes-linux.zip
+  $ mv 'Instant Meshes' ~/bin
+  $ ln -s 'Instant Meshes' ~/bin/instant-meshes
+
+Then run ``pyFormex --detect`` to see if pyFormex can find it.
+""")
+
+
+##################  Operations using vmtk  ##################
+
+#
+# TODO This should be moved to vmtk_itf module,
+# a function writing a message could be kept here
+# OR, test whether we have vmtk, and act accordingly
+#
 
 def remesh():
     # USES VMTK: NEEDS TO IMPORT!
@@ -1467,11 +1512,6 @@ def remesh():
         selection.changeValues([S])
         selection.drawChanges()
 
-#
-# TODO This should be moved to vmtk_itf module,
-# a function writing a message could be kept here
-# OR, test whether we have vmtk, and act accordingly
-#
 def centerline():
     # USES VMTK: NEEDS TO IMPORT!
     from pyformex.plugins import vmtk_itf
@@ -1595,6 +1635,10 @@ def create_menu():
             ("&Intersection curve of two surfaces", intersection),
             #          ("&Voxelize the volume inside a surface", voxelize),
         ]),
+        ('&Instant Meshes', [
+            ('&Convert to quad4 mesh', tri2quad),
+            ("&Install Instant Meshes", install_instant_meshes),
+        ]),
         ('&VMTK functions', [
             ('&Quality remesh surface', remesh),
             ("&Compute centerline", centerline),
@@ -1612,7 +1656,10 @@ def create_menu():
         ("&Reload Menu", reload_menu),
         ("&Close Menu", close_menu),
     ]
-    return menu.Menu(_menu, items=MenuData, parent=pf.GUI.menu, before='Help')
+    m = menu.Menu(_menu, items=MenuData, parent=pf.GUI.menu, before='Help')
+    o = m['&VMTK functions']
+    o.setEnabled(utils.External.has('vmtk') != '')
+    return m
 
 
 def show_menu():
