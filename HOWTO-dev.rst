@@ -193,11 +193,19 @@ official relererase number::
 - At this point you may try to rebuild the package, install it and checking
   everything before proceeding to the changes that can not be undone. ::
     make dist
-    # then install and test
 
-- Check in (creating the dist may modify some files) ::
+- Create an entry in ReleaseNotes with the most important changes.
+
+- Commit the changes to the branch, push the branch::
 
     git commit -a -m "Preparing release ..."
+    git push
+
+- When the pipeline is passed, merge the branch into master, check out master
+  and pull the update::
+
+    git co master
+    git pull
 
 - Create a Tag::
 
@@ -249,6 +257,7 @@ official relererase number::
    git commit -a -m 'Bump release after making official release'
    git push
 
+.. ......................................................................
 
 .. warning: The remainder of this document is old and subject to changes.
 
