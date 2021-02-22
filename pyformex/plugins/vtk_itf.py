@@ -1596,20 +1596,6 @@ def read_vtk_surface(fn):
     return TriSurface(*data)
 
 
-def readOBJ(fn, samePlex=True):
-    """Import a surface from a .obj file.
-
-    Parameters:
-
-    - `fn`: filename (.obj)
-    """
-    reader = vtk.vtkOBJReader()
-    reader.SetFileName(fn)
-    reader = Update(reader)
-    vpd = reader.GetOutput()
-    return convertFromVPD(vpd, samePlex=samePlex)
-
-
 def import3ds(fn, vtkcolor='color'):
     """Import an object from a .3ds file and returns a list of colored meshes.
 

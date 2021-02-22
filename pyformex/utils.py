@@ -2305,6 +2305,35 @@ def removeDict(d, keys):
     return dict([(k, d[k]) for k in set(d)-set(keys)])
 
 
+def mutexkeys(d, keys):
+    """Enforce a set of mutually exclusive keys in a dictionary.
+
+    This makes sure that d has only one of the specified keys.
+    It modifies the dictionary inplace.
+
+    Parameters
+    ----------
+    d: dict
+        The input dictionary.
+    keys:
+        A list of dictionary keys that are mutually exclusive.
+
+    >>> d = {'a':0, 'b':1, 'c':2}
+    >>> mutexkeys(d, ['b', 'c', 'a'])
+    >>> print(d)
+    {'b': 1}
+    """
+    keep = None
+    for k in keys:
+        if k in d:
+            keep = k
+            break
+    if keep:
+        for k in keys:
+            if k != keep:
+                d.pop(k, None)
+
+
 def refreshDict(d, src):
     """Refresh a dict with values from another dict.
 

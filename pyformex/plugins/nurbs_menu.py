@@ -143,7 +143,7 @@ def createInteractive():
 
 def fromControlPolygon():
     if not selection_PL.check(single=True):
-        selection_PL.ask(mode='single')
+        selection_PL.ask(single=True)
 
     if selection_PL.check(single=True):
         n = selection_PL.names[0]
@@ -156,7 +156,7 @@ def fromControlPolygon():
 
 def fromPolyLine():
     if not selection_PL.check(single=True):
-        selection_PL.ask(mode='single')
+        selection_PL.ask(single=True)
 
     if selection_PL.check(single=True):
         n = selection_PL.names[0]

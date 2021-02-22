@@ -199,6 +199,7 @@ DocsMenuData = [(k, showFileOrURL, {'data': str(v)}) for k, v in pf.cfg['help/do
 Docs2MenuData = [(k, draw.showFile, {'data': str(v)}) for k, v in pf.cfg['help/docs2']]
 LinksMenuData = [(k, draw.showURL, {'data': f'http:{v}'}) for k, v in pf.cfg['help/links']]
 
+
 MenuData = (_('&Help'), [
     DocsMenuData[0],
     ('---', None),
@@ -279,6 +280,10 @@ if pf.installtype in 'SG':
         (_('gts'), install_gts),
         ]))
 
+    MenuData[1].append(
+        (_('&Instant Meshes'), draw.showFile,
+         {'data': pf.cfg['pyformexdir'] / '..' / 'INSTALL_instant_meshes.rst'}
+        ))
 
 
 # End

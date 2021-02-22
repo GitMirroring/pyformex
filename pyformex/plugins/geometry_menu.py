@@ -115,6 +115,7 @@ objects.DrawableObjects.toggleConvexHull2D = toggleConvexHull2D
 ##################### read and write ##########################
 
 
+# TODO: this should be moved to core (in script?)
 def readGeometry(filename, filetype=None):
     """Read geometry from a stored file.
 
@@ -152,23 +153,27 @@ def readGeometry(filename, filetype=None):
     elif filetype == 'pzf':
         res = saveload.loadPZF(filename)
 
+    elif filetype == 'obj':
+        coords, elems = fileread.readOBJ(filename)
+        coords = Coords(coords)
+        name = next(utils.autoName(Mesh))
+        for nplex in elems:
+            if nplex <= 4:
+                els = Elems(elems[nplex], eltype=None)
+                mesh = Mesh(coords, els)
+                res[f"{name}-{mesh.elems.eltype}"] = mesh
+            else:
+                pf.verbose(1, f"Skipping {elems[nplex].shape[0]} elements of plexitude {nplex}")
+
+    # Beware! this should come after 'obj', otherwise
+    # non-triangles in the .obj file will be skipped
     elif filetype in utils.fileTypes('surface'):
         surf = TriSurface.read(filename)
         name = next(utils.autoName(TriSurface))
         res = {name: surf}
 
-    elif filetype == 'obj':
-        coords, elems = fileread.readOBJ(filename)
-        nplex = elems.shape[1]
-        coords = Coords(coords)
-        elems = Elems(elems, eltype=None)
-        mesh = Mesh(coords, elems)
-        name = next(utils.autoName(Mesh))
-        res = {name: mesh}
-
     elif filetype == 'inp':
         parts = fileread.readInpFile(filename)
-        res = {}
         color_by_part = len(parts) > 1
         j = 0
         for name in parts:
@@ -350,22 +355,23 @@ def writeGeometry(obj, filename, ftype=None, compr=False, **kargs):
     return nobj
 
 
-def exportGeometry(types, selmode, compr=True, **kargs):
+def exportGeometry(ftype, single=False, compr=True, **kargs):
     """Write geometry to file.
 
-    mode: 'multi' allows writing more than one object
+    - ftype: output file format
+    - single = True: write one object
+    - compr = True: allow transparent compression
     """
-    #if not selection.check():
-    if types=='pzf':
+    if ftype=='pzf':
         from pyformex.gui.menus.Globals import database as db
     else:
         db = selection
-    db.ask(mode=selmode)
-    if not db.check():
+    db.ask(single=single)
+    if not db.check(single=single):
         return
 
     cur = pf.cfg['workdir']
-    res = askFile(cur=cur, filter=types, exist=False, compr=compr, **kargs)
+    res = askFile(cur=cur, filter=ftype, exist=False, compr=compr, **kargs)
     if res:
         fn = res['fn']
         del res['fn']
@@ -380,16 +386,16 @@ def exportPgf():
         'compression': 4,
         'mode': 'binary',
     }
-    exportGeometry('pgf', 'multi', **kargs)
+    exportGeometry('pgf', single=False, **kargs)
 
 def exportPzf():
-    exportGeometry('pzf', 'multi')
+    exportGeometry('pzf', single=False)
 def exportOff():
-    exportGeometry('off', 'single')
+    exportGeometry('off', single=True)
 def exportObj():
-    exportGeometry('obj', 'single')
+    exportGeometry('obj', single=True)
 def exportPly():
-    exportGeometry('ply', 'single')
+    exportGeometry('ply', single=True)
 
 
 def convertGeometryFile():

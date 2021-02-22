@@ -30,6 +30,7 @@ a triangulated surface.
 
 import numpy as np
 
+import pyformex as pf
 from pyformex import Path
 from pyformex import arraytools as at
 from pyformex import fileread
@@ -362,7 +363,15 @@ class TriSurface(Mesh):
             if color:
                 S.attrib(color=color)
             return S
-        # The remainder should probably disappear
+        elif ftype == 'obj':
+            coords, elems = fileread.readOBJ(fn)
+            if not 3 in elems:
+                raise ValueError(f"The .obj does not contain a TriSurface")
+            for nplex in elems:
+                if nplex != 3:
+                    pf.verbose(1, f"Skipping {elems[nplex].shape[0]}"
+                               f" elements of plexitude {nplex}")
+            data = coords, elems[3]
         # The following do not support compression yet
         elif ftype == 'smesh' and not compr:
             from pyformex.plugins import tetgen
@@ -372,7 +381,7 @@ class TriSurface(Mesh):
         elif ftype in ['vtp', 'vtk'] and not compr:
             return read_vtk_surface(fn)
         else:
-            raise f"Unknown TriSurface type, cannot read file {fn}"
+            raise ValueError(f"Unknown TriSurface type, cannot read file {fn}")
         return TriSurface(*data)
 
 
@@ -2481,6 +2490,76 @@ Quality: {qual.min()} .. {qual.max()}
         return vox
 
 
+    def toQuad(self, *, infile=None, outfile=None, **kargs):
+        """Convert a TriSurface to a quad4 Mesh.
+
+        Uses :func:`instant_meshes` to convert a TriSurface to a quad4 Mesh.
+        All the keyword parameters accepted by that function can be
+        specified, except for 'dominant'.
+        See there for explanation.
+
+        Parameters
+        ----------
+        infile: :term:`path_like`
+            The name of an .obj file where the TriSurface will be stored for
+            processing. If not provided, a temporary file is used.
+        outfile: :term:`path_like`
+            The name of an .obj file for storing the quad4 Mesh.
+            If not provided, it is generated from the infile
+            with the '.obj' suffix replaced 'with _quad.obj'.
+            output: :term:`path_like`
+            The output file with the quad (or quad dominated) Mesh.
+        kargs:
+            Other keyword arguments passed to :func:`instant_meshes`.
+
+        Returns
+        -------
+        Mesh | None
+            A Mesh of eltype 'quad4' if the conversion was successful,
+            or else None.
+
+        Notes
+        -----
+        If neither of scale, faces or vertices is provided, vertices
+        will be set equal to the number of vertices in the TriSurface.
+        This is because the default of :func:`instant_meshes` results in a
+        much too coarse Mesh.
+
+        If the boundaries parameter is not provided, it is set True
+        if the TriSurface is not a closed manifold.
+
+        As a side effect, the .obj files with the TriSurface and quad4
+        Mesh will become available if file names were specified.
+        """
+        from pyformex.plugins.geometry_menu import readGeometry
+        if infile:
+            infile = Path(infile)
+        else:
+            fil = utils.TempFile(prefix='pyformex-', suffix='.obj')
+            infile = fil.path
+        self.write(infile)
+        if outfile:
+            outfile = Path(output)
+        else:
+            if infile:
+                outfile = infile.with_suffix('_quad4.obj')
+            else:
+                fil2 = utils.TempFile(prefix='pyformex-', suffix='.obj')
+                outfile = fil2.path
+        # Currently force dominant=False
+        kargs['dominant'] = False
+        if not ('scale' in kargs or 'faces' in kargs or 'vertices' in kargs):
+            kargs['vertices'] = self.ncoords()
+        if 'boundaries' not in kargs:
+            kargs['boundaries'] = not self.isClosedManifold()
+        outfile = instant_meshes(infile=infile, outfile=outfile, **kargs)
+        if outfile:
+            res = readGeometry(outfile)
+            if res:
+                k = list(res)[0]
+                return res[k]
+
+
     def tetgen(self, quality=2.0, volume=None, filename=None):
         """Create a tetrahedral mesh inside the surface.
 
@@ -2679,70 +2758,94 @@ def fillBorder(border, method='radial', dir=None):
     return TriSurface(coords, elems)
 
 
-def tri2quad(input, *, output=None, scale=None, faces=None, vertices=None):
-    """Convert a TriSurface to a quad4 Mesh.
+def instant_meshes(infile, outfile=None, **kargs):
+    """Convert a tri3 surface to a quad4 surface.
 
-    Uses 'Instant Meshes' to convert a tri3 surface in a .obj file
-    to a quad4 surface, also stored in .obj format.
+    Uses the external 'Instant Meshes' program to convert a tri3 surface
+    to a quad4 (or quad4 dominated) mesh of the desired quality.
 
     Parameters
     ----------
-    input: :term:`path_like` | TriSurface
-        The input Trisurface. If is either an .obj file containing a pure
-        tri3 mesh, or a TriSurface. In the latter case, the model will be
-        written to a temporary .obj file first.
-    output: :term:`path_like`
-        The output .obj file with the quad Mesh. If not specified, it is
-        generated from the input file with the .obj suffix replaced with
-        _quad.obj.
+    infile: :term:`path_like`
+        An .obj file containing a pure tri3 mesh.
+    outfile: :term:`path_like`
+        The output file with the quad (or quad dominated) Mesh.
+        It can be a .obj or .ply file. If not provided, it is generated
+        from the input file with the '.obj' suffix replaced 'with _quad.obj'.
+    threads: int
+        Number of threads to use in parallel computations.
+    deterministic: bool
+        If True, prefer (slower) deterministic algorithms.
+    crease: float
+        Dihedral angle threshold for creases.
+    smooth: int
+        Number of smoothing & ray tracing reprojection steps (default: 2).
+    dominant: bool
+        If True, generate a quad dominant mesh instead of a pure quad mesh.
+        The output may contain some triangles and pentagones as well.
+    intrinsic: bool
+        If True, use intrinsic mode (extrinsic is the default).
+    boundaries: bool
+        If True, align the result on the boundaries.
+        Only applies when the surface is not closed.
+    rosy: 2 | 4 | 6
+        Specifies the orientation symmetry type.
+    posy: 4 | 6
+        Specifies the position symmetry type.
     scale: float
-        The intended edge length of the quad elements.
+        The intended edge length of the quad elements. Ignored if either
+        faces or vertices is provided. See notes.
     faces: int
-        The intended number of quads in the output mesh.
+        The intended number of quads in the output mesh. Ignored if
+        vertices is provided. See notes.
     vertices: int
-        The intended number of vertices in the output mesh.
+        The intended number of vertices in the output mesh. See notes.
 
     Returns
     -------
-    Path | TriSurface
-        If the input was a filename, returns the name of the output file.
-        If it was a TriSurface, returns the converted quad4 Mesh
+    Path | None
+        The path of the output file if the conversion was successful, else None.
+
+    Notes
+    -----
+    The 'Instant Meshes' executable should be installed as 'instant-meshes'.
+
+    To control the output resolution, one should specify exactly one of
+    scale, faces or vertices. These are mutually exclusive.
+
+    If a pure quad mesh is requested (the default),
+    the number of faces/vertices may end up to be around 4 times larger and
+    edges two times shorter than requested.
+    This is because the initial remeshing may end up with some
+    triangles and/or pentagones, which then require a subdivision of all faces
+    into smaller quads. This late subdivision is not done if ``dominant=True``
+    is specified, or if there are no triangles or pentagones with the default.
+
+    See Also
+    --------
+    :meth:`TriSurface.toQuad': convert a TriSurface to a quad Mesh
     """
+    # This is currently not useful
+    #knn: int
+    #    Point cloud mode: number of adjacent points to consider.
     utils.External.require('instant-meshes')
-    options = []
-    if scale:
-        options += f'--scale {scale}'
-    if faces:
-        options += f'--faces {faces}'
-    if vertices:
-        options += f'--vertices {scale}'
-    if isinstance(input, TriSurface):
-        fil = utils.TempFile(prefix='pyformex-', suffix='.obj')
-        print(fil.path)
-        input.write(fil.path)
-
-
-        # print(f"Performing boolean operation {op}")
-        # cmd = f"cd {tmpdir} && gtsset {options} {op} {tmp} {tmp1} {filt}"
-        # P = utils.system(
-        #     cmd, stdout=open(tmp2, 'w'), shell=True, verbose=verbose)
-        # if P.returncode or verbose:
-        #     print(P.stdout)
-        # if P.returncode:
-        #     print(P.stderr)
-        #     print("""The boolean procedure didn't return any results.""")
-        #     return None
-        # if curve:
-        #     res = read_gts_intersectioncurve(tmp2)
-        # elif op=='all':
-        #     res = {}
-        #     for k in ['s1in2', 's1out2', 's2in1', 's2out1']:
-        #         res[k] = TriSurface.read(tmpdir / (k+'.gts'))
-        # else:
-        #     res = TriSurface.read(tmp2)
-        # return res
-
-
+    infile = Path(infile)
+    if outfile:
+        outfile = Path(outfile)
+    else:
+        outfile = infile.with_suffix('_quad.obj')
+    cmd = ['instant-meshes', '-o', str(outfile)]
+    # Make sure we only have one of scale, faces, vertices
+    utils.mutexkeys(kargs, ['vertices', 'faces', 'scale'])
+    # Process kargs
+    for key in kargs:
+        if not isinstance(kargs[key], bool) or kargs[key] is True:
+            cmd.append(f'--{key}')
+        if not isinstance(kargs[key], bool):
+            cmd.append(str(kargs[key]))
+    cmd.append(str(infile))
+    P = utils.command(cmd)
+    return outfile if P.returncode==0 else None
 
 
 ##########################################################################

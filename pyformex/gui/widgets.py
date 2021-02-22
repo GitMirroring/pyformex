@@ -1645,7 +1645,7 @@ class InputFilename(InputButton):
         """Pop up a FileDialog to change the filename"""
         from pyformex.gui.draw import askFilename
         fn = askFilename(self.value(), filter=self._filter, exist=self._exist)
-        print(f"filename {fn}")
+        #print(f"filename {fn}")
         if fn:
             self.setValue(fn)
             if self._preview:
@@ -2398,7 +2398,7 @@ class Dialog(QtWidgets.QDialog):
         item['parent'] = self
 
         # Create the InputItem
-        print(f"CREATE InputItem {item}")
+        #print(f"CREATE InputItem {item}")
         itemtype = item['itemtype']  # Make sure we have the final value
         if itemtype == 'list':
             utils.warn("""..
