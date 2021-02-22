@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>53. gui.widgets — Widgets and dialogs for the pyFormex GUI &#8212; pyFormex 2.2 documentation</title>
+    <title>53. gui.widgets — Widgets and dialogs for the pyFormex GUI &#8212; pyFormex 2.3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="gui.views.html" title="52. gui.views — Predefined camera viewing directions"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -136,7 +136,7 @@ to by a single unique name.</p>
 <p>The InputItem class is rarely used directly. Most of the components
 of an Dialog are subclasses of it, each specialized in
 some form of input data or representation. There is e.g. an
-InputInteger class to input an integer number and an InputString
+InputInt class to input an integer number and an InputString
 for the input of a string. The base class groups the functionality
 that is common to the different input widgets. Even the subclasses
 are seldomly used directly by the normal user. Most of the time
@@ -243,7 +243,7 @@ displayed text.</li>
 <li>value(): if the value of the input field is not given by
 <code class="docutils literal notranslate"><span class="pre">self.input.text()</span></code>, i.e. in most cases. This method should
 return the value of the input field. In many cases this is different
-from the string displayed in the input field. Thus an InputInteger
+from the string displayed in the input field. Thus an InputInt
 should return an int. If the currenttly displayed input can not be
 validated, a ValidationError should be raised.</li>
 <li>setValue(val): always, unless the field is readonly. This method should
@@ -260,7 +260,7 @@ input field on display of the dialog.</p>
 <dl class="method">
 <dt id="gui.widgets.InputItem.dialog">
 <code class="descname">dialog</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputItem.dialog"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputItem.dialog" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the Dialog to which this InputItem belongs</p>
+<dd><p>Return the <a class="reference internal" href="#gui.widgets.Dialog" title="gui.widgets.Dialog"><code class="xref py py-class docutils literal notranslate"><span class="pre">Dialog</span></code></a> to which this InputItem belongs</p>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
 <col class="field-body" />
@@ -733,8 +733,8 @@ unchanged. If no function is specified, the value can not be changed.</li>
 </dd></dl>
 
 <dl class="class">
-<dt id="gui.widgets.InputInteger">
-<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputInteger</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputInteger"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputInteger" title="Permalink to this definition">¶</a></dt>
+<dt id="gui.widgets.InputInt">
+<em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputInt</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputInt"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputInt" title="Permalink to this definition">¶</a></dt>
 <dd><p>An integer input item.</p>
 <p>A text edit widget allowing to enter an integer number.</p>
 <table class="docutils field-list" frame="void" rules="none">
@@ -745,21 +745,21 @@ unchanged. If no function is specified, the value can not be changed.</li>
 <li><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – Name of the item.</li>
 <li><strong>value</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – The initially value.</li>
 <li><strong>min</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em>, </em><em>optional</em>) – If specified, this is the lowest acceptable value.</li>
-<li><strong>max</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em>, </em><em>optional</em>) – If specifieid, this is the highest acceptable value.</li>
+<li><strong>max</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em>, </em><em>optional</em>) – If specified, this is the highest acceptable value.</li>
 </ul>
 </td>
 </tr>
 </tbody>
 </table>
 <dl class="method">
-<dt id="gui.widgets.InputInteger.value">
-<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputInteger.value"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputInteger.value" title="Permalink to this definition">¶</a></dt>
+<dt id="gui.widgets.InputInt.value">
+<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputInt.value"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputInt.value" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return the widget’s value.</p>
 </dd></dl>
 
 <dl class="method">
-<dt id="gui.widgets.InputInteger.setValue">
-<code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputInteger.setValue"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputInteger.setValue" title="Permalink to this definition">¶</a></dt>
+<dt id="gui.widgets.InputInt.setValue">
+<code class="descname">setValue</code><span class="sig-paren">(</span><em>val</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputInt.setValue"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputInt.setValue" title="Permalink to this definition">¶</a></dt>
 <dd><p>Change the widget’s value.</p>
 </dd></dl>
 
@@ -803,7 +803,7 @@ unchanged. If no function is specified, the value can not be changed.</li>
 <dt id="gui.widgets.InputSlider">
 <em class="property">class </em><code class="descclassname">gui.widgets.</code><code class="descname">InputSlider</code><span class="sig-paren">(</span><em>name</em>, <em>value</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputSlider"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputSlider" title="Permalink to this definition">¶</a></dt>
 <dd><p>An integer input item with a slider.</p>
-<p>An InputInteger with an added slider to change the value.</p>
+<p>An InputInt with an added slider to change the value.</p>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
 <col class="field-body" />
@@ -968,10 +968,6 @@ be changed, but no values can be added or deleted.</li>
 <p>The button input field is a button displaying the current value.
 Clicking on the button executes a function responsible for changing
 the value.</p>
-<div class="admonition warning">
-<p class="first admonition-title">Warning</p>
-<p class="last">The use of this item is deprecated. Use InputPush instead.</p>
-</div>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
 <col class="field-body" />
@@ -1078,6 +1074,12 @@ InputFilename field.</li>
 <dt id="gui.widgets.InputFilename.changeFilename">
 <code class="descname">changeFilename</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputFilename.changeFilename"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputFilename.changeFilename" title="Permalink to this definition">¶</a></dt>
 <dd><p>Pop up a FileDialog to change the filename</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.widgets.InputFilename.value">
+<code class="descname">value</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#InputFilename.value"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.InputFilename.value" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the widget’s value.</p>
 </dd></dl>
 
 </dd></dl>
@@ -1505,6 +1507,14 @@ in the choices list.</p>
 <li>if choices is not a list or tuple,</li>
 <li>if choices is empty and no value is given.</li>
 </ul>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.widgets.Dialog.close">
+<code class="descname">close</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#Dialog.close"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.Dialog.close" title="Permalink to this definition">¶</a></dt>
+<dd><p>Close the Dialog.</p>
+<p>This unregisters the Dialog from the GUI and then closes
+the Dialog window.</p>
 </dd></dl>
 
 <dl class="method">
@@ -2373,7 +2383,7 @@ be called if the widget is destructed before the timer has finished.</p>
 <dl class="function">
 <dt id="gui.widgets.defaultItemType">
 <code class="descclassname">gui.widgets.</code><code class="descname">defaultItemType</code><span class="sig-paren">(</span><em>item</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/widgets.html#defaultItemType"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.widgets.defaultItemType" title="Permalink to this definition">¶</a></dt>
-<dd><p>Guess the InputItem type from the value</p>
+<dd><p>Guess the InputItem type from the value/choices</p>
 </dd></dl>
 
 <dl class="function">
@@ -2465,7 +2475,7 @@ colors.RGBcolor</p>
         <li class="right" >
           <a href="gui.views.html" title="52. gui.views — Predefined camera viewing directions"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -2473,7 +2483,7 @@ colors.RGBcolor</p>
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 10, 2021.
+      Last updated on Feb 22, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

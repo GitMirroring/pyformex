@@ -1,6 +1,6 @@
 #
 ##
-##  This file is part of pyFormex 2.2  (Wed Feb 10 14:59:35 CET 2021)
+##  This file is part of pyFormex 2.3  (Mon Feb 22 15:38:03 CET 2021)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: http://pyformex.org
@@ -129,7 +129,7 @@ def create():
 
 def edit():
     """Edit a global variable."""
-    database.ask(mode='single')
+    database.ask(single=True)
     F = database.check(single=True)
     if F is not None:
         name = database.names[0]
@@ -146,7 +146,7 @@ def edit():
 
 def rename_():
     """Rename a global variable."""
-    database.ask(mode='single')
+    database.ask(single=True)
     F = database.check(single=True)
     if F is not None:
         oldname = database.names[0]

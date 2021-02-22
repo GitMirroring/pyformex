@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>trisurface &#8212; pyFormex 2.2 documentation</title>
+    <title>trisurface &#8212; pyFormex 2.3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,7 +97,7 @@
   <h1>Source code for trisurface</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 2.2  (Wed Feb 10 14:59:35 CET 2021)</span>
+<span class="c1">##  This file is part of pyFormex 2.3  (Mon Feb 22 15:38:03 CET 2021)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
@@ -127,6 +127,7 @@
 
 <span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 
+<span class="kn">import</span> <span class="nn">pyformex</span> <span class="k">as</span> <span class="nn">pf</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">Path</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">arraytools</span> <span class="k">as</span> <span class="n">at</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">fileread</span>
@@ -459,7 +460,15 @@
             <span class="k">if</span> <span class="n">color</span><span class="p">:</span>
                 <span class="n">S</span><span class="o">.</span><span class="n">attrib</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">)</span>
             <span class="k">return</span> <span class="n">S</span>
-        <span class="c1"># The remainder should probably disappear</span>
+        <span class="k">elif</span> <span class="n">ftype</span> <span class="o">==</span> <span class="s1">&#39;obj&#39;</span><span class="p">:</span>
+            <span class="n">coords</span><span class="p">,</span> <span class="n">elems</span> <span class="o">=</span> <span class="n">fileread</span><span class="o">.</span><span class="n">readOBJ</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="mi">3</span> <span class="ow">in</span> <span class="n">elems</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;The .obj does not contain a TriSurface&quot;</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">nplex</span> <span class="ow">in</span> <span class="n">elems</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">nplex</span> <span class="o">!=</span> <span class="mi">3</span><span class="p">:</span>
+                    <span class="n">pf</span><span class="o">.</span><span class="n">verbose</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">f</span><span class="s2">&quot;Skipping </span><span class="si">{elems[nplex].shape[0]}</span><span class="s2">&quot;</span>
+                               <span class="n">f</span><span class="s2">&quot; elements of plexitude </span><span class="si">{nplex}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">data</span> <span class="o">=</span> <span class="n">coords</span><span class="p">,</span> <span class="n">elems</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
         <span class="c1"># The following do not support compression yet</span>
         <span class="k">elif</span> <span class="n">ftype</span> <span class="o">==</span> <span class="s1">&#39;smesh&#39;</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">compr</span><span class="p">:</span>
             <span class="kn">from</span> <span class="nn">pyformex.plugins</span> <span class="k">import</span> <span class="n">tetgen</span>
@@ -469,51 +478,69 @@
         <span class="k">elif</span> <span class="n">ftype</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;vtp&#39;</span><span class="p">,</span> <span class="s1">&#39;vtk&#39;</span><span class="p">]</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">compr</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">read_vtk_surface</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">f</span><span class="s2">&quot;Unknown TriSurface type, cannot read file </span><span class="si">{fn}</span><span class="s2">&quot;</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Unknown TriSurface type, cannot read file </span><span class="si">{fn}</span><span class="s2">&quot;</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">TriSurface</span><span class="p">(</span><span class="o">*</span><span class="n">data</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="TriSurface.write"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.write">[docs]</a>    <span class="k">def</span> <span class="nf">write</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">fname</span><span class="p">,</span> <span class="n">ftype</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="TriSurface.write"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.write">[docs]</a>    <span class="k">def</span> <span class="nf">write</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">fn</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">ftype</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Write the surface to file.</span>
 
-<span class="sd">        If no filetype is given, it is deduced from the filename extension.</span>
-<span class="sd">        If the filename has no extension, the &#39;off&#39; file type is used.</span>
-<span class="sd">        For a file with extension &#39;stl&#39;, the ftype may be &#39;stla&#39; or &#39;stlb&#39;</span>
-<span class="sd">        to force ascii or binary STL format.</span>
-<span class="sd">        The color is only useful for &#39;stlb&#39; format.</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        fn: :term:`path_like`</span>
+<span class="sd">            The output file name.</span>
+<span class="sd">        ftype: str</span>
+<span class="sd">            The output file format.</span>
+<span class="sd">            If not provided, it is determined from the suffix of the output</span>
+<span class="sd">            file name. If ``fn`` does not have a suffix, &#39;off&#39; format is used.</span>
+<span class="sd">            Available formats are: &#39;pgf&#39;, &#39;gts&#39;, &#39;off&#39;,</span>
+<span class="sd">            &#39;stl&#39;, &#39;stla&#39;, &#39;stlb&#39;, &#39;obj&#39;, &#39;smesh&#39;, &#39;vtp&#39;, &#39;vtk&#39;.</span>
+<span class="sd">            For a &#39;stl&#39; types, the ftype may be set to &#39;stla&#39; or &#39;stlb&#39;</span>
+<span class="sd">            to force ascii or binary STL format.</span>
+<span class="sd">            Most formats accept transparent compression if a filename ending</span>
+<span class="sd">            in &#39;gz&#39; or &#39;bz2&#39; is specified.</span>
+<span class="sd">        color:</span>
+<span class="sd">            The color to be written in the output file (only used with</span>
+<span class="sd">            &#39;stlb&#39; format).</span>
+<span class="sd">        name: str</span>
+<span class="sd">            A name for the model to be written into the output file</span>
+<span class="sd">            (currently only used with &#39;obj&#39; format).</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">fname</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span>
+        <span class="n">fn</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">ftype</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">ftype</span><span class="p">,</span> <span class="n">compr</span> <span class="o">=</span> <span class="n">fname</span><span class="o">.</span><span class="n">ftype_compr</span><span class="p">()</span>
+            <span class="n">ftype</span><span class="p">,</span> <span class="n">compr</span> <span class="o">=</span> <span class="n">fn</span><span class="o">.</span><span class="n">ftype_compr</span><span class="p">()</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">ftype</span><span class="p">,</span> <span class="n">compr</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">&#39;a.&#39;</span><span class="o">+</span><span class="n">ftype</span><span class="p">)</span><span class="o">.</span><span class="n">ftype_compr</span><span class="p">()</span>
 
         <span class="k">if</span> <span class="n">compr</span> <span class="ow">and</span> <span class="n">ftype</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;smesh&#39;</span><span class="p">,</span> <span class="s1">&#39;vtp&#39;</span><span class="p">,</span> <span class="s1">&#39;vtk&#39;</span><span class="p">]:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Compressed surface export is not active (yet)&quot;</span><span class="p">)</span>
 
-        <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Writing surface to file </span><span class="si">{fname}</span><span class="s2"> (</span><span class="si">{ftype}</span><span class="s2">)&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Writing surface to file </span><span class="si">{fn}</span><span class="s2"> (</span><span class="si">{ftype}</span><span class="s2">)&quot;</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">ftype</span> <span class="o">==</span> <span class="s1">&#39;pgf&#39;</span><span class="p">:</span>
-            <span class="n">Geometry</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">fname</span><span class="p">)</span>
+            <span class="n">Geometry</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">fn</span><span class="p">)</span>
         <span class="k">elif</span> <span class="n">ftype</span> <span class="o">==</span> <span class="s1">&#39;gts&#39;</span><span class="p">:</span>
-            <span class="n">filewrite</span><span class="o">.</span><span class="n">writeGTS</span><span class="p">(</span><span class="n">fname</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span>
+            <span class="n">filewrite</span><span class="o">.</span><span class="n">writeGTS</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span>
             <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Wrote </span><span class="si">{}</span><span class="s2"> vertices, </span><span class="si">{}</span><span class="s2"> edges, </span><span class="si">{}</span><span class="s2"> faces&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="p">()))</span>
-        <span class="k">elif</span> <span class="n">ftype</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;stl&#39;</span><span class="p">,</span> <span class="s1">&#39;stla&#39;</span><span class="p">,</span> <span class="s1">&#39;stlb&#39;</span><span class="p">,</span> <span class="s1">&#39;off&#39;</span><span class="p">,</span> <span class="s1">&#39;smesh&#39;</span><span class="p">,</span> <span class="s1">&#39;vtp&#39;</span><span class="p">,</span> <span class="s1">&#39;vtk&#39;</span><span class="p">]:</span>
-            <span class="k">if</span> <span class="n">ftype</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;stl&#39;</span><span class="p">,</span> <span class="s1">&#39;stla&#39;</span><span class="p">]:</span>
-                <span class="n">filewrite</span><span class="o">.</span><span class="n">writeSTL</span><span class="p">(</span><span class="n">fname</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">],</span> <span class="n">binary</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">ftype</span> <span class="ow">in</span> <span class="p">[</span>
+                <span class="s1">&#39;off&#39;</span><span class="p">,</span> <span class="s1">&#39;stl&#39;</span><span class="p">,</span> <span class="s1">&#39;stla&#39;</span><span class="p">,</span> <span class="s1">&#39;stlb&#39;</span><span class="p">,</span> <span class="s1">&#39;obj&#39;</span><span class="p">,</span> <span class="s1">&#39;smesh&#39;</span><span class="p">,</span> <span class="s1">&#39;vtp&#39;</span><span class="p">,</span> <span class="s1">&#39;vtk&#39;</span><span class="p">]:</span>
+            <span class="k">if</span> <span class="n">ftype</span> <span class="o">==</span> <span class="s1">&#39;off&#39;</span><span class="p">:</span>
+                <span class="n">filewrite</span><span class="o">.</span><span class="n">writeOFF</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">ftype</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;stl&#39;</span><span class="p">,</span> <span class="s1">&#39;stla&#39;</span><span class="p">]:</span>
+                <span class="n">filewrite</span><span class="o">.</span><span class="n">writeSTL</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">],</span> <span class="n">binary</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
             <span class="k">elif</span> <span class="n">ftype</span> <span class="o">==</span> <span class="s1">&#39;stlb&#39;</span><span class="p">:</span>
-                <span class="n">filewrite</span><span class="o">.</span><span class="n">writeSTL</span><span class="p">(</span><span class="n">fname</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">],</span> <span class="n">binary</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="n">filewrite</span><span class="o">.</span><span class="n">writeSTL</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">],</span> <span class="n">binary</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
                                    <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">)</span>
-            <span class="k">elif</span> <span class="n">ftype</span> <span class="o">==</span> <span class="s1">&#39;off&#39;</span><span class="p">:</span>
-                <span class="n">filewrite</span><span class="o">.</span><span class="n">writeOFF</span><span class="p">(</span><span class="n">fname</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">ftype</span> <span class="o">==</span> <span class="s1">&#39;obj&#39;</span><span class="p">:</span>
+                <span class="n">filewrite</span><span class="o">.</span><span class="n">writeOBJ</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
             <span class="k">elif</span> <span class="n">ftype</span> <span class="o">==</span> <span class="s1">&#39;smesh&#39;</span><span class="p">:</span>
                 <span class="kn">from</span> <span class="nn">pyformex.plugins</span> <span class="k">import</span> <span class="n">tetgen</span>
-                <span class="n">tetgen</span><span class="o">.</span><span class="n">writeSurface</span><span class="p">(</span><span class="n">fname</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">)</span>
+                <span class="n">tetgen</span><span class="o">.</span><span class="n">writeSurface</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">elems</span><span class="p">)</span>
             <span class="k">elif</span> <span class="n">ftype</span> <span class="o">==</span> <span class="s1">&#39;vtp&#39;</span> <span class="ow">or</span> <span class="n">ftype</span> <span class="o">==</span> <span class="s1">&#39;vtk&#39;</span><span class="p">:</span>
                 <span class="kn">from</span> <span class="nn">pyformex.plugins</span> <span class="k">import</span> <span class="n">vtk_itf</span>
-                <span class="n">vtk_itf</span><span class="o">.</span><span class="n">writeVTP</span><span class="p">(</span><span class="n">fname</span><span class="p">,</span> <span class="bp">self</span><span class="p">,</span> <span class="n">checkMesh</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Wrote {self.ncoords()} vertices, {self.nelems()} elems&quot;</span><span class="p">)</span>
+                <span class="n">vtk_itf</span><span class="o">.</span><span class="n">writeVTP</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="bp">self</span><span class="p">,</span> <span class="n">checkMesh</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Wrote {self.ncoords()} vertices, {self.nelems()} faces&quot;</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Cannot save TriSurface as file </span><span class="si">{fname}</span><span class="s2">&quot;</span><span class="p">)</span></div>
+            <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Cannot save TriSurface as file </span><span class="si">{fn}</span><span class="s2">&quot;</span><span class="p">)</span></div>
 
     <span class="c1">####################### TriSurface Data ######################</span>
 
@@ -2560,6 +2587,76 @@
         <span class="k">return</span> <span class="n">vox</span></div>
 
 
+<div class="viewcode-block" id="TriSurface.toQuad"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.toQuad">[docs]</a>    <span class="k">def</span> <span class="nf">toQuad</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">infile</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">outfile</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Convert a TriSurface to a quad4 Mesh.</span>
+
+<span class="sd">        Uses :func:`instant_meshes` to convert a TriSurface to a quad4 Mesh.</span>
+<span class="sd">        All the keyword parameters accepted by that function can be</span>
+<span class="sd">        specified, except for &#39;dominant&#39;.</span>
+<span class="sd">        See there for explanation.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        infile: :term:`path_like`</span>
+<span class="sd">            The name of an .obj file where the TriSurface will be stored for</span>
+<span class="sd">            processing. If not provided, a temporary file is used.</span>
+<span class="sd">        outfile: :term:`path_like`</span>
+<span class="sd">            The name of an .obj file for storing the quad4 Mesh.</span>
+<span class="sd">            If not provided, it is generated from the infile</span>
+<span class="sd">            with the &#39;.obj&#39; suffix replaced &#39;with _quad.obj&#39;.</span>
+<span class="sd">            output: :term:`path_like`</span>
+<span class="sd">            The output file with the quad (or quad dominated) Mesh.</span>
+<span class="sd">        kargs:</span>
+<span class="sd">            Other keyword arguments passed to :func:`instant_meshes`.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Mesh | None</span>
+<span class="sd">            A Mesh of eltype &#39;quad4&#39; if the conversion was successful,</span>
+<span class="sd">            or else None.</span>
+
+<span class="sd">        Notes</span>
+<span class="sd">        -----</span>
+<span class="sd">        If neither of scale, faces or vertices is provided, vertices</span>
+<span class="sd">        will be set equal to the number of vertices in the TriSurface.</span>
+<span class="sd">        This is because the default of :func:`instant_meshes` results in a</span>
+<span class="sd">        much too coarse Mesh.</span>
+
+<span class="sd">        If the boundaries parameter is not provided, it is set True</span>
+<span class="sd">        if the TriSurface is not a closed manifold.</span>
+
+<span class="sd">        As a side effect, the .obj files with the TriSurface and quad4</span>
+<span class="sd">        Mesh will become available if file names were specified.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="kn">from</span> <span class="nn">pyformex.plugins.geometry_menu</span> <span class="k">import</span> <span class="n">readGeometry</span>
+        <span class="k">if</span> <span class="n">infile</span><span class="p">:</span>
+            <span class="n">infile</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">infile</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">fil</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">TempFile</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s1">&#39;pyformex-&#39;</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;.obj&#39;</span><span class="p">)</span>
+            <span class="n">infile</span> <span class="o">=</span> <span class="n">fil</span><span class="o">.</span><span class="n">path</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">infile</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">outfile</span><span class="p">:</span>
+            <span class="n">outfile</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">output</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">infile</span><span class="p">:</span>
+                <span class="n">outfile</span> <span class="o">=</span> <span class="n">infile</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s1">&#39;_quad4.obj&#39;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">fil2</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">TempFile</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s1">&#39;pyformex-&#39;</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;.obj&#39;</span><span class="p">)</span>
+                <span class="n">outfile</span> <span class="o">=</span> <span class="n">fil2</span><span class="o">.</span><span class="n">path</span>
+        <span class="c1"># Currently force dominant=False</span>
+        <span class="n">kargs</span><span class="p">[</span><span class="s1">&#39;dominant&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="s1">&#39;scale&#39;</span> <span class="ow">in</span> <span class="n">kargs</span> <span class="ow">or</span> <span class="s1">&#39;faces&#39;</span> <span class="ow">in</span> <span class="n">kargs</span> <span class="ow">or</span> <span class="s1">&#39;vertices&#39;</span> <span class="ow">in</span> <span class="n">kargs</span><span class="p">):</span>
+            <span class="n">kargs</span><span class="p">[</span><span class="s1">&#39;vertices&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ncoords</span><span class="p">()</span>
+        <span class="k">if</span> <span class="s1">&#39;boundaries&#39;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kargs</span><span class="p">:</span>
+            <span class="n">kargs</span><span class="p">[</span><span class="s1">&#39;boundaries&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">isClosedManifold</span><span class="p">()</span>
+        <span class="n">outfile</span> <span class="o">=</span> <span class="n">instant_meshes</span><span class="p">(</span><span class="n">infile</span><span class="o">=</span><span class="n">infile</span><span class="p">,</span> <span class="n">outfile</span><span class="o">=</span><span class="n">outfile</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">outfile</span><span class="p">:</span>
+            <span class="n">res</span> <span class="o">=</span> <span class="n">readGeometry</span><span class="p">(</span><span class="n">outfile</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">res</span><span class="p">:</span>
+                <span class="n">k</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">res</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+                <span class="k">return</span> <span class="n">res</span><span class="p">[</span><span class="n">k</span><span class="p">]</span></div>
+
+
 <div class="viewcode-block" id="TriSurface.tetgen"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.TriSurface.tetgen">[docs]</a>    <span class="k">def</span> <span class="nf">tetgen</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">quality</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">volume</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">filename</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Create a tetrahedral mesh inside the surface.</span>
 
@@ -2611,7 +2708,6 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
         <span class="n">res</span> <span class="o">=</span> <span class="n">tetgen</span><span class="o">.</span><span class="n">tetMesh</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">quality</span><span class="p">,</span> <span class="n">volume</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">res</span><span class="p">[</span><span class="s1">&#39;tetgen.ele&#39;</span><span class="p">]</span></div>
-
 
 
     <span class="c1"># Set TriSurface methods defined elsewhere</span>
@@ -2759,6 +2855,99 @@
     <span class="k">return</span> <span class="n">TriSurface</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span> <span class="n">elems</span><span class="p">)</span></div>
 
 
+<div class="viewcode-block" id="instant_meshes"><a class="viewcode-back" href="../ref/trisurface.html#trisurface.instant_meshes">[docs]</a><span class="k">def</span> <span class="nf">instant_meshes</span><span class="p">(</span><span class="n">infile</span><span class="p">,</span> <span class="n">outfile</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Convert a tri3 surface to a quad4 surface.</span>
+
+<span class="sd">    Uses the external &#39;Instant Meshes&#39; program to convert a tri3 surface</span>
+<span class="sd">    to a quad4 (or quad4 dominated) mesh of the desired quality.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    infile: :term:`path_like`</span>
+<span class="sd">        An .obj file containing a pure tri3 mesh.</span>
+<span class="sd">    outfile: :term:`path_like`</span>
+<span class="sd">        The output file with the quad (or quad dominated) Mesh.</span>
+<span class="sd">        It can be a .obj or .ply file. If not provided, it is generated</span>
+<span class="sd">        from the input file with the &#39;.obj&#39; suffix replaced &#39;with _quad.obj&#39;.</span>
+<span class="sd">    threads: int</span>
+<span class="sd">        Number of threads to use in parallel computations.</span>
+<span class="sd">    deterministic: bool</span>
+<span class="sd">        If True, prefer (slower) deterministic algorithms. Default False.</span>
+<span class="sd">    crease: float</span>
+<span class="sd">        Dihedral angle threshold for creases.</span>
+<span class="sd">    smooth: int</span>
+<span class="sd">        Number of smoothing &amp; ray tracing reprojection steps (default: 2).</span>
+<span class="sd">        Setting this to 0 may result in degenerate quads (with two adjacent</span>
+<span class="sd">        edges along the same line).</span>
+<span class="sd">    dominant: bool</span>
+<span class="sd">        If True, generate a quad dominant mesh instead of a pure quad mesh.</span>
+<span class="sd">        The output may contain some triangles and pentagones as well.</span>
+<span class="sd">        Default False.</span>
+<span class="sd">    intrinsic: bool</span>
+<span class="sd">        If True, use intrinsic mode (extrinsic is the default).</span>
+<span class="sd">    boundaries: bool</span>
+<span class="sd">        If True, align the result on the boundaries. Default False.</span>
+<span class="sd">        Only applies when the surface is not closed.</span>
+<span class="sd">    rosy: 2 | 4 | 6</span>
+<span class="sd">        Specifies the orientation symmetry type. Default 4.</span>
+<span class="sd">    posy: 3 | 4</span>
+<span class="sd">        Specifies the position symmetry type. Default 4.</span>
+<span class="sd">    scale: float</span>
+<span class="sd">        The intended edge length of the quad elements. Ignored if either</span>
+<span class="sd">        faces or vertices is provided. See notes.</span>
+<span class="sd">    faces: int</span>
+<span class="sd">        The intended number of quads in the output mesh. Ignored if</span>
+<span class="sd">        vertices is provided. See notes.</span>
+<span class="sd">    vertices: int</span>
+<span class="sd">        The intended number of vertices in the output mesh. See notes.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Path | None</span>
+<span class="sd">        The path of the output file if the conversion was successful, else None.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    The &#39;Instant Meshes&#39; executable should be installed as &#39;instant-meshes&#39;.</span>
+
+<span class="sd">    To control the output resolution, one should specify exactly one of</span>
+<span class="sd">    scale, faces or vertices. These are mutually exclusive.</span>
+
+<span class="sd">    If a pure quad mesh is requested (the default),</span>
+<span class="sd">    the number of faces/vertices may end up to be around 4 times larger and</span>
+<span class="sd">    edges two times shorter than requested.</span>
+<span class="sd">    This is because the initial remeshing may end up with some</span>
+<span class="sd">    triangles and/or pentagones, which then require a subdivision of all faces</span>
+<span class="sd">    into smaller quads. This late subdivision is not done if ``dominant=True``</span>
+<span class="sd">    is specified, or if there are no triangles or pentagones with the default.</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    :meth:`TriSurface.toQuad`: convert a TriSurface to a quad Mesh</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># This is currently not useful</span>
+    <span class="c1">#knn: int</span>
+    <span class="c1">#    Point cloud mode: number of adjacent points to consider.</span>
+    <span class="n">utils</span><span class="o">.</span><span class="n">External</span><span class="o">.</span><span class="n">require</span><span class="p">(</span><span class="s1">&#39;instant-meshes&#39;</span><span class="p">)</span>
+    <span class="n">infile</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">infile</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">outfile</span><span class="p">:</span>
+        <span class="n">outfile</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">outfile</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">outfile</span> <span class="o">=</span> <span class="n">infile</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s1">&#39;_quad.obj&#39;</span><span class="p">)</span>
+    <span class="n">cmd</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;instant-meshes&#39;</span><span class="p">,</span> <span class="s1">&#39;-o&#39;</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">outfile</span><span class="p">)]</span>
+    <span class="c1"># Make sure we only have one of scale, faces, vertices</span>
+    <span class="n">utils</span><span class="o">.</span><span class="n">mutexkeys</span><span class="p">(</span><span class="n">kargs</span><span class="p">,</span> <span class="p">[</span><span class="s1">&#39;vertices&#39;</span><span class="p">,</span> <span class="s1">&#39;faces&#39;</span><span class="p">,</span> <span class="s1">&#39;scale&#39;</span><span class="p">])</span>
+    <span class="c1"># Process kargs</span>
+    <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">kargs</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">kargs</span><span class="p">[</span><span class="n">key</span><span class="p">],</span> <span class="nb">bool</span><span class="p">)</span> <span class="ow">or</span> <span class="n">kargs</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="n">cmd</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">f</span><span class="s1">&#39;--</span><span class="si">{key}</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">kargs</span><span class="p">[</span><span class="n">key</span><span class="p">],</span> <span class="nb">bool</span><span class="p">):</span>
+            <span class="n">cmd</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">kargs</span><span class="p">[</span><span class="n">key</span><span class="p">]))</span>
+    <span class="n">cmd</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">infile</span><span class="p">))</span>
+    <span class="n">P</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="n">cmd</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">outfile</span> <span class="k">if</span> <span class="n">P</span><span class="o">.</span><span class="n">returncode</span><span class="o">==</span><span class="mi">0</span> <span class="k">else</span> <span class="kc">None</span></div>
+
+
 <span class="c1">##########################################################################</span>
 <span class="c1">####### Deprecated functions #######################</span>
 
@@ -2816,7 +3005,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -2824,7 +3013,7 @@
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 10, 2021.
+      Last updated on Feb 22, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

@@ -1,6 +1,6 @@
 #
 ##
-##  This file is part of pyFormex 2.2  (Wed Feb 10 14:59:35 CET 2021)
+##  This file is part of pyFormex 2.3  (Mon Feb 22 15:38:03 CET 2021)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: http://pyformex.org
@@ -69,7 +69,7 @@ pzf = 'pyFormex zip files (*.pzf)'
 smesh = 'Tetgen surface mesh files (*.smesh)'
 stl = 'STL files (*.stl)'
 stlb = 'Binary STL files (*.stl)'
-surface = 'Surface models (*.off *.gts *.stl)'
+surface = 'Surface models (*.off *.gts *.stl *.obj)'
 tetsurf = 'Tetgen surface (*.smesh)'
 tetgen = 'Tetgen files (*.poly *.smesh *.ele *.face *.edge *.node *.neigh)'
 video = 'Video (*.mp4)'
@@ -99,6 +99,8 @@ shuffle = random.shuffle
 
 # Some regular expressions
 RE_digits = re.compile(r'(\d+)')
+RE_filedesc = re.compile('.*\((.*)\).*')
+
 
 ######### WARNINGS ##############
 
@@ -652,7 +654,7 @@ FileType('pzf', 'pyFormex zip files', 'pzf')
 FileType('smesh', 'Tetgen surface mesh files', 'smesh')
 FileType('stl', 'STL files', 'stl')
 FileType('stlb', 'Binary STL files', 'stl')  # Use only for output
-FileType('surface', 'Surface models', 'off', 'gts', 'stl')
+FileType('surface', 'Surface models', 'off', 'gts', 'stl', 'obj')
 FileType('tetsurf', 'Tetgen surface', 'smesh')
 FileType('tetgen', 'Tetgen files', 'poly', 'smesh', 'ele', 'face',
          'edge', 'node', 'neigh')
@@ -760,8 +762,8 @@ def fileTypesFromFilter(fdesc):
     desc: str
         The file type description text.
     ext: list of str
-        A list of the matching extensions for this type. Each string
-        starts with a '.'.
+        A list of the matching extensions (without dot) for this type.
+        An empty string means that any extension is accepted.
 
     Examples
     --------
@@ -769,8 +771,11 @@ def fileTypesFromFilter(fdesc):
     ['png', 'jpg', 'jpeg', 'eps', 'gif', 'bmp']
     >>> fileTypesFromFilter(FileTypes['pgf'].desc(compr=True))
     ['pgf', 'pgf.gz', 'pgf.bz2']
+    >>> fileTypesFromFilter('* *.png')
+    ['', 'png']
     """
-    desc, ext, dummy = re.compile('[()]').split(fdesc)
+    m = RE_filedesc.match(fdesc)
+    ext = m.groups()[0] if m else fdesc
     return [e.lstrip('*').lstrip('.') for e in ext.split(' ')]
 
 
@@ -2298,6 +2303,35 @@ def removeDict(d, keys):
     {1: 1, 2: 4, 3: 9, 5: 25}
     """
     return dict([(k, d[k]) for k in set(d)-set(keys)])
+
+
+def mutexkeys(d, keys):
+    """Enforce a set of mutually exclusive keys in a dictionary.
+
+    This makes sure that d has only one of the specified keys.
+    It modifies the dictionary inplace.
+
+    Parameters
+    ----------
+    d: dict
+        The input dictionary.
+    keys:
+        A list of dictionary keys that are mutually exclusive.
+
+    >>> d = {'a':0, 'b':1, 'c':2}
+    >>> mutexkeys(d, ['b', 'c', 'a'])
+    >>> print(d)
+    {'b': 1}
+    """
+    keep = None
+    for k in keys:
+        if k in d:
+            keep = k
+            break
+    if keep:
+        for k in keys:
+            if k != keep:
+                d.pop(k, None)
 
 
 def refreshDict(d, src):

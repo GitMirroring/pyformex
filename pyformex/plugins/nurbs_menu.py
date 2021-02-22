@@ -1,6 +1,6 @@
 #
 ##
-##  This file is part of pyFormex 2.2  (Wed Feb 10 14:59:35 CET 2021)
+##  This file is part of pyFormex 2.3  (Mon Feb 22 15:38:03 CET 2021)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: http://pyformex.org
@@ -143,7 +143,7 @@ def createInteractive():
 
 def fromControlPolygon():
     if not selection_PL.check(single=True):
-        selection_PL.ask(mode='single')
+        selection_PL.ask(single=True)
 
     if selection_PL.check(single=True):
         n = selection_PL.names[0]
@@ -156,7 +156,7 @@ def fromControlPolygon():
 
 def fromPolyLine():
     if not selection_PL.check(single=True):
-        selection_PL.ask(mode='single')
+        selection_PL.ask(single=True)
 
     if selection_PL.check(single=True):
         n = selection_PL.names[0]

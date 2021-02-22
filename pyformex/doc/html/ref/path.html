@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>37. path — Object oriented filesystem paths. &#8212; pyFormex 2.2 documentation</title>
+    <title>37. path — Object oriented filesystem paths. &#8212; pyFormex 2.3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="process.html" title="36. process — Executing external commands."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -569,7 +569,7 @@ to <code class="docutils literal notranslate"><span class="pre">suffix</span></c
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><em>Path</em> – The absolute filesystem path of the Path. This also works if the
+<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><em>Path</em> – The absolute filesystem path of the Path. This alsorks if the
 Path does not exist. It does not resolve symlinks.</td>
 </tr>
 </tbody>
@@ -583,9 +583,9 @@ Path does not exist. It does not resolve symlinks.</td>
 </div>
 <p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Path</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">absolute</span><span class="p">()</span> <span class="c1"># doctest: +ELLIPSIS</span>
-<span class="go">Path(&#39;.../pyformex&#39;)</span>
+<span class="go">Path(&#39;...&#39;)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">Path</span><span class="p">(</span><span class="s1">&#39;something&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">absolute</span><span class="p">()</span> <span class="c1"># doctest: +ELLIPSIS</span>
-<span class="go">Path(&#39;.../pyformex/something&#39;)</span>
+<span class="go">Path(&#39;.../something&#39;)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1106,7 +1106,7 @@ all files and zero or any subdirectories.</td>
 <span class="go">[Path(&#39;pyformex/path.py&#39;), Path(&#39;pyformex/plugins/partition.py&#39;)]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">Path</span><span class="p">(</span><span class="s1">&#39;**/q*.py&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">()</span>
 <span class="go">[]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">Path</span><span class="p">(</span><span class="s1">&#39;**/q*.py&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="n">recursive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Path</span><span class="p">(</span><span class="s1">&#39;pyformex/*/q*.py&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="n">recursive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="go">[Path(&#39;pyformex/gui/qtutils.py&#39;)]</span>
 </pre></div>
 </div>
@@ -1328,7 +1328,7 @@ expressions. False if no matches.</p>
         <li class="right" >
           <a href="process.html" title="36. process — Executing external commands."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1336,7 +1336,7 @@ expressions. False if no matches.</p>
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 10, 2021.
+      Last updated on Feb 22, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

@@ -1,6 +1,6 @@
 #
 ##
-##  This file is part of pyFormex 2.2  (Wed Feb 10 14:59:35 CET 2021)
+##  This file is part of pyFormex 2.3  (Mon Feb 22 15:38:03 CET 2021)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: http://pyformex.org
@@ -139,7 +139,8 @@ def readOBJ(fn):
     -------
     coords: float array (ncoords, 3)
         The coordinates of all vertices.
-    elems: int array (nelems, nplex)
+    elems: dict
+        int array (nelems, nplex)
         The element connectivity table, of eltype 'tri3' or 'quad4'
 
     Notes
@@ -160,7 +161,7 @@ def readOBJ(fn):
      [ 1.  1.  0.]
      [ 0.  1.  0.]]
     >>> print(elems)
-    [[0 1 2 3]]
+    {4: array([[0, 1, 2, 3]])}
     """
     def vertex_data(s):
         t = s.split('/')
@@ -172,25 +173,35 @@ def readOBJ(fn):
     fn = Path(fn)
     pf.verbose(1, f"Read OBJ file {fn.absolute()}")
     coords = { '':[], 'n':[], 't':[] } # storage for coords + normals + texture
-    elems = [] # storage for polygon data
+    elems = { } # storage for polygon data
     with utils.File(fn, 'r') as fil:
         for line in fil:
             s = line.split()
             if len(s) == 0:
                 continue
             typ, *data = s
-            if typ[0] == 'v':
-                coords[typ[1:2]].append([float(d) for d in data])
+            # We currently skip texture and normals
+            if typ == 'v':
+                coords[''].append([float(d) for d in data])
             elif typ == 'f':
-                elems.append([vertex_data(d) for d in data])
+                data = [vertex_data(d)[0] for d in data]
+                nplex = len(data)
+                if nplex not in elems:
+                    elems[nplex] = []
+                elems[nplex].append(data)
+            # This would be a more general reader
+            # if typ[0] == 'v':
+            #     if typ[1:2] == '':  # We currently skip texture and normals
+            #         coords[typ[1:2]].append([float(d) for d in data])
     try:
         coords = np.array(coords[''], dtype=at.Float)
-        elems = np.array(elems, dtype=at.Int)
+        elems = dict((k, np.array(elems[k], dtype=at.Int) - 1)
+                     for k in elems if len(elems[k]) > 0)
     except:
         raise ValueError("This file is too complex for our current .OBJ reader")
 
-    pf.verbose(2, f"Got {coords.shape[0]} nodes and {elems.shape} elems")
-    return coords, elems[..., 0] - 1
+    pf.verbose(2, f"Got {coords.shape[0]} nodes, {[elems[e].shape for e in elems]} elems")
+    return coords, elems
 
 
 def readGTS(fn):

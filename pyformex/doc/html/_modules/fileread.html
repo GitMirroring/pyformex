@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>fileread &#8212; pyFormex 2.2 documentation</title>
+    <title>fileread &#8212; pyFormex 2.3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,7 +97,7 @@
   <h1>Source code for fileread</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 2.2  (Wed Feb 10 14:59:35 CET 2021)</span>
+<span class="c1">##  This file is part of pyFormex 2.3  (Mon Feb 22 15:38:03 CET 2021)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
@@ -138,7 +138,7 @@
 <span class="kn">from</span> <span class="nn">pyformex.coords</span> <span class="k">import</span> <span class="n">Coords</span>
 <span class="kn">from</span> <span class="nn">pyformex.mesh</span> <span class="k">import</span> <span class="n">Mesh</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;readPGF&#39;</span><span class="p">,</span> <span class="s1">&#39;readOFF&#39;</span><span class="p">,</span> <span class="s1">&#39;readGTS&#39;</span><span class="p">,</span> <span class="s1">&#39;readSTL&#39;</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;readPGF&#39;</span><span class="p">,</span> <span class="s1">&#39;readOFF&#39;</span><span class="p">,</span> <span class="s1">&#39;readOBJ&#39;</span><span class="p">,</span> <span class="s1">&#39;readGTS&#39;</span><span class="p">,</span> <span class="s1">&#39;readSTL&#39;</span><span class="p">]</span>
 
 
 <div class="viewcode-block" id="readPGF"><a class="viewcode-back" href="../ref/fileread.html#fileread.readPGF">[docs]</a><span class="k">def</span> <span class="nf">readPGF</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">count</span><span class="o">=-</span><span class="mi">1</span><span class="p">):</span>
@@ -215,6 +215,90 @@
         <span class="n">elems</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fromfile</span><span class="p">(</span><span class="n">file</span><span class="o">=</span><span class="n">fil</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="mi">4</span> <span class="o">*</span> <span class="n">nelems</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">)</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">verbose</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">f</span><span class="s2">&quot;Got </span><span class="si">{nnodes}</span><span class="s2"> nodes and </span><span class="si">{nelems}</span><span class="s2"> elems&quot;</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">nodes</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)),</span> <span class="n">elems</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">))[:,</span> <span class="mi">1</span><span class="p">:]</span></div>
+
+
+<div class="viewcode-block" id="readOBJ"><a class="viewcode-back" href="../ref/fileread.html#fileread.readOBJ">[docs]</a><span class="k">def</span> <span class="nf">readOBJ</span><span class="p">(</span><span class="n">fn</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Read a mesh from an OBJ file.</span>
+
+<span class="sd">    Reads the mesh data from a wavefront .obj file.</span>
+<span class="sd">    Currently only handles &#39;tri3&#39; or &#39;quad4&#39; mesh data.</span>
+<span class="sd">    It does not handle relative indexing, subobjects, groups, lines,</span>
+<span class="sd">    splines, beziers, materials.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    fn: :term:`path_like`</span>
+<span class="sd">        The name of a file in OBJ format, commonly having a suffix &#39;.obj&#39;.</span>
+<span class="sd">        If the name ends with &#39;.obj.gz&#39; or &#39;.obj.bz2&#39;, the file will</span>
+<span class="sd">        transparently be uncompressed during reading.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    coords: float array (ncoords, 3)</span>
+<span class="sd">        The coordinates of all vertices.</span>
+<span class="sd">    elems: dict</span>
+<span class="sd">        int array (nelems, nplex)</span>
+<span class="sd">        The element connectivity table, of eltype &#39;tri3&#39; or &#39;quad4&#39;</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    Currently, our version only returns the vertex coordinates, and throws</span>
+<span class="sd">    away the normals and texture data.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from .filewrite import writeOBJ</span>
+<span class="sd">    &gt;&gt;&gt; f = Path(&#39;test_filewrite.obj&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; M = Mesh(eltype=&#39;quad4&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; writeOBJ(f, M)</span>
+<span class="sd">    &gt;&gt;&gt; coords, elems = readOBJ(f)</span>
+<span class="sd">    &gt;&gt;&gt; print(coords)</span>
+<span class="sd">    [[ 0.  0.  0.]</span>
+<span class="sd">     [ 1.  0.  0.]</span>
+<span class="sd">     [ 1.  1.  0.]</span>
+<span class="sd">     [ 0.  1.  0.]]</span>
+<span class="sd">    &gt;&gt;&gt; print(elems)</span>
+<span class="sd">    {4: array([[0, 1, 2, 3]])}</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">def</span> <span class="nf">vertex_data</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;/&#39;</span><span class="p">)</span>
+        <span class="n">vid</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="n">tid</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">t</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">else</span> <span class="o">-</span><span class="mi">1</span>
+        <span class="n">nid</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">2</span> <span class="k">else</span> <span class="o">-</span><span class="mi">1</span>
+        <span class="k">return</span> <span class="n">vid</span><span class="p">,</span> <span class="n">tid</span><span class="p">,</span> <span class="n">nid</span>
+
+    <span class="n">fn</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">verbose</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">f</span><span class="s2">&quot;Read OBJ file {fn.absolute()}&quot;</span><span class="p">)</span>
+    <span class="n">coords</span> <span class="o">=</span> <span class="p">{</span> <span class="s1">&#39;&#39;</span><span class="p">:[],</span> <span class="s1">&#39;n&#39;</span><span class="p">:[],</span> <span class="s1">&#39;t&#39;</span><span class="p">:[]</span> <span class="p">}</span> <span class="c1"># storage for coords + normals + texture</span>
+    <span class="n">elems</span> <span class="o">=</span> <span class="p">{</span> <span class="p">}</span> <span class="c1"># storage for polygon data</span>
+    <span class="k">with</span> <span class="n">utils</span><span class="o">.</span><span class="n">File</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fil</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">fil</span><span class="p">:</span>
+            <span class="n">s</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">typ</span><span class="p">,</span> <span class="o">*</span><span class="n">data</span> <span class="o">=</span> <span class="n">s</span>
+            <span class="c1"># We currently skip texture and normals</span>
+            <span class="k">if</span> <span class="n">typ</span> <span class="o">==</span> <span class="s1">&#39;v&#39;</span><span class="p">:</span>
+                <span class="n">coords</span><span class="p">[</span><span class="s1">&#39;&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="nb">float</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">data</span><span class="p">])</span>
+            <span class="k">elif</span> <span class="n">typ</span> <span class="o">==</span> <span class="s1">&#39;f&#39;</span><span class="p">:</span>
+                <span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="n">vertex_data</span><span class="p">(</span><span class="n">d</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">data</span><span class="p">]</span>
+                <span class="n">nplex</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">nplex</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">elems</span><span class="p">:</span>
+                    <span class="n">elems</span><span class="p">[</span><span class="n">nplex</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+                <span class="n">elems</span><span class="p">[</span><span class="n">nplex</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+            <span class="c1"># This would be a more general reader</span>
+            <span class="c1"># if typ[0] == &#39;v&#39;:</span>
+            <span class="c1">#     if typ[1:2] == &#39;&#39;:  # We currently skip texture and normals</span>
+            <span class="c1">#         coords[typ[1:2]].append([float(d) for d in data])</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">coords</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">coords</span><span class="p">[</span><span class="s1">&#39;&#39;</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">at</span><span class="o">.</span><span class="n">Float</span><span class="p">)</span>
+        <span class="n">elems</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">((</span><span class="n">k</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">elems</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">at</span><span class="o">.</span><span class="n">Int</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+                     <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">elems</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">elems</span><span class="p">[</span><span class="n">k</span><span class="p">])</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="k">except</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;This file is too complex for our current .OBJ reader&quot;</span><span class="p">)</span>
+
+    <span class="n">pf</span><span class="o">.</span><span class="n">verbose</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">f</span><span class="s2">&quot;Got </span><span class="si">{coords.shape[0]}</span><span class="s2"> nodes, {[elems[e].shape for e in elems]} elems&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">coords</span><span class="p">,</span> <span class="n">elems</span></div>
 
 
 <div class="viewcode-block" id="readGTS"><a class="viewcode-back" href="../ref/fileread.html#fileread.readGTS">[docs]</a><span class="k">def</span> <span class="nf">readGTS</span><span class="p">(</span><span class="n">fn</span><span class="p">):</span>
@@ -792,7 +876,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -800,7 +884,7 @@
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 10, 2021.
+      Last updated on Feb 22, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

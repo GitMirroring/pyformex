@@ -1,6 +1,6 @@
 #
 ##
-##  This file is part of pyFormex 2.2  (Wed Feb 10 14:59:35 CET 2021)
+##  This file is part of pyFormex 2.3  (Mon Feb 22 15:38:03 CET 2021)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: http://pyformex.org
@@ -181,12 +181,23 @@ class Objects(object):
         return OrderedDict(zip(self.names, self.check(warn=False)))
 
 
-    def ask(self, mode='multi'):
+    def ask(self, single=False):
         """Show the names of known objects and let the user select one or more.
 
-        mode can be set to'single' to select a single item.
-        Return a list with the selected names, possibly empty (if nothing
-        was selected by the user), or None if there is nothing to choose from.
+        Parameters
+        ----------
+        single: bool
+            If True, only one item can be selected.
+
+        Returns
+        -------
+        list | None
+            A list with the selected name(s), possibly empty (if nothing
+            was selected by the user), or None if there is nothing to choose
+            from.
+
+        Notes
+        -----
         This also sets the current selection to the selected names, unless
         the return value is None, in which case the selection remains unchanged.
         """
@@ -197,6 +208,7 @@ class Objects(object):
             caption='Known %sobjects' % self.object_type(),
             choices=self.listAll(),
             default=self.names,
+            single=single,
             sort=True)
         if res is None:
             res = []
@@ -207,9 +219,10 @@ class Objects(object):
     def ask1(self):
         """Select a single object from the list.
 
-        Returns the object, not its name!
+        This is like :func:`ask` with the ``single=True`` parameter,
+        but returns the object instead of its name.
         """
-        if self.ask('single'):
+        if self.ask(single=True):
             return named(self.names[0])
         else:
             return None
@@ -324,9 +337,9 @@ class DrawableObjects(Objects):
         self._actors = []
 
 
-    def ask(self, mode='multi'):
+    def ask(self, single=False):
         """Interactively sets the current selection."""
-        new = Objects.ask(self, mode)
+        new = Objects.ask(self, single=single)
         if new is not None:
             self.draw()
         return new

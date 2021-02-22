@@ -1,6 +1,6 @@
 #
 ##
-##  This file is part of pyFormex 2.2  (Wed Feb 10 14:59:35 CET 2021)
+##  This file is part of pyFormex 2.3  (Mon Feb 22 15:38:03 CET 2021)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: http://pyformex.org
@@ -231,7 +231,7 @@ def fromFormex(suffix=''):
         formex_menu.selection.clear()
     selection.set(surfaces.keys())
 
-
+# TODO: can be removed? since a TriSurface is a Mesh
 def toMesh(suffix=''):
     """Transform the selection to Meshes.
 
@@ -1450,12 +1450,137 @@ def intersection():
         draw(SC, color=red, linewidth=3)
 
 
-################## misc functions ##################
-
 def voxelize():
     """Voxelize"""
     pass
 
+
+###################  Operations using instant-meshes  ########################
+
+
+def tri2quad():
+    """Convert a TriSurface to a quad4 Mesh.
+
+    Shows a Dialog to set the parameters for conversion to a quad4 mesh.
+    Then converts with the entered parameters.
+    """
+    if not selection.check(single=True):
+        selection.ask(single=True)
+
+    if not selection.names:
+        return
+
+    name = selection.names[0]
+    S = named(name)
+
+    # ask parameters
+    name = name + '_quad'
+    vertices = S.ncoords()
+    faces = S.nelems()
+    edglen = S.edgeLengths()
+    scale = 0.5*(edglen.min()+edglen.max())
+    smooth = 2
+    boundaries = not S.isClosedManifold()
+    crease = 90
+    intrinsic = False
+    res = askItems([
+        _I('name', name),
+        _I('resolution', choices=['vertices', 'faces', 'scale'],
+           itemtype='combo', value='vertices'),
+        _I('vertices', vertices),
+        _I('faces', faces),
+        _I('scale', scale),
+        _I('smooth', 2),
+        _I('boundaries', boundaries),
+        _I('intrinsic', intrinsic),
+        _I('crease', crease),
+    ], enablers=[
+        ('resolution', 'vertices', 'vertices'),
+        ('resolution', 'faces', 'faces'),
+        ('resolution', 'scale', 'scale'),
+        ]
+    )
+
+    # infile: :term:`path_like`
+    #     An .obj file containing a pure tri3 mesh.
+    # outfile: :term:`path_like`
+    #     The output file with the quad (or quad dominated) Mesh.
+    #     It can be a .obj or .ply file. If not provided, it is generated
+    #     from the input file with the '.obj' suffix replaced 'with _quad.obj'.
+    # threads: int
+    #     Number of threads to use in parallel computations.
+    # deterministic: bool
+    #     If True, prefer (slower) deterministic algorithms.
+    # crease: float
+    #     Dihedral angle threshold for creases.
+    # smooth: int
+    #     Number of smoothing & ray tracing reprojection steps (default: 2).
+    # dominant: bool
+    #     If True, generate a quad dominant mesh instead of a pure quad mesh.
+    #     The output may contain some triangles and pentagones as well.
+    # intrinsic: bool
+    #     If True, use intrinsic mode (extrinsic is the default).
+    # boundaries: bool
+    #     If True, align the result on the boundaries.
+    #     Only applies when the surface is not closed.
+    # rosy: 2 | 4 | 6
+    #     Specifies the orientation symmetry type.
+    # posy: 4 | 6
+    #     Specifies the position symmetry type.
+    if res:
+        pf.verbose(2, f"Converting {name} to quad4")
+        qname = res['name']
+        res.pop('name', None)
+        for k in ['scale', 'faces', 'vertices']:
+            if k != res['resolution']:
+                res.pop(k, None)
+        res.pop('resolution', None)
+        mesh = S.toQuad(**res)
+        if mesh:
+            pf.verbose(2, f"Converted {name} to quad4 named {qname}")
+            export({qname:mesh})
+            pf.GUI.selection['geometry'].set([qname])
+            pf.GUI.selection['geometry'].draw()
+        else:
+            pf.verbose(2, "Conversion failed")
+
+
+def tri2quad_auto(suffix='_quad4'):
+    """Autoconvert a set of TriSurfaces to quad4 Meshes
+
+    The outputs are stored with names equal to the input names plus the suffix.
+    If a suffix '' is given, the input names are used and the input objects
+    will be cleared from memory.
+    """
+    if not selection.check():
+        selection.ask()
+
+    if not selection.names:
+        return
+
+    names = selection.names
+    objects = [named(n) for n in names]
+    if suffix:
+        names = [n + suffix for n in names]
+
+    print(f"Converting {names} to quad4")
+    meshes = [o.toQuad() for o in objects]
+    meshes = dict([(n, o) for n, o in zip(names, meshes) if o is not None])
+    names = list(meshes.keys())
+    print(f"Converted {names} to quad4")
+    export(meshes)
+
+    pf.GUI.selection['geometry'].set(names)
+    pf.GUI.selection['geometry'].draw()
+
+
+##################  Operations using vmtk  ##################
+
+#
+# TODO This should be moved to vmtk_itf module,
+# a function writing a message could be kept here
+# OR, test whether we have vmtk, and act accordingly
+#
 
 def remesh():
     # USES VMTK: NEEDS TO IMPORT!
@@ -1467,11 +1592,6 @@ def remesh():
         selection.changeValues([S])
         selection.drawChanges()
 
-#
-# TODO This should be moved to vmtk_itf module,
-# a function writing a message could be kept here
-# OR, test whether we have vmtk, and act accordingly
-#
 def centerline():
     # USES VMTK: NEEDS TO IMPORT!
     from pyformex.plugins import vmtk_itf
@@ -1505,9 +1625,12 @@ def create_menu():
         ("&Select Surface(s)", selection.ask),
         ("&Draw Selection", selection.draw),
         ("&Forget Selection", selection.forget),
-        ("&Convert to Formex", toFormex),
-        ("&Convert from Formex", fromFormex),
-        ("&Convert from Mesh", fromMesh),
+        ("&Convert", [
+            ("&TriSurface to Formex", toFormex),
+            ("&TriSurface to Mesh", toMesh),
+            ("&Formex to TriSurface", fromFormex),
+            ("&Mesh to TriSurface", fromMesh),
+        ]),
         ("&Export", [
             ("&Export Surface Model", export_surface),
             ("&Export as STL", export_stl),
@@ -1595,6 +1718,10 @@ def create_menu():
             ("&Intersection curve of two surfaces", intersection),
             #          ("&Voxelize the volume inside a surface", voxelize),
         ]),
+        ('&Instant Meshes', [
+            ('&Convert surface to quality quad4 mesh', tri2quad),
+            ('&Auto-convert multiple surfaces to quad4', tri2quad_auto),
+        ]),
         ('&VMTK functions', [
             ('&Quality remesh surface', remesh),
             ("&Compute centerline", centerline),
@@ -1612,7 +1739,12 @@ def create_menu():
         ("&Reload Menu", reload_menu),
         ("&Close Menu", close_menu),
     ]
-    return menu.Menu(_menu, items=MenuData, parent=pf.GUI.menu, before='Help')
+    m = menu.Menu(_menu, items=MenuData, parent=pf.GUI.menu, before='Help')
+    # Enable menus needing optional external software
+    m['&GTS functions'].setEnabled(utils.External.has('gts-extra') != '')
+    #m['&Instant Meshes'].setEnabled(utils.External.has('instant-meshes') != '')
+    m['&VMTK functions'].setEnabled(utils.External.has('vmtk') != '')
+    return m
 
 
 def show_menu():
