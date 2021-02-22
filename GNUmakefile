@@ -281,6 +281,9 @@ ci_install: ${PKGDIR}/${PKG}
 	make build ;\
 	${SUDO} make install
 	cd
+	mkdir test
+	cd test
+	pwd
 	which pyformex
 	pyformex --version
 	pyformex --whereami
