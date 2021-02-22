@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>27. trisurface — Operations on triangulated surfaces. &#8212; pyFormex 2.2 documentation</title>
+    <title>27. trisurface — Operations on triangulated surfaces. &#8212; pyFormex 2.3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="software.html" title="26. software — Detecting and checking installed software"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -228,13 +228,32 @@ where the extension does not directly specify the file type.</p>
 
 <dl class="method">
 <dt id="trisurface.TriSurface.write">
-<code class="descname">write</code><span class="sig-paren">(</span><em>fname</em>, <em>ftype=None</em>, <em>color=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.write"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.write" title="Permalink to this definition">¶</a></dt>
+<code class="descname">write</code><span class="sig-paren">(</span><em>fn</em>, <em>*</em>, <em>ftype=None</em>, <em>color=None</em>, <em>name=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.write"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.write" title="Permalink to this definition">¶</a></dt>
 <dd><p>Write the surface to file.</p>
-<p>If no filetype is given, it is deduced from the filename extension.
-If the filename has no extension, the ‘off’ file type is used.
-For a file with extension ‘stl’, the ftype may be ‘stla’ or ‘stlb’
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>fn</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – The output file name.</li>
+<li><strong>ftype</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – The output file format.
+If not provided, it is determined from the suffix of the output
+file name. If <code class="docutils literal notranslate"><span class="pre">fn</span></code> does not have a suffix, ‘off’ format is used.
+Available formats are: ‘pgf’, ‘gts’, ‘off’,
+‘stl’, ‘stla’, ‘stlb’, ‘obj’, ‘smesh’, ‘vtp’, ‘vtk’.
+For a ‘stl’ types, the ftype may be set to ‘stla’ or ‘stlb’
 to force ascii or binary STL format.
-The color is only useful for ‘stlb’ format.</p>
+Most formats accept transparent compression if a filename ending
+in ‘gz’ or ‘bz2’ is specified.</li>
+<li><strong>color</strong> – The color to be written in the output file (only used with
+‘stlb’ format).</li>
+<li><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – A name for the model to be written into the output file
+(currently only used with ‘obj’ format).</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="method">
@@ -1246,6 +1265,47 @@ of binary images.</p>
 </dd></dl>
 
 <dl class="method">
+<dt id="trisurface.TriSurface.toQuad">
+<code class="descname">toQuad</code><span class="sig-paren">(</span><em>*</em>, <em>infile=None</em>, <em>outfile=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.toQuad"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.toQuad" title="Permalink to this definition">¶</a></dt>
+<dd><p>Convert a TriSurface to a quad4 Mesh.</p>
+<p>Uses <a class="reference internal" href="#trisurface.instant_meshes" title="trisurface.instant_meshes"><code class="xref py py-func docutils literal notranslate"><span class="pre">instant_meshes()</span></code></a> to convert a TriSurface to a quad4 Mesh.
+All the keyword parameters accepted by that function can be
+specified, except for ‘dominant’.
+See there for explanation.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>infile</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – The name of an .obj file where the TriSurface will be stored for
+processing. If not provided, a temporary file is used.</li>
+<li><strong>outfile</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – The name of an .obj file for storing the quad4 Mesh.
+If not provided, it is generated from the infile
+with the ‘.obj’ suffix replaced ‘with _quad.obj’.
+output: <a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>
+The output file with the quad (or quad dominated) Mesh.</li>
+<li><strong>kargs</strong> – Other keyword arguments passed to <a class="reference internal" href="#trisurface.instant_meshes" title="trisurface.instant_meshes"><code class="xref py py-func docutils literal notranslate"><span class="pre">instant_meshes()</span></code></a>.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>Mesh | None</em> – A Mesh of eltype ‘quad4’ if the conversion was successful,
+or else None.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Notes</p>
+<p>If neither of scale, faces or vertices is provided, vertices
+will be set equal to the number of vertices in the TriSurface.
+This is because the default of <a class="reference internal" href="#trisurface.instant_meshes" title="trisurface.instant_meshes"><code class="xref py py-func docutils literal notranslate"><span class="pre">instant_meshes()</span></code></a> results in a
+much too coarse Mesh.</p>
+<p>If the boundaries parameter is not provided, it is set True
+if the TriSurface is not a closed manifold.</p>
+<p>As a side effect, the .obj files with the TriSurface and quad4
+Mesh will become available if file names were specified.</p>
+</dd></dl>
+
+<dl class="method">
 <dt id="trisurface.TriSurface.tetgen">
 <code class="descname">tetgen</code><span class="sig-paren">(</span><em>quality=2.0</em>, <em>volume=None</em>, <em>filename=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#TriSurface.tetgen"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.TriSurface.tetgen" title="Permalink to this definition">¶</a></dt>
 <dd><p>Create a tetrahedral mesh inside the surface.</p>
@@ -1365,6 +1425,68 @@ on irregular 3D borders.</p>
 can use the same point coordinate array as the input object.</p>
 </dd></dl>
 
+<dl class="function">
+<dt id="trisurface.instant_meshes">
+<code class="descclassname">trisurface.</code><code class="descname">instant_meshes</code><span class="sig-paren">(</span><em>infile</em>, <em>outfile=None</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/trisurface.html#instant_meshes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#trisurface.instant_meshes" title="Permalink to this definition">¶</a></dt>
+<dd><p>Convert a tri3 surface to a quad4 surface.</p>
+<p>Uses the external ‘Instant Meshes’ program to convert a tri3 surface
+to a quad4 (or quad4 dominated) mesh of the desired quality.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>infile</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – An .obj file containing a pure tri3 mesh.</li>
+<li><strong>outfile</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – The output file with the quad (or quad dominated) Mesh.
+It can be a .obj or .ply file. If not provided, it is generated
+from the input file with the ‘.obj’ suffix replaced ‘with _quad.obj’.</li>
+<li><strong>threads</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Number of threads to use in parallel computations.</li>
+<li><strong>deterministic</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True, prefer (slower) deterministic algorithms. Default False.</li>
+<li><strong>crease</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a>) – Dihedral angle threshold for creases.</li>
+<li><strong>smooth</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Number of smoothing &amp; ray tracing reprojection steps (default: 2).
+Setting this to 0 may result in degenerate quads (with two adjacent
+edges along the same line).</li>
+<li><strong>dominant</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True, generate a quad dominant mesh instead of a pure quad mesh.
+The output may contain some triangles and pentagones as well.
+Default False.</li>
+<li><strong>intrinsic</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True, use intrinsic mode (extrinsic is the default).</li>
+<li><strong>boundaries</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True, align the result on the boundaries. Default False.
+Only applies when the surface is not closed.</li>
+<li><strong>rosy</strong> (<em>2 | 4 | 6</em>) – Specifies the orientation symmetry type. Default 4.</li>
+<li><strong>posy</strong> (<em>3 | 4</em>) – Specifies the position symmetry type. Default 4.</li>
+<li><strong>scale</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a>) – The intended edge length of the quad elements. Ignored if either
+faces or vertices is provided. See notes.</li>
+<li><strong>faces</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – The intended number of quads in the output mesh. Ignored if
+vertices is provided. See notes.</li>
+<li><strong>vertices</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – The intended number of vertices in the output mesh. See notes.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>Path | None</em> – The path of the output file if the conversion was successful, else None.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Notes</p>
+<p>The ‘Instant Meshes’ executable should be installed as ‘instant-meshes’.</p>
+<p>To control the output resolution, one should specify exactly one of
+scale, faces or vertices. These are mutually exclusive.</p>
+<p>If a pure quad mesh is requested (the default),
+the number of faces/vertices may end up to be around 4 times larger and
+edges two times shorter than requested.
+This is because the initial remeshing may end up with some
+triangles and/or pentagones, which then require a subdivision of all faces
+into smaller quads. This late subdivision is not done if <code class="docutils literal notranslate"><span class="pre">dominant=True</span></code>
+is specified, or if there are no triangles or pentagones with the default.</p>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><a class="reference internal" href="#trisurface.TriSurface.toQuad" title="trisurface.TriSurface.toQuad"><code class="xref py py-meth docutils literal notranslate"><span class="pre">TriSurface.toQuad()</span></code></a></dt>
+<dd>convert a TriSurface to a quad Mesh</dd>
+</dl>
+</div>
+</dd></dl>
+
 </div>
 </div>
 
@@ -1390,7 +1512,7 @@ can use the same point coordinate array as the input object.</p>
         <li class="right" >
           <a href="software.html" title="26. software — Detecting and checking installed software"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1398,7 +1520,7 @@ can use the same point coordinate array as the input object.</p>
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 10, 2021.
+      Last updated on Feb 22, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

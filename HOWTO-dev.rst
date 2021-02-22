@@ -81,7 +81,7 @@ We now have the following branches:
   This branch is protected and can only be changed by members with maintainer
   permissions.
 - 'R-x.y(.z): these are branches from previous releases, which are used
-  to create bug fixes on these releases. These brancehes are protected as well.
+  to create bug fixes on these releases. These branches are protected as well.
 - Other branches can be created by developers at will and are open to all
   developers. Always use lower case only names.
 
@@ -153,7 +153,104 @@ a non-numeric tail, but such version numbers will not be created anymore.
 
 
 
-.. note: The remainder of this document is old and subject to changes.
+Release a distribution to the general public
+--------------------------------------------
+This can only be done by a release manager. It still has to be done manually.
+Most of this will be entered into the ci/cd pipeline later.
+
+The release is prepared in a private branch and only afterwards merged into
+the master. The starting point is a branch that has been through all tests
+on at least latest stable Debian and Ubuntu LTS.
+Of course the default pipeline should be passed.
+
+We suppose that the version number in the RELEASE file is still the previous
+released version and the RELEASE variable has a tail. Start by making an
+official relererase number::
+
+   make bumpversion  # Creates new number and removes the tail
+   make version
+
+- Stamp the files with the version ::
+
+   make stampall
+
+- This step can be skipped: Run the following examples with the
+  'pyformex/data' as current workdir
+  (you can set it in the GUI Cwd widget). This is needed to update some
+  files:
+
+  - FePlast (save as feplast1.inp
+  - SpaceTrussRoof_abq
+  - WebGL
+
+- Create updated documentation, in sphinx ::
+
+   make lib       # avoids a library build in the following
+   make html
+   make latexpdf  # takes a lot of time: may be omitted if not much has changed
+   make incdoc
+
+- At this point you may try to rebuild the package, install it and checking
+  everything before proceeding to the changes that can not be undone. ::
+    make dist
+    # then install and test
+
+- Check in (creating the dist may modify some files) ::
+
+    git commit -a -m "Preparing release ..."
+
+- Create a Tag::
+
+    make tag      # requires signing!! and record the created RELEASETAG
+
+- Create the final distribution ::
+
+    make dist
+    make signdist
+    make latest
+
+- Push the last commit and the new tag::
+
+    git push
+    make pushtag
+
+- Push source to Savannah::
+
+   git push public master
+   git push public RELEASETAG   # replace RELEASETAG with the one created
+
+- Put the release files on Savannah::
+
+   make pubpdf
+   make pubn
+   make pub
+
+- Announce the release on the pyFormex news (Savannah)
+
+  * news
+  * submit
+
+    text: pyFormex Version released....
+
+- Put the files on our local FTP server ::
+
+   make publocal
+
+- Put the HTML documentation on the web site ::
+
+   make pubdoc
+   ./publish
+   make commit
+
+- Bump the RELEASE and VERSION variables in the file RELEASE, then ::
+
+   make bumprelease    # adds a new tail to the RELEASE
+   make lib
+   git commit -a -m 'Bump release after making official release'
+   git push
+
+
+.. warning: The remainder of this document is old and subject to changes.
 
 
 The old developer doc
@@ -1073,110 +1170,6 @@ Publish the documentation
 - Publish a PDF manual ::
 
    make pubpdf
-
-
-Release a distribution to the general public
---------------------------------------------
-
-First, create the distribution and test it out locally: both the installation
-procedure and the operation of the installed program. A working development
-version is not enough. Proceed only when everything works fine.
-
-- Set the final version in RELEASE (RELEASE==VERSION = new number) ::
-
-   make bumpversion  # Create new number and then remove the tail
-   make version
-
-- Stamp the files with the version ::
-
-   make stampall
-
-- Run the following examples with the 'pyformex/data' as current workdir
-  (you can set it in the GUI Cwd widget). This is needed to update some
-  files:
-
-  - FePlast (save as feplast1.inp
-  - SpaceTrussRoof_abq
-  - WebGL
-
-- Create updated documentation, in sphinx ::
-
-   make html
-   make latexpdf
-   make incdoc
-
-- At this point you may try to rebuild the package, install it and checking
-  everything before proceeding to the changes that can not be undone. ::
-    make dist
-    # then install and test
-
-- Check in (creating the dist may modify some files) ::
-
-    git commit -a -m "Preparing release ..."
-
-- Create a Tag::
-
-    make tag      # requires signing!! and record the created RELEASETAG
-
-- Create the final distribution ::
-
-    make dist
-    make signdist
-    make latest
-
-- Push the last commit and the new tag::
-
-    git push
-    make pushtag
-
-- Push source to Savannah::
-
-   git push public master
-   git push public RELEASETAG   # replace RELEASETAG with the one created
-
-- Put the release files on Savannah::
-
-   make pubpdf
-   make pubn
-   make pub
-
-- Announce the release on the pyFormex news (Savannah)
-
-  * news
-  * submit
-
-    text: pyFormex Version released....
-
-- Put the files on our local FTP server ::
-
-   make publocal
-
-- Put the HTML documentation on the web site ::
-
-   make pubdoc
-   ./publish
-   make commit
-
-- Upload to the python package index ::
-
-   (OBSOLETE) make upload  # should replace make sdist above
-
-- Add the release data to the database ::
-
-   (OBSOLETE)   edt stats/pyformex-releases.fdb
-
-- Create statistics ::
-
-   (OBSOLETE)    make stats   # needs more work to get git commit count
-
-- Bump the RELEASE and VERSION variables in the file RELEASE, then ::
-
-   make bumprelease    # adds a new tail to the RELEASE
-   make lib
-   git commit -a -m 'Bump release after making official release'
-   git push
-
-Well, that was easy, uh? ~)
 
 
 Change the pyFormex website

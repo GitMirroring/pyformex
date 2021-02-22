@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>software &#8212; pyFormex 2.2 documentation</title>
+    <title>software &#8212; pyFormex 2.3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,7 +97,7 @@
   <h1>Source code for software</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 2.2  (Wed Feb 10 14:59:35 CET 2021)</span>
+<span class="c1">##  This file is part of pyFormex 2.3  (Mon Feb 22 15:38:03 CET 2021)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
@@ -635,14 +635,15 @@
 <span class="n">External</span><span class="p">(</span><span class="s1">&#39;dxfparser&#39;</span><span class="p">,</span> <span class="s1">&#39;pyformex-dxfparser --version&#39;</span><span class="p">,</span> <span class="sa">r</span><span class="s1">&#39;dxfparser (\S+)&#39;</span><span class="p">)</span>
 <span class="n">External</span><span class="p">(</span><span class="s1">&#39;ffmpeg&#39;</span><span class="p">,</span> <span class="s1">&#39;ffmpeg -version&#39;</span><span class="p">,</span> <span class="sa">r</span><span class="s1">&#39;[fF][fF]mpeg version (\S+)&#39;</span><span class="p">)</span>
 <span class="n">External</span><span class="p">(</span><span class="s1">&#39;freetype&#39;</span><span class="p">,</span> <span class="s1">&#39;freetype-config --ftversion&#39;</span><span class="p">,</span> <span class="sa">r</span><span class="s1">&#39;(\S+)&#39;</span><span class="p">)</span>
-<span class="n">External</span><span class="p">(</span><span class="s1">&#39;gts&#39;</span><span class="p">,</span> <span class="s1">&#39;gtsset -h&#39;</span><span class="p">,</span> <span class="sa">r</span><span class="s1">&#39;Usage(:) &#39;</span><span class="p">)</span>
-<span class="n">External</span><span class="p">(</span><span class="s1">&#39;gts-bin&#39;</span><span class="p">,</span> <span class="s1">&#39;gts2stl -h&#39;</span><span class="p">,</span> <span class="sa">r</span><span class="s1">&#39;Usage(:) &#39;</span><span class="p">)</span>
-<span class="n">External</span><span class="p">(</span><span class="s1">&#39;gts-extra&#39;</span><span class="p">,</span> <span class="s1">&#39;gtsinside -h&#39;</span><span class="p">,</span> <span class="sa">r</span><span class="s1">&#39;Usage(:) &#39;</span><span class="p">)</span>
+<span class="n">External</span><span class="p">(</span><span class="s1">&#39;gts&#39;</span><span class="p">,</span> <span class="s1">&#39;gtsset -h&#39;</span><span class="p">,</span> <span class="sa">r</span><span class="s1">&#39;Usage: (gts)&#39;</span><span class="p">)</span>
+<span class="n">External</span><span class="p">(</span><span class="s1">&#39;gts-bin&#39;</span><span class="p">,</span> <span class="s1">&#39;gts2stl -h&#39;</span><span class="p">,</span> <span class="sa">r</span><span class="s1">&#39;Usage: (gts)&#39;</span><span class="p">)</span>
+<span class="n">External</span><span class="p">(</span><span class="s1">&#39;gts-extra&#39;</span><span class="p">,</span> <span class="s1">&#39;gtsinside -h&#39;</span><span class="p">,</span> <span class="sa">r</span><span class="s1">&#39;Usage: (gts)&#39;</span><span class="p">)</span>
 <span class="n">External</span><span class="p">(</span><span class="s1">&#39;imagemagick&#39;</span><span class="p">,</span> <span class="s1">&#39;import -version&#39;</span><span class="p">,</span> <span class="sa">r</span><span class="s1">&#39;Version: ImageMagick (\S+)&#39;</span><span class="p">)</span>
+<span class="n">External</span><span class="p">(</span><span class="s1">&#39;instant-meshes&#39;</span><span class="p">,</span> <span class="s1">&#39;instant-meshes -h&#39;</span><span class="p">,</span> <span class="sa">r</span><span class="s1">&#39;Syntax: (instant-meshes)&#39;</span><span class="p">)</span>
 <span class="n">External</span><span class="p">(</span><span class="s1">&#39;postabq&#39;</span><span class="p">,</span> <span class="s1">&#39;pyformex-postabq -V&#39;</span><span class="p">,</span> <span class="sa">r</span><span class="s1">&#39;postabq (\S+).*&#39;</span><span class="p">)</span>
 <span class="n">External</span><span class="p">(</span><span class="s1">&#39;python&#39;</span><span class="p">,</span> <span class="s1">&#39;python3 --version&#39;</span><span class="p">,</span> <span class="sa">r</span><span class="s1">&#39;Python (\S+)&#39;</span><span class="p">)</span>
 <span class="n">External</span><span class="p">(</span><span class="s1">&#39;recordmydesktop&#39;</span><span class="p">,</span> <span class="s1">&#39;recordmydesktop --version&#39;</span><span class="p">,</span> <span class="sa">r</span><span class="s1">&#39;recordMyDesktop v(\S+)&#39;</span><span class="p">)</span>
-<span class="n">External</span><span class="p">(</span><span class="s1">&#39;tetgen&#39;</span><span class="p">,</span> <span class="s2">&quot;bash -c &#39;type -p tetgen&#39;&quot;</span><span class="p">,</span> <span class="sa">r</span><span class="s1">&#39;(\S+)&#39;</span><span class="p">)</span>
+<span class="n">External</span><span class="p">(</span><span class="s1">&#39;tetgen&#39;</span><span class="p">,</span> <span class="s2">&quot;bash -c &#39;type -p tetgen&#39;&quot;</span><span class="p">,</span> <span class="sa">r</span><span class="s1">&#39;\S+(tetgen)&#39;</span><span class="p">)</span>
 <span class="n">External</span><span class="p">(</span><span class="s1">&#39;units&#39;</span><span class="p">,</span> <span class="s1">&#39;units --version&#39;</span><span class="p">,</span> <span class="sa">r</span><span class="s1">&#39;GNU Units version (\S+)&#39;</span><span class="p">)</span>
 <span class="n">External</span><span class="p">(</span><span class="s1">&#39;vmtk&#39;</span><span class="p">,</span> <span class="s2">&quot;bash -c &#39;type -p vmtk&#39;&quot;</span><span class="p">,</span> <span class="sa">r</span><span class="s1">&#39;(\S+)&#39;</span><span class="p">)</span>
 
@@ -973,7 +974,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -981,7 +982,7 @@
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 10, 2021.
+      Last updated on Feb 22, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
