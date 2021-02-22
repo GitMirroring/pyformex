@@ -231,7 +231,7 @@ def fromFormex(suffix=''):
         formex_menu.selection.clear()
     selection.set(surfaces.keys())
 
-
+# TODO: can be removed? since a TriSurface is a Mesh
 def toMesh(suffix=''):
     """Transform the selection to Meshes.
 
@@ -1459,39 +1459,119 @@ def voxelize():
 
 
 def tri2quad():
-    """Convert a TriSurface to a quad4 Mesh"""
+    """Convert a TriSurface to a quad4 Mesh.
+
+    Shows a Dialog to set the parameters for conversion to a quad4 mesh.
+    Then converts with the entered parameters.
+    """
+    if not selection.check(single=True):
+        selection.ask(single=True)
+
+    if not selection.names:
+        return
+
+    name = selection.names[0]
+    S = named(name)
+
+    # ask parameters
+    name = name + '_quad'
+    vertices = S.ncoords()
+    faces = S.nelems()
+    edglen = S.edgeLengths()
+    scale = 0.5*(edglen.min()+edglen.max())
+    smooth = 2
+    boundaries = not S.isClosedManifold()
+    crease = 90
+    intrinsic = False
+    res = askItems([
+        _I('name', name),
+        _I('resolution', choices=['vertices', 'faces', 'scale'],
+           itemtype='combo', value='vertices'),
+        _I('vertices', vertices),
+        _I('faces', faces),
+        _I('scale', scale),
+        _I('smooth', 2),
+        _I('boundaries', boundaries),
+        _I('intrinsic', intrinsic),
+        _I('crease', crease),
+    ], enablers=[
+        ('resolution', 'vertices', 'vertices'),
+        ('resolution', 'faces', 'faces'),
+        ('resolution', 'scale', 'scale'),
+        ]
+    )
+
+    # infile: :term:`path_like`
+    #     An .obj file containing a pure tri3 mesh.
+    # outfile: :term:`path_like`
+    #     The output file with the quad (or quad dominated) Mesh.
+    #     It can be a .obj or .ply file. If not provided, it is generated
+    #     from the input file with the '.obj' suffix replaced 'with _quad.obj'.
+    # threads: int
+    #     Number of threads to use in parallel computations.
+    # deterministic: bool
+    #     If True, prefer (slower) deterministic algorithms.
+    # crease: float
+    #     Dihedral angle threshold for creases.
+    # smooth: int
+    #     Number of smoothing & ray tracing reprojection steps (default: 2).
+    # dominant: bool
+    #     If True, generate a quad dominant mesh instead of a pure quad mesh.
+    #     The output may contain some triangles and pentagones as well.
+    # intrinsic: bool
+    #     If True, use intrinsic mode (extrinsic is the default).
+    # boundaries: bool
+    #     If True, align the result on the boundaries.
+    #     Only applies when the surface is not closed.
+    # rosy: 2 | 4 | 6
+    #     Specifies the orientation symmetry type.
+    # posy: 4 | 6
+    #     Specifies the position symmetry type.
+    if res:
+        pf.verbose(2, f"Converting {name} to quad4")
+        qname = res['name']
+        res.pop('name', None)
+        for k in ['scale', 'faces', 'vertices']:
+            if k != res['resolution']:
+                res.pop(k, None)
+        res.pop('resolution', None)
+        mesh = S.toQuad(**res)
+        if mesh:
+            pf.verbose(2, f"Converted {name} to quad4 named {qname}")
+            export({qname:mesh})
+            pf.GUI.selection['geometry'].set([qname])
+            pf.GUI.selection['geometry'].draw()
+        else:
+            pf.verbose(2, "Conversion failed")
+
+
+def tri2quad_auto(suffix='_quad4'):
+    """Autoconvert a set of TriSurfaces to quad4 Meshes
+
+    The outputs are stored with names equal to the input names plus the suffix.
+    If a suffix '' is given, the input names are used and the input objects
+    will be cleared from memory.
+    """
     if not selection.check():
         selection.ask()
 
     if not selection.names:
         return
 
+    names = selection.names
+    objects = [named(n) for n in names]
+    if suffix:
+        names = [n + suffix for n in names]
 
-def install_instant_meshes():
-    """Install the Instant Meshes helper program"""
-    pf.showText("""..
+    print(f"Converting {names} to quad4")
+    meshes = [o.toQuad() for o in objects]
+    meshes = dict([(n, o) for n, o in zip(names, meshes) if o is not None])
+    names = list(meshes.keys())
+    print(f"Converted {names} to quad4")
+    export(meshes)
 
-Instant Meshes is a program that can create quality quad surfaces
-from a TriSurface.
-
-The automatic installation of Instant is not ready yet. You can
-however install it yourself by doing the following:
-
-- download the program from https://github.com/wjakob/instant-meshes.
-  (comes as a zipped ready to run binary)
-- unzip the downloaded file somewhere in an executable path, e.g.
-  your ~/bin, if that is in your PATH environment
-- rename or symlink the 'Instant Meshes' binary to 'instant-meshes'
-
-In commands:
-
-  $ wget https://instant-meshes.s3.eu-central-1.amazonaws.com/instant-meshes-linux.zip
-  $ unzip instant-meshes-linux.zip
-  $ mv 'Instant Meshes' ~/bin
-  $ ln -s 'Instant Meshes' ~/bin/instant-meshes
-
-Then run ``pyFormex --detect`` to see if pyFormex can find it.
-""")
+    pf.GUI.selection['geometry'].set(names)
+    pf.GUI.selection['geometry'].draw()
 
 
 ##################  Operations using vmtk  ##################
@@ -1545,9 +1625,12 @@ def create_menu():
         ("&Select Surface(s)", selection.ask),
         ("&Draw Selection", selection.draw),
         ("&Forget Selection", selection.forget),
-        ("&Convert to Formex", toFormex),
-        ("&Convert from Formex", fromFormex),
-        ("&Convert from Mesh", fromMesh),
+        ("&Convert", [
+            ("&TriSurface to Formex", toFormex),
+            ("&TriSurface to Mesh", toMesh),
+            ("&Formex to TriSurface", fromFormex),
+            ("&Mesh to TriSurface", fromMesh),
+        ]),
         ("&Export", [
             ("&Export Surface Model", export_surface),
             ("&Export as STL", export_stl),
@@ -1636,8 +1719,8 @@ def create_menu():
             #          ("&Voxelize the volume inside a surface", voxelize),
         ]),
         ('&Instant Meshes', [
-            ('&Convert to quad4 mesh', tri2quad),
-            ("&Install Instant Meshes", install_instant_meshes),
+            ('&Convert surface to quality quad4 mesh', tri2quad),
+            ('&Auto-convert multiple surfaces to quad4', tri2quad_auto),
         ]),
         ('&VMTK functions', [
             ('&Quality remesh surface', remesh),
@@ -1657,8 +1740,10 @@ def create_menu():
         ("&Close Menu", close_menu),
     ]
     m = menu.Menu(_menu, items=MenuData, parent=pf.GUI.menu, before='Help')
-    o = m['&VMTK functions']
-    o.setEnabled(utils.External.has('vmtk') != '')
+    # Enable menus needing optional external software
+    m['&GTS functions'].setEnabled(utils.External.has('gts-extra') != '')
+    #m['&Instant Meshes'].setEnabled(utils.External.has('instant-meshes') != '')
+    m['&VMTK functions'].setEnabled(utils.External.has('vmtk') != '')
     return m
 
 

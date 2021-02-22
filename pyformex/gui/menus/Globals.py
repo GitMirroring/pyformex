@@ -129,7 +129,7 @@ def create():
 
 def edit():
     """Edit a global variable."""
-    database.ask(mode='single')
+    database.ask(single=True)
     F = database.check(single=True)
     if F is not None:
         name = database.names[0]
@@ -146,7 +146,7 @@ def edit():
 
 def rename_():
     """Rename a global variable."""
-    database.ask(mode='single')
+    database.ask(single=True)
     F = database.check(single=True)
     if F is not None:
         oldname = database.names[0]
