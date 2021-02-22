@@ -1,6 +1,6 @@
 #
 ##
-##  This file is part of pyFormex 2.2  (Wed Feb 10 14:59:35 CET 2021)
+##  This file is part of pyFormex 2.3  (Mon Feb 22 15:38:03 CET 2021)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: http://pyformex.org
@@ -30,6 +30,7 @@ a triangulated surface.
 
 import numpy as np
 
+import pyformex as pf
 from pyformex import Path
 from pyformex import arraytools as at
 from pyformex import fileread
@@ -362,7 +363,15 @@ class TriSurface(Mesh):
             if color:
                 S.attrib(color=color)
             return S
-        # The remainder should probably disappear
+        elif ftype == 'obj':
+            coords, elems = fileread.readOBJ(fn)
+            if not 3 in elems:
+                raise ValueError(f"The .obj does not contain a TriSurface")
+            for nplex in elems:
+                if nplex != 3:
+                    pf.verbose(1, f"Skipping {elems[nplex].shape[0]}"
+                               f" elements of plexitude {nplex}")
+            data = coords, elems[3]
         # The following do not support compression yet
         elif ftype == 'smesh' and not compr:
             from pyformex.plugins import tetgen
@@ -372,51 +381,69 @@ class TriSurface(Mesh):
         elif ftype in ['vtp', 'vtk'] and not compr:
             return read_vtk_surface(fn)
         else:
-            raise f"Unknown TriSurface type, cannot read file {fn}"
+            raise ValueError(f"Unknown TriSurface type, cannot read file {fn}")
         return TriSurface(*data)
 
 
-    def write(self, fname, ftype=None, color=None):
+    def write(self, fn, *, ftype=None, color=None, name=None):
         """Write the surface to file.
 
-        If no filetype is given, it is deduced from the filename extension.
-        If the filename has no extension, the 'off' file type is used.
-        For a file with extension 'stl', the ftype may be 'stla' or 'stlb'
-        to force ascii or binary STL format.
-        The color is only useful for 'stlb' format.
+        Parameters
+        ----------
+        fn: :term:`path_like`
+            The output file name.
+        ftype: str
+            The output file format.
+            If not provided, it is determined from the suffix of the output
+            file name. If ``fn`` does not have a suffix, 'off' format is used.
+            Available formats are: 'pgf', 'gts', 'off',
+            'stl', 'stla', 'stlb', 'obj', 'smesh', 'vtp', 'vtk'.
+            For a 'stl' types, the ftype may be set to 'stla' or 'stlb'
+            to force ascii or binary STL format.
+            Most formats accept transparent compression if a filename ending
+            in 'gz' or 'bz2' is specified.
+        color:
+            The color to be written in the output file (only used with
+            'stlb' format).
+        name: str
+            A name for the model to be written into the output file
+            (currently only used with 'obj' format).
         """
-        fname = Path(fname)
+        fn = Path(fn)
         if ftype is None:
-            ftype, compr = fname.ftype_compr()
+            ftype, compr = fn.ftype_compr()
         else:
             ftype, compr = Path('a.'+ftype).ftype_compr()
 
         if compr and ftype in ['smesh', 'vtp', 'vtk']:
             raise ValueError("Compressed surface export is not active (yet)")
 
-        print(f"Writing surface to file {fname} ({ftype})")
+        print(f"Writing surface to file {fn} ({ftype})")
         if ftype == 'pgf':
-            Geometry.write(self, fname)
+            Geometry.write(self, fn)
         elif ftype == 'gts':
-            filewrite.writeGTS(fname, self)
+            filewrite.writeGTS(fn, self)
             print("Wrote {} vertices, {} edges, {} faces".format(*self.shape()))
-        elif ftype in ['stl', 'stla', 'stlb', 'off', 'smesh', 'vtp', 'vtk']:
-            if ftype in ['stl', 'stla']:
-                filewrite.writeSTL(fname, self.coords[self.elems], binary=False)
+        elif ftype in [
+                'off', 'stl', 'stla', 'stlb', 'obj', 'smesh', 'vtp', 'vtk']:
+            if ftype == 'off':
+                filewrite.writeOFF(fn, self)
+            elif ftype in ['stl', 'stla']:
+                filewrite.writeSTL(fn, self.coords[self.elems], binary=False)
             elif ftype == 'stlb':
-                filewrite.writeSTL(fname, self.coords[self.elems], binary=True,
+                filewrite.writeSTL(fn, self.coords[self.elems], binary=True,
                                    color=color)
-            elif ftype == 'off':
-                filewrite.writeOFF(fname, self)
+            elif ftype == 'obj':
+                filewrite.writeOBJ(fn, self, name)
             elif ftype == 'smesh':
                 from pyformex.plugins import tetgen
-                tetgen.writeSurface(fname, self.coords, self.elems)
+                tetgen.writeSurface(fn, self.coords, self.elems)
             elif ftype == 'vtp' or ftype == 'vtk':
                 from pyformex.plugins import vtk_itf
-                vtk_itf.writeVTP(fname, self, checkMesh=False)
-            print(f"Wrote {self.ncoords()} vertices, {self.nelems()} elems")
+                vtk_itf.writeVTP(fn, self, checkMesh=False)
+            print(f"Wrote {self.ncoords()} vertices, {self.nelems()} faces")
         else:
-            print(f"Cannot save TriSurface as file {fname}")
+            print(f"Cannot save TriSurface as file {fn}")
 
     ####################### TriSurface Data ######################
 
@@ -2463,6 +2490,76 @@ Quality: {qual.min()} .. {qual.max()}
         return vox
 
 
+    def toQuad(self, *, infile=None, outfile=None, **kargs):
+        """Convert a TriSurface to a quad4 Mesh.
+
+        Uses :func:`instant_meshes` to convert a TriSurface to a quad4 Mesh.
+        All the keyword parameters accepted by that function can be
+        specified, except for 'dominant'.
+        See there for explanation.
+
+        Parameters
+        ----------
+        infile: :term:`path_like`
+            The name of an .obj file where the TriSurface will be stored for
+            processing. If not provided, a temporary file is used.
+        outfile: :term:`path_like`
+            The name of an .obj file for storing the quad4 Mesh.
+            If not provided, it is generated from the infile
+            with the '.obj' suffix replaced 'with _quad.obj'.
+            output: :term:`path_like`
+            The output file with the quad (or quad dominated) Mesh.
+        kargs:
+            Other keyword arguments passed to :func:`instant_meshes`.
+
+        Returns
+        -------
+        Mesh | None
+            A Mesh of eltype 'quad4' if the conversion was successful,
+            or else None.
+
+        Notes
+        -----
+        If neither of scale, faces or vertices is provided, vertices
+        will be set equal to the number of vertices in the TriSurface.
+        This is because the default of :func:`instant_meshes` results in a
+        much too coarse Mesh.
+
+        If the boundaries parameter is not provided, it is set True
+        if the TriSurface is not a closed manifold.
+
+        As a side effect, the .obj files with the TriSurface and quad4
+        Mesh will become available if file names were specified.
+        """
+        from pyformex.plugins.geometry_menu import readGeometry
+        if infile:
+            infile = Path(infile)
+        else:
+            fil = utils.TempFile(prefix='pyformex-', suffix='.obj')
+            infile = fil.path
+        self.write(infile)
+        if outfile:
+            outfile = Path(output)
+        else:
+            if infile:
+                outfile = infile.with_suffix('_quad4.obj')
+            else:
+                fil2 = utils.TempFile(prefix='pyformex-', suffix='.obj')
+                outfile = fil2.path
+        # Currently force dominant=False
+        kargs['dominant'] = False
+        if not ('scale' in kargs or 'faces' in kargs or 'vertices' in kargs):
+            kargs['vertices'] = self.ncoords()
+        if 'boundaries' not in kargs:
+            kargs['boundaries'] = not self.isClosedManifold()
+        outfile = instant_meshes(infile=infile, outfile=outfile, **kargs)
+        if outfile:
+            res = readGeometry(outfile)
+            if res:
+                k = list(res)[0]
+                return res[k]
+
+
     def tetgen(self, quality=2.0, volume=None, filename=None):
         """Create a tetrahedral mesh inside the surface.
 
@@ -2514,7 +2611,6 @@ Quality: {qual.min()} .. {qual.max()}
         self.write(fn)
         res = tetgen.tetMesh(fn, quality, volume)
         return res['tetgen.ele']
-
 
 
     # Set TriSurface methods defined elsewhere
@@ -2660,6 +2756,99 @@ def fillBorder(border, method='radial', dir=None):
         raise ValueError("Strategy should be either 'radial', 'border' or 'planar'")
 
     return TriSurface(coords, elems)
+
+
+def instant_meshes(infile, outfile=None, **kargs):
+    """Convert a tri3 surface to a quad4 surface.
+
+    Uses the external 'Instant Meshes' program to convert a tri3 surface
+    to a quad4 (or quad4 dominated) mesh of the desired quality.
+
+    Parameters
+    ----------
+    infile: :term:`path_like`
+        An .obj file containing a pure tri3 mesh.
+    outfile: :term:`path_like`
+        The output file with the quad (or quad dominated) Mesh.
+        It can be a .obj or .ply file. If not provided, it is generated
+        from the input file with the '.obj' suffix replaced 'with _quad.obj'.
+    threads: int
+        Number of threads to use in parallel computations.
+    deterministic: bool
+        If True, prefer (slower) deterministic algorithms. Default False.
+    crease: float
+        Dihedral angle threshold for creases.
+    smooth: int
+        Number of smoothing & ray tracing reprojection steps (default: 2).
+        Setting this to 0 may result in degenerate quads (with two adjacent
+        edges along the same line).
+    dominant: bool
+        If True, generate a quad dominant mesh instead of a pure quad mesh.
+        The output may contain some triangles and pentagones as well.
+        Default False.
+    intrinsic: bool
+        If True, use intrinsic mode (extrinsic is the default).
+    boundaries: bool
+        If True, align the result on the boundaries. Default False.
+        Only applies when the surface is not closed.
+    rosy: 2 | 4 | 6
+        Specifies the orientation symmetry type. Default 4.
+    posy: 3 | 4
+        Specifies the position symmetry type. Default 4.
+    scale: float
+        The intended edge length of the quad elements. Ignored if either
+        faces or vertices is provided. See notes.
+    faces: int
+        The intended number of quads in the output mesh. Ignored if
+        vertices is provided. See notes.
+    vertices: int
+        The intended number of vertices in the output mesh. See notes.
+
+    Returns
+    -------
+    Path | None
+        The path of the output file if the conversion was successful, else None.
+
+    Notes
+    -----
+    The 'Instant Meshes' executable should be installed as 'instant-meshes'.
+
+    To control the output resolution, one should specify exactly one of
+    scale, faces or vertices. These are mutually exclusive.
+
+    If a pure quad mesh is requested (the default),
+    the number of faces/vertices may end up to be around 4 times larger and
+    edges two times shorter than requested.
+    This is because the initial remeshing may end up with some
+    triangles and/or pentagones, which then require a subdivision of all faces
+    into smaller quads. This late subdivision is not done if ``dominant=True``
+    is specified, or if there are no triangles or pentagones with the default.
+
+    See Also
+    --------
+    :meth:`TriSurface.toQuad`: convert a TriSurface to a quad Mesh
+    """
+    # This is currently not useful
+    #knn: int
+    #    Point cloud mode: number of adjacent points to consider.
+    utils.External.require('instant-meshes')
+    infile = Path(infile)
+    if outfile:
+        outfile = Path(outfile)
+    else:
+        outfile = infile.with_suffix('_quad.obj')
+    cmd = ['instant-meshes', '-o', str(outfile)]
+    # Make sure we only have one of scale, faces, vertices
+    utils.mutexkeys(kargs, ['vertices', 'faces', 'scale'])
+    # Process kargs
+    for key in kargs:
+        if not isinstance(kargs[key], bool) or kargs[key] is True:
+            cmd.append(f'--{key}')
+        if not isinstance(kargs[key], bool):
+            cmd.append(str(kargs[key]))
+    cmd.append(str(infile))
+    P = utils.command(cmd)
+    return outfile if P.returncode==0 else None
 
 
 ##########################################################################

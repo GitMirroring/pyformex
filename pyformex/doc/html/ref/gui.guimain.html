@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>44. gui.guimain — Graphical User Interface for pyFormex. &#8212; pyFormex 2.2 documentation</title>
+    <title>44. gui.guimain — Graphical User Interface for pyFormex. &#8212; pyFormex 2.3 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="gui.guifunc.html" title="43. gui.guifunc — GUI support functions."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -177,6 +177,23 @@ color, but the default board color remains unchanged.</p>
 <dt id="gui.guimain.Gui">
 <em class="property">class </em><code class="descclassname">gui.guimain.</code><code class="descname">Gui</code><span class="sig-paren">(</span><em>windowname</em>, <em>size=(800</em>, <em>600)</em>, <em>pos=(0</em>, <em>0)</em>, <em>bdsize=(0</em>, <em>0)</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#Gui"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.Gui" title="Permalink to this definition">¶</a></dt>
 <dd><p>Implements a GUI for pyformex.</p>
+<dl class="method">
+<dt id="gui.guimain.Gui.dialog">
+<code class="descname">dialog</code><span class="sig-paren">(</span><em>caption</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#Gui.dialog"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.Gui.dialog" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the dialog with the named caption</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>caption</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – The window caption to find.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>Dialog | None</em> – The dialog with the specified caption, or None if there is no
+such dialog.</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
 <dl class="method">
 <dt id="gui.guimain.Gui.addStatusbarButtons">
 <code class="descname">addStatusbarButtons</code><span class="sig-paren">(</span><em>name</em>, <em>actions</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#Gui.addStatusbarButtons"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.Gui.addStatusbarButtons" title="Permalink to this definition">¶</a></dt>
@@ -462,6 +479,9 @@ will revert to normal display mode.</p>
 <dt id="gui.guimain.Application">
 <em class="property">class </em><code class="descclassname">gui.guimain.</code><code class="descname">Application</code><span class="sig-paren">(</span><em>args</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#Application"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.Application" title="Permalink to this definition">¶</a></dt>
 <dd><p>The interactive Qt application</p>
+<p>It sets the default locale to ‘C’ and rejects thousands separators.
+This is the only sensible thing to do for processing numbers in
+a scientific international community.</p>
 </dd></dl>
 
 </div>
@@ -626,7 +646,7 @@ Qt wil remove the recognized Qt and X11 options.</p>
         <li class="right" >
           <a href="gui.guifunc.html" title="43. gui.guifunc — GUI support functions."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -634,7 +654,7 @@ Qt wil remove the recognized Qt and X11 options.</p>
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 10, 2021.
+      Last updated on Feb 22, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

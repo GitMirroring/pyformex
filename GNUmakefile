@@ -1,6 +1,6 @@
 #
 ##
-##  This file is part of pyFormex 2.2  (Wed Feb 10 14:59:35 CET 2021)
+##  This file is part of pyFormex 2.3  (Mon Feb 22 15:38:03 CET 2021)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: http://pyformex.org
@@ -248,8 +248,8 @@ stampstaticdirs: Stamp.staticdir
 
 
 # Properly format all sources
-autopep8:
-	pyformex --listfiles | xargs autopep8 -i
+#autopep8:
+#	pyformex --listfiles | xargs autopep8 -i
 
 
 # Create the distribution
@@ -268,24 +268,27 @@ signdist: ${PKGDIR}/${PKG}.sig
 latest: ${PKGDIR}/${LATEST}
 
 # For CI pipeline
-ci_build: ${PKGDIR}/${PKGLST}
+ci_build:
+	make cleandist
+	make manpages
+	make sdist
+	make clean
 
 ci_install: ${PKGDIR}/${PKG}
-	cd ${PKGDIR} ;\
-	tar xvzf ${PKG} ;\
+	ls ${PKGDIR}
+	tar xvzf ${PKGDIR}/${PKG} ;\
 	cd ${PKGVER} ;\
 	make build ;\
 	${SUDO} make install
-	which pyformex
-	pyformex --version
-	pyformex --whereami
-	pyformex --detect
-	pyformex --doctest
-	pyformex --pytest
 
-ci_test:
-	cd ${PKGDIR}/${PKGVER}
-	pyformex/pyformex --whereami
+ci_test: /usr/local/bin/pyformex
+	cd; pwd; mkdir -p _test; cd _test; pwd ; \
+	which pyformex; \
+	pyformex --version; \
+	pyformex --whereami; \
+	pyformex --detect; \
+	pyformex --doctest; \
+	pyformex --pytest; \
 
 # Atoms
 

@@ -1,6 +1,6 @@
 #
 ##
-##  This file is part of pyFormex 2.2  (Wed Feb 10 14:59:35 CET 2021)
+##  This file is part of pyFormex 2.3  (Mon Feb 22 15:38:03 CET 2021)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: http://pyformex.org
@@ -199,6 +199,7 @@ DocsMenuData = [(k, showFileOrURL, {'data': str(v)}) for k, v in pf.cfg['help/do
 Docs2MenuData = [(k, draw.showFile, {'data': str(v)}) for k, v in pf.cfg['help/docs2']]
 LinksMenuData = [(k, draw.showURL, {'data': f'http:{v}'}) for k, v in pf.cfg['help/links']]
 
+
 MenuData = (_('&Help'), [
     DocsMenuData[0],
     ('---', None),
@@ -279,6 +280,10 @@ if pf.installtype in 'SG':
         (_('gts'), install_gts),
         ]))
 
+    MenuData[1].append(
+        (_('&Instant Meshes'), draw.showFile,
+         {'data': pf.cfg['pyformexdir'] / '..' / 'INSTALL_instant_meshes.rst'}
+        ))
 
 
 # End

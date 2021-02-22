@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>gui.guimain &#8212; pyFormex 2.2 documentation</title>
+    <title>gui.guimain &#8212; pyFormex 2.3 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,7 +97,7 @@
   <h1>Source code for gui.guimain</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 2.2  (Wed Feb 10 14:59:35 CET 2021)</span>
+<span class="c1">##  This file is part of pyFormex 2.3  (Mon Feb 22 15:38:03 CET 2021)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
@@ -411,7 +411,6 @@
                      <span class="p">}</span>
 
 
-
     <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">windowname</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">800</span><span class="p">,</span> <span class="mi">600</span><span class="p">),</span> <span class="n">pos</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">bdsize</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)):</span>
         <span class="sd">&quot;&quot;&quot;Constructs the GUI.</span>
 
@@ -619,6 +618,29 @@
             <span class="n">QtCore</span><span class="o">.</span><span class="n">Qt</span><span class="o">.</span><span class="n">Key_F2</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">SAVE</span><span class="p">,</span>
             <span class="n">QtCore</span><span class="o">.</span><span class="n">Qt</span><span class="o">.</span><span class="n">Key_F11</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">FULLSCREEN</span><span class="p">,</span>
             <span class="p">}</span>
+
+        <span class="c1"># keep a list of the Dialog children</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dialogs</span> <span class="o">=</span> <span class="p">[]</span>
+
+
+<div class="viewcode-block" id="Gui.dialog"><a class="viewcode-back" href="../../ref/gui.guimain.html#gui.guimain.Gui.dialog">[docs]</a>    <span class="k">def</span> <span class="nf">dialog</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">caption</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Return the dialog with the named caption</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        caption: str</span>
+<span class="sd">            The window caption to find.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Dialog | None</span>
+<span class="sd">            The dialog with the specified caption, or None if there is no</span>
+<span class="sd">            such dialog.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">dialogs</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">d</span><span class="o">.</span><span class="n">windowTitle</span><span class="p">()</span> <span class="o">==</span> <span class="n">caption</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">d</span>
+        <span class="k">return</span> <span class="kc">None</span></div>
 
 
 <div class="viewcode-block" id="Gui.addStatusbarButtons"><a class="viewcode-back" href="../../ref/gui.guimain.html#gui.guimain.Gui.addStatusbarButtons">[docs]</a>    <span class="k">def</span> <span class="nf">addStatusbarButtons</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">actions</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
@@ -1408,10 +1430,18 @@
 
 
 <div class="viewcode-block" id="Application"><a class="viewcode-back" href="../../ref/gui.guimain.html#gui.guimain.Application">[docs]</a><span class="k">class</span> <span class="nc">Application</span><span class="p">(</span><span class="n">QtWidgets</span><span class="o">.</span><span class="n">QApplication</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;The interactive Qt application&quot;&quot;&quot;</span>
+    <span class="sd">&quot;&quot;&quot;The interactive Qt application</span>
+
+<span class="sd">    It sets the default locale to &#39;C&#39; and rejects thousands separators.</span>
+<span class="sd">    This is the only sensible thing to do for processing numbers in</span>
+<span class="sd">    a scientific international community.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
 
     <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">args</span><span class="p">):</span>
         <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QApplication</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">args</span><span class="p">)</span>
+        <span class="n">locale</span> <span class="o">=</span> <span class="n">QtCore</span><span class="o">.</span><span class="n">QLocale</span><span class="o">.</span><span class="n">c</span><span class="p">()</span>
+        <span class="n">locale</span><span class="o">.</span><span class="n">setNumberOptions</span><span class="p">(</span><span class="n">QtCore</span><span class="o">.</span><span class="n">QLocale</span><span class="o">.</span><span class="n">RejectGroupSeparator</span><span class="p">)</span>
+        <span class="n">QtCore</span><span class="o">.</span><span class="n">QLocale</span><span class="o">.</span><span class="n">setDefault</span><span class="p">(</span><span class="n">locale</span><span class="p">)</span>
 
 
     <span class="k">def</span> <span class="nf">currentStyle</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -1420,7 +1450,6 @@
 
     <span class="k">def</span> <span class="nf">getStyles</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">return</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QStyleFactory</span><span class="p">()</span><span class="o">.</span><span class="n">keys</span><span class="p">()]</span></div>
-
 
 
 <div class="viewcode-block" id="showSplash"><a class="viewcode-back" href="../../ref/gui.guimain.html#gui.guimain.showSplash">[docs]</a><span class="k">def</span> <span class="nf">showSplash</span><span class="p">():</span>
@@ -1795,7 +1824,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.2 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.3 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -1803,7 +1832,7 @@
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 10, 2021.
+      Last updated on Feb 22, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
