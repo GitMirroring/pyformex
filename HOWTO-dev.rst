@@ -169,6 +169,7 @@ official relererase number::
 
    make bumpversion  # Creates new number and removes the tail
    make version
+   make lib          # avoids a library rebuild in the following
 
 - Stamp the files with the version ::
 
@@ -185,7 +186,6 @@ official relererase number::
 
 - Create updated documentation, in sphinx ::
 
-   make lib       # avoids a library build in the following
    make html
    make latexpdf  # takes a lot of time: may be omitted if not much has changed
    make incdoc

@@ -248,8 +248,8 @@ stampstaticdirs: Stamp.staticdir
 
 
 # Properly format all sources
-autopep8:
-	pyformex --listfiles | xargs autopep8 -i
+#autopep8:
+#	pyformex --listfiles | xargs autopep8 -i
 
 
 # Create the distribution
@@ -268,7 +268,11 @@ signdist: ${PKGDIR}/${PKG}.sig
 latest: ${PKGDIR}/${LATEST}
 
 # For CI pipeline
-ci_build: ${PKGDIR}/${PKGLST}
+ci_build:
+	make cleandist
+	make manpages
+	make sdist
+	make clean
 
 ci_install: ${PKGDIR}/${PKG}
 	cd ${PKGDIR} ;\
