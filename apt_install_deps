@@ -83,7 +83,7 @@ pkgs="python3 make gcc git lsb-release \
   python3-matplotlib python3-docutils python3-sphinx \
   python3-dev libglu1-mesa-dev libfreetype6-dev \
   libgts-0.7-5 libgts-dev libgts-bin admesh tetgen units libdxflib-dev \
-  python3-pytest\
+  python3-pytest python3-git \
   ${extra}"
 
 apt-get update
