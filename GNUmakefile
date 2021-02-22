@@ -275,25 +275,20 @@ ci_build:
 	make clean
 
 ci_install: ${PKGDIR}/${PKG}
-	cd ${PKGDIR} ;\
-	tar xvzf ${PKG} ;\
+	ls ${PKGDIR}
+	tar xvzf ${PKGDIR}/${PKG} ;\
 	cd ${PKGVER} ;\
 	make build ;\
 	${SUDO} make install
-	cd
-	mkdir test
-	cd test
-	pwd
-	which pyformex
-	pyformex --version
-	pyformex --whereami
-	pyformex --detect
-	pyformex --doctest
-	pyformex --pytest
 
-ci_test:
-	cd ${PKGDIR}/${PKGVER}
-	pyformex/pyformex --whereami
+ci_test: /usr/local/bin/pyformex
+	cd; pwd; mkdir -p _test; cd _test; pwd ; \
+	which pyformex; \
+	pyformex --version; \
+	pyformex --whereami; \
+	pyformex --detect; \
+	pyformex --doctest; \
+	pyformex --pytest; \
 
 # Atoms
 

@@ -43,6 +43,7 @@ build:
     - source RELEASE
     - make ci_build PKGDIR=_install
     - make ci_install PKGDIR=_install
+    - make ci_test
   artifacts:
     paths:
       - _install/pyformex-$(cat release.txt).tar.gz
