@@ -451,17 +451,17 @@ def askFile(cur=None, filter='all', exist=True, multi=False, compr=False,
     _dialog_result = w.result()  # Accepted, rejected or timeout
     if res:
         fn = res.fn
-        print(f"Original: {fn}")
+        #print(f"Original: {fn}")
         if not exist and not multi:
             # Check and force extension for single new file
             filtr = w.selectedNameFilter()
             #print(filtr)
             okext = utils.fileTypesFromFilter(filtr)
             #print(f"Selected filter: {w.selectedNameFilter()}")
-            print(f"Accepted extensions: {okext}")
+            #print(f"Accepted extensions: {okext}")
             if not ('' in okext or fn.filetype() in okext):
                 res.fn = fn = fn.with_suffix('.'+okext[0])
-            print(f"Got filename {fn}")
+            #print(f"Got filename {fn}")
 
         if fn and change:
             if multi:

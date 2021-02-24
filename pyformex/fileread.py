@@ -41,7 +41,7 @@ from pyformex.connectivity import Connectivity
 from pyformex.coords import Coords
 from pyformex.mesh import Mesh
 
-__all__ = ['readPGF', 'readOFF', 'readOBJ', 'readGTS', 'readSTL']
+__all__ = ['readPGF', 'readOFF', 'readOBJ', 'readPLY', 'readGTS', 'readSTL']
 
 
 def readPGF(filename, count=-1):
@@ -202,6 +202,84 @@ def readOBJ(fn):
 
     pf.verbose(2, f"Got {coords.shape[0]} nodes, {[elems[e].shape for e in elems]} elems")
     return coords, elems
+
+
+def readPLY(fn, mplex=None):
+    """Read polygons from a PLY file.
+
+    Reads the polygon data from a stanford .ply file and possibly
+    splits the high plexitude polygons into smaller ones.
+
+    Parameters
+    ----------
+    fn: :term:`path_like`
+        The name of a file in PLY format, commonly having a suffix '.ply'.
+        Ascii as well as binary formats are supported
+        If the name ends with '.ply.gz' or '.ply.bz2', the file will
+        transparently be uncompressed during reading.
+    mplex: int, optional
+        The maximum plexitude of the output polygons. If provided, polygons
+        with a higher plexitude will be split into smaller ones. For example
+        with mplex=4, polygons with 5 or more vertices will be split into
+        quads and triangles.
+
+    Returns
+    -------
+    coords: float array (ncoords, 3)
+        The coordinates of all vertices.
+    faces: dict
+        A dict where the keys are plexitudes (<= mplex) and the values are
+        the Connectivity tables of all the polygons of the plexitude.
+
+    Notes
+    -----
+    This uses plyfile from https://github.com/dranjan/python-plyfile
+    to read the PLY file.
+
+    Examples
+    --------
+    >>> from .filewrite import writePLY
+    >>> f = Path('test_filewrite.ply')
+    >>> M = Mesh(eltype='quad4')
+    >>> writePLY(f, M)
+    >>> coords, elems = readPLY(f)
+    >>> print(coords)
+    [[ 0.  0.  0.]
+     [ 1.  0.  0.]
+     [ 1.  1.  0.]
+     [ 0.  1.  0.]]
+    >>> print(elems)
+    {4: array([[0, 1, 2, 3]])}
+    """
+    """PLY to pyformex mesh using plyfile
+
+    :return: list of connectivities
+    """
+    from pyformex.plugins.plyfile import PlyData
+    from pyformex.geomtools import splitPolygon
+
+    fn = Path(fn)
+    pf.verbose(1, f"Read PLY file {fn.absolute()}")
+
+    with utils.File(fn, 'r') as fil:
+        ply_data = PlyData.read(fn)
+    vertices = ply_data['vertex']
+    faces = ply_data['face']
+    # Point coordinates
+    coords = np.stack([
+        vertices['x'],
+        vertices['y'],
+        vertices['z'], ], axis=1)
+    # Vertex indices
+    vertex_indices = faces['vertex_indices']
+    # plexitude per face
+    nvertices = np.asarray([v_id.size for v_id in vertex_indices])
+    # dict with faces of different plexitude
+    faces = dict((nplex, np.stack(vertex_indices[nvertices == nplex]))
+            for nplex in np.unique(nvertices))
+    if mplex and max(faces) > mplex:
+        faces = splitPolygon(coords, faces, mplex)
+    return coords, faces
 
 
 def readGTS(fn):
