@@ -219,7 +219,7 @@ official relererase number::
 
 - Push the last commit and the new tag::
 
-    git push
+    git push    # can skip? there shouldn't be anything to do
     make pushtag
 
 - Push source to Savannah::
@@ -229,14 +229,15 @@ official relererase number::
 
 - Put the release files on Savannah::
 
-   make pubpdf
+   make pubpdf    # may skip: probably fails
    make pubn
    make pub
 
 - Announce the release on the pyFormex news (Savannah)
 
   * news
-  * submit
+    * submit
+    * manage (to approve)
 
     text: pyFormex Version released....
 
@@ -244,7 +245,7 @@ official relererase number::
 
    make publocal
 
-- Put the HTML documentation on the web site ::
+- Put the HTML documentation on the web site (OBSOLETE) ::
 
    make pubdoc
    ./publish

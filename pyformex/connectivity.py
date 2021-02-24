@@ -102,11 +102,7 @@ class Connectivity(np.ndarray):
         The element type associated with the Connectivity. It can be either
         a subclass of:class:`elements.ElementType` or the ``name`` of such
         a subclass.
-        If not provided, a non-typed Connectivity will result. If that is
-        used to create a :class:`Mesh`, the proper element type will have to
-        be specified at Mesh creation time. If the Connectivity will be used
-        for other purposes, the element type may not be needed
-        or not be important.
+        If not provided, a non-typed Connectivity will result.
 
     Raises
     ------
@@ -116,8 +112,17 @@ class Connectivity(np.ndarray):
 
     Notes
     -----
+    The Connectivity class has no knowledge about the geometrical meaning
+    of the element types. In most cases the use of its subclass
+    :class:`~elements.Elems` is therefore more appropriate.
+
     Empty Connectivities with ``nelems==0`` and ``nplex > 0`` can be useful,
     but a Connectivity with ``nplex==0`` generally is not.
+
+    See Also
+    --------
+    :class:`~elements.Elems`: a subclass that holds geometrical information
+        about the element types and is used to create :class:`Mesh` geometries.
 
     Examples
     --------

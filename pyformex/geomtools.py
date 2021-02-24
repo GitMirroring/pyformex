@@ -102,6 +102,8 @@ from pyformex import utils
 from pyformex import multi
 from pyformex.coords import Coords
 from pyformex.formex import Formex
+from pyformex.connectivity import Connectivity
+from pyformex.mesh import Mesh
 
 
 class Lines(object):
@@ -1641,6 +1643,123 @@ def averageNormals(coords, elems, atNodes=False, treshold=None):
     if not atNodes:
         normals = normals[elems]
     return normals
+
+
+# TODO: if there are internal angles ~180, we might split first
+# at these vertices. Though we could use fillBorder for those cases.
+def split_polygon(coords, faces):
+    """Split polygons into two simpler ones.
+
+    All input polygons should have the same plexitude. They are split
+    along the shortest diagonal giving a maximal plexitude difference
+    of 1.
+
+    Parameters
+    ----------
+    coords: Coords
+        The vertices of the polygons.
+    faces: Connectivity
+        Connectivity of the faces.
+
+    Returns
+    -------
+    list of Connectivity
+        Two Connectivity table with the two halves of the input
+        polygons. If the input plexitude (nplex) is even, both
+        have the same plexitude (nplex+2)/2; if nplex is uneven,
+        the first will have a plexitude that is one higher than
+        the second: (nplex+3)/2 and (nplex+1)/2.
+
+    See Also
+    --------
+    splitPolygon: splits sets of polygons with different plexitude
+    """
+    if not isinstance(coords, Coords):
+        coords = Coords(coords)
+    if not isinstance(faces, Connectivity):
+        faces = Connectivity(faces)
+    nelems, nplex = faces.shape
+    # nplus: the vertex difference of the diagonals considered
+    # nplex1: the plexitude of the smallest element
+    # nplex2: the plexitude of the largest element
+    # ndiag: the number of diagonals to consider
+    nplus = nplex // 2
+    nplex1 = nplus + 1
+    if nplex % 2 == 0:
+        ndiag = nplex2 = nplex1
+    else:
+        nplex2 = nplex1 + 1
+        ndiag = nplex
+    # selector for the diagonals
+    sel = np.array([(i, i+nplus) for i in range(ndiag)]) % nplex
+    # vertex indices of the diagonals
+    diags = faces[:,sel]
+    # compute lengths of the diagonals
+    diag = [Mesh(coords, diags[:,i,:], eltype='line2').lengths()
+            for i in range(diags.shape[1])]
+    diag = np.row_stack(diag)
+    # find the shortest diagonal for each element
+    diag = diag.argmin(axis=0).reshape(-1,1)
+    csel = np.arange(nelems).reshape(-1,1)
+    # first selector
+    rsel = np.column_stack([(diag+i) % nplex for i in range(nplex1)])
+    elems1 = faces[csel, rsel]
+    # second selector
+    rsel = np.column_stack([(diag+(nplus+i)) % nplex for i in range(nplex2)])
+    elems2 = faces[csel, rsel]
+    return elems1, elems2
+
+
+def splitPolygon(coords, faces, mplex=4):
+    """Split sets of polygons into simpler ones with a maximum plexitude.
+
+    Parameters
+    ----------
+    coords: Coords
+        The vertices of the polygons.
+    faces: dict | Connectivity
+        A dictionary where the keys are the plexitudes of the polygons
+        and the values are Connectivity tables defining all the polygons
+        of that plexitude.
+
+        A single Connectivity table may be specified instead of a dict.
+    mplex: int
+        The maximal plexitude of the output polygons. This should be
+        at least 3 and smaller than the largest key in faces, or there
+        is nothing to be split. A value of 4 will produce quads and
+        triangles. A value 3 will produce only triangles.
+
+    Returns
+    -------
+    dict
+        The result is a dictionary like the input, but where all polygons
+        with plexitude larger than mplex have been split into smaller ones.
+        For example, with mplex=4, all 5-plex polygons are split into a
+        quad and a triangle and 6-plex polygons into two quads.
+        With mplex=3, 5-plex polygons would be split into three triangles
+        and 6-plex polygons into four triangles.
+
+    See Also
+    --------
+    split_polygon: split single plexitude polygons in two
+    """
+    def add_dict(d, elems):
+        """Add a list of elems into the dict"""
+        for e in elems:
+            n = e.shape[-1]
+            if n in d:
+                d[n] = np.concatenate([d[n], e], axis=0)
+            else:
+                d[n] = e
+
+    if isinstance(faces, dict):
+        d = faces.copy()
+    else:
+        c = Connectivity(faces)
+        d = { c.nplex(): c }
+    while max(d) > mplex:
+        add_dict(d, split_polygon(coords, d.pop(max(d))))
+    return d
 
 
 def triangleInCircle(x):

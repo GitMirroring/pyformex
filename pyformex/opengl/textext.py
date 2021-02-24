@@ -294,7 +294,7 @@ class Text(Actor):
         texcoords = font.texCoords(text)
         if grid is None:
             grid = Formex('4:0123').replic(max(lt))
-            grid = grid.scale([width, size, 0.])
+        grid = grid.scale([width, size, 0.])
         if rotate is not None:
             grid = grid.rotate(rotate)
 

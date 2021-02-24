@@ -32,7 +32,7 @@ def bumpversion(version,default=None):
     Increases the ending digits of the version string.
 
     version: a string supposedly ending in digits
-    default: a tail to add to version id it does not end in digits
+    default: a tail to add to version if it does not end in digits
 
     Examples
     --------
