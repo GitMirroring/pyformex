@@ -23,11 +23,11 @@
 ##
 """Geometry menu
 
-This is a pyFormex plugin menu. It is not intended to be executed as a script,
-but to be loaded into pyFormex using the plugin facility.
+This is a pyFormex plugin menu. It is not intended to be loaded into
+pyFormex using the plugin facility.
 
-The geometry menu is intended to become the major interactive geometry menu
-in pyFormex.
+The geometry menu is the major interactive geometry menu in pyFormex.
+Many features from other tool menus may later be inegrated into this one.
 """
 
 import pyformex as pf
@@ -153,11 +153,8 @@ def readGeometry(filename, filetype=None, **kargs):
         res = saveload.loadPZF(filename)
 
     elif filetype in ['obj', 'ply']:
-        if filetype == 'obj':
-            coords, elems = fileread.readOBJ(filename)
-        elif filetype == 'ply':
-            coords, elems = fileread.readPLY(filename,
-                                             mplex=kargs.get('mplex',None))
+        reader = {'obj':fileread.readOBJ, 'ply':fileread.readPLY}[filetype]
+        coords, elems = reader(filename, mplex=kargs.get('mplex',None))
         coords = Coords(coords)
         name = next(utils.autoName(Mesh))
         for nplex in elems:

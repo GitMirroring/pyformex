@@ -120,7 +120,7 @@ def readOFF(fn):
     return nodes.reshape((-1, 3)), elems.reshape((-1, 4))[:, 1:]
 
 
-def readOBJ(fn):
+def readOBJ(fn, mplex=None):
     """Read a mesh from an OBJ file.
 
     Reads the mesh data from a wavefront .obj file.
@@ -134,14 +134,19 @@ def readOBJ(fn):
         The name of a file in OBJ format, commonly having a suffix '.obj'.
         If the name ends with '.obj.gz' or '.obj.bz2', the file will
         transparently be uncompressed during reading.
+    mplex: int, optional
+        The maximum plexitude of the output polygons. If provided, polygons
+        with a higher plexitude will be split into smaller ones. For example
+        with mplex=4, polygons with 5 or more vertices will be split into
+        quads and triangles.
 
     Returns
     -------
     coords: float array (ncoords, 3)
         The coordinates of all vertices.
-    elems: dict
-        int array (nelems, nplex)
-        The element connectivity table, of eltype 'tri3' or 'quad4'
+    faces: dict
+        A dict where the keys are plexitudes (<= mplex) and the values are
+        the Connectivity tables of all the polygons of the plexitude.
 
     Notes
     -----
@@ -163,6 +168,7 @@ def readOBJ(fn):
     >>> print(elems)
     {4: array([[0, 1, 2, 3]])}
     """
+    from pyformex.geomtools import splitPolygon
     def vertex_data(s):
         t = s.split('/')
         vid = int(t[0])
@@ -195,13 +201,15 @@ def readOBJ(fn):
             #         coords[typ[1:2]].append([float(d) for d in data])
     try:
         coords = np.array(coords[''], dtype=at.Float)
-        elems = dict((k, np.array(elems[k], dtype=at.Int) - 1)
+        faces = dict((k, np.array(elems[k], dtype=at.Int) - 1)
                      for k in elems if len(elems[k]) > 0)
     except:
         raise ValueError("This file is too complex for our current .OBJ reader")
+    if mplex and max(faces) > mplex:
+        faces = splitPolygon(coords, faces, mplex)
 
-    pf.verbose(2, f"Got {coords.shape[0]} nodes, {[elems[e].shape for e in elems]} elems")
-    return coords, elems
+    pf.verbose(2, f"Got {coords.shape[0]} nodes, {[faces[e].shape for e in faces]} faces")
+    return coords, faces
 
 
 def readPLY(fn, mplex=None):
@@ -266,10 +274,10 @@ def readPLY(fn, mplex=None):
     vertices = ply_data['vertex']
     faces = ply_data['face']
     # Point coordinates
-    coords = np.stack([
+    coords = Coords(np.stack([
         vertices['x'],
         vertices['y'],
-        vertices['z'], ], axis=1)
+        vertices['z'], ], axis=1))
     # Vertex indices
     vertex_indices = faces['vertex_indices']
     # plexitude per face
@@ -279,6 +287,7 @@ def readPLY(fn, mplex=None):
             for nplex in np.unique(nvertices))
     if mplex and max(faces) > mplex:
         faces = splitPolygon(coords, faces, mplex)
+    pf.verbose(2, f"Got {coords.shape[0]} nodes, {[faces[e].shape for e in faces]} faces")
     return coords, faces
 
 
