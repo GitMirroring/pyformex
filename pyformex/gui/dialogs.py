@@ -28,8 +28,46 @@ pyFormex GUI function. Most of these dialogs are normally accessed from
 the GUI menus. But the user can also use these in his scripts.
 """
 import pyformex as pf
+from pyformex.path import Path
 from pyformex.gui.widgets import Dialog, _I, _C, _G, _T
 from pyformex.gui import image
+
+
+
+class FileDialog(Dialog):
+    """A customizable File Dialog.
+
+    This is a specialized Dialog for the input of file or directory path
+    using the standard FileDialog embedded in a pyFormex Dialog.
+    This is work in progress and will become the default FileDialog when
+    ready. It is already usable though.
+    See :func:`plugins.geometry_menu.importGeometry` for an example.
+
+    Parameters
+    ----------
+    path: :term:`path_like`
+        The initial path displayed in the file selector widget.
+    filter: list of str
+        The filters for the files selectable in the file selecter widget.
+    multi: bool
+        If True, the dialog will show the multisave option initially
+        checked.
+    extra: list
+        A list of input items to add to the FileDialog
+
+    """
+    def __init__(self, path='.', filter='*', exist=False, multi=False,
+                 dir=False, compr=False, extra=[], enablers=[], **kargs):
+        """Create the dialog."""
+        path = Path(path)
+
+        items=[
+            _I('filename', path, itemtype='file', filter=filter, exist=False,
+               dir=False, text="Filename:", ),
+            ] + extra
+
+        super().__init__(items=items, enablers=enablers, modal=False,
+                         caption="pyFormex File Dialog")
 
 
 class SaveImageDialog(Dialog):

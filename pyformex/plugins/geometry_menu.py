@@ -23,11 +23,11 @@
 ##
 """Geometry menu
 
-This is a pyFormex plugin menu. It is not intended to be executed as a script,
-but to be loaded into pyFormex using the plugin facility.
+This is a pyFormex plugin menu. It is not intended to be loaded into
+pyFormex using the plugin facility.
 
-The geometry menu is intended to become the major interactive geometry menu
-in pyFormex.
+The geometry menu is the major interactive geometry menu in pyFormex.
+Many features from other tool menus may later be inegrated into this one.
 """
 
 import pyformex as pf
@@ -42,7 +42,6 @@ from pyformex.gui import menu
 from pyformex.plugins import objects
 from pyformex.plugins import partition
 from pyformex.plugins import sectionize
-#from pyformex.plugins import surface_menu
 from pyformex.gui.draw import *
 
 _name_ = 'geometry_menu'
@@ -116,7 +115,7 @@ objects.DrawableObjects.toggleConvexHull2D = toggleConvexHull2D
 
 
 # TODO: this should be moved to core (in script?)
-def readGeometry(filename, filetype=None):
+def readGeometry(filename, filetype=None, **kargs):
     """Read geometry from a stored file.
 
     This is a wrapper function over several other functions specialized
@@ -153,8 +152,9 @@ def readGeometry(filename, filetype=None):
     elif filetype == 'pzf':
         res = saveload.loadPZF(filename)
 
-    elif filetype == 'obj':
-        coords, elems = fileread.readOBJ(filename)
+    elif filetype in ['obj', 'ply']:
+        reader = {'obj':fileread.readOBJ, 'ply':fileread.readPLY}[filetype]
+        coords, elems = reader(filename, mplex=kargs.get('mplex',None))
         coords = Coords(coords)
         name = next(utils.autoName(Mesh))
         for nplex in elems:
@@ -201,17 +201,26 @@ def importGeometry(select=True, draw=True, ftype=None, compr=False):
     If select and draw are True (default), the selection is drawn.
     """
     if ftype is None:
-        ftype = ['pgf', 'pyf', 'pzf', 'surface', 'off', 'stl', 'gts', 'obj', 'smesh', 'neu', 'inp', 'all']
+        ftype = ['pgf', 'pyf', 'pzf', 'surface', 'poly', 'obj', 'ply', 'off', 'stl', 'gts', 'smesh', 'neu', 'inp', 'all']
     elif isinstance(ftype, list):
         pass
     else:
         ftype = [ftype]
     cur = pf.cfg['workdir']
-    fn = askFilename(cur=cur, filter=ftype, compr=compr)
-    if fn:
-        print("Reading geometry file %s" % fn)
+    #fn = askFilename(cur=cur, filter=ftype, compr=compr)
+    from pyformex.gui.dialogs import FileDialog
+    print(ftype)
+    if ftype == ['poly']:
+        extra = [_I('mplex', 4)]
+    else:
+        extra = []
+    print(extra)
+    dia = FileDialog(filter=ftype, extra=extra)
+    res = dia.getResults()
+    if res:
+        print("Reading geometry file %s" % res['filename'])
         with busyCursor():
-            res = readGeometry(fn)
+            res = readGeometry(**res)
             export(res)
         print("Items read: %s" % ', '.join(["'%s'(%s)" % (k, res[k].__class__.__name__) for k in res]))
         if select:
@@ -252,6 +261,9 @@ def importSurface():
 
 def importObj():
     importGeometry(ftype='obj')
+
+def importPoly():
+    importGeometry(ftype=['poly'])
 
 def importInp():
     importGeometry(ftype='inp')
@@ -609,6 +621,7 @@ base_patterns = [
     ]
 
 def createGrid():
+    from pyformex.plugins import surface_menu
     _data_ = _name_+'createGrid_data'
     dia = Dialog(
         items = [
@@ -644,6 +657,7 @@ def createGrid():
 
 
 def createRectangle():
+    from pyformex.plugins import surface_menu
     _data_ = _name_+'createRectangle_data'
     dia = Dialog(
         items = [
@@ -678,6 +692,7 @@ def createRectangle():
 
 
 def createCylinder():
+    from pyformex.plugins import surface_menu
     _data_ = _name_+'createCylinder_data'
     dia = Dialog(items=[
             _I('name', '__auto__'),
@@ -721,6 +736,7 @@ def createCylinder():
 
 
 def createCone():
+    from pyformex.plugins import surface_menu
     _data_ = _name_+'createCone_data'
     res = {
         'name': '__auto__',
@@ -764,6 +780,7 @@ def createCone():
 
 
 def createSphere():
+    from pyformex.plugins import surface_menu
     _data_ = _name_+'createSphere_data'
     dia = Dialog(
         items = [
@@ -1198,8 +1215,8 @@ def create_menu():
             (utils.fileDescription('pzf').replace('z', '&z'), importPzf),
             (utils.fileDescription('pgf').replace('g', '&g'), importPgf),
             ('&'+utils.fileDescription('surface'), importSurface),
+            ('&'+utils.fileDescription('poly'), importPoly),
             ('&'+utils.fileDescription('tetgen'), importTetgen),
-            ('&'+utils.fileDescription('obj'), importObj),
             ('&'+utils.fileDescription('inp'), importInp),
             ("All known geometry formats", importAny),
             ("Abaqus .inp", [

@@ -58,9 +58,11 @@ class ElementType(object):
     ElementType instances store all data that define a particular geometrical
     entity type and that can not be derived from the plexitude.
     The class is mostly a storage of provided (and sanitized) data.
+    Users will seldom have a reason to use it, unless they want to
+    add some not predefined elements.
+
     All successfully created elements are stored in the class-owned
     :attr:`register`, from where they can be looked up by their name.
-
 
     Parameters
     ----------
@@ -681,7 +683,7 @@ class ElementType(object):
             if nplex in ElementType.default:
                 return ElementType.default[nplex]
 
-        raise ValueError("No such element type: %s" % eltype)
+        raise ValueError(f"No such element type: {eltype} {nplex}")
 
 
 #########################################################################
@@ -692,10 +694,30 @@ class ElementType(object):
 class Elems(Connectivity):
     """A Connectivity where the eltype is an ElementType subclass.
 
-    This is used to store the connectivity of a :class:`Mesh` instance.
+    This is a :class:`Connectivity` with knowledge about the
+    geometrical meaning of the element type. It is used to store the
+    connectivity table of a :class:`Mesh` instance.
     It is also used to store some subitems in the :class:`ElementType`.
 
+    Parameters
+    ----------
+    data: int :term:`array_like`
+        The connectivity data to initialize the Elems. The data should be
+        2-dim with shape ``(nelems,nplex)``, where ``nelems`` is the number
+        of elements and ``nplex`` is the plexitude of the elements.
+        It can be a list, an ndarray or a Connectivity. In the latter case
+        it usually shares the storage with that object.
+    eltype: class | str
+        The element type of the Elems. It is either a subclass of
+        :class:`elements.ElementType` or the :meth:`name` of such a subclass.
+        That subclass should have the same plexitude as the connectivity
+        data. If not provided and the default element type for that plexitude
+        will be used if such exists in :attr:`Elementtype.default`.
 
+    >>> C = Elems([[0,1,2,3],[4,5,6,7]])
+    >>> C
+    Elems([[0, 1, 2, 3],
+           [4, 5, 6, 7]], eltype=Quad4)
     >>> C = Elems([[0,1,2],[0,1,3],[0,5,3]],'tri3')
     >>> C
     Elems([[0, 1, 2],
@@ -765,8 +787,9 @@ class Elems(Connectivity):
                   [1, 2, 3],
                   [0, 1, 1]])
     """
-    def __new__(self, data, eltype):
+    def __new__(self, data, eltype=None):
         """Create a new Elems"""
+        # TODO: if data is an elems, do nothing, except maybe change eltype
         if not isinstance(data, Connectivity):
             data = Connectivity(data=data, eltype=eltype)
         try:

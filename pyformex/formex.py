@@ -1837,7 +1837,7 @@ maxprop  = %s
         ## guaranteed that either none or all formices in P have props.
         return Formex.concatenate(P)
 
-    # TODO:  deprecate replic, but beware: it is used a lot!!!!
+    # TODO:  deprecate replicm, but beware: it is used a lot!!!!
     # so maybe keep for compatibility reasons.
     # @utils.deprecated_by('Formex.replicm','Formex.repm')
     def replicm(self, n, step=(1.0, 1.0, 1.0), dir=(0, 1, 2)):
@@ -1852,8 +1852,9 @@ maxprop  = %s
         """
         return self.repm(n, dir=dir, step=step)
 
-    def rosette(self, n, angle, axis=2, around=(0., 0., 0.), angle_spec=at.DEG,
-                **kargs):
+    # TODO: can be moved to Coords class
+    def rosette(self, n, angle=None, axis=2, around=(0., 0., 0.),
+                angle_spec=at.DEG):
         """Create rotational replications of a Formex.
 
         Parameters
@@ -1861,7 +1862,8 @@ maxprop  = %s
         n: int
             Number of copies to create
         angle: float
-            Angle between successive copies.
+            Angle between successive copies. If not provided, it is set to
+            360 / n.
         axis: int or (3,) float :term:`array_like`
             The rotation axis. If an int
             one of 0,1,2, specifying a global axis, or a vector with 3 components
@@ -1904,9 +1906,8 @@ maxprop  = %s
                  [-1.,  2.,  0.]]])
 
         """
-        if 'point' in kargs:
-            utils.warn('warn_formex_rosette')
-            around = kargs['point']
+        if angle is None:
+            angle = 360. / n
         f = self.coords - around
         f = np.array([f for i in range(n)])
         for i in range(1, n):
