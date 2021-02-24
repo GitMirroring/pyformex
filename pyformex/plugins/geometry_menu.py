@@ -201,17 +201,26 @@ def importGeometry(select=True, draw=True, ftype=None, compr=False):
     If select and draw are True (default), the selection is drawn.
     """
     if ftype is None:
-        ftype = ['pgf', 'pyf', 'pzf', 'surface', 'off', 'stl', 'gts', 'obj', 'smesh', 'neu', 'inp', 'all']
+        ftype = ['pgf', 'pyf', 'pzf', 'surface', 'poly', 'obj', 'ply', 'off', 'stl', 'gts', 'smesh', 'neu', 'inp', 'all']
     elif isinstance(ftype, list):
         pass
     else:
         ftype = [ftype]
     cur = pf.cfg['workdir']
-    fn = askFilename(cur=cur, filter=ftype, compr=compr)
-    if fn:
-        print("Reading geometry file %s" % fn)
+    #fn = askFilename(cur=cur, filter=ftype, compr=compr)
+    from pyformex.gui.dialogs import FileDialog
+    print(ftype)
+    if ftype == ['poly']:
+        extra = [_I('mplex', 4)]
+    else:
+        extra = []
+    print(extra)
+    dia = FileDialog(filter=ftype, extra=extra)
+    res = dia.getResults()
+    if res:
+        print("Reading geometry file %s" % res['filename'])
         with busyCursor():
-            res = readGeometry(fn)
+            res = readGeometry(**res)
             export(res)
         print("Items read: %s" % ', '.join(["'%s'(%s)" % (k, res[k].__class__.__name__) for k in res]))
         if select:

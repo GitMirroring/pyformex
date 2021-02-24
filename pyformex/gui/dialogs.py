@@ -35,25 +35,25 @@ from pyformex.gui import image
 
 
 class FileDialog(Dialog):
-    """A dialog for saving an image to a file.
+    """A customizable File Dialog.
 
-    This is a specialized Dialog for the input of all data required to
-    save the current pyFormex rendering to an image file. It is a
-    convenient interactive frontend for the :func:`image.saveImage`
-    function. The Dialog ask for the target file name and all the
-    other parameters accepted by that function.
+    This is a specialized Dialog for the input of file or directory path
+    using the standard FileDialog embedded in a pyFormex Dialog.
+    This is work in progress and will become the default FileDialog when
+    ready. It is already usable though.
+    See :func:`plugins.geometry_menu.importGeometry` for an example.
 
     Parameters
     ----------
     path: :term:`path_like`
         The initial path displayed in the file selector widget.
-        See FileDialog.
-    filer: list of str
+    filter: list of str
         The filters for the files selectable in the file selecter widget.
-        See FileDialog.
     multi: bool
         If True, the dialog will show the multisave option initially
         checked.
+    extra: list
+        A list of input items to add to the FileDialog
 
     """
     def __init__(self, path='.', filter='*', exist=False, multi=False,
