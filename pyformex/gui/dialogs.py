@@ -28,8 +28,46 @@ pyFormex GUI function. Most of these dialogs are normally accessed from
 the GUI menus. But the user can also use these in his scripts.
 """
 import pyformex as pf
+from pyformex.path import Path
 from pyformex.gui.widgets import Dialog, _I, _C, _G, _T
 from pyformex.gui import image
+
+
+
+class FileDialog(Dialog):
+    """A dialog for saving an image to a file.
+
+    This is a specialized Dialog for the input of all data required to
+    save the current pyFormex rendering to an image file. It is a
+    convenient interactive frontend for the :func:`image.saveImage`
+    function. The Dialog ask for the target file name and all the
+    other parameters accepted by that function.
+
+    Parameters
+    ----------
+    path: :term:`path_like`
+        The initial path displayed in the file selector widget.
+        See FileDialog.
+    filer: list of str
+        The filters for the files selectable in the file selecter widget.
+        See FileDialog.
+    multi: bool
+        If True, the dialog will show the multisave option initially
+        checked.
+
+    """
+    def __init__(self, path='.', filter='*', exist=False, multi=False,
+                 dir=False, compr=False, extra=[], enablers=[], **kargs):
+        """Create the dialog."""
+        path = Path(path)
+
+        items=[
+            _I('filename', path, itemtype='file', filter=filter, exist=False,
+               dir=False, text="Filename:", ),
+            ] + extra
+
+        super().__init__(items=items, enablers=enablers, modal=False,
+                         caption="pyFormex File Dialog")
 
 
 class SaveImageDialog(Dialog):

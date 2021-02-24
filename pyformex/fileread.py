@@ -52,13 +52,19 @@ def readPGF(filename, count=-1):
     The format is portable over different pyFormex versions and
     even to other software.
 
-    - `filename`: the name of an existing pyFormex Geometry File. If the
-      filename ends on '.gz', it is considered to be a gzipped file and
-      will be uncompressed transparently during the reading.
+    Parameters
+    ----------
+    filename: :term:`path_like`
+        The name of an existing pyFormex Geometry File. If the
+        filename ends on '.gz', it is considered to be a gzipped file and
+        will be uncompressed transparently during the reading.
 
-    Returns a dictionary with the geometric objects read from the file.
-    If object names were stored in the file, they will be used as the keys.
-    Else, default names will be provided.
+    Returns
+    -------
+    dict
+        A dictionary with the geometric objects read from the file.
+        If object names were stored in the file, they will be used as the keys.
+        Else, default names will be provided.
     """
     from pyformex import geomfile
     filename = Path(filename)
@@ -69,7 +75,7 @@ def readPGF(filename, count=-1):
     return objects
 
 
-def readOFF(fn):
+def readOFF(filename):
     """Read a surface mesh from an OFF file.
 
     Note
@@ -78,7 +84,7 @@ def readOFF(fn):
 
     Parameters
     ----------
-    fn: :term:`path_like`
+    filename: :term:`path_like`
         The name of a file in OFF format, commonly having a suffix '.off'.
         If the name ends with '.off.gz' or '.off.bz2', then the file will
         transparently be uncompressed during reading.
@@ -106,12 +112,12 @@ def readOFF(fn):
     [[0 1 2]
      [2 3 0]]
     """
-    fn = Path(fn)
-    pf.verbose(1, f"Read OFF file {fn.absolute()}")
-    with utils.File(fn, 'r') as fil:
+    filename = Path(filename)
+    pf.verbose(1, f"Read OFF file {filename.absolute()}")
+    with utils.File(filename, 'r') as fil:
         head = fil.readline().strip()
         if head != "OFF":
-            raise ValueError(f"{fn} is not an OFF file!")
+            raise ValueError(f"{filename} is not an OFF file!")
         nnodes, nelems, nedges = [int(i) for i in fil.readline().split()]
         nodes = np.fromfile(file=fil, dtype=at.Float, count=3 * nnodes, sep=' ')
         # elems have number of vertices + 3 vertex numbers
@@ -120,17 +126,14 @@ def readOFF(fn):
     return nodes.reshape((-1, 3)), elems.reshape((-1, 4))[:, 1:]
 
 
-def readOBJ(fn, mplex=None):
+def readOBJ(filename, mplex=None):
     """Read a mesh from an OBJ file.
 
     Reads the mesh data from a wavefront .obj file.
-    Currently only handles 'tri3' or 'quad4' mesh data.
-    It does not handle relative indexing, subobjects, groups, lines,
-    splines, beziers, materials.
 
     Parameters
     ----------
-    fn: :term:`path_like`
+    filename: :term:`path_like`
         The name of a file in OBJ format, commonly having a suffix '.obj'.
         If the name ends with '.obj.gz' or '.obj.bz2', the file will
         transparently be uncompressed during reading.
@@ -150,8 +153,10 @@ def readOBJ(fn, mplex=None):
 
     Notes
     -----
-    Currently, our version only returns the vertex coordinates, and throws
-    away the normals and texture data.
+    Currently only handles polygons.
+    It does not handle relative indexing, subobjects, groups, lines,
+    splines, beziers, materials.
+    Normals and texture coordinates are read but not returned.
 
     Examples
     --------
@@ -176,11 +181,11 @@ def readOBJ(fn, mplex=None):
         nid = int(t[2]) if len(t) > 2 else -1
         return vid, tid, nid
 
-    fn = Path(fn)
-    pf.verbose(1, f"Read OBJ file {fn.absolute()}")
+    filename = Path(filename)
+    pf.verbose(1, f"Read OBJ file {filename.absolute()}")
     coords = { '':[], 'n':[], 't':[] } # storage for coords + normals + texture
     elems = { } # storage for polygon data
-    with utils.File(fn, 'r') as fil:
+    with utils.File(filename, 'r') as fil:
         for line in fil:
             s = line.split()
             if len(s) == 0:
@@ -212,7 +217,7 @@ def readOBJ(fn, mplex=None):
     return coords, faces
 
 
-def readPLY(fn, mplex=None):
+def readPLY(filename, mplex=None):
     """Read polygons from a PLY file.
 
     Reads the polygon data from a stanford .ply file and possibly
@@ -220,7 +225,7 @@ def readPLY(fn, mplex=None):
 
     Parameters
     ----------
-    fn: :term:`path_like`
+    filename: :term:`path_like`
         The name of a file in PLY format, commonly having a suffix '.ply'.
         Ascii as well as binary formats are supported
         If the name ends with '.ply.gz' or '.ply.bz2', the file will
@@ -266,11 +271,11 @@ def readPLY(fn, mplex=None):
     from pyformex.plugins.plyfile import PlyData
     from pyformex.geomtools import splitPolygon
 
-    fn = Path(fn)
-    pf.verbose(1, f"Read PLY file {fn.absolute()}")
+    filename = Path(filename)
+    pf.verbose(1, f"Read PLY file {filename.absolute()}")
 
-    with utils.File(fn, 'r') as fil:
-        ply_data = PlyData.read(fn)
+    with utils.File(filename, 'r') as fil:
+        ply_data = PlyData.read(filename)
     vertices = ply_data['vertex']
     faces = ply_data['face']
     # Point coordinates
@@ -291,12 +296,12 @@ def readPLY(fn, mplex=None):
     return coords, faces
 
 
-def readGTS(fn):
+def readGTS(filename):
     """Read a surface mesh from a GTS file.
 
     Parameters
     ----------
-    fn: :term:`path_like`
+    filename: :term:`path_like`
         The name of a file in GTS format, commonly having a suffix '.gts'.
         If the name ends with '.gts.gz' or '.gts.bz2', then the file will
         transparently be uncompressed during reading.
@@ -332,9 +337,9 @@ def readGTS(fn):
     [[0 1 2]
      [3 4 2]]
     """
-    fn = Path(fn)
-    pf.verbose(1, f"Read GTS file {fn.absolute()}")
-    with utils.File(fn, 'r') as fil:
+    filename = Path(filename)
+    pf.verbose(1, f"Read GTS file {filename.absolute()}")
+    with utils.File(filename, 'r') as fil:
         header = fil.readline().split()
         ncoords, nedges, nfaces = [int(i) for i in header[:3]]
         if len(header) >= 7 and header[6].endswith('Binary'):
@@ -363,12 +368,12 @@ def readGTS(fn):
     return coords, edges, faces
 
 
-def readSTL(fn):
+def readSTL(filename):
     """Read a surface mesh from an STL file.
 
     Parameters
     ----------
-    fn: :term:`path_like`
+    filename: :term:`path_like`
         The name of a file in STL format, commonly having a suffix '.stl'.
         If the name ends with '.gz' or '.bz2', then the file will
         transparently be uncompressed during reading.
@@ -422,9 +427,9 @@ def readSTL(fn):
     [[ 0.  0.  1.]
      [ 0.  0.  1.]]
     """
-    fn = Path(fn)
-    pf.verbose(1, f"Read STL file {fn.absolute()}")
-    with utils.File(fn, 'rb') as fil:
+    filename = Path(filename)
+    pf.verbose(1, f"Read STL file {filename.absolute()}")
+    with utils.File(filename, 'rb') as fil:
         head = fil.read(5)
         asc = head[:5] == b'solid'
         fil.seek(0)
@@ -585,20 +590,20 @@ def read_stl_asc(fil):
     return coords, normals
 
 
-def read_stl_cvt(fn, intermediate=None):
+def read_stl_cvt(filename, intermediate=None):
     """Read a surface from .stl file.
 
     This is done by first coverting the .stl to .gts or .off format.
     The name of the intermediate file may be specified. If not, it will be
-    generated by changing the extension of fn to '.gts' or '.off' depending
+    generated by changing the extension of filename to '.gts' or '.off' depending
     on the setting of the 'surface/stlread' config setting.
 
     Return a coords,edges,faces or a coords,elems tuple, depending on the
     intermediate format.
     """
-    ofn, sta, out = stlConvert(fn, intermediate)
+    ofn, sta, out = stlConvert(filename, intermediate)
     if sta:
-        pf.debug("Error during conversion of file '%s' to '%s'" % (fn, ofn))
+        pf.debug("Error during conversion of file '%s' to '%s'" % (filename, ofn))
         pf.debug(out)
         return ()
 
@@ -723,7 +728,7 @@ def readEsets(fil):
     return data
 
 
-def readMeshFile(fn):
+def readMeshFile(filename):
     """Read a nodes/elems model from file.
 
     Returns a dict:
@@ -733,7 +738,7 @@ def readMeshFile(fn):
     - 'esets': a list of element sets
     """
     d = {}
-    fil = open(fn, 'r')
+    fil = open(filename, 'r')
     for line in fil:
         if line[0] == '#':
             line = line[1:]
@@ -765,11 +770,11 @@ def extractMeshes(d):
     return M
 
 
-def convertInp(fn):
+def convertInp(filename):
     """Convert an Abaqus .inp to a .mesh set of files"""
-    fn = Path(fn).resolve()
+    filename = Path(filename).resolve()
     converter = pf.cfg['bindir'] / 'read_abq_inp.awk'
-    cmd = 'cd %s;%s %s' % (fn.parent, converter, fn.name)
+    cmd = 'cd %s;%s %s' % (filename.parent, converter, filename.name)
     print(cmd)
     P = utils.command(cmd, shell=True)
     print(P.stdout)
@@ -814,14 +819,14 @@ def readInpFile(filename):
     return fem
 
 
-def read_gambit_neutral(fn, eltype='tri'):
+def read_gambit_neutral(filename, eltype='tri'):
     """Read a triangular/hexahedral surface mesh in Gambit neutral format.
 
     eltype = 'tri' for triangular, 'hex' for hexahedral mesh.
     The .neu file nodes are numbered from 1!
     Returns a nodes,elems tuple.
     """
-    fn = Path(fn)
+    filename = Path(filename)
     if eltype == 'tri':
         ext = ''
         nplex = 3
@@ -832,9 +837,9 @@ def read_gambit_neutral(fn, eltype='tri'):
         raise ValueError("Invalid eltype %s" % eltype)
 
     scr = pf.cfg['bindir'] / 'gambit-neu' + ext
-    utils.command("%s '%s'" % (scr, fn))
-    nodesf = fn.with_suffix('.nodes')
-    elemsf = fn.with_suffix('.elems')
+    utils.command("%s '%s'" % (scr, filename))
+    nodesf = filename.with_suffix('.nodes')
+    elemsf = filename.with_suffix('.elems')
     nodes = np.fromfile(nodesf, sep=' ', dtype=at.Float).reshape((-1, 3))
     elems = np.fromfile(elemsf, sep=' ', dtype=at.Int).reshape((-1, nplex))
     if eltype == 'hex':
@@ -843,9 +848,9 @@ def read_gambit_neutral(fn, eltype='tri'):
     return nodes, elems - 1
 
 
-def read_gambit_neutral_hex(fn):
+def read_gambit_neutral_hex(filename):
     # TODO: deprecate this
-    return read_gambit_neutral(fn, eltype='hex')
+    return read_gambit_neutral(filename, eltype='hex')
 
 
 # End

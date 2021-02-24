@@ -787,7 +787,7 @@ class Elems(Connectivity):
                   [1, 2, 3],
                   [0, 1, 1]])
     """
-    def __new__(self, data, eltype):
+    def __new__(self, data, eltype=None):
         """Create a new Elems"""
         # TODO: if data is an elems, do nothing, except maybe change eltype
         if not isinstance(data, Connectivity):
