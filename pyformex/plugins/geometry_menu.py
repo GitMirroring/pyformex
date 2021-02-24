@@ -42,7 +42,6 @@ from pyformex.gui import menu
 from pyformex.plugins import objects
 from pyformex.plugins import partition
 from pyformex.plugins import sectionize
-#from pyformex.plugins import surface_menu
 from pyformex.gui.draw import *
 
 _name_ = 'geometry_menu'
@@ -116,7 +115,7 @@ objects.DrawableObjects.toggleConvexHull2D = toggleConvexHull2D
 
 
 # TODO: this should be moved to core (in script?)
-def readGeometry(filename, filetype=None):
+def readGeometry(filename, filetype=None, **kargs):
     """Read geometry from a stored file.
 
     This is a wrapper function over several other functions specialized
@@ -153,8 +152,12 @@ def readGeometry(filename, filetype=None):
     elif filetype == 'pzf':
         res = saveload.loadPZF(filename)
 
-    elif filetype == 'obj':
-        coords, elems = fileread.readOBJ(filename)
+    elif filetype in ['obj', 'ply']:
+        if filetype == 'obj':
+            coords, elems = fileread.readOBJ(filename)
+        elif filetype == 'ply':
+            coords, elems = fileread.readPLY(filename,
+                                             mplex=kargs.get('mplex',None))
         coords = Coords(coords)
         name = next(utils.autoName(Mesh))
         for nplex in elems:
@@ -252,6 +255,9 @@ def importSurface():
 
 def importObj():
     importGeometry(ftype='obj')
+
+def importPoly():
+    importGeometry(ftype=['poly'])
 
 def importInp():
     importGeometry(ftype='inp')
@@ -609,6 +615,7 @@ base_patterns = [
     ]
 
 def createGrid():
+    from pyformex.plugins import surface_menu
     _data_ = _name_+'createGrid_data'
     dia = Dialog(
         items = [
@@ -644,6 +651,7 @@ def createGrid():
 
 
 def createRectangle():
+    from pyformex.plugins import surface_menu
     _data_ = _name_+'createRectangle_data'
     dia = Dialog(
         items = [
@@ -678,6 +686,7 @@ def createRectangle():
 
 
 def createCylinder():
+    from pyformex.plugins import surface_menu
     _data_ = _name_+'createCylinder_data'
     dia = Dialog(items=[
             _I('name', '__auto__'),
@@ -721,6 +730,7 @@ def createCylinder():
 
 
 def createCone():
+    from pyformex.plugins import surface_menu
     _data_ = _name_+'createCone_data'
     res = {
         'name': '__auto__',
@@ -764,6 +774,7 @@ def createCone():
 
 
 def createSphere():
+    from pyformex.plugins import surface_menu
     _data_ = _name_+'createSphere_data'
     dia = Dialog(
         items = [
@@ -1198,8 +1209,8 @@ def create_menu():
             (utils.fileDescription('pzf').replace('z', '&z'), importPzf),
             (utils.fileDescription('pgf').replace('g', '&g'), importPgf),
             ('&'+utils.fileDescription('surface'), importSurface),
+            ('&'+utils.fileDescription('poly'), importPoly),
             ('&'+utils.fileDescription('tetgen'), importTetgen),
-            ('&'+utils.fileDescription('obj'), importObj),
             ('&'+utils.fileDescription('inp'), importInp),
             ("All known geometry formats", importAny),
             ("Abaqus .inp", [
