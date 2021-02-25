@@ -1,6 +1,6 @@
 #
 ##
-##  This file is part of pyFormex 2.3  (Mon Feb 22 15:38:03 CET 2021)
+##  This file is part of pyFormex 2.4  (Thu Feb 25 13:39:20 CET 2021)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: http://pyformex.org
@@ -48,7 +48,7 @@ from distutils.util import change_root, convert_path
 import manifest
 
 # pyFormex release
-__RELEASE__ = '2.3-r1'
+__RELEASE__ = '2.4'
 
 # The acceleration libraries
 LIB_MODULES = [ 'misc_', 'nurbs_' ]

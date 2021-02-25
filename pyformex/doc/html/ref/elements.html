@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>14. elements — Definition of elements for the Mesh model &#8212; pyFormex 2.3 documentation</title>
+    <title>14. elements — Definition of elements for the Mesh model &#8212; pyFormex 2.4 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="coordsys.html" title="13. coordsys — Coordinate Systems."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -139,7 +139,9 @@ data holders in the <code class="xref py py-class docutils literal notranslate">
 <p>ElementType instances store all data that define a particular geometrical
 entity type and that can not be derived from the plexitude.
 The class is mostly a storage of provided (and sanitized) data.
-All successfully created elements are stored in the class-owned
+Users will seldom have a reason to use it, unless they want to
+add some not predefined elements.</p>
+<p>All successfully created elements are stored in the class-owned
 <a class="reference internal" href="#elements.ElementType.register" title="elements.ElementType.register"><code class="xref py py-attr docutils literal notranslate"><span class="pre">register</span></code></a>, from where they can be looked up by their name.</p>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
@@ -672,78 +674,91 @@ provided, the default element type for this plexitude is returned.</li>
 <dt id="elements.Elems">
 <em class="property">class </em><code class="descclassname">elements.</code><code class="descname">Elems</code><a class="reference internal" href="../_modules/elements.html#Elems"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#elements.Elems" title="Permalink to this definition">¶</a></dt>
 <dd><p>A Connectivity where the eltype is an ElementType subclass.</p>
-<p>This is used to store the connectivity of a <code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code> instance.
+<p>This is a <code class="xref py py-class docutils literal notranslate"><span class="pre">Connectivity</span></code> with knowledge about the
+geometrical meaning of the element type. It is used to store the
+connectivity table of a <code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code> instance.
 It is also used to store some subitems in the <a class="reference internal" href="#elements.ElementType" title="elements.ElementType"><code class="xref py py-class docutils literal notranslate"><span class="pre">ElementType</span></code></a>.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">C</span> <span class="o">=</span> <span class="n">Elems</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">3</span><span class="p">]],</span><span class="s1">&#39;tri3&#39;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span>
-<span class="go">Elems([[0, 1, 2],</span>
-<span class="go">       [0, 1, 3],</span>
-<span class="go">       [0, 5, 3]], eltype=Tri3)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">sel</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">levelSelector</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">sel</span>
-<span class="go">Elems([[0, 1],</span>
-<span class="go">       [1, 2],</span>
-<span class="go">       [2, 0]], eltype=Line2)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span><span class="o">.</span><span class="n">selectNodes</span><span class="p">(</span><span class="n">sel</span><span class="p">)</span>
-<span class="go">Elems([[0, 1],</span>
-<span class="go">      [1, 2],</span>
-<span class="go">      [2, 0],</span>
-<span class="go">      [0, 1],</span>
-<span class="go">      [1, 3],</span>
-<span class="go">      [3, 0],</span>
-<span class="go">      [0, 5],</span>
-<span class="go">      [5, 3],</span>
-<span class="go">      [3, 0]], eltype=Line2)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span><span class="o">.</span><span class="n">selectNodes</span><span class="p">(</span><span class="n">Elems</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">]],</span><span class="n">eltype</span><span class="o">=</span><span class="n">Line2</span><span class="p">))</span>
-<span class="go">Elems([[0, 1],</span>
-<span class="go">       [0, 2],</span>
-<span class="go">       [0, 1],</span>
-<span class="go">       [0, 3],</span>
-<span class="go">       [0, 5],</span>
-<span class="go">       [0, 3]], eltype=Line2)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span><span class="o">.</span><span class="n">selectNodes</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">]])</span>
-<span class="go">Connectivity([[0, 1],</span>
-<span class="go">              [0, 2],</span>
-<span class="go">              [0, 1],</span>
-<span class="go">              [0, 3],</span>
-<span class="go">              [0, 5],</span>
-<span class="go">              [0, 3]])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">hi</span><span class="p">,</span> <span class="n">lo</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">insertLevel</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">hi</span>
-<span class="go">Connectivity([[0, 1, 2],</span>
-<span class="go">              [0, 3, 4],</span>
-<span class="go">              [5, 6, 4]])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">lo</span>
-<span class="go">Elems([[0, 1],</span>
-<span class="go">       [1, 2],</span>
-<span class="go">       [2, 0],</span>
-<span class="go">       [1, 3],</span>
-<span class="go">       [3, 0],</span>
-<span class="go">       [0, 5],</span>
-<span class="go">       [5, 3]], eltype=Line2)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">hi</span><span class="p">,</span> <span class="n">lo</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">insertLevel</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">]])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">hi</span>
-<span class="go">Connectivity([[0, 1, 2],</span>
-<span class="go">              [0, 3, 4],</span>
-<span class="go">              [5, 6, 4]])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">lo</span>
-<span class="go">Connectivity([[0, 1],</span>
-<span class="go">              [1, 2],</span>
-<span class="go">              [2, 0],</span>
-<span class="go">              [1, 3],</span>
-<span class="go">              [3, 0],</span>
-<span class="go">              [0, 5],</span>
-<span class="go">              [5, 3]])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span> <span class="o">=</span> <span class="n">Elems</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">]],</span><span class="s1">&#39;quad4&#39;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">hi</span><span class="p">,</span> <span class="n">lo</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">insertLevel</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">hi</span>
-<span class="go">Connectivity([[0, 1, 2, 2, 2]])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">lo</span>
-<span class="go">Connectivity([[0, 1, 2],</span>
-<span class="go">              [1, 2, 3],</span>
-<span class="go">              [0, 1, 1]])</span>
-</pre></div>
-</div>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>data</strong> (int <a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – The connectivity data to initialize the Elems. The data should be
+2-dim with shape <code class="docutils literal notranslate"><span class="pre">(nelems,nplex)</span></code>, where <code class="docutils literal notranslate"><span class="pre">nelems</span></code> is the number
+of elements and <code class="docutils literal notranslate"><span class="pre">nplex</span></code> is the plexitude of the elements.
+It can be a list, an ndarray or a Connectivity. In the latter case
+it usually shares the storage with that object.</li>
+<li><strong>eltype</strong> (<em>class | str</em>) – The element type of the Elems. It is either a subclass of
+<a class="reference internal" href="#elements.ElementType" title="elements.ElementType"><code class="xref py py-class docutils literal notranslate"><span class="pre">elements.ElementType</span></code></a> or the <code class="xref py py-meth docutils literal notranslate"><span class="pre">name()</span></code> of such a subclass.
+That subclass should have the same plexitude as the connectivity
+data. If not provided and the default element type for that plexitude
+will be used if such exists in <code class="xref py py-attr docutils literal notranslate"><span class="pre">Elementtype.default</span></code>.</li>
+<li><strong>C = Elems</strong><strong>(</strong><strong>[</strong><strong>[</strong><strong>0</strong><strong>,</strong><strong>1</strong><strong>,</strong><strong>2</strong><strong>,</strong><strong>3</strong><strong>]</strong><strong>,</strong><strong>[</strong><strong>4</strong><strong>,</strong><strong>5</strong><strong>,</strong><strong>6</strong><strong>,</strong><strong>7</strong><strong>]</strong><strong>]</strong><strong>)</strong> (<em>&gt;&gt;&gt;</em>) – </li>
+<li><strong>C</strong> (<em>&gt;&gt;&gt;</em>) – </li>
+<li><strong>1</strong><strong>, </strong><strong>2</strong><strong>, </strong><strong>3</strong><strong>]</strong><strong>,</strong> (<a class="reference internal" href="#elements.Elems" title="elements.Elems"><em>Elems</em></a><em>(</em><em>[</em><em>[</em><em>0</em><em>,</em>) – [4, 5, 6, 7]], eltype=Quad4)</li>
+<li><strong>C = Elems</strong><strong>(</strong><strong>[</strong><strong>[</strong><strong>0</strong><strong>,</strong><strong>1</strong><strong>,</strong><strong>2</strong><strong>]</strong><strong>,</strong><strong>[</strong><strong>0</strong><strong>,</strong><strong>1</strong><strong>,</strong><strong>3</strong><strong>]</strong><strong>,</strong><strong>[</strong><strong>0</strong><strong>,</strong><strong>5</strong><strong>,</strong><strong>3</strong><strong>]</strong><strong>]</strong><strong>,</strong><strong>'tri3'</strong><strong>)</strong> (<em>&gt;&gt;&gt;</em>) – </li>
+<li><strong>C</strong> – </li>
+<li><strong>1</strong><strong>, </strong><strong>2</strong><strong>]</strong><strong>,</strong> (<a class="reference internal" href="connectivity.html#connectivity.Connectivity" title="connectivity.Connectivity"><em>Connectivity</em></a><em>(</em><em>[</em><em>[</em><em>0</em><em>,</em>) – [0, 1, 3],
+[0, 5, 3]], eltype=Tri3)</li>
+<li><strong>sel = C.levelSelector</strong><strong>(</strong><strong>1</strong><strong>)</strong> (<em>&gt;&gt;&gt;</em>) – </li>
+<li><strong>sel</strong> (<em>&gt;&gt;&gt;</em>) – </li>
+<li><strong>1</strong><strong>]</strong><strong>,</strong> (<a class="reference internal" href="connectivity.html#connectivity.Connectivity" title="connectivity.Connectivity"><em>Connectivity</em></a><em>(</em><em>[</em><em>[</em><em>0</em><em>,</em>) – [1, 2],
+[2, 0]], eltype=Line2)</li>
+<li><strong>C.selectNodes</strong><strong>(</strong><strong>sel</strong><strong>)</strong> (<em>&gt;&gt;&gt;</em>) – </li>
+<li><strong>1</strong><strong>]</strong><strong>,</strong> – [1, 2],
+[2, 0],
+[0, 1],
+[1, 3],
+[3, 0],
+[0, 5],
+[5, 3],
+[3, 0]], eltype=Line2)</li>
+<li><strong>C.selectNodes</strong><strong>(</strong><strong>Elems</strong><strong>(</strong><strong>[</strong><strong>[</strong><strong>0</strong><strong>,</strong><strong>1</strong><strong>]</strong><strong>,</strong><strong>[</strong><strong>0</strong><strong>,</strong><strong>2</strong><strong>]</strong><strong>]</strong><strong>,</strong><strong>eltype=Line2</strong><strong>)</strong><strong>)</strong> (<em>&gt;&gt;&gt;</em>) – </li>
+<li><strong>1</strong><strong>]</strong><strong>,</strong> – [0, 2],
+[0, 1],
+[0, 3],
+[0, 5],
+[0, 3]], eltype=Line2)</li>
+<li><strong>C.selectNodes</strong><strong>(</strong><strong>[</strong><strong>[</strong><strong>0</strong><strong>,</strong><strong>1</strong><strong>]</strong><strong>,</strong><strong>[</strong><strong>0</strong><strong>,</strong><strong>2</strong><strong>]</strong><strong>]</strong><strong>)</strong> (<em>&gt;&gt;&gt;</em>) – </li>
+<li><strong>1</strong><strong>]</strong><strong>,</strong> – [0, 2],
+[0, 1],
+[0, 3],
+[0, 5],
+[0, 3]])</li>
+<li><strong>hi</strong><strong>, </strong><strong>lo = C.insertLevel</strong><strong>(</strong><strong>1</strong><strong>)</strong> (<em>&gt;&gt;&gt;</em>) – </li>
+<li><strong>hi</strong> (<em>&gt;&gt;&gt;</em>) – </li>
+<li><strong>1</strong><strong>, </strong><strong>2</strong><strong>]</strong><strong>,</strong> – [0, 3, 4],
+[5, 6, 4]])</li>
+<li><strong>lo</strong> (<em>&gt;&gt;&gt;</em>) – </li>
+<li><strong>1</strong><strong>]</strong><strong>,</strong> – [1, 2],
+[2, 0],
+[1, 3],
+[3, 0],
+[0, 5],
+[5, 3]], eltype=Line2)</li>
+<li><strong>hi</strong><strong>, </strong><strong>lo = C.insertLevel</strong><strong>(</strong><strong>[</strong><strong>[</strong><strong>0</strong><strong>,</strong><strong>1</strong><strong>]</strong><strong>,</strong><strong>[</strong><strong>1</strong><strong>,</strong><strong>2</strong><strong>]</strong><strong>,</strong><strong>[</strong><strong>2</strong><strong>,</strong><strong>0</strong><strong>]</strong><strong>]</strong><strong>)</strong> (<em>&gt;&gt;&gt;</em>) – </li>
+<li><strong>hi</strong> – </li>
+<li><strong>1</strong><strong>, </strong><strong>2</strong><strong>]</strong><strong>,</strong> – [0, 3, 4],
+[5, 6, 4]])</li>
+<li><strong>lo</strong> – </li>
+<li><strong>1</strong><strong>]</strong><strong>,</strong> – [1, 2],
+[2, 0],
+[1, 3],
+[3, 0],
+[0, 5],
+[5, 3]])</li>
+<li><strong>C = Elems</strong><strong>(</strong><strong>[</strong><strong>[</strong><strong>0</strong><strong>,</strong><strong>1</strong><strong>,</strong><strong>2</strong><strong>,</strong><strong>3</strong><strong>]</strong><strong>]</strong><strong>,</strong><strong>'quad4'</strong><strong>)</strong> (<em>&gt;&gt;&gt;</em>) – </li>
+<li><strong>hi</strong><strong>, </strong><strong>lo = C.insertLevel</strong><strong>(</strong><strong>[</strong><strong>[</strong><strong>0</strong><strong>,</strong><strong>1</strong><strong>,</strong><strong>2</strong><strong>]</strong><strong>,</strong><strong>[</strong><strong>1</strong><strong>,</strong><strong>2</strong><strong>,</strong><strong>3</strong><strong>]</strong><strong>,</strong><strong>[</strong><strong>0</strong><strong>,</strong><strong>1</strong><strong>,</strong><strong>1</strong><strong>]</strong><strong>,</strong><strong>[</strong><strong>0</strong><strong>,</strong><strong>0</strong><strong>,</strong><strong>1</strong><strong>]</strong><strong>,</strong><strong>[</strong><strong>1</strong><strong>,</strong><strong>0</strong><strong>,</strong><strong>0</strong><strong>]</strong><strong>]</strong><strong>)</strong> (<em>&gt;&gt;&gt;</em>) – </li>
+<li><strong>hi</strong> – </li>
+<li><strong>1</strong><strong>, </strong><strong>2</strong><strong>, </strong><strong>2</strong><strong>, </strong><strong>2</strong><strong>]</strong><strong>]</strong><strong>)</strong> (<a class="reference internal" href="connectivity.html#connectivity.Connectivity" title="connectivity.Connectivity"><em>Connectivity</em></a><em>(</em><em>[</em><em>[</em><em>0</em><em>,</em>) – </li>
+<li><strong>lo</strong> – </li>
+<li><strong>1</strong><strong>, </strong><strong>2</strong><strong>]</strong><strong>,</strong> – [1, 2, 3],
+[0, 1, 1]])</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
 <dl class="method">
 <dt id="elements.Elems.levelSelector">
 <code class="descname">levelSelector</code><span class="sig-paren">(</span><em>level</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/elements.html#Elems.levelSelector"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#elements.Elems.levelSelector" title="Permalink to this definition">¶</a></dt>
@@ -1064,7 +1079,7 @@ that are only connected to a single element.</p>
         <li class="right" >
           <a href="coordsys.html" title="13. coordsys — Coordinate Systems."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1072,7 +1087,7 @@ that are only connected to a single element.</p>
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 22, 2021.
+      Last updated on Feb 25, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

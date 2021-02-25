@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>20. geomtools — Basic geometrical operations. &#8212; pyFormex 2.3 documentation</title>
+    <title>20. geomtools — Basic geometrical operations. &#8212; pyFormex 2.4 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="geomfile.html" title="19. geomfile — Export/import of files in pyFormex’s native PGF format"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1262,6 +1262,82 @@ at the nodes is returned.</p>
 </dd></dl>
 
 <dl class="function">
+<dt id="geomtools.split_polygon">
+<code class="descclassname">geomtools.</code><code class="descname">split_polygon</code><span class="sig-paren">(</span><em>coords</em>, <em>faces</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#split_polygon"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.split_polygon" title="Permalink to this definition">¶</a></dt>
+<dd><p>Split polygons into two simpler ones.</p>
+<p>All input polygons should have the same plexitude. They are split
+along the shortest diagonal giving a maximal plexitude difference
+of 1.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>coords</strong> (<a class="reference internal" href="coords.html#coords.Coords" title="coords.Coords"><em>Coords</em></a>) – The vertices of the polygons.</li>
+<li><strong>faces</strong> (<a class="reference internal" href="connectivity.html#connectivity.Connectivity" title="connectivity.Connectivity"><em>Connectivity</em></a>) – Connectivity of the faces.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>list of Connectivity</em> – Two Connectivity table with the two halves of the input
+polygons. If the input plexitude (nplex) is even, both
+have the same plexitude (nplex+2)/2; if nplex is uneven,
+the first will have a plexitude that is one higher than
+the second: (nplex+3)/2 and (nplex+1)/2.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><a class="reference internal" href="#geomtools.splitPolygon" title="geomtools.splitPolygon"><code class="xref py py-func docutils literal notranslate"><span class="pre">splitPolygon()</span></code></a></dt>
+<dd>splits sets of polygons with different plexitude</dd>
+</dl>
+</div>
+</dd></dl>
+
+<dl class="function">
+<dt id="geomtools.splitPolygon">
+<code class="descclassname">geomtools.</code><code class="descname">splitPolygon</code><span class="sig-paren">(</span><em>coords</em>, <em>faces</em>, <em>mplex=4</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#splitPolygon"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.splitPolygon" title="Permalink to this definition">¶</a></dt>
+<dd><p>Split sets of polygons into simpler ones with a maximum plexitude.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>coords</strong> (<a class="reference internal" href="coords.html#coords.Coords" title="coords.Coords"><em>Coords</em></a>) – The vertices of the polygons.</li>
+<li><strong>faces</strong> (<em>dict | Connectivity</em>) – <p>A dictionary where the keys are the plexitudes of the polygons
+and the values are Connectivity tables defining all the polygons
+of that plexitude.</p>
+<p>A single Connectivity table may be specified instead of a dict.</p>
+</li>
+<li><strong>mplex</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – The maximal plexitude of the output polygons. This should be
+at least 3 and smaller than the largest key in faces, or there
+is nothing to be split. A value of 4 will produce quads and
+triangles. A value 3 will produce only triangles.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>dict</em> – The result is a dictionary like the input, but where all polygons
+with plexitude larger than mplex have been split into smaller ones.
+For example, with mplex=4, all 5-plex polygons are split into a
+quad and a triangle and 6-plex polygons into two quads.
+With mplex=3, 5-plex polygons would be split into three triangles
+and 6-plex polygons into four triangles.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><a class="reference internal" href="#geomtools.split_polygon" title="geomtools.split_polygon"><code class="xref py py-func docutils literal notranslate"><span class="pre">split_polygon()</span></code></a></dt>
+<dd>split single plexitude polygons in two</dd>
+</dl>
+</div>
+</dd></dl>
+
+<dl class="function">
 <dt id="geomtools.triangleInCircle">
 <code class="descclassname">geomtools.</code><code class="descname">triangleInCircle</code><span class="sig-paren">(</span><em>x</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#triangleInCircle"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.triangleInCircle" title="Permalink to this definition">¶</a></dt>
 <dd><p>Compute the incircles of the triangles x.</p>
@@ -1715,7 +1791,7 @@ equivalent:</p>
         <li class="right" >
           <a href="geomfile.html" title="19. geomfile — Export/import of files in pyFormex’s native PGF format"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1723,7 +1799,7 @@ equivalent:</p>
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 22, 2021.
+      Last updated on Feb 25, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

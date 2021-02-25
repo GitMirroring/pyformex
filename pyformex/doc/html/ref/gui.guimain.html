@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>44. gui.guimain — Graphical User Interface for pyFormex. &#8212; pyFormex 2.3 documentation</title>
+    <title>43. gui.guimain — Graphical User Interface for pyFormex. &#8212; pyFormex 2.4 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -43,8 +43,8 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="45. gui.menu — Menus for the pyFormex GUI." href="gui.menu.html" />
-    <link rel="prev" title="43. gui.guifunc — GUI support functions." href="gui.guifunc.html" />
+    <link rel="next" title="44. gui.menu — Menus for the pyFormex GUI." href="gui.menu.html" />
+    <link rel="prev" title="42. gui.guifunc — GUI support functions." href="gui.guifunc.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -66,12 +66,12 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="gui.menu.html" title="45. gui.menu — Menus for the pyFormex GUI."
+          <a href="gui.menu.html" title="44. gui.menu — Menus for the pyFormex GUI."
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="gui.guifunc.html" title="43. gui.guifunc — GUI support functions."
+          <a href="gui.guifunc.html" title="42. gui.guifunc — GUI support functions."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -83,19 +83,19 @@
 
   <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">44. <code class="docutils literal notranslate"><span class="pre">gui.guimain</span></code> — Graphical User Interface for pyFormex.</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-gui-guimain">44.1. Classes defined in module gui.guimain</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-gui-guimain">44.2. Functions defined in module gui.guimain</a></li>
+<li><a class="reference internal" href="#">43. <code class="docutils literal notranslate"><span class="pre">gui.guimain</span></code> — Graphical User Interface for pyFormex.</a><ul>
+<li><a class="reference internal" href="#classes-defined-in-module-gui-guimain">43.1. Classes defined in module gui.guimain</a></li>
+<li><a class="reference internal" href="#functions-defined-in-module-gui-guimain">43.2. Functions defined in module gui.guimain</a></li>
 </ul>
 </li>
 </ul>
 
   <h4>Previous topic</h4>
   <p class="topless"><a href="gui.guifunc.html"
-                        title="previous chapter">43. <code class="docutils literal notranslate"><span class="pre">gui.guifunc</span></code> — GUI support functions.</a></p>
+                        title="previous chapter">42. <code class="docutils literal notranslate"><span class="pre">gui.guifunc</span></code> — GUI support functions.</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="gui.menu.html"
-                        title="next chapter">45. <code class="docutils literal notranslate"><span class="pre">gui.menu</span></code> — Menus for the pyFormex GUI.</a></p>
+                        title="next chapter">44. <code class="docutils literal notranslate"><span class="pre">gui.menu</span></code> — Menus for the pyFormex GUI.</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -118,11 +118,11 @@
           <div class="body" role="main">
             
   <div class="section" id="module-gui.guimain">
-<span id="gui-guimain-graphical-user-interface-for-pyformex"></span><span id="sec-ref-gui-guimain"></span><h1>44. <a class="reference internal" href="#module-gui.guimain" title="gui.guimain: Graphical User Interface for pyFormex."><code class="xref py py-mod docutils literal notranslate"><span class="pre">gui.guimain</span></code></a> — Graphical User Interface for pyFormex.<a class="headerlink" href="#module-gui.guimain" title="Permalink to this headline">¶</a></h1>
+<span id="gui-guimain-graphical-user-interface-for-pyformex"></span><span id="sec-ref-gui-guimain"></span><h1>43. <a class="reference internal" href="#module-gui.guimain" title="gui.guimain: Graphical User Interface for pyFormex."><code class="xref py py-mod docutils literal notranslate"><span class="pre">gui.guimain</span></code></a> — Graphical User Interface for pyFormex.<a class="headerlink" href="#module-gui.guimain" title="Permalink to this headline">¶</a></h1>
 <p>This module contains the main functions responsible for constructing
 and starting the pyFormex GUI.</p>
 <div class="section" id="classes-defined-in-module-gui-guimain">
-<h2>44.1. Classes defined in module gui.guimain<a class="headerlink" href="#classes-defined-in-module-gui-guimain" title="Permalink to this headline">¶</a></h2>
+<h2>43.1. Classes defined in module gui.guimain<a class="headerlink" href="#classes-defined-in-module-gui-guimain" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="gui.guimain.Board">
 <em class="property">class </em><code class="descclassname">gui.guimain.</code><code class="descname">Board</code><span class="sig-paren">(</span><em>parent=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#Board"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.Board" title="Permalink to this definition">¶</a></dt>
@@ -486,7 +486,7 @@ a scientific international community.</p>
 
 </div>
 <div class="section" id="functions-defined-in-module-gui-guimain">
-<h2>44.2. Functions defined in module gui.guimain<a class="headerlink" href="#functions-defined-in-module-gui-guimain" title="Permalink to this headline">¶</a></h2>
+<h2>43.2. Functions defined in module gui.guimain<a class="headerlink" href="#functions-defined-in-module-gui-guimain" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="gui.guimain.hasDRI">
 <code class="descclassname">gui.guimain.</code><code class="descname">hasDRI</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/guimain.html#hasDRI"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.guimain.hasDRI" title="Permalink to this definition">¶</a></dt>
@@ -641,12 +641,12 @@ Qt wil remove the recognized Qt and X11 options.</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="gui.menu.html" title="45. gui.menu — Menus for the pyFormex GUI."
+          <a href="gui.menu.html" title="44. gui.menu — Menus for the pyFormex GUI."
              >next</a> |</li>
         <li class="right" >
-          <a href="gui.guifunc.html" title="43. gui.guifunc — GUI support functions."
+          <a href="gui.guifunc.html" title="42. gui.guifunc — GUI support functions."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -654,7 +654,7 @@ Qt wil remove the recognized Qt and X11 options.</p>
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 22, 2021.
+      Last updated on Feb 25, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

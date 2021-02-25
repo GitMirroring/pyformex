@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>formex &#8212; pyFormex 2.3 documentation</title>
+    <title>formex &#8212; pyFormex 2.4 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,7 +97,7 @@
   <h1>Source code for formex</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 2.3  (Mon Feb 22 15:38:03 CET 2021)</span>
+<span class="c1">##  This file is part of pyFormex 2.4  (Thu Feb 25 13:39:20 CET 2021)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
@@ -1934,7 +1934,7 @@
         <span class="c1">## guaranteed that either none or all formices in P have props.</span>
         <span class="k">return</span> <span class="n">Formex</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">P</span><span class="p">)</span></div>
 
-    <span class="c1"># TODO:  deprecate replic, but beware: it is used a lot!!!!</span>
+    <span class="c1"># TODO:  deprecate replicm, but beware: it is used a lot!!!!</span>
     <span class="c1"># so maybe keep for compatibility reasons.</span>
     <span class="c1"># @utils.deprecated_by(&#39;Formex.replicm&#39;,&#39;Formex.repm&#39;)</span>
 <div class="viewcode-block" id="Formex.replicm"><a class="viewcode-back" href="../ref/formex.html#formex.Formex.replicm">[docs]</a>    <span class="k">def</span> <span class="nf">replicm</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="nb">dir</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)):</span>
@@ -1949,8 +1949,9 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">repm</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="nb">dir</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="n">step</span><span class="p">)</span></div>
 
-<div class="viewcode-block" id="Formex.rosette"><a class="viewcode-back" href="../ref/formex.html#formex.Formex.rosette">[docs]</a>    <span class="k">def</span> <span class="nf">rosette</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">angle</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">around</span><span class="o">=</span><span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">),</span> <span class="n">angle_spec</span><span class="o">=</span><span class="n">at</span><span class="o">.</span><span class="n">DEG</span><span class="p">,</span>
-                <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+    <span class="c1"># TODO: can be moved to Coords class</span>
+<div class="viewcode-block" id="Formex.rosette"><a class="viewcode-back" href="../ref/formex.html#formex.Formex.rosette">[docs]</a>    <span class="k">def</span> <span class="nf">rosette</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">angle</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">around</span><span class="o">=</span><span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">),</span>
+                <span class="n">angle_spec</span><span class="o">=</span><span class="n">at</span><span class="o">.</span><span class="n">DEG</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Create rotational replications of a Formex.</span>
 
 <span class="sd">        Parameters</span>
@@ -1958,7 +1959,8 @@
 <span class="sd">        n: int</span>
 <span class="sd">            Number of copies to create</span>
 <span class="sd">        angle: float</span>
-<span class="sd">            Angle between successive copies.</span>
+<span class="sd">            Angle between successive copies. If not provided, it is set to</span>
+<span class="sd">            360 / n.</span>
 <span class="sd">        axis: int or (3,) float :term:`array_like`</span>
 <span class="sd">            The rotation axis. If an int</span>
 <span class="sd">            one of 0,1,2, specifying a global axis, or a vector with 3 components</span>
@@ -2001,9 +2003,8 @@
 <span class="sd">                 [-1.,  2.,  0.]]])</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="s1">&#39;point&#39;</span> <span class="ow">in</span> <span class="n">kargs</span><span class="p">:</span>
-            <span class="n">utils</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s1">&#39;warn_formex_rosette&#39;</span><span class="p">)</span>
-            <span class="n">around</span> <span class="o">=</span> <span class="n">kargs</span><span class="p">[</span><span class="s1">&#39;point&#39;</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">angle</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">angle</span> <span class="o">=</span> <span class="mf">360.</span> <span class="o">/</span> <span class="n">n</span>
         <span class="n">f</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span> <span class="o">-</span> <span class="n">around</span>
         <span class="n">f</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">f</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)])</span>
         <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
@@ -3135,7 +3136,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -3143,7 +3144,7 @@
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 22, 2021.
+      Last updated on Feb 25, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
