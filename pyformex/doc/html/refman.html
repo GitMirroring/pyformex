@@ -148,7 +148,7 @@ functionality for specific applications.</li>
 </ul>
 <p>Some of the modules are loaded automatically when pyFormex is
 started. Currently this is the case with the modules
-<a class="reference internal" href="ref/coords.html#module-coords" title="coords: A structured collection of 3D coordinates."><code class="xref py py-mod docutils literal notranslate"><span class="pre">coords</span></code></a>, <a class="reference internal" href="ref/formex.html#module-formex" title="formex: Formex algebra in Python"><code class="xref py py-mod docutils literal notranslate"><span class="pre">formex</span></code></a>, <a class="reference internal" href="ref/arraytools.html#module-arraytools" title="arraytools: A collection of numerical utilities."><code class="xref py py-mod docutils literal notranslate"><span class="pre">arraytools</span></code></a>, <a class="reference internal" href="ref/script.html#module-script" title="script: Basic pyFormex script functions"><code class="xref py py-mod docutils literal notranslate"><span class="pre">script</span></code></a> and, if the GUI is used, <code class="xref py py-mod docutils literal notranslate"><span class="pre">draw</span></code> and <code class="xref py py-mod docutils literal notranslate"><span class="pre">colors</span></code>.
+<a class="reference internal" href="ref/coords.html#module-coords" title="coords: A structured collection of 3D coordinates."><code class="xref py py-mod docutils literal notranslate"><span class="pre">coords</span></code></a>, <a class="reference internal" href="ref/formex.html#module-formex" title="formex: Formex algebra in Python"><code class="xref py py-mod docutils literal notranslate"><span class="pre">formex</span></code></a>, <a class="reference internal" href="ref/arraytools.html#module-arraytools" title="arraytools: A collection of numerical utilities."><code class="xref py py-mod docutils literal notranslate"><span class="pre">arraytools</span></code></a>, <code class="xref py py-mod docutils literal notranslate"><span class="pre">script</span></code> and, if the GUI is used, <code class="xref py py-mod docutils literal notranslate"><span class="pre">draw</span></code> and <code class="xref py py-mod docutils literal notranslate"><span class="pre">colors</span></code>.
 All the public definitions in these modules are available to pyFormex
 scripts without explicitly importing them. Also available is the complete
 <a class="reference external" href="https://numpy.org/doc/stable/reference/index.html#module-numpy" title="(in NumPy v1.20)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">numpy</span></code></a> namespace, because it is imported by <a class="reference internal" href="ref/arraytools.html#module-arraytools" title="arraytools: A collection of numerical utilities."><code class="xref py py-mod docutils literal notranslate"><span class="pre">arraytools</span></code></a>.</p>
@@ -164,9 +164,7 @@ the need to explicitely import them.</p>
 <li class="toctree-l1"><a class="reference internal" href="ref/formex.html">2. <code class="docutils literal notranslate"><span class="pre">formex</span></code> — Formex algebra in Python</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ref/mesh.html">3. <code class="docutils literal notranslate"><span class="pre">mesh</span></code> — Finite element meshes in pyFormex.</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ref/arraytools.html">4. <code class="docutils literal notranslate"><span class="pre">arraytools</span></code> — A collection of numerical utilities.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/script.html">5. <code class="docutils literal notranslate"><span class="pre">script</span></code> — Basic pyFormex script functions</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/gui.draw.html">6. <code class="docutils literal notranslate"><span class="pre">gui.draw</span></code> — Create 3D graphical representations.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/opengl.colors.html">7. <code class="docutils literal notranslate"><span class="pre">opengl.colors</span></code> — Playing with colors.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/opengl.colors.html">5. <code class="docutils literal notranslate"><span class="pre">opengl.colors</span></code> — Playing with colors.</a></li>
 </ul>
 </div>
 </div>
@@ -227,20 +225,19 @@ elsewhere.</p>
 <p>These modules create the components of the pyFormex GUI. They are located under pyformex/gui. They depend on the Qt4 framework.</p>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="ref/gui.appMenu.html">40. <code class="docutils literal notranslate"><span class="pre">gui.appMenu</span></code> — Menu with pyFormex apps.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/gui.colorscale.html">41. <code class="docutils literal notranslate"><span class="pre">gui.colorscale</span></code> — Mapping numerical values into colors.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/gui.drawlock.html">42. <code class="docutils literal notranslate"><span class="pre">gui.drawlock</span></code> — A locking mechanism for the drawing functions.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/gui.guifunc.html">43. <code class="docutils literal notranslate"><span class="pre">gui.guifunc</span></code> — GUI support functions.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/gui.guimain.html">44. <code class="docutils literal notranslate"><span class="pre">gui.guimain</span></code> — Graphical User Interface for pyFormex.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/gui.menu.html">45. <code class="docutils literal notranslate"><span class="pre">gui.menu</span></code> — Menus for the pyFormex GUI.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/gui.image.html">46. <code class="docutils literal notranslate"><span class="pre">gui.image</span></code> — Saving OpenGL renderings to image files.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/gui.imageViewer.html">47. <code class="docutils literal notranslate"><span class="pre">gui.imageViewer</span></code> — A general image viewer</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/gui.pyconsole.html">48. <code class="docutils literal notranslate"><span class="pre">gui.pyconsole</span></code> — Interactive Python interpreter for pyFormex.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/gui.signals.html">49. <code class="docutils literal notranslate"><span class="pre">gui.signals</span></code> — signals.py: Definition of our own signals used in the GUI communication.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/gui.toolbar.html">50. <code class="docutils literal notranslate"><span class="pre">gui.toolbar</span></code> — Toolbars for the pyFormex GUI.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/gui.viewport.html">51. <code class="docutils literal notranslate"><span class="pre">gui.viewport</span></code> — Interactive OpenGL Canvas embedded in a Qt widget.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/gui.views.html">52. <code class="docutils literal notranslate"><span class="pre">gui.views</span></code> — Predefined camera viewing directions</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/gui.widgets.html">53. <code class="docutils literal notranslate"><span class="pre">gui.widgets</span></code> — Widgets and dialogs for the pyFormex GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/gui.colorscale.html">40. <code class="docutils literal notranslate"><span class="pre">gui.colorscale</span></code> — Mapping numerical values into colors.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/gui.drawlock.html">41. <code class="docutils literal notranslate"><span class="pre">gui.drawlock</span></code> — A locking mechanism for the drawing functions.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/gui.guifunc.html">42. <code class="docutils literal notranslate"><span class="pre">gui.guifunc</span></code> — GUI support functions.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/gui.guimain.html">43. <code class="docutils literal notranslate"><span class="pre">gui.guimain</span></code> — Graphical User Interface for pyFormex.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/gui.menu.html">44. <code class="docutils literal notranslate"><span class="pre">gui.menu</span></code> — Menus for the pyFormex GUI.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/gui.image.html">45. <code class="docutils literal notranslate"><span class="pre">gui.image</span></code> — Saving OpenGL renderings to image files.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/gui.imageViewer.html">46. <code class="docutils literal notranslate"><span class="pre">gui.imageViewer</span></code> — A general image viewer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/gui.pyconsole.html">47. <code class="docutils literal notranslate"><span class="pre">gui.pyconsole</span></code> — Interactive Python interpreter for pyFormex.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/gui.signals.html">48. <code class="docutils literal notranslate"><span class="pre">gui.signals</span></code> — signals.py: Definition of our own signals used in the GUI communication.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/gui.toolbar.html">49. <code class="docutils literal notranslate"><span class="pre">gui.toolbar</span></code> — Toolbars for the pyFormex GUI.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/gui.viewport.html">50. <code class="docutils literal notranslate"><span class="pre">gui.viewport</span></code> — Interactive OpenGL Canvas embedded in a Qt widget.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/gui.views.html">51. <code class="docutils literal notranslate"><span class="pre">gui.views</span></code> — Predefined camera viewing directions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/gui.widgets.html">52. <code class="docutils literal notranslate"><span class="pre">gui.widgets</span></code> — Widgets and dialogs for the pyFormex GUI</a></li>
 </ul>
 </div>
 </div>
