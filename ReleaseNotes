@@ -32,7 +32,7 @@
 
 pyFormex 2.4 Releasenotes
 =========================
-This version fixes an import bug in the 2.2 and 2.3 releases. Users
+This version fixes an important bug in the 2.2 and 2.3 releases. Users
 of those versions should upgrade. This also adds some interesting
 new features.
 
