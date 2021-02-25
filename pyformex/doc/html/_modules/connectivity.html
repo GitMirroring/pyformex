@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>connectivity &#8212; pyFormex 2.3 documentation</title>
+    <title>connectivity &#8212; pyFormex 2.4 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,7 +97,7 @@
   <h1>Source code for connectivity</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 2.3  (Mon Feb 22 15:38:03 CET 2021)</span>
+<span class="c1">##  This file is part of pyFormex 2.4  (Thu Feb 25 10:34:28 CET 2021)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
@@ -199,11 +199,7 @@
 <span class="sd">        The element type associated with the Connectivity. It can be either</span>
 <span class="sd">        a subclass of:class:`elements.ElementType` or the ``name`` of such</span>
 <span class="sd">        a subclass.</span>
-<span class="sd">        If not provided, a non-typed Connectivity will result. If that is</span>
-<span class="sd">        used to create a :class:`Mesh`, the proper element type will have to</span>
-<span class="sd">        be specified at Mesh creation time. If the Connectivity will be used</span>
-<span class="sd">        for other purposes, the element type may not be needed</span>
-<span class="sd">        or not be important.</span>
+<span class="sd">        If not provided, a non-typed Connectivity will result.</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
@@ -213,8 +209,17 @@
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
+<span class="sd">    The Connectivity class has no knowledge about the geometrical meaning</span>
+<span class="sd">    of the element types. In most cases the use of its subclass</span>
+<span class="sd">    :class:`~elements.Elems` is therefore more appropriate.</span>
+
 <span class="sd">    Empty Connectivities with ``nelems==0`` and ``nplex &gt; 0`` can be useful,</span>
 <span class="sd">    but a Connectivity with ``nplex==0`` generally is not.</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    :class:`~elements.Elems`: a subclass that holds geometrical information</span>
+<span class="sd">        about the element types and is used to create :class:`Mesh` geometries.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -1892,7 +1897,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -1900,7 +1905,7 @@
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 22, 2021.
+      Last updated on Feb 25, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

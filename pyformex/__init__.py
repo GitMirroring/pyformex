@@ -1,6 +1,6 @@
 #
 ##
-##  This file is part of pyFormex 2.3  (Mon Feb 22 15:38:03 CET 2021)
+##  This file is part of pyFormex 2.4  (Thu Feb 25 10:34:28 CET 2021)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: http://pyformex.org
@@ -37,7 +37,7 @@ import logging
 import logging.config
 
 __prog__ = "pyformex"
-__version__ = "2.3-r1"
+__version__ = "2.4"
 __revision__ = __version__
 __branch__ = "master"
 Copyright = 'Copyright (C) 2004-2021 Benedict Verhegghe'

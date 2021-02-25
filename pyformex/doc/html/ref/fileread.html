@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>16. fileread — Read geometry from files in a number of formats. &#8212; pyFormex 2.3 documentation</title>
+    <title>16. fileread — Read geometry from files in a number of formats. &#8212; pyFormex 2.4 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="field.html" title="15. field — Field data defined over a geometry."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -131,19 +131,25 @@ well known standardized formats.</p>
 native format that can be efficiently read back into pyformex.
 The format is portable over different pyFormex versions and
 even to other software.</p>
-<ul class="simple">
-<li><cite>filename</cite>: the name of an existing pyFormex Geometry File. If the
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>filename</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – The name of an existing pyFormex Geometry File. If the
 filename ends on ‘.gz’, it is considered to be a gzipped file and
-will be uncompressed transparently during the reading.</li>
-</ul>
-<p>Returns a dictionary with the geometric objects read from the file.
+will be uncompressed transparently during the reading.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>dict</em> – A dictionary with the geometric objects read from the file.
 If object names were stored in the file, they will be used as the keys.
-Else, default names will be provided.</p>
+Else, default names will be provided.</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="function">
 <dt id="fileread.readOFF">
-<code class="descclassname">fileread.</code><code class="descname">readOFF</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/fileread.html#readOFF"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#fileread.readOFF" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">fileread.</code><code class="descname">readOFF</code><span class="sig-paren">(</span><em>filename</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/fileread.html#readOFF"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#fileread.readOFF" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read a surface mesh from an OFF file.</p>
 <div class="admonition note">
 <p class="first admonition-title">Note</p>
@@ -153,7 +159,7 @@ Else, default names will be provided.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>fn</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – The name of a file in OFF format, commonly having a suffix ‘.off’.
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>filename</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – The name of a file in OFF format, commonly having a suffix ‘.off’.
 If the name ends with ‘.off.gz’ or ‘.off.bz2’, then the file will
 transparently be uncompressed during reading.</td>
 </tr>
@@ -185,32 +191,39 @@ transparently be uncompressed during reading.</td>
 
 <dl class="function">
 <dt id="fileread.readOBJ">
-<code class="descclassname">fileread.</code><code class="descname">readOBJ</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/fileread.html#readOBJ"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#fileread.readOBJ" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">fileread.</code><code class="descname">readOBJ</code><span class="sig-paren">(</span><em>filename</em>, <em>mplex=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/fileread.html#readOBJ"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#fileread.readOBJ" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read a mesh from an OBJ file.</p>
-<p>Reads the mesh data from a wavefront .obj file.
-Currently only handles ‘tri3’ or ‘quad4’ mesh data.
-It does not handle relative indexing, subobjects, groups, lines,
-splines, beziers, materials.</p>
+<p>Reads the mesh data from a wavefront .obj file.</p>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>fn</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – The name of a file in OBJ format, commonly having a suffix ‘.obj’.
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>filename</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – The name of a file in OBJ format, commonly having a suffix ‘.obj’.
 If the name ends with ‘.obj.gz’ or ‘.obj.bz2’, the file will
-transparently be uncompressed during reading.</td>
-</tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><ul class="simple">
-<li><strong>coords</strong> (<em>float array (ncoords, 3)</em>) – The coordinates of all vertices.</li>
-<li><strong>elems</strong> (<em>dict</em>) – int array (nelems, nplex)
-The element connectivity table, of eltype ‘tri3’ or ‘quad4’</li>
+transparently be uncompressed during reading.</li>
+<li><strong>mplex</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em>, </em><em>optional</em>) – The maximum plexitude of the output polygons. If provided, polygons
+with a higher plexitude will be split into smaller ones. For example
+with mplex=4, polygons with 5 or more vertices will be split into
+quads and triangles.</li>
 </ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><ul class="simple">
+<li><strong>coords</strong> (<em>float array (ncoords, 3)</em>) – The coordinates of all vertices.</li>
+<li><strong>faces</strong> (<em>dict</em>) – A dict where the keys are plexitudes (&lt;= mplex) and the values are
+the Connectivity tables of all the polygons of the plexitude.</li>
+</ul>
+</p>
 </td>
 </tr>
 </tbody>
 </table>
 <p class="rubric">Notes</p>
-<p>Currently, our version only returns the vertex coordinates, and throws
-away the normals and texture data.</p>
+<p>Currently only handles polygons.
+It does not handle relative indexing, subobjects, groups, lines,
+splines, beziers, materials.
+Normals and texture coordinates are read but not returned.</p>
 <p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">.filewrite</span> <span class="k">import</span> <span class="n">writeOBJ</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">&#39;test_filewrite.obj&#39;</span><span class="p">)</span>
@@ -229,14 +242,66 @@ away the normals and texture data.</p>
 </dd></dl>
 
 <dl class="function">
+<dt id="fileread.readPLY">
+<code class="descclassname">fileread.</code><code class="descname">readPLY</code><span class="sig-paren">(</span><em>filename</em>, <em>mplex=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/fileread.html#readPLY"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#fileread.readPLY" title="Permalink to this definition">¶</a></dt>
+<dd><p>Read polygons from a PLY file.</p>
+<p>Reads the polygon data from a stanford .ply file and possibly
+splits the high plexitude polygons into smaller ones.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>filename</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – The name of a file in PLY format, commonly having a suffix ‘.ply’.
+Ascii as well as binary formats are supported
+If the name ends with ‘.ply.gz’ or ‘.ply.bz2’, the file will
+transparently be uncompressed during reading.</li>
+<li><strong>mplex</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em>, </em><em>optional</em>) – The maximum plexitude of the output polygons. If provided, polygons
+with a higher plexitude will be split into smaller ones. For example
+with mplex=4, polygons with 5 or more vertices will be split into
+quads and triangles.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><ul class="simple">
+<li><strong>coords</strong> (<em>float array (ncoords, 3)</em>) – The coordinates of all vertices.</li>
+<li><strong>faces</strong> (<em>dict</em>) – A dict where the keys are plexitudes (&lt;= mplex) and the values are
+the Connectivity tables of all the polygons of the plexitude.</li>
+</ul>
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Notes</p>
+<p>This uses plyfile from <a class="reference external" href="https://github.com/dranjan/python-plyfile">https://github.com/dranjan/python-plyfile</a>
+to read the PLY file.</p>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">.filewrite</span> <span class="k">import</span> <span class="n">writePLY</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">&#39;test_filewrite.ply&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">M</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;quad4&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">writePLY</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">M</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">coords</span><span class="p">,</span> <span class="n">elems</span> <span class="o">=</span> <span class="n">readPLY</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">coords</span><span class="p">)</span>
+<span class="go">[[ 0.  0.  0.]</span>
+<span class="go"> [ 1.  0.  0.]</span>
+<span class="go"> [ 1.  1.  0.]</span>
+<span class="go"> [ 0.  1.  0.]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">elems</span><span class="p">)</span>
+<span class="go">{4: array([[0, 1, 2, 3]])}</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="function">
 <dt id="fileread.readGTS">
-<code class="descclassname">fileread.</code><code class="descname">readGTS</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/fileread.html#readGTS"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#fileread.readGTS" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">fileread.</code><code class="descname">readGTS</code><span class="sig-paren">(</span><em>filename</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/fileread.html#readGTS"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#fileread.readGTS" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read a surface mesh from a GTS file.</p>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>fn</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – The name of a file in GTS format, commonly having a suffix ‘.gts’.
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>filename</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – The name of a file in GTS format, commonly having a suffix ‘.gts’.
 If the name ends with ‘.gts.gz’ or ‘.gts.bz2’, then the file will
 transparently be uncompressed during reading.</td>
 </tr>
@@ -275,13 +340,13 @@ transparently be uncompressed during reading.</td>
 
 <dl class="function">
 <dt id="fileread.readSTL">
-<code class="descclassname">fileread.</code><code class="descname">readSTL</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/fileread.html#readSTL"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#fileread.readSTL" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">fileread.</code><code class="descname">readSTL</code><span class="sig-paren">(</span><em>filename</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/fileread.html#readSTL"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#fileread.readSTL" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read a surface mesh from an STL file.</p>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>fn</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – The name of a file in STL format, commonly having a suffix ‘.stl’.
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>filename</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – The name of a file in STL format, commonly having a suffix ‘.stl’.
 If the name ends with ‘.gz’ or ‘.bz2’, then the file will
 transparently be uncompressed during reading.</td>
 </tr>
@@ -389,11 +454,11 @@ to be used directly.</p>
 
 <dl class="function">
 <dt id="fileread.read_stl_cvt">
-<code class="descclassname">fileread.</code><code class="descname">read_stl_cvt</code><span class="sig-paren">(</span><em>fn</em>, <em>intermediate=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/fileread.html#read_stl_cvt"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#fileread.read_stl_cvt" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">fileread.</code><code class="descname">read_stl_cvt</code><span class="sig-paren">(</span><em>filename</em>, <em>intermediate=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/fileread.html#read_stl_cvt"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#fileread.read_stl_cvt" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read a surface from .stl file.</p>
 <p>This is done by first coverting the .stl to .gts or .off format.
 The name of the intermediate file may be specified. If not, it will be
-generated by changing the extension of fn to ‘.gts’ or ‘.off’ depending
+generated by changing the extension of filename to ‘.gts’ or ‘.off’ depending
 on the setting of the ‘surface/stlread’ config setting.</p>
 <p>Return a coords,edges,faces or a coords,elems tuple, depending on the
 intermediate format.</p>
@@ -466,7 +531,7 @@ This uses the external commands ‘admesh’ or ‘stl2gts’.</p>
 
 <dl class="function">
 <dt id="fileread.readMeshFile">
-<code class="descclassname">fileread.</code><code class="descname">readMeshFile</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/fileread.html#readMeshFile"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#fileread.readMeshFile" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">fileread.</code><code class="descname">readMeshFile</code><span class="sig-paren">(</span><em>filename</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/fileread.html#readMeshFile"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#fileread.readMeshFile" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read a nodes/elems model from file.</p>
 <p>Returns a dict:</p>
 <ul class="simple">
@@ -484,7 +549,7 @@ This uses the external commands ‘admesh’ or ‘stl2gts’.</p>
 
 <dl class="function">
 <dt id="fileread.convertInp">
-<code class="descclassname">fileread.</code><code class="descname">convertInp</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/fileread.html#convertInp"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#fileread.convertInp" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">fileread.</code><code class="descname">convertInp</code><span class="sig-paren">(</span><em>filename</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/fileread.html#convertInp"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#fileread.convertInp" title="Permalink to this definition">¶</a></dt>
 <dd><p>Convert an Abaqus .inp to a .mesh set of files</p>
 </dd></dl>
 
@@ -503,7 +568,7 @@ already be read.</p>
 
 <dl class="function">
 <dt id="fileread.read_gambit_neutral">
-<code class="descclassname">fileread.</code><code class="descname">read_gambit_neutral</code><span class="sig-paren">(</span><em>fn</em>, <em>eltype='tri'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/fileread.html#read_gambit_neutral"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#fileread.read_gambit_neutral" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">fileread.</code><code class="descname">read_gambit_neutral</code><span class="sig-paren">(</span><em>filename</em>, <em>eltype='tri'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/fileread.html#read_gambit_neutral"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#fileread.read_gambit_neutral" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read a triangular/hexahedral surface mesh in Gambit neutral format.</p>
 <p>eltype = ‘tri’ for triangular, ‘hex’ for hexahedral mesh.
 The .neu file nodes are numbered from 1!
@@ -535,7 +600,7 @@ Returns a nodes,elems tuple.</p>
         <li class="right" >
           <a href="field.html" title="15. field — Field data defined over a geometry."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -543,7 +608,7 @@ Returns a nodes,elems tuple.</p>
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 22, 2021.
+      Last updated on Feb 25, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

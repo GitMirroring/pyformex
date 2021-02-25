@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>geomtools &#8212; pyFormex 2.3 documentation</title>
+    <title>geomtools &#8212; pyFormex 2.4 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,7 +97,7 @@
   <h1>Source code for geomtools</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 2.3  (Mon Feb 22 15:38:03 CET 2021)</span>
+<span class="c1">##  This file is part of pyFormex 2.4  (Thu Feb 25 10:34:28 CET 2021)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
@@ -199,6 +199,8 @@
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">multi</span>
 <span class="kn">from</span> <span class="nn">pyformex.coords</span> <span class="k">import</span> <span class="n">Coords</span>
 <span class="kn">from</span> <span class="nn">pyformex.formex</span> <span class="k">import</span> <span class="n">Formex</span>
+<span class="kn">from</span> <span class="nn">pyformex.connectivity</span> <span class="k">import</span> <span class="n">Connectivity</span>
+<span class="kn">from</span> <span class="nn">pyformex.mesh</span> <span class="k">import</span> <span class="n">Mesh</span>
 
 
 <div class="viewcode-block" id="Lines"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.Lines">[docs]</a><span class="k">class</span> <span class="nc">Lines</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
@@ -1740,6 +1742,123 @@
     <span class="k">return</span> <span class="n">normals</span></div>
 
 
+<span class="c1"># TODO: if there are internal angles ~180, we might split first</span>
+<span class="c1"># at these vertices. Though we could use fillBorder for those cases.</span>
+<div class="viewcode-block" id="split_polygon"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.split_polygon">[docs]</a><span class="k">def</span> <span class="nf">split_polygon</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span> <span class="n">faces</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Split polygons into two simpler ones.</span>
+
+<span class="sd">    All input polygons should have the same plexitude. They are split</span>
+<span class="sd">    along the shortest diagonal giving a maximal plexitude difference</span>
+<span class="sd">    of 1.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    coords: Coords</span>
+<span class="sd">        The vertices of the polygons.</span>
+<span class="sd">    faces: Connectivity</span>
+<span class="sd">        Connectivity of the faces.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    list of Connectivity</span>
+<span class="sd">        Two Connectivity table with the two halves of the input</span>
+<span class="sd">        polygons. If the input plexitude (nplex) is even, both</span>
+<span class="sd">        have the same plexitude (nplex+2)/2; if nplex is uneven,</span>
+<span class="sd">        the first will have a plexitude that is one higher than</span>
+<span class="sd">        the second: (nplex+3)/2 and (nplex+1)/2.</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    splitPolygon: splits sets of polygons with different plexitude</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span> <span class="n">Coords</span><span class="p">):</span>
+        <span class="n">coords</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">coords</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">faces</span><span class="p">,</span> <span class="n">Connectivity</span><span class="p">):</span>
+        <span class="n">faces</span> <span class="o">=</span> <span class="n">Connectivity</span><span class="p">(</span><span class="n">faces</span><span class="p">)</span>
+    <span class="n">nelems</span><span class="p">,</span> <span class="n">nplex</span> <span class="o">=</span> <span class="n">faces</span><span class="o">.</span><span class="n">shape</span>
+    <span class="c1"># nplus: the vertex difference of the diagonals considered</span>
+    <span class="c1"># nplex1: the plexitude of the smallest element</span>
+    <span class="c1"># nplex2: the plexitude of the largest element</span>
+    <span class="c1"># ndiag: the number of diagonals to consider</span>
+    <span class="n">nplus</span> <span class="o">=</span> <span class="n">nplex</span> <span class="o">//</span> <span class="mi">2</span>
+    <span class="n">nplex1</span> <span class="o">=</span> <span class="n">nplus</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="n">nplex</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">ndiag</span> <span class="o">=</span> <span class="n">nplex2</span> <span class="o">=</span> <span class="n">nplex1</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">nplex2</span> <span class="o">=</span> <span class="n">nplex1</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="n">ndiag</span> <span class="o">=</span> <span class="n">nplex</span>
+    <span class="c1"># selector for the diagonals</span>
+    <span class="n">sel</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([(</span><span class="n">i</span><span class="p">,</span> <span class="n">i</span><span class="o">+</span><span class="n">nplus</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">ndiag</span><span class="p">)])</span> <span class="o">%</span> <span class="n">nplex</span>
+    <span class="c1"># vertex indices of the diagonals</span>
+    <span class="n">diags</span> <span class="o">=</span> <span class="n">faces</span><span class="p">[:,</span><span class="n">sel</span><span class="p">]</span>
+    <span class="c1"># compute lengths of the diagonals</span>
+    <span class="n">diag</span> <span class="o">=</span> <span class="p">[</span><span class="n">Mesh</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span> <span class="n">diags</span><span class="p">[:,</span><span class="n">i</span><span class="p">,:],</span> <span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;line2&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">lengths</span><span class="p">()</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">diags</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])]</span>
+    <span class="n">diag</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">row_stack</span><span class="p">(</span><span class="n">diag</span><span class="p">)</span>
+    <span class="c1"># find the shortest diagonal for each element</span>
+    <span class="n">diag</span> <span class="o">=</span> <span class="n">diag</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">csel</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">nelems</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
+    <span class="c1"># first selector</span>
+    <span class="n">rsel</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([(</span><span class="n">diag</span><span class="o">+</span><span class="n">i</span><span class="p">)</span> <span class="o">%</span> <span class="n">nplex</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nplex1</span><span class="p">)])</span>
+    <span class="n">elems1</span> <span class="o">=</span> <span class="n">faces</span><span class="p">[</span><span class="n">csel</span><span class="p">,</span> <span class="n">rsel</span><span class="p">]</span>
+    <span class="c1"># second selector</span>
+    <span class="n">rsel</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([(</span><span class="n">diag</span><span class="o">+</span><span class="p">(</span><span class="n">nplus</span><span class="o">+</span><span class="n">i</span><span class="p">))</span> <span class="o">%</span> <span class="n">nplex</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nplex2</span><span class="p">)])</span>
+    <span class="n">elems2</span> <span class="o">=</span> <span class="n">faces</span><span class="p">[</span><span class="n">csel</span><span class="p">,</span> <span class="n">rsel</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">elems1</span><span class="p">,</span> <span class="n">elems2</span></div>
+
+
+<div class="viewcode-block" id="splitPolygon"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.splitPolygon">[docs]</a><span class="k">def</span> <span class="nf">splitPolygon</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span> <span class="n">faces</span><span class="p">,</span> <span class="n">mplex</span><span class="o">=</span><span class="mi">4</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Split sets of polygons into simpler ones with a maximum plexitude.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    coords: Coords</span>
+<span class="sd">        The vertices of the polygons.</span>
+<span class="sd">    faces: dict | Connectivity</span>
+<span class="sd">        A dictionary where the keys are the plexitudes of the polygons</span>
+<span class="sd">        and the values are Connectivity tables defining all the polygons</span>
+<span class="sd">        of that plexitude.</span>
+
+<span class="sd">        A single Connectivity table may be specified instead of a dict.</span>
+<span class="sd">    mplex: int</span>
+<span class="sd">        The maximal plexitude of the output polygons. This should be</span>
+<span class="sd">        at least 3 and smaller than the largest key in faces, or there</span>
+<span class="sd">        is nothing to be split. A value of 4 will produce quads and</span>
+<span class="sd">        triangles. A value 3 will produce only triangles.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    dict</span>
+<span class="sd">        The result is a dictionary like the input, but where all polygons</span>
+<span class="sd">        with plexitude larger than mplex have been split into smaller ones.</span>
+<span class="sd">        For example, with mplex=4, all 5-plex polygons are split into a</span>
+<span class="sd">        quad and a triangle and 6-plex polygons into two quads.</span>
+<span class="sd">        With mplex=3, 5-plex polygons would be split into three triangles</span>
+<span class="sd">        and 6-plex polygons into four triangles.</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    split_polygon: split single plexitude polygons in two</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">def</span> <span class="nf">add_dict</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">elems</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Add a list of elems into the dict&quot;&quot;&quot;</span>
+        <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">elems</span><span class="p">:</span>
+            <span class="n">n</span> <span class="o">=</span> <span class="n">e</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">d</span><span class="p">:</span>
+                <span class="n">d</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">d</span><span class="p">[</span><span class="n">n</span><span class="p">],</span> <span class="n">e</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">d</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="n">e</span>
+
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">faces</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+        <span class="n">d</span> <span class="o">=</span> <span class="n">faces</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="n">Connectivity</span><span class="p">(</span><span class="n">faces</span><span class="p">)</span>
+        <span class="n">d</span> <span class="o">=</span> <span class="p">{</span> <span class="n">c</span><span class="o">.</span><span class="n">nplex</span><span class="p">():</span> <span class="n">c</span> <span class="p">}</span>
+    <span class="k">while</span> <span class="nb">max</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">mplex</span><span class="p">:</span>
+        <span class="n">add_dict</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">split_polygon</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span> <span class="n">d</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">d</span><span class="p">))))</span>
+    <span class="k">return</span> <span class="n">d</span></div>
+
+
 <div class="viewcode-block" id="triangleInCircle"><a class="viewcode-back" href="../ref/geomtools.html#geomtools.triangleInCircle">[docs]</a><span class="k">def</span> <span class="nf">triangleInCircle</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Compute the incircles of the triangles x.</span>
 
@@ -2266,7 +2385,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -2274,7 +2393,7 @@
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 22, 2021.
+      Last updated on Feb 25, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
