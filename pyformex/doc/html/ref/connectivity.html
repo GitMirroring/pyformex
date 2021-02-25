@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>12. connectivity — A class and functions for handling nodal connectivity. &#8212; pyFormex 2.3 documentation</title>
+    <title>12. connectivity — A class and functions for handling nodal connectivity. &#8212; pyFormex 2.4 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="cmdtools.html" title="11. cmdtools — pyFormex command line tools"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -108,7 +108,19 @@
         <div class="bodywrapper">
           <div class="body" role="main">
             
-  <div class="section" id="module-connectivity">
+  <p>make[3]: Map ‘/home/benedict/prj/pyformex’ wordt binnengegaan
+running build_ext
+building ‘pyformex/lib/<a href="#id1"><span class="problematic" id="id2">misc_</span></a>’ extension
+x86_64-linux-gnu-gcc -pthread -DNDEBUG -g -fwrapv -O2 -Wall -g -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -fPIC -I/usr/lib/python3/dist-packages/numpy/core/include -I/usr/include/python3.7m -c pyformex/lib/<a href="#id3"><span class="problematic" id="id4">misc_</span></a>.c -o build/temp.linux-x86_64-3.7/pyformex/lib/<a href="#id5"><span class="problematic" id="id6">misc_</span></a>.o
+make[3]: Map ‘/home/benedict/prj/pyformex’ wordt verlaten</p>
+<p>The compiled library ‘<a href="#id7"><span class="problematic" id="id8">misc_</span></a>’ is not up to date!
+The compiled library ‘<a href="#id9"><span class="problematic" id="id10">nurbs_</span></a>’ is not up to date!
+Rebuilding pyFormex libraries, please wait
+Running command: cd /home/benedict/prj/pyformex/pyformex/..; make lib3
+..  -<em>- rst -</em>-
+.. pyformex reference manual — connectivity
+.. CREATED WITH pyformex –docmodule: DO NOT EDIT</p>
+<div class="section" id="module-connectivity">
 <span id="connectivity-a-class-and-functions-for-handling-nodal-connectivity"></span><span id="sec-ref-connectivity"></span><h1>12. <a class="reference internal" href="#module-connectivity" title="connectivity: A class and functions for handling nodal connectivity."><code class="xref py py-mod docutils literal notranslate"><span class="pre">connectivity</span></code></a> — A class and functions for handling nodal connectivity.<a class="headerlink" href="#module-connectivity" title="Permalink to this headline">¶</a></h1>
 <p>This module defines a specialized array class for representing nodal
 connectivity. This is e.g. used in mesh models, where geometry is
@@ -159,11 +171,7 @@ will override this value.</li>
 <li><strong>eltype</strong> (str or <a class="reference internal" href="elements.html#elements.ElementType" title="elements.ElementType"><code class="xref py py-class docutils literal notranslate"><span class="pre">elements.ElementType</span></code></a> subclass, optional) – The element type associated with the Connectivity. It can be either
 a subclass of:class:<cite>elements.ElementType</cite> or the <code class="docutils literal notranslate"><span class="pre">name</span></code> of such
 a subclass.
-If not provided, a non-typed Connectivity will result. If that is
-used to create a <code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code>, the proper element type will have to
-be specified at Mesh creation time. If the Connectivity will be used
-for other purposes, the element type may not be needed
-or not be important.</li>
+If not provided, a non-typed Connectivity will result.</li>
 </ul>
 </td>
 </tr>
@@ -174,8 +182,18 @@ specified plexitude.</p>
 </tbody>
 </table>
 <p class="rubric">Notes</p>
+<p>The Connectivity class has no knowledge about the geometrical meaning
+of the element types. In most cases the use of its subclass
+<a class="reference internal" href="elements.html#elements.Elems" title="elements.Elems"><code class="xref py py-class docutils literal notranslate"><span class="pre">Elems</span></code></a> is therefore more appropriate.</p>
 <p>Empty Connectivities with <code class="docutils literal notranslate"><span class="pre">nelems==0</span></code> and <code class="docutils literal notranslate"><span class="pre">nplex</span> <span class="pre">&gt;</span> <span class="pre">0</span></code> can be useful,
 but a Connectivity with <code class="docutils literal notranslate"><span class="pre">nplex==0</span></code> generally is not.</p>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><a class="reference internal" href="elements.html#elements.Elems" title="elements.Elems"><code class="xref py py-class docutils literal notranslate"><span class="pre">Elems</span></code></a>: a subclass that holds geometrical information</dt>
+<dd>about the element types and is used to create <code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code> geometries.</dd>
+</dl>
+</div>
 <p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Connectivity</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">3</span><span class="p">]])</span>
 <span class="go">Connectivity([[0, 1, 2],</span>
@@ -1392,7 +1410,7 @@ length in of the Connectivities in <code class="docutils literal notranslate"><s
         <li class="right" >
           <a href="cmdtools.html" title="11. cmdtools — pyFormex command line tools"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.3 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1400,7 +1418,7 @@ length in of the Connectivities in <code class="docutils literal notranslate"><s
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 22, 2021.
+      Last updated on Feb 25, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

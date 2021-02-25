@@ -1,7 +1,7 @@
 ..   -*- rst -*-
 
 ..
-  This file is part of pyFormex 2.3  (Mon Feb 22 15:38:03 CET 2021)
+  This file is part of pyFormex 2.4  (Thu Feb 25 13:39:20 CET 2021)
   pyFormex is a tool for generating, manipulating and transforming 3D
   geometrical models by sequences of mathematical operations.
   Home page: http://pyformex.org
@@ -27,7 +27,24 @@
 	  version with support for Python2.x was pyFormex 1.0.7.
 	  Although the functionality of version 2.0 has is not very
 	  different from that of 1.0.7, we choose to give it a new
-	  major version to highlight the move to Python3 (only).
+	  major version to highlight the move to only Python3.
+
+
+pyFormex 2.4 Releasenotes
+=========================
+This version fixes an important bug in the 2.2 and 2.3 releases. Users
+of those versions should upgrade. This also adds some interesting
+new features.
+
+- An important bug in TextArray, drawMarks and drawText has been fixed.
+- geomtools has new functions split_polygon and splitPolygon to help in
+  splitting polygons into smaller ones with specfied maximal plexitude
+- The OBJ file reader now reads polygons of any plexitude ans allows splitting
+- A PLY file reader has been added, also allowing splitting of polygons
+- A new, easily customizable FileDialog is available in gui.dialogs
+- Geometry menu allows reading of polygons in .obj and .ply format, and
+  optionally splitting them to quads and triangles
+- Formex.rosette has a default value 360/n for the angle
 
 
 pyFormex 2.3 Releasenotes
