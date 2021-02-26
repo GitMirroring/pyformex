@@ -254,7 +254,7 @@ def readPLY(filename, mplex=None):
     >>> from .filewrite import writePLY
     >>> f = Path('test_filewrite.ply')
     >>> M = Mesh(eltype='quad4')
-    >>> writePLY(f, M)
+    >>> writePLY(f, M.coords, {4:M.elems})
     >>> coords, elems = readPLY(f)
     >>> print(coords)
     [[ 0.  0.  0.]
