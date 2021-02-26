@@ -39,6 +39,13 @@ HOWTO for pyFormex developers
 :Author: benedict.verhegghe@feops.com
 
 
+pyFormex repositories
+=====================
+- development: git@gitlab.com:bverheg/pyformex.git
+- public: https://gitlab.com/bverheg/pyformex.git
+- public mirror: https://git.savannah.gnu.org/cgit/pyformex.git/
+
+
 Using the pyFormex repository at gitlab.com
 ===========================================
 
