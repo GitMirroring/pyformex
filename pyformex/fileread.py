@@ -273,9 +273,8 @@ def readPLY(filename, mplex=None):
 
     filename = Path(filename)
     pf.verbose(1, f"Read PLY file {filename.absolute()}")
-
-    with utils.File(filename, 'r') as fil:
-        ply_data = PlyData.read(filename)
+    with utils.File(filename, 'rb') as fil:
+        ply_data = PlyData.read(fil)
     vertices = ply_data['vertex']
     faces = ply_data['face']
     # Point coordinates

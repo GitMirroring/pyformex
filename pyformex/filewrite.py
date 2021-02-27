@@ -28,7 +28,10 @@ This module defines both the basic routines to write geometrical data
 to a file and the specialized exporters to write files in a number of
 well known standardized formats.
 
-The basic routines are very versatile as well as optimizedand allow to
+Most of the exporters support transparent compression of the output files
+by just specifying a file name that ends in '.gz' or '.bz2'.
+
+The basic routines are very versatile as well as optimized and allow to
 easily create new exporters for other formats.
 """
 
@@ -39,6 +42,7 @@ import numpy as np
 
 import pyformex as pf
 from pyformex.path import Path
+from pyformex.coords import Coords
 from pyformex.formex import Formex
 from pyformex.mesh import Mesh    # noqa: F401    (used in doctests)
 from pyformex import arraytools as at
@@ -58,19 +62,47 @@ def writePGF(filename, objects, sep=' ', mode='w', shortlines=False,
     The format is portable over different pyFormex versions and
     even to other software.
 
-    - `filename`: the name of the file to be written. If it ends with '.gz'
-      or '.bz2', the file will be compressed with gzip or bzip2, respectively.
-    - `objects`: a list or a dictionary. If it is a dictionary,
-      the objects will be saved with the key values as there names.
-      Objects that can not be exported to a Geometry File will be
-      silently ignored.
-    - `mode`: can be set to 'a' to append to an existing file.
-    - `sep`: the string used to separate data. If set to an empty
-      string, the data will be written in binary format and the resulting file
-      will be smaller but less portable.
-    - `kargs`: more arguments are passed to :meth:`geomfile.GeometryFile.write`.
+    Parameters
+    ----------
+    filename: :term:`path_like`
+        The name of the file to be written. Usually this has a suffix '.pgf'.
+        If a '.gz' or '.bz2' is added, the file will be compressed with gzip
+        or bzip2, respectively.
+    objects: object | list | dict
+        One or more objects to be saved on the file.
+        If it is a dictionary, the keys are saved in the file as the names
+        of the objects.
+        Objects that can not be exported to a pyFormex Geometry File are
+        silently ignored.
+    mode: 'w' | 'a'
+        The mode in which to open the file. The default 'w' will overwrite
+        an existing file. Use 'a' to append to an existing file.
+    sep: str
+        The string used to separate data. If set to an empty string, the
+        data will be written in binary format and the resulting file
+        will be smaller, but less portable.
+    **kargs:
+        Extra keyword arguments are passed to
+        :meth:`~geomfile.GeometryFile.write`.
 
-    Returns the number of objects written to the file.
+    Returns
+    -------
+    int:
+        The number of objects that were written to the file.
+
+    Examples
+    --------
+    >>> f = Path('test_filewrite.pgf')
+    >>> M = Mesh(eltype='quad4').convert('tri3-u')
+    >>> writePGF(f, M)
+    1
+    >>> print(f.read_text())
+    # pyFormex Geometry File (http://pyformex.org) version='2.1'; sep=' '
+    # objtype='Mesh'; ncoords=4; nelems=2; nplex=3; props=False; normals=False; color=None; sep=' '; name='test_filewrite-0'; eltype='tri3'
+    0.0 0.0 0.0 1.0 0.0 0.0 1.0 1.0 0.0 0.0 1.0 0.0
+    0 1 2 2 3 0
+    <BLANKLINE>
+    >>> f.remove()
     """
     from pyformex import geomfile
     pf.debug(f"WriteGeomFile filename{filename}; sep='{sep}'; "
@@ -138,7 +170,7 @@ def writeOBJ(fn, mesh, name=None):
     ----------
     fn: :term:`path_like`
         The output file name, commonly having a suffix '.obj'.
-    mesh: Mesh
+    mesh: :class:`Mesh`
         The Mesh to write to the file.
     name: str, optional
         Name of the Mesh to be written into the file. If not provided None
@@ -188,20 +220,26 @@ def writeOBJ(fn, mesh, name=None):
     pf.verbose(2, f"File size: {fn.size()} bytes")
 
 
-def writePLY(fn, coords, faces, edges=False, comment=None,
+def writePLY(fn, coords, faces=None, *, edges=False, comment=None,
              vcolor=None, fcolor=None, ecolor=None,
              binary=False):
-    """Write polygons to
+    """Write polygons to a file in PLY format.
 
     Parameters
     ----------
     fn: :term:`path_like`
         The output file name, commonly having a suffix '.ply'.
-    coords: float array (ncoords, 3)
-        The coordinates of all vertices.
+        If the name ends in '.gz. or '.bz2', the file will tranasparently
+        be compressed.
+    coords: :term:`coords_like` | :clas:`Mesh`
+        A float array (ncoords, 3) with the coordinates of all vertices.
+        As a convenience, if a :clas:`Mesh` is specified, the coords and faces
+        arguments are taken from the :attr:`Mesh.coords` and :`Mesh.elems`
+        attributes.
     faces: dict
         A dict where the keys are plexitudes (<= mplex) and the values are
         the Connectivity tables of all the polygons of the plexitude.
+        This should not be provided if a Mesh was given as the coords argument.
     comment: str, optional
         An extra comment to add in the file header.
     binary: bool
@@ -209,7 +247,7 @@ def writePLY(fn, coords, faces, edges=False, comment=None,
 
     Notes
     -----
-    See `<https://en.wikipedia.org/wiki/PLY_(file_format)>`_).
+    For PLY format, see `<https://en.wikipedia.org/wiki/PLY_(file_format)>`_).
 
     Examples
     --------
@@ -240,8 +278,16 @@ def writePLY(fn, coords, faces, edges=False, comment=None,
     def int_color(color):
          return (255*vcolor).astype(Int).clip(0,255)
 
+    if isinstance(coords, Mesh):
+        coords, faces = coords.coords, {coords.nplex():coords.elems}
+    else:
+        coords = Coords(coords)
     if not isinstance(faces, dict):
         raise ValueError("writePLY: faces should be a dict")
+    for nplex in faces:
+        if faces[nplex].shape[1] != nplex:
+            raise ValueError(f"faces[{nplex}]: plexitude does not match the key")
+
     fn = Path(fn)
     pf.verbose(1, f"Write PLY file {fn.absolute()}")
     now = datetime.datetime.now().isoformat()
