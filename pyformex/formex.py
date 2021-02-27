@@ -297,7 +297,7 @@ class Formex(Geometry):
     _special_members_ = ['__add__']
     _exclude_members_ = ['nnodes', 'append', 'actor']
 
-    _re_str_data = re.compile("(((?P<base>[^:]*):)?(?P<data>.*))")
+    _re_str_data = re.compile(r"(((?P<base>[^:]*):)?(?P<data>.*))")
 
     fieldtypes = ['elemc', 'elemn']
 

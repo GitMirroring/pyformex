@@ -79,8 +79,8 @@ class FeResult(object):
     """
 
     _name_ = '__FePost__'
-    re_Skey = re.compile("S[0-5]")
-    re_Ukey = re.compile("U[0-2]")
+    re_Skey = re.compile(r"S[0-5]")
+    re_Ukey = re.compile(r"U[0-2]")
 
     def __init__(self, name=_name_, datasize={'U': 3, 'S': 6, 'COORD': 3}):
         self.name = name

@@ -56,7 +56,7 @@ def read_gts_intersectioncurve(fn):
     """
     import re
     from pyformex.formex import Formex
-    RE = re.compile("^VECT 1 2 0 2 0 (?P<data>.*)$")
+    RE = re.compile(r"^VECT 1 2 0 2 0 (?P<data>.*)$")
     r = []
     for line in open(fn, 'r'):
         m = RE.match(line)
