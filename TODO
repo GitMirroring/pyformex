@@ -51,10 +51,6 @@ Each task can have the following keys:
 Some future release
 -------------------
 
-**Add 'dtype=object' to creation of arrays in Varray**
-
-**Make writePLY write binary files**
-
 **Add a Polygons class**
 
 **Add transparency to wires in smoothwire mode**

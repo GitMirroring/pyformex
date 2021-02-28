@@ -436,12 +436,21 @@ def run(args=[]):  # noqa: C901
         # playScript(sys.stdin)
 
     # after processing all args, and we have a gui, go into interactive mode
+    print(pf.app)
     if pf.options.gui and pf.app:
         res = guimain.runGUI()
 
         # Save the preferences that have changed
         if not savePreferences():
             print("!!! Preferences could not be saved !!!")
+
+    else:
+        import readline # optional, will allow Up/Down/History in the console
+        import code
+        variables = globals().copy()
+        variables.update(locals())
+        shell = code.InteractiveConsole(variables)
+        shell.interact()
 
     # Exit
     pf.logger.info("%s exit with status %s" % (pf.fullVersion(), res))

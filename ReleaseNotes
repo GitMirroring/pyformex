@@ -30,6 +30,14 @@
 	  major version to highlight the move to only Python3.
 
 
+pyFormex x.x Releasenotes
+=========================
+- Varray.__init__ avoids numpy deprecation
+- readPLY can read compressed PLY files
+- writePLY fixed and supports ascii as well as binary
+- export PLY files from geometry menu
+
+
 pyFormex 2.4 Releasenotes
 =========================
 This version fixes an important bug in the 2.2 and 2.3 releases. Users
