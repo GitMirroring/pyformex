@@ -358,7 +358,8 @@ def writeGeometry(obj, filename, ftype=None, compr=False, **kargs):
             elif ftype in utils.fileTypes('off', compr=compr):
                 filewrite.writeOFF(filename, mesh)
             elif ftype in utils.fileTypes('ply', compr=compr):
-                filewrite.writePLY(filename, mesh)
+                filewrite.writePLY(filename, mesh.coords,
+                                   {mesh.nplex():mesh.elems})
             nobj += 1
 
     else:
@@ -1234,8 +1235,7 @@ def create_menu():
             (utils.fileDescription('pgf').replace('g', '&g'), exportPgf),
             (utils.fileDescription('off').replace('ob', '&ob'), exportOff),
             (utils.fileDescription('obj'), exportObj),
-        # commented out because currently broken
-        #   (utils.fileDescription('ply'), exportPly),
+            (utils.fileDescription('ply'), exportPly),
             ]),
         ("&Select ", [
             ('Any', set_selection),

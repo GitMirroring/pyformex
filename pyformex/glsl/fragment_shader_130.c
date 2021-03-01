@@ -24,7 +24,7 @@
 
 // Fragment shader
 
-#version 300 es
+#version 130
 
 #ifdef GL_ES
 precision mediump float;

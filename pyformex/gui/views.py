@@ -27,7 +27,7 @@
 
 
 import re
-RE_view = re.compile("(-?[xyz])(-?[xyz])")
+RE_view = re.compile(r"(-?[xyz])(-?[xyz])")
 
 def iconName(viewname):
     """Get the icon name for an axis view"""

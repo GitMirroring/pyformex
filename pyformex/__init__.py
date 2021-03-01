@@ -37,7 +37,7 @@ import logging
 import logging.config
 
 __prog__ = "pyformex"
-__version__ = "2.4"
+__version__ = "2.4-r1"
 __revision__ = __version__
 __branch__ = "master"
 Copyright = 'Copyright (C) 2004-2021 Benedict Verhegghe'
