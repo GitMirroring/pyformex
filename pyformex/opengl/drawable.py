@@ -24,23 +24,22 @@
 """OpenGL rendering objects for the new OpenGL2 engine.
 
 """
-
 import numpy as np
 from numpy import int32, float32
 from OpenGL import GL
 from OpenGL.arrays.vbo import VBO
 
 import pyformex as pf
-from pyformex.opengl.sanitize import saneFloat, saneLineStipple, saneColorSet
-from pyformex.opengl import colors
-from pyformex.opengl.texture import Texture
+from pyformex import utils
+from pyformex import colors
+from pyformex import geomtools as gt
+from pyformex import arraytools as at
 from pyformex.attributes import Attributes
 from pyformex.formex import Formex
 from pyformex.mesh import Mesh
 from pyformex.elements import ElementType
-from pyformex import geomtools as gt
-from pyformex import arraytools as at
-from pyformex import utils
+from .sanitize import saneFloat, saneLineStipple, saneColorSet
+from .texture import Texture
 
 
 ### Drawable Objects ###############################################
@@ -1258,7 +1257,7 @@ def polygonEdgeIndex(n):
 ##         self.font.FaceSize(a, b)
 
 ##     def setColor(self, color):
-##         from pyformex.opengl.sanitize import saneColor
+##         from .sanitize import saneColor
 ##         self.color = saneColor(color)
 
 ##     def bbox(self):

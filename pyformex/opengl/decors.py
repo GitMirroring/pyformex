@@ -30,7 +30,7 @@ can be useful additions to a geometry scene rendering.
 import pyformex as pf
 from pyformex import simple
 from pyformex.formex import Formex
-from . import colors
+from pyformex import colors
 from .drawable import Actor
 from .textext import FontTexture
 from .sanitize import saneLineWidth
@@ -210,7 +210,7 @@ class ColorLegend(Actor):
         # labels
         # print("LABELS: %s" % self.nlabel)
         if self.nlabel > 0:
-            from pyformex.opengl import textext
+            from .import textext
 
             if font is None:
                 font = FontTexture.default()

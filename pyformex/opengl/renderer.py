@@ -34,9 +34,9 @@ the current OpenGL framework in pyFormex.
 
 import pyformex as pf
 from pyformex.attributes import Attributes
-from pyformex.opengl.matrix import Matrix4
-from pyformex.opengl.camera import orthogonal_matrix
-from pyformex.opengl.shader import Shader
+from .matrix import Matrix4
+from .camera import orthogonal_matrix
+from .shader import Shader
 
 import numpy as np
 from OpenGL import GL
@@ -184,7 +184,7 @@ class Renderer(object):
 
         if pick:
             # PICK MODE
-            from pyformex.opengl import camera
+            from .import camera
             pickmat = camera.pick_matrix(*pick)
             self.shader.uniformMat4('pickmat', pickmat.gl())
 

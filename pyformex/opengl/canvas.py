@@ -24,6 +24,7 @@
 """This implements an OpenGL drawing widget for painting 3D scenes.
 
 """
+from collections import OrderedDict
 
 import numpy as np
 
@@ -33,28 +34,28 @@ import pyformex as pf
 
 from pyformex import utils
 from pyformex import arraytools as at
+from pyformex import colors
+from pyformex.software import SaneVersion
 from pyformex.coords import Coords, bbox
 from pyformex.mydict import Dict
-from collections import OrderedDict
 from pyformex.collection import Collection
 from pyformex.simple import cuboid2d
-from pyformex.opengl import decors
-from pyformex.opengl import colors
+from pyformex.gui import views
+from . import decors
 from .sanitize import saneColor
 from .drawable import Actor
 from .camera import Camera
 from .renderer import Renderer
 from .scene import Scene, ItemList
-from pyformex.gui import views
 
 
 def glVersion(mode='all'):
-    return OrderedDict([
-        ('vendor', str(GL.glGetString(GL.GL_VENDOR))),
-        ('renderer', str(GL.glGetString(GL.GL_RENDERER))),
-        ('version', str(GL.glGetString(GL.GL_VERSION))),
-        ('glsl_version', str(GL.glGetString(GL.GL_SHADING_LANGUAGE_VERSION))),
-        ])
+    return {
+        'vendor': str(GL.glGetString(GL.GL_VENDOR)),
+        'renderer': str(GL.glGetString(GL.GL_RENDERER)),
+        'version': str(GL.glGetString(GL.GL_VERSION)),
+        'glsl_version': str(GL.glGetString(GL.GL_SHADING_LANGUAGE_VERSION)),
+        }
 
 
 libGL = None
@@ -1129,8 +1130,8 @@ class Canvas(object):
                 self.setDefaults()
                 actor.draw(canvas=self)
 
-        # Draw the opengl2 actors
-        pf.debug("opengl2 shader rendering", pf.DEBUG.DRAW)
+        # Draw the opengl actors
+        pf.debug("opengl shader rendering", pf.DEBUG.DRAW)
         self.renderer.render(self.scene)
 
         # make sure canvas is updated

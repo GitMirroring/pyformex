@@ -34,10 +34,9 @@ for use in the opengl rendering functions.
 """
 
 import pyformex as pf
-from pyformex.opengl.colors import GLcolor
+from pyformex import colors
 import pyformex.arraytools as at
 import numpy as np
-
 
 
 ### Sanitize settings ###############################################
@@ -120,11 +119,11 @@ def saneColor(color=None):
 
     # not a color index: it must be colors
     try:
-        color = GLcolor(color)
+        color = colors.GLcolor(color)
     except ValueError:
 
         try:
-            color = [GLcolor(co) for co in color]
+            color = [colors.GLcolor(co) for co in color]
         except ValueError:
             pass
 

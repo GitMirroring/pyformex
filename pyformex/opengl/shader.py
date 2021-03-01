@@ -40,7 +40,7 @@ import pyformex as pf
 
 def defaultShaders():
     """Determine the default shader programs"""
-    from pyformex.opengl import canvas
+    from .import canvas
     from pyformex.gui import viewport
     from pyformex.software import SaneVersion
     glversion = canvas.glVersion()

@@ -92,7 +92,7 @@ def setBgColor():
     global bgcolor_dialog
     from pyformex.opengl.sanitize import saneColorArray
     from numpy import resize
-    from pyformex.opengl import colors
+    from pyformex import colors
     bgmodes = pf.canvas.settings.bgcolor_modes
     mode = pf.canvas.settings.bgmode
     color = saneColorArray(pf.canvas.settings.bgcolor, (4,))

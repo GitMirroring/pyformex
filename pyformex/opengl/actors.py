@@ -28,10 +28,10 @@ This module defines all OpenGL Actors that are directly available to the users.
 """
 
 from pyformex import arraytools as at
-from pyformex.opengl.drawable import Actor
+from .drawable import Actor
 # This is to make alle Actors available through this module
-from pyformex.opengl.decors import *
-from pyformex.opengl.textext import *
+from .decors import *
+from .textext import *
 
 
 #  TODO: this replaces legacy PlaneActor, but could probably be derived from

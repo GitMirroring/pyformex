@@ -519,11 +519,6 @@ def runApp(appname, argv=[], refresh=False, lock=True, check=True, wait=False):
 
         return
 
-    if hasattr(app, '_opengl2') and not app._opengl2:
-        pf.warning("This Example can not yet be run under the pyFormex "
-                   "opengl2 engine.\n")
-        return
-
     if hasattr(app, '_status') and app._status == 'unchecked':
         pf.warning(
             "This looks like an Example script that has been automatically "

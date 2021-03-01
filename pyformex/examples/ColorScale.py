@@ -33,6 +33,7 @@ _topics = ['FEA']
 _techniques = ['dialog', 'color']
 
 import pyformex as pf
+from pyformex import colors
 from pyformex.gui.draw import *
 from pyformex.gui.colorscale import ColorScale, Palette
 from pyformex.opengl.decors import ColorLegend
@@ -106,7 +107,7 @@ def show():
         minexp = None
 
     if custom:
-        palet = tuple(GLcolor(i) for i in (mincol, medcol, maxcol))
+        palet = tuple(colors.GLcolor(i) for i in (mincol, medcol, maxcol))
         if paltype == '2-color':
             palet = (palet[0], None, palet[2])
 
@@ -121,7 +122,7 @@ def show():
         x = 100
 
     # ok, now draw it
-    drawColorScale(palet, minval, maxval, medval, maxexp, minexp, ncolors, dec, scale, ngrid, linewidth, nlabel, lefttext, textsize, GLcolor(textcolor), x, y, w, h)
+    drawColorScale(palet, minval, maxval, medval, maxexp, minexp, ncolors, dec, scale, ngrid, linewidth, nlabel, lefttext, textsize, colors.GLcolor(textcolor), x, y, w, h)
 
 
 def drawColorScale(palet, minval, maxval, medval, maxexp, minexp, ncolors, dec, scale, ngrid, linewidth, nlabel, lefttext, textsize, textcolor, x, y, w, h):

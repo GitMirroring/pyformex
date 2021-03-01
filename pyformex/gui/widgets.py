@@ -31,16 +31,17 @@ dialogs very simple, even without any knowledge of Qt.
 """
 import pyformex as pf
 from pyformex import Path
-from pyformex.mydict import Dict
 from pyformex import olist
 from pyformex import utils
 from pyformex import arraytools as at
-from pyformex.exceptions import ValidationError
+from pyformex import colors
 from pyformex import gui
 from pyformex.gui import QtCore, QtGui, QtWidgets, QPixmap, QImage
 from pyformex.gui import signals
 from pyformex.gui import image
-from pyformex.opengl import colors
+
+from pyformex.mydict import Dict
+from pyformex.exceptions import ValidationError
 
 # timeout value for all widgets providing timeout feature
 #  (currently: Dialog, MessageBox)
@@ -3753,7 +3754,7 @@ def setCustomColors(col):
         dia.setCustomColor(i, col)
 
 if not custom_colors:
-    setCustomColors(list(colors.palette.values()))
+    setCustomColors(colors.palette)
 
 
 

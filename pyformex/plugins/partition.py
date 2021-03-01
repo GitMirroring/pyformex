@@ -29,11 +29,11 @@ import numpy
 
 import pyformex as pf
 from pyformex import Path
-from pyformex.opengl import colors
+from pyformex import colors
+from pyformex import geomtools
 from pyformex.opengl import decors
 from pyformex.gui.draw import *
 from pyformex.lazy import *
-from pyformex import geomtools
 
 inverse = numpy.linalg.linalg.inv
 

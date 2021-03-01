@@ -37,8 +37,8 @@ from pyformex import freetype as ft
 from pyformex import arraytools as at
 from pyformex.coords import Coords
 from pyformex.formex import Formex
-from pyformex.opengl.drawable import Actor
-from pyformex.opengl.texture import Texture
+from .drawable import Actor
+from .texture import Texture
 from pyformex.plugins.imagearray import array2image, image2array
 
 __all__ = ['FontTexture', 'Text', 'TextArray', 'Mark']
