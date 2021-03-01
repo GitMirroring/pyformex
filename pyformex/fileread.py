@@ -254,7 +254,7 @@ def readPLY(filename, mplex=None):
     >>> from .filewrite import writePLY
     >>> f = Path('test_filewrite.ply')
     >>> M = Mesh(eltype='quad4')
-    >>> writePLY(f, M)
+    >>> writePLY(f, M.coords, {4:M.elems})
     >>> coords, elems = readPLY(f)
     >>> print(coords)
     [[ 0.  0.  0.]
@@ -273,9 +273,8 @@ def readPLY(filename, mplex=None):
 
     filename = Path(filename)
     pf.verbose(1, f"Read PLY file {filename.absolute()}")
-
-    with utils.File(filename, 'r') as fil:
-        ply_data = PlyData.read(filename)
+    with utils.File(filename, 'rb') as fil:
+        ply_data = PlyData.read(fil)
     vertices = ply_data['vertex']
     faces = ply_data['face']
     # Point coordinates

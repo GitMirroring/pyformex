@@ -47,25 +47,13 @@ Each task can have the following keys:
 :rem(arks): Anything about the task that is worthwile sharing with others.
 
 
-Release 1.1.0
--------------
 
-**Remove all PY2 code**
-  :sta: DONE
+Some future release
+-------------------
 
-
-Release 1.1.1
--------------
-
-**Create and include FontTexture image files**
-  :sta: DONE
-
-
-Release 1.2.0
--------------
+**Add a Polygons class**
 
 **Add transparency to wires in smoothwire mode**
-
 
 **Add Layers to the rendering engine**
   :sta: IDEA
@@ -114,10 +102,6 @@ Release 1.2.0
   :sta: PARTIAL
 
 **Replace the timeout functions with a TIMEOUT signal/slot**
-
-
-Release 1.3.0
--------------
 
 **Finish the tutorial and user guide**
 

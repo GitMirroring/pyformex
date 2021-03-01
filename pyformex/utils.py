@@ -100,7 +100,7 @@ shuffle = random.shuffle
 
 # Some regular expressions
 RE_digits = re.compile(r'(\d+)')
-RE_filedesc = re.compile('.*\((.*)\).*')
+RE_filedesc = re.compile(r'.*\((.*)\).*')
 
 
 ######### WARNINGS ##############

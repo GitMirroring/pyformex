@@ -39,6 +39,13 @@ HOWTO for pyFormex developers
 :Author: benedict.verhegghe@feops.com
 
 
+pyFormex repositories
+=====================
+- development: git@gitlab.com:bverheg/pyformex.git
+- public: https://gitlab.com/bverheg/pyformex.git
+- public mirror: https://git.savannah.gnu.org/cgit/pyformex.git/
+
+
 Using the pyFormex repository at gitlab.com
 ===========================================
 
@@ -219,7 +226,7 @@ official relererase number::
 
 - Push the last commit and the new tag::
 
-    git push    # can skip? there shouldn't be anything to do
+    git push    # can skip: there shouldn't be anything to do
     make pushtag
 
 - Push source to Savannah::
@@ -250,6 +257,11 @@ official relererase number::
    make pubdoc
    ./publish
    make commit
+
+- Go back to your own (non-master) branch and merge the master::
+
+    git co <my-branch>
+    git merge master
 
 - Bump the RELEASE and VERSION variables in the file RELEASE, then ::
 
