@@ -304,7 +304,7 @@ class options:
     debuglevel = 0  # Make sure we can use
     verbose = 1   # Make sure we can use
     uselib = False  # initial default to keep sphinx happy
-    pathlib = False  # initial default to keep sphinx happy
+#    pathlib = False  # initial default to keep sphinx happy
 
 
 # Are we importing from Sphinx doc generator?
@@ -428,10 +428,10 @@ if len(sys.argv) > 1 and sys.argv[1].endswith('pyformex'):
     if not parseOptions(sys.argv[2:]):
         sys.exit(1)
 
-if options.pathlib:
-    from pathlib import Path
-else:
-    from pyformex.path import Path
+# if options.pathlib:
+#     from pathlib import Path
+# else:
+from pyformex.path import Path
 
 # Placeholder for excutable, if pyformex: filled in by startup.py
 executable = Path(sys.executable)

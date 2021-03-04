@@ -37,10 +37,9 @@ precision mediump float;
 
 in vec3 vertexCoords;
 in vec3 vertexNormal;
-in vec3 vertexColor;
+in vec4 vertexColor;
 in vec3 vertexOffset;       // offset for rendertype -1
 in vec2 vertexTexturePos;
-in float vertexScalar;
 
 uniform bool pyformex;              // Is the shader being used in pyFormex
 uniform mat4 modelview;
@@ -51,23 +50,24 @@ uniform mat4 pickmat;
 uniform float pointsize;
 uniform bool highlight;
 uniform bool picking;
-uniform bool alphablend;   // Switch transparency on/off
+uniform bool alphablend;     // Switch transparency on/off
 uniform int rendertype;
-uniform vec3 offset3;       // offset for rendertype 1
+uniform vec3 offset3;        // offset for rendertype 1
 uniform vec3 highlightColor; // Color used for highlighting
 
 uniform int drawface;        // Which side of the face to draw (0,1,2)
 uniform int useObjectColor;  // 0 = no, 1 = single color, 2 = twosided color
 uniform vec3 objectColor;    // front and back color (1) or front color (2)
 uniform vec3 objectBkColor;  // back color (2)
+uniform bool rgbamode;       // vertexColor has 4 components
+uniform float alpha;       // Material opacity
+uniform float bkalpha;     // Material backside opacity
 uniform int useTexture;    // 0: no texture, 1: single texture
 
 uniform float ambient;     // Material ambient value
 uniform float diffuse;     // Material diffuse value
 uniform float specular;    // Material Intensity of reflection
 uniform float shininess;   // Material surface shininess
-uniform float alpha;       // Material opacity
-uniform float bkalpha;     // Material backside opacity
 
 uniform bool lighting;          // Are the lights on?
 uniform int nlights;            // Number of lights?  <= MAX_LIGHTS
@@ -83,6 +83,7 @@ out vec2 texCoord;      // Pass texture coordinate
 void main()
 {
   vec3 fragmentColor;
+  float fragmentAlpha;
   // Set color
   if (picking) {
     fragmentColor = vec3(0.,0.,0.);
@@ -100,7 +101,7 @@ void main()
       fragmentColor = objectColor;
     } else {
       // Vertex color
-      fragmentColor = vertexColor;
+      fragmentColor = vec3(vertexColor);
     }
 
     // Add in lighting
@@ -143,14 +144,22 @@ void main()
 
       // Add in opacity
       if (alphablend) {
-	if (drawface == -1) {
-	  fragColor = vec4(fragmentColor,bkalpha);
+	if (rgbamode) {
+	  // We have the alpha value in the colors
+	  fragmentAlpha = vertexColor.a;
 	} else {
-	  fragColor = vec4(fragmentColor,alpha);
+	  // the alpha value is in alpha/bkalpha
+	  if (drawface == -1) {
+	    fragmentAlpha = bkalpha;
+	  } else {
+	    fragmentAlpha = alpha;
+	  }
 	}
       }	else {
-      	fragColor = vec4(fragmentColor,1.);
+	// No alpha blending: set to opaque
+      	fragmentAlpha = 1.;
       }
+      fragColor = vec4(fragmentColor,fragmentAlpha);
     }
 
     // setup vertex Point Size
