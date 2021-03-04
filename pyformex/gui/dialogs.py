@@ -28,49 +28,199 @@ pyFormex GUI function. Most of these dialogs are normally accessed from
 the GUI menus. But the user can also use these in his scripts.
 """
 import pyformex as pf
+from pyformex import utils
 from pyformex.path import Path
 from pyformex.gui.widgets import Dialog, _I, _C, _G, _T
 from pyformex.gui import image
-
+from pyformex.gui import qtutils
 
 
 class FileDialog(Dialog):
-    """A customizable File Dialog.
+    """A customizable file selection Dialog.
 
-    This is a specialized Dialog for the input of file or directory path
-    using the standard FileDialog embedded in a pyFormex Dialog.
-    This is work in progress and will become the default FileDialog when
-    ready. It is already usable though.
-    See :func:`plugins.geometry_menu.importGeometry` for an example.
+    This is a specialized Dialog for the input of one or more file or
+    directory paths. It includes a customized QFileDialog and being
+    subclassed from Dialog, it can be easily further customized to add
+    more input fields.
 
     Parameters
     ----------
     path: :term:`path_like`
         The initial path displayed in the file selector widget.
     filter: list of str
-        The filters for the files selectable in the file selecter widget.
-    multi: bool
-        If True, the dialog will show the multisave option initially
-        checked.
+        The filters for the files selectable in the file selector widget.
+    mode: str
+        The mode for the file selection widget: see :class:`InputFile`
+        for possible values. Default is `file`.
+    compr: bool
+        If True, the specified filters will be expanded to also include
+        compressed files of the specified patterns. Compression algorithms
+        include 'gz' and 'bz2'. For example, a filter 'Python files (*.py)'
+        would be changed to 'Python files (*.py *.py.gz *.py.bz2)'.
+    auto_suffix: bool
+        If True (default), new file names will automatically be changed
+        to have an extension matching the current filter.
+        If False, any name is accepted as a new file name.
+    sidebar: list
+        A list of :term:`path_like` strings to add to the sidebar of the
+        file selection widget. This is typically used to provide shortcuts
+        to often used directories.
     extra: list
-        A list of input items to add to the FileDialog
+        A list of input items to be added to the FileDialog. No input item
+        should be named 'filename'.
+    **kargs:
+        Other keyword parameters to be passed to the :class:`Dialog` super
+        class.
+
+    Returns
+    -------
+    dict
+        The results dict of the Dialog. If the selection was accepted,
+        this will at least include a key 'filename' with the path of
+        the selected file or files or directory. If extra items were
+        specified, there will be keys corresponding to the item names.
+
+    See Also
+    --------
+    GeometryFileDialog: A FileDialog to select a pyFormex Geometry File (PGF)
+    ProjectDialog: A FileDialog to select a pyFormex Project File (PYF)
+    ImageSaveDialog: A FileDialog for saving the rendering to an image file
 
     """
-    def __init__(self, path='.', filter='*', exist=False, multi=False,
-                 dir=False, compr=False, extra=[], enablers=[], **kargs):
-        """Create the dialog."""
-        path = Path(path)
 
+    def __init__(self, path='.', filter='*', *, mode='file',
+                 compr=False, auto_suffix=True, sidebar=[],
+                 extra=[], enablers=[],
+                 caption="pyFormex File Dialog",
+                 **kargs):
+        """Create the dialog."""
         items=[
-            _I('filename', path, itemtype='file', filter=filter, exist=False,
-               dir=False, text="Filename:", ),
+            _I('filename', path, itemtype='file', filter=filter, mode=mode,
+               compr=compr, auto_suffix=auto_suffix, sidebar=sidebar, text=''),
             ] + extra
 
+        # TODO: if we want to make the auto_suffix a dialog item,
+        # we have to connect the changing of the auto_suffix value to an
+        # auto_suffix setter on the filename item.
+
         super().__init__(items=items, enablers=enablers, modal=False,
-                         caption="pyFormex File Dialog")
+                         caption=caption, parent=pf.GUI)
+
+        # if pf.cfg['gui/smart_placement']:
+        #     saved_geom = pf.cfg['gui/saved_geom'].get(caption, None)
+        #     if saved_geom:
+        #         self.resize(*saved_geom[2:])
+        #         self.move(*saved_geom[:2])
 
 
-class SaveImageDialog(Dialog):
+    def selectFile(self,fn):
+        """Set the current selection on the file widget"""
+        self['filename'].input.selectFile(fn)
+
+
+    # def close(self):
+    #     """Store relative geometry on close"""
+    #     if pf.cfg['gui/smart_placement']:
+    #         geom = self.x(), self.y(), self.width(), self.height()
+    #         # DEV: !! the Config class does not allow the direct
+    #         # setting of a dict element in subsections of prefcfg:
+    #         # it will be set in refcfg instead !!
+    #         # so we make a copy and set the full dict
+    #         saved_geom = pf.cfg['gui/saved_geom'].copy()
+    #         saved_geom[self.windowTitle()] = geom
+    #         pf.prefcfg['gui/saved_geom'] = saved_geom
+    #     return super().close()
+
+
+class GeometryFileDialog(FileDialog):
+    """A file selection dialog specialized for opening .pgf files.
+
+    """
+    def __init__(self, path=None, filter='pgf', *,
+                 mode='binary', compression=4,
+                 access=None, convert=True,
+                 **kargs):
+        """Create the dialog."""
+        kargs.setdefault('caption', "pyFormex Geometry File Dialog")
+        exist = kargs.get('exist', False)
+        if access is None:
+            access = ['rw', 'r'] if exist else ['wr', 'rw', 'w', 'r']
+        extra = [
+            _I('access', itemtype='radio', text="Access Mode", choices=access,
+               spacer='r',
+               tooltip="wr=read if exist; rw=must exist; w=overwrite; r=readonly"
+            ),
+        ]
+        if not exist:
+            extra.extend([
+                _I('mode', mode, itemtype='radio', text="Mode",
+                   choices=['binary', 'ascii', 'short lines ascii'],
+                   tooltip="'binary' produces smaller files, "
+                   "'short lines ascii' is easier to edit, "
+                   "'ascii' types may be compressed to produce smaller files",
+                ),
+                _I('compression', compression, itemtype='slider',
+                   min=0, max=9, ticks=1,
+                   text="Compression level (0-9)",
+                   tooltip="Higher compression levels result in smaller "
+                   "files, but higher load and save times."
+                )
+            ])
+        super().__init__(path, filter='pgf', extra=extra, **kargs)
+
+
+class ProjectDialog(FileDialog):
+    """A file selection dialog specialized for opening projects."""
+    def __init__(self, path=None, filter='pyf', *,
+                 compression=4, protocol=None, access=None,
+                 default=None, convert=True,
+                 **kargs):
+        """Create the dialog."""
+        from pyformex import project
+        import pickle
+
+        kargs.setdefault('caption', "pyFormex Project File Dialog")
+        exist = kargs.get('exist', False)
+        if access is None:
+            access = ['rw', 'r'] if exist else ['wr', 'rw', 'w', 'r']
+        extra = [
+            _I('access', itemtype='radio', text="Access Mode", choices=access,
+               spacer='r',
+               tooltip="wr=read if exist; rw=must exist; w=overwrite; r=readonly"
+            ),
+        ]
+        if exist:
+            extra.append(
+                _I('convert', convert,
+                   text="Automatically convert file to latest format",
+                   tooltip="It is recommended to automatically convert your "
+                   "project files to the latest format, to avoid future "
+                   "compatibility problems. The only reason to not convert "
+                   "is if you still need to read your files with older "
+                   "versions of pyFormex. The conversion will not be "
+                   "performed if pyFormex can not correctly read your file.",
+                ))
+        if not exist:
+            if protocol is None:
+                protocol = project.default_protocol
+            extra.extend([
+                _I('protocol', protocol, itemtype='int',
+                   text="Protocol",
+                   min=0, max=pickle.HIGHEST_PROTOCOL, ticks=1,
+                   tooltip = "Use at most protocol 2 if you need to read "
+                   "back the project from Python2 version"
+                ),
+                _I('compression', compression, itemtype='slider',
+                   min=0, max=9, ticks=1,
+                   text="Compression level (0-9)",
+                   tooltip="Higher compression levels result in smaller "
+                   "files, but higher load and save times."
+                )
+            ])
+        super().__init__(path, filter='pyf', extra=extra, **kargs)
+
+
+class SaveImageDialog(FileDialog):
     """A dialog for saving an image to a file.
 
     This is a specialized Dialog for the input of all data required to
@@ -94,19 +244,17 @@ class SaveImageDialog(Dialog):
     """
     default_size = None
 
-    def __init__(self, path=None, filter=None, multi=False):
+    def __init__(self, path=None, filter=['img', 'icon', 'all'], *, multi=False):
         """Create the dialog."""
-        if path is None:
-            path = pf.cfg['workdir']
-        if filter is None:
-            filter = ['img', 'icon', 'all']
         if SaveImageDialog.default_size is None:
             # Late initialization because pf.canvas needed
             SaveImageDialog.default_size = pf.canvas.getSize()
 
-        items=[
-            _I('filename', path, itemtype='file', filter=filter, exist=False,
-               dir=False, text="Filename:", ),
+        kargs = {}
+        kargs['caption'] = "pyFormex Save Image Dialog"
+        kargs['exist'] = False
+
+        extra=[
             _C('',[
                 _I('extent', choices=image.extent_choices,
                    func=self.change_extent,
@@ -160,8 +308,7 @@ class SaveImageDialog(Dialog):
             ('set_size', 'Both', 'size'),
         ]
 
-        super().__init__(items=items, enablers=enablers, modal=False,
-                       caption="pyFormex Save Image Dialog")
+        super().__init__(path, filter, extra=extra, enablers=enablers, **kargs)
         self.change_extent(self['extent'])
 
 
@@ -183,25 +330,24 @@ class SaveImageDialog(Dialog):
 
     def validate(self):
         if super().validate():
-            w, h = SaveImageDialog.default_size = self.results['size']
-            resize = self.results['set_size'][0]
+            res = self.results
+            w, h = SaveImageDialog.default_size = res['size']
+            resize = res['set_size'][0]
             if resize == 'W':
                 h = -1
             elif resize == 'H':
                 w = -1
             elif resize == 'N':
                 w = h = -1    # This would use unscaled offline rendering
-            self.results['size'] = (w, h)
+            res['size'] = (w, h)
             if resize == 'N':
-                self.results['size'] = None  # Instead grab from screen buffer
-            if self.results['format'] == 'From Extension':
-                if self.results['filename'].suffix == '':
-                    self.results['filename'] = self.results['filename'].with_suffix('.png')
-                self.results['format'] = None
+                res['size'] = None  # Instead grab from screen buffer
+            if res['format'] == 'From Extension':
+                res['format'] = None
         return self.valid
 
 
-class RecordSessionDialog(Dialog):
+class RecordSessionDialog(FileDialog):
     """A dialog for recording the GUI to a video file.
 
     This is a specialized Dialog for the input of all data required to
@@ -218,21 +364,11 @@ class RecordSessionDialog(Dialog):
     filer: list of str
         The filters for the files selectable in the file selecter widget.
         See FileDialog.
-    multi: bool
-        If True, the dialog will show the multisave option initially
-        checked.
 
     """
-    def __init__(self, path=None, filter=None, multi=False):
+    def __init__(self, path=None, filter=['video', 'all']):
         """Create the dialog."""
-        if path is None:
-            path = pf.cfg['workdir']
-        if filter is None:
-            filter = ['video', 'all']
-
-        items=[
-            _I('filename', path, itemtype='file', filter=filter, exist=False,
-               dir=False, text="Filename:", ),
+        extra = [
             _C('',[
                 _I('extent', choices=image.record_extents,
                    text="Extent:",
@@ -245,5 +381,5 @@ class RecordSessionDialog(Dialog):
             ], spacer='l'),
         ]
 
-        super().__init__(items=items, modal=False,
+        super().__init__(path, filter, extra=extra,
                        caption="pyFormex Record Session Dialog")

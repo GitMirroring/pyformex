@@ -66,6 +66,17 @@ selection_mode = {
     'checked': QtWidgets.QAbstractItemView.SingleSelection,
     }
 
+# QT File selection mode
+FILE_SELECTION_MODES = [ 'file', 'exist', 'dir', 'any', 'multi' ]
+# we only use the first character as key:
+FILE_SELECTION_MODE = {
+    'f': QtWidgets.QFileDialog.AnyFile,
+    'e': QtWidgets.QFileDialog.ExistingFile,
+    'd': QtWidgets.QFileDialog.Directory,
+    'a': QtWidgets.QFileDialog.AnyFile,
+    'm': QtWidgets.QFileDialog.ExistingFiles,
+}
+
 # icons
 def standardIcon(label):
     """Load a standard Qt icon.
@@ -198,6 +209,10 @@ def hspacer():
     return QtWidgets.QSpacerItem(0, 0, QtWidgets.QSizePolicy.Expanding,
                                  QtWidgets.QSizePolicy.Minimum)
 
+
+def fileUrls(files):
+    """Transform a list of local file names to urls"""
+    return [QtCore.QUrl.fromLocalFile(str(f)) for f in files]
 
 #####################################################################
 ########### General Input Dialog ####################################
@@ -1614,7 +1629,7 @@ class InputFilename(InputButton):
     value: str
         The initial file name.
     filter: str
-        The filter for the accepted filenames. See also :func:`askFilename`.
+        The filter for the accepted filenames. See also :class:`InputFile`.
         Default is '*'.
     exist: boolean
         If True, the file should exist. If False (default) new files can
@@ -1645,7 +1660,6 @@ class InputFilename(InputButton):
         """Pop up a FileDialog to change the filename"""
         from pyformex.gui.draw import askFilename
         fn = askFilename(self.value(), filter=self._filter, exist=self._exist)
-        #print(f"filename {fn}")
         if fn:
             self.setValue(fn)
             if self._preview:
@@ -1660,40 +1674,131 @@ class InputFilename(InputButton):
 class InputFile(InputItem):
     """An input item to select a file.
 
-    A filename input field with Integrated file selection dialog.
+    A filename input field with an integrated file selection widget
+    that allows to interactively select one (or more) file(s) or a
+    directory from the file system, even create new directories.
+
+    The returned value is a single :term:`Path` except for the 'multi'
+    mode, which returns a (possibly empty) list of Paths.
 
     Parameters
     ----------
     name: str
         Name of the item.
-    value: str
-        The initial file name.
-    value, pattern, exist, multi, dir, compr:
-        Arguments are passed to the FileDialog widget.
+    value: :term:`path_like`
+        The path of the initially shown directory.  It should be an existing
+        path on the file system. If a filename is specified,
+        that file will be marked as the initial selection.
+    filter: str | list of str
+        One or more filter(s) to restrict the selectable files in the dialog.
+        If multiple filters are given, the user can select which one to use.
+        Each string can be one of the following:
+
+        - a string in the format 'DESCRIPTION (PATTERNS)'
+          where DESCRIPTION is a text describing the file type
+          and PATTERNS is one or more filename matching patterns,
+          separated by blanks. Example: 'Image files (*.png *.jpg)'
+        - a key that can be passed to :func:`utils.fileDescriptions`
+          to generate such a string. The function contains ready
+          made filters for most common file types used in pyFormex.
+    mode: str
+        Determines what can be selected. One of:
+
+        - 'file': select a file (existing or not). This is the default.
+        - 'exist': select an existing file
+        - 'dir': select an existing directory (widget allows to create a new)
+        - 'any': select a file (existing or not) or a directory
+        - 'multi': select multiple existing paths from the same directory
+    compr: bool
+        If True, the specified filters will be expanded to also include
+        compressed files of the specified patterns. Compression algorithms
+        include 'gz' and 'bz2'. For example, a filter 'Python files (*.py)'
+        would be changed to 'Python files (*.py *.py.gz *.py.bz2)'.
+    auto_suffix: bool
+        If True (default), new file names will automatically be changed
+        to have an extension matching the current filter.
+        If False, any name is accepted as a new file name.
+    sidebar: list
+        A list of :term:`path_like` strings to add to the sidebar of the
+        filedialog. This is typically used to provide shortcuts to
+        some often used directories.
 
     See Also
     --------
     InputFilename: a filename input field with popup file selection dialog
     """
-    def __init__(self, name, value, filter='*', exist=False, multi=False,
-                 dir=False, compr=False, **kargs):
+
+    def __init__(self, name, value, filter='*', mode='file', compr=False,
+                  auto_suffix=True, sidebar=[], **kargs):
         """Initialize the input item."""
-        if 'pattern' in kargs:
-            utils.warn(
-                "InputFile: 'pattern' is deprecated. Use 'filter' instead")
-            filter = kargs['pattern']
-        self.input = FileDialog(value, filter, exist, multi, dir, compr)
+        if value is None:
+            value = '.'
+        path = Path(value)
+        filter = utils.fileDescription(filter, compr)
+        self.mode = mode[0]
+        if self.mode not in 'fedam':
+            self.mode = 'f'
+        self.auto_suffix = auto_suffix
+        qt_mode = FILE_SELECTION_MODE[self.mode]
+        w = QtWidgets.QFileDialog(caption='')
+        w.setOption(QtWidgets.QFileDialog.DontUseNativeDialog, True)
+        if path.is_file():
+            w.setDirectory(str(path.parent))
+            w.selectFile(str(path))
+        else:
+            w.setDirectory(str(path))
+        if isinstance(filter, str):
+            filter = [filter]
+        w.setNameFilters(filter)
+        w.setFileMode(qt_mode)
+        sidebarfiles = pf.cfg['gui/sidebarfiles']
+        if sidebar:
+            sidebarfiles.extend(sidebar)
+        w.setSidebarUrls(fileUrls(sidebarfiles))
         # remove the dialog buttons, since the widget is embedded
-        for b in self.input.findChildren(QtWidgets.QPushButton):
-            b.close()
-        super().__init__(name, **kargs)
+        for b in w.findChildren(QtWidgets.QPushButton):
+           b.close()
+        # Capture the widgets done method
+        w.done = self.done
+        self.input = w
+        super().__init__(name, value=value, **kargs)
+        # store the dialog for the sake of overloaded self.input.done
+        self._dialog = kargs['dialog']
+
+
+    def done(self, value):
+        """Close the dialog when the selector is closed, e.g. on double click"""
+        if value:
+            self._dialog.accept()
+        else:
+            self._dialog.reject()
+
 
     def value(self):
         """Return the widget's value."""
-        val = self.input.value()
-        if val is None:
-            raise ValidationError(
-                f"A filename should be specified")
+        val = [Path(r) for r in self.input.selectedFiles()]
+        if self.mode == 'm':
+            for v in val:
+                if not v.exists():
+                    raise ValidationError("The paths should exist")
+        else:
+            if len(val) == 0:
+                raise ValidationError("Selection is empty")
+            val = val[0]
+            if self.mode == 'd':
+                if not val.is_dir():
+                    raise ValidationError("Select a directory, not a file")
+            elif self.mode in 'ef':
+                if val.is_dir():
+                    raise ValidationError("Select a file, not a directory")
+                if self.mode == 'e':
+                    if not val.exists():
+                        raise ValidationError("The file should exist")
+                elif self.mode == 'f' and self.auto_suffix:
+                    # force suffix
+                    filter = self.input.selectedNameFilter()
+                    val = utils.setFiletypeFromFilter(val, filter)
+
         return val
 
 
@@ -1810,9 +1915,12 @@ class InputHBox(QtWidgets.QWidget):
         self.setLayout(self.form)
         if 'maxwidth' in kargs:
             self.setMaximumWidth(kargs['maxwidth'])
-        if kargs.get('spacer',False):
+        spacer = kargs.get('spacer', '')
+        if 'l' in spacer:
             hbox.addItem(hspacer())
         hbox.addWidget(self)
+        if 'r' in spacer:
+            hbox.addItem(hspacer())
 
     def name(self):
         return self.key
@@ -2052,6 +2160,9 @@ class Dialog(QtWidgets.QDialog):
     See the :doc:`../input-dialogs`.
 
     """
+
+    default_caption = 'pyFormex-dialog'
+
     def __init__(self, items, *, actions=None, default=None, enablers=[],
                  caption=None, parent=None, modal=None, #flags=None,
                  store=None, prefix='', autoprefix=False, flat=None,
@@ -2066,7 +2177,7 @@ class Dialog(QtWidgets.QDialog):
         self.signals = signals.Signals()
 
         if caption is None:
-            caption = 'pyFormex-dialog'
+            caption = Dialog.default_caption
         else:
             caption = str(caption)
         # Disallow multiple windows with same name
@@ -2077,7 +2188,8 @@ class Dialog(QtWidgets.QDialog):
             else:
                 d.raise_()
                 raise ValueError(
-                    f"A Dialog with the name '{caption}' already exists")
+                    f"A Dialog with the name '{caption}' already exists."
+                    " You can close all dialogs with Actions->Reset GUI.")
 
         self.setObjectName(caption)
         self.setWindowTitle(caption)
@@ -2151,13 +2263,11 @@ class Dialog(QtWidgets.QDialog):
         # add the enablers
         init_signals = []
         for en in enablers:
-            #print "Enabler %s " % str(en)
             src = self[en[0]]
             if src:
                 val = en[1]
                 for t in en[2:]:
                     tgt = self[t]
-                    #print "%s" % (tgt)
                     if tgt:
                         try:
                             tgt.enabled_by.append((src, val))
@@ -2196,6 +2306,16 @@ class Dialog(QtWidgets.QDialog):
             self._layout.addWidget(self.actions)
         self.setLayout(self._layout);
 
+        # smart placement keeps pos/size for dialogs with same caption
+        if pf.cfg['gui/smart_placement']:
+            saved_geom = pf.cfg['gui/saved_geom'].get(caption, None)
+            if saved_geom:
+                # do not set size for windows with default caption:
+                # there may be a very wide range os sizes
+                if caption != Dialog.default_caption:
+                    self.resize(*saved_geom[2:])
+                self.move(*saved_geom[:2])
+
 
     def add_items(self, form, prefix, items):
         """Add input items to a form in the Dialog.
@@ -2216,6 +2336,8 @@ class Dialog(QtWidgets.QDialog):
         for item in items:
 
             if isinstance(item, dict):
+                # always pass the dialog to the children
+                item['dialog'] = self
                 itemtype = item.get('itemtype', None)
 
                 if itemtype == 'tab':
@@ -2353,10 +2475,6 @@ class Dialog(QtWidgets.QDialog):
             Keyword arguments for the initialization of the InputItem.
         """
         item['name'] = prefix + item.get('name', next(self.autoname))
-        # if 'value' in item:
-        #     print(f"VALUE of {item['name']} is {item['value']}")
-        # else:
-        #     print(f"NO VALUE for {item['name']}")
         if 'value' not in item:
             item['value'] = None
         if item['value'] is None:
@@ -2398,7 +2516,6 @@ class Dialog(QtWidgets.QDialog):
         item['parent'] = self
 
         # Create the InputItem
-        #print(f"CREATE InputItem {item}")
         itemtype = item['itemtype']  # Make sure we have the final value
         if itemtype == 'list':
             utils.warn("""..
@@ -2447,21 +2564,12 @@ class Dialog(QtWidgets.QDialog):
         elif isinstance(value, (list, tuple)):
             for val in value:
                 if val not in choices:
-                    choices.apend(val)
+                    choices.append(val)
         else:
-            choices.insert(0, value)
+            # we have a value and choices
+            if value not in choices:
+                choices.insert(0, value)
         return value, choices
-
-
-    def close(self):
-        """Close the Dialog.
-
-        This unregisters the Dialog from the GUI and then closes
-        the Dialog window.
-        """
-        if self in pf.GUI.dialogs:
-            pf.GUI.dialogs.remove(self)
-        return super().close()
 
 
     def __getitem__(self, name):
@@ -2519,7 +2627,6 @@ class Dialog(QtWidgets.QDialog):
 
         self.setModal(modal)
         if not modal:
-            #print "DELETE ON CLOSE"
             self.setAttribute(QtCore.Qt.WA_DeleteOnClose)
 
         #self.adjustSize()
@@ -2537,12 +2644,18 @@ class Dialog(QtWidgets.QDialog):
         In non-modal dialogs however, you can call it to update the
         results without having to raise the accepted() signal (which
         would close the dialog).
+
+        Returns
+        -------
+        bool
+            True if all fields got validated. As a side effect, self.results
+            will then contain the validated results. If some field failed
+            validation, the corresponding result is set to None, and the return
+            value is False.
         """
-        #print("VALIDATE")
         self.results = {}
         self.valid = True
         for fld in self.fields:
-            #print(fld.name())
             try:
                 val = fld.value()
                 if hasattr(fld, 'showError'):
@@ -2570,6 +2683,28 @@ class Dialog(QtWidgets.QDialog):
         else:
             self.returncode = REJECTED
             self.results = {}
+
+
+
+    def close(self):
+        """Close the Dialog.
+
+        Unregisters the Dialog from the GUI and then closes the Dialog window.
+        If smart_placement is configured, the relative geometry of the
+        window is stored in the user's settings with the caption as key.
+        """
+        if pf.cfg['gui/smart_placement']:
+            geom = self.x(), self.y(), self.width(), self.height()
+            # DEV: !! the Config class does not allow the direct
+            # setting of a dict element in subsections of prefcfg:
+            # it will be set in refcfg instead !!
+            # so we make a copy and set the full dict
+            saved_geom = pf.cfg['gui/saved_geom'].copy()
+            saved_geom[self.windowTitle()] = geom
+            pf.prefcfg['gui/saved_geom'] = saved_geom
+        if self in pf.GUI.dialogs:
+            pf.GUI.dialogs.remove(self)
+        return super().close()
 
 
     def timeout(self):
@@ -2615,7 +2750,7 @@ class Dialog(QtWidgets.QDialog):
         return self.results
 
 
-    def getResults(self,**kargs):
+    def getResults(self, **kargs):
         """Show the dialog and wait for the results.
 
         Parameters: same as for :meth:`show`. This is a convenience function
@@ -3024,9 +3159,7 @@ class TableModel(QtCore.QAbstractTableModel):
                 self.dataChanged.emit(index, index)  # not sure if needed
                 return True
             except Exception:
-                raise
-                print("Could not set the value")
-                return False
+                raise ValueError(f"Could not set the value in cell {index}")
         else:
             print("CAN  NOT EDIT")
         return False
@@ -3166,9 +3299,7 @@ class ArrayModel(QtCore.QAbstractTableModel):
                 self.dataChanged.emit(index, index)  # not sure if needed
                 return True
             except Exception:
-                raise
-                print("Could not set the value")
-                return False
+                raise ValueError(f"Could not set the value in cell {index}")
         else:
              print("CAN  NOT EDIT")
         return False
@@ -3293,458 +3424,6 @@ class Table(QtWidgets.QTableView):
 #####################################################################
 ########### Specialized Dialogs #####################################
 #####################################################################
-
-
-###################### File Selection Dialog #########################
-
-def fileUrls(files):
-    """Transform a list of local file names to urls"""
-    return [QtCore.QUrl.fromLocalFile(str(f)) for f in files]
-
-
-class FileDialog(QtWidgets.QFileDialog):
-    """A file selection dialog.
-
-    The FileDialog dialog is a special purpose complex dialog widget
-    that allows to interactively select a file or directory from the file
-    system, possibly even multiple files, create new files or directories.
-
-    Parameters
-    ----------
-    path: :term:`path_like`
-        The file name shown on initial display of the dialog. It should
-        be an existing path in the file system. The default is '.' for the
-        current directory.
-    pattern: str | list of str
-        One or more UNIX glob patterns, used to limit the set of displayed
-        filenames to those matching the glob. Each string can have the
-        following format, containing one or more globs in parentheses and
-        an optional explanation string in front::
-
-           'Image files (*.png *.jpg)'
-
-      The ``pattern`` argument is passed to the :func:`utils.fileDescription`
-      function, together with the ``compr`` argument, to generate the actual
-      pattern set. This allows the creation of filters for common file types
-      with a minimal input.
-
-      If a list of strings is given, a combo box will allow the
-      user to select between one of them.
-    exist: bool
-        If True, the filename must exist. The default (False) will
-        allow any new filename to be created.
-    multi: bool
-        If True, multiple files can be selected. The default (False) is
-        to allow only a single file.
-    dir: bool
-        If True, only directories can be selected. If False (default), only
-        files can be selected. If ``dir`` evaluates to True, but is not the
-        value True, either a directory or a filename can be selected.
-    compr: bool
-        If True, compressed files of the specified type(s) will be
-        selectable as well. This is passed together with the ``pattern``
-        argument to the :func:`utils.fileDescription` to generate the
-        actual patterns.
-    button: str
-        The label to be displayed on the accept button. The
-        default is set to 'Save' if new files are allowed or 'Open' if only
-        existing files can be selected.
-
-    """
-
-    def accept_any(self):
-        self.done(ACCEPTED)
-
-    # Default timeout function
-    timeout = accept_any
-
-
-    def __init__(self, path='.', pattern='*', exist=False, multi=False,
-                 dir=False, compr=False, button=None, sidebar=None,
-                 caption=None, native=False, **kargs):
-        """The constructor shows the widget."""
-        super().__init__(**kargs)
-        if not native:
-            # native file dialogs can not be customized !!!
-            # therefore we use non-native by default
-            self.setOption(QtWidgets.QFileDialog.DontUseNativeDialog, True)
-
-        path = Path(path)
-        if path.is_file():
-            self.setDirectory(str(path.parent))
-            self.selectFile(str(path))
-        else:
-            self.setDirectory(str(path))
-        pattern = utils.fileDescription(pattern, compr)
-        self.setFilters(pattern)
-        if dir:
-            if caption is None:
-                caption = "Select a directory"
-            if dir is True:
-                mode = QtWidgets.QFileDialog.Directory
-            else:
-                mode = QtWidgets.QFileDialog.ExistingFile
-                l = self.findChild(QtWidgets.QListView, 'listView')
-                l.setSelectionMode(QtWidgets.QAbstractItemView.MultiSelection)
-                c = self.findChild(QtWidgets.QTreeView)
-                c.setSelectionMode(QtWidgets.QAbstractItemView.MultiSelection)
-                b = self.findChild(QtWidgets.QPushButton)
-                b.clicked.disconnect()
-                b.clicked.connect(self.accept_any)
-        elif exist:
-            if multi:
-                mode = QtWidgets.QFileDialog.ExistingFiles
-                if caption is None:
-                    caption = "Select existing files"
-            else:
-                mode = QtWidgets.QFileDialog.ExistingFile
-                if caption is None:
-                    caption = "Open existing file"
-        else:
-            mode = QtWidgets.QFileDialog.AnyFile
-            if caption is None:
-                caption = "Save file as"
-
-        self.setFileMode(mode)
-        self.setWindowTitle(caption)
-        #self.return_dir = bool(dir) and dir is not True
-        if button is None:
-            if dir:
-                button = '&Select'
-            elif exist:
-                button = '&Open'
-            else:
-                button = '&Save'
-        self.setLabelText(QtWidgets.QFileDialog.Accept, button)
-        sidebarfiles = pf.cfg['gui/sidebarfiles']
-        if sidebar:
-            sidebarfiles.extend(sidebar)
-        self.setSidebarUrls(fileUrls(sidebarfiles))
-
-
-    def setFilters(self, patterns):
-        """Set filter based on name patterns.
-
-        Parameters
-        ----------
-        patterns: list of str
-            Each string has the format 'DESCRIPTION (PATTERNS)'
-            where DESCRIPTION is a text describing the file type
-            and PATTERNS is one or more filename matching patterns,
-            separated by blanks.
-
-        See Also
-        --------
-        :func:`utils.fileDescriptions`: predefined patterns for most
-            common file types.
-        """
-        if isinstance(patterns, str):
-            patterns = [patterns]
-        return QtWidgets.QFileDialog.setNameFilters(self, patterns)
-
-
-    def show(self, timeout=None, timeoutfunc=None, modal=False):
-        self.setModal(modal)
-        QtWidgets.QFileDialog.show(self)
-        addTimeOut(self, timeout, timeoutfunc)
-
-
-    def value(self):
-        """Return the selected value"""
-        ret = [Path(r) for r in self.selectedFiles()]
-        if self.fileMode() != QtWidgets.QFileDialog.ExistingFiles:
-            # not multiple selection
-            if len(ret) > 0:
-                ret = ret[0]
-                if (self.fileMode() == QtWidgets.QFileDialog.AnyFile and
-                    ret.is_dir()):
-                    ret = None
-            else:
-                ret = None
-        return ret
-
-
-    def getResults(self, timeout=None):
-        """Ask the user to fill in the dialog.
-
-        Returns
-        -------
-        dict:
-            If the user accepts the results, the dict has a single entry with
-            key 'fn' and the selected filename(s) as value.
-            If the user hits CANCEL or ESC, an empty dict is returned.
-        """
-        self.show(timeout=timeout, modal=True)
-        self.exec_()
-        res = Dict()
-        if self.result() == ACCEPTED:
-            res.fn = self.value()
-        return res
-
-
-    def getFilename(self, timeout=None):
-        """Ask for filename(s) by user interaction.
-
-        Returns
-        -------
-        Path | list of Paths | None
-            The filename(s) selected by the user if the user accepts the
-            selection. Returns None if the user hits CANCEL or ESC.
-        """
-        res = self.getResults(timeout=timeout)
-        if res:
-            return res.fn
-
-
-class GeometryFileDialog(FileDialog):
-    """A file selection dialog specialized for opening pgf files.
-
-    """
-    def __init__(self, path=None, pattern=None, exist=False,
-                 mode='binary', compression=4,
-                 access=None, default=None, convert=True,
-                 **kargs):
-        """Create the dialog."""
-        if path is None:
-            path = pf.cfg['workdir']
-        if pattern is None:
-            pattern = 'pgf'
-        super().__init__(path, pattern, exist, **kargs)
-        grid = self.layout()
-        nr = grid.rowCount()
-
-        if access is None:
-            access = ['rw', 'r'] if exist else ['wr', 'rw', 'w', 'r']
-        self.acc = InputRadio("Access Mode", default, choices=access)
-        self.acc.setToolTip("wr=read if exist; rw=must exist; w=overwrite; r=readonly")
-        grid.addWidget(self.acc, nr, 0, 1, -1)
-        nr += 1
-
-        ## if exist:
-        ##     self.cvt = InputBool("Automatically convert file to latest format", convert)
-        ##     self.cvt.setToolTip("It is recommended to automatically convert your project files to the latest format, to avoid future compatibility problems. The only reason to not convert is if you still need to read your files with older versions of pyFormex. The conversion will not be performed if pyFormex can not correctly read your file.")
-        ##     grid.addWidget(self.cvt, nr, 0, 1, -1)
-        ##     nr += 1
-
-        if not exist:
-            self.mod = InputRadio("Mode", mode, choices=['binary', 'ascii', 'short lines ascii'], tooltip="'binary' produces smaller files, 'short lines ascii' is easier to edit, 'ascii' types may be compressed to produce smaller files")
-            grid.addWidget(self.mod, nr, 0, 1, -1)
-            nr += 1
-
-            self.cpr = InputSlider("Compression level (0-9)", compression, min=0, max=9, ticks=1)
-            self.cpr.setToolTip("Higher compression levels result in smaller files, but higher load and save times.")
-            grid.addWidget(self.cpr, nr, 0, 1, -1)
-            nr += 1
-
-
-    def getResults(self, timeout=None):
-        """Ask the user to fill in the dialog.
-
-        Returns a Dict or dict.
-        If the user accepts the results, a Dict with the following entries
-        is returned: fn, acc, and optional mod, cpr, cvt
-        If the user hits CANCEL or ESC, an empty dict is returned.
-        """
-        res = FileDialog.getResults(self, timeout)
-        if res:
-            res.access = self.acc.value()
-            if hasattr(self, 'mod'):
-                res.mode = self.mod.value()
-            if hasattr(self, 'cpr'):
-                res.compression = self.cpr.value()
-            if hasattr(self, 'cvt'):
-                res.cvt = self.cvt.value()
-        return res
-
-
-class ProjectSelection(FileDialog):
-    """A file selection dialog specialized for opening projects."""
-    def __init__(self, path=None, pattern=None, exist=False, compression=4,
-                 protocol=None, access=None, default=None, convert=True):
-        """Create the dialog."""
-        from pyformex import project
-        import pickle
-        if path is None:
-            path = pf.cfg['workdir']
-        if pattern is None:
-            pattern = 'pyf'
-        super().__init__(path, pattern, exist)
-        grid = self.layout()
-        nr = grid.rowCount()
-
-        if access is None:
-            access = ['rw', 'r'] if exist else ['wr', 'rw', 'w', 'r']
-        self.acc = InputRadio("Access Mode", default, choices=access)
-        self.acc.setToolTip("wr=read if exist; rw=must exist; w=overwrite; r=readonly")
-        grid.addWidget(self.acc, nr, 0, 1, -1)
-        nr += 1
-
-        if exist:
-            self.cvt = InputBool("Automatically convert file to latest format", convert)
-            self.cvt.setToolTip("It is recommended to automatically convert your project files to the latest format, to avoid future compatibility problems. The only reason to not convert is if you still need to read your files with older versions of pyFormex. The conversion will not be performed if pyFormex can not correctly read your file.")
-            grid.addWidget(self.cvt, nr, 0, 1, -1)
-            nr += 1
-
-        if not exist:
-            if protocol is None:
-                protocol = project.default_protocol
-            tooltip = "Use at most protocol 2 if you need to read the project back from Python2 version"
-
-            self.pro = InputInt("Protocol", protocol, min=0, max=pickle.HIGHEST_PROTOCOL, ticks=1, tooltip=tooltip)
-            grid.addWidget(self.pro, nr, 0, 1, -1)
-            nr += 1
-
-            self.cpr = InputSlider("Compression level (0-9)", compression, min=0, max=9, ticks=1)
-            self.cpr.setToolTip("Higher compression levels result in smaller files, but higher load and save times.")
-            grid.addWidget(self.cpr, nr, 0, 1, -1)
-            nr += 1
-
-
-    def getResults(self):
-        self.exec_()
-        res = Dict()
-        if self.result() == ACCEPTED:
-            res.fn = str(self.selectedFiles()[0])
-            res.acc = self.acc.value()
-            res.pro = res.cpr = res.cvt = None
-            if hasattr(self, 'pro'):
-                res.pro = self.pro.value()
-            if hasattr(self, 'cpr'):
-                res.cpr = self.cpr.value()
-            if hasattr(self, 'cvt'):
-                res.cvt = self.cvt.value()
-        return res
-
-
-class SaveImageDialog(Dialog):
-    """A dialog for saving an image to a file.
-
-    This is a specialized Dialog for the input of all data required to
-    save the current pyFormex rendering to an image file. It is a
-    convenient interactive frontend for the :func:`image.saveImage`
-    function. The Dialog ask for the target file name and all the
-    other parameters accepted by that function.
-
-    Parameters
-    ----------
-    path: :term:`path_like`
-        The initial path displayed in the file selector widget.
-        See FileDialog.
-    filer: list of str
-        The filters for the files selectable in the file selecter widget.
-        See FileDialog.
-    multi: bool
-        If True, the dialog will show the multisave option initially
-        checked.
-
-    """
-    default_size = None
-
-    def __init__(self, path=None, filter=None, multi=False):
-        """Create the dialog."""
-        if path is None:
-            path = pf.cfg['workdir']
-        if filter is None:
-            filter = ['img', 'icon', 'all']
-        if SaveImageDialog.default_size is None:
-            # Late initialization because pf.canvas needed
-            SaveImageDialog.default_size = pf.canvas.getSize()
-
-        items=[
-            _I('filename', path, itemtype='file', filter=filter, exist=False,
-               dir=False, text="Filename:", ),
-            _C('',[
-                _I('extent', choices=image.extent_choices,
-                   func=self.change_extent,
-                   text="Extent:",
-                   tooltip="The part(s) of the pyFormex window to be saved"),
-                _I('tool', choices=image.tool_choices,
-                   text="Tool:",
-                   tooltip="The tool to be used for saving the image."
-                   " The possible extents and formats depend on it."),
-                _I('set_size', choices=['No', 'Width', 'Height', 'Both'],
-                   text='Set Size:',
-                   tooltip="Adjust one or both image dimensions. Beware, "
-                   " this may give incorrect results if transparency is used."),
-                _I('size', itemtype='ivector',
-                   value=SaveImageDialog.default_size,
-                   fields=['W', 'H'],
-                   text="Size:",
-                   tooltip="The size of the save image."),
-            ]),
-            _C('',[
-                _I('format', choices=['From Extension'],
-                   text="Format:",
-                   tooltip="The image format to be used. Normally derived from"
-                   "extension"),
-                _I('quality', -1, min=-1, max=100,
-                   text="Quality:",
-                   tooltip="For compressed image formats (like JPG), specifies"
-                   " the compression level (PNG:0..9; JPEG: 1..100"),
-                _I('alpha', False, text="Keep Alpha",
-                   tooltip="Keep the alpha channel in the result (Experimental!)"),
-            ], spacer='l'),
-            _C('',[
-                _I('multi', False,
-                   text="Multisave mode",
-                   tooltip="In multisave mode you can save sequences of images,"
-                   " by pressing a hotkey and/or automatically on drawing"),
-                _I('hotkey', True,
-                   text="Activate hotkey",
-                   tooltip=f"A new image will be saved every time you hit the hotkey"
-                   f" ({pf.cfg['keys/save']}) while the focus is on the canvas"),
-                _I('autosave', False,
-                   text="Activate ausave mode",
-                   tooltip="In autosave mode, a new image will be saved"
-                   " at each draw operation"),
-            ], spacer='l'),
-        ]
-        enablers=[
-            ('multi', True, 'hotkey', 'autosave'),
-            ('set_size', 'Width', 'size'),
-            ('set_size', 'Height', 'size'),
-            ('set_size', 'Both', 'size'),
-        ]
-
-        super().__init__(items=items, enablers=enablers, modal=False,
-                       caption="pyFormex Save Image Dialog")
-        self.change_extent(self['extent'])
-
-
-    def change_tool(self, item):
-        tool = item.value()
-        self['extent'].setChoices(tool_extent_choices[tool])
-        formats = ['From Extension'] + image.imageFormats(tool, 'w')
-        self['format'].setChoices(formats)
-
-
-    def change_extent(self, item):
-        extent = item.value()
-        tools = image.extent_tool_choices(extent)
-        self['tool'].setChoices(tools)
-        self['tool'].setValue(tools[0])
-        formats = ['From Extension'] + image.imageFormats(tools[0], 'w')
-        self['format'].setChoices(formats)
-
-
-    def validate(self):
-        if super().validate():
-            w, h = SaveImageDialog.default_size = self.results['size']
-            resize = self.results['set_size'][0]
-            if resize == 'W':
-                h = -1
-            elif resize == 'H':
-                w = -1
-            elif resize == 'N':
-                w = h = -1    # This would use unscaled offline rendering
-            self.results['size'] = (w, h)
-            if resize == 'N':
-                self.results['size'] = None  # Instead grab from screen buffer
-            if self.results['format'] == 'From Extension':
-                if self.results['filename'].suffix == '':
-                    self.results['filename'] = self.results['filename'].with_suffix('.png')
-                self.results['format'] = None
-        return self.valid
 
 
 def selectFont():

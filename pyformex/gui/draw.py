@@ -40,16 +40,18 @@ from pyformex import coords
 from pyformex import Path
 from pyformex.attributes import Attributes
 from pyformex.formex import Formex, connect
-from pyformex.gui import widgets, QtCore
+from pyformex.gui import dialogs
+from pyformex.gui import widgets
+from pyformex.gui import QtCore
 from pyformex.gui import toolbar
 from pyformex.gui import image
 from pyformex.gui import drawlock
 from pyformex.opengl import colors, actors, decors
 
 # Extra things that we want in the scripting language
-from pyformex.gui.widgets import Dialog, _I, _G, _C, _T
 from pyformex.script import *
 from pyformex.lazy import *
+from pyformex.gui.widgets import Dialog, _I, _C, _G, _T
 from pyformex.opengl.colors import *
 from pyformex.gui.toolbar import timeout
 from pyformex.gui import image
@@ -379,18 +381,6 @@ def currentDialog():
     """
     return _dialog_widget
 
-# def dialogAccepted():
-#     """Returns True if the last askItems() dialog was accepted."""
-#     return _dialog_result == widgets.ACCEPTED
-
-# def dialogRejected():
-#     """Returns True if the last askItems() dialog was rejected."""
-#     return _dialog_result == widgets.REJECTED
-
-# def dialogTimedOut():
-#     """Returns True if the last askItems() dialog timed out."""
-#     return _dialog_result == widgets.TIMEOUT
-
 
 def selectItems(choices, caption='Select from list', default=[], single=False,
                 check=False, sort=False, **kargs):
@@ -415,60 +405,34 @@ def selectItems(choices, caption='Select from list', default=[], single=False,
      return res
 
 
-def askFile(cur=None, filter='all', exist=True, multi=False, compr=False,
-            change=True, timeout=None, caption=None, sidebar=None, **kargs):
+def askFile(path=None, filter='all', *, mode='file', compr=False,
+            timeout=None, caption=None, sidebar=None, extra=[], **kargs):
     """Ask for one or more files using a customized file dialog.
 
-    This is like :func:`askFileName` but returns a Dict with the full
-    dialog results instead of the filename(s) themselves. This is
-    especially intended for file types that add custom fields to the
-    FileDialog.
+    Shows a modal :class:`FileDialog` and allows the user to select file(s)
+    according to the parameters. See the :class:`FileDialog` for the meaning
+    of the parameters. The timeout parameter is passed to
+    :meth:`FileDialog.getresults`.
 
     Returns
     -------
-    Dict | None
-        A Dict with the results of the file dialog. If the user accepted the
-        selection, the Dict has at least a key 'fn' holding the selected
-        filename(s): a single file name is if `multi` is False, or a list of
-        file names if `multi` is True. If the user canceled the selection
-        process, the Dict is empty.
+    dict
+        A dict with the results of the :class:`FileDialog`. If the user
+        canceled the selection process, the dict is empty.
+        If the user accepted the selection, the dict has at least a key
+        'filename' with the selection: a single Path, except for 'multi'
+        mode, which returns a list of Path.
+        More keys are present if the dialog contains more input items,
+        either specified in the extra argument, or forced by some specific
+        filter.
     """
-    if cur is None:
-        cur = pf.cfg['workdir']
-    cur = Path(cur)
-    if cur.is_dir():
-        fn = ''
-    else:
-        fn = cur.name
-        cur = cur.parent
     if filter == 'pgf':
-        w = widgets.GeometryFileDialog(cur, filter, exist, compr=compr, caption=caption, sidebar=sidebar, **kargs)
+        _Dialog = dialogs.GeometryFileDialog
     else:
-        w = widgets.FileDialog(cur, filter, exist, multi=multi, compr=compr, caption=caption, sidebar=sidebar, **kargs)
-    if fn:
-        w.selectFile(fn)
-    res = w.getResults(timeout)  # results dict
-    _dialog_result = w.result()  # Accepted, rejected or timeout
-    if res:
-        fn = res.fn
-        #print(f"Original: {fn}")
-        if not exist and not multi:
-            # Check and force extension for single new file
-            filtr = w.selectedNameFilter()
-            #print(filtr)
-            okext = utils.fileTypesFromFilter(filtr)
-            #print(f"Selected filter: {w.selectedNameFilter()}")
-            #print(f"Accepted extensions: {okext}")
-            if not ('' in okext or fn.filetype() in okext):
-                res.fn = fn = fn.with_suffix('.'+okext[0])
-            #print(f"Got filename {fn}")
-
-        if fn and change:
-            if multi:
-                cur = fn[0]
-            else:
-                cur = fn
-            chdir(cur.parent)
+        _Dialog = dialogs.FileDialog
+    w = _Dialog(path, filter, mode=mode, compr=compr,
+                caption=caption, sidebar=sidebar, **kargs)
+    res = w.getResults(timeout=timeout)
     pf.GUI.update()
     pf.app.processEvents()
     return res
@@ -526,7 +490,7 @@ def askFilename(*args, **kargs):
     """
     res = askFile(*args, **kargs)
     if res:
-        return res.fn
+        return res['filename']
     else:
         return None
 
@@ -562,15 +526,19 @@ def askDirname(path=None, change=True, byfile=False, caption=None):
         dirmode = 'auto'
     else:
         dirmode = True
-    fn = widgets.FileDialog(path, '*', dir=dirmode, caption=caption).getFilename()
-    if fn:
-        if not fn.is_dir():
-            fn = fn.parent
+    w = dialogs.FileDialog(path, '*', dir=dirmode, caption=caption)
+    res = w.getResults()
+    if res:
+        dirname = res['filename']
+        if not dirname.is_dir():
+            dirname = dirname.parent
         if change:
-            chdir(fn)
+            chdir(dirname)
+    else:
+        dirname = None
     pf.GUI.update()
     pf.app.processEvents()
-    return fn
+    return dirname
 
 
 def askImageFile(fn=None, compr=False):
