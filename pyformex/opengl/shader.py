@@ -68,8 +68,8 @@ def defaultShaders():
 
         pf.debug("Selecting best default shader", pf.DEBUG.OPENGL)
 
-        if 'Mesa' in renderer or 'Mesa' in version:
-            pf.options.shader = 'mesa'
+        #if 'Mesa' in renderer or 'Mesa' in version:
+        #    pf.options.shader = 'mesa'
 
         # For Radeon, select 330 if available
         if 'Radeon' in renderer and SaneVersion(availversion) >= SaneVersion('3.3'):

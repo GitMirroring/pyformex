@@ -385,7 +385,7 @@ class TriSurface(Mesh):
         return TriSurface(*data)
 
 
-    def write(self, fn, *, ftype=None, color=None, name=None):
+    def write(self, fn, ftype=None, *, color=None, name=None):
         """Write the surface to file.
 
         Parameters

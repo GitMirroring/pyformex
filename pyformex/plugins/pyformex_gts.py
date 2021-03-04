@@ -249,7 +249,7 @@ def inside(self, pts, atol='auto', multi=True, tmpdir=None):
 
     # determine bbox of common space of surface and points
     bb = bboxIntersection(self, pts)
-    if (bb[0] > bb[1]).any():
+    if bb.size == 0:
         # No bbox intersection: no points inside
         return array([], dtype=Int)
 
