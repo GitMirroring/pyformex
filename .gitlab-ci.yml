@@ -50,6 +50,11 @@ build:
       - _install/pyformex-$(cat release.txt).lst
     expire_in: 1 week
 
+build_testing:
+  extends: build
+  image: debian:testing
+  when: manual
+
 pages:
   stage: deploy
   script:

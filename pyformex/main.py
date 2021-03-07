@@ -173,7 +173,6 @@ def processOptions():
 ###########################  main  ################################
 
 
-# TODO: this function is too complex. It could be split up.
 def run(args=[]):  # noqa: C901
     """The pyFormex main function.
 
@@ -436,7 +435,6 @@ def run(args=[]):  # noqa: C901
         # playScript(sys.stdin)
 
     # after processing all args, and we have a gui, go into interactive mode
-    print(pf.app)
     if pf.options.gui and pf.app:
         res = guimain.runGUI()
 

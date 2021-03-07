@@ -33,6 +33,7 @@ _topics = ['geometry', 'curve', 'mesh']
 _techniques = ['sweep', 'spiral']
 
 import re
+import random
 from collections import OrderedDict
 
 from pyformex.gui.draw import *
@@ -68,7 +69,8 @@ cross_sections.update({
     'solid_triangle': '3:012',
     'swastika3': '3:012023034041',
     })
-
+cross_choices = list(cross_sections.keys())
+random.shuffle(cross_choices)
 
 dialog_items = [
     _I('nmod', 100, text='Number of cells along spiral'),
@@ -79,7 +81,7 @@ dialog_items = [
     _I('spread', False, text='Spread points evenly along spiral'),
     _I('nwires', 1, text='Number of spirals'),
     _G('sweep', text='Sweep Data', check=True, items= [
-        _I('cross_section', 'cross', choices=listcross_sections.keys(),
+        _I('cross_section', choices=cross_choices,
             text='Shape of cross section'),
         _I('cross_rotate', 0.,
             text='Cross section rotation angle before sweeping'),
