@@ -201,7 +201,7 @@ def importGeometry(select=True, draw=True, ftype=None, compr=False):
     If select and draw are True (default), the selection is drawn.
     """
     if ftype is None:
-        ftype = ['pgf', 'pyf', 'pzf', 'surface', 'poly', 'obj', 'ply', 'off', 'stl', 'gts', 'smesh', 'neu', 'inp', 'all']
+        ftype = ['pgf', 'pyf', 'pzf', 'surface', 'poly', 'off', 'stl', 'gts', 'smesh', 'neu', 'inp', 'all']
     elif isinstance(ftype, list):
         pass
     else:
@@ -209,13 +209,13 @@ def importGeometry(select=True, draw=True, ftype=None, compr=False):
     cur = pf.cfg['workdir']
     #fn = askFilename(cur=cur, filter=ftype, compr=compr)
     from pyformex.gui.dialogs import FileDialog
-    print(ftype)
+    #print(ftype)
     if ftype == ['poly']:
         extra = [_I('mplex', 4)]
     else:
         extra = []
-    print(extra)
-    dia = FileDialog(filter=ftype, extra=extra)
+    #print(extra)
+    dia = FileDialog(filter=ftype, mode='exist', extra=extra, compr=compr)
     res = dia.getResults()
     if res:
         print("Reading geometry file %s" % res['filename'])
@@ -384,11 +384,12 @@ def exportGeometry(ftype, single=False, compr=True, **kargs):
         return
 
     cur = pf.cfg['workdir']
-    res = askFile(cur=cur, filter=ftype, exist=False, compr=compr, **kargs)
+    res = askFile(cur=cur, filter=ftype, compr=compr, **kargs)
     if res:
-        fn = res['fn']
-        del res['fn']
+        fn = res['filename']
+        del res['filename']
         print(f"Writing geometry file {fn}")
+        print(res)
         res = writeGeometry(db.odict(), fn, compr=compr, **res)
         print(f"Contents: {res}")
 

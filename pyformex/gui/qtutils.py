@@ -57,6 +57,11 @@ def relPos(w, parent=None):
             break
     return x, y
 
+
+def relGeom(w, parent=None):
+    return (*relPos(w), w.width(), w.height())
+
+
 def absRect(w):
     """Return the absolute rectangle geometry of the widget as a tuple
 

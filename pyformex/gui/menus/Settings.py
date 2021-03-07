@@ -210,27 +210,28 @@ def settings():
         _I('gui/timeoutvalue', pf.cfg['gui/timeoutvalue']),
     ]
     gui_options2 = [
-        _I('gui/frontview', pf.cfg['gui/defviews'], itemtype='hradio', choices=['xy', 'xz'], tooltip="Axes defining the front view"),
-        _I('gui/showfocus', pf.cfg['gui/showfocus']),
         _I('gui/buttonsattop', pf.cfg['gui/buttonsattop']),
+        _I('gui/smart_placement', pf.cfg['gui/showfocus']),
         _I('gui/allow_old_dialog_items', pf.cfg['gui/allow_old_dialog_items']),
         _I('gui/easter_egg', pf.cfg['gui/easter_egg']),
     ]
     gui_settings = [
         _G('Appearance', gui_appearance),
         _G('Components', [
-            _C('col1', gui_components),
-            _C('col2', gui_buttons, spacer=True),
+            _C('col1', gui_components,),
+            _C('col2', gui_buttons, spacer='l'),
         ]),
         _G('Options', [
-            _C('col1',gui_options1),
-            _C('col2',gui_options2),
+            _C('col1',gui_options1,),
+            _C('col2',gui_options2, spacer='l'),
         ]),
     ]
 
     ##### CANVAS settings #####
     canvas_settings = [
-        _I('_not_active_', 'The canvas settings can be set from the Viewport Menu', itemtype='info', text=''),
+        _I('gui/frontview', pf.cfg['gui/defviews'], itemtype='hradio', choices=['xy', 'xz'], tooltip="Axes defining the front view"),
+        _I('gui/showfocus', pf.cfg['gui/showfocus']),
+        _I('_not_active_', 'More canvas settings can be set from the Viewport Menu', itemtype='info', text=''),
     ]
 
     ##### DRAWING settings #####
@@ -309,13 +310,12 @@ def settings():
         ],
         # enablers=enablers,
         actions=[
-            ('Close', close),
-            ('Apply and Continue', accept),
-            ('Accept, Save and Close', acceptAndSave),
+            ('Cancel', close),
+            ('Accept', accept),
+            ('Accept and Save', acceptAndSave),
         ],
     )
     dia.show()
-
 
 
 def askConfigPreferences(items, prefix=None, store=None):
@@ -548,8 +548,7 @@ def createDirsDialog(dircfg):
         title='Script paths'
 
     def insertRow():
-        ww = widgets.FileDialog(pf.cfg['workdir'], '*', exist=True, dir=True)
-        fn = ww.getFilename()
+        fn = draw.askDirname(pf.cfg['workdir'], '*', exist=True, change=False)
         if fn:
             _table.model().insertRows()
             _table.model()._data[-1] = [fn.name.capitalize(), fn]

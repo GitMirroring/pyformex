@@ -66,6 +66,7 @@ poly = 'Polygon files (*.ply *.obj)'
 postproc = 'Postproc scripts (*.post.py)'
 pyformex = 'pyFormex scripts (*.py *.pye)'
 pyf = 'pyFormex projects (*.pyf)'
+python = 'Python files (*.py)'
 pzf = 'pyFormex zip files (*.pzf)'
 smesh = 'Tetgen surface mesh files (*.smesh)'
 stl = 'STL files (*.stl)'
@@ -652,6 +653,7 @@ FileType('poly', 'Polygon files', 'ply', 'obj')
 FileType('postproc', 'Postproc scripts', 'post.py')
 FileType('pyformex', 'pyFormex scripts', 'py', 'pye')
 FileType('pyf', 'pyFormex projects', 'pyf')
+FileType('python', 'Python files', 'py')
 FileType('pzf', 'pyFormex zip files', 'pzf')
 FileType('smesh', 'Tetgen surface mesh files', 'smesh')
 FileType('stl', 'STL files', 'stl')
@@ -779,6 +781,21 @@ def fileTypesFromFilter(fdesc):
     m = RE_filedesc.match(fdesc)
     ext = m.groups()[0] if m else fdesc
     return [e.lstrip('*').lstrip('.') for e in ext.split(' ')]
+
+
+def setFiletypeFromFilter(filename, filter):
+    """Set the extension of a filename to an accepted one for filter
+
+    """
+    #print(f"Original: {filename}")
+    # Check and force extension for single new file
+    #print(f"Selected filter: {filter}")
+    okext = fileTypesFromFilter(filter)
+    #print(f"Accepted extensions: {okext}")
+    if not ('' in okext or filename.filetype() in okext):
+        filename = filename.with_suffix('.'+okext[0])
+    #print(f"Got filename {filename}")
+    return filename
 
 
 def okURL(url):
