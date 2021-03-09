@@ -223,6 +223,15 @@ def createParser():
         show_default=False,
     )
     MO(
+        "--gl3",
+        action="store_true",
+        dest="gl3",
+        default=False,
+        help="Use the new development gl3 engine. "
+        "Note: this is for developers only. Most drawing functions will not "
+        "work if you use this.",
+    )
+    MO(
         "--opengl",
         action="store",
         dest="opengl",
