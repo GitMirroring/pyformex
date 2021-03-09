@@ -34,7 +34,7 @@ the current OpenGL framework in pyFormex.
 """
 
 import numpy as np
-import OpenGL.GL as GL
+from OpenGL import GL
 
 from .matrix import Matrix4, Vector4
 from pyformex import arraytools as at

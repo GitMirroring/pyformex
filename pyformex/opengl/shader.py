@@ -41,14 +41,14 @@ import pyformex as pf
 def defaultShaders():
     """Determine the default shader programs"""
     from .import canvas
-    from pyformex.gui import viewport
+    from pyformex.gui import qtcanvas
     from pyformex.software import SaneVersion
     glversion = canvas.glVersion()
     vendor = glversion['vendor']
     renderer = glversion['renderer']
     version = glversion['version']
     vmajor, vminor = version.split('.')[:2]
-    fmt = viewport.opengl_format
+    fmt = qtcanvas.opengl_format
     major, minor = fmt.majorVersion(), fmt.minorVersion()
     availversion = "%s.%s" % (vmajor, vminor)
     activeversion = "%s.%s" % (major, minor)

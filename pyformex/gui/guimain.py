@@ -45,18 +45,12 @@ software.Module.has('pil', fatal=True)
 from pyformex.gui import (
     signals, QtCore, QtGui, QtWidgets, QPixmap,
     menu, appMenu,
-    toolbar, viewport, guifunc, draw, widgets, drawlock, views,
+    toolbar, viewport, qtcanvas, guifunc, draw, widgets, drawlock, views,
     )
 from pyformex.gui.menus import File, Settings, Viewport, Globals
 from pyformex.opengl import canvas
 from pyformex.gui.qtutils import *
 
-
-def hasDRI():
-    """Check whether the OpenGL canvas has DRI enabled."""
-    viewport.setOpenGLFormat()
-    dri = viewport.opengl_format.directRendering()
-    return dri
 
 ################# Message Board ###############
 
@@ -1409,7 +1403,8 @@ def startGUI(args):
     pf.app.lastWindowClosed.connect(pf.app.quit)
 
     # Set OpenGL format and check if we have DRI
-    dri = hasDRI()
+    qtcanvas.setOpenGLFormat()
+    dri = qtcanvas.hasDRI()
 
     # Check for existing pyFormex processes
     pf.debug("Checking for running pyFormex", pf.DEBUG.INFO)
