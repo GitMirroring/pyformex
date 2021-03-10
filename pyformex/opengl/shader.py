@@ -33,22 +33,21 @@ and its data onto the graphics system.
 
 """
 
-from OpenGL import GL
-from OpenGL.GL import shaders
 import pyformex as pf
+from pyformex.software import SaneVersion
+from pyformex.gui import qtgl
+from . import gl
+from .gl import GL, shaders
 
 
 def defaultShaders():
     """Determine the default shader programs"""
-    from .import canvas
-    from pyformex.gui import qtcanvas
-    from pyformex.software import SaneVersion
-    glversion = canvas.glVersion()
+    glversion = gl.gl_version()
     vendor = glversion['vendor']
     renderer = glversion['renderer']
     version = glversion['version']
     vmajor, vminor = version.split('.')[:2]
-    fmt = qtcanvas.opengl_format
+    fmt = qtgl.getOpenGLFormat()
     major, minor = fmt.majorVersion(), fmt.minorVersion()
     availversion = "%s.%s" % (vmajor, vminor)
     activeversion = "%s.%s" % (major, minor)
@@ -60,9 +59,8 @@ def defaultShaders():
     fragmentshader = str(dirname / "fragment_shader")
     if not pf.options.shader:
 
-        if pf.options.opengl is not None:
-            if SaneVersion(pf.options.opengl) >= SaneVersion('3.3'):
-                pf.options.shader = '330'
+        if SaneVersion(pf.cfg['opengl/version']) >= SaneVersion('3.3'):
+            pf.options.shader = '330'
 
         # Default shaders for some hardware
 
@@ -81,6 +79,7 @@ def defaultShaders():
         fragmentshader += '_%s' % pf.options.shader
     vertexshader += '.c'
     fragmentshader += '.c'
+    pf.debug(f"Using shaders {vertexshader} and {fragmentshader}", pf.DEBUG.OPENGL)
     return vertexshader, fragmentshader
 
 
@@ -154,7 +153,7 @@ class Shader(object):
         'picking',
     ]
 
-    def __init__(self, vshader=None, fshader=None, attributes=None, uniforms=None):
+    def __init__(self, canvas, vshader=None, fshader=None, attributes=None, uniforms=None):
         _vertexshader, _fragmentshader = defaultShaders()
         if vshader is None:
             vshader = _vertexshader

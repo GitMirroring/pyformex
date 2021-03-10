@@ -26,7 +26,7 @@
 """
 import numpy as np
 from numpy import int32, float32
-from OpenGL import GL
+from .gl import GL
 from OpenGL.arrays.vbo import VBO
 
 import pyformex as pf
@@ -34,9 +34,9 @@ from pyformex import utils
 from pyformex import colors
 from pyformex import geomtools as gt
 from pyformex import arraytools as at
-from pyformex.attributes import Attributes
 from pyformex.formex import Formex
 from pyformex.mesh import Mesh
+from pyformex.attributes import Attributes
 from pyformex.elements import ElementType
 from .sanitize import saneFloat, saneLineStipple, saneColorSet
 from .texture import Texture
@@ -338,7 +338,6 @@ class Drawable(Attributes):
             x[:, :, 2] = 0
             self.vbo = VBO(x)
 
-
         self.vbo.bind()
         GL.glEnableVertexAttribArray(renderer.shader.attribute['vertexCoords'])
         GL.glVertexAttribPointer(renderer.shader.attribute['vertexCoords'], 3, GL.GL_FLOAT, False, 0, self.vbo)
@@ -455,7 +454,6 @@ class Drawable(Attributes):
         return out
 
 ########################################################################
-
 
 class BaseActor(Attributes):
     """Base class for all drawn objects (Actors) in pyFormex.
@@ -759,7 +757,9 @@ class Actor(BaseActor):
         Since the attributes may be dependent on the rendering mode,
         this method is called on each mode change.
         """
+        print("Actor color in", self.color)
         self.color = self.okColor(self.color, self.colormap)
+        print("okColor", self.color)
         self.bkcolor = self.okColor(self.bkcolor, self.bkcolormap)
         if self.color is not None:
             if self.color.ndim == 1:
@@ -831,11 +831,10 @@ class Actor(BaseActor):
             self.nbo = VBO(normals)
 
 
-
     def fullElems(self):
         """Return an elems index for the full coords set"""
         nelems, nplex = self.fcoords.shape[:2]
-        return np.arange(nelems*nplex).reshape(nelems, nplex)
+        return np.arange(nelems*nplex, dtype=int32).reshape(nelems, nplex)
 
 
     def subElems(self, nsel=None, esel=None):
@@ -1214,11 +1213,6 @@ class Actor(BaseActor):
         return s
 
 
-
-
-# for compatibility
-GeomActor = Actor
-
 ########################################################################
 
 
@@ -1234,50 +1228,5 @@ def polygonEdgeIndex(n):
     i1 = np.roll(i0, -1)
     return np.column_stack([i0, i1])
 
-
-########################################################################
-
-## from pyformex import arraytools as at
-
-## class Text3DActor(OldActor):
-##     """A text as a 3D object.
-
-##     This class provides an Actor representing a text as an object
-##     in 3D space.
-##     """
-##     def __init__(self, text, font, facesize, color, trl):
-##         OldActor.__init__(self)
-##         self.text = text
-##         self.font = font
-##         self.setFaceSize(*facesize)
-##         self.setColor(color)
-##         self.trl = at.checkArray(trl, (3,), 'f')
-
-##     def setFaceSize(self, a, b):
-##         self.font.FaceSize(a, b)
-
-##     def setColor(self, color):
-##         from .sanitize import saneColor
-##         self.color = saneColor(color)
-
-##     def bbox(self):
-##         bb = self.font.BBox(self.text)
-##         return [bb[:3], bb[3:]]
-
-##     def render(self, renderer):
-##         """Render the geometry of this object"""
-##         GL.glMatrixMode(GL.GL_MODELVIEW)
-##         GL.glPushMatrix()
-##         GL.glTranslate(*self.trl)
-##         GL.glColor3fv(self.color)
-##         self.font.Render(self.text)
-##         GL.glMatrixMode(GL.GL_MODELVIEW)
-##         GL.glPopMatrix()
-##         # Because of the way font.Render works, we need an update here
-##         #pf.canvas.update()
-
-
-##     def draw(self,canvas):
-##         self.render(None)
 
 ### End

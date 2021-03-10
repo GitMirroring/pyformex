@@ -36,8 +36,11 @@ import pyformex as pf
 from pyformex import utils
 
 from pyformex.opengl import canvas
+from pyformex.opengl.gl import GL
+
 from pyformex.gui import QtCore, QtGui, QtOpenGL, QtWidgets
 from pyformex.gui import qtutils
+from pyformex.gui import qtgl
 from pyformex.gui import image
 
 from pyformex.collection import Collection
@@ -45,10 +48,6 @@ from pyformex.config import Config
 from pyformex.coords import Coords
 from pyformex.arraytools import isInt, unitVector, stuur, checkInt
 from pyformex.gui.signals import *
-
-# import this from canvas module, NOT from PyOpenGL
-# to facilitate working on PyOpenGL replacement
-from pyformex.opengl.canvas import GL
 
 # Some 2D vector operations
 # We could do this with the general functions of coords.py,
@@ -113,114 +112,6 @@ _PICK_SET = modifierFlag(pf.cfg['gui/mouse_mod_set'])
 _PICK_ADD = modifierFlag(pf.cfg['gui/mouse_mod_add'])
 _PICK_REMOVE = modifierFlag(pf.cfg['gui/mouse_mod_remove'])
 
-
-############### OpenGL Format #################################
-
-opengl_format = None
-
-def setOpenGLFormat():
-    """Set the correct OpenGL format.
-
-    On a correctly installed system, the default should do well.
-    The default OpenGL format can be changed by command line options::
-
-       --dri   : use the Direct Rendering Infrastructure, if available
-       --nodri : do not use the DRI
-       --opengl : set the opengl version
-       --(no)multisample
-    """
-    global opengl_format
-    fmt = QtOpenGL.QGLFormat.defaultFormat()
-    if pf.options.debuglevel & pf.DEBUG.OPENGL:
-        pf.debug(OpenGLVersions(fmt), pf.DEBUG.OPENGL)
-    if pf.options.debuglevel & pf.DEBUG.OPENGL:
-        pf.debug("Inital " + OpenGLFormat(fmt), pf.DEBUG.OPENGL)
-    if pf.options.dri is not None:
-        fmt.setDirectRendering(pf.options.dri)
-    try:
-        major, minor = pf.cfg['opengl/version'].split('.')
-        fmt.setVersion(int(major), int(minor))
-    except Exception:
-        print(f"Can not use OpenGL version {pf.cfg['opengl/version']}"
-              "Will try to use whatever is available")
-
-    if pf.options.multisample:
-        fmt.setSampleBuffers(True)
-    QtOpenGL.QGLFormat.setDefaultFormat(fmt)
-    #QtOpenGL.QGLFormat.setOverlayFormat(fmt)
-    #fmt.setDirectRendering(False)
-    opengl_format = fmt
-    if pf.options.debuglevel & pf.DEBUG.OPENGL:
-        pf.debug("Set " + OpenGLFormat(fmt), pf.DEBUG.OPENGL)
-    return fmt
-
-
-# def getOpenGLContext():
-#     ctxt = QtOpenGL.QGLContext.currentContext()
-#     if ctxt is not None:
-#         printOpenGLContext(ctxt)
-#     return ctxt
-
-
-def OpenGLFormat(fmt=None):
-    """Report information about the OpenGL format."""
-    if fmt is None:
-        fmt = opengl_format
-    flags = fmt.openGLVersionFlags()
-    s = ["OpenGL Format",
-          "OpenGL: %s" % fmt.hasOpenGL(),
-          "OpenGl Version: %s.%s (%x)" % (fmt.majorVersion(), fmt.minorVersion(), int(flags)),
-          "OpenGLOverlays: %s" % fmt.hasOpenGLOverlays(),
-          "Double Buffer: %s" % fmt.doubleBuffer(),
-          "Depth Buffer: %s" % fmt.depth(),
-          "RGBA: %s" % fmt.rgba(),
-          "Alpha Channel: %s" %  fmt.alpha(),
-          "Accumulation Buffer: %s" % fmt.accum(),
-          "Stencil Buffer: %s" % fmt.stencil(),
-          "Stereo: %s" % fmt.stereo(),
-          "Direct Rendering: %s" % fmt.directRendering(),
-          "Overlay: %s" % fmt.hasOverlay(),
-          "Plane: %s" % fmt.plane(),
-          "Multisample Buffers: %s" % fmt.sampleBuffers(),
-    ]
-    return '\n'.join(s)
-
-
-def OpenGLSupportedVersions(flags):
-    """Return the supported OpenGL version.
-
-    flags is the return value of QGLFormat.OpenGLVersionFlag()
-
-    Returns a list with tuple (k,v) where k is a string describing an Opengl
-    version and v is True or False.
-    """
-    flag = QtOpenGL.QGLFormat.OpenGLVersionFlag
-    keys = [k for k in dir(flag) if k.startswith('OpenGL') and not k.endswith('None')]
-    return [(k, bool(int(flags) & int(getattr(flag, k)))) for k in keys]
-
-
-def OpenGLVersions(fmt=None):
-    """Report information about the supported OpenGL versions."""
-    if fmt is None:
-        fmt = opengl_format
-    flags = fmt.openGLVersionFlags()
-    s = ["Supported OpenGL versions:"]
-    for k, v in OpenGLSupportedVersions(flags):
-        s.append("  %s: %s" % (k, v))
-    return '\n'.join(s)
-
-
-def printOpenGLContext(ctxt):
-    if ctxt:
-        print("context is valid: %d" % ctxt.isValid())
-        print("context is sharing: %d" % ctxt.isSharing())
-    else:
-        print("No OpenGL context yet!")
-
-
-def hasDRI():
-    """Check whether the OpenGL canvas has DRI enabled."""
-    return opengl_format.directRendering()
 
 ################# Canvas Mouse Event Handler #########################
 
@@ -321,7 +212,8 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
         """Initialize an empty canvas."""
         QtOpenGL.QGLWidget.__init__(self, *args)
         if pf.options.debuglevel & pf.DEBUG.OPENGL:
-            pf.debug("QtCanvas.__init__:\n"+OpenGLFormat(self.format()), pf.DEBUG.OPENGL)
+            fmt = qtgl.OpenGLFormat(self.format())
+            pf.debug(f"QtCanvas.__init__:\n{fmt}", pf.DEBUG.OPENGL)
             # TODO: In case of multisample, report the number of samples here
 
         # Define our private signals

@@ -38,6 +38,36 @@ from importlib import import_module
 import pyformex as pf
 from pyformex import process
 
+def CompareVersion(a, cmp, b):
+    """Compare versions a and b with comparator cmp
+
+    Comparisons are done after converting the values with
+    distutils.version.LooseVersion
+
+    Parameters
+    ----------
+    a, b: str
+        The two version strings to compare. Version strings can
+        be something like '3.1.7a5'.
+    cmp: str
+        The comparator to be used. For example: '>='.
+
+    Returns
+    -------
+    bool
+        The result of ``a cmp b``.
+
+    Examples
+    --------
+    >>> CompareVersion('3.2.7a5', '>=', '3.2.7')
+    True
+    >>> CompareVersion('3.2.7a5', '<', '3.2.8')
+    True
+    >>> CompareVersion('3.3', '<', '3.30')
+    True
+    """
+    return eval(f"SaneVersion({a!r}) {cmp} SaneVersion({b!r})")
+
 
 class Software():
     """Register for software versions.
@@ -430,6 +460,7 @@ Module('pil', modname='PIL')
 Module('pydicom')
 Module('pyformex')
 Module('pyopengl', modname='OpenGL')
+Module('moderngl')
 Module('pyqt4', modname='PyQt4.QtCore', attr='QT_VERSION_STR')
 Module('pyqt4gl', modname='PyQt4.QtOpenGL', attr=('PyQt4.QtCore', 'QT_VERSION_STR'))
 Module('pyqt5', modname='PyQt5.QtCore', attr='PYQT_VERSION_STR')

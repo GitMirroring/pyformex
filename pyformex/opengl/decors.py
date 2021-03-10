@@ -31,7 +31,7 @@ import pyformex as pf
 from pyformex import simple
 from pyformex.formex import Formex
 from pyformex import colors
-from .drawable import Actor
+from .actors import Actor
 from .textext import FontTexture
 from .sanitize import saneLineWidth
 

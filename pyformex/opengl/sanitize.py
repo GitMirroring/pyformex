@@ -159,6 +159,7 @@ def saneColorArray(color, shape):
 
     """
     color = np.asarray(color)
+    print(color.ndim)
     if color.ndim == 1:
         return color
     if color.ndim == 3:
@@ -167,7 +168,7 @@ def saneColorArray(color, shape):
     if color.shape[0] > 1 and color.shape[0] != shape[0]:
         color = np.resize(color, (shape[0], color.shape[1]))
     return color
-
+('
 
 def saneColorSet(color=None, colormap=None, shape=(1,)):
     """Return a sane set of colors.

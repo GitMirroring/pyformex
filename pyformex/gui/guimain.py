@@ -39,16 +39,19 @@ from pyformex import software
 
 # If we get here, either PySide2, PySide, PyQt5 or PyQt4 are imported
 # Check for OpenGL
-software.Module.has('pyopengl', fatal=True)
+if pf.options.mgl:
+    software.Module.has('moderngl', fatal=True)
+elif not pf.options.gl3:
+    software.Module.has('pyopengl', fatal=True)
 software.Module.has('pil', fatal=True)
 
 from pyformex.gui import (
-    signals, QtCore, QtGui, QtWidgets, QPixmap,
+    signals, QtCore, QtGui, QtWidgets, QPixmap, qtgl,
     menu, appMenu,
-    toolbar, viewport, qtcanvas, guifunc, draw, widgets, drawlock, views,
+    toolbar, viewport, guifunc, draw, widgets, drawlock, views,
     )
 from pyformex.gui.menus import File, Settings, Viewport, Globals
-from pyformex.opengl import canvas
+from pyformex.opengl import canvas_settings
 from pyformex.gui.qtutils import *
 
 
@@ -496,7 +499,7 @@ class Gui(QtWidgets.QMainWindow):
         self.runallmode = False
 
         # Materials and Lights database
-        self.materials = canvas.createMaterials()
+        self.materials = canvas_settings.createMaterials()
         ## for m in self.materials:
         ##     print self.materials[m]
 
@@ -1271,6 +1274,8 @@ def findOldProcesses(max=16):
     running pyFormex GUI processes, if any.
     """
     windowname = pf.Version()
+    if pf.options.gl3:
+        windowname += '--gl3'
     count = 0
     running = []
 
@@ -1403,8 +1408,8 @@ def startGUI(args):
     pf.app.lastWindowClosed.connect(pf.app.quit)
 
     # Set OpenGL format and check if we have DRI
-    qtcanvas.setOpenGLFormat()
-    dri = qtcanvas.hasDRI()
+    qtgl.setOpenGLFormat()
+    dri = qtgl.hasDRI()
 
     # Check for existing pyFormex processes
     pf.debug("Checking for running pyFormex", pf.DEBUG.INFO)
@@ -1546,10 +1551,8 @@ pyFormex comes with ABSOLUTELY NO WARRANTY. This is free software, and you are w
         pf.GUI.processEvents()
         pf.GUI.viewports.changeLayout(1)
         pf.GUI.viewports.setCurrent(0)
-        #pf.canvas = pf.GUI.viewports.current
         pf.canvas.setRenderMode(pf.cfg['draw/rendermode'])
         draw.reset()
-
         # set canvas background
         # (does not work before a draw.reset, do not know why)
         pf.canvas.setBackground(color=pf.cfg['canvas/bgcolor'],

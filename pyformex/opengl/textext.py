@@ -26,8 +26,6 @@
 This module uses textures on quads to render text on an OpenGL canvas.
 It is dependent on freetype and the Python bindings freetype-py.
 """
-
-from OpenGL import GL
 import numpy as np
 
 import pyformex as pf
@@ -37,8 +35,9 @@ from pyformex import freetype as ft
 from pyformex import arraytools as at
 from pyformex.coords import Coords
 from pyformex.formex import Formex
-from .drawable import Actor
+from .actors import Actor
 from .texture import Texture
+from .gl import GL
 from pyformex.plugins.imagearray import array2image, image2array
 
 __all__ = ['FontTexture', 'Text', 'TextArray', 'Mark']

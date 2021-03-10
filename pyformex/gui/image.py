@@ -436,8 +436,7 @@ if gl2ps or pf.sphinx :
         save_qt: save the OpenGL rendering as a raster image
         save_window: save the pyFormex window as image file
         """
-        if not pf.options.gl3:
-            from pyformex.opengl.canvas import GL
+        from pyformex.opengl.gl import GL
 
         pf.debug(f"save_window_gl2ps", pf.DEBUG.IMAGE)
         # make sure we have the current content displayed (on top)

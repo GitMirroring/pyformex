@@ -132,11 +132,11 @@ def partition(Fin, prop=0):
     if prop is None or prop < 0:
         prop = 0
 
-    # Make sure the inital Formex is centered
+    # Make sure the initial Formex is centered
     initial_trl = -Fin.center()
     F = Fin.translate(initial_trl)
 
-    # Store the inital properties and make all properties equal to start value
+    # Store the initial properties and make all properties equal to start value
     initial_prop = F.prop
     F.setProp(prop)
 

@@ -1271,7 +1271,7 @@ class InputSlider(InputInt):
     name: str
         Name of the item.
     value: int
-        The inital value.
+        The initial value.
     min: int, optional
         The lowest acceptable value. Default 0.
     max: int, optional
@@ -1324,7 +1324,7 @@ class InputFSlider(InputFloat):
     name: str
         Name of the item.
     value: int
-        The inital value.
+        The initial value.
     min: int, optional
         The lowest acceptable value for the slider. Default 0.
     max: int, optional
@@ -3516,11 +3516,14 @@ class MessageBox(QtWidgets.QMessageBox):
     # TODO: This could be replaced with a generic Dialog
     # Beware: the check option is used in warnings
     def __init__(self, text, format='', level='info', actions=['OK'],
-                 default=None, timeout=None, modal=None, parent=None,
-                 check=None):
+                 default=None, timeout=None, modal=None, caption=None,
+                 parent=None, check=None):
         if parent is None:
             parent = pf.GUI
         super().__init__(parent)
+        if caption is None:
+            caption = f"pyFormex {level}"
+        self.setWindowTitle(caption)
         if modal is not None:
             self.setModal(modal)
         if default is None:

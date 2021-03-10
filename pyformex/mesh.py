@@ -3569,8 +3569,8 @@ class Mesh(Geometry):
         if self.nelems() == 0:
             return None
 
-        from pyformex.opengl.drawable import GeomActor
-        return GeomActor(self, **kargs)
+        from pyformex.opengl.actors import Actor
+        return Actor(self, **kargs)
 
 
 ######################## Functions #####################

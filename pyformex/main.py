@@ -323,13 +323,19 @@ def run(args=[]):  # noqa: C901
     from pyformex import software, utils
     from pyformex.cmdtools import savePreferences
 
-    if pf.options.bindings is not None:
-        pf.cfg['gui/bindings'] = pf.options.bindings
-    delattr(pf.options, 'bindings')  # avoid abuse
-
-    if pf.options.redirect is not None:
-        pf.cfg['gui/redirect'] = pf.options.redirect
-    delattr(pf.options, 'redirect')  # avoid abuse
+    # Config settings that are overridden by the matching option
+    config_option = {
+        'gui/bindings': 'bindings',
+        'gui/redirect': 'redirect',
+        'opengl/version': 'opengl',
+    }
+    for setting in config_option:
+        option = config_option[setting]
+        value = getattr(pf.options,option)
+        if value is not None and value != pf.cfg[setting]:
+            print(f"Override config value '{setting}' with value '{value}'")
+            pf.cfg[setting] = value
+        delattr(pf.options, option)  # avoid abuse
 
     utils.setSaneLocale()
 
@@ -356,6 +362,10 @@ def run(args=[]):  # noqa: C901
     # Make sure pf.PF is a Project
     from pyformex.project import Project
     pf.PF = Project()
+
+    # Add a configured syspath
+    if pf.cfg['syspath']:
+        sys.path.extend(pf.cfg['syspath'])
 
     # Set application paths
     pf.debug("Loading AppDirs", pf.DEBUG.INFO)

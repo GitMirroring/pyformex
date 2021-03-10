@@ -117,17 +117,17 @@ def showMessage(text, actions=['OK'], level='info', modal=True, align='00', **ka
         return w.getResults()
 
 
-def showInfo(text, actions=['OK'], modal=True):
+def showInfo(text, actions=['OK'], modal=True, **kargs):
     """Show an informational message and wait for user acknowledgement."""
-    return showMessage(text, actions, 'info', modal)
+    return showMessage(text, actions, 'info', modal, **kargs)
 
-def warning(text, actions=['OK']):
+def warning(text, actions=['OK'], **kargs):
     """Show a warning message and wait for user acknowledgement."""
-    return showMessage(text, actions, 'warning')
+    return showMessage(text, actions, 'warning', **kargs)
 
-def error(text, actions=['OK']):
+def error(text, actions=['OK'], **kargs):
     """Show an error message and wait for user acknowledgement."""
-    return showMessage(text, actions, 'error')
+    return showMessage(text, actions, 'error', **kargs)
 
 
 def ask(question, choices=None, **kargs):

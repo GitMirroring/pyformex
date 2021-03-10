@@ -29,7 +29,7 @@ import numpy as np
 
 from pyformex import arraytools as at
 from pyformex import coords
-from .drawable import Actor
+from .actors import Actor
 
 
 class ItemList(list):

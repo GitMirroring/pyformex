@@ -32,7 +32,7 @@ import pyformex as pf
 from pyformex import utils
 from pyformex import software
 from pyformex.gui import draw
-from pyformex.gui import viewport
+from pyformex.gui import qtgl
 
 
 def showFileOrURL(link):
@@ -72,8 +72,8 @@ def catchAndDisplay(expression):
 def opengl():
     """Display the OpenGL format description."""
     from pyformex.opengl import canvas
-    s = utils.formatDict(canvas.glVersion()) + '\n'
-    s += viewport.OpenGLFormat(pf.canvas.format())
+    s = utils.formatDict(canvas.gl_version()) + '\n'
+    s += qtgl.OpenGLFormat(pf.canvas.format())
     draw.showText(s, mono=True)
 
 def detected():

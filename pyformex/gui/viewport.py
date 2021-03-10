@@ -29,10 +29,12 @@ OpenGL viewports in a single Qt OpenGL widget.
 import pyformex as pf
 from pyformex import arraytools as at
 from pyformex.gui import QtWidgets
-from pyformex.gui import toolbar
+from . import toolbar
 
-from .qtcanvas import QtCanvas
-
+if pf.options.mgl:
+    from opengl3.mglcanvas import *
+else:
+    from .qtcanvas import *
 
 ###########################################################################
 #####    Multiple Viewports    #######
