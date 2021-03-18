@@ -116,6 +116,17 @@ def GLcolor(color):
     (1.0, 1.0, 1.0)
     >>> GLcolor(0.6)
     (0.6, 0.6, 0.6)
+    >>> at.mapArray(GLcolor, ['red'])
+    array([[ 1.,  0.,  0.]])
+    >>> at.mapArray(GLcolor, ['red', 'green'])
+    array([[ 1.,  0.,  0.],
+           [ 0.,  1.,  0.]])
+    >>> at.mapArray(GLcolor, [['red', 'green'], ['cyan','magenta']])
+    array([[[ 1.,  0.,  0.],
+            [ 0.,  1.,  0.]],
+           [[ 0.,  1.,  1.],
+            [ 1.,  0.,  1.]]])
+
     """
     from pyformex.gui import QtCore, QtGui
 

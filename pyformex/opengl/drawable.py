@@ -258,9 +258,8 @@ class Drawable(Attributes):
             #return
         self.vertexColor = self.color
         self.cbo = VBO(color.astype(float32))
-        if pf.options.shader == 'alpha':
-            print("Replace cbo with")
-            size_report('cbo', self.cbo)
+        print("Replace cbo with")
+        size_report('cbo', self.cbo)
 
 
     def prepareTexture(self):
@@ -757,9 +756,9 @@ class Actor(BaseActor):
         Since the attributes may be dependent on the rendering mode,
         this method is called on each mode change.
         """
-        print("Actor color in", self.color)
+        #print("Actor color in", self.color)
         self.color = self.okColor(self.color, self.colormap)
-        print("okColor", self.color)
+        #print("okColor", self.color)
         self.bkcolor = self.okColor(self.bkcolor, self.bkcolormap)
         if self.color is not None:
             if self.color.ndim == 1:

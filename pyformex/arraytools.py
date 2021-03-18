@@ -503,10 +503,48 @@ def checkUniqueNumbers(nrs, nmin=0, nmax=None):
 #########################
 
 
-# Deprecated
-def addAxis(a, axis, **kargs):
-    warnings.warn("The use of arraytools.addAxis is deprecated. Please use "
-                  "numpy.expand_dims instead.")
+def mapArray(f, a):
+    """Map a function f over an array a.
+
+    Examples
+    --------
+    >>> mapArray(lambda x:x*x, [1,2,3])
+    array([1, 4, 9])
+    >>> mapArray(lambda x:x*x, [[1,2],[3,4]])
+    array([[ 1,  4],
+           [ 9, 16]])
+    >>> mapArray(lambda x: (x, 2*x, x*x), [1,2,3])
+    array([[1, 2, 1],
+           [2, 4, 4],
+           [3, 6, 9]])
+    """
+    a = np.asarray(a)
+    data = np.stack([f(ai) for ai in a.flat])
+    shape = a.shape
+    if data.size > a.size:
+        shape += (-1,)
+    return data.reshape(shape)
+
+
+def addAxis(a, axis):
+    """Add a new axis with length 1 to an array.
+
+    Parameters
+    ----------
+    a: :term:`array_like`
+        The array to which to add an axis.
+    axi: int
+        The position of the new axis.
+
+    Returns
+    -------
+    array
+        Same type and data as a, but with an added axis of length 1.
+
+    Notes
+    -----
+    This is equivalent to ``np.expand_dims(a, axis)``, but easier to remember.
+    """
     return np.expand_dims(a, axis)
 
 

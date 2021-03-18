@@ -537,10 +537,19 @@ class Gui(QtWidgets.QMainWindow):
             The dialog with the specified caption, or None if there is no
             such dialog.
         """
+        found = None
+        delete = []
         for d in self.dialogs:
-            if d.windowTitle() == caption:
-                return d
-        return None
+            try:
+                if d.windowTitle() == caption:
+                    found = d
+                    break
+            except RuntimeError:
+                # Window has disappeared
+                delete.append(d)
+        for d in delete:
+            self.dialogs.remove(d)
+        return found
 
 
     def addStatusbarButtons(self, name, actions, **kargs):

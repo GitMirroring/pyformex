@@ -52,7 +52,7 @@ def run():
     i=0
     for shape in Shapes:
         F = Formex(shape).replicm((4, 2))
-        color3 = resize(color2, F.shape)  # full color
+        color3 = resize(color2, F.shape[:2])  # full color
         for c in [color0, color1, color2, color3]:
             for mode in Rendermode:
                 clear()
