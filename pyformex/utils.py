@@ -93,7 +93,7 @@ from pyformex import process
 
 # These are here to re-export them as utils functions
 from pyformex.software import Module, External    # noqa: F401
-from pyformex.config import formatDict            # noqa: F401
+from pyformex.mydict import formatDict            # noqa: F401
 
 #_exclude_members_ = ['runCommand']
 

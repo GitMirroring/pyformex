@@ -26,6 +26,7 @@
 This module contains a collection of predefined decorations that
 can be useful additions to a geometry scene rendering.
 """
+import numpy as np
 
 import pyformex as pf
 from pyformex import simple
@@ -35,7 +36,9 @@ from .actors import Actor
 from .textext import FontTexture
 from .sanitize import saneLineWidth
 
-import numpy as np
+
+__all__ = ['BboxActor', 'Rectangle', 'Line', 'Lines', 'Grid2D', 'ColorLegend',
+            'Grid']
 
 ### Decorations ###############################################
 
@@ -316,9 +319,6 @@ def Grid(nx=(1, 1, 1), ox=(0.0, 0.0, 0.0), dx=(1.0, 1.0, 1.0), lines='b', planes
 
     return G.trl(ox)
 
-
-__all__ = ['BboxActor', 'Rectangle', 'Line', 'Lines', 'Grid2D', 'ColorLegend',
-            'Grid']
 
 
 # End

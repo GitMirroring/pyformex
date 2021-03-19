@@ -43,10 +43,13 @@ from .sanitize import saneFloat, saneLineStipple, saneColorSet
 from .texture import Texture
 
 if pf.options.gl3:
-    from pyformex.opengl3.drawable import Drawable, Actor, VBO
+    from pyformex.opengl3.drawable import Actor
 else:
-    from .drawable import Drawable, Actor, VBO
+    from .drawable import Actor
 
+# We import the other Actors, so they they all can be imported from actors.
+from .textext import *
+from .decors import *
 
 
 #  TODO: this replaces legacy PlaneActor, but could probably be derived from

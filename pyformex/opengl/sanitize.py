@@ -158,7 +158,8 @@ def saneColorSet(color=None, colormap=None, shape=(1,)):
         shape = (shape,)
     color = saneColor(color)
     if color is not None:
-        pf.debug("SANECOLORSET: color %s, shape %s" % (color.shape, shape), pf.DEBUG.DRAW)
+        pf.debug(f"SANECOLORSET: color {color.shape}, shape {shape}",
+                 pf.DEBUG.DRAW)
         if color.dtype.kind == 'i':
             ncolors = color.max()+1
             #print(f"ncolors: {ncolors}")

@@ -148,7 +148,7 @@ class MultiCanvas(QtWidgets.QGridLayout):
                 settings = self.current.settings
             except Exception:
                 settings = {}
-        pf.debug("Create new viewport with settings:\n%s"%settings, pf.DEBUG.CANVAS)
+        #pf.debug("Create new viewport with settings:\n%s"%settings, pf.DEBUG.CANVAS)
         ##
         ## BEWARE: shared should be positional, settings should be keyword !
         canv = QtCanvas(self.parent, shared, settings=settings)

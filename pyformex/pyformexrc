@@ -94,6 +94,9 @@ openlastproj = False
 uselib = True
 check_print = True
 
+# required numpy version
+numpy_version = '>= 1.10'
+
 # prefered system for creating 2d plots
 plot2d = 'matplotlib'
 

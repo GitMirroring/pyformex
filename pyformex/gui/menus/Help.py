@@ -71,8 +71,8 @@ def catchAndDisplay(expression):
 
 def opengl():
     """Display the OpenGL format description."""
-    from pyformex.opengl import canvas
-    s = utils.formatDict(canvas.gl_version()) + '\n'
+    from pyformex.opengl import gl
+    s = utils.formatDict(gl.gl_version()) + '\n'
     s += qtgl.OpenGLFormat(pf.canvas.format())
     draw.showText(s, mono=True)
 

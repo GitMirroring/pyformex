@@ -45,7 +45,8 @@ from .texture import Texture
 ### Drawable Objects ###############################################
 
 def size_report(s, a):
-    print('%s: size %s; shape %s; type %s' % (s, a.size, a.shape, a.dtype))
+    print(f"{s}: size {a.size}; shape {a.shape}; type {a.dtype}")
+
 
 def glObjType(nplex):
     if nplex <= 3:
@@ -205,6 +206,9 @@ class Drawable(Attributes):
                 self.useObjectColor = 1
                 self.objectColor = self.color
             elif self.color.ndim == 2:
+                # TODO: this can probably be removed, as we now convert
+                # element color to vertex color in the sanitize module
+                # ? DO WE ?
                 self.useObjectColor = 0
                 self.vertexColor = at.multiplex(self.color, self.object.nplex(), axis=-2, warn=False)
                 #pf.debug("Multiplexing colors: %s -> %s " % (self.color.shape, self.vertexColor.shape),pf.DEBUG.OPENGL)
@@ -219,23 +223,23 @@ class Drawable(Attributes):
                         self.alpha = 0.5
                     if self.vertexColor.shape[-1] == 3:
                         # Expand to 4 !!!
-                        self.vertexColor = at.growAxis(self.vertexColor, 1, fill=self.alpha)
+                        self.vertexColor = at.growAxis(self.vertexColor, 1,
+                                                       fill=self.alpha)
                 self.cbo = VBO(self.vertexColor.astype(float32))
                 if pf.options.shader == 'alpha':
                     size_report("Created cbo VBO", self.cbo)
 
         self.rgbamode = self.useObjectColor == 0 and self.vertexColor.shape[-1] == 4
 
-        #### TODO: should we make this configurable ??
-        #
         #  !!!!!!!!!!!!   Fix a bug with AMD cards   !!!!!!!!!!!!!!!
         #
         #  it turns out that some? AMD? cards do not like an unbound cbo
         #  even if that attribute is not used in the shader.
         #  Creating a dummy color buffer seems to solve that problem
         #
-        if self.cbo is None:
-            self.cbo = VBO(np.array(colors.red))
+        if pf.options.fixcbo:
+            if self.cbo is None:
+                self.cbo = VBO(np.array(colors.red))
 
         #if self.rendertype == 3:
         #    print("CBO DATA %s\n" % self.name,self.cbo.data)

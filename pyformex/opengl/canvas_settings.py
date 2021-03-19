@@ -333,8 +333,19 @@ class CanvasSettings(Dict):
                     print(f"Error in setting {k} with func {func}")
                     raise
 
-        def __str__(self):
-            return utils.formatDict(self)
+    def __str__(self):
+        # atoms = []
+        # for k in self:
+        #     print(k)
+        #     try:
+        #         s = f"{k} = {self[k]!r}"
+        #     except:
+        #         s = f"{k} = FAIL"
+        #     print(s)
+        #     atoms.append(s)
+        # return '\n'.join(atoms)
+
+        return utils.formatDict(self)
 
 
     ## def setMode(self):
