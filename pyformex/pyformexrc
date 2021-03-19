@@ -30,7 +30,7 @@ installed defaults.
 
 Changes should go to /etc/pyformex.conf (for site-wide changes)
 or to ~/.config/pyformex/pyformex.conf (for personal settings).
-If your are missing these files, you can safely copy (parts of) this file
+If your are missing these files, you can copy (parts of) this file
 as a start.
 Many of these settings can also be changed from the pyFormex GUI, using the
 Settings->Settings Dialog.
@@ -41,11 +41,12 @@ The last settings override previous ones.
 
 The config files are read by the :class:`config.Config`.
 This means that the syntax is a subset of Python.
-Two config variables are already set on entry: `pyformexdir`, `homedir`
+Note: The 'pyformexdir' variable is already set on entry.
 """
 
 import os
 
+################# global settings ##############
 # files and directories
 homedir = Path.home()
 workdir = Path('.')
@@ -93,10 +94,13 @@ openlastproj = False
 uselib = True
 check_print = True
 
+# required numpy version
+numpy_version = '>= 1.10'
+
 # prefered system for creating 2d plots
 plot2d = 'matplotlib'
 
-
+################# warnings settings ##############
 [warnings]
 nice = True    # Show nicely formatted warnings when possible
 popup = True   # Show warnings in a popup window (in gui version)
@@ -114,9 +118,11 @@ filters = { \
 #    ("the matrix subclass is not the recommended way", 'numpy', 'P'), \
 }
 
+################# fonts settings ##############
 [fonts]
 ignore = ['NotoColorEmoji.ttf']
 
+################# GUI settings ##############
 [gui]
 bindings = 'any'   # allows any binding
 # Available bindings (in order of preference)
@@ -218,7 +224,6 @@ wireframe_mode = 'smart'    # set to 'gl' for old behavior
 # FileDialog geometry (position is relative to main window)
 smart_placement = True # Set to False to use always default Qt placement
 saved_geom = {}
-
 # These files will be displayed in FileSelector sidebar
 sidebarfiles = [ \
     Path.home(), \
@@ -228,9 +233,11 @@ sidebarfiles = [ \
     '/', \
     ]
 
-##########################
-# Default canvas settings
-##########################
+################# OpenGL settings ##############
+[opengl]
+version = '2.0'
+
+################# Default canvas settings ##########################
 # This should only contain the keys that are also in CanvasSettings
 # Other canvas related settings can be added to the [draw] section
 [canvas]
@@ -258,7 +265,8 @@ marktype = 'sphere'         # type of 3D mark
 wiremode = -1               # which edges to display
 
 
-# Separate section because canvas is under stricter control
+################# canvasgrid settings ##############
+# Separate section because canvas settings is under stricter control
 [canvasgrid]
 showgrid = False     # show grid by default
 size = 0             # 0 means size of current canvas ! does not resize !
@@ -269,6 +277,7 @@ twocolor = False     # use two colors alternately
 color2 = 'grey80'    # second line color
 ontop = True         # show the lines above the rendering
 
+################# default draw settings ##############
 [draw]
 rendermode = 'smooth'    # default rendering mode
 numbersontop = True
@@ -281,6 +290,7 @@ avgnormalsize = '_auto_'
 picksize=(12, 12)  # size of the pick window
 disable_depth_test = False
 
+################# material settings ##############
 [material]
 # The material coefficients define how much of the respective light types
 # is re-emitted (not absorbed) by the material
@@ -293,6 +303,7 @@ default = dict(ambient=0.6, diffuse=0.4, specular=0.2, emission=0.1, shininess=2
 plastic = dict(ambient=1.0, diffuse=0.9, specular=0.7, emission=0.0, shininess=4.0)
 metal = dict(ambient=1.0, diffuse=0.1, specular=0.9, emission=0.0, shininess=8.0)
 
+################# light settings ##############
 [light]
 # Light sources add extra light above the global ambient light (see [render])
 # pyFormex currently has a maximum of 4 lights.
@@ -307,6 +318,7 @@ light1 = {'enabled': True, 'ambient': 0.2, 'diffuse': 0.6, 'specular': 0.2, 'pos
 light2 = {'enabled': True, 'ambient': 0.2, 'diffuse': 0.4, 'specular': 0.4, 'position': (0., 0., 1.)}
 light3 = {'enabled': False, 'ambient': 0.2, 'diffuse': 0.8, 'specular': 0.0, 'position': (1., -1., 1.)}
 
+################# render settings ##############
 [render]
 mode = 'wireframe'
 lightmodel = 'ambient and diffuse'  # currently only model supported
@@ -323,6 +335,7 @@ alphablend = 'trad'  # One of 'trad', 'mult', 'add', 'sort', 'door'
 textblend = 'oneminus'
 transp_nocull = False
 
+################# help settings ##############
 [help]
 htmldir = pyformexdir / 'doc' / 'html'
 localdoc = htmldir / 'index.html'

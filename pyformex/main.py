@@ -56,31 +56,6 @@ def run_docmodule(module):
     return py2rst.do_module(module)
 
 
-def loadRefConfig():
-    ############################################################################
-    ###  Load default configuration
-    ### (pyFormex does not work if not loaded)
-    ##########################################
-
-    from pyformex.config import Config
-    from pyformex import Path
-    # Create a config instance
-    pf.cfg = Config()
-    # Make pyformexdir a Path and set in the cfg
-    pf.pyformexdir = Path(pf.pyformexdir)
-    pf.cfg['pyformexdir'] = pf.pyformexdir
-    # load the factory defaults
-    defaults = pf.cfg['pyformexdir'] / 'pyformexrc'
-    pf.cfg.load(defaults)
-    # The default user config path (do not change!)
-    pf.cfg['userprefs'] = pf.cfg['userconfdir'] / 'pyformex.conf'
-
-    # Set the current session configurations in pyformex module
-    pf.prefcfg = None  # the preference configuration
-    pf.refcfg = None  # the reference configuration
-    pf.preffile = None  # file where the preference configuration is saved
-
-
 def loadUserConfig():  # noqa: C901
     """Load the pyFormex configuration
 
@@ -323,20 +298,26 @@ def run(args=[]):  # noqa: C901
     from pyformex import software, utils
     from pyformex.cmdtools import savePreferences
 
-    if pf.options.bindings is not None:
-        pf.cfg['gui/bindings'] = pf.options.bindings
-    delattr(pf.options, 'bindings')  # avoid abuse
-
-    if pf.options.redirect is not None:
-        pf.cfg['gui/redirect'] = pf.options.redirect
-    delattr(pf.options, 'redirect')  # avoid abuse
+    # Config settings that are overridden by the matching option
+    config_option = {
+        'gui/bindings': 'bindings',
+        'gui/redirect': 'redirect',
+        'opengl/version': 'opengl',
+    }
+    for setting in config_option:
+        option = config_option[setting]
+        value = getattr(pf.options,option)
+        if value is not None and value != pf.cfg[setting]:
+            print(f"Override config value '{setting}' with value '{value}'")
+            pf.cfg[setting] = value
+        delattr(pf.options, option)  # avoid abuse
 
     utils.setSaneLocale()
 
     ## Check required modules ##
     software.Module.has('numpy', fatal=True)
     # minimal supported numpy version
-    software.Module.require('numpy', '>= 1.10')
+    software.Module.require('numpy', pf.cfg['numpy'])
 
     # Initialize the libraries
     if pf.options.uselib is None:
@@ -356,6 +337,10 @@ def run(args=[]):  # noqa: C901
     # Make sure pf.PF is a Project
     from pyformex.project import Project
     pf.PF = Project()
+
+    # Add a configured syspath
+    if pf.cfg['syspath']:
+        sys.path.extend(pf.cfg['syspath'])
 
     # Set application paths
     pf.debug("Loading AppDirs", pf.DEBUG.INFO)
@@ -442,7 +427,7 @@ def run(args=[]):  # noqa: C901
         if not savePreferences():
             print("!!! Preferences could not be saved !!!")
 
-    else:
+    elif pf.options.interactive:
         import readline # optional, will allow Up/Down/History in the console
         import code
         variables = globals().copy()

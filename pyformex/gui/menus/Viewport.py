@@ -31,6 +31,7 @@ from gettext import gettext as _
 import pyformex as pf
 from pyformex import Path
 from pyformex import utils
+from pyformex import arraytools as at
 from pyformex.gui import widgets, draw, views
 from pyformex.opengl import canvas
 from pyformex.gui.draw import _I
@@ -90,13 +91,13 @@ def setGrid():
 def setBgColor():
     """Interactively set the viewport background colors."""
     global bgcolor_dialog
-    from pyformex.opengl.sanitize import saneColorArray
-    from numpy import resize
-    from pyformex.opengl import colors
+    from pyformex.opengl.sanitize import saneColor
     bgmodes = pf.canvas.settings.bgcolor_modes
     mode = pf.canvas.settings.bgmode
-    color = saneColorArray(pf.canvas.settings.bgcolor, (4,))
-    color = resize(color, (4, 3))
+    print(pf.canvas.settings.bgcolor)
+    color = saneColor(pf.canvas.settings.bgcolor).reshape(-1,3)
+    if color.shape[0] != 4:
+        color = at.resizeAxis(color, 4, 0)
     cur = Path(pf.canvas.settings.bgimage)
     showimage = cur.exists()
     if not showimage:

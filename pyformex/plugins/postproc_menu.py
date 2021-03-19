@@ -30,12 +30,12 @@ import numpy as np
 
 import pyformex as pf
 from pyformex import utils
+#from pyformex import colors
 from pyformex.gui import menu, QtGui, QtCore, QtWidgets
 from pyformex.lazy import *
 from pyformex.gui.colorscale import ColorScale
 from pyformex.opengl.decors import ColorLegend
 from pyformex.gui.draw import *
-from pyformex.opengl.colors import *
 from pyformex.plugins.postproc import *
 from pyformex.plugins.fe_post import FeResult
 from pyformex.plugins.objects import Objects

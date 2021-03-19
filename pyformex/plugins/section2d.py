@@ -34,7 +34,7 @@ See the Section2D example for an example of its use.
 from pyformex.plugins import sectionize
 from numpy import *
 
-## initalization should be with a closed PolyLine, after checking it is plane
+## initialization should be with a closed PolyLine, after checking it is plane
 
 class PlaneSection(object):
     """A class describing a general 2D section.

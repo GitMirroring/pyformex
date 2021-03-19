@@ -147,7 +147,7 @@ def highlightDrawing(points, mode):
             OA.setHighlight()
 
     ## #print points[-1]
-    ## PA = actors.GeomActor(Formex(points))
+    ## PA = actors.Actor(Formex(points))
     ## PA.specular=0.0
     ## pf.canvas.addHighlight(PA)
     ## obj = drawnObject(points, mode=mode)
@@ -159,7 +159,7 @@ def highlightDrawing(points, mode):
     ##             F = obj.toFormex()
     ##         else:
     ##             F = Formex(obj)
-    ##         OA = actors.GeomActor(F, color=pf.canvas.settings.slcolor)
+    ##         OA = actors.Actor(F, color=pf.canvas.settings.slcolor)
     ##     OA.specular=0.0
     ##     pf.canvas.addHighlight(OA)
     pf.canvas.update()

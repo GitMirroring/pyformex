@@ -80,7 +80,6 @@ def createParser():
     MO(
         "--gui",
         action="store_true",
-        dest="gui",
         default=None,
         help="Start the GUI. This is the default when no FILE "
         "argument is given.",
@@ -98,7 +97,6 @@ def createParser():
         '-c',
         "--script",
         action="store",
-        dest="script",
         default=None,
         metavar='SCRIPT',
         help="A pyFormex script to be executed at startup. It is executed "
@@ -117,7 +115,6 @@ def createParser():
     MO(
         "--uselib",
         action="store_true",
-        dest="uselib",
         default=None,
         help="Use the pyFormex C lib if available. This is the default.",
         show_default=False,
@@ -133,7 +130,6 @@ def createParser():
     MO(
         "--config",
         action="store",
-        dest="config",
         default=None,
         help="Use file CONFIG for settings. This file is loaded in addition "
         "to the normal configuration files and overwrites their settings. "
@@ -142,7 +138,6 @@ def createParser():
     MO(
         "--nodefaultconfig",
         action="store_true",
-        dest="nodefaultconfig",
         default=False,
         help="Skip the default site and user config files. This option can "
         "only be used in conjunction with the --config option.",
@@ -150,7 +145,6 @@ def createParser():
     MO(
         "--redirect",
         action="store_true",
-        dest="redirect",
         default=None,
         help="Redirect standard output to the message board "
         "(ignored with --nogui)",
@@ -166,7 +160,6 @@ def createParser():
     MO(
         "--debug",
         action="store",
-        dest="debug",
         default=None,
         help="Display debugging information to sys.stdout. The value is "
         "a comma-separated list of (case-insensitive) debug items. "
@@ -176,7 +169,6 @@ def createParser():
     MO(
         "--debuglevel",
         action="store",
-        dest="debuglevel",
         type=int,
         default=0,
         help="Display debugging info to sys.stdout. "
@@ -187,7 +179,6 @@ def createParser():
     MO(
         "--debugitems",
         action="store_true",
-        dest="debugitems",
         default=False,
         help="Show all available debug items and exit",
         show_default=False,
@@ -195,7 +186,6 @@ def createParser():
     MO(
         "--mesa",
         action="store_true",
-        dest="mesa",
         default=False,
         help="Force the use of software 3D rendering through the mesa libs. "
         "The default is to use hardware accelerated rendering whenever "
@@ -206,7 +196,6 @@ def createParser():
     MO(
         "--dri",
         action="store_true",
-        dest="dri",
         default=None,
         help="Use Direct Rendering Infrastructure. "
         "By default, direct rendering will be used if available.",
@@ -223,9 +212,24 @@ def createParser():
         show_default=False,
     )
     MO(
+        "--gl3",
+        action="store_true",
+        default=False,
+        help="Use the new development gl3 engine. "
+        "Note: this is for developers only. Most drawing functions will not "
+        "work if you use this.",
+    )
+    MO(
+        "--mgl",
+        action="store_true",
+        default=False,
+        help="Use moderngl instead of PyOpenGL. "
+        "Note: this is for developers only. Most drawing functions will not "
+        "work if you use this.",
+    )
+    MO(
         "--opengl",
         action="store",
-        dest="opengl",
         default='2.0',
         help="Force the use of a specific OpenGL version. "
         "The version should be specified as a string 'a.b'.",
@@ -233,7 +237,6 @@ def createParser():
     MO(
         "--shader",
         action="store",
-        dest="shader",
         default='130',
         help="Force the use of an alternate GPU shader for the OpenGL "
         "rendering. If the default selected shader does not work well "
@@ -249,9 +252,14 @@ def createParser():
         help="Switch off the use of multisample buffers in OpenGL.",
     )
     MO(
+        "--fixcbo",
+        action="store_true",
+        default=False,
+        help="Switch off the use of multisample buffers in OpenGL.",
+    )
+    MO(
         "--vtk",
         action="store",
-        dest="vtk",
         default='default',
         help="Specify which version of python-vtk to use in vtk_itf plugin. "
         "The value can be one of: 'standard', 'light', or 'default'. "
@@ -261,36 +269,24 @@ def createParser():
     MO(
         "--testcamera",
         action="store_true",
-        dest="testcamera",
         default=False,
         help="Print camera settings whenever they change.",
     )
     MO(
         "--memtrack",
         action="store_true",
-        dest="memtrack",
         default=False,
         help="Track memory for leaks. This is only for developers.",
     )
     # MO(
     #     "--fastnurbs",
     #     action="store_true",
-    #     dest="fastnurbs",
     #     default=False,
     #     help="Test C library nurbs drawing: only for developers!",
-    # )
-    # MO(
-    #     "--pathlib",
-    #     action="store_true",
-    #     dest="pathlib",
-    #     default=False,
-    #     help="Use the Python3 pathlib library. "
-    #     "Use only for development and testing purposes.",
     # )
     MO(
         "--bindings",
         action="store",
-        dest="bindings",
         default=None,
         help="Override the configuration setting for the Qt5/4 bindings. "
         "Available bindings are 'pyside2' or 'pyqt5' for Qt5 and "
@@ -301,7 +297,6 @@ def createParser():
     MO(
         "--experimental",
         action="store_true",
-        dest="experimental",
         default=False,
         help="Allow the pyformex/experimental modules to be loaded. "
         "Beware: use only if you know what you are doing!",
@@ -318,7 +313,6 @@ def createParser():
     MO(
         "--listfiles",
         action="store_true",
-        dest="listfiles",
         default=False,
         help="List the pyFormex Python source files and exit.",
         show_default=False,
@@ -326,7 +320,6 @@ def createParser():
     MO(
         "--listmodules",
         action="store",
-        dest="listmodules",
         default=None,
         metavar='PKG',
         nargs='*',
@@ -339,7 +332,6 @@ def createParser():
     MO(
         "--search",
         action="store_true",
-        dest="search",
         default=False,
         help="Search the pyformex source for a specified pattern and exit. "
         "This can optionally be followed by -- followed by options for the "
@@ -352,7 +344,6 @@ def createParser():
     MO(
         "--remove",
         action="store_true",
-        dest="remove",
         default=False,
         help="Remove the pyFormex installation and exit. This option only "
         "works when pyFormex was installed from a tarball release using the "
@@ -365,7 +356,6 @@ def createParser():
     MO(
         "--whereami",
         action="store_true",
-        dest="whereami",
         default=False,
         help="Show where the pyformex package is installed and exit.",
         show_default=False,
@@ -373,7 +363,6 @@ def createParser():
     MO(
         "--detect",
         action="store_true",
-        dest="detect",
         default=False,
         help="Show detected helper software and exit.",
         show_default=False,
@@ -381,7 +370,6 @@ def createParser():
     MO(
         "--doctest",
         action="store",
-        dest="doctest",
         default=None,
         metavar='MODULE',
         nargs='*',
@@ -393,7 +381,6 @@ def createParser():
     MO(
         "--pytest",
         action="store",
-        dest="pytest",
         default=None,
         metavar='MODULE',
         nargs='*',
@@ -405,7 +392,6 @@ def createParser():
     MO(
         "--docmodule",
         action="store",
-        dest="docmodule",
         default=None,
         metavar='MODULE',
         nargs='*',
@@ -426,7 +412,6 @@ def createParser():
         '-h',
         "--help",
         action="store_true",
-        dest="help",
         default=False,
         help="Show this help message and exit",
         show_default=False,

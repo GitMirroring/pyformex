@@ -32,7 +32,6 @@ _topics = ['decors']
 _techniques = ['setTriade']
 
 from pyformex.gui.draw import *
-from OpenGL import GL
 from pyformex.opengl.drawable import Actor
 
 

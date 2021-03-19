@@ -30,12 +30,16 @@
 	  major version to highlight the move to only Python3.
 
 
-pyFormex x.x Releasenotes
+pyFormex 2.5 Releasenotes
 =========================
+- draw supports colors with 4 componenents (RGBA)
+- add interactive nongui console
 - Varray.__init__ avoids numpy deprecation
 - readPLY can read compressed PLY files
 - writePLY fixed and supports ascii as well as binary
 - export PLY files from geometry menu
+- new arraytools functions: mapArray, resizeAxis, resizeArray
+- fix bugs in Trisurface.write, Trisurface.inside, vertex color mode
 
 
 pyFormex 2.4 Releasenotes

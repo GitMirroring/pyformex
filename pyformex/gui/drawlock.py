@@ -24,14 +24,11 @@
 """A locking mechanism for the drawing functions.
 
 """
-
-
 import pyformex as pf
 import threading
 import time
 
-
-# WE SHOULD REIMPLEMENT THIS USING PYTHON threading.Condition?
+# TODO: WE SHOULD REIMPLEMENT THIS USING PYTHON threading.Condition?
 
 class DrawLock(object):
     """A timed lock to slow down drawing processes"""

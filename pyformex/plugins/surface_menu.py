@@ -377,7 +377,7 @@ def export_stl():
         fn = Path(res['filename'])
         ftype = fn.ftype
         if res['binary']:
-            from pyformex.opengl import colors
+            from pyformex import colors
             ftype = 'stlb'
             color = colors.RGBAcolor(res['color'], res['alpha'])
         else:

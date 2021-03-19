@@ -32,7 +32,7 @@ _topics = ['surface']
 _techniques = ['color']
 
 from pyformex.gui.draw import *
-from pyformex.opengl.drawable import GeomActor
+from pyformex.opengl.actors import Actor
 
 
 def run():
@@ -52,14 +52,15 @@ def run():
     i=0
     for shape in Shapes:
         F = Formex(shape).replicm((4, 2))
-        color3 = resize(color2, F.shape)  # full color
+        color3 = resize(color2, F.shape[:2])  # full color
         for c in [color0, color1, color2, color3]:
             for mode in Rendermode:
                 clear()
                 renderMode(mode)
-                FA = GeomActor(F, color=c)
+                #### draw(F,color=c) does not work for some modes!!
+                FA = Actor(F, color=c)
                 drawActor(FA)
-                ### For some modes, draw(F,color=c) does not work!!
+                #### TODO: test if this is still the case
                 zoomAll()
                 for light in Lights:
                     lights(light)

@@ -38,7 +38,7 @@ import numpy as np
 import pyformex as pf
 from pyformex import utils
 from pyformex import Path
-from pyformex.opengl import colors
+from pyformex import colors
 from pyformex.olist import List, intersection
 from pyformex.mydict import Dict
 from pyformex.arraytools import checkFloat, checkArray, checkInt

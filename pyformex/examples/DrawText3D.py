@@ -54,7 +54,7 @@ def draw3DText(text, font=None, ftsize=10, color=None, texmode=2, ontop=True):
     nrows = len(text)
     ncols = len(text[0])
     text = ''.join(text)
-    print(text, ncols, nrows)
+    #print(text, ncols, nrows)
     G = Formex('4:0123').replicm((ncols,nrows))
     if font is None:
         font = 'NotoSansMono-Condensed.3x32.png'
@@ -63,13 +63,14 @@ def draw3DText(text, font=None, ftsize=10, color=None, texmode=2, ontop=True):
     if color is None:
         color = pf.canvas.settings.bgcolor
     draw(G, color=color, texture=ft, texcoords=tc, texmode=texmode, ontop=ontop)
-    zoomOut(2)
+    zoom(2)
 
 
 def run():
     clear()
     flat()
     fonts = utils.listMonoFonts()
+    center = (pf.canvas.width()//2, pf.canvas.height()//2)
     res = askItems([
         _I('text', 'pyFormex\nrules\nthe world!', itemtype='text'),
         _I('font', choices=fonts),

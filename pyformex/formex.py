@@ -110,7 +110,7 @@ class Formex(Geometry):
     Parameters
     ----------
     data: Formex, Coords, :term:`array_like` or string
-        Data to initalize the coordinates attribute ``coords`` in the Formex.
+        Data to initialize the coordinates attribute ``coords`` in the Formex.
         See more details below.
     prop: int :term:`array_like`, optional
         1-dim int array with non-negative element property numbers.
@@ -2443,12 +2443,12 @@ maxprop  = %s
 
     def actor(self, **kargs):
         """Create a drawable representation of the Formex"""
-        from pyformex.opengl.drawable import GeomActor
+        from pyformex.opengl.actors import Actor
 
         if self.nelems() == 0:
             return None
 
-        return GeomActor(self, **kargs)
+        return Actor(self, **kargs)
 
     #########################################################################
     #
