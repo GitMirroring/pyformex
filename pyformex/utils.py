@@ -991,6 +991,7 @@ def moduleList(package='all'):
     This is like :func:`sourceFiles`, but returns the files in a
     Python module syntax.
     """
+    exclude = [ 'examples', 'scripts', 'opengl3' ]
     files = sourceFiles(relative=True)
     directory = os.path.split(files[0])[0]
     dirlen = len(directory)
@@ -1004,8 +1005,7 @@ def moduleList(package='all'):
         modules = [m for m in modules if '.' not in m]
     elif package == 'all':
         # everything except examples
-        modules = [m for m in modules if not m.startswith('examples.')
-                   and not m.startswith('scripts.')]
+        modules = [m for m in modules if m.split('.')[0] not in exclude]
     elif package == 'all+ex':
         # everything including examples
         pass
