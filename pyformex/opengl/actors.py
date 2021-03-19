@@ -26,12 +26,30 @@
 This module defines all OpenGL Actors that are directly available to the users.
 
 """
+import numpy as np
+from numpy import int32, float32
+from .gl import GL
 
+import pyformex as pf
+from pyformex import utils
+from pyformex import colors
+from pyformex import geomtools as gt
 from pyformex import arraytools as at
-from pyformex.opengl.drawable import Actor
-# This is to make alle Actors available through this module
-from pyformex.opengl.decors import *
-from pyformex.opengl.textext import *
+from pyformex.formex import Formex
+from pyformex.mesh import Mesh
+from pyformex.attributes import Attributes
+from pyformex.elements import ElementType
+from .sanitize import saneFloat, saneLineStipple, saneColorSet
+from .texture import Texture
+
+if pf.options.gl3:
+    from pyformex.opengl3.drawable import Actor
+else:
+    from .drawable import Actor
+
+# We import the other Actors, so they they all can be imported from actors.
+from .textext import *
+from .decors import *
 
 
 #  TODO: this replaces legacy PlaneActor, but could probably be derived from

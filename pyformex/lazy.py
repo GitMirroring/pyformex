@@ -51,6 +51,7 @@ from pyformex import mesh
 from pyformex import simple
 
 from pyformex import Path
+from pyformex.colors import *
 from pyformex.coords import *
 from pyformex.formex import *
 from pyformex.mesh import Mesh

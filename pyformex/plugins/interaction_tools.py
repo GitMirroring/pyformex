@@ -27,8 +27,7 @@ import numpy as np
 import pyformex as pf
 from pyformex import formex
 
-
-from PySide2.QtCore import Qt, QThread
+from pyformex.gui import QtCore
 from OpenGL.arrays import vbo
 
 
@@ -78,13 +77,13 @@ class Manipulator:
         setattr(self.actor, 'highlighting', None)
 
         # Start loop of events
-        self.canvas.setMouse(Qt.LeftButton, self.left_mouse_button)
-        self.canvas.setMouse(Qt.RightButton, self.canvas.emit_done)
-        self.canvas.DONE.connect(self.stop)
+        self.canvas.setMouse(QtCore.Qt.LeftButton, self.left_mouse_button)
+        self.canvas.setMouse(QtCore.Qt.RightButton, self.canvas.emit_done)
+        self.canvas.signals.DONE.connect(self.stop)
 
         self.canvas.adjust_busy = True
 
-        timer = QThread()
+        timer = QtCore.QThread()
         while self.canvas.adjust_busy:
 
             timer.msleep(10)

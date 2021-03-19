@@ -2,7 +2,7 @@
 
 # Makefile for pyFormex extras
 
-DIRS = gts postabq dxfparser
+DIRS = gts postabq #dxfparser
 
 # the sets of directories to do various things in
 BUILDDIRS = $(DIRS:%=build-%)

@@ -485,8 +485,8 @@ def read_stl_bin(fil):
     normals = Coords(x[:, 0])
     coords = Coords(x[:, 1:])
     if color is not None:
-        from pyformex.opengl.colors import GLcolor
-        color = GLcolor(color[:3])
+        from pyformex import colors
+        color = colors.GLcolor(color[:3])
     return coords, normals, color
 
 

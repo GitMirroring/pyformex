@@ -1,9 +1,8 @@
 import numpy as np
 
+import pyformex as pf
 from pyformex import mesh
 from pyformex.elements import Elems, Quad4, Tri3
-
-from pyformex import canvas
 
 from pyformex.plugins.interaction_tools import Manipulator
 from OpenGL.arrays import vbo
@@ -117,19 +116,19 @@ class PrimalSubdivision:
     @property
     def node_by_edges(self):
         if self._node_by_edges is None:
-            self._node_by_edges = self.edge_by_nodes.inverse()
+            self._node_by_edges = self.edge_by_nodes.inverse(expand=True)
         return self._node_by_edges
 
     @property
     def node_by_faces(self):
         if self._node_by_faces is None:
-            self._node_by_faces = self.face_by_nodes.inverse()
+            self._node_by_faces = self.face_by_nodes.inverse(expand=True)
         return self._node_by_faces
 
     @property
     def edge_by_faces(self):
         if self._edge_by_faces is None:
-            self._edge_by_faces = self.face_by_edges.inverse()
+            self._edge_by_faces = self.face_by_edges.inverse(expand=True)
         return self._edge_by_faces
 
     @property
@@ -384,11 +383,11 @@ def main():
     sub = CatmullClarkSubdivision(template.coords, template.elems)
     sub = sub.subdivide(number_of_subdivisions=3)
 
-    if canvas is not None:
+    if pf.canvas is not None:
 
-        canvas.removeAll()
-        canvas.addActor(template.actor(color=0, mode='wireframe'))
-        canvas.addActor(sub.mesh.actor(color=1))
+        pf.canvas.removeAll()
+        pf.canvas.addActor(template.actor(color=0, mode='wireframe'))
+        pf.canvas.addActor(sub.mesh.actor(color=1))
 
         def update_actor(c, a):
             """Update the surface actor
@@ -406,7 +405,7 @@ def main():
             c.actors[1].vbo = vbo.VBO(surf.coords[surf.elems])
 
         adjust = Manipulator(
-            canvas.actors[0],
+            pf.canvas.actors[0],
             extra=update_actor,
             color=3,
             marksize=10,

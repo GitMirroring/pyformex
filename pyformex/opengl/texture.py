@@ -25,11 +25,10 @@
 
 This module defines tools for texture rendering in pyFormex.
 """
-
-from OpenGL import GL
 import numpy as np
 
 import pyformex as pf
+from .gl import GL
 
 ### Textures ###############################################
 

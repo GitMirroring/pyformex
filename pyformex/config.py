@@ -53,7 +53,7 @@ from pyformex import Path
 
 
 def formatDict(d):
-    """Format a dict in Python source representation.
+    """Format a Config in Python source representation.
 
     Each (key,value) pair is formatted on a line of the form::
 
@@ -458,7 +458,7 @@ class Config(Dict):
         be read back through Python to recreate the Config data. Usually
         this is done with the Config.read() method.
         """
-        from pyformex.utils import formatDict
+        #from pyformex.utils import formatDict
         s = ''
         for k, v in self.items():
             if not isinstance(v, Dict):

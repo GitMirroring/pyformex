@@ -40,10 +40,7 @@ Distributed under the GNU GPL version 3 or later
 """
 
 from collections import defaultdict
-try:
-    from collections.abc import Mapping
-except Exception:
-    from collections import Mapping
+from collections.abc import Mapping
 
 
 def formatDict(d, indent=4):
@@ -57,16 +54,36 @@ def formatDict(d, indent=4):
     allowed in Python variable names, the resulting text is a legal
     Python script to define the items in the dict. It can be stored
     on a file and executed.
+
+    >>> d = {'y':'s', 'x':'t'}
+    >>> D = {'a':0, 'd':d, 'b':1}
+    >>> print(formatDict(D))
+    {
+        'a': 0,
+        'd': {'y': 's', 'x': 't'},
+        'b': 1,
+        }
+    >>> D = {'a':0, 'd':Dict(d), 'b':1}
+    >>> print(formatDict(D))
+    {
+        'a': 0,
+        'd': {
+            'y': 's',
+            'x': 't',
+        },
+        'b': 1,
+    }
     """
+    global default_indent
     s = "{\n"
     for k, v in d.items():
-        s += "%s'%s' : " % (' ' * indent, k)
+        s += "%s'%s': " % (' ' * indent, k)
         if isinstance(v, Dict):
             s += formatDict(v, indent + 4)
         else:
             s += "%r" % v
         s += ",\n"
-    s += "%s}" % (' ' * indent)
+    s += "%s}" % (' ' * (indent-4))
     return s
 
 

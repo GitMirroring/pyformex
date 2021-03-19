@@ -503,10 +503,48 @@ def checkUniqueNumbers(nrs, nmin=0, nmax=None):
 #########################
 
 
-# Deprecated
-def addAxis(a, axis, **kargs):
-    warnings.warn("The use of arraytools.addAxis is deprecated. Please use "
-                  "numpy.expand_dims instead.")
+def mapArray(f, a):
+    """Map a function f over an array a.
+
+    Examples
+    --------
+    >>> mapArray(lambda x:x*x, [1,2,3])
+    array([1, 4, 9])
+    >>> mapArray(lambda x:x*x, [[1,2],[3,4]])
+    array([[ 1,  4],
+           [ 9, 16]])
+    >>> mapArray(lambda x: (x, 2*x, x*x), [1,2,3])
+    array([[1, 2, 1],
+           [2, 4, 4],
+           [3, 6, 9]])
+    """
+    a = np.asarray(a)
+    data = np.stack([f(ai) for ai in a.flat])
+    shape = a.shape
+    if data.size > a.size:
+        shape += (-1,)
+    return data.reshape(shape)
+
+
+def addAxis(a, axis):
+    """Add a new axis with length 1 to an array.
+
+    Parameters
+    ----------
+    a: :term:`array_like`
+        The array to which to add an axis.
+    axi: int
+        The position of the new axis.
+
+    Returns
+    -------
+    array
+        Same type and data as a, but with an added axis of length 1.
+
+    Notes
+    -----
+    This is equivalent to ``np.expand_dims(a, axis)``, but easier to remember.
+    """
     return np.expand_dims(a, axis)
 
 
@@ -537,6 +575,10 @@ def growAxis(a, add, axis=-1, fill=0):
     ValueError:
         If the specified axis exceeds the array dimensions.
 
+    See Also
+    --------
+    resizeAxis: resize an axis by repeating elements along that axis.
+
     Examples
     --------
     >>> growAxis([[1,2,3],[4,5,6]],2)
@@ -559,6 +601,113 @@ def growAxis(a, add, axis=-1, fill=0):
         missing = list(a.shape)
         missing[axis] = add
         return np.concatenate([a, fill * np.ones(missing, dtype=a.dtype)], axis=axis)
+
+
+def resizeAxis(a, length, axis=-1):
+    """Change the length of an array axis by cutting or repeating elements.
+
+    Parameters
+    ----------
+    a: :term:`array_like`
+        The array in which to extend n axis.
+    length: int
+        The new length of the axis.
+    axis: int
+        Position of the target axis in the array. Default is last (-1).
+
+    Returns
+    -------
+    array
+        Same type and data as `a`, but with the spefied axis cut at the
+        specified length or increased by repeating the elements along that
+        axis.
+
+    Raises
+    ------
+    ValueError:
+        If the specified axis exceeds the array dimensions.
+
+    See Also
+    --------
+    growAxis: increase an axis and fill with a constant value.
+    resizeArray: resize multiple axes by repeating elements along axes
+
+    Examples
+    --------
+    >>> resizeAxis([[1,2,3],[4,5,6]], 5)
+    array([[1, 2, 3, 1, 2],
+           [4, 5, 6, 4, 5]])
+    >>> resizeAxis([[1,2,3],[4,5,6]], 3, axis=0)
+    array([[1, 2, 3],
+           [4, 5, 6],
+           [1, 2, 3]])
+    >>> resizeAxis([[1,2,3],[4,5,6]], 2)
+    array([[1, 2],
+           [4, 5]])
+    """
+    a = np.asarray(a)
+    if axis >= a.ndim or axis < -a.ndim:
+        raise ValueError("Array with ndim %s has no axis %s" % (a.ndim, axis))
+    if a.shape[axis] != length:
+        # always put the axis to change in front
+        # np.resize only copies correctly along axis 0
+        # and taking a slice is also easier
+        if axis != 0:
+            a = a.swapaxes(0,axis)
+        if a.shape[0] < length:
+            a = np.resize(a, (length,) + a.shape[1:])
+        else:
+            a = a[:length]
+        if axis != 0:
+            a = a.swapaxes(0,axis)
+    return a
+
+
+def resizeArray(a, shape):
+    """Resize an array to the requested shape, repeating elements along axes.
+
+    Repeatedly applies :func:`resizeAxis` to get the desired shape.
+
+    Parameters
+    ----------
+    a: :term:`array_like`
+        The array in which to extend n axis.
+    shape: tuple
+        The intended shape. The number of axes should be the same as that
+        of the input array.
+
+    Returns
+    -------
+    array
+        Same type and data as `a`, but with the specified shape and with
+        elements along the axes repeated where the length has increased.
+
+    Raises
+    ------
+    ValueError:
+        If the specified axis exceeds the array dimensions.
+
+    Examples
+    --------
+    >>> resizeArray([[1,2,3],[4,5,6]], (3,5))
+    array([[1, 2, 3, 1, 2],
+           [4, 5, 6, 4, 5],
+           [1, 2, 3, 1, 2]])
+    >>> resizeArray([[1,2,3],[4,5,6]], (3,2))
+    array([[1, 2],
+           [4, 5],
+           [1, 2]])
+    >>> resizeArray([[1,2,3],[4,5,6]], (2,2))
+    array([[1, 2],
+           [4, 5]])
+    """
+    a = np.asarray(a)
+    if len(shape) != len(a.shape):
+        raise ValueError("shape should have same dimension as array")
+    for i in range(a.ndim):
+        if a.shape[i] != shape[i]:
+            a = resizeAxis(a, shape[i], i)
+    return a
 
 
 def reorderAxis(a, order, axis=-1):

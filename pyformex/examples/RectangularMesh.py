@@ -28,13 +28,10 @@ This example illustrates the use of the mesh_ext.rectangular function
 and the use of seeds in generating Meshes.
 
 """
-
-
 _status = 'checked'
 _level = 'beginner'
 _topics = ['geometry', 'mesh']
 _techniques = ['rectangular', 'seed', 'layout']
-
 
 from pyformex.gui.draw import *
 from pyformex.mesh import rectangle
@@ -49,7 +46,6 @@ def run():
     clearAll()
     smoothwire()
     fgcolor(red)
-    print(pf.canvas.settings)
     layout(6, 3)
 
     # Viewports are not correctly initialized!

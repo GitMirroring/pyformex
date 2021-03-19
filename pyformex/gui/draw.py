@@ -38,6 +38,7 @@ from pyformex import process
 from pyformex import utils
 from pyformex import coords
 from pyformex import Path
+from pyformex import colors
 from pyformex.attributes import Attributes
 from pyformex.formex import Formex, connect
 from pyformex.gui import dialogs
@@ -46,13 +47,12 @@ from pyformex.gui import QtCore
 from pyformex.gui import toolbar
 from pyformex.gui import image
 from pyformex.gui import drawlock
-from pyformex.opengl import colors, actors, decors
+from pyformex.opengl import actors, decors
 
 # Extra things that we want in the scripting language
 from pyformex.script import *
 from pyformex.lazy import *
 from pyformex.gui.widgets import Dialog, _I, _C, _G, _T
-from pyformex.opengl.colors import *
 from pyformex.gui.toolbar import timeout
 from pyformex.gui import image
 from pyformex.gui import views
@@ -117,17 +117,17 @@ def showMessage(text, actions=['OK'], level='info', modal=True, align='00', **ka
         return w.getResults()
 
 
-def showInfo(text, actions=['OK'], modal=True):
+def showInfo(text, actions=['OK'], modal=True, **kargs):
     """Show an informational message and wait for user acknowledgement."""
-    return showMessage(text, actions, 'info', modal)
+    return showMessage(text, actions, 'info', modal, **kargs)
 
-def warning(text, actions=['OK']):
+def warning(text, actions=['OK'], **kargs):
     """Show a warning message and wait for user acknowledgement."""
-    return showMessage(text, actions, 'warning')
+    return showMessage(text, actions, 'warning', **kargs)
 
-def error(text, actions=['OK']):
+def error(text, actions=['OK'], **kargs):
     """Show an error message and wait for user acknowledgement."""
-    return showMessage(text, actions, 'error')
+    return showMessage(text, actions, 'error', **kargs)
 
 
 def ask(question, choices=None, **kargs):
@@ -2107,17 +2107,19 @@ def drawImage3D(image, nx=0, ny=0, pixel='dot'):
     See also :func:`drawImage`.
     """
     from pyformex.plugins.imagearray import qimage2glcolor, resizeImage
-    from pyformex.opengl.colors import GLcolorA
+    from pyformex import colors
 
     with busyCursor():
         # Create the colors
         #print("TYPE %s" % type(image))
         if isinstance(image, np.ndarray):
             # undocumented feature: allow direct draw of 2d array
-            color = GLcolorA(image)
+            color = image
+            if color.dtype.kind == 'i':
+                color = color / 255
             nx, ny = color.shape[:2]
             colortable = None
-            print(color)
+            #print(color)
         else:
             image = resizeImage(image, nx, ny)
             nx, ny = image.width(), image.height()
