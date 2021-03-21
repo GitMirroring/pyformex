@@ -214,7 +214,7 @@ mouse_mod_remove = 'CTRL'
 buttonsattop = True
 allow_old_dialog_items = False
 showfocus = True
-easter_egg = True
+#easter_egg = True
 startup_warning = 'warn_default_gl'
 
 layout = 1
@@ -224,14 +224,14 @@ wireframe_mode = 'smart'    # set to 'gl' for old behavior
 # FileDialog geometry (position is relative to main window)
 smart_placement = True # Set to False to use always default Qt placement
 saved_geom = {}
-# These files will be displayed in FileSelector sidebar
-sidebarfiles = [ \
-    Path.home(), \
-    pyformexdir, \
-    datadir, \
-    examplesdir, \
-    '/', \
-    ]
+# These paths will be displayed in FileSelector sidebar
+sidebardirs = [ pyformexdir ]
+    # Path.home(), \
+    # pyformexdir, \
+    # datadir, \
+    # examplesdir, \
+    # '/', \
+    # ]
 
 ################# OpenGL settings ##############
 [opengl]

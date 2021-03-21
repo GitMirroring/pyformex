@@ -1752,10 +1752,10 @@ class InputFile(InputItem):
             filter = [filter]
         w.setNameFilters(filter)
         w.setFileMode(qt_mode)
-        sidebarfiles = pf.cfg['gui/sidebarfiles']
+        sidebardirs = pf.cfg['gui/sidebardirs']
         if sidebar:
-            sidebarfiles.extend(sidebar)
-        w.setSidebarUrls(fileUrls(sidebarfiles))
+            sidebardirs.extend(sidebar)
+        w.setSidebarUrls(fileUrls(sidebardirs))
         # remove the dialog buttons, since the widget is embedded
         for b in w.findChildren(QtWidgets.QPushButton):
            b.close()

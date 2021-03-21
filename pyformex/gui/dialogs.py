@@ -30,9 +30,20 @@ the GUI menus. But the user can also use these in his scripts.
 import pyformex as pf
 from pyformex import utils
 from pyformex.path import Path
+from pyformex.script import chdir
 from pyformex.gui.widgets import Dialog, _I, _C, _G, _T
 from pyformex.gui import image
 from pyformex.gui import qtutils
+
+
+def addToSidebar(path):
+    key = 'gui/sidebardirs'
+    if key not in pf.prefcfg.keys():   # keys() required here!
+        pf.prefcfg[key] = pf.refcfg[key].copy()
+    path = Path(path).expanduser().absolute()
+    if not path.is_dir():
+        path = path.parent
+    pf.prefcfg[key].append(path)
 
 
 class FileDialog(Dialog):
@@ -50,7 +61,7 @@ class FileDialog(Dialog):
     filter: list of str
         The filters for the files selectable in the file selector widget.
     mode: str
-        The mode for the file selection widget: see :class:`InputFile`
+        The mode for the file selection widget: see :class:`~widgets.InputFile`
         for possible values. Default is `file`.
     compr: bool
         If True, the specified filters will be expanded to also include
@@ -89,7 +100,8 @@ class FileDialog(Dialog):
     """
 
     def __init__(self, path='.', filter='*', *, mode='file',
-                 compr=False, auto_suffix=True, sidebar=[],
+                 compr=False, auto_suffix=True,
+                 sidebar=[], add_to_sidebar=False, chdir=False,
                  extra=[], enablers=[],
                  caption="pyFormex File Dialog",
                  **kargs):
@@ -97,8 +109,29 @@ class FileDialog(Dialog):
         items=[
             _I('filename', path, itemtype='file', filter=filter, mode=mode,
                compr=compr, auto_suffix=auto_suffix, sidebar=sidebar, text=''),
-            ] + extra
+            ]
 
+        if add_to_sidebar is not None:
+            items += [
+                _C('', items=[
+                    _I('_add_to_sidebar', bool(add_to_sidebar),
+                       text='Add to sidebar',
+                       tooltip='If checked and the dialog is accepted, the'
+                       'selected directory will be added to the sidebar'
+                       'in future'
+                    )], space='r')
+                ]
+        if chdir is not None:
+            items += [
+                _C('', items=[
+                    _I('_chdir', bool(chdir),
+                       text='Change workdir',
+                       tooltip='If checked and the dialog is accepted, the'
+                       ' selected directory will become the working directory'
+                    )], space='l')
+                ]
+        items += extra
+        print(items)
         # TODO: if we want to make the auto_suffix a dialog item,
         # we have to connect the changing of the auto_suffix value to an
         # auto_suffix setter on the filename item.
@@ -106,30 +139,23 @@ class FileDialog(Dialog):
         super().__init__(items=items, enablers=enablers, modal=False,
                          caption=caption, parent=pf.GUI)
 
-        # if pf.cfg['gui/smart_placement']:
-        #     saved_geom = pf.cfg['gui/saved_geom'].get(caption, None)
-        #     if saved_geom:
-        #         self.resize(*saved_geom[2:])
-        #         self.move(*saved_geom[:2])
-
 
     def selectFile(self,fn):
         """Set the current selection on the file widget"""
         self['filename'].input.selectFile(fn)
 
 
-    # def close(self):
-    #     """Store relative geometry on close"""
-    #     if pf.cfg['gui/smart_placement']:
-    #         geom = self.x(), self.y(), self.width(), self.height()
-    #         # DEV: !! the Config class does not allow the direct
-    #         # setting of a dict element in subsections of prefcfg:
-    #         # it will be set in refcfg instead !!
-    #         # so we make a copy and set the full dict
-    #         saved_geom = pf.cfg['gui/saved_geom'].copy()
-    #         saved_geom[self.windowTitle()] = geom
-    #         pf.prefcfg['gui/saved_geom'] = saved_geom
-    #     return super().close()
+    def close(self):
+        """Store accepted path in sidebar on close"""
+        if '_add_to_sidebar' in self.results:
+            if self.results['_add_to_sidebar']:
+                addToSidebar(self.results['filename'])
+            del self.results['_add_to_sidebar']
+        if '_chdir' in self.results:
+            if self.results['_chdir']:
+                chdir(self.results['filename'])
+            del self.results['_chdir']
+        return super().close()
 
 
 class GeometryFileDialog(FileDialog):

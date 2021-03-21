@@ -480,7 +480,7 @@ def runApp(appname, argv=[], refresh=False, lock=True, check=True, wait=False):
         while len(pf.scriptlock) > 0:
             if wait:
                  print(f"!!Waiting for lock {pf.scriptlock} to be released")
-                 sleep(5)
+                 time.sleep(5)
             else:
                  print("!!Not executing because a script lock has been set: "
                        f"{pf.scriptlock}")

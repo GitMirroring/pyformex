@@ -218,7 +218,7 @@ class Drawable(Attributes):
 
             if self.vertexColor is not None:
                 #print("Shader suffix:[%s]" %  pf.options.shader)
-                if pf.options.shader == 'alpha':
+                if True: #pf.options.shader == 'alpha':
                     if self.alpha is None:
                         self.alpha = 0.5
                     if self.vertexColor.shape[-1] == 3:
@@ -226,8 +226,7 @@ class Drawable(Attributes):
                         self.vertexColor = at.growAxis(self.vertexColor, 1,
                                                        fill=self.alpha)
                 self.cbo = VBO(self.vertexColor.astype(float32))
-                if pf.options.shader == 'alpha':
-                    size_report("Created cbo VBO", self.cbo)
+                #size_report("Created cbo VBO", self.cbo)
 
         self.rgbamode = self.useObjectColor == 0 and self.vertexColor.shape[-1] == 4
 
@@ -253,16 +252,15 @@ class Drawable(Attributes):
         """
         if self.useObjectColor:
             return
-        if pf.options.shader == 'alpha':
+        #size_report('color', color)
+        #size_report('cbo', self.cbo)
+        #print(self.cbo.size / color.size)
         #if color.size != self.cbo.size:
-            size_report('color', color)
-            size_report('cbo', self.cbo)
-            print(self.cbo.size / color.size)
-            print("Can not change vertex color from shape %s to shape %s" % (str(self.cbo.shape), str(color.shape)))
-            #return
+            #print("Can not change vertex color from shape %s to shape %s" % (str(self.cbo.shape), str(color.shape)))
+                #return
         self.vertexColor = self.color
         self.cbo = VBO(color.astype(float32))
-        print("Replace cbo with")
+        #print("Replace cbo with")
         size_report('cbo', self.cbo)
 
 
