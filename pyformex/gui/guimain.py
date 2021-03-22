@@ -1396,9 +1396,9 @@ def startGUI(args):
     #
     pf.debug("Arguments left after constructing the QApplication: %s" % args, pf.DEBUG.INFO)
     pf.debug("Arguments left after constructing the QApplication: %s" % '\n'.join(pf.app.arguments()), pf.DEBUG.INFO)
-    #pf.options.debug = 0
-    # As far as I have been testing this, the args passed to the Qt application are
-    # NOT acknowledged and neither are they removed!!
+    # TODO: decide how to use the args or remove this
+    # As far as I have been testing this, the args passed to the Qt application
+    # are NOT acknowledged and neither are they removed!!
 
 
     pf.debug("Setting application attributes", pf.DEBUG.INFO)
@@ -1650,6 +1650,13 @@ pyFormex comes with ABSOLUTELY NO WARRANTY. This is free software, and you are w
     pf.app_started = True
     pf.GUI.processEvents()
 
+    ##### GUI ready ########
+    if pf.options.runall:
+       from pyformex.appsdir.RunAll import runAll
+       runAll(count=pf.options.runall, shuffle=True)
+       # TODO: should we continue or exit here?
+       pf.app.quit()
+
     # load last project
     #
     #  TODO
@@ -1686,7 +1693,7 @@ def createDatabases():
         }
 
 
-easter_egg='ZnJvbSBkYXRldGltZSBpbXBvcnQgZGF0ZQp0b2RheSA9IGRhdGUudG9kYXkoKQppZiB0b2RheSA8IGRhdGUoMjAxOSw2LDEpIG9yIHRvZGF5ID4gZGF0ZSgyMDE5LDYsMzApOgogICAgZXhpdCgpCmNsZWFyKCkKdGV4dCA9ICdweUZvcm1leCAqMTUgeWVhcnMqIDotKSAnKjMKRiA9IEZvcm1leCgnNDowMTIzJykucmVwbGljKGxlbih0ZXh0KSkKZGEgPSAwLjAwNQpuPTEwMApyID0gbGlzdChyYW5nZShuKSkKRkEgPSBOb25lCmZvciBpIGluIHIgKyByWzo6LTFdOgogICAgYSA9IGkqZGEKICAgIHRvcnNlID0gbGFtYmRhIHgsIHksIHo6IFt4LCBjb3MoYSp4KSp5LXNpbihhKngpKnosIGNvcyhhKngpKnorc2luKGEqeCkqeV0KICAgIEcgPSBGLm1hcCh0b3JzZSkKICAgIEdBID0gZHJhd1RleHQodGV4dCxzaXplPTQwLHBvcz0oMTAsMjAwKSxncmlkPUcpCiAgICB1bmRyYXcoRkEpCiAgICBGQSA9IEdBCiAgICBzbGVlcCgwLjAxKQphdXRvZ2xvYmFscz1Ob25lCg=='
+easter_egg=''
 
 def runGUI():
     """Go into interactive mode"""
@@ -1703,7 +1710,7 @@ def runGUI():
 
     pf.interactive = True
 
-    if pf.cfg['gui/easter_egg'] and True:
+    if easter_egg:
         pf.debug("Show easter egg", pf.DEBUG.INFO)
         try:
             draw.playScript(easter_egg, encoding='egg')

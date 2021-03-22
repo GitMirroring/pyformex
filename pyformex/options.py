@@ -255,7 +255,17 @@ def createParser():
         "--fixcbo",
         action="store_true",
         default=False,
-        help="Switch off the use of multisample buffers in OpenGL.",
+        help="Switch a bug on some graphics cards.",
+    )
+    MO(
+        "--bindings",
+        action="store",
+        default=None,
+        help="Override the configuration setting for the Qt5/4 bindings. "
+        "Available bindings are 'pyside2' or 'pyqt5' for Qt5 and "
+        "'pyside' or 'pyqt4' for Qt4. "
+        "A value 'any' may be given to let pyFormex find out which "
+        "bindings are available and use one of these.",
     )
     MO(
         "--vtk",
@@ -284,16 +294,6 @@ def createParser():
     #     default=False,
     #     help="Test C library nurbs drawing: only for developers!",
     # )
-    MO(
-        "--bindings",
-        action="store",
-        default=None,
-        help="Override the configuration setting for the Qt5/4 bindings. "
-        "Available bindings are 'pyside2' or 'pyqt5' for Qt5 and "
-        "'pyside' or 'pyqt4' for Qt4. "
-        "A value 'any' may be given to let pyFormex find out which "
-        "bindings are available and use one of these.",
-    )
     MO(
         "--experimental",
         action="store_true",
@@ -401,6 +401,14 @@ def createParser():
         "to be run through the Sphinx documentation generator. MODULE "
         "is the name of a pyFormex module (Python syntax).",
         show_default=False,
+    )
+    MO(
+        "--runall",
+        action="store",
+        type=int,
+        metavar='COUNT',
+        help="Automatically run some random examples at startup. Specify "
+        "the number of examples, or -1 for all examples (may take a while).",
     )
     MO(
         "--version",

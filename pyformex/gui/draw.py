@@ -507,7 +507,7 @@ def askNewFilename(cur=None, filter="All files (*.*)", compr=False,
                        sidebar=sidebar, **kargs)
 
 
-def askDirname(path=None, change=True, byfile=False, caption=None):
+def askDirname(path=None, change=True, byfile=False, **kargs):
     """Interactively select a directory and change the current workdir.
 
     The user is asked to select a directory through the standard file
@@ -517,16 +517,14 @@ def askDirname(path=None, change=True, byfile=False, caption=None):
     The selected directory becomes the new working directory, unless the
     user canceled the operation, or the change parameter was set to False.
     """
-    if path is None:
-        path = pf.cfg['workdir']
-    path = Path(path)
-    if not path.is_dir():
-        path = path.parent
-    if byfile:
-        dirmode = 'auto'
-    else:
-        dirmode = True
-    w = dialogs.FileDialog(path, '*', dir=dirmode, caption=caption)
+    # if path is None:
+    #     path = pf.cfg['workdir']
+    # path = Path(path)
+    # if not path.is_dir():
+    #     path = path.parent
+    mode = 'any' if byfile else 'dir'
+    w = dialogs.FileDialog(
+        path, filter='*', mode=mode, chdir=None, **kargs)
     res = w.getResults()
     if res:
         dirname = res['filename']
