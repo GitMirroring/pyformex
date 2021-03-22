@@ -2164,7 +2164,8 @@ class Dialog(QtWidgets.QDialog):
 
     default_caption = 'pyFormex-dialog'
 
-    def __init__(self, items, *, actions=None, default=None, enablers=[],
+    def __init__(self, items, *, enablers=[],
+                 actions=None, default=None, message=None,
                  caption=None, parent=None, modal=None, #flags=None,
                  store=None, prefix='', autoprefix=False, flat=None,
                  scroll=False, buttonsattop=pf.cfg['gui/buttonsattop'],
@@ -2252,7 +2253,7 @@ class Dialog(QtWidgets.QDialog):
             if default is None:
                 default = 'OK'
         if actions:
-            self.actions = ButtonBox(
+            self.actions = ButtonBox(name=message,
                 actions=actions, value=default, parent=self, spacer='l')
             # MOVED actions to self._layout instead of input form
             # if buttonsattop:
@@ -2394,7 +2395,7 @@ class Dialog(QtWidgets.QDialog):
         self.add_items(w.form, prefix, items)
 
 
-    def add_hbox(self, form, prefix, name, items, **kargs):
+    def add_hbox(self, form, prefix, name, items, newline=False, **kargs):
         """Add a column with input items.
 
         Parameters
@@ -2411,7 +2412,7 @@ class Dialog(QtWidgets.QDialog):
         **kargs: keyword arguments
             Extra arguments passed to the InputHbox initialization.
         """
-        if form.last == 'hbox':
+        if form.last == 'hbox' and not newline:
             # Add to previous hbox widget
             hbox = form.hboxes[-1]
         else:
@@ -2846,7 +2847,7 @@ class ButtonBox(QtWidgets.QWidget):
         - 'Close': close the parent dialog
 
     value: str, optional
-        The test of the default button. The default button is the button
+        The text of the default button. The default button is the button
         that will be pressed when the user presses ENTER on the keyboard.
         If not specified, there is no default action.
     choices: list of str, optional

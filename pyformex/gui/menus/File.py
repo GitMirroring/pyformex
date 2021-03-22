@@ -317,7 +317,7 @@ def saveAsProject():
             'curproj': pf.PF.filename,
             'workdir': Path(pf.PF.filename).parent,
             }, save=True)
-    pf.GUI.setcurproj(pf.PF.filename)
+        pf.GUI.setcurproj(pf.PF.filename)
 
 
 def listProject():
