@@ -246,6 +246,9 @@ def importPzf(_canvas=True, _camera=True):
             settings = res['_canvas']
             pf.GUI.viewports.loadConfig(settings)
             pf.GUI.viewports.update()
+            # TODO: this is needed to update the camera. Not sure why:
+            # isn't this included in viewports.update ???
+            pf.canvas.update()
     elif '_camera' in res:
         if _camera or ack("The PZF file contains camera settings.\nDo you want to apply them?"):
             settings = res['_camera']

@@ -1752,10 +1752,10 @@ class InputFile(InputItem):
             filter = [filter]
         w.setNameFilters(filter)
         w.setFileMode(qt_mode)
-        sidebarfiles = pf.cfg['gui/sidebarfiles']
+        sidebardirs = pf.cfg['gui/sidebardirs']
         if sidebar:
-            sidebarfiles.extend(sidebar)
-        w.setSidebarUrls(fileUrls(sidebarfiles))
+            sidebardirs.extend(sidebar)
+        w.setSidebarUrls(fileUrls(sidebardirs))
         # remove the dialog buttons, since the widget is embedded
         for b in w.findChildren(QtWidgets.QPushButton):
            b.close()
@@ -2063,6 +2063,14 @@ class Dialog(QtWidgets.QDialog):
         The dialog returns its results as a dict where the value() of each
         input item is stored with its name as key. The name can also be used
         as an index in the Dialog to get the corresponding InputItem.
+    enablers: list of tuples, optional
+        Each item is a tuple of the form (key,value,key1,...) defining a field
+        whose value will enable other fields. If the input itemm named key
+        has the specified value, the the fields key1,... are enabled.
+        Currently, key should be a field of type boolean, [radio],
+        combo or group. Also, any input field should only have one enabler,
+        or incorrect operation may result.
+        Note: this feature is currently scheduled for revision.
     actions: list of tuples, optional
         A list of pushbutton definitions, acceptable as actions argument in
         the :class:`ButtonBox` class. The generated buttons are added to
@@ -2081,17 +2089,14 @@ class Dialog(QtWidgets.QDialog):
         defined in the actions parameter. If not specified, it is set to the
         first of the actions. If no actions were defined either, it is set
         to 'OK'.
-    enablers: list of tuples, optional
-        Each item is a tuple of the form (key,value,key1,...) defining a field
-        whose value will enable other fields. If the input itemm named key
-        has the specified value, the the fields key1,... are enabled.
-        Currently, key should be a field of type boolean, [radio],
-        combo or group. Also, any input field should only have one enabler,
-        or incorrect operation may result.
-        Note: this feature is currently scheduled for revision.
+    message: str, optional
+        A text to be displayed in front of the action buttons. It is most
+        functional if the action buttons are on top, to show information
+        about the input form below.
     caption: str, optional
         The title to be shown in the window decoration. Default is
-        'pyFormex-dialog'.
+        'pyFormex-dialog'. Dialog windows remember their position based
+        on this caption.
     parent: QWidget, optional
         The parent widget. Setting this will destroy the dialog when the parent
         is destroyed. The default is the pyFormex main window.
@@ -2164,7 +2169,8 @@ class Dialog(QtWidgets.QDialog):
 
     default_caption = 'pyFormex-dialog'
 
-    def __init__(self, items, *, actions=None, default=None, enablers=[],
+    def __init__(self, items, *, enablers=[],
+                 actions=None, default=None, message=None,
                  caption=None, parent=None, modal=None, #flags=None,
                  store=None, prefix='', autoprefix=False, flat=None,
                  scroll=False, buttonsattop=pf.cfg['gui/buttonsattop'],
@@ -2252,7 +2258,7 @@ class Dialog(QtWidgets.QDialog):
             if default is None:
                 default = 'OK'
         if actions:
-            self.actions = ButtonBox(
+            self.actions = ButtonBox(name=message,
                 actions=actions, value=default, parent=self, spacer='l')
             # MOVED actions to self._layout instead of input form
             # if buttonsattop:
@@ -2394,7 +2400,7 @@ class Dialog(QtWidgets.QDialog):
         self.add_items(w.form, prefix, items)
 
 
-    def add_hbox(self, form, prefix, name, items, **kargs):
+    def add_hbox(self, form, prefix, name, items, newline=False, **kargs):
         """Add a column with input items.
 
         Parameters
@@ -2411,7 +2417,7 @@ class Dialog(QtWidgets.QDialog):
         **kargs: keyword arguments
             Extra arguments passed to the InputHbox initialization.
         """
-        if form.last == 'hbox':
+        if form.last == 'hbox' and not newline:
             # Add to previous hbox widget
             hbox = form.hboxes[-1]
         else:
@@ -2846,7 +2852,7 @@ class ButtonBox(QtWidgets.QWidget):
         - 'Close': close the parent dialog
 
     value: str, optional
-        The test of the default button. The default button is the button
+        The text of the default button. The default button is the button
         that will be pressed when the user presses ENTER on the keyboard.
         If not specified, there is no default action.
     choices: list of str, optional

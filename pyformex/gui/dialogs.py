@@ -30,9 +30,20 @@ the GUI menus. But the user can also use these in his scripts.
 import pyformex as pf
 from pyformex import utils
 from pyformex.path import Path
-from pyformex.gui.widgets import Dialog, _I, _C, _G, _T
+from pyformex.script import chdir
+from pyformex.gui.widgets import Dialog, _I, _C, _G, _T, InputBool
 from pyformex.gui import image
 from pyformex.gui import qtutils
+
+
+def addToSidebar(path):
+    key = 'gui/sidebardirs'
+    if key not in pf.prefcfg.keys():   # keys() required here!
+        pf.prefcfg[key] = pf.refcfg[key].copy()
+    path = Path(path).expanduser().absolute()
+    if not path.is_dir():
+        path = path.parent
+    pf.prefcfg[key].append(path)
 
 
 class FileDialog(Dialog):
@@ -50,8 +61,13 @@ class FileDialog(Dialog):
     filter: list of str
         The filters for the files selectable in the file selector widget.
     mode: str
-        The mode for the file selection widget: see :class:`InputFile`
-        for possible values. Default is `file`.
+        Determines what can be selected. One of:
+
+        - 'file': select a file (existing or not). This is the default.
+        - 'exist': select an existing file
+        - 'dir': select an existing directory (widget allows to create a new)
+        - 'any': select a file (existing or not) or a directory
+        - 'multi': select multiple existing paths from the same directory
     compr: bool
         If True, the specified filters will be expanded to also include
         compressed files of the specified patterns. Compression algorithms
@@ -87,9 +103,17 @@ class FileDialog(Dialog):
     ImageSaveDialog: A FileDialog for saving the rendering to an image file
 
     """
+    message = {
+        'file': 'Select a file, existing or new',
+        'exist': 'Select an existing file',
+        'dir': 'Select a directory',
+        'any': 'Select a file or a directory',
+        'multi': 'Select multiple existing paths from one directory',
+        }
 
     def __init__(self, path='.', filter='*', *, mode='file',
-                 compr=False, auto_suffix=True, sidebar=[],
+                 compr=False, auto_suffix=True,
+                 sidebar=[], add_to_sidebar=False, chdir=False,
                  extra=[], enablers=[],
                  caption="pyFormex File Dialog",
                  **kargs):
@@ -98,19 +122,23 @@ class FileDialog(Dialog):
             _I('filename', path, itemtype='file', filter=filter, mode=mode,
                compr=compr, auto_suffix=auto_suffix, sidebar=sidebar, text=''),
             ] + extra
-
         # TODO: if we want to make the auto_suffix a dialog item,
         # we have to connect the changing of the auto_suffix value to an
         # auto_suffix setter on the filename item.
 
         super().__init__(items=items, enablers=enablers, modal=False,
-                         caption=caption, parent=pf.GUI)
+                         caption=caption, parent=pf.GUI,
+                         message=FileDialog.message[mode])
 
-        # if pf.cfg['gui/smart_placement']:
-        #     saved_geom = pf.cfg['gui/saved_geom'].get(caption, None)
-        #     if saved_geom:
-        #         self.resize(*saved_geom[2:])
-        #         self.move(*saved_geom[:2])
+        layout = self['filename'].input.layout()
+        if add_to_sidebar is not None:
+            self.sidebar = InputBool(
+                '_sidebar', add_to_sidebar, text='Add to sidebar')
+            layout.addWidget(self.sidebar,2,2)
+        if chdir is not None:
+            self.chdir = InputBool(
+                '_chdir', chdir, text='Change workdir')
+            layout.addWidget(self.chdir,3,2)
 
 
     def selectFile(self,fn):
@@ -118,18 +146,14 @@ class FileDialog(Dialog):
         self['filename'].input.selectFile(fn)
 
 
-    # def close(self):
-    #     """Store relative geometry on close"""
-    #     if pf.cfg['gui/smart_placement']:
-    #         geom = self.x(), self.y(), self.width(), self.height()
-    #         # DEV: !! the Config class does not allow the direct
-    #         # setting of a dict element in subsections of prefcfg:
-    #         # it will be set in refcfg instead !!
-    #         # so we make a copy and set the full dict
-    #         saved_geom = pf.cfg['gui/saved_geom'].copy()
-    #         saved_geom[self.windowTitle()] = geom
-    #         pf.prefcfg['gui/saved_geom'] = saved_geom
-    #     return super().close()
+    def close(self):
+        """Perform additional actions on close"""
+        if self.results:
+            if self.sidebar.value():
+                addToSidebar(self.results['filename'])
+            if self.chdir.value():
+                chdir(self.results['filename'])
+        return super().close()
 
 
 class GeometryFileDialog(FileDialog):
@@ -273,7 +297,7 @@ class SaveImageDialog(FileDialog):
                    fields=['W', 'H'],
                    text="Size:",
                    tooltip="The size of the save image."),
-            ]),
+            ], newline=True),
             _C('',[
                 _I('format', choices=['From Extension'],
                    text="Format:",
