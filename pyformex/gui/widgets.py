@@ -2063,6 +2063,14 @@ class Dialog(QtWidgets.QDialog):
         The dialog returns its results as a dict where the value() of each
         input item is stored with its name as key. The name can also be used
         as an index in the Dialog to get the corresponding InputItem.
+    enablers: list of tuples, optional
+        Each item is a tuple of the form (key,value,key1,...) defining a field
+        whose value will enable other fields. If the input itemm named key
+        has the specified value, the the fields key1,... are enabled.
+        Currently, key should be a field of type boolean, [radio],
+        combo or group. Also, any input field should only have one enabler,
+        or incorrect operation may result.
+        Note: this feature is currently scheduled for revision.
     actions: list of tuples, optional
         A list of pushbutton definitions, acceptable as actions argument in
         the :class:`ButtonBox` class. The generated buttons are added to
@@ -2081,17 +2089,14 @@ class Dialog(QtWidgets.QDialog):
         defined in the actions parameter. If not specified, it is set to the
         first of the actions. If no actions were defined either, it is set
         to 'OK'.
-    enablers: list of tuples, optional
-        Each item is a tuple of the form (key,value,key1,...) defining a field
-        whose value will enable other fields. If the input itemm named key
-        has the specified value, the the fields key1,... are enabled.
-        Currently, key should be a field of type boolean, [radio],
-        combo or group. Also, any input field should only have one enabler,
-        or incorrect operation may result.
-        Note: this feature is currently scheduled for revision.
+    message: str, optional
+        A text to be displayed in front of the action buttons. It is most
+        functional if the action buttons are on top, to show information
+        about the input form below.
     caption: str, optional
         The title to be shown in the window decoration. Default is
-        'pyFormex-dialog'.
+        'pyFormex-dialog'. Dialog windows remember their position based
+        on this caption.
     parent: QWidget, optional
         The parent widget. Setting this will destroy the dialog when the parent
         is destroyed. The default is the pyFormex main window.
