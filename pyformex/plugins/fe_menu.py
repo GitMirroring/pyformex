@@ -72,7 +72,7 @@ def importModel(fn=None):
             fn = [fn]
         fn = [Path(f) for f in fn]
     else:
-        fn = askFilename(".", "*nodes.txt", multi=True)
+        fn = askFilename(".", "*nodes.txt", mode='multi')
 
     if not fn:
         return

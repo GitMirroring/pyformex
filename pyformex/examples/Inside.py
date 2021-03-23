@@ -45,7 +45,7 @@ def getData():
     dia = Dialog(
         [_G('Surface', [
             _I('surface', 'file', choices=['file', 'sphere']),
-            _I('filename', filename, text='Image file', itemtype='filename', filter='surface', exist=True),
+            _I('filename', filename, text='Image file', itemtype='filename', filter='surface', mode='exist'),
             _I('grade', 8),
             _I('refine', 0),
             ]),

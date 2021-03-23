@@ -1632,9 +1632,9 @@ class InputFilename(InputButton):
     filter: str
         The filter for the accepted filenames. See also :class:`InputFile`.
         Default is '*'.
-    exist: boolean
-        If True, the file should exist. If False (default) new files can
-        be created.
+    mode: str
+        If True, the file selection mode. One of 'file', 'exist', 'dir',
+        'any' or 'multi'. Default is False. See :class:`InputFile for details.
     preview: ImageView, optional
         A widget having a `showImage` method. This can be used with image
         files to show a preview of the selected file. In most cases the
@@ -1646,13 +1646,13 @@ class InputFilename(InputButton):
     InputFile: a file selection dialog integrated in the InputItem
 
     """
-    def __init__(self, name, value, filter='*', exist=False, preview=None,
+    def __init__(self, name, value, filter='*', mode='file', preview=None,
                  **kargs):
         """Initialize the input item."""
         if 'func' not in kargs:
             kargs['func'] = InputFilename.changeFilename
         self._filter = filter
-        self._exist = exist
+        self._mode = mode
         self._preview = preview
         super().__init__(name, value=value, **kargs)
 
@@ -1660,7 +1660,7 @@ class InputFilename(InputButton):
     def changeFilename(self):
         """Pop up a FileDialog to change the filename"""
         from pyformex.gui.draw import askFilename
-        fn = askFilename(self.value(), filter=self._filter, exist=self._exist)
+        fn = askFilename(self.value(), filter=self._filter,mode=self._mode)
         if fn:
             self.setValue(fn)
             if self._preview:

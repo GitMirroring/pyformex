@@ -43,7 +43,7 @@ def run():
     # Give user a change to change it
     viewer = widgets.ImageView(filename, maxheight=200)
     res = askItems([
-        _I('filename', filename, text='Image file', itemtype='filename', filter='img', exist=True, preview=viewer),
+        _I('filename', filename, text='Image file', itemtype='filename', filter='img', mode='exist', preview=viewer),
         viewer,
         _I('value', None, choices=['luminance', 'intensity', 'red', 'green', 'blue']),
         _I('n', 10, text='Number of isocontours'),

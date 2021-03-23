@@ -53,7 +53,7 @@ def run():
     fn = getcfg('datadir') / 'world.jpg'
 
     res = askItems([
-        _I('fn', fn, itemtype='file', filter='img', exist=True, text=''),
+        _I('fn', fn, itemtype='file', filter='img', mode='exist', text=''),
         _I('part', itemtype='radio', choices=["Plane", "Half Sphere", "Full Sphere"], text='Show image on'),
         ])
     if not res:
@@ -68,7 +68,6 @@ def run():
         return
 
     nx, ny = im.width(), im.height()
-    #nx,ny = 200,200
 
     # Create the colors
     color, colormap = qimage2glcolor(im.scaled(nx, ny))

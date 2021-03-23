@@ -111,12 +111,13 @@ def read_Surface(fn, exportName=True):
 
 
 def readSelection(select=True, draw=True, multi=True):
-    """Read a Surface (or list) from asked file name(s).
+    """Read one or more Surface(s) from asked file name(s).
 
     If select is True (default), this becomes the current selection.
     If select and draw are True (default), the selection is drawn.
     """
-    fn = askFilename(pf.cfg['workdir'], ['surface', 'all'], multi=multi)
+    mode = 'multi' if multi else 'exist'
+    fn = askFilename(pf.cfg['workdir'], ['surface', 'all'], mode=mode)
     if fn:
         if not multi:
             fn = [fn]

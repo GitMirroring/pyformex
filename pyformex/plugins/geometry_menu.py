@@ -286,7 +286,7 @@ def importModel(*filenames):
     If none is given, the user will be asaked.
     """
     if not filenames:
-        filenames = askFilename(".", "*.mesh", multi=True)
+        filenames = askFilename(".", "*.mesh", mode='multi')
         if not filenames:
             return
 
@@ -306,7 +306,7 @@ def readInp(fn=None):
 
     """
     if fn is None:
-        fn = askFilename(".", "*.inp", multi=True)
+        fn = askFilename(".", "*.inp", mode='multi')
         if not fn:
             return
 
@@ -401,7 +401,7 @@ def exportPgf():
     kargs = {
         'compr': True,
         'compression': 4,
-        'mode': 'binary',
+        'fmode': 'binary',
     }
     exportGeometry('pgf', single=False, **kargs)
 

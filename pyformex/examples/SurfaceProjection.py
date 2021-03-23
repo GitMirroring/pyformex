@@ -92,7 +92,7 @@ def run():
     viewer = ImageView(dfilename, maxheight=200)
 
     res = askItems([
-        _I('filename', dfilename, text='Image file', itemtype='filename', filter='img', exist=True, preview=viewer),
+        _I('filename', dfilename, text='Image file', itemtype='filename', filter='img', mode='exist', preview=viewer),
         viewer,
         _I('px', 4, text='Number of patches in x-direction'),
         _I('py', 6, text='Number of patches in y-direction'),
