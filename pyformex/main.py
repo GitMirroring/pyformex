@@ -41,9 +41,9 @@ from pyformex.options import parseOptions
 def showWhereIAm():
     """Show where pyFormex is installed"""
     print(pf.fullVersion())
-    print("pyFormex executable: %s" % pf.executable)
-    print("pyFormex installation (%s): %s " % (pf.installtype, pf.pyformexdir))
-    print("Python sys.path: %s" % sys.path)
+    print(f"pyFormex executable: {pf.executable}")
+    print(f"pyFormex installation ({pf.installtype}): {pf.pyformexdir}")
+    print(f"Python sys.path: {sys.path}")
 
 
 def run_docmodule(module):
@@ -87,34 +87,34 @@ def loadUserConfig():  # noqa: C901
         userprefs = [pf.cfg['userprefs']]
 
     # Use last one to save preferences
-    pf.debug("System Preference Files: %s" % sysprefs, pf.DEBUG.CONFIG)
-    pf.debug("User Preference Files: %s" % userprefs, pf.DEBUG.CONFIG)
+    pf.debug(f"System Preference Files: {sysprefs}", pf.DEBUG.CONFIG)
+    pf.debug(f"User Preference Files: {userprefs}", pf.DEBUG.CONFIG)
     pf.preffile = Path.resolve(userprefs.pop())
 
     # Read sysprefs as reference
     for f in sysprefs:
-        pf.debug("Reading config file %s" % f, pf.DEBUG.CONFIG)
+        pf.debug(f"Reading config file {f}", pf.DEBUG.CONFIG)
         pf.cfg.load(f)
 
     # Set this as reference config
     pf.refcfg = pf.cfg
     pf.debug("=" * 60, pf.DEBUG.CONFIG)
-    pf.debug("RefConfig: %s" % pf.refcfg, pf.DEBUG.CONFIG)
+    pf.debug(f"RefConfig: {pf.refcfg}", pf.DEBUG.CONFIG)
     pf.cfg = Config(default=pf.refcfg)
 
     # Read userprefs as reference
     for f in userprefs:
         if f.exists():
-            pf.debug("Reading config file %s" % f, pf.DEBUG.CONFIG)
+            pf.debug(f"Reading config file {f}", pf.DEBUG.CONFIG)
             pf.cfg.load(f)
         else:
-            pf.debug("Skip non-existing config file %s" % f, pf.DEBUG.CONFIG)
+            pf.debug(f"Skip non-existing config file {f}", pf.DEBUG.CONFIG)
     if pf.preffile.exists():
-        pf.debug("Reading config file %s" % pf.preffile, pf.DEBUG.CONFIG)
+        pf.debug(f"Reading config file {pf.preffile}", pf.DEBUG.CONFIG)
         pf.cfg.load(pf.preffile)
     else:
         # Create the config file
-        pf.debug("Creating config file %s" % pf.preffile, pf.DEBUG.CONFIG)
+        pf.debug(f"Creating config file {pf.preffile}", pf.DEBUG.CONFIG)
         try:
             Path.mkdir(pf.preffile.parent, parents=True, exist_ok=True)
             pf.preffile.touch()
@@ -127,7 +127,7 @@ def loadUserConfig():  # noqa: C901
     # Set this as preferences config
     pf.prefcfg = pf.cfg
     pf.debug("=" * 60, pf.DEBUG.CONFIG)
-    pf.debug("Config: %s" % pf.prefcfg, pf.DEBUG.CONFIG)
+    pf.debug(f"Config: {pf.prefcfg}", pf.DEBUG.CONFIG)
     pf.cfg = Config(default=pf.prefcfg)
 
     # Fix incompatible changes in configuration
@@ -285,7 +285,7 @@ def run(args=[]):  # noqa: C901
         else:
             if "'" in search:
                 search.replace("'", "\'")
-            print("SEARCH = [%s]" % search, file=sys.stderr)
+            print(f"SEARCH = [{search}]", file=sys.stderr)
             cmd = 'grep %s "%s" %s' % (
                 ' '.join(opts), search, ''.join([" '%s'" % f for f in files])
             )
@@ -360,7 +360,7 @@ def run(args=[]):  # noqa: C901
         pf.debug("GUI version", pf.DEBUG.INFO)
         res = guimain.startGUI(args)
         if res != 0:
-            print("Could not start the pyFormex GUI: %s" % res)
+            print(f"Could not start the pyFormex GUI: {res}")
             return res  # EXIT
 
     # Display the startup warnings and messages
@@ -388,7 +388,7 @@ def run(args=[]):  # noqa: C901
 
     # Startup done
     pf.started = True
-    print("pyFormex started from %s" % pf.executable)
+    print(f"pyFormex started from {pf.executable}")
 
     # Prepend the inline script
     if pf.options.script:
@@ -402,7 +402,7 @@ def run(args=[]):  # noqa: C901
     # remaining args are interpreted as scripts/apps and their parameters
     res = 0
     if args:
-        pf.debug("Remaining args: %s" % args, pf.DEBUG.INFO)
+        pf.debug(f"Remaining args: {args}", pf.DEBUG.INFO)
         from pyformex.script import processArgs
         res = processArgs(args)
 
@@ -413,7 +413,7 @@ def run(args=[]):  # noqa: C901
                 return res  # EXIT
 
     else:
-        pf.debug("stdin is a tty: %s" % sys.stdin.isatty(), pf.DEBUG.INFO)
+        pf.debug(f"stdin is a tty: {sys.stdin.isatty()}", pf.DEBUG.INFO)
         # Play script from stdin
         # Can we check for interactive session: stdin connected to terminal?
         # from script import playScript
@@ -436,7 +436,7 @@ def run(args=[]):  # noqa: C901
         shell.interact()
 
     # Exit
-    pf.logger.info("%s exit with status %s" % (pf.fullVersion(), res))
+    pf.logger.info(f"{pf.fullVersion()} exit with status {res}")
 
     return res
 

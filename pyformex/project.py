@@ -197,35 +197,32 @@ class Project(TrackedDict):
     - `data`: a dict-like object to initialize the Project contents. These data
       may override values read from the file.
 
-    Example:
-
-      >>> d = dict(a=1,b=2,c=3,d=[1,2,3],e={'f':4,'g':5})
-      >>> P = Project()
-      >>> P.update(d)
-      >>> print(P)
-      Project name: None
-        access: wr    mode: b     gzip: 5
-        signature: pyFormex ...
-        contents: ['a', 'b', 'c', 'd', 'e']
-      <BLANKLINE>
-      >>> print(utils.dictStr(P))
-      {'a': 1, 'b': 2, 'c': 3, 'd': [1, 2, 3], 'e': ...}
-      >>> with utils.TempFile() as tmp:
-      ...     P.save(filename=tmp.path, quiet=True)
-      ...     P.clear()
-      ...     print(utils.dictStr(P))
-      ...     P.load(quiet=True)
-      {}
-      >>> print(utils.dictStr(P))
-      {'a': 1, 'b': 2, 'c': 3, 'd': [1, 2, 3], 'e': ...}
-
+    Examples
+    --------
+    >>> d = dict(a=1,b=2,c=3,d=[1,2,3],e={'f':4,'g':5})
+    >>> P = Project()
+    >>> P.update(d)
+    >>> print(P)
+    Project name: None
+      access: wr    mode: b     gzip: 5
+      signature: pyFormex ...
+      contents: ['a', 'b', 'c', 'd', 'e']
+    >>> print(repr(P))
+    {'a': 1, 'b': 2, 'c': 3, 'd': [1, 2, 3], 'e': ...}
+    >>> with utils.TempFile() as tmp:
+    ...     P.save(filename=tmp.path, quiet=True)
+    ...     P.clear()
+    ...     print(repr(P))
+    ...     P.load(quiet=True)
+    {}
+    >>> print(repr(P))
+    {'a': 1, 'b': 2, 'c': 3, 'd': [1, 2, 3], 'e': ...}
     """
 
     # Historically there have been a few different formats of the
     # written Project files (.pyf). This variable holds the latest
     # version.
     latest_format = 3
-
 
     def __init__(self, filename=None, access='wr', convert=True,
                  signature=_signature_, compression=5, binary=True,

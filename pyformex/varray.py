@@ -762,12 +762,12 @@ class Varray(object):
 
     def __repr__(self):
         """String representation of the Varray"""
-        return "%s(%s)" % (self.__class__.__name__, self.toList())
+        return f"{self.__class__.__name__}({self.toList()})"
 
 
     def __str__(self):
         """Nicely print the Varray"""
-        s = "%s (%s,%s)\n" % (self.__class__.__name__, self.nrows, self.width)
+        s = f"{self.__class__.__name__} ({self.nrows},{self.width})\n"
         for row in self:
             s += '  ' + row.__str__() + '\n'
         return s
