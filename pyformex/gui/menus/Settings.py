@@ -184,7 +184,7 @@ def settings():
         _I('_info_01_', 'The settings on this page will only become active after restarting pyFormex', itemtype='info'),
         _I('gui/bindings', bindings_current, choices=bindings_choices, tooltip="The Python bindings for the Qt libraries"),
         #_I('gui/interpreter',interpreter_current,choices=interpreter_choices,tooltip="The Python interpreter to use for the message board"),
-        _I('gui/splash', text='Splash image', itemtype='filename', filter='img', exist=True, preview=splashviewer),
+        _I('gui/splash', text='Splash image', itemtype='filename', filter='img', mode='exist', preview=splashviewer),
         splashviewer,
     ]
     ##### GUI settings #####
@@ -269,7 +269,7 @@ def settings():
     guiscripts.append('custom')
     webgl_settings = [
         _I('webgl/script', pf.cfg['webgl/script'], text='WebGL base script', choices=scripts),
-        _I('_webgl_script', '', text='URL for local WebGL base script', itemtype='filename', filter='js', exist=True),
+        _I('_webgl_script', '', text='URL for local WebGL base script', itemtype='filename', filter='js', mode='exist'),
         _I('webgl/guiscript', pf.cfg['webgl/guiscript'], text='GUI base script', choices=guiscripts),
         _I('_webgl_guiscript', '', text='URL for local GUI base script'),
         _I('webgl/autogui', pf.cfg['webgl/autogui'], text='Always add a standard GUI'),
@@ -533,6 +533,7 @@ def addAppdir(path, name=None, dircfg='appdirs'):
     appMenu.reloadMenu(mode=dircfg[:-4])
 
 
+# TODO: this should be moved to gui.dialogs
 def createDirsDialog(dircfg):
     """Create a Dialog to set a list of paths.
 
@@ -548,7 +549,7 @@ def createDirsDialog(dircfg):
         title='Script paths'
 
     def insertRow():
-        fn = draw.askDirname(pf.cfg['workdir'], '*', exist=True, change=False)
+        fn = draw.askDirname(pf.cfg['workdir'], '*', change=False)
         if fn:
             _table.model().insertRows()
             _table.model()._data[-1] = [fn.name.capitalize(), fn]

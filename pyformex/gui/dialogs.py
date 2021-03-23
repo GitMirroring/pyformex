@@ -139,6 +139,7 @@ class FileDialog(Dialog):
             self.chdir = InputBool(
                 '_chdir', chdir, text='Change workdir')
             layout.addWidget(self.chdir,3,2)
+            self.mode = mode
 
 
     def selectFile(self,fn):
@@ -149,10 +150,15 @@ class FileDialog(Dialog):
     def close(self):
         """Perform additional actions on close"""
         if self.results:
-            if self.sidebar.value():
+            if hasattr(self,'sidebar') and self.sidebar.value():
                 addToSidebar(self.results['filename'])
-            if self.chdir.value():
-                chdir(self.results['filename'])
+            if hasattr(self,'chdir') and self.chdir.value():
+                dirname = self.results['filename']
+                if self.mode == 'multi':
+                    dirname = dirname[0]
+                elif self.mode != 'dir':
+                    dirname = dirname.parent
+                chdir(dirname)
         return super().close()
 
 
@@ -161,7 +167,7 @@ class GeometryFileDialog(FileDialog):
 
     """
     def __init__(self, path=None, filter='pgf', *,
-                 mode='binary', compression=4,
+                 fmode='binary', compression=4,
                  access=None, convert=True,
                  **kargs):
         """Create the dialog."""
@@ -175,9 +181,9 @@ class GeometryFileDialog(FileDialog):
                tooltip="wr=read if exist; rw=must exist; w=overwrite; r=readonly"
             ),
         ]
-        if not exist:
+        if mode=='file':
             extra.extend([
-                _I('mode', mode, itemtype='radio', text="Mode",
+                _I('mode', fmode, itemtype='radio', text="Mode",
                    choices=['binary', 'ascii', 'short lines ascii'],
                    tooltip="'binary' produces smaller files, "
                    "'short lines ascii' is easier to edit, "

@@ -28,7 +28,6 @@ This example illustrates the creation of NurbsCurves interpolating or
 approximating a given point set.
 """
 
-
 _status = 'checked'
 _level = 'advanced'
 _topics = ['geometry', 'curve']
@@ -38,7 +37,6 @@ from pyformex.gui.draw import *
 from pyformex import simple
 from pyformex.plugins.curve import *
 from pyformex.plugins.nurbs import *
-
 
 
 point_sets = {
@@ -147,6 +145,7 @@ def showAll():
 
 
 def timeOut():
+    print(f"TIMEOUT CALLED")
     try:
         showAll()
         wait()

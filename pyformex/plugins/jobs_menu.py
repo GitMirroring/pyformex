@@ -261,7 +261,7 @@ def runLocalProcessor(filename='', processor='abaqus'):
     if filename:
         filename = Path(filename)
     else:
-        filename = askFilename(pf.cfg['workdir'], filter="Abaqus input files (*.inp)", exist=True)
+        filename = askFilename(pf.cfg['workdir'], filter="Abaqus input files (*.inp)", mode='exist')
     cpus = '6'
     if filename:
         jobname = filename.stem
@@ -286,7 +286,7 @@ def submitToCluster(filename=None):
     if filename:
         filename = Path(filename)
     else:
-        filename = askFilename(pf.cfg['workdir'], filter="Abaqus input files (*.inp)", exist=True)
+        filename = askFilename(pf.cfg['workdir'], filter="Abaqus input files (*.inp)", mode='exist')
     if filename:
         jobname = filename.stem
         dirname = filename.parent

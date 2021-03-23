@@ -287,9 +287,9 @@ ci_test: /usr/local/bin/pyformex
 	pyformex --version; \
 	pyformex --whereami; \
 	pyformex --detect; \
-	pyformex --doctest;
-
-# Note that this does not work on installed pyformex: pyformex --pytest
+	pyformex --doctest; \
+	pyformex --runall 2 --noredirect
+# Note that 'pyformex --pytest' does not work on installed pyformex
 # because the test directory is not distributed
 
 # Atoms

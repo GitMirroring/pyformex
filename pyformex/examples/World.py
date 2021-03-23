@@ -53,7 +53,7 @@ def run():
     fn = getcfg('datadir') / 'world.jpg'
 
     res = askItems([
-        _I('fn', fn, itemtype='file', filter='img', exist=True, text=''),
+        _I('fn', fn, itemtype='file', filter='img', mode='exist', text=''),
         _I('part', itemtype='radio', choices=["Plane", "Half Sphere", "Full Sphere"], text='Show image on'),
         ])
     if not res:

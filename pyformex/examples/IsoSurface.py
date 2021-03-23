@@ -67,7 +67,7 @@ def run():
         return
 
     elif ans in [1, 2]:
-        fn = askFilename(multi=True)
+        fn = askFilename(mode='multi')
         if not fn:
             return
 

@@ -398,12 +398,8 @@ def openScript(fn=None, exist=True, create=False):
     if fn is not None:
         fn = Path(fn)
     else:
-        cur = pf.cfg['curfile']
-        if cur is None:
-            cur = pf.cfg['workdir']
-        if cur is None:
-            cur  = '.'
-        fn = draw.askFilename(cur, 'pyformex', exist=exist)
+        mode='exist' if exist else 'file'
+        fn = draw.askFilename(pf.cfg['curfile'], 'pyformex', mode=mode)
     if fn:
         if create:
             if not exist and fn.exists() and not draw.ack("The file %s already exists.\n Are you sure you want to overwrite it?" % fn):

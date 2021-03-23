@@ -456,12 +456,14 @@ def askFilename(*args, **kargs):
         through the :func:`utils.fileDescription` function to create the
         actual filter set. If multiple filters are included, the user can
         switch between them in the dialog.
-    exist: bool
-        If True, the filename must exist. The default (False) will
-        allow a new file to be created or an existing to be used.
-    multi: bool
-        If True, allows the user to pick multiple file names
-        in a single operation.
+    mode: str
+        Determines what can be selected. One of:
+
+        - 'file': select a file (existing or not). This is the default.
+        - 'exist': select an existing file
+        - 'dir': select an existing directory (widget allows to create a new)
+        - 'any': select a file (existing or not) or a directory
+        - 'multi': select multiple existing paths from the same directory
     compr: bool
         If True, the specified filter pattern will be extended with
         the corresponding compressed file types. For example, a filter
@@ -488,6 +490,12 @@ def askFilename(*args, **kargs):
         The selected file Path(s) if the user accepted the dialog, or None
         if the user canceled the dialog.
     """
+    for key in ['exist', 'multi']:
+        if key in kargs:
+            utils.warn('deprecated_filemode')
+            if kargs[key]:
+                kargs['mode'] = key
+            del kargs[key]
     res = askFile(*args, **kargs)
     if res:
         return res['filename']
@@ -502,7 +510,7 @@ def askNewFilename(cur=None, filter="All files (*.*)", compr=False,
     This is a convenience function for calling askFilename with the
     argument exist=False.
     """
-    return askFilename(cur=cur, filter=filter, exist=False, multi=False,
+    return askFilename(cur=cur, filter=filter, mode='file',
                        compr=compr, timeout=timeout, caption=caption,
                        sidebar=sidebar, **kargs)
 
@@ -542,7 +550,7 @@ def askDirname(path=None, change=True, byfile=False, **kargs):
 def askImageFile(fn=None, compr=False):
     if not fn:
         fn = pf.cfg['pyformexdir']
-    return askFilename(fn, filter=['img', 'all'], multi=False, exist=True)
+    return askFilename(fn, filter=['img', 'all'], mode='exist')
 
 
 def checkWorkdir():

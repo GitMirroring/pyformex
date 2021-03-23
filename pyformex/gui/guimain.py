@@ -1655,7 +1655,9 @@ pyFormex comes with ABSOLUTELY NO WARRANTY. This is free software, and you are w
        from pyformex.appsdir.RunAll import runAll
        runAll(count=pf.options.runall, shuffle=True)
        # TODO: should we continue or exit here?
+       pf.GUI.close()
        pf.app.quit()
+       sys.exit()
 
     # load last project
     #
