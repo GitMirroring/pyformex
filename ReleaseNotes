@@ -32,9 +32,9 @@
 
 pyFormex 2.5 Releasenotes
 =========================
-- improved Dialogs with persistent placement
-- new FileDialog class and subclasses
+- improved Dialogs
 - smart Dialog placement
+- new customizable FileDialog class and subclasses
 - draw supports colors with 4 componenents (RGBA)
 - add interactive nongui console
 - Varray.__init__ avoids numpy deprecation

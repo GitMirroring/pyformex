@@ -68,7 +68,6 @@ def run():
         return
 
     nx, ny = im.width(), im.height()
-    #nx,ny = 200,200
 
     # Create the colors
     color, colormap = qimage2glcolor(im.scaled(nx, ny))
