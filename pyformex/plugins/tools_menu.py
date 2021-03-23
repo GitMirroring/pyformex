@@ -76,7 +76,7 @@ def command():
 
 
 def dos2unix():
-    fn = askFilename(multi=True)
+    fn = askFilename(mode='multi')
     if fn:
         for f in fn:
             print("Converting file to UNIX: %s" % f)
@@ -84,7 +84,7 @@ def dos2unix():
 
 
 def unix2dos():
-    fn = askFilename(multi=True)
+    fn = askFilename(mode='multi')
     if fn:
         for f in fn:
             print("Converting file to DOS: %s" % f)

@@ -119,7 +119,7 @@ def setBgColor():
             _I('color3', color[2], itemtype='color', func=changeColor, text='Background color 3 (Top Right)'),
             _I('color4', color[3], itemtype='color', func=changeColor, text='Background color 4 (Top Left'),
             _I('showimage', showimage, text='Show background image'),
-            _I('image', cur, text='Background image', itemtype='filename', filter='img', exist=True, preview=viewer),
+            _I('image', cur, text='Background image', itemtype='filename', filter='img', mode='exist', preview=viewer),
             viewer,
             _I('_save_', False, text='Save as default'),
             ],

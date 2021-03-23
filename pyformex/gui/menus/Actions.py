@@ -59,24 +59,20 @@ def saveGeometry():
 def restoreGeometry():
     pf.GUI.restoreGeometry(_geometry)
 
-# This is unneeded as the Qt bug has been resolve
-# def moveCorrect():
-#     pf.GUI.move(*pf.GUI.XPos())
-
 def closeLogFile():
     if draw.logfile:
         draw.logfile.close()
         draw.logfile = None
 
 def openLogFile():
-    fn = draw.askFilename(filter=['*.log', '*'], multi=False)
+    fn = draw.askFilename(filter=['*.log', '*'])
     if fn:
         closeLogFile()
         draw.logfile = open(fn, 'w')
 
 
 def saveBoard():
-    fn = draw.askFilename(filter=['*.txt', '*'], multi=False, exist=False)
+    fn = draw.askFilename(filter=['*.txt', '*'])
     if fn:
         pf.GUI.board.save(fn)
 
@@ -130,7 +126,6 @@ MenuData = (_('&Actions'), [
     (_('&Print Bbox'), draw.printbbox),
     (_('&Print Viewport Settings'), draw.printviewportsettings),
     (_('&Print Window Geometry'), printwindow),
-    # (_('&Correct the Qt Geometry'), moveCorrect),
     (_('&Save Geometry'), saveGeometry),
     (_('&Restore Geometry'), restoreGeometry),
     (_('&Toggle Input Timeout'), toolbar.timeout),

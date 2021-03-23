@@ -52,7 +52,7 @@ def getData():
     res = askItems(caption="Voxelize example", store=store, items=[
         _G('Model', [
             _I('surface', choices=['file', 'sphere']),
-            _I('filename', text='Image file', itemtype='filename', filter='surface', exist=True),
+            _I('filename', text='Image file', itemtype='filename', filter='surface', mode='exist'),
             _I('grade', 8),
             ]),
         _G('Scan', [
@@ -149,12 +149,14 @@ def run():
     lights(True)
 
     res = getData()
-    if res:
-        S = createSurface(**res)
+    if not res:
+        return
 
+    S = createSurface(**res)
     if S:
         nmax = res['resolution']
-        vox, P = S.voxelize(nmax, return_formex=True)
+        with busyCursor():
+            vox, P = S.voxelize(nmax, return_formex=True)
         scale = P.sizes() / array(vox.shape)
         origin = P.bbox()[0]
         print("Box size: %s" % P.sizes())

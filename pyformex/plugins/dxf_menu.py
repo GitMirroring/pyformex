@@ -189,7 +189,7 @@ def exportDxfText():
     parts = named('_dxf_sel_')
     if parts:
         cur = pf.cfg['workdir']
-        fn = askFilename(cur=cur, filter='dxftext', exist=False)
+        fn = askFilename(cur=cur, filter='dxftext')
         if fn:
             dxf.exportDxfText(fn, parts)
             print("Wrote .dxftext file %s" % fn)
@@ -204,7 +204,7 @@ def exportDxf():
     parts = named('_dxf_sel_')
     if parts:
         cur = pf.cfg['workdir']
-        fn = askFilename(cur=cur, filter='dxf', exist=False)
+        fn = askFilename(cur=cur, filter='dxf')
         if fn:
             dxf.exportDxf(fn, parts)
 
@@ -214,7 +214,7 @@ def exportDxf():
 ##     F = named("_lines_")
 ##     if F:
 ##         cur = pf.cfg['workdir']
-##         fn = askFilename(cur=cur,filter='dxf',exist=False)
+##         fn = askFilename(cur=cur,filter='dxf')
 ##         if fn:
 ##             dxf.exportDXF(fn,F)
 ##             print("Wrote .dxf file %s" % fn)

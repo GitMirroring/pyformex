@@ -1038,9 +1038,9 @@ class Path(str):
         [Path('pyformex/process.py'), Path('pyformex/project.py')]
         >>> Path('**/pa*.py').glob()
         [Path('pyformex/path.py')]
-        >>> Path('pyformex/**/pa*.py').glob()
+        >>> Path('pyformex/**/pa*t*.py').glob()
         [Path('pyformex/plugins/partition.py')]
-        >>> Path('pyformex/**/pa*.py').glob(recursive=True)
+        >>> Path('pyformex/**/pa*t*.py').glob(recursive=True)
         [Path('pyformex/path.py'), Path('pyformex/plugins/partition.py')]
         """
         import glob

@@ -212,7 +212,7 @@ def resetWarningFilters():
     #    warnings.filters = _saved_warnings
 
     pf.debug(
-        "Current warning filters: %s" % pf.cfg['warnings/filters'],
+        f"Current warning filters: {pf.cfg['warnings/filters']}",
         pf.DEBUG.WARNING
     )
     # We always add the refcfg filters, to avoid having to store them
@@ -223,7 +223,7 @@ def resetWarningFilters():
             filterWarning(*w)
         except Exception:
             pf.debug(
-                "Error while processing warning filter: %s" % w,
+                f"Error while processing warning filter: {w}",
                 pf.DEBUG.WARNING
             )
 
@@ -1354,8 +1354,11 @@ def slugify(text, delim='-'):
 
 if Module.has('docutils', quiet=True):
     def rst2html(text, writer='html'):
+        import warnings
         from docutils.core import publish_string
+        warnings.filterwarnings("ignore", category=DeprecationWarning)
         return publish_string(text, writer_name=writer)
+        warnings.filterwarnings("default", category=DeprecationWarning)
 else:
     def rst2html(text, writer='html'):
         return """.. note:
@@ -2084,7 +2087,7 @@ class NameSequence(object):
         prefix, number, suffix = splitDigits(name)
         if len(number) > 0:
             self.nr = int(number)
-            format = "%%0%dd" % len(number)
+            format = f"%0{len(number)}d"
         else:
             self.nr = 0
             if name:
@@ -2394,27 +2397,6 @@ def selectDictValues(d, values):
     return [k for k in d if d[k] in values]
 
 
-def dictStr(d, skipkeys=[]):
-    """Convert a dict to a string.
-
-    This is much like dict.__str__, but formats all keys as
-    strings and prints the items with the keys sorted.
-
-    This function is can be used as replacement for the __str__
-    method od dict-like classes.
-
-    A list of strings skipkeys kan be specified, to suppress the
-    printing of some special key values.
-
-    Example:
-
-    >>> dictStr({'a':0, 'b':1, 'c':2}, ['b'])
-    "{'a': 0, 'c': 2}"
-    """
-    s = ["'%s': %r" % (k, d[k]) for k in d if k not in skipkeys]
-    return '{' + ', '.join(sorted(s)) + '}'
-
-
 class DictDiff():
     """A class to compute the difference between two dictionaries
 
@@ -2558,12 +2540,6 @@ def execFile(f, *args, **kargs):
         return exec(compile(fil.read(), f, 'exec'), *args, **kargs)
 
 
-def procInfo():
-    print('module name: %s' % __name__)
-    print('parent process: %s' % os.getppid())
-    print('process id: %s' % os.getpid())
-
-
 def interrogate(item):
     """Print useful information about item."""
     info = OrderedDict()
@@ -2684,22 +2660,8 @@ def totalMemSize(o, handlers={}, verbose=False):
     return sizeof(o)
 
 
-# TODO: this is not a good way of computing memory usage
-def vmSize():
-    return 0
-    # raise RuntimeError("From utils.vmSize")
-    # return int(os.popen('ps h o vsize %s' % os.getpid()).read().strip())
-
-
 def memUsed():
     return memory_report()['MemUsed']
-
-
-def memory_used():
-    rsskb = int(re.search(r'^VmRSS:\s+(\d+) kb$',
-                          open('/proc/self/status', 'r').read(),
-                          flags=re.IGNORECASE | re.MULTILINE).group(1))
-    return rsskb
 
 
 ###########################################################################
@@ -2782,5 +2744,7 @@ def fileSize(fn):
 # fileName: use: dir / (name+ext)
 # fileSuffix: use Path.filetype
 # currentScript
+# dictStr: use repr(dict)
+# procInfo, vmSize, memory_used: not useful
 
 ### End
