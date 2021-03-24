@@ -1903,8 +1903,20 @@ def isFile(o):
 
 
 def is_script(appname):
-    """Checks whether an application name is rather a script name"""
-    return str(appname).endswith('.py') or str(appname).endswith('.pye')
+    """Checks whether an application name is rather a script name
+
+    Parameters
+    ----------
+    appname: str
+        The name of a script file or an app.
+
+    Returns
+    -------
+    bool:
+        True if appname ends with '.py' or '.pye', or contains a '/'.
+    """
+    appname = str(appname)
+    return appname.endswith('.py') or appname.endswith('.pye') or '/' in appname
 
 
 def is_app(appname):
