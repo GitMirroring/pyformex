@@ -146,6 +146,7 @@ class Project(TrackedDict):
        this uses a stable ascii based format. It can however (currently) only
        store obects of class Geometry or one of its subclasses.
 
+<<<<<<< HEAD
     Parameters
     ----------
     filename: :term:`path_like`
@@ -206,6 +207,58 @@ class Project(TrackedDict):
     protocol: int,optional
         The protocol to be used in pickling the data to file. If not specified,
         the highest protocol supported by the pickle module is used.
+=======
+    Parameters:
+
+    - `filename`: the name of the file where the Project data will be saved.
+      If the file exists (and `access` is not `w`), it should be a previously
+      saved Project and an attempt will be made to load the data from this
+      file into the Project.
+      If this fails, an error is raised.
+
+      If the file exists and `access` is `w`, it will be overwritten,
+      destroying any previous contents.
+
+      If no filename is specified, a temporary file will be created when
+      the Project is saved for the first time. The file with not be
+      automatically deleted. The generated name can be retrieved from the
+      filename attribute.
+
+    - `access`: One of 'wr' (default), 'rw', 'w' or 'r'.
+      If the string contains an 'r' the data from an existing file will be
+      read into the dict. If the string starts with an 'r', the file should
+      exist. If the string contains a 'w', the data can be written back to
+      the file. The 'r' access mode is thus a read-only mode.
+
+      ======  ===============  ============  ===================
+      access  File must exist  File is read  File can be written
+      ======  ===============  ============  ===================
+        r           yes             yes             no
+        rw          yes             yes             yes
+        wr          no         if it exists         yes
+        w           no              no              yes
+      ======  ===============  ============  ===================
+
+    - `convert`: if True (default), and the file is opened for reading, an
+      attempt is made to open old projects in a compatibility mode, doing the
+      necessary conversions to new data formats. If convert is set False,
+      only the latest format can be read and older formats will generate
+      an error.
+
+    - `signature`: A text that will be written in the header record of the
+      file. This can e.g. be used to record format version info.
+
+    - `compression`: An integer from 0 to 9: compression level. For large
+      data sets, compression leads to much smaller files. 0 is no compression,
+      9 is maximal compression. The default is 4.
+
+    - `binary`: if False and no compression is used, storage is done
+      in an ASCII format, allowing to edit the file. Otherwise, storage
+      uses a binary format. Using binary=False is deprecated.
+
+    - `data`: a dict-like object to initialize the Project contents. These data
+      may override values read from the file.
+>>>>>>> master
 
     Examples
     --------
