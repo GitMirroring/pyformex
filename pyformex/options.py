@@ -428,11 +428,18 @@ def createParser():
         "args",
         action="store",
         nargs='*',
-        metavar='FILE',
-        help="pyFormex script files to be executed on startup. The files "
-        "should have a .py extension. Their contents will be executed as "
-        "a pyFormex script. While mostly used with the --nogui option, "
-        "this will also work in GUI mode.",
+        metavar='FILE/APP [ARGS ... [++]]',
+        help="pyFormex script file or app to be executed on startup. "
+        "If it is a filename, it should have a .py suffix and the contents "
+        "will be executed in script mode. Else, it is an app in Python "
+        "pkg.module notation, and it should be located under one of the "
+        "application paths specified in the 'appsdirs' configuration "
+        "variable. In both cases the arguments following FILE/APP will be "
+        "available to the script/app in a global variable ``_argv_``. "
+        "A '++' in the ARGS list ends the argument list for the script/app, "
+        "and the next argument will again be interpreted as a FILE/APP. "
+        "FILE/APP arguments are mostly used in --nogui mode but also work "
+        "in GUI mode.",
     )
 
     return parser
