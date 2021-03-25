@@ -1,11 +1,11 @@
 #
 ##
-##  This file is part of pyFormex 2.4  (Thu Feb 25 13:39:20 CET 2021)
+##  This file is part of pyFormex 2.5  (Wed Mar 24 20:37:37 CET 2021)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: http://pyformex.org
 ##  Project page:  http://savannah.nongnu.org/projects/pyformex/
-##  Copyright 2004-2020 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)
+##  Copyright 2004-2021 (C) Benedict Verhegghe (bverheg@gmail.com)
 ##  Distributed under the GNU General Public License version 3 or later.
 ##
 ##  This program is free software: you can redistribute it and/or modify
@@ -1631,12 +1631,12 @@ class InputFilename(InputButton):
         The initial file name.
     filter: str
         The filter for the accepted filenames. See also :class:`InputFile`.
-        Default is '*'.
+        Default is '\*'.
     mode: str
         If True, the file selection mode. One of 'file', 'exist', 'dir',
-        'any' or 'multi'. Default is False. See :class:`InputFile for details.
+        'any' or 'multi'. Default is False. See :class:`InputFile` for details.
     preview: ImageView, optional
-        A widget having a `showImage` method. This can be used with image
+        A widget having a ``showImage`` method. This can be used with image
         files to show a preview of the selected file. In most cases the
         preview widget is inserted in a dialog directly below the
         InputFilename field.
@@ -1679,7 +1679,7 @@ class InputFile(InputItem):
     that allows to interactively select one (or more) file(s) or a
     directory from the file system, even create new directories.
 
-    The returned value is a single :term:`Path` except for the 'multi'
+    The returned value is a single :class:`Path` except for the 'multi'
     mode, which returns a (possibly empty) list of Paths.
 
     Parameters
@@ -1698,7 +1698,7 @@ class InputFile(InputItem):
         - a string in the format 'DESCRIPTION (PATTERNS)'
           where DESCRIPTION is a text describing the file type
           and PATTERNS is one or more filename matching patterns,
-          separated by blanks. Example: 'Image files (*.png *.jpg)'
+          separated by blanks. Example: 'Image files (\*.png \*.jpg)'
         - a key that can be passed to :func:`utils.fileDescriptions`
           to generate such a string. The function contains ready
           made filters for most common file types used in pyFormex.
@@ -1713,8 +1713,8 @@ class InputFile(InputItem):
     compr: bool
         If True, the specified filters will be expanded to also include
         compressed files of the specified patterns. Compression algorithms
-        include 'gz' and 'bz2'. For example, a filter 'Python files (*.py)'
-        would be changed to 'Python files (*.py *.py.gz *.py.bz2)'.
+        include 'gz' and 'bz2'. For example, a filter 'Python files (\*.py)'
+        would be changed to 'Python files (\*.py \*.py.gz \*.py.bz2)'.
     auto_suffix: bool
         If True (default), new file names will automatically be changed
         to have an extension matching the current filter.

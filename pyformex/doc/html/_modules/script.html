@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>script &#8212; pyFormex 2.4 documentation</title>
+    <title>script &#8212; pyFormex 2.5 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,12 +97,12 @@
   <h1>Source code for script</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 2.4  (Thu Feb 25 10:34:28 CET 2021)</span>
+<span class="c1">##  This file is part of pyFormex 2.5  (Wed Mar 24 20:37:37 CET 2021)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
 <span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
-<span class="c1">##  Copyright 2004-2020 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Copyright 2004-2021 (C) Benedict Verhegghe (bverheg@gmail.com)</span>
 <span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
 <span class="c1">##</span>
 <span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
@@ -323,27 +323,370 @@
 <span class="n">scriptInit</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># can be set to execute something before each script</span>
 
 
+<div class="viewcode-block" id="playScript"><a class="viewcode-back" href="../ref/script.html#script.playScript">[docs]</a><span class="k">def</span> <span class="nf">playScript</span><span class="p">(</span><span class="n">scr</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">filename</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">argv</span><span class="o">=</span><span class="p">[],</span> <span class="n">encoding</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Run a pyFormex script specified as text.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    scr: str</span>
+<span class="sd">        A multiline string holding a valid Python program, ususally a</span>
+<span class="sd">        pyFormex script. The program will be executed in an internal</span>
+<span class="sd">        interpreter, with the :func:`Globals` as local definitions.</span>
+<span class="sd">        There is a lock to prevent multiple scripts from being executed</span>
+<span class="sd">        at the same time. This implies that pyFormex scripts can not</span>
+<span class="sd">        start another script.</span>
+<span class="sd">    name: str, optional</span>
+<span class="sd">        If specified, this name is set in the global variable pf.scriptName</span>
+<span class="sd">        to identify the currently running script.</span>
+<span class="sd">    filename: :term:`path_like`, optional</span>
+<span class="sd">        If specified, this filename is set into the global variable __file__</span>
+<span class="sd">        in the script executing environment.</span>
+<span class="sd">    argv: list, optional</span>
+<span class="sd">        This value is set in the global variable _argv_.</span>
+<span class="sd">        It is mostly used to pass an argument list to the script in --nogui</span>
+<span class="sd">        mode.</span>
+<span class="sd">    encoding: str, optional</span>
+<span class="sd">        If specified, this is an encoding scheme for the script text provided</span>
+<span class="sd">        in ``scr``. The text will be decoded by the specified scheme prior to</span>
+<span class="sd">        execution. This is mostly intended to obfuscate the code for</span>
+<span class="sd">        occasional viewer.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">global</span> <span class="n">starttime</span>
+    <span class="k">global</span> <span class="n">exitrequested</span>
+
+    <span class="c1"># (We only allow one script executing at a time!)</span>
+    <span class="c1"># and scripts are non-reentrant</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">scriptlock</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;!!Not executing because a script lock has been set: &quot;</span>
+              <span class="n">f</span><span class="s2">&quot;</span><span class="si">{pf.scriptlock}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="mi">1</span>
+
+    <span class="n">scriptLock</span><span class="p">(</span><span class="s1">&#39;__auto/script__&#39;</span><span class="p">)</span>
+    <span class="n">exitrequested</span> <span class="o">=</span> <span class="kc">False</span>
+
+    <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="p">:</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">startRun</span><span class="p">()</span>
+
+    <span class="c1"># # Read the script, if a file was specified</span>
+    <span class="c1"># if not isinstance(scr, str):</span>
+    <span class="c1">#     # scr should be an open file/stream</span>
+    <span class="c1">#     if filename is None:</span>
+    <span class="c1">#         filename = scr.name</span>
+    <span class="c1">#     scr = scr.read() + &#39;\n&#39;</span>
+
+    <span class="c1"># Get the globals</span>
+    <span class="n">g</span> <span class="o">=</span> <span class="n">Globals</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">filename</span><span class="p">:</span>
+        <span class="n">g</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s1">&#39;__file__&#39;</span><span class="p">:</span> <span class="n">filename</span><span class="p">})</span>
+    <span class="n">g</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s1">&#39;_argv_&#39;</span><span class="p">:</span> <span class="n">argv</span><span class="p">})</span>
+
+    <span class="c1"># TODO: Should we continue support for this?</span>
+    <span class="k">if</span> <span class="n">encoding</span><span class="o">==</span><span class="s1">&#39;pye&#39;</span><span class="p">:</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">scr</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
+        <span class="n">scr</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">mergeme</span><span class="p">(</span><span class="n">scr</span><span class="p">[:</span><span class="n">n</span><span class="p">],</span> <span class="n">scr</span><span class="p">[</span><span class="n">n</span><span class="p">:])</span>
+    <span class="k">elif</span> <span class="n">encoding</span><span class="o">==</span><span class="s1">&#39;egg&#39;</span><span class="p">:</span>
+        <span class="kn">import</span> <span class="nn">base64</span>
+        <span class="n">scr</span> <span class="o">=</span> <span class="n">base64</span><span class="o">.</span><span class="n">b64decode</span><span class="p">(</span><span class="n">scr</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">scr</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">):</span>
+        <span class="n">scr</span> <span class="o">=</span> <span class="n">scr</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s1">&#39;utf-8&#39;</span><span class="p">)</span>
+
+    <span class="c1"># Now we can execute the script using these collected globals</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">scriptName</span> <span class="o">=</span> <span class="n">name</span>
+    <span class="n">exitall</span> <span class="o">=</span> <span class="kc">False</span>
+
+    <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">debugOn</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">MEM</span><span class="p">):</span>  <span class="c1"># use a test to avoid evaluation of memUsed</span>
+        <span class="n">memu</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">memUsed</span><span class="p">()</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;MemUsed = </span><span class="si">{memu}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">MEM</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">filename</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">filename</span> <span class="o">=</span> <span class="s1">&#39;&lt;string&gt;&#39;</span>
+
+    <span class="c1"># Execute the code</span>
+    <span class="c1"># starttime = time.clock()</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">interpreter</span><span class="o">.</span><span class="n">locals</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">interpreter</span><span class="o">.</span><span class="n">runsource</span><span class="p">(</span><span class="n">scr</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">filename</span><span class="p">),</span> <span class="s1">&#39;exec&#39;</span><span class="p">)</span>
+
+    <span class="k">except</span> <span class="ne">SystemExit</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;EXIT FROM SCRIPT&quot;</span><span class="p">)</span>
+
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="c1"># honour the exit function</span>
+        <span class="k">if</span> <span class="s1">&#39;atExit&#39;</span> <span class="ow">in</span> <span class="n">g</span><span class="p">:</span>
+            <span class="n">atExit</span> <span class="o">=</span> <span class="n">g</span><span class="p">[</span><span class="s1">&#39;atExit&#39;</span><span class="p">]</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">atExit</span><span class="p">()</span>
+            <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+                <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">&#39;Error while calling script exit function&#39;</span><span class="p">,</span>
+                         <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">SCRIPT</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;autoglobals&#39;</span><span class="p">]:</span>
+            <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">console</span><span class="p">:</span>
+                <span class="n">g</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">console</span><span class="o">.</span><span class="n">interpreter</span><span class="o">.</span><span class="n">locals</span>
+            <span class="n">autoExport</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+        <span class="n">scriptRelease</span><span class="p">(</span><span class="s1">&#39;__auto/script__&#39;</span><span class="p">)</span>  <span class="c1"># release the lock</span>
+        <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="p">:</span>
+            <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">stopRun</span><span class="p">()</span>
+
+    <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">debugOn</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">MEM</span><span class="p">):</span>  <span class="c1"># use a test to avoid evaluation of memUsed</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;MemUsed = {utils.memUsed()}&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">MEM</span><span class="p">)</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Diff MemUsed = {utils.memUsed()-memu}; &quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">MEM</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">exitall</span><span class="p">:</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Calling quit() from playScript&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">SCRIPT</span><span class="p">)</span>
+        <span class="n">quit</span><span class="p">()</span>
+
+    <span class="k">return</span> <span class="mi">0</span></div>
+
+
+<div class="viewcode-block" id="runScript"><a class="viewcode-back" href="../ref/script.html#script.runScript">[docs]</a><span class="k">def</span> <span class="nf">runScript</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">argv</span><span class="o">=</span><span class="p">[]):</span>
+    <span class="sd">&quot;&quot;&quot;Run a pyFormex script stored on a file.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    fn: :term:`path_like`</span>
+<span class="sd">        The name of a file holding a pyFormex script.</span>
+<span class="sd">    argv: list, optional</span>
+<span class="sd">        A list of arguments to be passed to the script. This argument list</span>
+<span class="sd">        becomes available in the script as the global variable _argv_.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    This calls :func:`playScript` to execute the code read from the script file.</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    runApp: run a pyFormex application</span>
+<span class="sd">    runAny: run a pyFormex script or app</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">fn</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
+    <span class="kn">from</span> <span class="nn">pyformex.timer</span> <span class="k">import</span> <span class="n">Timer</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">Timer</span><span class="p">()</span>
+    <span class="n">msg</span> <span class="o">=</span> <span class="n">f</span><span class="s2">&quot;Running script (</span><span class="si">{fn}</span><span class="s2">)&quot;</span>
+    <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="p">:</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">scripthistory</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">fn</span><span class="p">))</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">board</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">msg</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;red&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;  Executing with arguments: </span><span class="si">{argv}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">SCRIPT</span><span class="p">)</span>
+    <span class="n">encoding</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">fn</span><span class="o">.</span><span class="n">suffix</span> <span class="o">==</span> <span class="s1">&#39;.pye&#39;</span><span class="p">:</span>
+        <span class="n">encoding</span> <span class="o">=</span> <span class="s1">&#39;pye&#39;</span>
+
+    <span class="n">res</span> <span class="o">=</span> <span class="n">playScript</span><span class="p">(</span><span class="n">fn</span><span class="o">.</span><span class="n">read_text</span><span class="p">(),</span> <span class="n">fn</span><span class="p">,</span> <span class="n">fn</span><span class="p">,</span> <span class="n">argv</span><span class="p">,</span> <span class="n">encoding</span><span class="p">)</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;  Arguments left after execution: </span><span class="si">{argv}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">SCRIPT</span><span class="p">)</span>
+    <span class="n">msg</span> <span class="o">=</span> <span class="n">f</span><span class="s2">&quot;Finished script </span><span class="si">{fn}</span><span class="s2"> in {t.seconds()} seconds&quot;</span>
+    <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="p">:</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">board</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">msg</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;red&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">res</span></div>
+
+
+<div class="viewcode-block" id="runApp"><a class="viewcode-back" href="../ref/script.html#script.runApp">[docs]</a><span class="k">def</span> <span class="nf">runApp</span><span class="p">(</span><span class="n">appname</span><span class="p">,</span> <span class="n">argv</span><span class="o">=</span><span class="p">[],</span> <span class="n">refresh</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">lock</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">wait</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Run a pyFormex application.</span>
+
+<span class="sd">    A pyFormex application is a Python module that can be loaded in</span>
+<span class="sd">    pyFormex and at least contains a function &#39;run()&#39;. Running the</span>
+<span class="sd">    application means execute this function.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    appname: str</span>
+<span class="sd">        The name of the module in Python dot notation. The module should</span>
+<span class="sd">        live in a path included in the &#39;appsdirs&#39; configuration variable.</span>
+<span class="sd">    argv: list, optional</span>
+<span class="sd">        A list of arguments to be passed to the app. This argument list</span>
+<span class="sd">        becomes available in the app as the global variable _argv_.</span>
+<span class="sd">    refresh: bool</span>
+<span class="sd">        If True, the app module will be reloaded before running it.</span>
+<span class="sd">    lock: bool</span>
+<span class="sd">        If True (default), the running of the app will be recorded so that</span>
+<span class="sd">        other apps can be locked out while this one has not finished.</span>
+<span class="sd">    check: bool</span>
+<span class="sd">        If True (default), check that no other app is running at this time.</span>
+<span class="sd">        If another app is running, either wait or return without executing.</span>
+<span class="sd">    wait: bool</span>
+<span class="sd">        If True, and check is True and another app is busy, wait until that</span>
+<span class="sd">        one has finished and then start execution.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    int</span>
+<span class="sd">        The return value of the run function. A zero value is supposed</span>
+<span class="sd">        to mean a normal exit.</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    runScript: run a pyFormex script</span>
+<span class="sd">    runAny: run a pyFormex script or app</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;runApp &#39;</span><span class="si">{appname}</span><span class="s2">&#39;&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">APPS</span><span class="p">)</span>
+    <span class="k">global</span> <span class="n">exitrequested</span>
+    <span class="k">if</span> <span class="n">check</span><span class="p">:</span>
+        <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">scriptlock</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">wait</span><span class="p">:</span>
+                 <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;!!Waiting for lock </span><span class="si">{pf.scriptlock}</span><span class="s2"> to be released&quot;</span><span class="p">)</span>
+                 <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;!!Not executing because a script lock has been set: &quot;</span>
+                       <span class="n">f</span><span class="s2">&quot;</span><span class="si">{pf.scriptlock}</span><span class="s2">&quot;</span><span class="p">)</span>
+                 <span class="k">return</span>
+
+    <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">apps</span>
+    <span class="kn">from</span> <span class="nn">pyformex.timer</span> <span class="k">import</span> <span class="n">Timer</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">Timer</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Loading application </span><span class="si">{appname}</span><span class="s2"> with refresh=</span><span class="si">{refresh}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">app</span> <span class="o">=</span> <span class="n">apps</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">appname</span><span class="p">,</span> <span class="n">refresh</span><span class="o">=</span><span class="n">refresh</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">app</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">errmsg</span> <span class="o">=</span> <span class="n">f</span><span class="s2">&quot;An error occurred while loading application </span><span class="si">{appname}</span><span class="s2">&quot;</span>
+        <span class="k">if</span> <span class="n">apps</span><span class="o">.</span><span class="n">_traceback</span> <span class="ow">and</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;showapploaderrors&#39;</span><span class="p">]:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">apps</span><span class="o">.</span><span class="n">_traceback</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="p">:</span>
+            <span class="kn">from</span> <span class="nn">pyformex.gui</span> <span class="k">import</span> <span class="n">draw</span>
+            <span class="n">fn</span> <span class="o">=</span> <span class="n">apps</span><span class="o">.</span><span class="n">findAppSource</span><span class="p">(</span><span class="n">appname</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">fn</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+                <span class="n">errmsg</span> <span class="o">+=</span> <span class="p">(</span><span class="s2">&quot;</span><span class="se">\n\n</span><span class="s2">You may try executing the application &quot;</span>
+                           <span class="s2">&quot;as a script,</span><span class="se">\n</span><span class="s2">  or you can load the source &quot;</span>
+                           <span class="s2">&quot;file in the editor.&quot;</span><span class="p">)</span>
+                <span class="n">res</span> <span class="o">=</span> <span class="n">draw</span><span class="o">.</span><span class="n">ask</span><span class="p">(</span><span class="n">errmsg</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="p">[</span>
+                    <span class="s1">&#39;Run as script&#39;</span><span class="p">,</span> <span class="s1">&#39;Load in editor&#39;</span><span class="p">,</span> <span class="s2">&quot;Don&#39;t bother&quot;</span><span class="p">])</span>
+                <span class="k">if</span> <span class="n">res</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">in</span> <span class="s1">&#39;RL&#39;</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">res</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;L&#39;</span><span class="p">:</span>
+                        <span class="n">draw</span><span class="o">.</span><span class="n">editFile</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
+                    <span class="k">elif</span> <span class="n">res</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;R&#39;</span><span class="p">:</span>
+                        <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">setcurfile</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
+                        <span class="n">runScript</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">errmsg</span> <span class="o">+=</span> <span class="s2">&quot;and I can not find the application source file.&quot;</span>
+                <span class="n">draw</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="n">errmsg</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">error</span><span class="p">(</span><span class="n">errmsg</span><span class="p">)</span>
+
+        <span class="k">return</span>
+
+    <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">app</span><span class="p">,</span> <span class="s1">&#39;_status&#39;</span><span class="p">)</span> <span class="ow">and</span> <span class="n">app</span><span class="o">.</span><span class="n">_status</span> <span class="o">==</span> <span class="s1">&#39;unchecked&#39;</span><span class="p">:</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+            <span class="s2">&quot;This looks like an Example script that has been automatically &quot;</span>
+            <span class="s2">&quot;converted to the pyFormex Application model, but has not been &quot;</span>
+            <span class="s2">&quot;checked yet as to whether it is working correctly in App mode.</span><span class="se">\n</span><span class="s2">&quot;</span>
+            <span class="s2">&quot;You can help here by running and rerunning the example, checking &quot;</span>
+            <span class="s2">&quot;that it works correctly, and where needed fixing it (or reporting &quot;</span>
+            <span class="s2">&quot;the failure to us). If the example runs well, you can change its &quot;</span>
+            <span class="s2">&quot;status to &#39;checked&#39;&quot;</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">lock</span><span class="p">:</span>
+        <span class="n">scriptLock</span><span class="p">(</span><span class="s1">&#39;__auto/app__&#39;</span><span class="p">)</span>
+    <span class="n">msg</span> <span class="o">=</span> <span class="n">f</span><span class="s2">&quot;Running application &#39;</span><span class="si">{appname}</span><span class="s2">&#39; from </span><span class="si">{app.__file__}</span><span class="s2">&quot;</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">scriptName</span> <span class="o">=</span> <span class="n">appname</span>
+    <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="p">:</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">startRun</span><span class="p">()</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">apphistory</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">appname</span><span class="p">)</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">board</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">msg</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;green&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+    <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;  Passing arguments: </span><span class="si">{argv}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">SCRIPT</span><span class="p">)</span>
+    <span class="n">app</span><span class="o">.</span><span class="n">_argv_</span> <span class="o">=</span> <span class="n">argv</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">res</span> <span class="o">=</span> <span class="n">app</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+        <span class="k">except</span> <span class="ne">SystemExit</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;EXIT FROM APP&quot;</span><span class="p">)</span>
+            <span class="k">pass</span>
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+            <span class="k">raise</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">app</span><span class="p">,</span> <span class="s1">&#39;atExit&#39;</span><span class="p">):</span>
+            <span class="n">app</span><span class="o">.</span><span class="n">atExit</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;autoglobals&#39;</span><span class="p">]:</span>
+            <span class="n">g</span> <span class="o">=</span> <span class="n">app</span><span class="o">.</span><span class="vm">__dict__</span>
+            <span class="n">autoExport</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">lock</span><span class="p">:</span>
+            <span class="n">scriptRelease</span><span class="p">(</span><span class="s1">&#39;__auto/app__&#39;</span><span class="p">)</span>  <span class="c1"># release the lock</span>
+        <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="p">:</span>
+            <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">stopRun</span><span class="p">()</span>
+
+    <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;  Arguments left after execution: </span><span class="si">{argv}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">SCRIPT</span><span class="p">)</span>
+    <span class="n">msg</span> <span class="o">=</span> <span class="n">f</span><span class="s2">&quot;Finished </span><span class="si">{appname}</span><span class="s2"> in {t.seconds()} seconds&quot;</span>
+    <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="p">:</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">board</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">msg</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;green&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">res</span></div>
+
+
+<div class="viewcode-block" id="runAny"><a class="viewcode-back" href="../ref/script.html#script.runAny">[docs]</a><span class="k">def</span> <span class="nf">runAny</span><span class="p">(</span><span class="n">appname</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">argv</span><span class="o">=</span><span class="p">[],</span> <span class="n">remember</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">refresh</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">wait</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Run a pyFormex application or script file.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    appname: str</span>
+<span class="sd">        Either the name of a pyFormex application (app) or the name of a file</span>
+<span class="sd">        containing a pyFormex script. An app name is specified in Python</span>
+<span class="sd">        fotted module format (pkg.module) and the path to the package</span>
+<span class="sd">        should be in the configuration variable &#39;appsdirs&#39;.</span>
+<span class="sd">        If no appname is provided, the current app/script set in the GUI</span>
+<span class="sd">        will be run, if it is set.</span>
+<span class="sd">    argv: list, optional</span>
+<span class="sd">        A list of arguments to be passed to the app. This argument list</span>
+<span class="sd">        becomes available in the script or app as the global variable _argv_.</span>
+<span class="sd">    remember: bool</span>
+<span class="sd">        If True (default), the app is set as the current app in the GUI, so</span>
+<span class="sd">        that the play button can be used to run it again.</span>
+<span class="sd">    refresh, wait: bool</span>
+<span class="sd">        Parameters passed to :func:`runApp`.</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    runScript: run a pyFormex script</span>
+<span class="sd">    runApp: run a pyFormex application</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">appname</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">appname</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;curfile&#39;</span><span class="p">]</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">appname</span><span class="p">:</span>
+        <span class="k">return</span>
+
+    <span class="k">if</span> <span class="n">scriptInit</span><span class="p">:</span>
+        <span class="n">scriptInit</span><span class="p">()</span>
+
+    <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span> <span class="ow">and</span> <span class="n">remember</span><span class="p">:</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">setcurfile</span><span class="p">(</span><span class="n">appname</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">utils</span><span class="o">.</span><span class="n">is_script</span><span class="p">(</span><span class="n">appname</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">runScript</span><span class="p">(</span><span class="n">appname</span><span class="p">,</span> <span class="n">argv</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">runApp</span><span class="p">(</span><span class="n">appname</span><span class="p">,</span> <span class="n">argv</span><span class="p">,</span> <span class="n">refresh</span><span class="o">=</span><span class="n">refresh</span><span class="p">,</span> <span class="n">wait</span><span class="o">=</span><span class="n">wait</span><span class="p">)</span></div>
+
+
 <div class="viewcode-block" id="autoExport"><a class="viewcode-back" href="../ref/script.html#script.autoExport">[docs]</a><span class="k">def</span> <span class="nf">autoExport</span><span class="p">(</span><span class="n">g</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Autoexport globals from script/app globals.</span>
 
-<span class="sd">    g: dict holding the globals dict from a script/app run enviroment.</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    g: dict</span>
+<span class="sd">        A dictionary holding definitions topossibly autoexport.</span>
+<span class="sd">        Normally this is the globals dict from a script/app run enviroment.</span>
 
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
 <span class="sd">    This exports some objects from the script/app runtime globals</span>
 <span class="sd">    to the pf.PF session globals directory.</span>
-<span class="sd">    The default is to export all instances of class Geometry.</span>
+<span class="sd">    The default is to export all instances of :class:`Geometry`.</span>
 
 <span class="sd">    This can be customized in the script/app by setting the global</span>
-<span class="sd">    variable `autoglobals`. If set to a value that evaluates to</span>
-<span class="sd">    False, no autoexport will be done. If set to True, the default</span>
-<span class="sd">    autoexport will be done: all instances of :class:`geometry`.</span>
-<span class="sd">    If set to a list of names, only the specified names will be exported.</span>
-<span class="sd">    Furthermore, a global variable `autoclasses` may be set</span>
-<span class="sd">    to a list of class names. All global instances of the specified classes</span>
+<span class="sd">    variables ``autoglobals`` and ``autoclasses``.</span>
+<span class="sd">    If ``autoglobals`` evaluates to False, no autoexport will be done.</span>
+<span class="sd">    If set to True, the default autoexport will be done: all instances</span>
+<span class="sd">    of :class:`Geometry`. If set to a list of names, only the specified</span>
+<span class="sd">    names will be exported.</span>
+<span class="sd">    The global variable ``autoclasses`` may be set to a list of class</span>
+<span class="sd">    names and all global instances of the specified classes</span>
 <span class="sd">    will be exported.</span>
 
 <span class="sd">    Remember that the variables need to be globals in your script/app</span>
-<span class="sd">    in order to be autoexported, and that autoglobals feature needs to</span>
-<span class="sd">    be enabled in your configuration.</span>
+<span class="sd">    in order to be autoexported, and that the autoglobals feature</span>
+<span class="sd">    should not be disabled in your configuration (it is enabled by default).</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">ag</span> <span class="o">=</span> <span class="n">g</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;autoglobals&#39;</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">ag</span><span class="p">:</span>
@@ -380,108 +723,6 @@
     <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Releasing script lock </span><span class="si">{id}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">SCRIPT</span><span class="p">)</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">scriptlock</span> <span class="o">-=</span> <span class="p">{</span><span class="nb">id</span><span class="p">}</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">scriptMode</span> <span class="o">=</span> <span class="kc">None</span>
-
-
-<div class="viewcode-block" id="playScript"><a class="viewcode-back" href="../ref/script.html#script.playScript">[docs]</a><span class="k">def</span> <span class="nf">playScript</span><span class="p">(</span><span class="n">scr</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">filename</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">argv</span><span class="o">=</span><span class="p">[],</span> <span class="n">encoding</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Play a pyformex script scr. scr should be a valid Python text.</span>
-
-<span class="sd">    There is a lock to prevent multiple scripts from being executed at the</span>
-<span class="sd">    same time. This implies that pyFormex scripts can currently not be</span>
-<span class="sd">    recurrent.</span>
-<span class="sd">    If name is specified, set the global variable pyformex.scriptName to it</span>
-<span class="sd">    when the script is started.</span>
-<span class="sd">    If filename is specified, set the global variable __file__ to it.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">global</span> <span class="n">starttime</span>
-    <span class="k">global</span> <span class="n">exitrequested</span>
-
-    <span class="c1"># (We only allow one script executing at a time!)</span>
-    <span class="c1"># and scripts are non-reentrant</span>
-    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">scriptlock</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;!!Not executing because a script lock has been set: &quot;</span>
-              <span class="n">f</span><span class="s2">&quot;</span><span class="si">{pf.scriptlock}</span><span class="s2">&quot;</span><span class="p">)</span>
-        <span class="k">return</span> <span class="mi">1</span>
-
-    <span class="n">scriptLock</span><span class="p">(</span><span class="s1">&#39;__auto/script__&#39;</span><span class="p">)</span>
-    <span class="n">exitrequested</span> <span class="o">=</span> <span class="kc">False</span>
-
-    <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="p">:</span>
-        <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">startRun</span><span class="p">()</span>
-
-    <span class="c1"># Read the script, if a file was specified</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">scr</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
-        <span class="c1"># scr should be an open file/stream</span>
-        <span class="k">if</span> <span class="n">filename</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">filename</span> <span class="o">=</span> <span class="n">scr</span><span class="o">.</span><span class="n">name</span>
-        <span class="n">scr</span> <span class="o">=</span> <span class="n">scr</span><span class="o">.</span><span class="n">read</span><span class="p">()</span> <span class="o">+</span> <span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span>
-
-    <span class="c1"># Get the globals</span>
-    <span class="n">g</span> <span class="o">=</span> <span class="n">Globals</span><span class="p">()</span>
-    <span class="k">if</span> <span class="n">filename</span><span class="p">:</span>
-        <span class="n">g</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s1">&#39;__file__&#39;</span><span class="p">:</span> <span class="n">filename</span><span class="p">})</span>
-    <span class="n">g</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s1">&#39;argv&#39;</span><span class="p">:</span> <span class="n">argv</span><span class="p">})</span>
-
-    <span class="c1"># BV: Should we continue support for this?</span>
-    <span class="k">if</span> <span class="n">encoding</span><span class="o">==</span><span class="s1">&#39;pye&#39;</span><span class="p">:</span>
-        <span class="n">n</span> <span class="o">=</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">scr</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
-        <span class="n">scr</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">mergeme</span><span class="p">(</span><span class="n">scr</span><span class="p">[:</span><span class="n">n</span><span class="p">],</span> <span class="n">scr</span><span class="p">[</span><span class="n">n</span><span class="p">:])</span>
-    <span class="k">elif</span> <span class="n">encoding</span><span class="o">==</span><span class="s1">&#39;egg&#39;</span><span class="p">:</span>
-        <span class="kn">import</span> <span class="nn">base64</span>
-        <span class="n">scr</span> <span class="o">=</span> <span class="n">base64</span><span class="o">.</span><span class="n">b64decode</span><span class="p">(</span><span class="n">scr</span><span class="p">)</span>
-
-    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">scr</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">):</span>
-        <span class="n">scr</span> <span class="o">=</span> <span class="n">scr</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s1">&#39;utf-8&#39;</span><span class="p">)</span>
-
-    <span class="c1"># Now we can execute the script using these collected globals</span>
-    <span class="n">pf</span><span class="o">.</span><span class="n">scriptName</span> <span class="o">=</span> <span class="n">name</span>
-    <span class="n">exitall</span> <span class="o">=</span> <span class="kc">False</span>
-
-    <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">debugOn</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">MEM</span><span class="p">):</span>  <span class="c1"># use a test to avoid evaluation of memUsed</span>
-        <span class="n">memu</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">memUsed</span><span class="p">()</span>
-        <span class="n">vmsiz</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">vmSize</span><span class="p">()</span>
-        <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;MemUsed = </span><span class="si">{memu}</span><span class="s2">; vmSize = </span><span class="si">{vmsiz}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">MEM</span><span class="p">)</span>
-
-    <span class="k">if</span> <span class="n">filename</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">filename</span> <span class="o">=</span> <span class="s1">&#39;&lt;string&gt;&#39;</span>
-
-    <span class="c1"># Execute the code</span>
-    <span class="c1"># starttime = time.clock()</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="n">pf</span><span class="o">.</span><span class="n">interpreter</span><span class="o">.</span><span class="n">locals</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
-        <span class="n">pf</span><span class="o">.</span><span class="n">interpreter</span><span class="o">.</span><span class="n">runsource</span><span class="p">(</span><span class="n">scr</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">filename</span><span class="p">),</span> <span class="s1">&#39;exec&#39;</span><span class="p">)</span>
-
-    <span class="k">except</span> <span class="ne">SystemExit</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;EXIT FROM SCRIPT&quot;</span><span class="p">)</span>
-
-    <span class="k">finally</span><span class="p">:</span>
-        <span class="c1"># honour the exit function</span>
-        <span class="k">if</span> <span class="s1">&#39;atExit&#39;</span> <span class="ow">in</span> <span class="n">g</span><span class="p">:</span>
-            <span class="n">atExit</span> <span class="o">=</span> <span class="n">g</span><span class="p">[</span><span class="s1">&#39;atExit&#39;</span><span class="p">]</span>
-            <span class="k">try</span><span class="p">:</span>
-                <span class="n">atExit</span><span class="p">()</span>
-            <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-                <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">&#39;Error while calling script exit function&#39;</span><span class="p">,</span>
-                         <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">SCRIPT</span><span class="p">)</span>
-
-        <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;autoglobals&#39;</span><span class="p">]:</span>
-            <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">console</span><span class="p">:</span>
-                <span class="n">g</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">console</span><span class="o">.</span><span class="n">interpreter</span><span class="o">.</span><span class="n">locals</span>
-            <span class="n">autoExport</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
-        <span class="n">scriptRelease</span><span class="p">(</span><span class="s1">&#39;__auto/script__&#39;</span><span class="p">)</span>  <span class="c1"># release the lock</span>
-        <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="p">:</span>
-            <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">stopRun</span><span class="p">()</span>
-
-    <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">debugOn</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">MEM</span><span class="p">):</span>  <span class="c1"># use a test to avoid evaluation of memUsed</span>
-        <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;MemUsed = {utils.memUsed()}; vmSize = {utils.vmSize()}&quot;</span><span class="p">,</span>
-                 <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">MEM</span><span class="p">)</span>
-        <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Diff MemUsed = {utils.memUsed()-memu}; &quot;</span>
-                 <span class="n">f</span><span class="s2">&quot;diff vmSize = {utils.vmSize()-vmsiz}&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">MEM</span><span class="p">)</span>
-
-    <span class="k">if</span> <span class="n">exitall</span><span class="p">:</span>
-        <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Calling quit() from playscript&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">SCRIPT</span><span class="p">)</span>
-        <span class="n">quit</span><span class="p">()</span>
-
-    <span class="k">return</span> <span class="mi">0</span></div>
 
 
 <span class="k">def</span> <span class="nf">force_finish</span><span class="p">():</span>
@@ -521,190 +762,6 @@
     <span class="n">exitrequested</span> <span class="o">=</span> <span class="kc">True</span></div>
 
 
-<div class="viewcode-block" id="runScript"><a class="viewcode-back" href="../ref/script.html#script.runScript">[docs]</a><span class="k">def</span> <span class="nf">runScript</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">argv</span><span class="o">=</span><span class="p">[]):</span>
-    <span class="sd">&quot;&quot;&quot;Play a formex script from file fn.</span>
-
-<span class="sd">    fn is the name of a file holding a pyFormex script.</span>
-<span class="sd">    A list of arguments can be passed. They will be available under the name</span>
-<span class="sd">    argv. This variable can be changed by the script and the resulting argv</span>
-<span class="sd">    is returned to the caller.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">fn</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
-    <span class="kn">from</span> <span class="nn">pyformex.timer</span> <span class="k">import</span> <span class="n">Timer</span>
-    <span class="n">t</span> <span class="o">=</span> <span class="n">Timer</span><span class="p">()</span>
-    <span class="n">msg</span> <span class="o">=</span> <span class="n">f</span><span class="s2">&quot;Running script (</span><span class="si">{fn}</span><span class="s2">)&quot;</span>
-    <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="p">:</span>
-        <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">scripthistory</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">fn</span><span class="p">))</span>
-        <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">board</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">msg</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;red&#39;</span><span class="p">)</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
-    <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;  Executing with arguments: </span><span class="si">{argv}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">SCRIPT</span><span class="p">)</span>
-    <span class="n">encoding</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="k">if</span> <span class="n">fn</span><span class="o">.</span><span class="n">suffix</span> <span class="o">==</span> <span class="s1">&#39;.pye&#39;</span><span class="p">:</span>
-        <span class="n">encoding</span> <span class="o">=</span> <span class="s1">&#39;pye&#39;</span>
-
-    <span class="n">res</span> <span class="o">=</span> <span class="n">playScript</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s1">&#39;r&#39;</span><span class="p">),</span> <span class="n">fn</span><span class="p">,</span> <span class="n">fn</span><span class="p">,</span> <span class="n">argv</span><span class="p">,</span> <span class="n">encoding</span><span class="p">)</span>
-    <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;  Arguments left after execution: </span><span class="si">{argv}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">SCRIPT</span><span class="p">)</span>
-    <span class="n">msg</span> <span class="o">=</span> <span class="n">f</span><span class="s2">&quot;Finished script </span><span class="si">{fn}</span><span class="s2"> in {t.seconds()} seconds&quot;</span>
-    <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="p">:</span>
-        <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">board</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">msg</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;red&#39;</span><span class="p">)</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">res</span></div>
-
-
-<div class="viewcode-block" id="runApp"><a class="viewcode-back" href="../ref/script.html#script.runApp">[docs]</a><span class="k">def</span> <span class="nf">runApp</span><span class="p">(</span><span class="n">appname</span><span class="p">,</span> <span class="n">argv</span><span class="o">=</span><span class="p">[],</span> <span class="n">refresh</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">lock</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">wait</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Run a pyFormex application.</span>
-
-<span class="sd">    A pyFormex application is a Python module that can be loaded in</span>
-<span class="sd">    pyFormex and that contains a function &#39;run()&#39;. Running the application</span>
-<span class="sd">    is equivalent to executing this function.</span>
-
-<span class="sd">    Parameters:</span>
-
-<span class="sd">    - `appname`: name of the module in Python dot notation. The module should</span>
-<span class="sd">      live in a path included the the a file holding a pyFormex script.</span>
-
-<span class="sd">    - `argv`: list of arguments. This variable can be changed by the app</span>
-<span class="sd">      and the resulting argv will be returned to the caller.</span>
-
-<span class="sd">    Returns the exit value of the run function. A zero value is supposed</span>
-<span class="sd">    to mean a normal exit.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;runApp &#39;</span><span class="si">{appname}</span><span class="s2">&#39;&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">APPS</span><span class="p">)</span>
-    <span class="k">global</span> <span class="n">exitrequested</span>
-    <span class="k">if</span> <span class="n">check</span><span class="p">:</span>
-        <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">scriptlock</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">wait</span><span class="p">:</span>
-                 <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;!!Waiting for lock </span><span class="si">{pf.scriptlock}</span><span class="s2"> to be released&quot;</span><span class="p">)</span>
-                 <span class="n">sleep</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
-            <span class="k">else</span><span class="p">:</span>
-                 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;!!Not executing because a script lock has been set: &quot;</span>
-                       <span class="n">f</span><span class="s2">&quot;</span><span class="si">{pf.scriptlock}</span><span class="s2">&quot;</span><span class="p">)</span>
-                 <span class="k">return</span>
-
-    <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">apps</span>
-    <span class="kn">from</span> <span class="nn">pyformex.timer</span> <span class="k">import</span> <span class="n">Timer</span>
-    <span class="n">t</span> <span class="o">=</span> <span class="n">Timer</span><span class="p">()</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Loading application </span><span class="si">{appname}</span><span class="s2"> with refresh=</span><span class="si">{refresh}</span><span class="s2">&quot;</span><span class="p">)</span>
-    <span class="n">app</span> <span class="o">=</span> <span class="n">apps</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">appname</span><span class="p">,</span> <span class="n">refresh</span><span class="o">=</span><span class="n">refresh</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">app</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">errmsg</span> <span class="o">=</span> <span class="s2">&quot;An error occurred while loading application </span><span class="si">{appname}</span><span class="s2">&quot;</span>
-        <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">apps</span><span class="o">.</span><span class="n">_traceback</span> <span class="ow">and</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;showapploaderrors&#39;</span><span class="p">]:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="n">apps</span><span class="o">.</span><span class="n">_traceback</span><span class="p">)</span>
-
-            <span class="kn">from</span> <span class="nn">pyformex.gui</span> <span class="k">import</span> <span class="n">draw</span>
-            <span class="n">fn</span> <span class="o">=</span> <span class="n">apps</span><span class="o">.</span><span class="n">findAppSource</span><span class="p">(</span><span class="n">appname</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">fn</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
-                <span class="n">errmsg</span> <span class="o">+=</span> <span class="p">(</span><span class="s2">&quot;</span><span class="se">\n\n</span><span class="s2">You may try executing the application &quot;</span>
-                           <span class="s2">&quot;as a script,</span><span class="se">\n</span><span class="s2">  or you can load the source &quot;</span>
-                           <span class="s2">&quot;file in the editor.&quot;</span><span class="p">)</span>
-                <span class="n">res</span> <span class="o">=</span> <span class="n">draw</span><span class="o">.</span><span class="n">ask</span><span class="p">(</span><span class="n">errmsg</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="p">[</span>
-                    <span class="s1">&#39;Run as script&#39;</span><span class="p">,</span> <span class="s1">&#39;Load in editor&#39;</span><span class="p">,</span> <span class="s2">&quot;Don&#39;t bother&quot;</span><span class="p">])</span>
-                <span class="k">if</span> <span class="n">res</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">in</span> <span class="s1">&#39;RL&#39;</span><span class="p">:</span>
-                    <span class="k">if</span> <span class="n">res</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;L&#39;</span><span class="p">:</span>
-                        <span class="n">draw</span><span class="o">.</span><span class="n">editFile</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
-                    <span class="k">elif</span> <span class="n">res</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;R&#39;</span><span class="p">:</span>
-                        <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">setcurfile</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
-                        <span class="n">draw</span><span class="o">.</span><span class="n">runScript</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="n">errmsg</span> <span class="o">+=</span> <span class="s2">&quot;and I can not find the application source file.&quot;</span>
-                <span class="n">draw</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="n">errmsg</span><span class="p">)</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">error</span><span class="p">(</span><span class="n">errmsg</span><span class="p">)</span>
-
-        <span class="k">return</span>
-
-    <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">app</span><span class="p">,</span> <span class="s1">&#39;_opengl2&#39;</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">app</span><span class="o">.</span><span class="n">_opengl2</span><span class="p">:</span>
-        <span class="n">pf</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;This Example can not yet be run under the pyFormex &quot;</span>
-                   <span class="s2">&quot;opengl2 engine.</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
-        <span class="k">return</span>
-
-    <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">app</span><span class="p">,</span> <span class="s1">&#39;_status&#39;</span><span class="p">)</span> <span class="ow">and</span> <span class="n">app</span><span class="o">.</span><span class="n">_status</span> <span class="o">==</span> <span class="s1">&#39;unchecked&#39;</span><span class="p">:</span>
-        <span class="n">pf</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-            <span class="s2">&quot;This looks like an Example script that has been automatically &quot;</span>
-            <span class="s2">&quot;converted to the pyFormex Application model, but has not been &quot;</span>
-            <span class="s2">&quot;checked yet as to whether it is working correctly in App mode.</span><span class="se">\n</span><span class="s2">&quot;</span>
-            <span class="s2">&quot;You can help here by running and rerunning the example, checking &quot;</span>
-            <span class="s2">&quot;that it works correctly, and where needed fixing it (or reporting &quot;</span>
-            <span class="s2">&quot;the failure to us). If the example runs well, you can change its &quot;</span>
-            <span class="s2">&quot;status to &#39;checked&#39;&quot;</span><span class="p">)</span>
-
-    <span class="k">if</span> <span class="n">lock</span><span class="p">:</span>
-        <span class="n">scriptLock</span><span class="p">(</span><span class="s1">&#39;__auto/app__&#39;</span><span class="p">)</span>
-    <span class="n">msg</span> <span class="o">=</span> <span class="n">f</span><span class="s2">&quot;Running application &#39;</span><span class="si">{appname}</span><span class="s2">&#39; from </span><span class="si">{app.__file__}</span><span class="s2">&quot;</span>
-    <span class="n">pf</span><span class="o">.</span><span class="n">scriptName</span> <span class="o">=</span> <span class="n">appname</span>
-    <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="p">:</span>
-        <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">startRun</span><span class="p">()</span>
-        <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">apphistory</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">appname</span><span class="p">)</span>
-        <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">board</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">msg</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;green&#39;</span><span class="p">)</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
-    <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;  Passing arguments: </span><span class="si">{argv}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">SCRIPT</span><span class="p">)</span>
-    <span class="n">app</span><span class="o">.</span><span class="n">_args_</span> <span class="o">=</span> <span class="n">argv</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="k">try</span><span class="p">:</span>
-            <span class="n">res</span> <span class="o">=</span> <span class="n">app</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
-        <span class="k">except</span> <span class="ne">SystemExit</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;EXIT FROM APP&quot;</span><span class="p">)</span>
-            <span class="k">pass</span>
-        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-            <span class="k">raise</span>
-    <span class="k">finally</span><span class="p">:</span>
-        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">app</span><span class="p">,</span> <span class="s1">&#39;atExit&#39;</span><span class="p">):</span>
-            <span class="n">app</span><span class="o">.</span><span class="n">atExit</span><span class="p">()</span>
-        <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;autoglobals&#39;</span><span class="p">]:</span>
-            <span class="n">g</span> <span class="o">=</span> <span class="n">app</span><span class="o">.</span><span class="vm">__dict__</span>
-            <span class="n">autoExport</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">lock</span><span class="p">:</span>
-            <span class="n">scriptRelease</span><span class="p">(</span><span class="s1">&#39;__auto/app__&#39;</span><span class="p">)</span>  <span class="c1"># release the lock</span>
-        <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="p">:</span>
-            <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">stopRun</span><span class="p">()</span>
-
-    <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;  Arguments left after execution: </span><span class="si">{argv}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">SCRIPT</span><span class="p">)</span>
-    <span class="n">msg</span> <span class="o">=</span> <span class="n">f</span><span class="s2">&quot;Finished </span><span class="si">{appname}</span><span class="s2"> in {t.seconds()} seconds&quot;</span>
-    <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="p">:</span>
-        <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">board</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">msg</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;green&#39;</span><span class="p">)</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
-    <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Memory: {utils.vmSize()}&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">MEM</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">res</span></div>
-
-
-<div class="viewcode-block" id="runAny"><a class="viewcode-back" href="../ref/script.html#script.runAny">[docs]</a><span class="k">def</span> <span class="nf">runAny</span><span class="p">(</span><span class="n">appname</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">argv</span><span class="o">=</span><span class="p">[],</span> <span class="n">step</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">refresh</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">remember</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">wait</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Run the current pyFormex application or script file.</span>
-
-<span class="sd">    Parameters:</span>
-
-<span class="sd">    - `appname`: either the name of a pyFormex application (app) or a file</span>
-<span class="sd">      containing a pyFormex script. An app name is specified in Python</span>
-<span class="sd">      module syntax (package.subpackage.module) and the path to the package</span>
-<span class="sd">      should be in the configured app paths.</span>
-
-<span class="sd">    This function does nothing if no appname/filename is passed or no current</span>
-<span class="sd">    script/app was set.</span>
-<span class="sd">    If arguments are given, they are passed to the script. If `step` is True,</span>
-<span class="sd">    the script is executed in step mode. The &#39;refresh&#39; parameter will reload</span>
-<span class="sd">    the app.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">appname</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">appname</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;curfile&#39;</span><span class="p">]</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">appname</span><span class="p">:</span>
-        <span class="k">return</span>
-
-    <span class="k">if</span> <span class="n">scriptInit</span><span class="p">:</span>
-        <span class="n">scriptInit</span><span class="p">()</span>
-
-    <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span> <span class="ow">and</span> <span class="n">remember</span><span class="p">:</span>
-        <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">setcurfile</span><span class="p">(</span><span class="n">appname</span><span class="p">)</span>
-
-    <span class="k">if</span> <span class="n">utils</span><span class="o">.</span><span class="n">is_script</span><span class="p">(</span><span class="n">appname</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">runScript</span><span class="p">(</span><span class="n">appname</span><span class="p">,</span> <span class="n">argv</span><span class="p">)</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">runApp</span><span class="p">(</span><span class="n">appname</span><span class="p">,</span> <span class="n">argv</span><span class="p">,</span> <span class="n">refresh</span><span class="p">,</span> <span class="n">wait</span><span class="o">=</span><span class="n">wait</span><span class="p">)</span></div>
-
-
 <div class="viewcode-block" id="exit"><a class="viewcode-back" href="../ref/script.html#script.exit">[docs]</a><span class="k">def</span> <span class="nf">exit</span><span class="p">(</span><span class="nb">all</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Exit from the current script or from pyformex if no script running.&quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">scriptlock</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
@@ -731,7 +788,7 @@
 
 
 <div class="viewcode-block" id="processArgs"><a class="viewcode-back" href="../ref/script.html#script.processArgs">[docs]</a><span class="k">def</span> <span class="nf">processArgs</span><span class="p">(</span><span class="n">args</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Run the application without gui.</span>
+    <span class="sd">&quot;&quot;&quot;Run pyFormex scripts/apps in batch mode.</span>
 
 <span class="sd">    Arguments are interpreted as names of script files, possibly interspersed</span>
 <span class="sd">    with arguments for the scripts.</span>
@@ -739,16 +796,24 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">res</span> <span class="o">=</span> <span class="mi">0</span>
     <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">args</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Remaining args: </span><span class="si">{args}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">SCRIPT</span><span class="p">)</span>
         <span class="n">fn</span> <span class="o">=</span> <span class="n">args</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">fn</span> <span class="o">==</span> <span class="s1">&#39;-c&#39;</span><span class="p">:</span>
             <span class="c1"># next arg is a script</span>
             <span class="n">txt</span> <span class="o">=</span> <span class="n">args</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
-            <span class="n">res</span> <span class="o">=</span> <span class="n">playScript</span><span class="p">(</span><span class="n">txt</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;__inline__&#39;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="s1">&#39;++&#39;</span> <span class="ow">in</span> <span class="n">args</span><span class="p">:</span>
+            <span class="n">i</span> <span class="o">=</span> <span class="n">args</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s1">&#39;++&#39;</span><span class="p">)</span>
+            <span class="n">argv</span> <span class="o">=</span> <span class="n">args</span><span class="p">[:</span><span class="n">i</span><span class="p">]</span>
+            <span class="n">args</span> <span class="o">=</span> <span class="n">args</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">:]</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">res</span> <span class="o">=</span> <span class="n">runAny</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">args</span><span class="p">,</span> <span class="n">remember</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+            <span class="n">argv</span> <span class="o">=</span> <span class="n">args</span>
+            <span class="n">args</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">if</span> <span class="n">fn</span> <span class="o">==</span> <span class="s1">&#39;-c&#39;</span><span class="p">:</span>
+            <span class="n">res</span> <span class="o">=</span> <span class="n">playScript</span><span class="p">(</span><span class="n">txt</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;__inline__&#39;</span><span class="p">,</span> <span class="n">argv</span><span class="o">=</span><span class="n">argv</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">res</span> <span class="o">=</span> <span class="n">runAny</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">argv</span><span class="o">=</span><span class="n">argv</span><span class="p">,</span> <span class="n">remember</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">res</span><span class="p">:</span>
             <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Error during execution of script/app </span><span class="si">{fn}</span><span class="s2">&quot;</span><span class="p">)</span>
-
     <span class="k">return</span> <span class="n">res</span></div>
 
 
@@ -800,20 +865,23 @@
 <span class="sd">    If path does not exist and create is True, create the path and make it the</span>
 <span class="sd">    current directory. If create is False, raise an Error.</span>
 
-<span class="sd">    Parameters:</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    path: :term:`path_like`</span>
+<span class="sd">        The name of a directory or file. If it is a file, the name of</span>
+<span class="sd">        the directory containing the file is used. If the path exists, it is</span>
+<span class="sd">        made the current directory. The path can be an absolute</span>
+<span class="sd">        or a relative pathname. A &#39;~&#39; character at the start of the pathname will</span>
+<span class="sd">        be expanded to the user&#39;s home directory.</span>
+<span class="sd">    create: bool.</span>
+<span class="sd">        If True and the specified path does not exist, it will be created and</span>
+<span class="sd">        made the current directory. The default (False) will do nothing if the</span>
+<span class="sd">        specified path does not exist.</span>
 
-<span class="sd">    - `path`: pathname of the directory or file. If it is a file, the name of</span>
-<span class="sd">      the directory holding the file is used. The path can be an absolute</span>
-<span class="sd">      or a relative pathname. A &#39;~&#39; character at the start of the pathname will</span>
-<span class="sd">      be expanded to the user&#39;s home directory.</span>
-
-<span class="sd">    - `create`: bool. If True and the specified path does not exist, it will</span>
-<span class="sd">      be created. The default is to do nothing if the specified path does</span>
-<span class="sd">      not exist.</span>
-
-<span class="sd">    The changed to current directory is stored in the user&#39;s preferences</span>
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    The new current directory is stored in the user&#39;s preferences file</span>
 <span class="sd">    for persistence between pyFormex invocations.</span>
-
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">expanduser</span><span class="p">()</span>
     <span class="k">if</span> <span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
@@ -847,13 +915,18 @@
 <span class="sd">    Create a directory, including any needed parent directories.</span>
 <span class="sd">    Any part of the path may already exist.</span>
 
-<span class="sd">    - `path`: pathname of the directory to create, either an absolute</span>
-<span class="sd">      or relative path. A &#39;~&#39; character at the start of the pathname will</span>
-<span class="sd">      be expanded to the user&#39;s home directory.</span>
-<span class="sd">    - `clear`: bool. If True, and the directory already exists, its contents</span>
-<span class="sd">      will be deleted.</span>
-<span class="sd">    - `new`: bool. If True, requires the directory to be a new one. An error</span>
-<span class="sd">      will be raised if the path already exists.</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    path: :term:`path_like`</span>
+<span class="sd">        The pathname of the directory to create, either an absolute</span>
+<span class="sd">        or relative path. A &#39;~&#39; character at the start of the pathname will</span>
+<span class="sd">        be expanded to the user&#39;s home directory.</span>
+<span class="sd">    clear: bool.</span>
+<span class="sd">        If True, and the directory already exists, its contents</span>
+<span class="sd">        will be deleted.</span>
+<span class="sd">    new: bool.</span>
+<span class="sd">        If True, requires the directory to be a new one. An error</span>
+<span class="sd">        will be raised if the path already exists.</span>
 
 <span class="sd">    The following table gives an overview of the actions for different</span>
 <span class="sd">    combinations of the parameters:</span>
@@ -866,18 +939,25 @@
 <span class="sd">    T/F      T     raise                 newly created</span>
 <span class="sd">    ======   ====  ====================  =============</span>
 
-<span class="sd">    If successful, returns the tilde-expanded path of the directory.</span>
-<span class="sd">    Raises an exception in the following cases:</span>
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Path</span>
+<span class="sd">        The tilde-expanded path of the directory, if the operation was</span>
+<span class="sd">        successful.</span>
 
-<span class="sd">    - the directory could not be created,</span>
-<span class="sd">    - `clear` is True, and the existing directory could not be cleared,</span>
-<span class="sd">    - `new` is False, `clear` is False, and the existing path is not a directory,</span>
-<span class="sd">    - `new` is True, and the path exists.</span>
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    OSError:</span>
+<span class="sd">        in the following cases:</span>
 
+<span class="sd">        - the directory could not be created,</span>
+<span class="sd">        - ``clear=True``, and the existing directory could not be cleared,</span>
+<span class="sd">        - ``new=False, clear=False``, and the existing path is not a directory,</span>
+<span class="sd">        - ``new=True``, and the path exists.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">expanduser</span><span class="p">()</span>
     <span class="k">if</span> <span class="n">new</span> <span class="ow">and</span> <span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
-        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Path already exists: </span><span class="si">{path}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">OSError</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Path already exists: </span><span class="si">{path}</span><span class="s2">&quot;</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">clear</span> <span class="ow">and</span> <span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
         <span class="k">if</span> <span class="n">path</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
             <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
@@ -890,7 +970,8 @@
             <span class="n">path</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
         <span class="k">except</span> <span class="ne">OSError</span><span class="p">:</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">path</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
-                <span class="k">raise</span></div>
+                <span class="k">raise</span>
+    <span class="k">return</span> <span class="n">path</span></div>
 
 
 <div class="viewcode-block" id="runtime"><a class="viewcode-back" href="../ref/script.html#script.runtime">[docs]</a><span class="k">def</span> <span class="nf">runtime</span><span class="p">():</span>
@@ -934,7 +1015,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -942,7 +1023,7 @@
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 25, 2021.
+      Last updated on Mar 24, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

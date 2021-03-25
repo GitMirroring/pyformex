@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>gui.image &#8212; pyFormex 2.4 documentation</title>
+    <title>gui.image &#8212; pyFormex 2.5 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,12 +97,12 @@
   <h1>Source code for gui.image</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 2.4  (Thu Feb 25 13:39:20 CET 2021)</span>
+<span class="c1">##  This file is part of pyFormex 2.5  (Wed Mar 24 20:37:37 CET 2021)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
 <span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
-<span class="c1">##  Copyright 2004-2020 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Copyright 2004-2021 (C) Benedict Verhegghe (bverheg@gmail.com)</span>
 <span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
 <span class="c1">##</span>
 <span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
@@ -148,7 +148,6 @@
 <span class="sd">    A list of the available tools for saving images.</span>
 <span class="sd">&quot;&quot;&quot;</span>
 
-<span class="kn">from</span> <span class="nn">OpenGL</span> <span class="k">import</span> <span class="n">GL</span>
 <span class="kn">from</span> <span class="nn">PIL</span> <span class="k">import</span> <span class="n">Image</span>
 
 <span class="kn">import</span> <span class="nn">pyformex</span> <span class="k">as</span> <span class="nn">pf</span>
@@ -461,7 +460,7 @@
             <span class="c1"># Use direct grabbing from current buffer</span>
             <span class="c1"># TODO: We could grab from the OpenGL buffers here!!</span>
             <span class="c1">#</span>
-            <span class="n">GL</span><span class="o">.</span><span class="n">glFlush</span><span class="p">()</span>
+            <span class="n">canvas</span><span class="o">.</span><span class="n">glFinish</span><span class="p">()</span>
             <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Saving image from opengl buffer with&quot;</span>
                      <span class="n">f</span><span class="s2">&quot;size {canvas.getSize()}&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">IMAGE</span><span class="p">)</span>
             <span class="n">qim</span> <span class="o">=</span> <span class="n">canvas</span><span class="o">.</span><span class="n">grabFrameBuffer</span><span class="p">(</span><span class="n">withAlpha</span><span class="o">=</span><span class="n">alpha</span><span class="p">)</span>
@@ -489,7 +488,8 @@
     <span class="k">return</span> <span class="n">sta</span></div>
 
 
-<span class="k">if</span> <span class="n">gl2ps</span> <span class="ow">or</span> <span class="n">pf</span><span class="o">.</span><span class="n">sphinx</span><span class="p">:</span>
+<span class="c1"># if we have gl2ps, or when building docs</span>
+<span class="k">if</span> <span class="n">gl2ps</span> <span class="ow">or</span> <span class="n">pf</span><span class="o">.</span><span class="n">sphinx</span> <span class="p">:</span>
 
 <div class="viewcode-block" id="save_gl2ps"><a class="viewcode-back" href="../../ref/gui.image.html#gui.image.save_gl2ps">[docs]</a>    <span class="k">def</span> <span class="nf">save_gl2ps</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">canvas</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">producer</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span>
                <span class="c1"># viewport=None</span>
@@ -533,6 +533,8 @@
 <span class="sd">        save_qt: save the OpenGL rendering as a raster image</span>
 <span class="sd">        save_window: save the pyFormex window as image file</span>
 <span class="sd">        &quot;&quot;&quot;</span>
+        <span class="kn">from</span> <span class="nn">pyformex.opengl.gl</span> <span class="k">import</span> <span class="n">GL</span>
+
         <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;save_window_gl2ps&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">IMAGE</span><span class="p">)</span>
         <span class="c1"># make sure we have the current content displayed (on top)</span>
         <span class="n">canvas</span><span class="o">.</span><span class="n">makeCurrent</span><span class="p">()</span>
@@ -571,7 +573,7 @@
                                  <span class="n">gl2ps</span><span class="o">.</span><span class="n">GL2PS_BSP_SORT</span><span class="p">,</span> <span class="n">opts</span><span class="p">,</span> <span class="n">GL</span><span class="o">.</span><span class="n">GL_RGBA</span><span class="p">,</span>
                                  <span class="mi">0</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">bufsize</span><span class="p">,</span> <span class="n">fp</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">)</span>
             <span class="n">canvas</span><span class="o">.</span><span class="n">display</span><span class="p">()</span>
-            <span class="n">GL</span><span class="o">.</span><span class="n">glFinish</span><span class="p">()</span>
+            <span class="n">canvas</span><span class="o">.</span><span class="n">glFinish</span><span class="p">()</span>
             <span class="n">state</span> <span class="o">=</span> <span class="n">gl2ps</span><span class="o">.</span><span class="n">gl2psEndPage</span><span class="p">()</span>
         <span class="n">fp</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
         <span class="k">return</span> <span class="mi">0</span></div>
@@ -1243,7 +1245,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -1251,7 +1253,7 @@
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 25, 2021.
+      Last updated on Mar 24, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

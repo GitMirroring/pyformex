@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>37. path — Object oriented filesystem paths. &#8212; pyFormex 2.4 documentation</title>
+    <title>31. path — Object oriented filesystem paths. &#8212; pyFormex 2.5 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -43,8 +43,8 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="38. timer — A timer class." href="timer.html" />
-    <link rel="prev" title="36. process — Executing external commands." href="process.html" />
+    <link rel="next" title="32. process — Executing external commands." href="process.html" />
+    <link rel="prev" title="30. options — pyFormex command line options" href="options.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -66,12 +66,12 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="timer.html" title="38. timer — A timer class."
+          <a href="process.html" title="32. process — Executing external commands."
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="process.html" title="36. process — Executing external commands."
+          <a href="options.html" title="30. options — pyFormex command line options"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -83,19 +83,19 @@
 
   <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">37. <code class="docutils literal notranslate"><span class="pre">path</span></code> — Object oriented filesystem paths.</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-path">37.1. Classes defined in module path</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-path">37.2. Functions defined in module path</a></li>
+<li><a class="reference internal" href="#">31. <code class="docutils literal notranslate"><span class="pre">path</span></code> — Object oriented filesystem paths.</a><ul>
+<li><a class="reference internal" href="#classes-defined-in-module-path">31.1. Classes defined in module path</a></li>
+<li><a class="reference internal" href="#functions-defined-in-module-path">31.2. Functions defined in module path</a></li>
 </ul>
 </li>
 </ul>
 
   <h4>Previous topic</h4>
-  <p class="topless"><a href="process.html"
-                        title="previous chapter">36. <code class="docutils literal notranslate"><span class="pre">process</span></code> — Executing external commands.</a></p>
+  <p class="topless"><a href="options.html"
+                        title="previous chapter">30. <code class="docutils literal notranslate"><span class="pre">options</span></code> — pyFormex command line options</a></p>
   <h4>Next topic</h4>
-  <p class="topless"><a href="timer.html"
-                        title="next chapter">38. <code class="docutils literal notranslate"><span class="pre">timer</span></code> — A timer class.</a></p>
+  <p class="topless"><a href="process.html"
+                        title="next chapter">32. <code class="docutils literal notranslate"><span class="pre">process</span></code> — Executing external commands.</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -118,7 +118,7 @@
           <div class="body" role="main">
             
   <div class="section" id="module-path">
-<span id="path-object-oriented-filesystem-paths"></span><span id="sec-ref-path"></span><h1>37. <a class="reference internal" href="#module-path" title="path: Object oriented filesystem paths."><code class="xref py py-mod docutils literal notranslate"><span class="pre">path</span></code></a> — Object oriented filesystem paths.<a class="headerlink" href="#module-path" title="Permalink to this headline">¶</a></h1>
+<span id="path-object-oriented-filesystem-paths"></span><span id="sec-ref-path"></span><h1>31. <a class="reference internal" href="#module-path" title="path: Object oriented filesystem paths."><code class="xref py py-mod docutils literal notranslate"><span class="pre">path</span></code></a> — Object oriented filesystem paths.<a class="headerlink" href="#module-path" title="Permalink to this headline">¶</a></h1>
 <p>This module defines the Path class which is used throughout pyFormex
 for handling filesystem paths.</p>
 <p>The Path class provides object oriented handling of filesystem paths.
@@ -153,7 +153,7 @@ things that are strictly pyFormex oriented out of this module.</p>
 <p>This version is for Python3 only. See pyFormex 1.0.7 for a version that
 supports both Python2.7 and Python3.x.</p>
 <div class="section" id="classes-defined-in-module-path">
-<h2>37.1. Classes defined in module path<a class="headerlink" href="#classes-defined-in-module-path" title="Permalink to this headline">¶</a></h2>
+<h2>31.1. Classes defined in module path<a class="headerlink" href="#classes-defined-in-module-path" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="path.Path">
 <em class="property">class </em><code class="descclassname">path.</code><code class="descname">Path</code><a class="reference internal" href="../_modules/path.html#Path"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#path.Path" title="Permalink to this definition">¶</a></dt>
@@ -1100,14 +1100,12 @@ all files and zero or any subdirectories.</td>
 <span class="go">[Path(&#39;/etc/init.d&#39;)]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">Path</span><span class="p">(</span><span class="s1">&#39;pyformex/pr*.py&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">()</span>
 <span class="go">[Path(&#39;pyformex/process.py&#39;), Path(&#39;pyformex/project.py&#39;)]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">Path</span><span class="p">(</span><span class="s1">&#39;pyformex/**/pa*.py&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Path</span><span class="p">(</span><span class="s1">&#39;**/pa*.py&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">()</span>
+<span class="go">[Path(&#39;pyformex/path.py&#39;)]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Path</span><span class="p">(</span><span class="s1">&#39;pyformex/**/pa*t*.py&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">()</span>
 <span class="go">[Path(&#39;pyformex/plugins/partition.py&#39;)]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">Path</span><span class="p">(</span><span class="s1">&#39;pyformex/**/pa*.py&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="n">recursive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Path</span><span class="p">(</span><span class="s1">&#39;pyformex/**/pa*t*.py&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="n">recursive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="go">[Path(&#39;pyformex/path.py&#39;), Path(&#39;pyformex/plugins/partition.py&#39;)]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">Path</span><span class="p">(</span><span class="s1">&#39;**/q*.py&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">()</span>
-<span class="go">[]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">Path</span><span class="p">(</span><span class="s1">&#39;pyformex/*/q*.py&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="n">recursive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="go">[Path(&#39;pyformex/gui/qtutils.py&#39;)]</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1271,7 +1269,7 @@ variable HOME.</td>
 
 </div>
 <div class="section" id="functions-defined-in-module-path">
-<h2>37.2. Functions defined in module path<a class="headerlink" href="#functions-defined-in-module-path" title="Permalink to this headline">¶</a></h2>
+<h2>31.2. Functions defined in module path<a class="headerlink" href="#functions-defined-in-module-path" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="path.matchAny">
 <code class="descclassname">path.</code><code class="descname">matchAny</code><span class="sig-paren">(</span><em>target</em>, <em>*regexps</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/path.html#matchAny"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#path.matchAny" title="Permalink to this definition">¶</a></dt>
@@ -1323,12 +1321,12 @@ expressions. False if no matches.</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="timer.html" title="38. timer — A timer class."
+          <a href="process.html" title="32. process — Executing external commands."
              >next</a> |</li>
         <li class="right" >
-          <a href="process.html" title="36. process — Executing external commands."
+          <a href="options.html" title="30. options — pyFormex command line options"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1336,7 +1334,7 @@ expressions. False if no matches.</p>
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 25, 2021.
+      Last updated on Mar 24, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

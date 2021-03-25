@@ -1,11 +1,11 @@
 #
 ##
-##  This file is part of pyFormex 2.4  (Thu Feb 25 13:39:20 CET 2021)
+##  This file is part of pyFormex 2.5  (Wed Mar 24 20:37:37 CET 2021)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: http://pyformex.org
 ##  Project page:  http://savannah.nongnu.org/projects/pyformex/
-##  Copyright 2004-2020 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)
+##  Copyright 2004-2021 (C) Benedict Verhegghe (bverheg@gmail.com)
 ##  Distributed under the GNU General Public License version 3 or later.
 ##
 ##  This program is free software: you can redistribute it and/or modify
@@ -507,7 +507,7 @@ def loadPZF(filename):
     become distorted: a square will look like a rectangle. This may be
     a desired feature (like to show a very long, thin object), but in most
     cases it is not. Thus you may want to set the camera aspect to the same
-    value as your canvas, e.g. before applying the loaded settings:
+    value as your canvas, e.g. before applying the loaded settings::
 
         d = loadPZF(filename)
         settings = g.get('_camera',None)

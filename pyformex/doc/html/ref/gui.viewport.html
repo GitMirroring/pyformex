@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>50. gui.viewport — Interactive OpenGL Canvas embedded in a Qt widget. &#8212; pyFormex 2.4 documentation</title>
+    <title>57. gui.viewport — Multiple OpenGL viewports in a Qt widget. &#8212; pyFormex 2.5 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -43,8 +43,8 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="51. gui.views — Predefined camera viewing directions" href="gui.views.html" />
-    <link rel="prev" title="49. gui.toolbar — Toolbars for the pyFormex GUI." href="gui.toolbar.html" />
+    <link rel="next" title="58. gui.views — Predefined camera viewing directions" href="gui.views.html" />
+    <link rel="prev" title="56. gui.toolbar — Toolbars for the pyFormex GUI." href="gui.toolbar.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -66,12 +66,12 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="gui.views.html" title="51. gui.views — Predefined camera viewing directions"
+          <a href="gui.views.html" title="58. gui.views — Predefined camera viewing directions"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="gui.toolbar.html" title="49. gui.toolbar — Toolbars for the pyFormex GUI."
+          <a href="gui.toolbar.html" title="56. gui.toolbar — Toolbars for the pyFormex GUI."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -81,21 +81,12 @@
 <!-- PYFORMEX_SIDEBAR_LOGO -->
 <!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
 
-  <h3><a href="../index.html">Table of Contents</a></h3>
-  <ul>
-<li><a class="reference internal" href="#">50. <code class="docutils literal notranslate"><span class="pre">gui.viewport</span></code> — Interactive OpenGL Canvas embedded in a Qt widget.</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-gui-viewport">50.1. Classes defined in module gui.viewport</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-gui-viewport">50.2. Functions defined in module gui.viewport</a></li>
-</ul>
-</li>
-</ul>
-
   <h4>Previous topic</h4>
   <p class="topless"><a href="gui.toolbar.html"
-                        title="previous chapter">49. <code class="docutils literal notranslate"><span class="pre">gui.toolbar</span></code> — Toolbars for the pyFormex GUI.</a></p>
+                        title="previous chapter">56. <code class="docutils literal notranslate"><span class="pre">gui.toolbar</span></code> — Toolbars for the pyFormex GUI.</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="gui.views.html"
-                        title="next chapter">51. <code class="docutils literal notranslate"><span class="pre">gui.views</span></code> — Predefined camera viewing directions</a></p>
+                        title="next chapter">58. <code class="docutils literal notranslate"><span class="pre">gui.views</span></code> — Predefined camera viewing directions</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -118,566 +109,13 @@
           <div class="body" role="main">
             
   <div class="section" id="module-gui.viewport">
-<span id="gui-viewport-interactive-opengl-canvas-embedded-in-a-qt-widget"></span><span id="sec-ref-gui-viewport"></span><h1>50. <a class="reference internal" href="#module-gui.viewport" title="gui.viewport: Interactive OpenGL Canvas embedded in a Qt widget."><code class="xref py py-mod docutils literal notranslate"><span class="pre">gui.viewport</span></code></a> — Interactive OpenGL Canvas embedded in a Qt widget.<a class="headerlink" href="#module-gui.viewport" title="Permalink to this headline">¶</a></h1>
-<p>This module implements user interaction with the OpenGL canvas defined in
-module <code class="xref py py-mod docutils literal notranslate"><span class="pre">canvas</span></code>.
-<cite>QtCanvas</cite> is a single interactive OpenGL canvas, while <cite>MultiCanvas</cite>
-implements a dynamic array of multiple canvases.</p>
-<div class="section" id="classes-defined-in-module-gui-viewport">
-<h2>50.1. Classes defined in module gui.viewport<a class="headerlink" href="#classes-defined-in-module-gui-viewport" title="Permalink to this headline">¶</a></h2>
-<dl class="class">
-<dt id="gui.viewport.CursorShapeHandler">
-<em class="property">class </em><code class="descclassname">gui.viewport.</code><code class="descname">CursorShapeHandler</code><span class="sig-paren">(</span><em>widget</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#CursorShapeHandler"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.CursorShapeHandler" title="Permalink to this definition">¶</a></dt>
-<dd><p>A class for handling the mouse cursor shape on the Canvas.</p>
-<dl class="method">
-<dt id="gui.viewport.CursorShapeHandler.setCursorShape">
-<code class="descname">setCursorShape</code><span class="sig-paren">(</span><em>shape</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#CursorShapeHandler.setCursorShape"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.CursorShapeHandler.setCursorShape" title="Permalink to this definition">¶</a></dt>
-<dd><p>Set the cursor shape to shape</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.CursorShapeHandler.setCursorShapeFromFunc">
-<code class="descname">setCursorShapeFromFunc</code><span class="sig-paren">(</span><em>func</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#CursorShapeHandler.setCursorShapeFromFunc"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.CursorShapeHandler.setCursorShapeFromFunc" title="Permalink to this definition">¶</a></dt>
-<dd><p>Set the cursor shape to shape</p>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="class">
-<dt id="gui.viewport.CanvasMouseHandler">
-<em class="property">class </em><code class="descclassname">gui.viewport.</code><code class="descname">CanvasMouseHandler</code><a class="reference internal" href="../_modules/gui/viewport.html#CanvasMouseHandler"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.CanvasMouseHandler" title="Permalink to this definition">¶</a></dt>
-<dd><p>A class for handling the mouse events on the Canvas.</p>
-<dl class="method">
-<dt id="gui.viewport.CanvasMouseHandler.getMouseFunc">
-<code class="descname">getMouseFunc</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#CanvasMouseHandler.getMouseFunc"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.CanvasMouseHandler.getMouseFunc" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the mouse function bound to self.button and self.mod</p>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="class">
-<dt id="gui.viewport.QtCanvas">
-<em class="property">class </em><code class="descclassname">gui.viewport.</code><code class="descname">QtCanvas</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas" title="Permalink to this definition">¶</a></dt>
-<dd><p>A canvas for OpenGL rendering.</p>
-<p>This class provides interactive functionality for the OpenGL canvas
-provided by the <code class="xref py py-class docutils literal notranslate"><span class="pre">canvas.Canvas</span></code> class.</p>
-<p>Interactivity is highly dependent on Qt. Putting the interactive
-functions in a separate class makes it esier to use the Canvas class
-in non-interactive situations or combining it with other GUI toolsets.</p>
-<p>The QtCanvas constructor may have positional and keyword arguments. The
-positional arguments are passed to the QtOpenGL.QGLWidget constructor,
-while the keyword arguments are passed to the canvas.Canvas constructor.</p>
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.getSize">
-<code class="descname">getSize</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.getSize"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.getSize" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the size of this canvas</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.saneSize">
-<code class="descname">saneSize</code><span class="sig-paren">(</span><em>width=-1</em>, <em>height=-1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.saneSize"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.saneSize" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return a cleverly resized canvas size.</p>
-<p>Computes a new size for the canvas, while trying to keep its
-current aspect ratio. Specified positive values are returned
-unchanged.</p>
-<table class="docutils field-list" frame="void" rules="none">
-<col class="field-name" />
-<col class="field-body" />
-<tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>width</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Requested width of the canvas. If &lt;=0, it is automatically
-computed from height and canvas aspect ratio, or set equal to
-canvas width.</li>
-<li><strong>height</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Requested height of the canvas. If &lt;=0, it is automatically
-computed from width and canvas aspect ratio, or set equal to
-canvas height.</li>
-</ul>
-</td>
-</tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><ul class="simple">
-<li><strong>width</strong> (<em>int</em>) – Adjusted canvas width.</li>
-<li><strong>height</strong> (<em>int</em>) – Adjusted canvas height.</li>
-</ul>
-</p>
-</td>
-</tr>
-</tbody>
-</table>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.changeSize">
-<code class="descname">changeSize</code><span class="sig-paren">(</span><em>width</em>, <em>height</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.changeSize"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.changeSize" title="Permalink to this definition">¶</a></dt>
-<dd><p>Resize the canvas to (width x height).</p>
-<p>If a negative value is given for either width or height,
-the corresponding size is set equal to the maximum visible size
-(the size of the central widget of the main window).</p>
-<p>Note that this may not have the expected result when multiple
-viewports are used.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.image">
-<code class="descname">image</code><span class="sig-paren">(</span><em>w=-1</em>, <em>h=-1</em>, <em>remove_alpha=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.image"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.image" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the current OpenGL rendering in an image format.</p>
-<table class="docutils field-list" frame="void" rules="none">
-<col class="field-name" />
-<col class="field-body" />
-<tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>w</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Requested width of the image (in pixels). If &lt;=0, automatically
-computed from height and canvas aspect ratio, or set equal to
-canvas width.</li>
-<li><strong>h</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Requested height of the image (in pixels). If &lt;=0, automatically
-computed from width and canvas aspect ratio, or set equal to
-canvas height.</li>
-<li><strong>remove_alpha</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True (default), the alpha channel is removed from the image.</li>
-</ul>
-</td>
-</tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><strong>qim</strong> (<em>QImage</em>) – The current OpenGL rendering as a QImage of the specified size.</p>
-</td>
-</tr>
-</tbody>
-</table>
-<p class="rubric">Notes</p>
-<p>The returned image can be written directly to an image file with
-<code class="docutils literal notranslate"><span class="pre">qim.save(filename)</span></code>.</p>
-<div class="admonition seealso">
-<p class="first admonition-title">See also</p>
-<dl class="last docutils">
-<dt><a class="reference internal" href="#gui.viewport.QtCanvas.rgb" title="gui.viewport.QtCanvas.rgb"><code class="xref py py-meth docutils literal notranslate"><span class="pre">rgb()</span></code></a></dt>
-<dd>returns the canvas rendering as a numpy ndarray</dd>
-</dl>
-</div>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.rgb">
-<code class="descname">rgb</code><span class="sig-paren">(</span><em>w=-1</em>, <em>h=-1</em>, <em>remove_alpha=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.rgb"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.rgb" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the current OpenGL rendering in an array format.</p>
-<table class="docutils field-list" frame="void" rules="none">
-<col class="field-name" />
-<col class="field-body" />
-<tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>w</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Requested width of the image (in pixels). If &lt;=0, automatically
-computed from height and canvas aspect ratio, or set equal to
-canvas width.</li>
-<li><strong>h</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Requested height of the image (in pixels). If &lt;=0, automatically
-computed from width and canvas aspect ratio, or set equal to
-canvas height.</li>
-<li><strong>remove_alpha</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True (default), the alpha channel is removed from the image.</li>
-</ul>
-</td>
-</tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><strong>ar</strong> (<em>array</em>) – The current OpenGL rendering as a numpy array of type uint.
-Its shape is (w,h,3) if remove_alpha is True (default)
-or (w,h,4) if remove_alpha is False.</p>
-</td>
-</tr>
-</tbody>
-</table>
-<div class="admonition seealso">
-<p class="first admonition-title">See also</p>
-<dl class="last docutils">
-<dt><a class="reference internal" href="#gui.viewport.QtCanvas.image" title="gui.viewport.QtCanvas.image"><code class="xref py py-meth docutils literal notranslate"><span class="pre">image()</span></code></a></dt>
-<dd>return the current rendering as an image</dd>
-</dl>
-</div>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.outline">
-<code class="descname">outline</code><span class="sig-paren">(</span><em>size=(0</em>, <em>0)</em>, <em>profile='luminance'</em>, <em>level=0.5</em>, <em>bgcolor=None</em>, <em>nproc=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.outline"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.outline" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the outline of the current rendering</p>
-<p>Parameters:</p>
-<ul class="simple">
-<li><cite>size</cite>: a tuple of ints (w,h) specifying the size of the image to
-be used in outline detection. A non-positive value will be set
-automatically from the current canvas size or aspect ratio.</li>
-<li><cite>profile</cite>: the function used to translate pixel colors into a single
-value. The default is to use the luminance of the pixel color.</li>
-<li><cite>level</cite>: isolevel at which to construct the outline.</li>
-<li><cite>bgcolor</cite>: a color that is to be interpreted as background color
-and will get a pixel value -0.5.</li>
-<li><cite>nproc</cite>: number of processors to be used in the image processing.
-Default is to use as many as available.</li>
-</ul>
-<p>Returns the outline as a Formex of plexitude 2.</p>
-<p>Note:</p>
-<ul class="simple">
-<li>‘luminance’ is currently the only profile implemented.</li>
-<li><cite>bgcolor</cite> is currently experimental.</li>
-</ul>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.setCursorShape">
-<code class="descname">setCursorShape</code><span class="sig-paren">(</span><em>shape</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.setCursorShape"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.setCursorShape" title="Permalink to this definition">¶</a></dt>
-<dd><p>Set the cursor shape to shape</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.setCursorShapeFromFunc">
-<code class="descname">setCursorShapeFromFunc</code><span class="sig-paren">(</span><em>func</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.setCursorShapeFromFunc"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.setCursorShapeFromFunc" title="Permalink to this definition">¶</a></dt>
-<dd><p>Set the cursor shape to shape</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.getMouseFunc">
-<code class="descname">getMouseFunc</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.getMouseFunc"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.getMouseFunc" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the mouse function bound to self.button and self.mod</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.mouse_rectangle">
-<code class="descname">mouse_rectangle</code><span class="sig-paren">(</span><em>x</em>, <em>y</em>, <em>action</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.mouse_rectangle"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.mouse_rectangle" title="Permalink to this definition">¶</a></dt>
-<dd><p>Process mouse events during interactive rectangle zooming.</p>
-<p>On PRESS, record the mouse position.
-On MOVE, create a rectangular zoom window.
-On RELEASE, zoom to the picked rectangle.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.start_selection">
-<code class="descname">start_selection</code><span class="sig-paren">(</span><em>mode</em>, <em>filter</em>, <em>pickable=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.start_selection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.start_selection" title="Permalink to this definition">¶</a></dt>
-<dd><p>Start an interactive picking mode.</p>
-<p>If selection mode was already started, mode is disregarded and
-this can be used to change the filter method.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.wait_selection">
-<code class="descname">wait_selection</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.wait_selection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.wait_selection" title="Permalink to this definition">¶</a></dt>
-<dd><p>Wait for the user to interactively make a selection.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.finish_selection">
-<code class="descname">finish_selection</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.finish_selection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.finish_selection" title="Permalink to this definition">¶</a></dt>
-<dd><p>End an interactive picking mode.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.accept_selection">
-<code class="descname">accept_selection</code><span class="sig-paren">(</span><em>clear=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.accept_selection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.accept_selection" title="Permalink to this definition">¶</a></dt>
-<dd><p>Accept or cancel an interactive picking mode.</p>
-<p>If clear == True, the current selection is cleared.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.cancel_selection">
-<code class="descname">cancel_selection</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.cancel_selection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.cancel_selection" title="Permalink to this definition">¶</a></dt>
-<dd><p>Cancel an interactive picking mode and clear the selection.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.pick">
-<code class="descname">pick</code><span class="sig-paren">(</span><em>mode='actor'</em>, <em>oneshot=False</em>, <em>func=None</em>, <em>filter=None</em>, <em>pickable=None</em>, <em>_rect=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.pick"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.pick" title="Permalink to this definition">¶</a></dt>
-<dd><p>Interactively pick objects from the viewport.</p>
-<ul>
-<li><p class="first"><cite>mode</cite>: defines what to pick : one of
-<code class="docutils literal notranslate"><span class="pre">['actor','element','point','number','edge']</span></code></p>
-</li>
-<li><p class="first"><cite>oneshot</cite>: if True, the function returns as soon as the user ends
-a picking operation. The default is to let the user
-modify his selection and only to return after an explicit
-cancel (ESC or right mouse button).</p>
-</li>
-<li><p class="first"><cite>func</cite>: if specified, this function will be called after each
-atomic pick operation. The Collection with the currently selected
-objects is passed as an argument. This can e.g. be used to highlight
-the selected objects during picking.</p>
-</li>
-<li><p class="first"><cite>filter</cite>: defines what elements to retain from the selection: one of
-<code class="docutils literal notranslate"><span class="pre">[None,'single','closest,'connected']</span></code>.</p>
-<ul>
-<li><p class="first">None (default) will return the complete selection.</p>
-</li>
-<li><p class="first">‘closest’ will only keep the element closest to the user.</p>
-</li>
-<li><p class="first">‘connected’ will only keep elements connected to</p>
-<ul class="simple">
-<li>the closest element (set picked)</li>
-<li>what is already in the selection (add picked).</li>
-</ul>
-<p>Currently this only works when picking mode is ‘element’ and
-for Actors having a partitionByConnection method.</p>
-</li>
-</ul>
-</li>
-</ul>
-<p>Returns a (possibly empty) Collection with the picked items.
-After return, the value of the pf.canvas.selection_accepted variable
-can be tested to find how the picking operation was exited:
-True means accepted (right mouse click, ENTER key, or OK button),
-False means canceled (ESC key, or Cancel button). In the latter case,
-the returned Collection is always empty.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.pickNumbers">
-<code class="descname">pickNumbers</code><span class="sig-paren">(</span><em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.pickNumbers"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.pickNumbers" title="Permalink to this definition">¶</a></dt>
-<dd><p>Go into number picking mode and return the selection.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.mouse_rect_pick_events">
-<code class="descname">mouse_rect_pick_events</code><span class="sig-paren">(</span><em>rect=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.mouse_rect_pick_events"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.mouse_rect_pick_events" title="Permalink to this definition">¶</a></dt>
-<dd><p>Create the events for a mouse rectangle pick.</p>
-<table class="docutils field-list" frame="void" rules="none">
-<col class="field-name" />
-<col class="field-body" />
-<tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>rect</strong> (<em>tuple of ints</em><em>, </em><em>optional</em>) – A tuple (x0,y0,x1,y1) specifying the top left corner and the
-bottom right corner of the rectangular are to be picked. Values
-are in pixels relative to the canvas widget.
-If not provided, the whole canvas area will be picked.</td>
-</tr>
-<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>list</em> – A nested list of events. The list contains two sublists. The first
-holds the events to make the rectangle pick:<ul class="simple">
-<li>Press the left button mouse at (x0,y0).</li>
-<li>Move the mouse while holding the left button pressed to (x1,y1).</li>
-<li>Release the left mouse button at (x1,y1).</li>
-</ul>
-<p>The second sublist holds the events to accept the picked area:</p>
-<ul class="simple">
-<li>Press the right mouse button at (x1,y1).</li>
-<li>Release the right mouse button at (x1,y1).</li>
-</ul>
-</td>
-</tr>
-</tbody>
-</table>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.idraw">
-<code class="descname">idraw</code><span class="sig-paren">(</span><em>mode='point'</em>, <em>npoints=-1</em>, <em>zplane=0.0</em>, <em>func=None</em>, <em>coords=None</em>, <em>preview=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.idraw"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.idraw" title="Permalink to this definition">¶</a></dt>
-<dd><p>Interactively draw on the canvas.</p>
-<p>This function allows the user to interactively create points in 3D
-space and collects the subsequent points in a Coords object. The
-interpretation of these points is left to the caller.</p>
-<ul class="simple">
-<li><cite>mode</cite>: one of the drawing modes, specifying the kind of objects you
-want to draw. This is passed to the specified <cite>func</cite>.</li>
-<li><cite>npoints</cite>: If -1, the user can create any number of points. When &gt;=0,
-the function will return when the total number of points in the
-collection reaches the specified value.</li>
-<li><cite>zplane</cite>: the depth of the z-plane on which the 2D drawing is done.</li>
-<li><cite>func</cite>: a function that is called after each atomic drawing
-operation. It is typically used to draw a preview using the current
-set of points. The function is passed the current Coords and the
-<cite>mode</cite> as arguments.</li>
-<li><cite>coords</cite>: an initial set of coordinates to which the newly created
-points should be added. If specified, <cite>npoints</cite> also counts these
-initial points.</li>
-<li><cite>preview</cite>: <strong>Experimental</strong> If True, the preview funcion will also
-be called during mouse movement with a pressed button, allowing to
-preview the result before a point is created.</li>
-</ul>
-<p>The drawing operation is finished when the number of requested points
-has been reached, or when the user clicks the right mouse button or
-hits ‘ENTER’.
-The return value is a (n,3) shaped Coords array.
-To know in which way the drawing was finished check
-pf.canvas.draw_accepted: True means mouse right click / ENTER,
-False means ESC button on keyboard.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.start_draw">
-<code class="descname">start_draw</code><span class="sig-paren">(</span><em>mode</em>, <em>zplane</em>, <em>coords</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.start_draw"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.start_draw" title="Permalink to this definition">¶</a></dt>
-<dd><p>Start an interactive drawing mode.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.finish_draw">
-<code class="descname">finish_draw</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.finish_draw"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.finish_draw" title="Permalink to this definition">¶</a></dt>
-<dd><p>End an interactive drawing mode.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.accept_draw">
-<code class="descname">accept_draw</code><span class="sig-paren">(</span><em>clear=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.accept_draw"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.accept_draw" title="Permalink to this definition">¶</a></dt>
-<dd><p>Cancel an interactive drawing mode.</p>
-<p>If clear == True, the current drawing is cleared.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.cancel_draw">
-<code class="descname">cancel_draw</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.cancel_draw"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.cancel_draw" title="Permalink to this definition">¶</a></dt>
-<dd><p>Cancel an interactive drawing mode and clear the drawing.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.mouse_draw">
-<code class="descname">mouse_draw</code><span class="sig-paren">(</span><em>x</em>, <em>y</em>, <em>action</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.mouse_draw"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.mouse_draw" title="Permalink to this definition">¶</a></dt>
-<dd><p>Process mouse events during interactive drawing.</p>
-<p>On PRESS, do nothing.
-On MOVE, do nothing.
-On RELEASE, add the point to the point list.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.drawLinesInter">
-<code class="descname">drawLinesInter</code><span class="sig-paren">(</span><em>mode='line'</em>, <em>oneshot=False</em>, <em>func=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.drawLinesInter"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.drawLinesInter" title="Permalink to this definition">¶</a></dt>
-<dd><p>Interactively draw lines on the canvas.</p>
-<ul class="simple">
-<li>oneshot: if True, the function returns as soon as the user ends
-a drawing operation. The default is to let the user
-draw multiple lines and only to return after an explicit
-cancel (ESC or right mouse button).</li>
-<li>func: if specified, this function will be called after each
-atomic drawing operation. The current drawing is passed as
-an argument. This can e.g. be used to show the drawing.</li>
-</ul>
-<p>When the drawing operation is finished, the drawing is returned.
-The return value is a (n,2,2) shaped array.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.start_drawing">
-<code class="descname">start_drawing</code><span class="sig-paren">(</span><em>mode</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.start_drawing"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.start_drawing" title="Permalink to this definition">¶</a></dt>
-<dd><p>Start an interactive line drawing mode.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.wait_drawing">
-<code class="descname">wait_drawing</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.wait_drawing"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.wait_drawing" title="Permalink to this definition">¶</a></dt>
-<dd><p>Wait for the user to interactively draw a line.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.finish_drawing">
-<code class="descname">finish_drawing</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.finish_drawing"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.finish_drawing" title="Permalink to this definition">¶</a></dt>
-<dd><p>End an interactive drawing mode.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.accept_drawing">
-<code class="descname">accept_drawing</code><span class="sig-paren">(</span><em>clear=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.accept_drawing"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.accept_drawing" title="Permalink to this definition">¶</a></dt>
-<dd><p>Cancel an interactive drawing mode.</p>
-<p>If clear == True, the current drawing is cleared.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.cancel_drawing">
-<code class="descname">cancel_drawing</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.cancel_drawing"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.cancel_drawing" title="Permalink to this definition">¶</a></dt>
-<dd><p>Cancel an interactive drawing mode and clear the drawing.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.edit_drawing">
-<code class="descname">edit_drawing</code><span class="sig-paren">(</span><em>mode</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.edit_drawing"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.edit_drawing" title="Permalink to this definition">¶</a></dt>
-<dd><p>Edit an interactive drawing.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.dynarot">
-<code class="descname">dynarot</code><span class="sig-paren">(</span><em>x</em>, <em>y</em>, <em>action</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.dynarot"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.dynarot" title="Permalink to this definition">¶</a></dt>
-<dd><p>Perform dynamic rotation operation.</p>
-<p>This function processes mouse button events controlling a dynamic
-rotation operation. The action is one of PRESS, MOVE or RELEASE.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.dynapan">
-<code class="descname">dynapan</code><span class="sig-paren">(</span><em>x</em>, <em>y</em>, <em>action</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.dynapan"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.dynapan" title="Permalink to this definition">¶</a></dt>
-<dd><p>Perform dynamic pan operation.</p>
-<p>This function processes mouse button events controlling a dynamic
-pan operation. The action is one of PRESS, MOVE or RELEASE.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.dynazoom">
-<code class="descname">dynazoom</code><span class="sig-paren">(</span><em>x</em>, <em>y</em>, <em>action</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.dynazoom"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.dynazoom" title="Permalink to this definition">¶</a></dt>
-<dd><p>Perform dynamic zoom operation.</p>
-<p>This function processes mouse button events controlling a dynamic
-zoom operation. The action is one of PRESS, MOVE or RELEASE.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.wheel_zoom">
-<code class="descname">wheel_zoom</code><span class="sig-paren">(</span><em>delta</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.wheel_zoom"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.wheel_zoom" title="Permalink to this definition">¶</a></dt>
-<dd><p>Zoom by rotating a wheel over an angle delta</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.emit_done">
-<code class="descname">emit_done</code><span class="sig-paren">(</span><em>x</em>, <em>y</em>, <em>action</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.emit_done"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.emit_done" title="Permalink to this definition">¶</a></dt>
-<dd><p>Emit a DONE event by clicking the mouse.</p>
-<p>This is equivalent to pressing the ENTER button.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.emit_cancel">
-<code class="descname">emit_cancel</code><span class="sig-paren">(</span><em>x</em>, <em>y</em>, <em>action</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.emit_cancel"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.emit_cancel" title="Permalink to this definition">¶</a></dt>
-<dd><p>Emit a CANCEL event by clicking the mouse.</p>
-<p>This is equivalent to pressing the ESC button.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.draw_state_rect">
-<code class="descname">draw_state_rect</code><span class="sig-paren">(</span><em>x</em>, <em>y</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.draw_state_rect"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.draw_state_rect" title="Permalink to this definition">¶</a></dt>
-<dd><p>Store the pos and draw a rectangle to it.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.mouse_pick">
-<code class="descname">mouse_pick</code><span class="sig-paren">(</span><em>x</em>, <em>y</em>, <em>action</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.mouse_pick"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.mouse_pick" title="Permalink to this definition">¶</a></dt>
-<dd><p>Process mouse events during interactive picking.</p>
-<p>On PRESS, record the mouse position.
-On MOVE, create a rectangular picking window.
-On RELEASE, pick the objects inside the rectangle.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.draw_state_line">
-<code class="descname">draw_state_line</code><span class="sig-paren">(</span><em>x</em>, <em>y</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.draw_state_line"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.draw_state_line" title="Permalink to this definition">¶</a></dt>
-<dd><p>Store the pos and draw a line to it.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.mouse_draw_line">
-<code class="descname">mouse_draw_line</code><span class="sig-paren">(</span><em>x</em>, <em>y</em>, <em>action</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.mouse_draw_line"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.mouse_draw_line" title="Permalink to this definition">¶</a></dt>
-<dd><p>Process mouse events during interactive drawing.</p>
-<p>On PRESS, record the mouse position.
-On MOVE, draw a line.
-On RELEASE, add the line to the drawing.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.mousePressEvent">
-<code class="descname">mousePressEvent</code><span class="sig-paren">(</span><em>e</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.mousePressEvent"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.mousePressEvent" title="Permalink to this definition">¶</a></dt>
-<dd><p>Process a mouse press event.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.mouseMoveEvent">
-<code class="descname">mouseMoveEvent</code><span class="sig-paren">(</span><em>e</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.mouseMoveEvent"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.mouseMoveEvent" title="Permalink to this definition">¶</a></dt>
-<dd><p>Process a mouse move event.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.mouseReleaseEvent">
-<code class="descname">mouseReleaseEvent</code><span class="sig-paren">(</span><em>e</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.mouseReleaseEvent"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.mouseReleaseEvent" title="Permalink to this definition">¶</a></dt>
-<dd><p>Process a mouse release event.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="gui.viewport.QtCanvas.wheelEvent">
-<code class="descname">wheelEvent</code><span class="sig-paren">(</span><em>e</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#QtCanvas.wheelEvent"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.QtCanvas.wheelEvent" title="Permalink to this definition">¶</a></dt>
-<dd><p>Process a wheel event.</p>
-</dd></dl>
-
-</dd></dl>
-
+<span id="gui-viewport-multiple-opengl-viewports-in-a-qt-widget"></span><span id="sec-ref-gui-viewport"></span><h1>57. <a class="reference internal" href="#module-gui.viewport" title="gui.viewport: Multiple OpenGL viewports in a Qt widget."><code class="xref py py-mod docutils literal notranslate"><span class="pre">gui.viewport</span></code></a> — Multiple OpenGL viewports in a Qt widget.<a class="headerlink" href="#module-gui.viewport" title="Permalink to this headline">¶</a></h1>
+<p>This module provides the MultiCanvas class which allows for multiple
+OpenGL viewports in a single Qt OpenGL widget.</p>
 <dl class="class">
 <dt id="gui.viewport.MultiCanvas">
 <em class="property">class </em><code class="descclassname">gui.viewport.</code><code class="descname">MultiCanvas</code><span class="sig-paren">(</span><em>parent=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#MultiCanvas"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.MultiCanvas" title="Permalink to this definition">¶</a></dt>
-<dd><p>An OpenGL canvas with multiple viewports and QT interaction.</p>
+<dd><p>An OpenGL canvas with multiple viewports.</p>
 <p>The MultiCanvas implements a central QT widget containing one or more
 QtCanvas widgets.</p>
 <dl class="method">
@@ -794,92 +232,6 @@ Default is to copy settings of the current viewport.</p>
 </dd></dl>
 
 </div>
-<div class="section" id="functions-defined-in-module-gui-viewport">
-<h2>50.2. Functions defined in module gui.viewport<a class="headerlink" href="#functions-defined-in-module-gui-viewport" title="Permalink to this headline">¶</a></h2>
-<dl class="function">
-<dt id="gui.viewport.dotpr">
-<code class="descclassname">gui.viewport.</code><code class="descname">dotpr</code><span class="sig-paren">(</span><em>v</em>, <em>w</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#dotpr"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.dotpr" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the dot product of vectors v and w</p>
-</dd></dl>
-
-<dl class="function">
-<dt id="gui.viewport.length">
-<code class="descclassname">gui.viewport.</code><code class="descname">length</code><span class="sig-paren">(</span><em>v</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#length"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.length" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the length of the vector v</p>
-</dd></dl>
-
-<dl class="function">
-<dt id="gui.viewport.projection">
-<code class="descclassname">gui.viewport.</code><code class="descname">projection</code><span class="sig-paren">(</span><em>v</em>, <em>w</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#projection"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.projection" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the (signed) length of the projection of vector v on vector w.</p>
-</dd></dl>
-
-<dl class="function">
-<dt id="gui.viewport.setOpenGLFormat">
-<code class="descclassname">gui.viewport.</code><code class="descname">setOpenGLFormat</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#setOpenGLFormat"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.setOpenGLFormat" title="Permalink to this definition">¶</a></dt>
-<dd><p>Set the correct OpenGL format.</p>
-<p>On a correctly installed system, the default should do well.
-The default OpenGL format can be changed by command line options:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">--</span><span class="n">dri</span>   <span class="p">:</span> <span class="n">use</span> <span class="n">the</span> <span class="n">Direct</span> <span class="n">Rendering</span> <span class="n">Infrastructure</span><span class="p">,</span> <span class="k">if</span> <span class="n">available</span>
-<span class="o">--</span><span class="n">nodri</span> <span class="p">:</span> <span class="n">do</span> <span class="ow">not</span> <span class="n">use</span> <span class="n">the</span> <span class="n">DRI</span>
-<span class="o">--</span><span class="n">opengl</span> <span class="p">:</span> <span class="nb">set</span> <span class="n">the</span> <span class="n">opengl</span> <span class="n">version</span>
-<span class="o">--</span><span class="p">(</span><span class="n">no</span><span class="p">)</span><span class="n">multisample</span>
-</pre></div>
-</div>
-</dd></dl>
-
-<dl class="function">
-<dt id="gui.viewport.OpenGLFormat">
-<code class="descclassname">gui.viewport.</code><code class="descname">OpenGLFormat</code><span class="sig-paren">(</span><em>fmt=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#OpenGLFormat"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.OpenGLFormat" title="Permalink to this definition">¶</a></dt>
-<dd><p>Report information about the OpenGL format.</p>
-</dd></dl>
-
-<dl class="function">
-<dt id="gui.viewport.OpenGLSupportedVersions">
-<code class="descclassname">gui.viewport.</code><code class="descname">OpenGLSupportedVersions</code><span class="sig-paren">(</span><em>flags</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#OpenGLSupportedVersions"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.OpenGLSupportedVersions" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the supported OpenGL version.</p>
-<p>flags is the return value of QGLFormat.OpenGLVersionFlag()</p>
-<p>Returns a list with tuple (k,v) where k is a string describing an Opengl
-version and v is True or False.</p>
-</dd></dl>
-
-<dl class="function">
-<dt id="gui.viewport.OpenGLVersions">
-<code class="descclassname">gui.viewport.</code><code class="descname">OpenGLVersions</code><span class="sig-paren">(</span><em>fmt=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#OpenGLVersions"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.OpenGLVersions" title="Permalink to this definition">¶</a></dt>
-<dd><p>Report information about the supported OpenGL versions.</p>
-</dd></dl>
-
-<dl class="function">
-<dt id="gui.viewport.drawDot">
-<code class="descclassname">gui.viewport.</code><code class="descname">drawDot</code><span class="sig-paren">(</span><em>x</em>, <em>y</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#drawDot"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.drawDot" title="Permalink to this definition">¶</a></dt>
-<dd><p>Draw a dot at canvas coordinates (x,y).</p>
-</dd></dl>
-
-<dl class="function">
-<dt id="gui.viewport.drawLine">
-<code class="descclassname">gui.viewport.</code><code class="descname">drawLine</code><span class="sig-paren">(</span><em>x1</em>, <em>y1</em>, <em>x2</em>, <em>y2</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#drawLine"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.drawLine" title="Permalink to this definition">¶</a></dt>
-<dd><p>Draw a straight line from (x1,y1) to (x2,y2) in canvas coordinates.</p>
-</dd></dl>
-
-<dl class="function">
-<dt id="gui.viewport.drawGrid">
-<code class="descclassname">gui.viewport.</code><code class="descname">drawGrid</code><span class="sig-paren">(</span><em>x1</em>, <em>y1</em>, <em>x2</em>, <em>y2</em>, <em>nx</em>, <em>ny</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#drawGrid"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.drawGrid" title="Permalink to this definition">¶</a></dt>
-<dd><p>Draw a rectangular grid of lines</p>
-<p>The rectangle has (x1,y1) and and (x2,y2) as opposite corners.
-There are (nx,ny) subdivisions along the (x,y)-axis. So the grid
-has (nx+1) * (ny+1) lines. nx=ny=1 draws a rectangle.
-nx=0 draws 1 vertical line (at x1). nx=-1 draws no vertical lines.
-ny=0 draws 1 horizontal line (at y1). ny=-1 draws no horizontal lines.</p>
-</dd></dl>
-
-<dl class="function">
-<dt id="gui.viewport.drawRect">
-<code class="descclassname">gui.viewport.</code><code class="descname">drawRect</code><span class="sig-paren">(</span><em>x1</em>, <em>y1</em>, <em>x2</em>, <em>y2</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/viewport.html#drawRect"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.viewport.drawRect" title="Permalink to this definition">¶</a></dt>
-<dd><p>Draw the circumference of a rectangle.</p>
-</dd></dl>
-
-</div>
-</div>
 
 
           </div>
@@ -898,12 +250,12 @@ ny=0 draws 1 horizontal line (at y1). ny=-1 draws no horizontal lines.</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="gui.views.html" title="51. gui.views — Predefined camera viewing directions"
+          <a href="gui.views.html" title="58. gui.views — Predefined camera viewing directions"
              >next</a> |</li>
         <li class="right" >
-          <a href="gui.toolbar.html" title="49. gui.toolbar — Toolbars for the pyFormex GUI."
+          <a href="gui.toolbar.html" title="56. gui.toolbar — Toolbars for the pyFormex GUI."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -911,7 +263,7 @@ ny=0 draws 1 horizontal line (at y1). ny=-1 draws no horizontal lines.</p>
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 25, 2021.
+      Last updated on Mar 24, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

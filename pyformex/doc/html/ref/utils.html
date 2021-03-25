@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>28. utils — A collection of miscellaneous utility functions. &#8212; pyFormex 2.4 documentation</title>
+    <title>41. utils — A collection of miscellaneous utility functions. &#8212; pyFormex 2.5 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -43,8 +43,8 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="29. varray — Working with variable width tables." href="varray.html" />
-    <link rel="prev" title="27. trisurface — Operations on triangulated surfaces." href="trisurface.html" />
+    <link rel="next" title="42. varray — Working with variable width tables." href="varray.html" />
+    <link rel="prev" title="40. trisurface — Operations on triangulated surfaces." href="trisurface.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -66,12 +66,12 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="varray.html" title="29. varray — Working with variable width tables."
+          <a href="varray.html" title="42. varray — Working with variable width tables."
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="trisurface.html" title="27. trisurface — Operations on triangulated surfaces."
+          <a href="trisurface.html" title="40. trisurface — Operations on triangulated surfaces."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -83,20 +83,20 @@
 
   <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">28. <code class="docutils literal notranslate"><span class="pre">utils</span></code> — A collection of miscellaneous utility functions.</a><ul>
-<li><a class="reference internal" href="#module-attributes">28.1. Module attributes</a></li>
-<li><a class="reference internal" href="#classes-defined-in-module-utils">28.2. Classes defined in module utils</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-utils">28.3. Functions defined in module utils</a></li>
+<li><a class="reference internal" href="#">41. <code class="docutils literal notranslate"><span class="pre">utils</span></code> — A collection of miscellaneous utility functions.</a><ul>
+<li><a class="reference internal" href="#module-attributes">41.1. Module attributes</a></li>
+<li><a class="reference internal" href="#classes-defined-in-module-utils">41.2. Classes defined in module utils</a></li>
+<li><a class="reference internal" href="#functions-defined-in-module-utils">41.3. Functions defined in module utils</a></li>
 </ul>
 </li>
 </ul>
 
   <h4>Previous topic</h4>
   <p class="topless"><a href="trisurface.html"
-                        title="previous chapter">27. <code class="docutils literal notranslate"><span class="pre">trisurface</span></code> — Operations on triangulated surfaces.</a></p>
+                        title="previous chapter">40. <code class="docutils literal notranslate"><span class="pre">trisurface</span></code> — Operations on triangulated surfaces.</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="varray.html"
-                        title="next chapter">29. <code class="docutils literal notranslate"><span class="pre">varray</span></code> — Working with variable width tables.</a></p>
+                        title="next chapter">42. <code class="docutils literal notranslate"><span class="pre">varray</span></code> — Working with variable width tables.</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -119,14 +119,14 @@
           <div class="body" role="main">
             
   <div class="section" id="module-utils">
-<span id="utils-a-collection-of-miscellaneous-utility-functions"></span><span id="sec-ref-utils"></span><h1>28. <a class="reference internal" href="#module-utils" title="utils: A collection of miscellaneous utility functions."><code class="xref py py-mod docutils literal notranslate"><span class="pre">utils</span></code></a> — A collection of miscellaneous utility functions.<a class="headerlink" href="#module-utils" title="Permalink to this headline">¶</a></h1>
+<span id="utils-a-collection-of-miscellaneous-utility-functions"></span><span id="sec-ref-utils"></span><h1>41. <a class="reference internal" href="#module-utils" title="utils: A collection of miscellaneous utility functions."><code class="xref py py-mod docutils literal notranslate"><span class="pre">utils</span></code></a> — A collection of miscellaneous utility functions.<a class="headerlink" href="#module-utils" title="Permalink to this headline">¶</a></h1>
 <p>The pyformex.utils module contains a wide variety of utilitary functions.
 Because there are so many and they are so widely used, the utils module
 is imported in the environment where scripts and apps are executed, so
 that users can always call the utils functions without explicitely
 importing the module.</p>
 <div class="section" id="module-attributes">
-<h2>28.1. Module attributes<a class="headerlink" href="#module-attributes" title="Permalink to this headline">¶</a></h2>
+<h2>41.1. Module attributes<a class="headerlink" href="#module-attributes" title="Permalink to this headline">¶</a></h2>
 <dl class="attribute">
 <dt id="utils.FileTypes">
 <code class="descclassname">utils.</code><code class="descname">FileTypes</code><a class="headerlink" href="#utils.FileTypes" title="Permalink to this definition">¶</a></dt>
@@ -169,6 +169,7 @@ an instance of <a class="reference internal" href="#utils.FileType" title="utils
 <span class="go">postproc = &#39;Postproc scripts (*.post.py)&#39;</span>
 <span class="go">pyformex = &#39;pyFormex scripts (*.py *.pye)&#39;</span>
 <span class="go">pyf = &#39;pyFormex projects (*.pyf)&#39;</span>
+<span class="go">python = &#39;Python files (*.py)&#39;</span>
 <span class="go">pzf = &#39;pyFormex zip files (*.pzf)&#39;</span>
 <span class="go">smesh = &#39;Tetgen surface mesh files (*.smesh)&#39;</span>
 <span class="go">stl = &#39;STL files (*.stl)&#39;</span>
@@ -183,7 +184,7 @@ an instance of <a class="reference internal" href="#utils.FileType" title="utils
 </div>
 </div>
 <div class="section" id="classes-defined-in-module-utils">
-<h2>28.2. Classes defined in module utils<a class="headerlink" href="#classes-defined-in-module-utils" title="Permalink to this headline">¶</a></h2>
+<h2>41.2. Classes defined in module utils<a class="headerlink" href="#classes-defined-in-module-utils" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="utils.FileType">
 <em class="property">class </em><code class="descclassname">utils.</code><code class="descname">FileType</code><span class="sig-paren">(</span><em>key</em>, <em>text</em>, <em>*suffixes</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#FileType"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.FileType" title="Permalink to this definition">¶</a></dt>
@@ -621,7 +622,7 @@ UNIX-like shell command to select all the generated file names.</p>
 
 </div>
 <div class="section" id="functions-defined-in-module-utils">
-<h2>28.3. Functions defined in module utils<a class="headerlink" href="#functions-defined-in-module-utils" title="Permalink to this headline">¶</a></h2>
+<h2>41.3. Functions defined in module utils<a class="headerlink" href="#functions-defined-in-module-utils" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="utils.rev_lookup">
 <code class="descclassname">utils.</code><code class="descname">rev_lookup</code><span class="sig-paren">(</span><em>dictionary</em>, <em>value</em>, <em>default=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#rev_lookup"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.rev_lookup" title="Permalink to this definition">¶</a></dt>
@@ -989,6 +990,12 @@ An empty string means that any extension is accepted.</li>
 <span class="go">[&#39;&#39;, &#39;png&#39;]</span>
 </pre></div>
 </div>
+</dd></dl>
+
+<dl class="function">
+<dt id="utils.setFiletypeFromFilter">
+<code class="descclassname">utils.</code><code class="descname">setFiletypeFromFilter</code><span class="sig-paren">(</span><em>filename</em>, <em>filter</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#setFiletypeFromFilter"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.setFiletypeFromFilter" title="Permalink to this definition">¶</a></dt>
+<dd><p>Set the extension of a filename to an accepted one for filter</p>
 </dd></dl>
 
 <dl class="function">
@@ -1528,6 +1535,16 @@ microlevel execution time.</p>
 <dt id="utils.is_script">
 <code class="descclassname">utils.</code><code class="descname">is_script</code><span class="sig-paren">(</span><em>appname</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#is_script"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.is_script" title="Permalink to this definition">¶</a></dt>
 <dd><p>Checks whether an application name is rather a script name</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>appname</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – The name of a script file or an app.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>bool</em> – True if appname ends with ‘.py’ or ‘.pye’, or contains a ‘/’.</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 <dl class="function">
@@ -1859,23 +1876,6 @@ is in keys.</p>
 </dd></dl>
 
 <dl class="function">
-<dt id="utils.dictStr">
-<code class="descclassname">utils.</code><code class="descname">dictStr</code><span class="sig-paren">(</span><em>d</em>, <em>skipkeys=[]</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#dictStr"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.dictStr" title="Permalink to this definition">¶</a></dt>
-<dd><p>Convert a dict to a string.</p>
-<p>This is much like dict.__str__, but formats all keys as
-strings and prints the items with the keys sorted.</p>
-<p>This function is can be used as replacement for the __str__
-method od dict-like classes.</p>
-<p>A list of strings skipkeys kan be specified, to suppress the
-printing of some special key values.</p>
-<p>Example:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">dictStr</span><span class="p">({</span><span class="s1">&#39;a&#39;</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;b&#39;</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span> <span class="s1">&#39;c&#39;</span><span class="p">:</span><span class="mi">2</span><span class="p">},</span> <span class="p">[</span><span class="s1">&#39;b&#39;</span><span class="p">])</span>
-<span class="go">&quot;{&#39;a&#39;: 0, &#39;c&#39;: 2}&quot;</span>
-</pre></div>
-</div>
-</dd></dl>
-
-<dl class="function">
 <dt id="utils.listFonts">
 <code class="descclassname">utils.</code><code class="descname">listFonts</code><span class="sig-paren">(</span><em>mono=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/utils.html#listFonts"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#utils.listFonts" title="Permalink to this definition">¶</a></dt>
 <dd><p>List the fonts known to the system.</p>
@@ -1963,6 +1963,16 @@ To search other containers, add handlers to iterate over their contents:</p>
 <dt id="utils.is_pyFormex">
 <code class="descclassname">utils.</code><code class="descname">is_pyFormex</code><span class="sig-paren">(</span><em>appname</em><span class="sig-paren">)</span><a class="headerlink" href="#utils.is_pyFormex" title="Permalink to this definition">¶</a></dt>
 <dd><p>Checks whether an application name is rather a script name</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>appname</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – The name of a script file or an app.</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><em>bool</em> – True if appname ends with ‘.py’ or ‘.pye’, or contains a ‘/’.</td>
+</tr>
+</tbody>
+</table>
 </dd></dl>
 
 </div>
@@ -1985,12 +1995,12 @@ To search other containers, add handlers to iterate over their contents:</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="varray.html" title="29. varray — Working with variable width tables."
+          <a href="varray.html" title="42. varray — Working with variable width tables."
              >next</a> |</li>
         <li class="right" >
-          <a href="trisurface.html" title="27. trisurface — Operations on triangulated surfaces."
+          <a href="trisurface.html" title="40. trisurface — Operations on triangulated surfaces."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1998,7 +2008,7 @@ To search other containers, add handlers to iterate over their contents:</p>
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 25, 2021.
+      Last updated on Mar 24, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

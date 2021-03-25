@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>4. arraytools — A collection of numerical utilities. &#8212; pyFormex 2.4 documentation</title>
+    <title>4. arraytools — A collection of numerical utilities. &#8212; pyFormex 2.5 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -43,7 +43,7 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="&lt;no title&gt;" href="script.html" />
+    <link rel="next" title="5. script — Basic pyFormex script functions" href="script.html" />
     <link rel="prev" title="3. mesh — Finite element meshes in pyFormex." href="mesh.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
@@ -66,12 +66,12 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="script.html" title="&lt;no title&gt;"
+          <a href="script.html" title="5. script — Basic pyFormex script functions"
              accesskey="N">next</a> |</li>
         <li class="right" >
           <a href="mesh.html" title="3. mesh — Finite element meshes in pyFormex."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -95,7 +95,7 @@
                         title="previous chapter">3. <code class="docutils literal notranslate"><span class="pre">mesh</span></code> — Finite element meshes in pyFormex.</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="script.html"
-                        title="next chapter">&lt;no title&gt;</a></p>
+                        title="next chapter">5. <code class="docutils literal notranslate"><span class="pre">script</span></code> — Basic pyFormex script functions</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -117,19 +117,7 @@
         <div class="bodywrapper">
           <div class="body" role="main">
             
-  <p>make[3]: Map ‘/home/benedict/prj/pyformex’ wordt binnengegaan
-running build_ext
-building ‘pyformex/lib/<a href="#id1"><span class="problematic" id="id2">misc_</span></a>’ extension
-x86_64-linux-gnu-gcc -pthread -DNDEBUG -g -fwrapv -O2 -Wall -g -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -fPIC -I/usr/lib/python3/dist-packages/numpy/core/include -I/usr/include/python3.7m -c pyformex/lib/<a href="#id3"><span class="problematic" id="id4">misc_</span></a>.c -o build/temp.linux-x86_64-3.7/pyformex/lib/<a href="#id5"><span class="problematic" id="id6">misc_</span></a>.o
-make[3]: Map ‘/home/benedict/prj/pyformex’ wordt verlaten</p>
-<p>The compiled library ‘<a href="#id7"><span class="problematic" id="id8">misc_</span></a>’ is not up to date!
-The compiled library ‘<a href="#id9"><span class="problematic" id="id10">nurbs_</span></a>’ is not up to date!
-Rebuilding pyFormex libraries, please wait
-Running command: cd /home/benedict/prj/pyformex/pyformex/..; make lib3
-..  -<em>- rst -</em>-
-.. pyformex reference manual — arraytools
-.. CREATED WITH pyformex –docmodule: DO NOT EDIT</p>
-<div class="section" id="module-arraytools">
+  <div class="section" id="module-arraytools">
 <span id="arraytools-a-collection-of-numerical-utilities"></span><span id="sec-ref-arraytools"></span><h1>4. <a class="reference internal" href="#module-arraytools" title="arraytools: A collection of numerical utilities."><code class="xref py py-mod docutils literal notranslate"><span class="pre">arraytools</span></code></a> — A collection of numerical utilities.<a class="headerlink" href="#module-arraytools" title="Permalink to this headline">¶</a></h1>
 <p>This module contains a large collection of numerical utilities.
 Many of them are related to processing arrays. Some are similar
@@ -551,6 +539,47 @@ the specified limmits.</p>
 </dd></dl>
 
 <dl class="function">
+<dt id="arraytools.mapArray">
+<code class="descclassname">arraytools.</code><code class="descname">mapArray</code><span class="sig-paren">(</span><em>f</em>, <em>a</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/arraytools.html#mapArray"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#arraytools.mapArray" title="Permalink to this definition">¶</a></dt>
+<dd><p>Map a function f over an array a.</p>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">mapArray</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span><span class="n">x</span><span class="o">*</span><span class="n">x</span><span class="p">,</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">])</span>
+<span class="go">array([1, 4, 9])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">mapArray</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span><span class="n">x</span><span class="o">*</span><span class="n">x</span><span class="p">,</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">],[</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">]])</span>
+<span class="go">array([[ 1,  4],</span>
+<span class="go">       [ 9, 16]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">mapArray</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">2</span><span class="o">*</span><span class="n">x</span><span class="p">,</span> <span class="n">x</span><span class="o">*</span><span class="n">x</span><span class="p">),</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">])</span>
+<span class="go">array([[1, 2, 1],</span>
+<span class="go">       [2, 4, 4],</span>
+<span class="go">       [3, 6, 9]])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="function">
+<dt id="arraytools.addAxis">
+<code class="descclassname">arraytools.</code><code class="descname">addAxis</code><span class="sig-paren">(</span><em>a</em>, <em>axis</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/arraytools.html#addAxis"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#arraytools.addAxis" title="Permalink to this definition">¶</a></dt>
+<dd><p>Add a new axis with length 1 to an array.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>a</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – The array to which to add an axis.</li>
+<li><strong>axi</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – The position of the new axis.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>array</em> – Same type and data as a, but with an added axis of length 1.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Notes</p>
+<p>This is equivalent to <code class="docutils literal notranslate"><span class="pre">np.expand_dims(a,</span> <span class="pre">axis)</span></code>, but easier to remember.</p>
+</dd></dl>
+
+<dl class="function">
 <dt id="arraytools.growAxis">
 <code class="descclassname">arraytools.</code><code class="descname">growAxis</code><span class="sig-paren">(</span><em>a</em>, <em>add</em>, <em>axis=-1</em>, <em>fill=0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/arraytools.html#growAxis"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#arraytools.growAxis" title="Permalink to this definition">¶</a></dt>
 <dd><p>Increase the length of an array axis.</p>
@@ -577,6 +606,13 @@ the value <cite>fill</cite>.</p>
 </tr>
 </tbody>
 </table>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><a class="reference internal" href="#arraytools.resizeAxis" title="arraytools.resizeAxis"><code class="xref py py-func docutils literal notranslate"><span class="pre">resizeAxis()</span></code></a></dt>
+<dd>resize an axis by repeating elements along that axis.</dd>
+</dl>
+</div>
 <p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">growAxis</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">]],</span><span class="mi">2</span><span class="p">)</span>
 <span class="go">array([[1, 2, 3, 0, 0],</span>
@@ -588,6 +624,96 @@ the value <cite>fill</cite>.</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">growAxis</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">]],</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
 <span class="go">array([[1, 2, 3],</span>
 <span class="go">       [4, 5, 6]])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="function">
+<dt id="arraytools.resizeAxis">
+<code class="descclassname">arraytools.</code><code class="descname">resizeAxis</code><span class="sig-paren">(</span><em>a</em>, <em>length</em>, <em>axis=-1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/arraytools.html#resizeAxis"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#arraytools.resizeAxis" title="Permalink to this definition">¶</a></dt>
+<dd><p>Change the length of an array axis by cutting or repeating elements.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>a</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – The array in which to extend n axis.</li>
+<li><strong>length</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – The new length of the axis.</li>
+<li><strong>axis</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Position of the target axis in the array. Default is last (-1).</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first"><em>array</em> – Same type and data as <cite>a</cite>, but with the spefied axis cut at the
+specified length or increased by repeating the elements along that
+axis.</p>
+</td>
+</tr>
+<tr class="field-odd field"><th class="field-name">Raises:</th><td class="field-body"><p class="first last">ValueError: – If the specified axis exceeds the array dimensions.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><a class="reference internal" href="#arraytools.growAxis" title="arraytools.growAxis"><code class="xref py py-func docutils literal notranslate"><span class="pre">growAxis()</span></code></a></dt>
+<dd>increase an axis and fill with a constant value.</dd>
+<dt><a class="reference internal" href="#arraytools.resizeArray" title="arraytools.resizeArray"><code class="xref py py-func docutils literal notranslate"><span class="pre">resizeArray()</span></code></a></dt>
+<dd>resize multiple axes by repeating elements along axes</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">resizeAxis</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">]],</span> <span class="mi">5</span><span class="p">)</span>
+<span class="go">array([[1, 2, 3, 1, 2],</span>
+<span class="go">       [4, 5, 6, 4, 5]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">resizeAxis</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">]],</span> <span class="mi">3</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="go">array([[1, 2, 3],</span>
+<span class="go">       [4, 5, 6],</span>
+<span class="go">       [1, 2, 3]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">resizeAxis</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">]],</span> <span class="mi">2</span><span class="p">)</span>
+<span class="go">array([[1, 2],</span>
+<span class="go">       [4, 5]])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="function">
+<dt id="arraytools.resizeArray">
+<code class="descclassname">arraytools.</code><code class="descname">resizeArray</code><span class="sig-paren">(</span><em>a</em>, <em>shape</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/arraytools.html#resizeArray"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#arraytools.resizeArray" title="Permalink to this definition">¶</a></dt>
+<dd><p>Resize an array to the requested shape, repeating elements along axes.</p>
+<p>Repeatedly applies <a class="reference internal" href="#arraytools.resizeAxis" title="arraytools.resizeAxis"><code class="xref py py-func docutils literal notranslate"><span class="pre">resizeAxis()</span></code></a> to get the desired shape.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>a</strong> (<a class="reference internal" href="../glossary.html#term-array-like"><span class="xref std std-term">array_like</span></a>) – The array in which to extend n axis.</li>
+<li><strong>shape</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#tuple" title="(in Python v3.9)"><em>tuple</em></a>) – The intended shape. The number of axes should be the same as that
+of the input array.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first"><em>array</em> – Same type and data as <cite>a</cite>, but with the specified shape and with
+elements along the axes repeated where the length has increased.</p>
+</td>
+</tr>
+<tr class="field-odd field"><th class="field-name">Raises:</th><td class="field-body"><p class="first last">ValueError: – If the specified axis exceeds the array dimensions.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">resizeArray</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">]],</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">5</span><span class="p">))</span>
+<span class="go">array([[1, 2, 3, 1, 2],</span>
+<span class="go">       [4, 5, 6, 4, 5],</span>
+<span class="go">       [1, 2, 3, 1, 2]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">resizeArray</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">]],</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">array([[1, 2],</span>
+<span class="go">       [4, 5],</span>
+<span class="go">       [1, 2]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">resizeArray</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">]],</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">array([[1, 2],</span>
+<span class="go">       [4, 5]])</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1009,7 +1135,7 @@ the values have been linearly scaled to fill the specified range.</p>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
 <li><strong>s</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – String to appear before the formatted array</li>
-<li><strong>a</strong> (<a class="reference external" href="https://www.riverbankcomputing.com/static/Docs/PyQt5/api/sip/sip-module.html#array" title="(in PyQt v5.15.2)"><em>array</em></a>) – Array to be formatted after the string, with proper vertical
+<li><strong>a</strong> (<a class="reference external" href="https://www.riverbankcomputing.com/static/Docs/PyQt5/api/sip/sip-module.html#array" title="(in PyQt v5.15)"><em>array</em></a>) – Array to be formatted after the string, with proper vertical
 alignment</li>
 </ul>
 </td>
@@ -1057,7 +1183,7 @@ for uint types. See also the examples below.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>a</strong> (<a class="reference external" href="https://www.riverbankcomputing.com/static/Docs/PyQt5/api/sip/sip-module.html#array" title="(in PyQt v5.15.2)"><em>array</em></a>) – Any <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.20)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a> object.</td>
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>a</strong> (<a class="reference external" href="https://www.riverbankcomputing.com/static/Docs/PyQt5/api/sip/sip-module.html#array" title="(in PyQt v5.15)"><em>array</em></a>) – Any <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v1.20)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a> object.</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><ul class="simple">
 <li><em>The string representation of the array as created by its</em></li>
@@ -1095,7 +1221,7 @@ array([0, 1, 2, 3, 4])</p>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
 <li><strong>s</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – String to appear before the formatted array</li>
-<li><strong>a</strong> (<a class="reference external" href="https://www.riverbankcomputing.com/static/Docs/PyQt5/api/sip/sip-module.html#array" title="(in PyQt v5.15.2)"><em>array</em></a>) – Array to be formatted after the string, with proper vertical
+<li><strong>a</strong> (<a class="reference external" href="https://www.riverbankcomputing.com/static/Docs/PyQt5/api/sip/sip-module.html#array" title="(in PyQt v5.15)"><em>array</em></a>) – Array to be formatted after the string, with proper vertical
 alignment</li>
 </ul>
 </td>
@@ -1178,7 +1304,7 @@ after the data will be stripped off</li>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>x</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a><em> or </em><a class="reference external" href="https://www.riverbankcomputing.com/static/Docs/PyQt5/api/sip/sip-module.html#array" title="(in PyQt v5.15.2)"><em>array</em></a><em> (</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em>,</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a><em>)</em>) – The number or numbers to be raised to the specified powers.</li>
+<li><strong>x</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a><em> or </em><a class="reference external" href="https://www.riverbankcomputing.com/static/Docs/PyQt5/api/sip/sip-module.html#array" title="(in PyQt v5.15)"><em>array</em></a><em> (</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em>,</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a><em>)</em>) – The number or numbers to be raised to the specified powers.</li>
 <li><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a>) – Maximal power to raise the numbers to.</li>
 </ul>
 </td>
@@ -1208,7 +1334,7 @@ in <code class="docutils literal notranslate"><span class="pre">range(n+1)</span
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>arg</strong> (<em>float number</em><em> or </em><a class="reference external" href="https://www.riverbankcomputing.com/static/Docs/PyQt5/api/sip/sip-module.html#array" title="(in PyQt v5.15.2)"><em>array</em></a>) – Angle(s) for which the sine is to be returned.
+<li><strong>arg</strong> (<em>float number</em><em> or </em><a class="reference external" href="https://www.riverbankcomputing.com/static/Docs/PyQt5/api/sip/sip-module.html#array" title="(in PyQt v5.15)"><em>array</em></a>) – Angle(s) for which the sine is to be returned.
 By default, angles are specified in degrees (see <code class="docutils literal notranslate"><span class="pre">angle_spec</span></code>).</li>
 <li><strong>angle_spec</strong> (<a class="reference internal" href="#arraytools.DEG" title="arraytools.DEG"><code class="xref py py-attr docutils literal notranslate"><span class="pre">DEG</span></code></a>, <a class="reference internal" href="#arraytools.RAD" title="arraytools.RAD"><code class="xref py py-attr docutils literal notranslate"><span class="pre">RAD</span></code></a> or float) – Multiplier to apply to <code class="docutils literal notranslate"><span class="pre">arg</span></code> before taking the sine.
 The default multiplier DEG makes the argument
@@ -1244,7 +1370,7 @@ are specified in radians.</li>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>arg</strong> (<em>float number</em><em> or </em><a class="reference external" href="https://www.riverbankcomputing.com/static/Docs/PyQt5/api/sip/sip-module.html#array" title="(in PyQt v5.15.2)"><em>array</em></a>) – Angle(s) for which the cosine is to be returned.
+<li><strong>arg</strong> (<em>float number</em><em> or </em><a class="reference external" href="https://www.riverbankcomputing.com/static/Docs/PyQt5/api/sip/sip-module.html#array" title="(in PyQt v5.15)"><em>array</em></a>) – Angle(s) for which the cosine is to be returned.
 By default, angles are specified in degrees (see <code class="docutils literal notranslate"><span class="pre">angle_spec</span></code>).</li>
 <li><strong>angle_spec</strong> (<a class="reference internal" href="#arraytools.DEG" title="arraytools.DEG"><code class="xref py py-attr docutils literal notranslate"><span class="pre">DEG</span></code></a>, <a class="reference internal" href="#arraytools.RAD" title="arraytools.RAD"><code class="xref py py-attr docutils literal notranslate"><span class="pre">RAD</span></code></a> or float) – Multiplier to apply to <code class="docutils literal notranslate"><span class="pre">arg</span></code> before taking the sine.
 The default multiplier DEG makes the argument
@@ -1278,7 +1404,7 @@ are specified in radians.</li>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>arg</strong> (<em>float number</em><em> or </em><a class="reference external" href="https://www.riverbankcomputing.com/static/Docs/PyQt5/api/sip/sip-module.html#array" title="(in PyQt v5.15.2)"><em>array</em></a>) – Angle(s) for which the tangens is to be returned.
+<li><strong>arg</strong> (<em>float number</em><em> or </em><a class="reference external" href="https://www.riverbankcomputing.com/static/Docs/PyQt5/api/sip/sip-module.html#array" title="(in PyQt v5.15)"><em>array</em></a>) – Angle(s) for which the tangens is to be returned.
 By default, angles are specified in degrees (see <code class="docutils literal notranslate"><span class="pre">angle_spec</span></code>).</li>
 <li><strong>angle_spec</strong> (<a class="reference internal" href="#arraytools.DEG" title="arraytools.DEG"><code class="xref py py-attr docutils literal notranslate"><span class="pre">DEG</span></code></a>, <a class="reference internal" href="#arraytools.RAD" title="arraytools.RAD"><code class="xref py py-attr docutils literal notranslate"><span class="pre">RAD</span></code></a> or float) – Multiplier to apply to <code class="docutils literal notranslate"><span class="pre">arg</span></code> before taking the sine.
 The default multiplier DEG makes the argument
@@ -1312,7 +1438,7 @@ are specified in radians.</li>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>arg</strong> (<em>float number</em><em> or </em><a class="reference external" href="https://www.riverbankcomputing.com/static/Docs/PyQt5/api/sip/sip-module.html#array" title="(in PyQt v5.15.2)"><em>array</em></a><em>, </em><em>in the range -1.0 to 1.0.</em>) – Value(s) for which to return the arcsine.</li>
+<li><strong>arg</strong> (<em>float number</em><em> or </em><a class="reference external" href="https://www.riverbankcomputing.com/static/Docs/PyQt5/api/sip/sip-module.html#array" title="(in PyQt v5.15)"><em>array</em></a><em>, </em><em>in the range -1.0 to 1.0.</em>) – Value(s) for which to return the arcsine.</li>
 <li><strong>angle_spec</strong> (<a class="reference internal" href="#arraytools.DEG" title="arraytools.DEG"><code class="xref py py-attr docutils literal notranslate"><span class="pre">DEG</span></code></a>, <a class="reference internal" href="#arraytools.RAD" title="arraytools.RAD"><code class="xref py py-attr docutils literal notranslate"><span class="pre">RAD</span></code></a> or float, nonzero.) – Divisor applied to the resulting angles before returning.
 The default divisor DEG makes the angles be returned in
 degrees. Use RAD to get angles in radians.</li>
@@ -1350,7 +1476,7 @@ The default <code class="docutils literal notranslate"><span class="pre">angle_s
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>arg</strong> (<em>float number</em><em> or </em><a class="reference external" href="https://www.riverbankcomputing.com/static/Docs/PyQt5/api/sip/sip-module.html#array" title="(in PyQt v5.15.2)"><em>array</em></a><em>, </em><em>in the range -1.0 to 1.0.</em>) – Value(s) for which to return the arccos.</li>
+<li><strong>arg</strong> (<em>float number</em><em> or </em><a class="reference external" href="https://www.riverbankcomputing.com/static/Docs/PyQt5/api/sip/sip-module.html#array" title="(in PyQt v5.15)"><em>array</em></a><em>, </em><em>in the range -1.0 to 1.0.</em>) – Value(s) for which to return the arccos.</li>
 <li><strong>angle_spec</strong> (<a class="reference internal" href="#arraytools.DEG" title="arraytools.DEG"><code class="xref py py-attr docutils literal notranslate"><span class="pre">DEG</span></code></a>, <a class="reference internal" href="#arraytools.RAD" title="arraytools.RAD"><code class="xref py py-attr docutils literal notranslate"><span class="pre">RAD</span></code></a> or float, nonzero.) – Divisor applied to the resulting angles before returning.
 The default divisor DEG makes the angles be
 returned in degrees. Use RAD to get angles in radians.</li>
@@ -2960,7 +3086,7 @@ lowest next value is choosen, etcetera.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>a</strong> (<a class="reference external" href="https://www.riverbankcomputing.com/static/Docs/PyQt5/api/sip/sip-module.html#array" title="(in PyQt v5.15.2)"><em>array</em></a><em>, </em><em>1-dim</em>) – The array to roll</td>
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><strong>a</strong> (<a class="reference external" href="https://www.riverbankcomputing.com/static/Docs/PyQt5/api/sip/sip-module.html#array" title="(in PyQt v5.15)"><em>array</em></a><em>, </em><em>1-dim</em>) – The array to roll</td>
 </tr>
 <tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><strong>m</strong> (<em>int</em>) – The index of the element that should be put in front. This
 means that the <code class="docutils literal notranslate"><span class="pre">np.roll(a,-m)</span></code> gives the rolled array with
@@ -2988,8 +3114,8 @@ the lowest elements in front.</td>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><strong>a</strong> (<a class="reference external" href="https://www.riverbankcomputing.com/static/Docs/PyQt5/api/sip/sip-module.html#array" title="(in PyQt v5.15.2)"><em>array</em></a><em>, </em><em>1-dim</em>) – The first array</li>
-<li><strong>b</strong> (<a class="reference external" href="https://www.riverbankcomputing.com/static/Docs/PyQt5/api/sip/sip-module.html#array" title="(in PyQt v5.15.2)"><em>array</em></a><em>, </em><em>1-dim</em>) – The second array, same length and dtype as a to be non-trivial.</li>
+<li><strong>a</strong> (<a class="reference external" href="https://www.riverbankcomputing.com/static/Docs/PyQt5/api/sip/sip-module.html#array" title="(in PyQt v5.15)"><em>array</em></a><em>, </em><em>1-dim</em>) – The first array</li>
+<li><strong>b</strong> (<a class="reference external" href="https://www.riverbankcomputing.com/static/Docs/PyQt5/api/sip/sip-module.html#array" title="(in PyQt v5.15)"><em>array</em></a><em>, </em><em>1-dim</em>) – The second array, same length and dtype as a to be non-trivial.</li>
 </ul>
 </td>
 </tr>
@@ -4562,12 +4688,12 @@ is the Python built-in string converter.</li>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="script.html" title="&lt;no title&gt;"
+          <a href="script.html" title="5. script — Basic pyFormex script functions"
              >next</a> |</li>
         <li class="right" >
           <a href="mesh.html" title="3. mesh — Finite element meshes in pyFormex."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -4575,7 +4701,7 @@ is the Python built-in string converter.</li>
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 25, 2021.
+      Last updated on Mar 24, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

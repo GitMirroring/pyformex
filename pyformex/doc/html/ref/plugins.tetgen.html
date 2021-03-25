@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>81. plugins.tetgen — Interface with tetgen &#8212; pyFormex 2.4 documentation</title>
+    <title>88. plugins.tetgen — Interface with tetgen &#8212; pyFormex 2.5 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -43,8 +43,8 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="82. plugins.tools — tools.py" href="plugins.tools.html" />
-    <link rel="prev" title="80. plugins.sectionize — sectionize.py" href="plugins.sectionize.html" />
+    <link rel="next" title="89. plugins.tools — tools.py" href="plugins.tools.html" />
+    <link rel="prev" title="87. plugins.sectionize — sectionize.py" href="plugins.sectionize.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -66,12 +66,12 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="plugins.tools.html" title="82. plugins.tools — tools.py"
+          <a href="plugins.tools.html" title="89. plugins.tools — tools.py"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="plugins.sectionize.html" title="80. plugins.sectionize — sectionize.py"
+          <a href="plugins.sectionize.html" title="87. plugins.sectionize — sectionize.py"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -83,18 +83,18 @@
 
   <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">81. <code class="docutils literal notranslate"><span class="pre">plugins.tetgen</span></code> — Interface with tetgen</a><ul>
-<li><a class="reference internal" href="#functions-defined-in-module-plugins-tetgen">81.1. Functions defined in module plugins.tetgen</a></li>
+<li><a class="reference internal" href="#">88. <code class="docutils literal notranslate"><span class="pre">plugins.tetgen</span></code> — Interface with tetgen</a><ul>
+<li><a class="reference internal" href="#functions-defined-in-module-plugins-tetgen">88.1. Functions defined in module plugins.tetgen</a></li>
 </ul>
 </li>
 </ul>
 
   <h4>Previous topic</h4>
   <p class="topless"><a href="plugins.sectionize.html"
-                        title="previous chapter">80. <code class="docutils literal notranslate"><span class="pre">plugins.sectionize</span></code> — sectionize.py</a></p>
+                        title="previous chapter">87. <code class="docutils literal notranslate"><span class="pre">plugins.sectionize</span></code> — sectionize.py</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="plugins.tools.html"
-                        title="next chapter">82. <code class="docutils literal notranslate"><span class="pre">plugins.tools</span></code> — tools.py</a></p>
+                        title="next chapter">89. <code class="docutils literal notranslate"><span class="pre">plugins.tools</span></code> — tools.py</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -117,13 +117,13 @@
           <div class="body" role="main">
             
   <div class="section" id="module-plugins.tetgen">
-<span id="plugins-tetgen-interface-with-tetgen"></span><span id="sec-ref-plugins-tetgen"></span><h1>81. <a class="reference internal" href="#module-plugins.tetgen" title="plugins.tetgen: Interface with tetgen"><code class="xref py py-mod docutils literal notranslate"><span class="pre">plugins.tetgen</span></code></a> — Interface with tetgen<a class="headerlink" href="#module-plugins.tetgen" title="Permalink to this headline">¶</a></h1>
+<span id="plugins-tetgen-interface-with-tetgen"></span><span id="sec-ref-plugins-tetgen"></span><h1>88. <a class="reference internal" href="#module-plugins.tetgen" title="plugins.tetgen: Interface with tetgen"><code class="xref py py-mod docutils literal notranslate"><span class="pre">plugins.tetgen</span></code></a> — Interface with tetgen<a class="headerlink" href="#module-plugins.tetgen" title="Permalink to this headline">¶</a></h1>
 <p>A collection of functions to read/write tetgen files and to run the
 tetgen program</p>
 <p>tetgen is a quality tetrahedral mesh generator and a 3D Delaunay triangulator.
 See <a class="reference external" href="http://tetgen.org">http://tetgen.org</a></p>
 <div class="section" id="functions-defined-in-module-plugins-tetgen">
-<h2>81.1. Functions defined in module plugins.tetgen<a class="headerlink" href="#functions-defined-in-module-plugins-tetgen" title="Permalink to this headline">¶</a></h2>
+<h2>88.1. Functions defined in module plugins.tetgen<a class="headerlink" href="#functions-defined-in-module-plugins-tetgen" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="plugins.tetgen.readNodeFile">
 <code class="descclassname">plugins.tetgen.</code><code class="descname">readNodeFile</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/tetgen.html#readNodeFile"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.tetgen.readNodeFile" title="Permalink to this definition">¶</a></dt>
@@ -291,7 +291,7 @@ The provided file name is either the .node or the .smesh filename,
 or else it is the basename where .node and .smesh extensions will
 be appended.</li>
 <li><strong>coords</strong> (<a class="reference internal" href="coords.html#coords.Coords" title="coords.Coords"><em>Coords</em></a>) – The vertices in the surface model.</li>
-<li><strong>elems</strong> (<a class="reference external" href="https://www.riverbankcomputing.com/static/Docs/PyQt5/api/sip/sip-module.html#array" title="(in PyQt v5.15.2)"><em>array</em></a>) – The element definitions in function of the vertex numbers.</li>
+<li><strong>elems</strong> (<a class="reference external" href="https://www.riverbankcomputing.com/static/Docs/PyQt5/api/sip/sip-module.html#array" title="(in PyQt v5.15)"><em>array</em></a>) – The element definitions in function of the vertex numbers.</li>
 </ul>
 </td>
 </tr>
@@ -422,12 +422,12 @@ provided the tetgen program finished successfully.</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="plugins.tools.html" title="82. plugins.tools — tools.py"
+          <a href="plugins.tools.html" title="89. plugins.tools — tools.py"
              >next</a> |</li>
         <li class="right" >
-          <a href="plugins.sectionize.html" title="80. plugins.sectionize — sectionize.py"
+          <a href="plugins.sectionize.html" title="87. plugins.sectionize — sectionize.py"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -435,7 +435,7 @@ provided the tetgen program finished successfully.</p>
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 25, 2021.
+      Last updated on Mar 24, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

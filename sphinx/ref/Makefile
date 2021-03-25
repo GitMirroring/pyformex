@@ -1,11 +1,11 @@
 #
 ##
-##  This file is part of pyFormex 2.4  (Thu Feb 25 13:39:20 CET 2021)
+##  This file is part of pyFormex 2.5  (Wed Mar 24 20:37:37 CET 2021)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: http://pyformex.org
 ##  Project page:  http://savannah.nongnu.org/projects/pyformex/
-##  Copyright 2004-2020 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)
+##  Copyright 2004-2021 (C) Benedict Verhegghe (bverheg@gmail.com)
 ##  Distributed under the GNU General Public License version 3 or later.
 ##
 ##  This program is free software: you can redistribute it and/or modify
@@ -32,26 +32,27 @@
 #
 
 COREMODULES= adjacency apps arraytools attributes \
-  candy cmdtools collection config connectivity coords coordsys \
+  candy cmdtools collection colors config connectivity coords coordsys \
   elements field fileread filewrite flatkeydb formex \
   geometry geomfile geomtools inertia \
-  mesh multi mydict olist options path process project \
-  script simple software timer track trisurface utils varray
+  main mesh multi mydict olist options path process project \
+  saveload script simple software startup \
+  timer track trisurface utils varray
 # sendmail currently fails
 GUIMODULES= $(addprefix gui., \
-  appMenu colorscale draw drawlock guifunc guimain \
-  image imageViewer menu pyconsole signals\
+  appMenu colorscale dialogs draw drawlock guifunc guimain \
+  image menu pyconsole qtcanvas qtgl qtutils signals\
   toolbar viewport views widgets \
   )
 # DO NOT ADD matrix HERE
 OPENGLMODULES= $(addprefix opengl., \
-  camera canvas colors decors drawable  \
-  objectdialog renderer sanitize scene shader \
+  actors camera canvas canvas_settings decors drawable  \
+  matrix objectdialog renderer sanitize scene shader \
   textext texture \
   )
 PLUGINMODULES= $(addprefix plugins., \
   bifmesh \
-  cameratools ccxdat ccxinp curve datareader dxf \
+  cameratools ccxdat ccxinp curve datareader dicomstack dxf \
   fe fe_abq fe_post flavia \
   imagearray isopar isosurface lima neu_exp nurbs objects \
   partition plot2d polygon polynomial \

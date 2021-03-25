@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>33. flatkeydb — Flat Text File Database. &#8212; pyFormex 2.4 documentation</title>
+    <title>21. flatkeydb — Flat Text File Database. &#8212; pyFormex 2.5 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -43,8 +43,8 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="34. mydict — Extensions to Python’s built-in dict class." href="mydict.html" />
-    <link rel="prev" title="32. config — A general yet simple configuration class." href="config.html" />
+    <link rel="next" title="22. geometry — A generic interface to the Coords transformation methods" href="geometry.html" />
+    <link rel="prev" title="20. filewrite — Write geometry to file in a whole number of formats." href="filewrite.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -66,12 +66,12 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="mydict.html" title="34. mydict — Extensions to Python’s built-in dict class."
+          <a href="geometry.html" title="22. geometry — A generic interface to the Coords transformation methods"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="config.html" title="32. config — A general yet simple configuration class."
+          <a href="filewrite.html" title="20. filewrite — Write geometry to file in a whole number of formats."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -83,19 +83,19 @@
 
   <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">33. <code class="docutils literal notranslate"><span class="pre">flatkeydb</span></code> — Flat Text File Database.</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-flatkeydb">33.1. Classes defined in module flatkeydb</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-flatkeydb">33.2. Functions defined in module flatkeydb</a></li>
+<li><a class="reference internal" href="#">21. <code class="docutils literal notranslate"><span class="pre">flatkeydb</span></code> — Flat Text File Database.</a><ul>
+<li><a class="reference internal" href="#classes-defined-in-module-flatkeydb">21.1. Classes defined in module flatkeydb</a></li>
+<li><a class="reference internal" href="#functions-defined-in-module-flatkeydb">21.2. Functions defined in module flatkeydb</a></li>
 </ul>
 </li>
 </ul>
 
   <h4>Previous topic</h4>
-  <p class="topless"><a href="config.html"
-                        title="previous chapter">32. <code class="docutils literal notranslate"><span class="pre">config</span></code> — A general yet simple configuration class.</a></p>
+  <p class="topless"><a href="filewrite.html"
+                        title="previous chapter">20. <code class="docutils literal notranslate"><span class="pre">filewrite</span></code> — Write geometry to file in a whole number of formats.</a></p>
   <h4>Next topic</h4>
-  <p class="topless"><a href="mydict.html"
-                        title="next chapter">34. <code class="docutils literal notranslate"><span class="pre">mydict</span></code> — Extensions to Python’s built-in dict class.</a></p>
+  <p class="topless"><a href="geometry.html"
+                        title="next chapter">22. <code class="docutils literal notranslate"><span class="pre">geometry</span></code> — A generic interface to the Coords transformation methods</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -118,14 +118,14 @@
           <div class="body" role="main">
             
   <div class="section" id="module-flatkeydb">
-<span id="flatkeydb-flat-text-file-database"></span><span id="sec-ref-flatkeydb"></span><h1>33. <a class="reference internal" href="#module-flatkeydb" title="flatkeydb: Flat Text File Database."><code class="xref py py-mod docutils literal notranslate"><span class="pre">flatkeydb</span></code></a> — Flat Text File Database.<a class="headerlink" href="#module-flatkeydb" title="Permalink to this headline">¶</a></h1>
+<span id="flatkeydb-flat-text-file-database"></span><span id="sec-ref-flatkeydb"></span><h1>21. <a class="reference internal" href="#module-flatkeydb" title="flatkeydb: Flat Text File Database."><code class="xref py py-mod docutils literal notranslate"><span class="pre">flatkeydb</span></code></a> — Flat Text File Database.<a class="headerlink" href="#module-flatkeydb" title="Permalink to this headline">¶</a></h1>
 <p>A simple database stored as a flat text file.</p>
 <div class="line-block">
 <div class="line">(C) 2005 Benedict Verhegghe.</div>
 <div class="line">Distributed under the GNU GPL version 3 or later.</div>
 </div>
 <div class="section" id="classes-defined-in-module-flatkeydb">
-<h2>33.1. Classes defined in module flatkeydb<a class="headerlink" href="#classes-defined-in-module-flatkeydb" title="Permalink to this headline">¶</a></h2>
+<h2>21.1. Classes defined in module flatkeydb<a class="headerlink" href="#classes-defined-in-module-flatkeydb" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="flatkeydb.FlatDB">
 <em class="property">class </em><code class="descclassname">flatkeydb.</code><code class="descname">FlatDB</code><span class="sig-paren">(</span><em>req_keys=[]</em>, <em>comment='#'</em>, <em>key_sep='='</em>, <em>beginrec='beginrec'</em>, <em>endrec='endrec'</em>, <em>strip_blanks=True</em>, <em>strip_quotes=True</em>, <em>check_func=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/flatkeydb.html#FlatDB"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#flatkeydb.FlatDB" title="Permalink to this definition">¶</a></dt>
@@ -322,7 +322,7 @@ each line with a comment marker if you want to read it back!</p>
 
 </div>
 <div class="section" id="functions-defined-in-module-flatkeydb">
-<h2>33.2. Functions defined in module flatkeydb<a class="headerlink" href="#functions-defined-in-module-flatkeydb" title="Permalink to this headline">¶</a></h2>
+<h2>21.2. Functions defined in module flatkeydb<a class="headerlink" href="#functions-defined-in-module-flatkeydb" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="flatkeydb.firstWord">
 <code class="descclassname">flatkeydb.</code><code class="descname">firstWord</code><span class="sig-paren">(</span><em>s</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/flatkeydb.html#firstWord"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#flatkeydb.firstWord" title="Permalink to this definition">¶</a></dt>
@@ -378,12 +378,12 @@ and to not add the affected data to the database.</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="mydict.html" title="34. mydict — Extensions to Python’s built-in dict class."
+          <a href="geometry.html" title="22. geometry — A generic interface to the Coords transformation methods"
              >next</a> |</li>
         <li class="right" >
-          <a href="config.html" title="32. config — A general yet simple configuration class."
+          <a href="filewrite.html" title="20. filewrite — Write geometry to file in a whole number of formats."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -391,7 +391,7 @@ and to not add the affected data to the database.</p>
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 25, 2021.
+      Last updated on Mar 24, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

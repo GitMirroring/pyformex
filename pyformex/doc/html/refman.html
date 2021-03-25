@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>pyFormex reference manual &#8212; pyFormex 2.4 documentation</title>
+    <title>pyFormex reference manual &#8212; pyFormex 2.5 documentation</title>
 
     <link rel="stylesheet" href="_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
@@ -71,7 +71,7 @@
         <li class="right" >
           <a href="examples.html" title="pyFormex example scripts"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">pyFormex 2.4 documentation</a> &gt;</li> 
+        <li class="nav-item nav-item-0"><a href="index.html">pyFormex 2.5 documentation</a> &gt;</li> 
       </ul>
     </div>
 
@@ -85,7 +85,6 @@
 <li><a class="reference internal" href="#">pyFormex reference manual</a><ul>
 <li><a class="reference internal" href="#autoloaded-modules">Autoloaded modules</a></li>
 <li><a class="reference internal" href="#other-pyformex-core-modules">Other pyFormex core modules</a></li>
-<li><a class="reference internal" href="#pyformex-tools">pyFormex tools</a></li>
 <li><a class="reference internal" href="#pyformex-gui-modules">pyFormex GUI modules</a></li>
 <li><a class="reference internal" href="#pyformex-plugins">pyFormex plugins</a></li>
 <li><a class="reference internal" href="#pyformex-opengl-modules">pyFormex OpenGL modules</a></li>
@@ -125,7 +124,7 @@
 <span id="id1"></span><h1>pyFormex reference manual<a class="headerlink" href="#cha-reference" title="Permalink to this headline">¶</a></h1>
 <div class="topic">
 <p class="topic-title first">Abstract</p>
-<p>This is the reference manual for pyFormex 2.4.
+<p>This is the reference manual for pyFormex 2.5.
 It describes most of the classes and functions
 defined in the pyFormex modules. It was built automatically from
 the pyFormex sources and is therefore the ultimate reference
@@ -148,7 +147,7 @@ functionality for specific applications.</li>
 </ul>
 <p>Some of the modules are loaded automatically when pyFormex is
 started. Currently this is the case with the modules
-<a class="reference internal" href="ref/coords.html#module-coords" title="coords: A structured collection of 3D coordinates."><code class="xref py py-mod docutils literal notranslate"><span class="pre">coords</span></code></a>, <a class="reference internal" href="ref/formex.html#module-formex" title="formex: Formex algebra in Python"><code class="xref py py-mod docutils literal notranslate"><span class="pre">formex</span></code></a>, <a class="reference internal" href="ref/arraytools.html#module-arraytools" title="arraytools: A collection of numerical utilities."><code class="xref py py-mod docutils literal notranslate"><span class="pre">arraytools</span></code></a>, <code class="xref py py-mod docutils literal notranslate"><span class="pre">script</span></code> and, if the GUI is used, <code class="xref py py-mod docutils literal notranslate"><span class="pre">draw</span></code> and <code class="xref py py-mod docutils literal notranslate"><span class="pre">colors</span></code>.
+<a class="reference internal" href="ref/coords.html#module-coords" title="coords: A structured collection of 3D coordinates."><code class="xref py py-mod docutils literal notranslate"><span class="pre">coords</span></code></a>, <a class="reference internal" href="ref/formex.html#module-formex" title="formex: Formex algebra in Python"><code class="xref py py-mod docutils literal notranslate"><span class="pre">formex</span></code></a>, <a class="reference internal" href="ref/arraytools.html#module-arraytools" title="arraytools: A collection of numerical utilities."><code class="xref py py-mod docutils literal notranslate"><span class="pre">arraytools</span></code></a>, <a class="reference internal" href="ref/script.html#module-script" title="script: Basic pyFormex script functions"><code class="xref py py-mod docutils literal notranslate"><span class="pre">script</span></code></a> and, if the GUI is used, <code class="xref py py-mod docutils literal notranslate"><span class="pre">draw</span></code> and <a class="reference internal" href="ref/colors.html#module-colors" title="colors: Playing with colors."><code class="xref py py-mod docutils literal notranslate"><span class="pre">colors</span></code></a>.
 All the public definitions in these modules are available to pyFormex
 scripts without explicitly importing them. Also available is the complete
 <a class="reference external" href="https://numpy.org/doc/stable/reference/index.html#module-numpy" title="(in NumPy v1.20)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">numpy</span></code></a> namespace, because it is imported by <a class="reference internal" href="ref/arraytools.html#module-arraytools" title="arraytools: A collection of numerical utilities."><code class="xref py py-mod docutils literal notranslate"><span class="pre">arraytools</span></code></a>.</p>
@@ -164,7 +163,9 @@ the need to explicitely import them.</p>
 <li class="toctree-l1"><a class="reference internal" href="ref/formex.html">2. <code class="docutils literal notranslate"><span class="pre">formex</span></code> — Formex algebra in Python</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ref/mesh.html">3. <code class="docutils literal notranslate"><span class="pre">mesh</span></code> — Finite element meshes in pyFormex.</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ref/arraytools.html">4. <code class="docutils literal notranslate"><span class="pre">arraytools</span></code> — A collection of numerical utilities.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/opengl.colors.html">5. <code class="docutils literal notranslate"><span class="pre">opengl.colors</span></code> — Playing with colors.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/script.html">5. <code class="docutils literal notranslate"><span class="pre">script</span></code> — Basic pyFormex script functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/gui.draw.html">6. <code class="docutils literal notranslate"><span class="pre">gui.draw</span></code> — Create 3D graphical representations.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/colors.html">7. <code class="docutils literal notranslate"><span class="pre">colors</span></code> — Playing with colors.</a></li>
 </ul>
 </div>
 </div>
@@ -176,47 +177,39 @@ main pyformex path are considered to belong to the pyformex core functionality.<
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="ref/adjacency.html">8. <code class="docutils literal notranslate"><span class="pre">adjacency</span></code> — A class for storing and handling adjacency tables.</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ref/apps.html">9. <code class="docutils literal notranslate"><span class="pre">apps</span></code> — pyFormex application loading.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/candy.html">10. <code class="docutils literal notranslate"><span class="pre">candy</span></code> — Predefined geometries for a special purpose.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/cmdtools.html">11. <code class="docutils literal notranslate"><span class="pre">cmdtools</span></code> — pyFormex command line tools</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/connectivity.html">12. <code class="docutils literal notranslate"><span class="pre">connectivity</span></code> — A class and functions for handling nodal connectivity.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/coordsys.html">13. <code class="docutils literal notranslate"><span class="pre">coordsys</span></code> — Coordinate Systems.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/elements.html">14. <code class="docutils literal notranslate"><span class="pre">elements</span></code> — Definition of elements for the <code class="docutils literal notranslate"><span class="pre">Mesh</span></code> model</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/field.html">15. <code class="docutils literal notranslate"><span class="pre">field</span></code> — Field data defined over a geometry.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/fileread.html">16. <code class="docutils literal notranslate"><span class="pre">fileread</span></code> — Read geometry from files in a number of formats.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/filewrite.html">17. <code class="docutils literal notranslate"><span class="pre">filewrite</span></code> — Write geometry to file in a whole number of formats.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/geometry.html">18. <code class="docutils literal notranslate"><span class="pre">geometry</span></code> — A generic interface to the Coords transformation methods</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/geomfile.html">19. <code class="docutils literal notranslate"><span class="pre">geomfile</span></code> — Export/import of files in pyFormex’s native PGF format</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/geomtools.html">20. <code class="docutils literal notranslate"><span class="pre">geomtools</span></code> — Basic geometrical operations.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/inertia.html">21. <code class="docutils literal notranslate"><span class="pre">inertia</span></code> — Compute inertia related quantities of geometrical models.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/multi.html">22. <code class="docutils literal notranslate"><span class="pre">multi</span></code> — Framework for multi-processing in pyFormex</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/options.html">23. <code class="docutils literal notranslate"><span class="pre">options</span></code> — pyFormex command line options</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/project.html">24. <code class="docutils literal notranslate"><span class="pre">project</span></code> — project.py</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/simple.html">25. <code class="docutils literal notranslate"><span class="pre">simple</span></code> — Predefined geometries with a simple shape.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/software.html">26. <code class="docutils literal notranslate"><span class="pre">software</span></code> — Detecting and checking installed software</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/trisurface.html">27. <code class="docutils literal notranslate"><span class="pre">trisurface</span></code> — Operations on triangulated surfaces.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/utils.html">28. <code class="docutils literal notranslate"><span class="pre">utils</span></code> — A collection of miscellaneous utility functions.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/varray.html">29. <code class="docutils literal notranslate"><span class="pre">varray</span></code> — Working with variable width tables.</a></li>
-</ul>
-</div>
-</div>
-<div class="section" id="pyformex-tools">
-<span id="sec-tools-modules"></span><h2>pyFormex tools<a class="headerlink" href="#pyformex-tools" title="Permalink to this headline">¶</a></h2>
-<p>The main pyformex path contains a number of modules that are not
-considered to be part of the pyFormex core, but are rather tools that
-were used in the implementation of other modules, but can also be useful
-elsewhere.</p>
-<div class="toctree-wrapper compound">
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="ref/attributes.html">30. <code class="docutils literal notranslate"><span class="pre">attributes</span></code> — Attributes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/collection.html">31. <code class="docutils literal notranslate"><span class="pre">collection</span></code> — Tools for handling collections of elements belonging to multiple parts.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/config.html">32. <code class="docutils literal notranslate"><span class="pre">config</span></code> — A general yet simple configuration class.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/flatkeydb.html">33. <code class="docutils literal notranslate"><span class="pre">flatkeydb</span></code> — Flat Text File Database.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/mydict.html">34. <code class="docutils literal notranslate"><span class="pre">mydict</span></code> — Extensions to Python’s built-in dict class.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/olist.html">35. <code class="docutils literal notranslate"><span class="pre">olist</span></code> — Some convenient shortcuts for common list operations.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/process.html">36. <code class="docutils literal notranslate"><span class="pre">process</span></code> — Executing external commands.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/path.html">37. <code class="docutils literal notranslate"><span class="pre">path</span></code> — Object oriented filesystem paths.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/attributes.html">10. <code class="docutils literal notranslate"><span class="pre">attributes</span></code> — Attributes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/candy.html">11. <code class="docutils literal notranslate"><span class="pre">candy</span></code> — Predefined geometries for a special purpose.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/cmdtools.html">12. <code class="docutils literal notranslate"><span class="pre">cmdtools</span></code> — pyFormex command line tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/collection.html">13. <code class="docutils literal notranslate"><span class="pre">collection</span></code> — Tools for handling collections of elements belonging to multiple parts.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/config.html">14. <code class="docutils literal notranslate"><span class="pre">config</span></code> — A general yet simple configuration class.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/connectivity.html">15. <code class="docutils literal notranslate"><span class="pre">connectivity</span></code> — A class and functions for handling nodal connectivity.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/coordsys.html">16. <code class="docutils literal notranslate"><span class="pre">coordsys</span></code> — Coordinate Systems.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/elements.html">17. <code class="docutils literal notranslate"><span class="pre">elements</span></code> — Definition of elements for the <code class="docutils literal notranslate"><span class="pre">Mesh</span></code> model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/field.html">18. <code class="docutils literal notranslate"><span class="pre">field</span></code> — Field data defined over a geometry.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/fileread.html">19. <code class="docutils literal notranslate"><span class="pre">fileread</span></code> — Read geometry from files in a number of formats.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/filewrite.html">20. <code class="docutils literal notranslate"><span class="pre">filewrite</span></code> — Write geometry to file in a whole number of formats.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/flatkeydb.html">21. <code class="docutils literal notranslate"><span class="pre">flatkeydb</span></code> — Flat Text File Database.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/geometry.html">22. <code class="docutils literal notranslate"><span class="pre">geometry</span></code> — A generic interface to the Coords transformation methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/geomfile.html">23. <code class="docutils literal notranslate"><span class="pre">geomfile</span></code> — Export/import of files in pyFormex’s native PGF format</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/geomtools.html">24. <code class="docutils literal notranslate"><span class="pre">geomtools</span></code> — Basic geometrical operations.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/inertia.html">25. <code class="docutils literal notranslate"><span class="pre">inertia</span></code> — Compute inertia related quantities of geometrical models.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/main.html">26. <code class="docutils literal notranslate"><span class="pre">main</span></code> — pyFormex main module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/multi.html">27. <code class="docutils literal notranslate"><span class="pre">multi</span></code> — Framework for multi-processing in pyFormex</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/mydict.html">28. <code class="docutils literal notranslate"><span class="pre">mydict</span></code> — Extensions to Python’s built-in dict class.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/olist.html">29. <code class="docutils literal notranslate"><span class="pre">olist</span></code> — Some convenient shortcuts for common list operations.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/options.html">30. <code class="docutils literal notranslate"><span class="pre">options</span></code> — pyFormex command line options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/path.html">31. <code class="docutils literal notranslate"><span class="pre">path</span></code> — Object oriented filesystem paths.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/process.html">32. <code class="docutils literal notranslate"><span class="pre">process</span></code> — Executing external commands.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/project.html">33. <code class="docutils literal notranslate"><span class="pre">project</span></code> — project.py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/saveload.html">34. <code class="docutils literal notranslate"><span class="pre">saveload</span></code> — A new format for saving pyFormex geometry/projects to file.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/simple.html">35. <code class="docutils literal notranslate"><span class="pre">simple</span></code> — Predefined geometries with a simple shape.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/software.html">36. <code class="docutils literal notranslate"><span class="pre">software</span></code> — Detecting and checking installed software</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/startup.html">37. <code class="docutils literal notranslate"><span class="pre">startup</span></code> — pyFormex, a free program for creating and manipulating 3D geometry.</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ref/timer.html">38. <code class="docutils literal notranslate"><span class="pre">timer</span></code> — A timer class.</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ref/track.html">39. <code class="docutils literal notranslate"><span class="pre">track</span></code> — track.py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/trisurface.html">40. <code class="docutils literal notranslate"><span class="pre">trisurface</span></code> — Operations on triangulated surfaces.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/utils.html">41. <code class="docutils literal notranslate"><span class="pre">utils</span></code> — A collection of miscellaneous utility functions.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/varray.html">42. <code class="docutils literal notranslate"><span class="pre">varray</span></code> — Working with variable width tables.</a></li>
 </ul>
 </div>
 </div>
@@ -225,62 +218,67 @@ elsewhere.</p>
 <p>These modules create the components of the pyFormex GUI. They are located under pyformex/gui. They depend on the Qt4 framework.</p>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="ref/gui.colorscale.html">40. <code class="docutils literal notranslate"><span class="pre">gui.colorscale</span></code> — Mapping numerical values into colors.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/gui.drawlock.html">41. <code class="docutils literal notranslate"><span class="pre">gui.drawlock</span></code> — A locking mechanism for the drawing functions.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/gui.guifunc.html">42. <code class="docutils literal notranslate"><span class="pre">gui.guifunc</span></code> — GUI support functions.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/gui.guimain.html">43. <code class="docutils literal notranslate"><span class="pre">gui.guimain</span></code> — Graphical User Interface for pyFormex.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/gui.menu.html">44. <code class="docutils literal notranslate"><span class="pre">gui.menu</span></code> — Menus for the pyFormex GUI.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/gui.image.html">45. <code class="docutils literal notranslate"><span class="pre">gui.image</span></code> — Saving OpenGL renderings to image files.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/gui.imageViewer.html">46. <code class="docutils literal notranslate"><span class="pre">gui.imageViewer</span></code> — A general image viewer</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/gui.pyconsole.html">47. <code class="docutils literal notranslate"><span class="pre">gui.pyconsole</span></code> — Interactive Python interpreter for pyFormex.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/gui.signals.html">48. <code class="docutils literal notranslate"><span class="pre">gui.signals</span></code> — signals.py: Definition of our own signals used in the GUI communication.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/gui.toolbar.html">49. <code class="docutils literal notranslate"><span class="pre">gui.toolbar</span></code> — Toolbars for the pyFormex GUI.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/gui.viewport.html">50. <code class="docutils literal notranslate"><span class="pre">gui.viewport</span></code> — Interactive OpenGL Canvas embedded in a Qt widget.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/gui.views.html">51. <code class="docutils literal notranslate"><span class="pre">gui.views</span></code> — Predefined camera viewing directions</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/gui.widgets.html">52. <code class="docutils literal notranslate"><span class="pre">gui.widgets</span></code> — Widgets and dialogs for the pyFormex GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/gui.appMenu.html">43. <code class="docutils literal notranslate"><span class="pre">gui.appMenu</span></code> — Menu with pyFormex apps.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/gui.colorscale.html">44. <code class="docutils literal notranslate"><span class="pre">gui.colorscale</span></code> — Mapping numerical values into colors.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/gui.dialogs.html">45. <code class="docutils literal notranslate"><span class="pre">gui.dialogs</span></code> — Specialized dialogs for the pyFormex GUI.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/gui.drawlock.html">46. <code class="docutils literal notranslate"><span class="pre">gui.drawlock</span></code> — A locking mechanism for the drawing functions.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/gui.guifunc.html">47. <code class="docutils literal notranslate"><span class="pre">gui.guifunc</span></code> — GUI support functions.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/gui.guimain.html">48. <code class="docutils literal notranslate"><span class="pre">gui.guimain</span></code> — Graphical User Interface for pyFormex.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/gui.image.html">49. <code class="docutils literal notranslate"><span class="pre">gui.image</span></code> — Saving OpenGL renderings to image files.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/gui.menu.html">50. <code class="docutils literal notranslate"><span class="pre">gui.menu</span></code> — Menus for the pyFormex GUI.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/gui.pyconsole.html">51. <code class="docutils literal notranslate"><span class="pre">gui.pyconsole</span></code> — Interactive Python interpreter for pyFormex.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/gui.qtcanvas.html">52. <code class="docutils literal notranslate"><span class="pre">gui.qtcanvas</span></code> — Interactive OpenGL Canvas embedded in a Qt widget.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/gui.qtgl.html">53. <code class="docutils literal notranslate"><span class="pre">gui.qtgl</span></code> — Qt OpenGL format</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/gui.qtutils.html">54. <code class="docutils literal notranslate"><span class="pre">gui.qtutils</span></code> — General Qt utility functions.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/gui.signals.html">55. <code class="docutils literal notranslate"><span class="pre">gui.signals</span></code> — signals.py: Definition of our own signals used in the GUI communication.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/gui.toolbar.html">56. <code class="docutils literal notranslate"><span class="pre">gui.toolbar</span></code> — Toolbars for the pyFormex GUI.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/gui.viewport.html">57. <code class="docutils literal notranslate"><span class="pre">gui.viewport</span></code> — Multiple OpenGL viewports in a Qt widget.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/gui.views.html">58. <code class="docutils literal notranslate"><span class="pre">gui.views</span></code> — Predefined camera viewing directions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/gui.widgets.html">59. <code class="docutils literal notranslate"><span class="pre">gui.widgets</span></code> — Widgets and dialogs for the pyFormex GUI</a></li>
 </ul>
 </div>
 </div>
 <div class="section" id="pyformex-plugins">
 <span id="sec-plugins-modules"></span><h2>pyFormex plugins<a class="headerlink" href="#pyformex-plugins" title="Permalink to this headline">¶</a></h2>
-<p>Plugin modules extend the basic pyFormex functions to variety of
+<p>Plugin modules extend the basic pyFormex functions to a variety of
 specific applications. Apart from being located under the pyformex/plugins
 path, these modules are in no way different from other pyFormex modules.</p>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="ref/plugins.bifmesh.html">54. <code class="docutils literal notranslate"><span class="pre">plugins.bifmesh</span></code> — Vascular Sweeping Mesher</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/plugins.cameratools.html">55. <code class="docutils literal notranslate"><span class="pre">plugins.cameratools</span></code> — Camera tools</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/plugins.ccxdat.html">56. <code class="docutils literal notranslate"><span class="pre">plugins.ccxdat</span></code> —</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/plugins.ccxinp.html">57. <code class="docutils literal notranslate"><span class="pre">plugins.ccxinp</span></code> —</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/plugins.curve.html">58. <code class="docutils literal notranslate"><span class="pre">plugins.curve</span></code> — Definition of curves in pyFormex.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/plugins.datareader.html">59. <code class="docutils literal notranslate"><span class="pre">plugins.datareader</span></code> — Numerical data reader</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/plugins.dxf.html">60. <code class="docutils literal notranslate"><span class="pre">plugins.dxf</span></code> — Read/write geometry in DXF format.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/plugins.fe.html">61. <code class="docutils literal notranslate"><span class="pre">plugins.fe</span></code> — Finite Element Models in pyFormex.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/plugins.fe_abq.html">62. <code class="docutils literal notranslate"><span class="pre">plugins.fe_abq</span></code> — Export finite element models in Abaqus™ input file format.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/plugins.fe_post.html">63. <code class="docutils literal notranslate"><span class="pre">plugins.fe_post</span></code> — A class for holding results from Finite Element simulations.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/plugins.flavia.html">64. <code class="docutils literal notranslate"><span class="pre">plugins.flavia</span></code> —</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/plugins.imagearray.html">65. <code class="docutils literal notranslate"><span class="pre">plugins.imagearray</span></code> — Convert bitmap images into numpy arrays.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/plugins.isopar.html">66. <code class="docutils literal notranslate"><span class="pre">plugins.isopar</span></code> — Isoparametric transformations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/plugins.isosurface.html">67. <code class="docutils literal notranslate"><span class="pre">plugins.isosurface</span></code> — Isosurface: surface reconstruction algorithms</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/plugins.lima.html">68. <code class="docutils literal notranslate"><span class="pre">plugins.lima</span></code> — Lindenmayer Systems</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/plugins.neu_exp.html">69. <code class="docutils literal notranslate"><span class="pre">plugins.neu_exp</span></code> — Gambit neutral file exporter.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/plugins.nurbs.html">70. <code class="docutils literal notranslate"><span class="pre">plugins.nurbs</span></code> — Using NURBS in pyFormex.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/plugins.objects.html">71. <code class="docutils literal notranslate"><span class="pre">plugins.objects</span></code> — Selection of objects from the global dictionary.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/plugins.partition.html">72. <code class="docutils literal notranslate"><span class="pre">plugins.partition</span></code> — Partitioning tools</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/plugins.plot2d.html">73. <code class="docutils literal notranslate"><span class="pre">plugins.plot2d</span></code> — plot2d.py</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/plugins.polygon.html">74. <code class="docutils literal notranslate"><span class="pre">plugins.polygon</span></code> — Polygonal facets.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/plugins.polynomial.html">75. <code class="docutils literal notranslate"><span class="pre">plugins.polynomial</span></code> — Polynomials</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/plugins.postproc.html">76. <code class="docutils literal notranslate"><span class="pre">plugins.postproc</span></code> — Postprocessing functions</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/plugins.properties.html">77. <code class="docutils literal notranslate"><span class="pre">plugins.properties</span></code> — General framework for attributing properties to geometrical elements.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/plugins.pyformex_gts.html">78. <code class="docutils literal notranslate"><span class="pre">plugins.pyformex_gts</span></code> — Operations on triangulated surfaces using GTS functions.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/plugins.section2d.html">79. <code class="docutils literal notranslate"><span class="pre">plugins.section2d</span></code> — Some functions operating on 2D structures.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/plugins.sectionize.html">80. <code class="docutils literal notranslate"><span class="pre">plugins.sectionize</span></code> — sectionize.py</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/plugins.tetgen.html">81. <code class="docutils literal notranslate"><span class="pre">plugins.tetgen</span></code> — Interface with tetgen</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/plugins.tools.html">82. <code class="docutils literal notranslate"><span class="pre">plugins.tools</span></code> — tools.py</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/plugins.turtle.html">83. <code class="docutils literal notranslate"><span class="pre">plugins.turtle</span></code> — Turtle graphics for pyFormex</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/plugins.units.html">84. <code class="docutils literal notranslate"><span class="pre">plugins.units</span></code> — A Python wrapper for unit conversion of physical quantities.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/plugins.web.html">85. <code class="docutils literal notranslate"><span class="pre">plugins.web</span></code> — Tools to access files from the web</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/plugins.webgl.html">86. <code class="docutils literal notranslate"><span class="pre">plugins.webgl</span></code> — View and manipulate 3D models in your browser.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/plugins.bifmesh.html">60. <code class="docutils literal notranslate"><span class="pre">plugins.bifmesh</span></code> — Vascular Sweeping Mesher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/plugins.cameratools.html">61. <code class="docutils literal notranslate"><span class="pre">plugins.cameratools</span></code> — Camera tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/plugins.ccxdat.html">62. <code class="docutils literal notranslate"><span class="pre">plugins.ccxdat</span></code> —</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/plugins.ccxinp.html">63. <code class="docutils literal notranslate"><span class="pre">plugins.ccxinp</span></code> —</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/plugins.curve.html">64. <code class="docutils literal notranslate"><span class="pre">plugins.curve</span></code> — Definition of curves in pyFormex.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/plugins.datareader.html">65. <code class="docutils literal notranslate"><span class="pre">plugins.datareader</span></code> — Numerical data reader</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/plugins.dicomstack.html">66. <code class="docutils literal notranslate"><span class="pre">plugins.dicomstack</span></code> — Convert bitmap images into numpy arrays.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/plugins.dxf.html">67. <code class="docutils literal notranslate"><span class="pre">plugins.dxf</span></code> — Read/write geometry in DXF format.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/plugins.fe.html">68. <code class="docutils literal notranslate"><span class="pre">plugins.fe</span></code> — Finite Element Models in pyFormex.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/plugins.fe_abq.html">69. <code class="docutils literal notranslate"><span class="pre">plugins.fe_abq</span></code> — Export finite element models in Abaqus™ input file format.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/plugins.fe_post.html">70. <code class="docutils literal notranslate"><span class="pre">plugins.fe_post</span></code> — A class for holding results from Finite Element simulations.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/plugins.flavia.html">71. <code class="docutils literal notranslate"><span class="pre">plugins.flavia</span></code> —</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/plugins.imagearray.html">72. <code class="docutils literal notranslate"><span class="pre">plugins.imagearray</span></code> — Convert bitmap images into numpy arrays.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/plugins.isopar.html">73. <code class="docutils literal notranslate"><span class="pre">plugins.isopar</span></code> — Isoparametric transformations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/plugins.isosurface.html">74. <code class="docutils literal notranslate"><span class="pre">plugins.isosurface</span></code> — Isosurface: surface reconstruction algorithms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/plugins.lima.html">75. <code class="docutils literal notranslate"><span class="pre">plugins.lima</span></code> — Lindenmayer Systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/plugins.neu_exp.html">76. <code class="docutils literal notranslate"><span class="pre">plugins.neu_exp</span></code> — Gambit neutral file exporter.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/plugins.nurbs.html">77. <code class="docutils literal notranslate"><span class="pre">plugins.nurbs</span></code> — Using NURBS in pyFormex.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/plugins.objects.html">78. <code class="docutils literal notranslate"><span class="pre">plugins.objects</span></code> — Selection of objects from the global dictionary.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/plugins.partition.html">79. <code class="docutils literal notranslate"><span class="pre">plugins.partition</span></code> — Partitioning tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/plugins.plot2d.html">80. <code class="docutils literal notranslate"><span class="pre">plugins.plot2d</span></code> — plot2d.py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/plugins.polygon.html">81. <code class="docutils literal notranslate"><span class="pre">plugins.polygon</span></code> — Polygonal facets.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/plugins.polynomial.html">82. <code class="docutils literal notranslate"><span class="pre">plugins.polynomial</span></code> — Polynomials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/plugins.postproc.html">83. <code class="docutils literal notranslate"><span class="pre">plugins.postproc</span></code> — Postprocessing functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/plugins.properties.html">84. <code class="docutils literal notranslate"><span class="pre">plugins.properties</span></code> — General framework for attributing properties to geometrical elements.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/plugins.pyformex_gts.html">85. <code class="docutils literal notranslate"><span class="pre">plugins.pyformex_gts</span></code> — Operations on triangulated surfaces using GTS functions.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/plugins.section2d.html">86. <code class="docutils literal notranslate"><span class="pre">plugins.section2d</span></code> — Some functions operating on 2D structures.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/plugins.sectionize.html">87. <code class="docutils literal notranslate"><span class="pre">plugins.sectionize</span></code> — sectionize.py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/plugins.tetgen.html">88. <code class="docutils literal notranslate"><span class="pre">plugins.tetgen</span></code> — Interface with tetgen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/plugins.tools.html">89. <code class="docutils literal notranslate"><span class="pre">plugins.tools</span></code> — tools.py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/plugins.turtle.html">90. <code class="docutils literal notranslate"><span class="pre">plugins.turtle</span></code> — Turtle graphics for pyFormex</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/plugins.units.html">91. <code class="docutils literal notranslate"><span class="pre">plugins.units</span></code> — A Python wrapper for unit conversion of physical quantities.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/plugins.web.html">92. <code class="docutils literal notranslate"><span class="pre">plugins.web</span></code> — Tools to access files from the web</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/plugins.webgl.html">93. <code class="docutils literal notranslate"><span class="pre">plugins.webgl</span></code> — View and manipulate 3D models in your browser.</a></li>
 </ul>
 </div>
 </div>
@@ -289,18 +287,20 @@ path, these modules are in no way different from other pyFormex modules.</p>
 <p>These modules are responsible for rendering the 3D models and depend on OpenGL. Currently, pyFormex contains two rendering engines. The new engine’s modules are located under pyformex/opengl.</p>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="ref/opengl.camera.html">87. <code class="docutils literal notranslate"><span class="pre">opengl.camera</span></code> — OpenGL camera handling</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/opengl.canvas.html">88. <code class="docutils literal notranslate"><span class="pre">opengl.canvas</span></code> — This implements an OpenGL drawing widget for painting 3D scenes.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/opengl.decors.html">89. <code class="docutils literal notranslate"><span class="pre">opengl.decors</span></code> — Decorations for the OpenGL canvas.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/opengl.drawable.html">90. <code class="docutils literal notranslate"><span class="pre">opengl.drawable</span></code> — OpenGL rendering objects for the new OpenGL2 engine.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/opengl.matrix.html">91. <code class="docutils literal notranslate"><span class="pre">opengl.matrix</span></code> — opengl/matrix.py</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/opengl.objectdialog.html">92. <code class="docutils literal notranslate"><span class="pre">opengl.objectdialog</span></code> — Interactive modification of the rendered scene</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/opengl.renderer.html">93. <code class="docutils literal notranslate"><span class="pre">opengl.renderer</span></code> — opengl/renderer.py</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/opengl.sanitize.html">94. <code class="docutils literal notranslate"><span class="pre">opengl.sanitize</span></code> — Sanitize data before rendering.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/opengl.scene.html">95. <code class="docutils literal notranslate"><span class="pre">opengl.scene</span></code> — This implements an OpenGL drawing widget for painting 3D scenes.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/opengl.shader.html">96. <code class="docutils literal notranslate"><span class="pre">opengl.shader</span></code> — OpenGL shader programs</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/opengl.textext.html">97. <code class="docutils literal notranslate"><span class="pre">opengl.textext</span></code> — Text rendering on the OpenGL canvas.</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref/opengl.texture.html">98. <code class="docutils literal notranslate"><span class="pre">opengl.texture</span></code> — Texture rendering.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/opengl.actors.html">94. <code class="docutils literal notranslate"><span class="pre">opengl.actors</span></code> — OpenGL Actors.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/opengl.camera.html">95. <code class="docutils literal notranslate"><span class="pre">opengl.camera</span></code> — OpenGL camera handling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/opengl.canvas.html">96. <code class="docutils literal notranslate"><span class="pre">opengl.canvas</span></code> — This implements an OpenGL drawing widget for painting 3D scenes.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/opengl.canvas_settings.html">97. <code class="docutils literal notranslate"><span class="pre">opengl.canvas_settings</span></code> — This modules defines the CanvasSettings class</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/opengl.decors.html">98. <code class="docutils literal notranslate"><span class="pre">opengl.decors</span></code> — Decorations for the OpenGL canvas.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/opengl.drawable.html">99. <code class="docutils literal notranslate"><span class="pre">opengl.drawable</span></code> — OpenGL rendering objects for the new OpenGL2 engine.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/opengl.matrix.html">100. <code class="docutils literal notranslate"><span class="pre">opengl.matrix</span></code> — opengl/matrix.py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/opengl.objectdialog.html">101. <code class="docutils literal notranslate"><span class="pre">opengl.objectdialog</span></code> — Interactive modification of the rendered scene</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/opengl.renderer.html">102. <code class="docutils literal notranslate"><span class="pre">opengl.renderer</span></code> — opengl/renderer.py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/opengl.sanitize.html">103. <code class="docutils literal notranslate"><span class="pre">opengl.sanitize</span></code> — Sanitize data before rendering.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/opengl.scene.html">104. <code class="docutils literal notranslate"><span class="pre">opengl.scene</span></code> — This implements an OpenGL drawing widget for painting 3D scenes.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/opengl.shader.html">105. <code class="docutils literal notranslate"><span class="pre">opengl.shader</span></code> — OpenGL shader programs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/opengl.textext.html">106. <code class="docutils literal notranslate"><span class="pre">opengl.textext</span></code> — Text rendering on the OpenGL canvas.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref/opengl.texture.html">107. <code class="docutils literal notranslate"><span class="pre">opengl.texture</span></code> — Texture rendering.</a></li>
 </ul>
 </div>
 </div>
@@ -349,14 +349,14 @@ switched on permanently from the Settings menu.</p>
         <li class="right" >
           <a href="examples.html" title="pyFormex example scripts"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">pyFormex 2.4 documentation</a> &gt;</li> 
+        <li class="nav-item nav-item-0"><a href="index.html">pyFormex 2.5 documentation</a> &gt;</li> 
       </ul>
     </div>
     <div class="footer">
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 25, 2021.
+      Last updated on Mar 24, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

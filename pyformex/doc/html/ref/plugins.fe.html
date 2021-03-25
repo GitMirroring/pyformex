@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>61. plugins.fe — Finite Element Models in pyFormex. &#8212; pyFormex 2.4 documentation</title>
+    <title>68. plugins.fe — Finite Element Models in pyFormex. &#8212; pyFormex 2.5 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -43,8 +43,8 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="62. plugins.fe_abq — Export finite element models in Abaqus™ input file format." href="plugins.fe_abq.html" />
-    <link rel="prev" title="60. plugins.dxf — Read/write geometry in DXF format." href="plugins.dxf.html" />
+    <link rel="next" title="69. plugins.fe_abq — Export finite element models in Abaqus™ input file format." href="plugins.fe_abq.html" />
+    <link rel="prev" title="67. plugins.dxf — Read/write geometry in DXF format." href="plugins.dxf.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -66,12 +66,12 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="plugins.fe_abq.html" title="62. plugins.fe_abq — Export finite element models in Abaqus™ input file format."
+          <a href="plugins.fe_abq.html" title="69. plugins.fe_abq — Export finite element models in Abaqus™ input file format."
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="plugins.dxf.html" title="60. plugins.dxf — Read/write geometry in DXF format."
+          <a href="plugins.dxf.html" title="67. plugins.dxf — Read/write geometry in DXF format."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -83,19 +83,19 @@
 
   <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">61. <code class="docutils literal notranslate"><span class="pre">plugins.fe</span></code> — Finite Element Models in pyFormex.</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-plugins-fe">61.1. Classes defined in module plugins.fe</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-plugins-fe">61.2. Functions defined in module plugins.fe</a></li>
+<li><a class="reference internal" href="#">68. <code class="docutils literal notranslate"><span class="pre">plugins.fe</span></code> — Finite Element Models in pyFormex.</a><ul>
+<li><a class="reference internal" href="#classes-defined-in-module-plugins-fe">68.1. Classes defined in module plugins.fe</a></li>
+<li><a class="reference internal" href="#functions-defined-in-module-plugins-fe">68.2. Functions defined in module plugins.fe</a></li>
 </ul>
 </li>
 </ul>
 
   <h4>Previous topic</h4>
   <p class="topless"><a href="plugins.dxf.html"
-                        title="previous chapter">60. <code class="docutils literal notranslate"><span class="pre">plugins.dxf</span></code> — Read/write geometry in DXF format.</a></p>
+                        title="previous chapter">67. <code class="docutils literal notranslate"><span class="pre">plugins.dxf</span></code> — Read/write geometry in DXF format.</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="plugins.fe_abq.html"
-                        title="next chapter">62. <code class="docutils literal notranslate"><span class="pre">plugins.fe_abq</span></code> — Export finite element models in Abaqus™ input file format.</a></p>
+                        title="next chapter">69. <code class="docutils literal notranslate"><span class="pre">plugins.fe_abq</span></code> — Export finite element models in Abaqus™ input file format.</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -118,11 +118,11 @@
           <div class="body" role="main">
             
   <div class="section" id="module-plugins.fe">
-<span id="plugins-fe-finite-element-models-in-pyformex"></span><span id="sec-ref-plugins-fe"></span><h1>61. <a class="reference internal" href="#module-plugins.fe" title="plugins.fe: Finite Element Models in pyFormex."><code class="xref py py-mod docutils literal notranslate"><span class="pre">plugins.fe</span></code></a> — Finite Element Models in pyFormex.<a class="headerlink" href="#module-plugins.fe" title="Permalink to this headline">¶</a></h1>
+<span id="plugins-fe-finite-element-models-in-pyformex"></span><span id="sec-ref-plugins-fe"></span><h1>68. <a class="reference internal" href="#module-plugins.fe" title="plugins.fe: Finite Element Models in pyFormex."><code class="xref py py-mod docutils literal notranslate"><span class="pre">plugins.fe</span></code></a> — Finite Element Models in pyFormex.<a class="headerlink" href="#module-plugins.fe" title="Permalink to this headline">¶</a></h1>
 <p>Finite element models are geometrical models that consist of a unique
 set of nodal coordinates and one of more sets of elements.</p>
 <div class="section" id="classes-defined-in-module-plugins-fe">
-<h2>61.1. Classes defined in module plugins.fe<a class="headerlink" href="#classes-defined-in-module-plugins-fe" title="Permalink to this headline">¶</a></h2>
+<h2>68.1. Classes defined in module plugins.fe<a class="headerlink" href="#classes-defined-in-module-plugins-fe" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="plugins.fe.FEModel">
 <em class="property">class </em><code class="descclassname">plugins.fe.</code><code class="descname">FEModel</code><span class="sig-paren">(</span><em>meshes</em>, <em>fuse=True</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe.html#FEModel"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe.FEModel" title="Permalink to this definition">¶</a></dt>
@@ -340,7 +340,7 @@ old ones.</p>
 
 </div>
 <div class="section" id="functions-defined-in-module-plugins-fe">
-<h2>61.2. Functions defined in module plugins.fe<a class="headerlink" href="#functions-defined-in-module-plugins-fe" title="Permalink to this headline">¶</a></h2>
+<h2>68.2. Functions defined in module plugins.fe<a class="headerlink" href="#functions-defined-in-module-plugins-fe" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="plugins.fe.mergedModel">
 <code class="descclassname">plugins.fe.</code><code class="descname">mergedModel</code><span class="sig-paren">(</span><em>meshes</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/fe.html#mergedModel"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.fe.mergedModel" title="Permalink to this definition">¶</a></dt>
@@ -393,12 +393,12 @@ they need to be given for all the meshes.</li>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="plugins.fe_abq.html" title="62. plugins.fe_abq — Export finite element models in Abaqus™ input file format."
+          <a href="plugins.fe_abq.html" title="69. plugins.fe_abq — Export finite element models in Abaqus™ input file format."
              >next</a> |</li>
         <li class="right" >
-          <a href="plugins.dxf.html" title="60. plugins.dxf — Read/write geometry in DXF format."
+          <a href="plugins.dxf.html" title="67. plugins.dxf — Read/write geometry in DXF format."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -406,7 +406,7 @@ they need to be given for all the meshes.</li>
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 25, 2021.
+      Last updated on Mar 24, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

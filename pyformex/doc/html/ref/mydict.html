@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>34. mydict — Extensions to Python’s built-in dict class. &#8212; pyFormex 2.4 documentation</title>
+    <title>28. mydict — Extensions to Python’s built-in dict class. &#8212; pyFormex 2.5 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -43,8 +43,8 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="35. olist — Some convenient shortcuts for common list operations." href="olist.html" />
-    <link rel="prev" title="33. flatkeydb — Flat Text File Database." href="flatkeydb.html" />
+    <link rel="next" title="29. olist — Some convenient shortcuts for common list operations." href="olist.html" />
+    <link rel="prev" title="27. multi — Framework for multi-processing in pyFormex" href="multi.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -66,12 +66,12 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="olist.html" title="35. olist — Some convenient shortcuts for common list operations."
+          <a href="olist.html" title="29. olist — Some convenient shortcuts for common list operations."
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="flatkeydb.html" title="33. flatkeydb — Flat Text File Database."
+          <a href="multi.html" title="27. multi — Framework for multi-processing in pyFormex"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -83,19 +83,19 @@
 
   <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">34. <code class="docutils literal notranslate"><span class="pre">mydict</span></code> — Extensions to Python’s built-in dict class.</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-mydict">34.1. Classes defined in module mydict</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-mydict">34.2. Functions defined in module mydict</a></li>
+<li><a class="reference internal" href="#">28. <code class="docutils literal notranslate"><span class="pre">mydict</span></code> — Extensions to Python’s built-in dict class.</a><ul>
+<li><a class="reference internal" href="#classes-defined-in-module-mydict">28.1. Classes defined in module mydict</a></li>
+<li><a class="reference internal" href="#functions-defined-in-module-mydict">28.2. Functions defined in module mydict</a></li>
 </ul>
 </li>
 </ul>
 
   <h4>Previous topic</h4>
-  <p class="topless"><a href="flatkeydb.html"
-                        title="previous chapter">33. <code class="docutils literal notranslate"><span class="pre">flatkeydb</span></code> — Flat Text File Database.</a></p>
+  <p class="topless"><a href="multi.html"
+                        title="previous chapter">27. <code class="docutils literal notranslate"><span class="pre">multi</span></code> — Framework for multi-processing in pyFormex</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="olist.html"
-                        title="next chapter">35. <code class="docutils literal notranslate"><span class="pre">olist</span></code> — Some convenient shortcuts for common list operations.</a></p>
+                        title="next chapter">29. <code class="docutils literal notranslate"><span class="pre">olist</span></code> — Some convenient shortcuts for common list operations.</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -118,7 +118,7 @@
           <div class="body" role="main">
             
   <div class="section" id="module-mydict">
-<span id="mydict-extensions-to-python-s-built-in-dict-class"></span><span id="sec-ref-mydict"></span><h1>34. <a class="reference internal" href="#module-mydict" title="mydict: Extensions to Python's built-in dict class."><code class="xref py py-mod docutils literal notranslate"><span class="pre">mydict</span></code></a> — Extensions to Python’s built-in dict class.<a class="headerlink" href="#module-mydict" title="Permalink to this headline">¶</a></h1>
+<span id="mydict-extensions-to-python-s-built-in-dict-class"></span><span id="sec-ref-mydict"></span><h1>28. <a class="reference internal" href="#module-mydict" title="mydict: Extensions to Python's built-in dict class."><code class="xref py py-mod docutils literal notranslate"><span class="pre">mydict</span></code></a> — Extensions to Python’s built-in dict class.<a class="headerlink" href="#module-mydict" title="Permalink to this headline">¶</a></h1>
 <p>Dict is a dictionary with default values and alternate attribute syntax.
 CDict is a Dict with lookup cascading into the next level Dict’s
 if the key is not found in the CDict itself.</p>
@@ -131,7 +131,7 @@ while still preserving the intended functionality.</p>
 <p>(C) 2005,2008,2019 Benedict Verhegghe
 Distributed under the GNU GPL version 3 or later</p>
 <div class="section" id="classes-defined-in-module-mydict">
-<h2>34.1. Classes defined in module mydict<a class="headerlink" href="#classes-defined-in-module-mydict" title="Permalink to this headline">¶</a></h2>
+<h2>28.1. Classes defined in module mydict<a class="headerlink" href="#classes-defined-in-module-mydict" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="mydict.Dict">
 <em class="property">class </em><code class="descclassname">mydict.</code><code class="descname">Dict</code><span class="sig-paren">(</span><em>default_factory=None</em>, <em>*args</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mydict.html#Dict"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mydict.Dict" title="Permalink to this definition">¶</a></dt>
@@ -327,7 +327,7 @@ lookup mechanisms (besides using a Dict as default_factory).</p>
 
 </div>
 <div class="section" id="functions-defined-in-module-mydict">
-<h2>34.2. Functions defined in module mydict<a class="headerlink" href="#functions-defined-in-module-mydict" title="Permalink to this headline">¶</a></h2>
+<h2>28.2. Functions defined in module mydict<a class="headerlink" href="#functions-defined-in-module-mydict" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="mydict.formatDict">
 <code class="descclassname">mydict.</code><code class="descname">formatDict</code><span class="sig-paren">(</span><em>d</em>, <em>indent=4</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/mydict.html#formatDict"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#mydict.formatDict" title="Permalink to this definition">¶</a></dt>
@@ -340,6 +340,26 @@ lookup mechanisms (besides using a Dict as default_factory).</p>
 allowed in Python variable names, the resulting text is a legal
 Python script to define the items in the dict. It can be stored
 on a file and executed.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">d</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;y&#39;</span><span class="p">:</span><span class="s1">&#39;s&#39;</span><span class="p">,</span> <span class="s1">&#39;x&#39;</span><span class="p">:</span><span class="s1">&#39;t&#39;</span><span class="p">}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">D</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;a&#39;</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;d&#39;</span><span class="p">:</span><span class="n">d</span><span class="p">,</span> <span class="s1">&#39;b&#39;</span><span class="p">:</span><span class="mi">1</span><span class="p">}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">formatDict</span><span class="p">(</span><span class="n">D</span><span class="p">))</span>
+<span class="go">{</span>
+<span class="go">    &#39;a&#39;: 0,</span>
+<span class="go">    &#39;d&#39;: {&#39;y&#39;: &#39;s&#39;, &#39;x&#39;: &#39;t&#39;},</span>
+<span class="go">    &#39;b&#39;: 1,</span>
+<span class="go">    }</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">D</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;a&#39;</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;d&#39;</span><span class="p">:</span><span class="n">Dict</span><span class="p">(</span><span class="n">d</span><span class="p">),</span> <span class="s1">&#39;b&#39;</span><span class="p">:</span><span class="mi">1</span><span class="p">}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">formatDict</span><span class="p">(</span><span class="n">D</span><span class="p">))</span>
+<span class="go">{</span>
+<span class="go">    &#39;a&#39;: 0,</span>
+<span class="go">    &#39;d&#39;: {</span>
+<span class="go">        &#39;y&#39;: &#39;s&#39;,</span>
+<span class="go">        &#39;x&#39;: &#39;t&#39;,</span>
+<span class="go">    },</span>
+<span class="go">    &#39;b&#39;: 1,</span>
+<span class="go">}</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="function">
@@ -368,12 +388,12 @@ on a file and executed.</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="olist.html" title="35. olist — Some convenient shortcuts for common list operations."
+          <a href="olist.html" title="29. olist — Some convenient shortcuts for common list operations."
              >next</a> |</li>
         <li class="right" >
-          <a href="flatkeydb.html" title="33. flatkeydb — Flat Text File Database."
+          <a href="multi.html" title="27. multi — Framework for multi-processing in pyFormex"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -381,7 +401,7 @@ on a file and executed.</p>
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 25, 2021.
+      Last updated on Mar 24, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>opengl.renderer &#8212; pyFormex 2.4 documentation</title>
+    <title>opengl.renderer &#8212; pyFormex 2.5 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,12 +97,12 @@
   <h1>Source code for opengl.renderer</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 2.4  (Thu Feb 25 13:39:20 CET 2021)</span>
+<span class="c1">##  This file is part of pyFormex 2.5  (Wed Mar 24 20:37:37 CET 2021)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
 <span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
-<span class="c1">##  Copyright 2004-2020 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Copyright 2004-2021 (C) Benedict Verhegghe (bverheg@gmail.com)</span>
 <span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
 <span class="c1">##</span>
 <span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
@@ -128,36 +128,34 @@
 <span class="sd">(C) 2013 Benedict Verhegghe and the pyFormex project.</span>
 
 <span class="sd">&quot;&quot;&quot;</span>
+<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 
 <span class="kn">import</span> <span class="nn">pyformex</span> <span class="k">as</span> <span class="nn">pf</span>
 <span class="kn">from</span> <span class="nn">pyformex.attributes</span> <span class="k">import</span> <span class="n">Attributes</span>
-<span class="kn">from</span> <span class="nn">pyformex.opengl.matrix</span> <span class="k">import</span> <span class="n">Matrix4</span>
-<span class="kn">from</span> <span class="nn">pyformex.opengl.camera</span> <span class="k">import</span> <span class="n">orthogonal_matrix</span>
-<span class="kn">from</span> <span class="nn">pyformex.opengl.shader</span> <span class="k">import</span> <span class="n">Shader</span>
+<span class="kn">from</span> <span class="nn">.matrix</span> <span class="k">import</span> <span class="n">Matrix4</span>
+<span class="kn">from</span> <span class="nn">.camera</span> <span class="k">import</span> <span class="n">orthogonal_matrix</span>
+<span class="kn">from</span> <span class="nn">.gl</span> <span class="k">import</span> <span class="n">GL</span>
 
-<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
-<span class="kn">from</span> <span class="nn">OpenGL</span> <span class="k">import</span> <span class="n">GL</span>
+<span class="k">if</span> <span class="ow">not</span> <span class="n">pf</span><span class="o">.</span><span class="n">sphinx</span> <span class="ow">and</span> <span class="n">pf</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">gl3</span><span class="p">:</span>
+    <span class="kn">from</span> <span class="nn">opengl3.shader</span> <span class="k">import</span> <span class="n">Shader</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="kn">from</span> <span class="nn">.shader</span> <span class="k">import</span> <span class="n">Shader</span>
 
 
 <span class="k">class</span> <span class="nc">Renderer</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
 
     <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">canvas</span><span class="p">,</span> <span class="n">shader</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">canvas</span> <span class="o">=</span> <span class="n">canvas</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">camera</span> <span class="o">=</span> <span class="n">canvas</span><span class="o">.</span><span class="n">camera</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">makeCurrent</span><span class="p">()</span>
-
         <span class="k">if</span> <span class="n">shader</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">shader</span> <span class="o">=</span> <span class="n">Shader</span><span class="p">()</span>
+            <span class="n">shader</span> <span class="o">=</span> <span class="n">Shader</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">canvas</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">shader</span> <span class="o">=</span> <span class="n">shader</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">camera</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">camera</span>
 
 
     <span class="k">def</span> <span class="nf">loadLightProfile</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">lightprof</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">lightprof</span>
         <span class="n">mat</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">material</span>
-        <span class="c1">#print(lightprof)</span>
         <span class="n">lights</span> <span class="o">=</span> <span class="p">[</span><span class="n">light</span> <span class="k">for</span> <span class="n">light</span> <span class="ow">in</span> <span class="n">lightprof</span><span class="o">.</span><span class="n">lights</span> <span class="k">if</span> <span class="n">light</span><span class="o">.</span><span class="n">enabled</span><span class="p">]</span>
-        <span class="c1">#for light in lights:</span>
-        <span class="c1">#    print(light)</span>
         <span class="n">nlights</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">lights</span><span class="p">)</span>
         <span class="n">ambient</span> <span class="o">=</span> <span class="n">lightprof</span><span class="o">.</span><span class="n">ambient</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>  <span class="c1"># global ambient</span>
         <span class="k">for</span> <span class="n">light</span> <span class="ow">in</span> <span class="n">lights</span><span class="p">:</span>
@@ -166,8 +164,6 @@
         <span class="n">diffuse</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">light</span><span class="o">.</span><span class="n">diffuse</span> <span class="k">for</span> <span class="n">light</span> <span class="ow">in</span> <span class="n">lights</span><span class="p">])</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
         <span class="n">specular</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">light</span><span class="o">.</span><span class="n">specular</span> <span class="k">for</span> <span class="n">light</span> <span class="ow">in</span> <span class="n">lights</span><span class="p">])</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
         <span class="n">position</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">light</span><span class="o">.</span><span class="n">position</span><span class="p">[:</span><span class="mi">3</span><span class="p">]</span> <span class="k">for</span> <span class="n">light</span> <span class="ow">in</span> <span class="n">lights</span><span class="p">])</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
-        <span class="c1">#print(&quot;diffcolor = %s&quot; % diffuse)</span>
-        <span class="c1">#print(&quot;lightdir = %s&quot; % position)</span>
         <span class="n">settings</span> <span class="o">=</span> <span class="n">Attributes</span><span class="p">({</span>
             <span class="s1">&#39;nlights&#39;</span><span class="p">:</span> <span class="n">nlights</span><span class="p">,</span>
             <span class="s1">&#39;ambicolor&#39;</span><span class="p">:</span> <span class="n">ambient</span><span class="p">,</span>
@@ -182,7 +178,8 @@
             <span class="s1">&#39;alpha&#39;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">transparency</span><span class="p">,</span>
             <span class="s1">&#39;bkalpha&#39;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">transparency</span><span class="p">,</span>
             <span class="p">})</span>
-        <span class="c1">#print(&quot;LIGHT PROFILE to shader: %s&quot; % settings)</span>
+        <span class="c1">#if pf.options.gl3:</span>
+            <span class="c1">#print(&quot;LIGHT PROFILE to shader: %s&quot; % settings)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">shader</span><span class="o">.</span><span class="n">loadUniforms</span><span class="p">(</span><span class="n">settings</span><span class="p">)</span>
 
 
@@ -197,10 +194,10 @@
         <span class="c1"># single statement like</span>
         <span class="c1">#   self.shader.loadUniforms(self.canvas.settings)</span>
         <span class="c1">#</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">shader</span><span class="o">.</span><span class="n">uniformInt</span><span class="p">(</span><span class="s1">&#39;highlight&#39;</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">shader</span><span class="o">.</span><span class="n">uniformInt</span><span class="p">(</span><span class="s1">&#39;highlight&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">shader</span><span class="o">.</span><span class="n">uniformFloat</span><span class="p">(</span><span class="s1">&#39;lighting&#39;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">lighting</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">shader</span><span class="o">.</span><span class="n">uniformInt</span><span class="p">(</span><span class="s1">&#39;useObjectColor&#39;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">shader</span><span class="o">.</span><span class="n">uniformInt</span><span class="p">(</span><span class="s1">&#39;rgbamode&#39;</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">shader</span><span class="o">.</span><span class="n">uniformInt</span><span class="p">(</span><span class="s1">&#39;rgbamode&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">shader</span><span class="o">.</span><span class="n">uniformVec3</span><span class="p">(</span><span class="s1">&#39;objectColor&#39;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">fgcolor</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">shader</span><span class="o">.</span><span class="n">uniformVec3</span><span class="p">(</span><span class="s1">&#39;objectBkColor&#39;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">fgcolor</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">shader</span><span class="o">.</span><span class="n">uniformVec3</span><span class="p">(</span><span class="s1">&#39;highlightColor&#39;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">slcolor</span><span class="p">)</span>
@@ -281,7 +278,7 @@
 
         <span class="k">if</span> <span class="n">pick</span><span class="p">:</span>
             <span class="c1"># PICK MODE</span>
-            <span class="kn">from</span> <span class="nn">pyformex.opengl</span> <span class="k">import</span> <span class="n">camera</span>
+            <span class="kn">from</span> <span class="nn">.import</span> <span class="n">camera</span>
             <span class="n">pickmat</span> <span class="o">=</span> <span class="n">camera</span><span class="o">.</span><span class="n">pick_matrix</span><span class="p">(</span><span class="o">*</span><span class="n">pick</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">shader</span><span class="o">.</span><span class="n">uniformMat4</span><span class="p">(</span><span class="s1">&#39;pickmat&#39;</span><span class="p">,</span> <span class="n">pickmat</span><span class="o">.</span><span class="n">gl</span><span class="p">())</span>
 
@@ -468,7 +465,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -476,7 +473,7 @@
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 25, 2021.
+      Last updated on Mar 24, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

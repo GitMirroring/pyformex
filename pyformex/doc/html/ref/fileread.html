@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>16. fileread — Read geometry from files in a number of formats. &#8212; pyFormex 2.4 documentation</title>
+    <title>19. fileread — Read geometry from files in a number of formats. &#8212; pyFormex 2.5 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -43,8 +43,8 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="17. filewrite — Write geometry to file in a whole number of formats." href="filewrite.html" />
-    <link rel="prev" title="15. field — Field data defined over a geometry." href="field.html" />
+    <link rel="next" title="20. filewrite — Write geometry to file in a whole number of formats." href="filewrite.html" />
+    <link rel="prev" title="18. field — Field data defined over a geometry." href="field.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -66,12 +66,12 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="filewrite.html" title="17. filewrite — Write geometry to file in a whole number of formats."
+          <a href="filewrite.html" title="20. filewrite — Write geometry to file in a whole number of formats."
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="field.html" title="15. field — Field data defined over a geometry."
+          <a href="field.html" title="18. field — Field data defined over a geometry."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -83,18 +83,18 @@
 
   <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">16. <code class="docutils literal notranslate"><span class="pre">fileread</span></code> — Read geometry from files in a number of formats.</a><ul>
-<li><a class="reference internal" href="#functions-defined-in-module-fileread">16.1. Functions defined in module fileread</a></li>
+<li><a class="reference internal" href="#">19. <code class="docutils literal notranslate"><span class="pre">fileread</span></code> — Read geometry from files in a number of formats.</a><ul>
+<li><a class="reference internal" href="#functions-defined-in-module-fileread">19.1. Functions defined in module fileread</a></li>
 </ul>
 </li>
 </ul>
 
   <h4>Previous topic</h4>
   <p class="topless"><a href="field.html"
-                        title="previous chapter">15. <code class="docutils literal notranslate"><span class="pre">field</span></code> — Field data defined over a geometry.</a></p>
+                        title="previous chapter">18. <code class="docutils literal notranslate"><span class="pre">field</span></code> — Field data defined over a geometry.</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="filewrite.html"
-                        title="next chapter">17. <code class="docutils literal notranslate"><span class="pre">filewrite</span></code> — Write geometry to file in a whole number of formats.</a></p>
+                        title="next chapter">20. <code class="docutils literal notranslate"><span class="pre">filewrite</span></code> — Write geometry to file in a whole number of formats.</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -117,12 +117,12 @@
           <div class="body" role="main">
             
   <div class="section" id="module-fileread">
-<span id="fileread-read-geometry-from-files-in-a-number-of-formats"></span><span id="sec-ref-fileread"></span><h1>16. <a class="reference internal" href="#module-fileread" title="fileread: Read geometry from files in a number of formats."><code class="xref py py-mod docutils literal notranslate"><span class="pre">fileread</span></code></a> — Read geometry from files in a number of formats.<a class="headerlink" href="#module-fileread" title="Permalink to this headline">¶</a></h1>
+<span id="fileread-read-geometry-from-files-in-a-number-of-formats"></span><span id="sec-ref-fileread"></span><h1>19. <a class="reference internal" href="#module-fileread" title="fileread: Read geometry from files in a number of formats."><code class="xref py py-mod docutils literal notranslate"><span class="pre">fileread</span></code></a> — Read geometry from files in a number of formats.<a class="headerlink" href="#module-fileread" title="Permalink to this headline">¶</a></h1>
 <p>This module defines basic routines to read geometrical data
 from a file and the specialized importers to read files in a number of
 well known standardized formats.</p>
 <div class="section" id="functions-defined-in-module-fileread">
-<h2>16.1. Functions defined in module fileread<a class="headerlink" href="#functions-defined-in-module-fileread" title="Permalink to this headline">¶</a></h2>
+<h2>19.1. Functions defined in module fileread<a class="headerlink" href="#functions-defined-in-module-fileread" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="fileread.readPGF">
 <code class="descclassname">fileread.</code><code class="descname">readPGF</code><span class="sig-paren">(</span><em>filename</em>, <em>count=-1</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/fileread.html#readPGF"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#fileread.readPGF" title="Permalink to this definition">¶</a></dt>
@@ -280,7 +280,7 @@ to read the PLY file.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">.filewrite</span> <span class="k">import</span> <span class="n">writePLY</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">&#39;test_filewrite.ply&#39;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">M</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;quad4&#39;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">writePLY</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">M</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">writePLY</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">M</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span> <span class="p">{</span><span class="mi">4</span><span class="p">:</span><span class="n">M</span><span class="o">.</span><span class="n">elems</span><span class="p">})</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">coords</span><span class="p">,</span> <span class="n">elems</span> <span class="o">=</span> <span class="n">readPLY</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">coords</span><span class="p">)</span>
 <span class="go">[[ 0.  0.  0.]</span>
@@ -595,12 +595,12 @@ Returns a nodes,elems tuple.</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="filewrite.html" title="17. filewrite — Write geometry to file in a whole number of formats."
+          <a href="filewrite.html" title="20. filewrite — Write geometry to file in a whole number of formats."
              >next</a> |</li>
         <li class="right" >
-          <a href="field.html" title="15. field — Field data defined over a geometry."
+          <a href="field.html" title="18. field — Field data defined over a geometry."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -608,7 +608,7 @@ Returns a nodes,elems tuple.</p>
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 25, 2021.
+      Last updated on Mar 24, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

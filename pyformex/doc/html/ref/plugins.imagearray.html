@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>65. plugins.imagearray — Convert bitmap images into numpy arrays. &#8212; pyFormex 2.4 documentation</title>
+    <title>72. plugins.imagearray — Convert bitmap images into numpy arrays. &#8212; pyFormex 2.5 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -43,8 +43,8 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="66. plugins.isopar — Isoparametric transformations" href="plugins.isopar.html" />
-    <link rel="prev" title="64. plugins.flavia —" href="plugins.flavia.html" />
+    <link rel="next" title="73. plugins.isopar — Isoparametric transformations" href="plugins.isopar.html" />
+    <link rel="prev" title="71. plugins.flavia —" href="plugins.flavia.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -66,12 +66,12 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="plugins.isopar.html" title="66. plugins.isopar — Isoparametric transformations"
+          <a href="plugins.isopar.html" title="73. plugins.isopar — Isoparametric transformations"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="plugins.flavia.html" title="64. plugins.flavia —"
+          <a href="plugins.flavia.html" title="71. plugins.flavia —"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -83,18 +83,18 @@
 
   <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">65. <code class="docutils literal notranslate"><span class="pre">plugins.imagearray</span></code> — Convert bitmap images into numpy arrays.</a><ul>
-<li><a class="reference internal" href="#functions-defined-in-module-plugins-imagearray">65.1. Functions defined in module plugins.imagearray</a></li>
+<li><a class="reference internal" href="#">72. <code class="docutils literal notranslate"><span class="pre">plugins.imagearray</span></code> — Convert bitmap images into numpy arrays.</a><ul>
+<li><a class="reference internal" href="#functions-defined-in-module-plugins-imagearray">72.1. Functions defined in module plugins.imagearray</a></li>
 </ul>
 </li>
 </ul>
 
   <h4>Previous topic</h4>
   <p class="topless"><a href="plugins.flavia.html"
-                        title="previous chapter">64. <code class="docutils literal notranslate"><span class="pre">plugins.flavia</span></code> —</a></p>
+                        title="previous chapter">71. <code class="docutils literal notranslate"><span class="pre">plugins.flavia</span></code> —</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="plugins.isopar.html"
-                        title="next chapter">66. <code class="docutils literal notranslate"><span class="pre">plugins.isopar</span></code> — Isoparametric transformations</a></p>
+                        title="next chapter">73. <code class="docutils literal notranslate"><span class="pre">plugins.isopar</span></code> — Isoparametric transformations</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -117,14 +117,14 @@
           <div class="body" role="main">
             
   <div class="section" id="module-plugins.imagearray">
-<span id="plugins-imagearray-convert-bitmap-images-into-numpy-arrays"></span><span id="sec-ref-plugins-imagearray"></span><h1>65. <a class="reference internal" href="#module-plugins.imagearray" title="plugins.imagearray: Convert bitmap images into numpy arrays."><code class="xref py py-mod docutils literal notranslate"><span class="pre">plugins.imagearray</span></code></a> — Convert bitmap images into numpy arrays.<a class="headerlink" href="#module-plugins.imagearray" title="Permalink to this headline">¶</a></h1>
+<span id="plugins-imagearray-convert-bitmap-images-into-numpy-arrays"></span><span id="sec-ref-plugins-imagearray"></span><h1>72. <a class="reference internal" href="#module-plugins.imagearray" title="plugins.imagearray: Convert bitmap images into numpy arrays."><code class="xref py py-mod docutils literal notranslate"><span class="pre">plugins.imagearray</span></code></a> — Convert bitmap images into numpy arrays.<a class="headerlink" href="#module-plugins.imagearray" title="Permalink to this headline">¶</a></h1>
 <p>This module contains functions to convert bitmap images into numpy
 arrays and vice versa. There are functions to read image from file
 into arrays, and to save image arrays to files. There is even a class
 that reads a full stack of Dicom images into a 3D numpy array.</p>
 <p>Some of this code was based on ideas found on the PyQwt mailing list.</p>
 <div class="section" id="functions-defined-in-module-plugins-imagearray">
-<h2>65.1. Functions defined in module plugins.imagearray<a class="headerlink" href="#functions-defined-in-module-plugins-imagearray" title="Permalink to this headline">¶</a></h2>
+<h2>72.1. Functions defined in module plugins.imagearray<a class="headerlink" href="#functions-defined-in-module-plugins-imagearray" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="plugins.imagearray.image2array">
 <code class="descclassname">plugins.imagearray.</code><code class="descname">image2array</code><span class="sig-paren">(</span><em>filename</em>, <em>mode=None</em>, <em>flip=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/imagearray.html#image2array"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.imagearray.image2array" title="Permalink to this definition">¶</a></dt>
@@ -169,7 +169,7 @@ storage.</li>
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
-<li><strong>ar</strong> (<a class="reference external" href="https://www.riverbankcomputing.com/static/Docs/PyQt5/api/sip/sip-module.html#array" title="(in PyQt v5.15.2)"><em>array</em></a>) – Array holding the pixel data. This is typically an Int8 type
+<li><strong>ar</strong> (<a class="reference external" href="https://www.riverbankcomputing.com/static/Docs/PyQt5/api/sip/sip-module.html#array" title="(in PyQt v5.15)"><em>array</em></a>) – Array holding the pixel data. This is typically an Int8 type
 array with shape (height, width, 3) where the last axis holds
 the RGB color data.</li>
 <li><strong>filename</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – The name of the file where the image is to be saved.</li>
@@ -442,12 +442,12 @@ three color components.</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="plugins.isopar.html" title="66. plugins.isopar — Isoparametric transformations"
+          <a href="plugins.isopar.html" title="73. plugins.isopar — Isoparametric transformations"
              >next</a> |</li>
         <li class="right" >
-          <a href="plugins.flavia.html" title="64. plugins.flavia —"
+          <a href="plugins.flavia.html" title="71. plugins.flavia —"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -455,7 +455,7 @@ three color components.</p>
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 25, 2021.
+      Last updated on Mar 24, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

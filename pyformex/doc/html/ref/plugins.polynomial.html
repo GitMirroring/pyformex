@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>75. plugins.polynomial — Polynomials &#8212; pyFormex 2.4 documentation</title>
+    <title>82. plugins.polynomial — Polynomials &#8212; pyFormex 2.5 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -43,8 +43,8 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="76. plugins.postproc — Postprocessing functions" href="plugins.postproc.html" />
-    <link rel="prev" title="74. plugins.polygon — Polygonal facets." href="plugins.polygon.html" />
+    <link rel="next" title="83. plugins.postproc — Postprocessing functions" href="plugins.postproc.html" />
+    <link rel="prev" title="81. plugins.polygon — Polygonal facets." href="plugins.polygon.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -66,12 +66,12 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="plugins.postproc.html" title="76. plugins.postproc — Postprocessing functions"
+          <a href="plugins.postproc.html" title="83. plugins.postproc — Postprocessing functions"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="plugins.polygon.html" title="74. plugins.polygon — Polygonal facets."
+          <a href="plugins.polygon.html" title="81. plugins.polygon — Polygonal facets."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -83,19 +83,19 @@
 
   <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">75. <code class="docutils literal notranslate"><span class="pre">plugins.polynomial</span></code> — Polynomials</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-plugins-polynomial">75.1. Classes defined in module plugins.polynomial</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-plugins-polynomial">75.2. Functions defined in module plugins.polynomial</a></li>
+<li><a class="reference internal" href="#">82. <code class="docutils literal notranslate"><span class="pre">plugins.polynomial</span></code> — Polynomials</a><ul>
+<li><a class="reference internal" href="#classes-defined-in-module-plugins-polynomial">82.1. Classes defined in module plugins.polynomial</a></li>
+<li><a class="reference internal" href="#functions-defined-in-module-plugins-polynomial">82.2. Functions defined in module plugins.polynomial</a></li>
 </ul>
 </li>
 </ul>
 
   <h4>Previous topic</h4>
   <p class="topless"><a href="plugins.polygon.html"
-                        title="previous chapter">74. <code class="docutils literal notranslate"><span class="pre">plugins.polygon</span></code> — Polygonal facets.</a></p>
+                        title="previous chapter">81. <code class="docutils literal notranslate"><span class="pre">plugins.polygon</span></code> — Polygonal facets.</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="plugins.postproc.html"
-                        title="next chapter">76. <code class="docutils literal notranslate"><span class="pre">plugins.postproc</span></code> — Postprocessing functions</a></p>
+                        title="next chapter">83. <code class="docutils literal notranslate"><span class="pre">plugins.postproc</span></code> — Postprocessing functions</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -118,11 +118,11 @@
           <div class="body" role="main">
             
   <div class="section" id="module-plugins.polynomial">
-<span id="plugins-polynomial-polynomials"></span><span id="sec-ref-plugins-polynomial"></span><h1>75. <a class="reference internal" href="#module-plugins.polynomial" title="plugins.polynomial: Polynomials"><code class="xref py py-mod docutils literal notranslate"><span class="pre">plugins.polynomial</span></code></a> — Polynomials<a class="headerlink" href="#module-plugins.polynomial" title="Permalink to this headline">¶</a></h1>
+<span id="plugins-polynomial-polynomials"></span><span id="sec-ref-plugins-polynomial"></span><h1>82. <a class="reference internal" href="#module-plugins.polynomial" title="plugins.polynomial: Polynomials"><code class="xref py py-mod docutils literal notranslate"><span class="pre">plugins.polynomial</span></code></a> — Polynomials<a class="headerlink" href="#module-plugins.polynomial" title="Permalink to this headline">¶</a></h1>
 <p>This module defines the class Polynomial, representing a polynomial
 in n variables.</p>
 <div class="section" id="classes-defined-in-module-plugins-polynomial">
-<h2>75.1. Classes defined in module plugins.polynomial<a class="headerlink" href="#classes-defined-in-module-plugins-polynomial" title="Permalink to this headline">¶</a></h2>
+<h2>82.1. Classes defined in module plugins.polynomial<a class="headerlink" href="#classes-defined-in-module-plugins-polynomial" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="plugins.polynomial.Polynomial">
 <em class="property">class </em><code class="descclassname">plugins.polynomial.</code><code class="descname">Polynomial</code><span class="sig-paren">(</span><em>exp</em>, <em>coeff=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/polynomial.html#Polynomial"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.polynomial.Polynomial" title="Permalink to this definition">¶</a></dt>
@@ -202,7 +202,7 @@ be evaluated. The result is an (npoints,) array of values.</p>
 
 </div>
 <div class="section" id="functions-defined-in-module-plugins-polynomial">
-<h2>75.2. Functions defined in module plugins.polynomial<a class="headerlink" href="#functions-defined-in-module-plugins-polynomial" title="Permalink to this headline">¶</a></h2>
+<h2>82.2. Functions defined in module plugins.polynomial<a class="headerlink" href="#functions-defined-in-module-plugins-polynomial" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="plugins.polynomial.polynomial">
 <code class="descclassname">plugins.polynomial.</code><code class="descname">polynomial</code><span class="sig-paren">(</span><em>atoms</em>, <em>x</em>, <em>y=0</em>, <em>z=0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/polynomial.html#polynomial"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.polynomial.polynomial" title="Permalink to this definition">¶</a></dt>
@@ -253,12 +253,12 @@ the symbols to the corresponding exponent.</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="plugins.postproc.html" title="76. plugins.postproc — Postprocessing functions"
+          <a href="plugins.postproc.html" title="83. plugins.postproc — Postprocessing functions"
              >next</a> |</li>
         <li class="right" >
-          <a href="plugins.polygon.html" title="74. plugins.polygon — Polygonal facets."
+          <a href="plugins.polygon.html" title="81. plugins.polygon — Polygonal facets."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -266,7 +266,7 @@ the symbols to the corresponding exponent.</p>
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 25, 2021.
+      Last updated on Mar 24, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

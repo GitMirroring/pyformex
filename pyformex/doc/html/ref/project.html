@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>24. project — project.py &#8212; pyFormex 2.4 documentation</title>
+    <title>33. project — project.py &#8212; pyFormex 2.5 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -43,8 +43,8 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="25. simple — Predefined geometries with a simple shape." href="simple.html" />
-    <link rel="prev" title="23. options — pyFormex command line options" href="options.html" />
+    <link rel="next" title="34. saveload — A new format for saving pyFormex geometry/projects to file." href="saveload.html" />
+    <link rel="prev" title="32. process — Executing external commands." href="process.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -66,12 +66,12 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="simple.html" title="25. simple — Predefined geometries with a simple shape."
+          <a href="saveload.html" title="34. saveload — A new format for saving pyFormex geometry/projects to file."
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="options.html" title="23. options — pyFormex command line options"
+          <a href="process.html" title="32. process — Executing external commands."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -83,19 +83,19 @@
 
   <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">24. <code class="docutils literal notranslate"><span class="pre">project</span></code> — project.py</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-project">24.1. Classes defined in module project</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-project">24.2. Functions defined in module project</a></li>
+<li><a class="reference internal" href="#">33. <code class="docutils literal notranslate"><span class="pre">project</span></code> — project.py</a><ul>
+<li><a class="reference internal" href="#classes-defined-in-module-project">33.1. Classes defined in module project</a></li>
+<li><a class="reference internal" href="#functions-defined-in-module-project">33.2. Functions defined in module project</a></li>
 </ul>
 </li>
 </ul>
 
   <h4>Previous topic</h4>
-  <p class="topless"><a href="options.html"
-                        title="previous chapter">23. <code class="docutils literal notranslate"><span class="pre">options</span></code> — pyFormex command line options</a></p>
+  <p class="topless"><a href="process.html"
+                        title="previous chapter">32. <code class="docutils literal notranslate"><span class="pre">process</span></code> — Executing external commands.</a></p>
   <h4>Next topic</h4>
-  <p class="topless"><a href="simple.html"
-                        title="next chapter">25. <code class="docutils literal notranslate"><span class="pre">simple</span></code> — Predefined geometries with a simple shape.</a></p>
+  <p class="topless"><a href="saveload.html"
+                        title="next chapter">34. <code class="docutils literal notranslate"><span class="pre">saveload</span></code> — A new format for saving pyFormex geometry/projects to file.</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -118,10 +118,10 @@
           <div class="body" role="main">
             
   <div class="section" id="module-project">
-<span id="project-project-py"></span><span id="sec-ref-project"></span><h1>24. <a class="reference internal" href="#module-project" title="project: project.py"><code class="xref py py-mod docutils literal notranslate"><span class="pre">project</span></code></a> — project.py<a class="headerlink" href="#module-project" title="Permalink to this headline">¶</a></h1>
+<span id="project-project-py"></span><span id="sec-ref-project"></span><h1>33. <a class="reference internal" href="#module-project" title="project: project.py"><code class="xref py py-mod docutils literal notranslate"><span class="pre">project</span></code></a> — project.py<a class="headerlink" href="#module-project" title="Permalink to this headline">¶</a></h1>
 <p>Functions for managing a project in pyFormex.</p>
 <div class="section" id="classes-defined-in-module-project">
-<h2>24.1. Classes defined in module project<a class="headerlink" href="#classes-defined-in-module-project" title="Permalink to this headline">¶</a></h2>
+<h2>33.1. Classes defined in module project<a class="headerlink" href="#classes-defined-in-module-project" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="project.Unpickler">
 <em class="property">class </em><code class="descclassname">project.</code><code class="descname">Unpickler</code><span class="sig-paren">(</span><em>f</em>, <em>try_resolve=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/project.html#Unpickler"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#project.Unpickler" title="Permalink to this definition">¶</a></dt>
@@ -141,7 +141,7 @@ needed.  Both arguments passed are str objects.</p>
 
 <dl class="class">
 <dt id="project.Project">
-<em class="property">class </em><code class="descclassname">project.</code><code class="descname">Project</code><span class="sig-paren">(</span><em>filename=None</em>, <em>access='wr'</em>, <em>convert=True</em>, <em>signature='pyFormex 2.4 (release-2.3-47-g2854402b) DEVELOPMENT VERSION'</em>, <em>compression=5</em>, <em>binary=True</em>, <em>data={}</em>, <em>protocol=3</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/project.html#Project"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#project.Project" title="Permalink to this definition">¶</a></dt>
+<em class="property">class </em><code class="descclassname">project.</code><code class="descname">Project</code><span class="sig-paren">(</span><em>filename=None</em>, <em>access='wr'</em>, <em>convert=True</em>, <em>signature='pyFormex 2.5 (release-2.4-94-g8f4a35b0) DEVELOPMENT VERSION'</em>, <em>compression=5</em>, <em>binary=True</em>, <em>data={}</em>, <em>protocol=3</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/project.html#Project"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#project.Project" title="Permalink to this definition">¶</a></dt>
 <dd><p>Project: a persistent storage of pyFormex data.</p>
 <p>A pyFormex Project is a regular Python dict that can contain named data
 of any kind, and can be saved to a file to create persistence over
@@ -181,13 +181,15 @@ consider to write them to a pyFormex Geometry file (.pgf) instead, since
 this uses a stable ascii based format. It can however (currently) only
 store obects of class Geometry or one of its subclasses.</p>
 </div>
-<p>Parameters:</p>
-<ul>
-<li><p class="first"><cite>filename</cite>: the name of the file where the Project data will be saved.
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><strong>filename</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – <p>The name of the file where the Project data will be saved.
 If the file exists (and <cite>access</cite> is not <cite>w</cite>), it should be a previously
 saved Project and an attempt will be made to load the data from this
-file into the Project.
-If this fails, an error is raised.</p>
+file into the Project. If this fails, an error is raised.</p>
 <p>If the file exists and <cite>access</cite> is <cite>w</cite>, it will be overwritten,
 destroying any previous contents.</p>
 <p>If no filename is specified, a temporary file will be created when
@@ -195,11 +197,11 @@ the Project is saved for the first time. The file with not be
 automatically deleted. The generated name can be retrieved from the
 filename attribute.</p>
 </li>
-<li><p class="first"><cite>access</cite>: One of ‘wr’ (default), ‘rw’, ‘w’ or ‘r’.
+<li><strong>access</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a><em>, </em><em>optional</em>) – <p>The access mode of the project file: ‘wr’ (default), ‘rw’, ‘w’ or ‘r’.
 If the string contains an ‘r’ the data from an existing file will be
-read into the dict. If the string starts with an ‘r’, the file should
+read into the Project. If the string starts with an ‘r’, the file should
 exist. If the string contains a ‘w’, the data can be written back to
-the file. The ‘r’ access mode is thus a read-only mode.</p>
+the file. The ‘r’ access mode is a read-only mode.</p>
 <table border="1" class="docutils">
 <colgroup>
 <col width="12%" />
@@ -238,28 +240,29 @@ the file. The ‘r’ access mode is thus a read-only mode.</p>
 </tbody>
 </table>
 </li>
-<li><p class="first"><cite>convert</cite>: if True (default), and the file is opened for reading, an
+<li><strong>convert</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a><em>, </em><em>optional</em>) – If True (default), and the file is opened for reading, an
 attempt is made to open old projects in a compatibility mode, doing the
-necessary conversions to new data formats. If convert is set False,
+necessary conversions to new data formats. If convert is set to False,
 only the latest format can be read and older formats will generate
-an error.</p>
-</li>
-<li><p class="first"><cite>signature</cite>: A text that will be written in the header record of the
-file. This can e.g. be used to record format version info.</p>
-</li>
-<li><p class="first"><cite>compression</cite>: An integer from 0 to 9: compression level. For large
-data sets, compression leads to much smaller files. 0 is no compression,
-9 is maximal compression. The default is 4.</p>
-</li>
-<li><p class="first"><cite>binary</cite>: if False and no compression is used, storage is done
+an error.</li>
+<li><strong>signature</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a><em>, </em><em>optional</em>) – A text that will be written in the header record of the
+file. This can e.g. be used to record format version info.</li>
+<li><strong>compression</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em> (</em><em>0-9</em><em>)</em>) – The compression level. For large data sets, compression leads
+to much smaller files. 0 is no compression, 9 is maximal compression.
+The default is 4.</li>
+<li><strong>binary</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If False and no compression is used, storage is done
 in an ASCII format, allowing to edit the file. Otherwise, storage
-uses a binary format. Using binary=False is deprecated.</p>
-</li>
-<li><p class="first"><cite>data</cite>: a dict-like object to initialize the Project contents. These data
-may override values read from the file.</p>
-</li>
+uses a binary format. Using binary=False is deprecated.</li>
+<li><strong>data</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.9)"><em>dict</em></a><em>, </em><em>optional</em>) – A dict-like object to initialize the Project contents. These data
+may override values read from the file.</li>
+<li><strong>protocol</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.9)"><em>int</em></a><em>,</em><em>optional</em>) – The protocol to be used in pickling the data to file. If not specified,
+the highest protocol supported by the pickle module is used.</li>
 </ul>
-<p class="rubric">Example</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">d</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">a</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">b</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="n">c</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span><span class="n">d</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],</span><span class="n">e</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;f&#39;</span><span class="p">:</span><span class="mi">4</span><span class="p">,</span><span class="s1">&#39;g&#39;</span><span class="p">:</span><span class="mi">5</span><span class="p">})</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">P</span> <span class="o">=</span> <span class="n">Project</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">P</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
@@ -268,16 +271,15 @@ may override values read from the file.</p>
 <span class="go">  access: wr    mode: b     gzip: 5</span>
 <span class="go">  signature: pyFormex ...</span>
 <span class="go">  contents: [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;, &#39;d&#39;, &#39;e&#39;]</span>
-<span class="go">&lt;BLANKLINE&gt;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">utils</span><span class="o">.</span><span class="n">dictStr</span><span class="p">(</span><span class="n">P</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="nb">repr</span><span class="p">(</span><span class="n">P</span><span class="p">))</span>
 <span class="go">{&#39;a&#39;: 1, &#39;b&#39;: 2, &#39;c&#39;: 3, &#39;d&#39;: [1, 2, 3], &#39;e&#39;: ...}</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">utils</span><span class="o">.</span><span class="n">TempFile</span><span class="p">()</span> <span class="k">as</span> <span class="n">tmp</span><span class="p">:</span>
 <span class="gp">... </span>    <span class="n">P</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="n">tmp</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="n">quiet</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="gp">... </span>    <span class="n">P</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
-<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">utils</span><span class="o">.</span><span class="n">dictStr</span><span class="p">(</span><span class="n">P</span><span class="p">))</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="nb">repr</span><span class="p">(</span><span class="n">P</span><span class="p">))</span>
 <span class="gp">... </span>    <span class="n">P</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">quiet</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="go">{}</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">utils</span><span class="o">.</span><span class="n">dictStr</span><span class="p">(</span><span class="n">P</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="nb">repr</span><span class="p">(</span><span class="n">P</span><span class="p">))</span>
 <span class="go">{&#39;a&#39;: 1, &#39;b&#39;: 2, &#39;c&#39;: 3, &#39;d&#39;: [1, 2, 3], &#39;e&#39;: ...}</span>
 </pre></div>
 </div>
@@ -342,7 +344,7 @@ of the data inside.</p>
 
 </div>
 <div class="section" id="functions-defined-in-module-project">
-<h2>24.2. Functions defined in module project<a class="headerlink" href="#functions-defined-in-module-project" title="Permalink to this headline">¶</a></h2>
+<h2>33.2. Functions defined in module project<a class="headerlink" href="#functions-defined-in-module-project" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="project.find_class">
 <code class="descclassname">project.</code><code class="descname">find_class</code><span class="sig-paren">(</span><em>module</em>, <em>name</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/project.html#find_class"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#project.find_class" title="Permalink to this definition">¶</a></dt>
@@ -369,12 +371,12 @@ of the data inside.</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="simple.html" title="25. simple — Predefined geometries with a simple shape."
+          <a href="saveload.html" title="34. saveload — A new format for saving pyFormex geometry/projects to file."
              >next</a> |</li>
         <li class="right" >
-          <a href="options.html" title="23. options — pyFormex command line options"
+          <a href="process.html" title="32. process — Executing external commands."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -382,7 +384,7 @@ of the data inside.</p>
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 25, 2021.
+      Last updated on Mar 24, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

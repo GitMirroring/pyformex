@@ -1,11 +1,11 @@
 #
 ##
-##  This file is part of pyFormex 2.4  (Thu Feb 25 13:39:20 CET 2021)
+##  This file is part of pyFormex 2.5  (Wed Mar 24 20:37:37 CET 2021)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: http://pyformex.org
 ##  Project page:  http://savannah.nongnu.org/projects/pyformex/
-##  Copyright 2004-2020 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)
+##  Copyright 2004-2021 (C) Benedict Verhegghe (bverheg@gmail.com)
 ##  Distributed under the GNU General Public License version 3 or later.
 ##
 ##  This program is free software: you can redistribute it and/or modify
@@ -71,8 +71,8 @@ class FileDialog(Dialog):
     compr: bool
         If True, the specified filters will be expanded to also include
         compressed files of the specified patterns. Compression algorithms
-        include 'gz' and 'bz2'. For example, a filter 'Python files (*.py)'
-        would be changed to 'Python files (*.py *.py.gz *.py.bz2)'.
+        include 'gz' and 'bz2'. For example, a filter 'Python files (\*.py)'
+        would be changed to 'Python files (\*.py \*.py.gz \*.py.bz2)'.
     auto_suffix: bool
         If True (default), new file names will automatically be changed
         to have an extension matching the current filter.
@@ -84,7 +84,7 @@ class FileDialog(Dialog):
     extra: list
         A list of input items to be added to the FileDialog. No input item
         should be named 'filename'.
-    **kargs:
+    kargs:
         Other keyword parameters to be passed to the :class:`Dialog` super
         class.
 

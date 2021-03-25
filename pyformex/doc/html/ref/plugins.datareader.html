@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>59. plugins.datareader — Numerical data reader &#8212; pyFormex 2.4 documentation</title>
+    <title>65. plugins.datareader — Numerical data reader &#8212; pyFormex 2.5 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -43,8 +43,8 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="60. plugins.dxf — Read/write geometry in DXF format." href="plugins.dxf.html" />
-    <link rel="prev" title="58. plugins.curve — Definition of curves in pyFormex." href="plugins.curve.html" />
+    <link rel="next" title="66. plugins.dicomstack — Convert bitmap images into numpy arrays." href="plugins.dicomstack.html" />
+    <link rel="prev" title="64. plugins.curve — Definition of curves in pyFormex." href="plugins.curve.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -66,12 +66,12 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="plugins.dxf.html" title="60. plugins.dxf — Read/write geometry in DXF format."
+          <a href="plugins.dicomstack.html" title="66. plugins.dicomstack — Convert bitmap images into numpy arrays."
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="plugins.curve.html" title="58. plugins.curve — Definition of curves in pyFormex."
+          <a href="plugins.curve.html" title="64. plugins.curve — Definition of curves in pyFormex."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -83,18 +83,18 @@
 
   <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">59. <code class="docutils literal notranslate"><span class="pre">plugins.datareader</span></code> — Numerical data reader</a><ul>
-<li><a class="reference internal" href="#functions-defined-in-module-plugins-datareader">59.1. Functions defined in module plugins.datareader</a></li>
+<li><a class="reference internal" href="#">65. <code class="docutils literal notranslate"><span class="pre">plugins.datareader</span></code> — Numerical data reader</a><ul>
+<li><a class="reference internal" href="#functions-defined-in-module-plugins-datareader">65.1. Functions defined in module plugins.datareader</a></li>
 </ul>
 </li>
 </ul>
 
   <h4>Previous topic</h4>
   <p class="topless"><a href="plugins.curve.html"
-                        title="previous chapter">58. <code class="docutils literal notranslate"><span class="pre">plugins.curve</span></code> — Definition of curves in pyFormex.</a></p>
+                        title="previous chapter">64. <code class="docutils literal notranslate"><span class="pre">plugins.curve</span></code> — Definition of curves in pyFormex.</a></p>
   <h4>Next topic</h4>
-  <p class="topless"><a href="plugins.dxf.html"
-                        title="next chapter">60. <code class="docutils literal notranslate"><span class="pre">plugins.dxf</span></code> — Read/write geometry in DXF format.</a></p>
+  <p class="topless"><a href="plugins.dicomstack.html"
+                        title="next chapter">66. <code class="docutils literal notranslate"><span class="pre">plugins.dicomstack</span></code> — Convert bitmap images into numpy arrays.</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -117,9 +117,9 @@
           <div class="body" role="main">
             
   <div class="section" id="module-plugins.datareader">
-<span id="plugins-datareader-numerical-data-reader"></span><span id="sec-ref-plugins-datareader"></span><h1>59. <a class="reference internal" href="#module-plugins.datareader" title="plugins.datareader: Numerical data reader"><code class="xref py py-mod docutils literal notranslate"><span class="pre">plugins.datareader</span></code></a> — Numerical data reader<a class="headerlink" href="#module-plugins.datareader" title="Permalink to this headline">¶</a></h1>
+<span id="plugins-datareader-numerical-data-reader"></span><span id="sec-ref-plugins-datareader"></span><h1>65. <a class="reference internal" href="#module-plugins.datareader" title="plugins.datareader: Numerical data reader"><code class="xref py py-mod docutils literal notranslate"><span class="pre">plugins.datareader</span></code></a> — Numerical data reader<a class="headerlink" href="#module-plugins.datareader" title="Permalink to this headline">¶</a></h1>
 <div class="section" id="functions-defined-in-module-plugins-datareader">
-<h2>59.1. Functions defined in module plugins.datareader<a class="headerlink" href="#functions-defined-in-module-plugins-datareader" title="Permalink to this headline">¶</a></h2>
+<h2>65.1. Functions defined in module plugins.datareader<a class="headerlink" href="#functions-defined-in-module-plugins-datareader" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="plugins.datareader.splitFloat">
 <code class="descclassname">plugins.datareader.</code><code class="descname">splitFloat</code><span class="sig-paren">(</span><em>s</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/datareader.html#splitFloat"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.datareader.splitFloat" title="Permalink to this definition">¶</a></dt>
@@ -183,12 +183,12 @@ conversion to work.
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="plugins.dxf.html" title="60. plugins.dxf — Read/write geometry in DXF format."
+          <a href="plugins.dicomstack.html" title="66. plugins.dicomstack — Convert bitmap images into numpy arrays."
              >next</a> |</li>
         <li class="right" >
-          <a href="plugins.curve.html" title="58. plugins.curve — Definition of curves in pyFormex."
+          <a href="plugins.curve.html" title="64. plugins.curve — Definition of curves in pyFormex."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -196,7 +196,7 @@ conversion to work.
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 25, 2021.
+      Last updated on Mar 24, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
