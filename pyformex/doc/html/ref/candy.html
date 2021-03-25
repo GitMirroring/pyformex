@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>10. candy — Predefined geometries for a special purpose. &#8212; pyFormex 2.4 documentation</title>
+    <title>11. candy — Predefined geometries for a special purpose. &#8212; pyFormex 2.5 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -43,8 +43,8 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="11. cmdtools — pyFormex command line tools" href="cmdtools.html" />
-    <link rel="prev" title="9. apps — pyFormex application loading." href="apps.html" />
+    <link rel="next" title="12. cmdtools — pyFormex command line tools" href="cmdtools.html" />
+    <link rel="prev" title="10. attributes — Attributes" href="attributes.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -66,12 +66,12 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="cmdtools.html" title="11. cmdtools — pyFormex command line tools"
+          <a href="cmdtools.html" title="12. cmdtools — pyFormex command line tools"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="apps.html" title="9. apps — pyFormex application loading."
+          <a href="attributes.html" title="10. attributes — Attributes"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -83,10 +83,10 @@
 
   <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">10. <code class="docutils literal notranslate"><span class="pre">candy</span></code> — Predefined geometries for a special purpose.</a><ul>
-<li><a class="reference internal" href="#contents">10.1. Contents</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-candy">10.1.1. Classes defined in module candy</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-candy">10.1.2. Functions defined in module candy</a></li>
+<li><a class="reference internal" href="#">11. <code class="docutils literal notranslate"><span class="pre">candy</span></code> — Predefined geometries for a special purpose.</a><ul>
+<li><a class="reference internal" href="#contents">11.1. Contents</a><ul>
+<li><a class="reference internal" href="#classes-defined-in-module-candy">11.1.1. Classes defined in module candy</a></li>
+<li><a class="reference internal" href="#functions-defined-in-module-candy">11.1.2. Functions defined in module candy</a></li>
 </ul>
 </li>
 </ul>
@@ -94,11 +94,11 @@
 </ul>
 
   <h4>Previous topic</h4>
-  <p class="topless"><a href="apps.html"
-                        title="previous chapter">9. <code class="docutils literal notranslate"><span class="pre">apps</span></code> — pyFormex application loading.</a></p>
+  <p class="topless"><a href="attributes.html"
+                        title="previous chapter">10. <code class="docutils literal notranslate"><span class="pre">attributes</span></code> — Attributes</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="cmdtools.html"
-                        title="next chapter">11. <code class="docutils literal notranslate"><span class="pre">cmdtools</span></code> — pyFormex command line tools</a></p>
+                        title="next chapter">12. <code class="docutils literal notranslate"><span class="pre">cmdtools</span></code> — pyFormex command line tools</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -120,25 +120,13 @@
         <div class="bodywrapper">
           <div class="body" role="main">
             
-  <p>make[3]: Map ‘/home/benedict/prj/pyformex’ wordt binnengegaan
-running build_ext
-building ‘pyformex/lib/<a href="#id1"><span class="problematic" id="id2">misc_</span></a>’ extension
-x86_64-linux-gnu-gcc -pthread -DNDEBUG -g -fwrapv -O2 -Wall -g -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -fPIC -I/usr/lib/python3/dist-packages/numpy/core/include -I/usr/include/python3.7m -c pyformex/lib/<a href="#id3"><span class="problematic" id="id4">misc_</span></a>.c -o build/temp.linux-x86_64-3.7/pyformex/lib/<a href="#id5"><span class="problematic" id="id6">misc_</span></a>.o
-make[3]: Map ‘/home/benedict/prj/pyformex’ wordt verlaten</p>
-<p>The compiled library ‘<a href="#id7"><span class="problematic" id="id8">misc_</span></a>’ is not up to date!
-The compiled library ‘<a href="#id9"><span class="problematic" id="id10">nurbs_</span></a>’ is not up to date!
-Rebuilding pyFormex libraries, please wait
-Running command: cd /home/benedict/prj/pyformex/pyformex/..; make lib3
-..  -<em>- rst -</em>-
-.. pyformex reference manual — candy
-.. CREATED WITH pyformex –docmodule: DO NOT EDIT</p>
-<div class="section" id="module-candy">
-<span id="candy-predefined-geometries-for-a-special-purpose"></span><span id="sec-ref-candy"></span><h1>10. <a class="reference internal" href="#module-candy" title="candy: Predefined geometries for a special purpose."><code class="xref py py-mod docutils literal notranslate"><span class="pre">candy</span></code></a> — Predefined geometries for a special purpose.<a class="headerlink" href="#module-candy" title="Permalink to this headline">¶</a></h1>
+  <div class="section" id="module-candy">
+<span id="candy-predefined-geometries-for-a-special-purpose"></span><span id="sec-ref-candy"></span><h1>11. <a class="reference internal" href="#module-candy" title="candy: Predefined geometries for a special purpose."><code class="xref py py-mod docutils literal notranslate"><span class="pre">candy</span></code></a> — Predefined geometries for a special purpose.<a class="headerlink" href="#module-candy" title="Permalink to this headline">¶</a></h1>
 <p>This module contains some predefined special purpose geometries functions.
 You need to import this module in your scripts/apps to have access to its
 contents.</p>
 <div class="section" id="contents">
-<h2>10.1. Contents<a class="headerlink" href="#contents" title="Permalink to this headline">¶</a></h2>
+<h2>11.1. Contents<a class="headerlink" href="#contents" title="Permalink to this headline">¶</a></h2>
 <dl class="docutils">
 <dt><a class="reference internal" href="#candy.Axes" title="candy.Axes"><code class="xref py py-class docutils literal notranslate"><span class="pre">Axes</span></code></a></dt>
 <dd>A geometrical representation of a coordinate system.</dd>
@@ -146,7 +134,7 @@ contents.</p>
 <dd>A surface model of a horse.</dd>
 </dl>
 <div class="section" id="classes-defined-in-module-candy">
-<h3>10.1.1. Classes defined in module candy<a class="headerlink" href="#classes-defined-in-module-candy" title="Permalink to this headline">¶</a></h3>
+<h3>11.1.1. Classes defined in module candy<a class="headerlink" href="#classes-defined-in-module-candy" title="Permalink to this headline">¶</a></h3>
 <dl class="class">
 <dt id="candy.Axes">
 <em class="property">class </em><code class="descclassname">candy.</code><code class="descname">Axes</code><span class="sig-paren">(</span><em>cs=None, size=1.0, psize=0.5, reverse=True, color=['red', 'green', 'blue', 'cyan', 'magenta', 'yellow'], linewidth=2, alpha=0.5, **kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/candy.html#Axes"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#candy.Axes" title="Permalink to this definition">¶</a></dt>
@@ -185,7 +173,7 @@ to the geometry.</li>
 
 </div>
 <div class="section" id="functions-defined-in-module-candy">
-<h3>10.1.2. Functions defined in module candy<a class="headerlink" href="#functions-defined-in-module-candy" title="Permalink to this headline">¶</a></h3>
+<h3>11.1.2. Functions defined in module candy<a class="headerlink" href="#functions-defined-in-module-candy" title="Permalink to this headline">¶</a></h3>
 <dl class="function">
 <dt id="candy.Horse">
 <code class="descclassname">candy.</code><code class="descname">Horse</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/candy.html#Horse"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#candy.Horse" title="Permalink to this definition">¶</a></dt>
@@ -221,12 +209,12 @@ to the geometry.</li>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="cmdtools.html" title="11. cmdtools — pyFormex command line tools"
+          <a href="cmdtools.html" title="12. cmdtools — pyFormex command line tools"
              >next</a> |</li>
         <li class="right" >
-          <a href="apps.html" title="9. apps — pyFormex application loading."
+          <a href="attributes.html" title="10. attributes — Attributes"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -234,7 +222,7 @@ to the geometry.</li>
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 25, 2021.
+      Last updated on Mar 24, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

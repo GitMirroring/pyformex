@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>77. plugins.properties — General framework for attributing properties to geometrical elements. &#8212; pyFormex 2.4 documentation</title>
+    <title>84. plugins.properties — General framework for attributing properties to geometrical elements. &#8212; pyFormex 2.5 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -43,8 +43,8 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="78. plugins.pyformex_gts — Operations on triangulated surfaces using GTS functions." href="plugins.pyformex_gts.html" />
-    <link rel="prev" title="76. plugins.postproc — Postprocessing functions" href="plugins.postproc.html" />
+    <link rel="next" title="85. plugins.pyformex_gts — Operations on triangulated surfaces using GTS functions." href="plugins.pyformex_gts.html" />
+    <link rel="prev" title="83. plugins.postproc — Postprocessing functions" href="plugins.postproc.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -66,12 +66,12 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="plugins.pyformex_gts.html" title="78. plugins.pyformex_gts — Operations on triangulated surfaces using GTS functions."
+          <a href="plugins.pyformex_gts.html" title="85. plugins.pyformex_gts — Operations on triangulated surfaces using GTS functions."
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="plugins.postproc.html" title="76. plugins.postproc — Postprocessing functions"
+          <a href="plugins.postproc.html" title="83. plugins.postproc — Postprocessing functions"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -83,19 +83,19 @@
 
   <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">77. <code class="docutils literal notranslate"><span class="pre">plugins.properties</span></code> — General framework for attributing properties to geometrical elements.</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-plugins-properties">77.1. Classes defined in module plugins.properties</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-plugins-properties">77.2. Functions defined in module plugins.properties</a></li>
+<li><a class="reference internal" href="#">84. <code class="docutils literal notranslate"><span class="pre">plugins.properties</span></code> — General framework for attributing properties to geometrical elements.</a><ul>
+<li><a class="reference internal" href="#classes-defined-in-module-plugins-properties">84.1. Classes defined in module plugins.properties</a></li>
+<li><a class="reference internal" href="#functions-defined-in-module-plugins-properties">84.2. Functions defined in module plugins.properties</a></li>
 </ul>
 </li>
 </ul>
 
   <h4>Previous topic</h4>
   <p class="topless"><a href="plugins.postproc.html"
-                        title="previous chapter">76. <code class="docutils literal notranslate"><span class="pre">plugins.postproc</span></code> — Postprocessing functions</a></p>
+                        title="previous chapter">83. <code class="docutils literal notranslate"><span class="pre">plugins.postproc</span></code> — Postprocessing functions</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="plugins.pyformex_gts.html"
-                        title="next chapter">78. <code class="docutils literal notranslate"><span class="pre">plugins.pyformex_gts</span></code> — Operations on triangulated surfaces using GTS functions.</a></p>
+                        title="next chapter">85. <code class="docutils literal notranslate"><span class="pre">plugins.pyformex_gts</span></code> — Operations on triangulated surfaces using GTS functions.</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -118,11 +118,11 @@
           <div class="body" role="main">
             
   <div class="section" id="module-plugins.properties">
-<span id="plugins-properties-general-framework-for-attributing-properties-to-geometrical-elements"></span><span id="sec-ref-plugins-properties"></span><h1>77. <a class="reference internal" href="#module-plugins.properties" title="plugins.properties: General framework for attributing properties to geometrical elements."><code class="xref py py-mod docutils literal notranslate"><span class="pre">plugins.properties</span></code></a> — General framework for attributing properties to geometrical elements.<a class="headerlink" href="#module-plugins.properties" title="Permalink to this headline">¶</a></h1>
+<span id="plugins-properties-general-framework-for-attributing-properties-to-geometrical-elements"></span><span id="sec-ref-plugins-properties"></span><h1>84. <a class="reference internal" href="#module-plugins.properties" title="plugins.properties: General framework for attributing properties to geometrical elements."><code class="xref py py-mod docutils literal notranslate"><span class="pre">plugins.properties</span></code></a> — General framework for attributing properties to geometrical elements.<a class="headerlink" href="#module-plugins.properties" title="Permalink to this headline">¶</a></h1>
 <p>Properties can really be just about any Python object.
 Properties can be attributed to a set of geometrical elements.</p>
 <div class="section" id="classes-defined-in-module-plugins-properties">
-<h2>77.1. Classes defined in module plugins.properties<a class="headerlink" href="#classes-defined-in-module-plugins-properties" title="Permalink to this headline">¶</a></h2>
+<h2>84.1. Classes defined in module plugins.properties<a class="headerlink" href="#classes-defined-in-module-plugins-properties" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="plugins.properties.Database">
 <em class="property">class </em><code class="descclassname">plugins.properties.</code><code class="descname">Database</code><span class="sig-paren">(</span><em>data={}</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/properties.html#Database"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.properties.Database" title="Permalink to this definition">¶</a></dt>
@@ -392,7 +392,7 @@ in the Model.</li>
 
 </div>
 <div class="section" id="functions-defined-in-module-plugins-properties">
-<h2>77.2. Functions defined in module plugins.properties<a class="headerlink" href="#functions-defined-in-module-plugins-properties" title="Permalink to this headline">¶</a></h2>
+<h2>84.2. Functions defined in module plugins.properties<a class="headerlink" href="#functions-defined-in-module-plugins-properties" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="plugins.properties.setMaterialDB">
 <code class="descclassname">plugins.properties.</code><code class="descname">setMaterialDB</code><span class="sig-paren">(</span><em>mat</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/plugins/properties.html#setMaterialDB"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#plugins.properties.setMaterialDB" title="Permalink to this definition">¶</a></dt>
@@ -514,12 +514,12 @@ such as ndarrays.</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="plugins.pyformex_gts.html" title="78. plugins.pyformex_gts — Operations on triangulated surfaces using GTS functions."
+          <a href="plugins.pyformex_gts.html" title="85. plugins.pyformex_gts — Operations on triangulated surfaces using GTS functions."
              >next</a> |</li>
         <li class="right" >
-          <a href="plugins.postproc.html" title="76. plugins.postproc — Postprocessing functions"
+          <a href="plugins.postproc.html" title="83. plugins.postproc — Postprocessing functions"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -527,7 +527,7 @@ such as ndarrays.</p>
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 25, 2021.
+      Last updated on Mar 24, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>formex &#8212; pyFormex 2.4 documentation</title>
+    <title>formex &#8212; pyFormex 2.5 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,12 +97,12 @@
   <h1>Source code for formex</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 2.4  (Thu Feb 25 13:39:20 CET 2021)</span>
+<span class="c1">##  This file is part of pyFormex 2.5  (Wed Mar 24 20:37:37 CET 2021)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
 <span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
-<span class="c1">##  Copyright 2004-2020 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Copyright 2004-2021 (C) Benedict Verhegghe (bverheg@gmail.com)</span>
 <span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
 <span class="c1">##</span>
 <span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
@@ -207,7 +207,7 @@
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    data: Formex, Coords, :term:`array_like` or string</span>
-<span class="sd">        Data to initalize the coordinates attribute ``coords`` in the Formex.</span>
+<span class="sd">        Data to initialize the coordinates attribute ``coords`` in the Formex.</span>
 <span class="sd">        See more details below.</span>
 <span class="sd">    prop: int :term:`array_like`, optional</span>
 <span class="sd">        1-dim int array with non-negative element property numbers.</span>
@@ -394,7 +394,7 @@
     <span class="n">_special_members_</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;__add__&#39;</span><span class="p">]</span>
     <span class="n">_exclude_members_</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;nnodes&#39;</span><span class="p">,</span> <span class="s1">&#39;append&#39;</span><span class="p">,</span> <span class="s1">&#39;actor&#39;</span><span class="p">]</span>
 
-    <span class="n">_re_str_data</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="s2">&quot;(((?P&lt;base&gt;[^:]*):)?(?P&lt;data&gt;.*))&quot;</span><span class="p">)</span>
+    <span class="n">_re_str_data</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;(((?P&lt;base&gt;[^:]*):)?(?P&lt;data&gt;.*))&quot;</span><span class="p">)</span>
 
     <span class="n">fieldtypes</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;elemc&#39;</span><span class="p">,</span> <span class="s1">&#39;elemn&#39;</span><span class="p">]</span>
 
@@ -2540,12 +2540,12 @@
 
     <span class="k">def</span> <span class="nf">actor</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Create a drawable representation of the Formex&quot;&quot;&quot;</span>
-        <span class="kn">from</span> <span class="nn">pyformex.opengl.drawable</span> <span class="k">import</span> <span class="n">GeomActor</span>
+        <span class="kn">from</span> <span class="nn">pyformex.opengl.actors</span> <span class="k">import</span> <span class="n">Actor</span>
 
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">nelems</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">None</span>
 
-        <span class="k">return</span> <span class="n">GeomActor</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">Actor</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
 
     <span class="c1">#########################################################################</span>
     <span class="c1">#</span>
@@ -3136,7 +3136,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -3144,7 +3144,7 @@
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 25, 2021.
+      Last updated on Mar 24, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

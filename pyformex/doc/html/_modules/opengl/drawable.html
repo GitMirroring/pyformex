@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>opengl.drawable &#8212; pyFormex 2.4 documentation</title>
+    <title>opengl.drawable &#8212; pyFormex 2.5 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,12 +97,12 @@
   <h1>Source code for opengl.drawable</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 2.4  (Thu Feb 25 13:39:20 CET 2021)</span>
+<span class="c1">##  This file is part of pyFormex 2.5  (Wed Mar 24 20:37:37 CET 2021)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
 <span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
-<span class="c1">##  Copyright 2004-2020 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Copyright 2004-2021 (C) Benedict Verhegghe (bverheg@gmail.com)</span>
 <span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
 <span class="c1">##</span>
 <span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
@@ -121,29 +121,29 @@
 <span class="sd">&quot;&quot;&quot;OpenGL rendering objects for the new OpenGL2 engine.</span>
 
 <span class="sd">&quot;&quot;&quot;</span>
-
 <span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 <span class="kn">from</span> <span class="nn">numpy</span> <span class="k">import</span> <span class="n">int32</span><span class="p">,</span> <span class="n">float32</span>
-<span class="kn">from</span> <span class="nn">OpenGL</span> <span class="k">import</span> <span class="n">GL</span>
+<span class="kn">from</span> <span class="nn">.gl</span> <span class="k">import</span> <span class="n">GL</span>
 <span class="kn">from</span> <span class="nn">OpenGL.arrays.vbo</span> <span class="k">import</span> <span class="n">VBO</span>
 
 <span class="kn">import</span> <span class="nn">pyformex</span> <span class="k">as</span> <span class="nn">pf</span>
-<span class="kn">from</span> <span class="nn">pyformex.opengl.sanitize</span> <span class="k">import</span> <span class="n">saneFloat</span><span class="p">,</span> <span class="n">saneLineStipple</span><span class="p">,</span> <span class="n">saneColorSet</span>
-<span class="kn">from</span> <span class="nn">pyformex.opengl</span> <span class="k">import</span> <span class="n">colors</span>
-<span class="kn">from</span> <span class="nn">pyformex.opengl.texture</span> <span class="k">import</span> <span class="n">Texture</span>
-<span class="kn">from</span> <span class="nn">pyformex.attributes</span> <span class="k">import</span> <span class="n">Attributes</span>
-<span class="kn">from</span> <span class="nn">pyformex.formex</span> <span class="k">import</span> <span class="n">Formex</span>
-<span class="kn">from</span> <span class="nn">pyformex.mesh</span> <span class="k">import</span> <span class="n">Mesh</span>
-<span class="kn">from</span> <span class="nn">pyformex.elements</span> <span class="k">import</span> <span class="n">ElementType</span>
+<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
+<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">colors</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">geomtools</span> <span class="k">as</span> <span class="n">gt</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">arraytools</span> <span class="k">as</span> <span class="n">at</span>
-<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
+<span class="kn">from</span> <span class="nn">pyformex.formex</span> <span class="k">import</span> <span class="n">Formex</span>
+<span class="kn">from</span> <span class="nn">pyformex.mesh</span> <span class="k">import</span> <span class="n">Mesh</span>
+<span class="kn">from</span> <span class="nn">pyformex.attributes</span> <span class="k">import</span> <span class="n">Attributes</span>
+<span class="kn">from</span> <span class="nn">pyformex.elements</span> <span class="k">import</span> <span class="n">ElementType</span>
+<span class="kn">from</span> <span class="nn">.sanitize</span> <span class="k">import</span> <span class="n">saneFloat</span><span class="p">,</span> <span class="n">saneLineStipple</span><span class="p">,</span> <span class="n">saneColorSet</span>
+<span class="kn">from</span> <span class="nn">.texture</span> <span class="k">import</span> <span class="n">Texture</span>
 
 
 <span class="c1">### Drawable Objects ###############################################</span>
 
 <span class="k">def</span> <span class="nf">size_report</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">a</span><span class="p">):</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;</span><span class="si">%s</span><span class="s1">: size </span><span class="si">%s</span><span class="s1">; shape </span><span class="si">%s</span><span class="s1">; type </span><span class="si">%s</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">dtype</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;</span><span class="si">{s}</span><span class="s2">: size </span><span class="si">{a.size}</span><span class="s2">; shape </span><span class="si">{a.shape}</span><span class="s2">; type </span><span class="si">{a.dtype}</span><span class="s2">&quot;</span><span class="p">)</span>
+
 
 <span class="k">def</span> <span class="nf">glObjType</span><span class="p">(</span><span class="n">nplex</span><span class="p">):</span>
     <span class="k">if</span> <span class="n">nplex</span> <span class="o">&lt;=</span> <span class="mi">3</span><span class="p">:</span>
@@ -303,6 +303,9 @@
                 <span class="bp">self</span><span class="o">.</span><span class="n">useObjectColor</span> <span class="o">=</span> <span class="mi">1</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">objectColor</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">color</span>
             <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">color</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+                <span class="c1"># TODO: this can probably be removed, as we now convert</span>
+                <span class="c1"># element color to vertex color in the sanitize module</span>
+                <span class="c1"># ? DO WE ?</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">useObjectColor</span> <span class="o">=</span> <span class="mi">0</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">vertexColor</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">multiplex</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">color</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">object</span><span class="o">.</span><span class="n">nplex</span><span class="p">(),</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">2</span><span class="p">,</span> <span class="n">warn</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
                 <span class="c1">#pf.debug(&quot;Multiplexing colors: %s -&gt; %s &quot; % (self.color.shape, self.vertexColor.shape),pf.DEBUG.OPENGL)</span>
@@ -312,28 +315,27 @@
 
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">vertexColor</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="c1">#print(&quot;Shader suffix:[%s]&quot; %  pf.options.shader)</span>
-                <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">shader</span> <span class="o">==</span> <span class="s1">&#39;alpha&#39;</span><span class="p">:</span>
+                <span class="k">if</span> <span class="kc">True</span><span class="p">:</span> <span class="c1">#pf.options.shader == &#39;alpha&#39;:</span>
                     <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">alpha</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                         <span class="bp">self</span><span class="o">.</span><span class="n">alpha</span> <span class="o">=</span> <span class="mf">0.5</span>
                     <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">vertexColor</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
                         <span class="c1"># Expand to 4 !!!</span>
-                        <span class="bp">self</span><span class="o">.</span><span class="n">vertexColor</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">growAxis</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertexColor</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">alpha</span><span class="p">)</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">vertexColor</span> <span class="o">=</span> <span class="n">at</span><span class="o">.</span><span class="n">growAxis</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertexColor</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span>
+                                                       <span class="n">fill</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">alpha</span><span class="p">)</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">cbo</span> <span class="o">=</span> <span class="n">VBO</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertexColor</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">float32</span><span class="p">))</span>
-                <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">shader</span> <span class="o">==</span> <span class="s1">&#39;alpha&#39;</span><span class="p">:</span>
-                    <span class="n">size_report</span><span class="p">(</span><span class="s2">&quot;Created cbo VBO&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">cbo</span><span class="p">)</span>
+                <span class="c1">#size_report(&quot;Created cbo VBO&quot;, self.cbo)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">rgbamode</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">useObjectColor</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">vertexColor</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="mi">4</span>
 
-        <span class="c1">#### TODO: should we make this configurable ??</span>
-        <span class="c1">#</span>
         <span class="c1">#  !!!!!!!!!!!!   Fix a bug with AMD cards   !!!!!!!!!!!!!!!</span>
         <span class="c1">#</span>
         <span class="c1">#  it turns out that some? AMD? cards do not like an unbound cbo</span>
         <span class="c1">#  even if that attribute is not used in the shader.</span>
         <span class="c1">#  Creating a dummy color buffer seems to solve that problem</span>
         <span class="c1">#</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">cbo</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">cbo</span> <span class="o">=</span> <span class="n">VBO</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">colors</span><span class="o">.</span><span class="n">red</span><span class="p">))</span></div>
+        <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">fixcbo</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">cbo</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">cbo</span> <span class="o">=</span> <span class="n">VBO</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">colors</span><span class="o">.</span><span class="n">red</span><span class="p">))</span></div>
 
         <span class="c1">#if self.rendertype == 3:</span>
         <span class="c1">#    print(&quot;CBO DATA %s\n&quot; % self.name,self.cbo.data)</span>
@@ -347,18 +349,16 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">useObjectColor</span><span class="p">:</span>
             <span class="k">return</span>
-        <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">shader</span> <span class="o">==</span> <span class="s1">&#39;alpha&#39;</span><span class="p">:</span>
+        <span class="c1">#size_report(&#39;color&#39;, color)</span>
+        <span class="c1">#size_report(&#39;cbo&#39;, self.cbo)</span>
+        <span class="c1">#print(self.cbo.size / color.size)</span>
         <span class="c1">#if color.size != self.cbo.size:</span>
-            <span class="n">size_report</span><span class="p">(</span><span class="s1">&#39;color&#39;</span><span class="p">,</span> <span class="n">color</span><span class="p">)</span>
-            <span class="n">size_report</span><span class="p">(</span><span class="s1">&#39;cbo&#39;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">cbo</span><span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cbo</span><span class="o">.</span><span class="n">size</span> <span class="o">/</span> <span class="n">color</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Can not change vertex color from shape </span><span class="si">%s</span><span class="s2"> to shape </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cbo</span><span class="o">.</span><span class="n">shape</span><span class="p">),</span> <span class="nb">str</span><span class="p">(</span><span class="n">color</span><span class="o">.</span><span class="n">shape</span><span class="p">)))</span>
-            <span class="c1">#return</span>
+            <span class="c1">#print(&quot;Can not change vertex color from shape %s to shape %s&quot; % (str(self.cbo.shape), str(color.shape)))</span>
+                <span class="c1">#return</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">vertexColor</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">color</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">cbo</span> <span class="o">=</span> <span class="n">VBO</span><span class="p">(</span><span class="n">color</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">float32</span><span class="p">))</span>
-        <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">shader</span> <span class="o">==</span> <span class="s1">&#39;alpha&#39;</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Replace cbo with&quot;</span><span class="p">)</span>
-            <span class="n">size_report</span><span class="p">(</span><span class="s1">&#39;cbo&#39;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">cbo</span><span class="p">)</span></div>
+        <span class="c1">#print(&quot;Replace cbo with&quot;)</span>
+        <span class="n">size_report</span><span class="p">(</span><span class="s1">&#39;cbo&#39;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">cbo</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Drawable.prepareTexture"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.drawable.Drawable.prepareTexture">[docs]</a>    <span class="k">def</span> <span class="nf">prepareTexture</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -435,7 +435,6 @@
             <span class="n">x</span><span class="p">[:,</span> <span class="p">:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span>
             <span class="n">x</span><span class="p">[:,</span> <span class="p">:,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">vbo</span> <span class="o">=</span> <span class="n">VBO</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-
 
         <span class="bp">self</span><span class="o">.</span><span class="n">vbo</span><span class="o">.</span><span class="n">bind</span><span class="p">()</span>
         <span class="n">GL</span><span class="o">.</span><span class="n">glEnableVertexAttribArray</span><span class="p">(</span><span class="n">renderer</span><span class="o">.</span><span class="n">shader</span><span class="o">.</span><span class="n">attribute</span><span class="p">[</span><span class="s1">&#39;vertexCoords&#39;</span><span class="p">])</span>
@@ -553,7 +552,6 @@
         <span class="k">return</span> <span class="n">out</span></div>
 
 <span class="c1">########################################################################</span>
-
 
 <div class="viewcode-block" id="BaseActor"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.drawable.BaseActor">[docs]</a><span class="k">class</span> <span class="nc">BaseActor</span><span class="p">(</span><span class="n">Attributes</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Base class for all drawn objects (Actors) in pyFormex.</span>
@@ -857,7 +855,9 @@
 <span class="sd">        Since the attributes may be dependent on the rendering mode,</span>
 <span class="sd">        this method is called on each mode change.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1">#print(&quot;Actor color in&quot;, self.color)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">color</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">okColor</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">color</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">colormap</span><span class="p">)</span>
+        <span class="c1">#print(&quot;okColor&quot;, self.color)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">bkcolor</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">okColor</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bkcolor</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">bkcolormap</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">color</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">color</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
@@ -929,11 +929,10 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">nbo</span> <span class="o">=</span> <span class="n">VBO</span><span class="p">(</span><span class="n">normals</span><span class="p">)</span>
 
 
-
 <div class="viewcode-block" id="Actor.fullElems"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.drawable.Actor.fullElems">[docs]</a>    <span class="k">def</span> <span class="nf">fullElems</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return an elems index for the full coords set&quot;&quot;&quot;</span>
         <span class="n">nelems</span><span class="p">,</span> <span class="n">nplex</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fcoords</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span>
-        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">nelems</span><span class="o">*</span><span class="n">nplex</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">nelems</span><span class="p">,</span> <span class="n">nplex</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">nelems</span><span class="o">*</span><span class="n">nplex</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">int32</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">nelems</span><span class="p">,</span> <span class="n">nplex</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Actor.subElems"><a class="viewcode-back" href="../../ref/opengl.drawable.html#opengl.drawable.Actor.subElems">[docs]</a>    <span class="k">def</span> <span class="nf">subElems</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nsel</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">esel</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
@@ -1312,11 +1311,6 @@
         <span class="k">return</span> <span class="n">s</span></div>
 
 
-
-
-<span class="c1"># for compatibility</span>
-<span class="n">GeomActor</span> <span class="o">=</span> <span class="n">Actor</span>
-
 <span class="c1">########################################################################</span>
 
 
@@ -1332,51 +1326,6 @@
     <span class="n">i1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">roll</span><span class="p">(</span><span class="n">i0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">i0</span><span class="p">,</span> <span class="n">i1</span><span class="p">])</span>
 
-
-<span class="c1">########################################################################</span>
-
-<span class="c1">## from pyformex import arraytools as at</span>
-
-<span class="c1">## class Text3DActor(OldActor):</span>
-<span class="c1">##     &quot;&quot;&quot;A text as a 3D object.</span>
-
-<span class="c1">##     This class provides an Actor representing a text as an object</span>
-<span class="c1">##     in 3D space.</span>
-<span class="c1">##     &quot;&quot;&quot;</span>
-<span class="c1">##     def __init__(self, text, font, facesize, color, trl):</span>
-<span class="c1">##         OldActor.__init__(self)</span>
-<span class="c1">##         self.text = text</span>
-<span class="c1">##         self.font = font</span>
-<span class="c1">##         self.setFaceSize(*facesize)</span>
-<span class="c1">##         self.setColor(color)</span>
-<span class="c1">##         self.trl = at.checkArray(trl, (3,), &#39;f&#39;)</span>
-
-<span class="c1">##     def setFaceSize(self, a, b):</span>
-<span class="c1">##         self.font.FaceSize(a, b)</span>
-
-<span class="c1">##     def setColor(self, color):</span>
-<span class="c1">##         from pyformex.opengl.sanitize import saneColor</span>
-<span class="c1">##         self.color = saneColor(color)</span>
-
-<span class="c1">##     def bbox(self):</span>
-<span class="c1">##         bb = self.font.BBox(self.text)</span>
-<span class="c1">##         return [bb[:3], bb[3:]]</span>
-
-<span class="c1">##     def render(self, renderer):</span>
-<span class="c1">##         &quot;&quot;&quot;Render the geometry of this object&quot;&quot;&quot;</span>
-<span class="c1">##         GL.glMatrixMode(GL.GL_MODELVIEW)</span>
-<span class="c1">##         GL.glPushMatrix()</span>
-<span class="c1">##         GL.glTranslate(*self.trl)</span>
-<span class="c1">##         GL.glColor3fv(self.color)</span>
-<span class="c1">##         self.font.Render(self.text)</span>
-<span class="c1">##         GL.glMatrixMode(GL.GL_MODELVIEW)</span>
-<span class="c1">##         GL.glPopMatrix()</span>
-<span class="c1">##         # Because of the way font.Render works, we need an update here</span>
-<span class="c1">##         #pf.canvas.update()</span>
-
-
-<span class="c1">##     def draw(self,canvas):</span>
-<span class="c1">##         self.render(None)</span>
 
 <span class="c1">### End</span>
 </pre></div>
@@ -1396,7 +1345,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -1404,7 +1353,7 @@
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 25, 2021.
+      Last updated on Mar 24, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

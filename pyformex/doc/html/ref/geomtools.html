@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>20. geomtools — Basic geometrical operations. &#8212; pyFormex 2.4 documentation</title>
+    <title>24. geomtools — Basic geometrical operations. &#8212; pyFormex 2.5 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -43,8 +43,8 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="21. inertia — Compute inertia related quantities of geometrical models." href="inertia.html" />
-    <link rel="prev" title="19. geomfile — Export/import of files in pyFormex’s native PGF format" href="geomfile.html" />
+    <link rel="next" title="25. inertia — Compute inertia related quantities of geometrical models." href="inertia.html" />
+    <link rel="prev" title="23. geomfile — Export/import of files in pyFormex’s native PGF format" href="geomfile.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -66,12 +66,12 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="inertia.html" title="21. inertia — Compute inertia related quantities of geometrical models."
+          <a href="inertia.html" title="25. inertia — Compute inertia related quantities of geometrical models."
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="geomfile.html" title="19. geomfile — Export/import of files in pyFormex’s native PGF format"
+          <a href="geomfile.html" title="23. geomfile — Export/import of files in pyFormex’s native PGF format"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -83,19 +83,19 @@
 
   <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">20. <code class="docutils literal notranslate"><span class="pre">geomtools</span></code> — Basic geometrical operations.</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-geomtools">20.1. Classes defined in module geomtools</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-geomtools">20.2. Functions defined in module geomtools</a></li>
+<li><a class="reference internal" href="#">24. <code class="docutils literal notranslate"><span class="pre">geomtools</span></code> — Basic geometrical operations.</a><ul>
+<li><a class="reference internal" href="#classes-defined-in-module-geomtools">24.1. Classes defined in module geomtools</a></li>
+<li><a class="reference internal" href="#functions-defined-in-module-geomtools">24.2. Functions defined in module geomtools</a></li>
 </ul>
 </li>
 </ul>
 
   <h4>Previous topic</h4>
   <p class="topless"><a href="geomfile.html"
-                        title="previous chapter">19. <code class="docutils literal notranslate"><span class="pre">geomfile</span></code> — Export/import of files in pyFormex’s native PGF format</a></p>
+                        title="previous chapter">23. <code class="docutils literal notranslate"><span class="pre">geomfile</span></code> — Export/import of files in pyFormex’s native PGF format</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="inertia.html"
-                        title="next chapter">21. <code class="docutils literal notranslate"><span class="pre">inertia</span></code> — Compute inertia related quantities of geometrical models.</a></p>
+                        title="next chapter">25. <code class="docutils literal notranslate"><span class="pre">inertia</span></code> — Compute inertia related quantities of geometrical models.</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -118,7 +118,7 @@
           <div class="body" role="main">
             
   <div class="section" id="module-geomtools">
-<span id="geomtools-basic-geometrical-operations"></span><span id="sec-ref-geomtools"></span><h1>20. <a class="reference internal" href="#module-geomtools" title="geomtools: Basic geometrical operations."><code class="xref py py-mod docutils literal notranslate"><span class="pre">geomtools</span></code></a> — Basic geometrical operations.<a class="headerlink" href="#module-geomtools" title="Permalink to this headline">¶</a></h1>
+<span id="geomtools-basic-geometrical-operations"></span><span id="sec-ref-geomtools"></span><h1>24. <a class="reference internal" href="#module-geomtools" title="geomtools: Basic geometrical operations."><code class="xref py py-mod docutils literal notranslate"><span class="pre">geomtools</span></code></a> — Basic geometrical operations.<a class="headerlink" href="#module-geomtools" title="Permalink to this headline">¶</a></h1>
 <p>This module defines some basic operations on simple geometrical entities
 such as points, lines, planes, vectors, segments, triangles, circles.</p>
 <p>The operations include intersection, projection, distance computing.</p>
@@ -186,7 +186,7 @@ such as points, lines, planes, vectors, segments, triangles, circles.</p>
 </pre></div>
 </div>
 <div class="section" id="classes-defined-in-module-geomtools">
-<h2>20.1. Classes defined in module geomtools<a class="headerlink" href="#classes-defined-in-module-geomtools" title="Permalink to this headline">¶</a></h2>
+<h2>24.1. Classes defined in module geomtools<a class="headerlink" href="#classes-defined-in-module-geomtools" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="geomtools.Lines">
 <em class="property">class </em><code class="descclassname">geomtools.</code><code class="descname">Lines</code><span class="sig-paren">(</span><em>data</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#Lines"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.Lines" title="Permalink to this definition">¶</a></dt>
@@ -253,7 +253,7 @@ actually stored):</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body"><a class="reference external" href="https://www.riverbankcomputing.com/static/Docs/PyQt5/api/sip/sip-module.html#array" title="(in PyQt v5.15.2)">array</a> (nlines,3)</td>
+<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body"><a class="reference external" href="https://www.riverbankcomputing.com/static/Docs/PyQt5/api/sip/sip-module.html#array" title="(in PyQt v5.15)">array</a> (nlines,3)</td>
 </tr>
 </tbody>
 </table>
@@ -267,7 +267,7 @@ actually stored):</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body"><a class="reference external" href="https://www.riverbankcomputing.com/static/Docs/PyQt5/api/sip/sip-module.html#array" title="(in PyQt v5.15.2)">array</a> (nlines,3)</td>
+<tr class="field-odd field"><th class="field-name">Type:</th><td class="field-body"><a class="reference external" href="https://www.riverbankcomputing.com/static/Docs/PyQt5/api/sip/sip-module.html#array" title="(in PyQt v5.15)">array</a> (nlines,3)</td>
 </tr>
 </tbody>
 </table>
@@ -347,7 +347,7 @@ segments, even if they represent infinitely long lines.</p>
 
 </div>
 <div class="section" id="functions-defined-in-module-geomtools">
-<h2>20.2. Functions defined in module geomtools<a class="headerlink" href="#functions-defined-in-module-geomtools" title="Permalink to this headline">¶</a></h2>
+<h2>24.2. Functions defined in module geomtools<a class="headerlink" href="#functions-defined-in-module-geomtools" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="geomtools.pointsAtLines">
 <code class="descclassname">geomtools.</code><code class="descname">pointsAtLines</code><span class="sig-paren">(</span><em>q</em>, <em>m</em>, <em>t</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/geomtools.html#pointsAtLines"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#geomtools.pointsAtLines" title="Permalink to this definition">¶</a></dt>
@@ -1786,12 +1786,12 @@ equivalent:</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="inertia.html" title="21. inertia — Compute inertia related quantities of geometrical models."
+          <a href="inertia.html" title="25. inertia — Compute inertia related quantities of geometrical models."
              >next</a> |</li>
         <li class="right" >
-          <a href="geomfile.html" title="19. geomfile — Export/import of files in pyFormex’s native PGF format"
+          <a href="geomfile.html" title="23. geomfile — Export/import of files in pyFormex’s native PGF format"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -1799,7 +1799,7 @@ equivalent:</p>
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 25, 2021.
+      Last updated on Mar 24, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

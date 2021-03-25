@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>filewrite &#8212; pyFormex 2.4 documentation</title>
+    <title>filewrite &#8212; pyFormex 2.5 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,12 +97,12 @@
   <h1>Source code for filewrite</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 2.4  (Thu Feb 25 13:39:20 CET 2021)</span>
+<span class="c1">##  This file is part of pyFormex 2.5  (Wed Mar 24 20:37:37 CET 2021)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
 <span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
-<span class="c1">##  Copyright 2004-2020 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Copyright 2004-2021 (C) Benedict Verhegghe (bverheg@gmail.com)</span>
 <span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
 <span class="c1">##</span>
 <span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
@@ -125,16 +125,21 @@
 <span class="sd">to a file and the specialized exporters to write files in a number of</span>
 <span class="sd">well known standardized formats.</span>
 
-<span class="sd">The basic routines are very versatile as well as optimizedand allow to</span>
+<span class="sd">Most of the exporters support transparent compression of the output files</span>
+<span class="sd">by just specifying a file name that ends in &#39;.gz&#39; or &#39;.bz2&#39;.</span>
+
+<span class="sd">The basic routines are very versatile as well as optimized and allow to</span>
 <span class="sd">easily create new exporters for other formats.</span>
 <span class="sd">&quot;&quot;&quot;</span>
 
 <span class="kn">import</span> <span class="nn">sys</span>
+<span class="kn">import</span> <span class="nn">datetime</span>
 
 <span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 
 <span class="kn">import</span> <span class="nn">pyformex</span> <span class="k">as</span> <span class="nn">pf</span>
 <span class="kn">from</span> <span class="nn">pyformex.path</span> <span class="k">import</span> <span class="n">Path</span>
+<span class="kn">from</span> <span class="nn">pyformex.coords</span> <span class="k">import</span> <span class="n">Coords</span>
 <span class="kn">from</span> <span class="nn">pyformex.formex</span> <span class="k">import</span> <span class="n">Formex</span>
 <span class="kn">from</span> <span class="nn">pyformex.mesh</span> <span class="k">import</span> <span class="n">Mesh</span>    <span class="c1"># noqa: F401    (used in doctests)</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">arraytools</span> <span class="k">as</span> <span class="n">at</span>
@@ -154,19 +159,47 @@
 <span class="sd">    The format is portable over different pyFormex versions and</span>
 <span class="sd">    even to other software.</span>
 
-<span class="sd">    - `filename`: the name of the file to be written. If it ends with &#39;.gz&#39;</span>
-<span class="sd">      or &#39;.bz2&#39;, the file will be compressed with gzip or bzip2, respectively.</span>
-<span class="sd">    - `objects`: a list or a dictionary. If it is a dictionary,</span>
-<span class="sd">      the objects will be saved with the key values as there names.</span>
-<span class="sd">      Objects that can not be exported to a Geometry File will be</span>
-<span class="sd">      silently ignored.</span>
-<span class="sd">    - `mode`: can be set to &#39;a&#39; to append to an existing file.</span>
-<span class="sd">    - `sep`: the string used to separate data. If set to an empty</span>
-<span class="sd">      string, the data will be written in binary format and the resulting file</span>
-<span class="sd">      will be smaller but less portable.</span>
-<span class="sd">    - `kargs`: more arguments are passed to :meth:`geomfile.GeometryFile.write`.</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    filename: :term:`path_like`</span>
+<span class="sd">        The name of the file to be written. Usually this has a suffix &#39;.pgf&#39;.</span>
+<span class="sd">        If a &#39;.gz&#39; or &#39;.bz2&#39; is added, the file will be compressed with gzip</span>
+<span class="sd">        or bzip2, respectively.</span>
+<span class="sd">    objects: object | list | dict</span>
+<span class="sd">        One or more objects to be saved on the file.</span>
+<span class="sd">        If it is a dictionary, the keys are saved in the file as the names</span>
+<span class="sd">        of the objects.</span>
+<span class="sd">        Objects that can not be exported to a pyFormex Geometry File are</span>
+<span class="sd">        silently ignored.</span>
+<span class="sd">    mode: &#39;w&#39; | &#39;a&#39;</span>
+<span class="sd">        The mode in which to open the file. The default &#39;w&#39; will overwrite</span>
+<span class="sd">        an existing file. Use &#39;a&#39; to append to an existing file.</span>
+<span class="sd">    sep: str</span>
+<span class="sd">        The string used to separate data. If set to an empty string, the</span>
+<span class="sd">        data will be written in binary format and the resulting file</span>
+<span class="sd">        will be smaller, but less portable.</span>
+<span class="sd">    **kargs:</span>
+<span class="sd">        Extra keyword arguments are passed to</span>
+<span class="sd">        :meth:`~geomfile.GeometryFile.write`.</span>
 
-<span class="sd">    Returns the number of objects written to the file.</span>
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    int:</span>
+<span class="sd">        The number of objects that were written to the file.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; f = Path(&#39;test_filewrite.pgf&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; M = Mesh(eltype=&#39;quad4&#39;).convert(&#39;tri3-u&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; writePGF(f, M)</span>
+<span class="sd">    1</span>
+<span class="sd">    &gt;&gt;&gt; print(f.read_text())</span>
+<span class="sd">    # pyFormex Geometry File (http://pyformex.org) version=&#39;2.1&#39;; sep=&#39; &#39;</span>
+<span class="sd">    # objtype=&#39;Mesh&#39;; ncoords=4; nelems=2; nplex=3; props=False; normals=False; color=None; sep=&#39; &#39;; name=&#39;test_filewrite-0&#39;; eltype=&#39;tri3&#39;</span>
+<span class="sd">    0.0 0.0 0.0 1.0 0.0 0.0 1.0 1.0 0.0 0.0 1.0 0.0</span>
+<span class="sd">    0 1 2 2 3 0</span>
+<span class="sd">    &lt;BLANKLINE&gt;</span>
+<span class="sd">    &gt;&gt;&gt; f.remove()</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">geomfile</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;WriteGeomFile filename</span><span class="si">{filename}</span><span class="s2">; sep=&#39;</span><span class="si">{sep}</span><span class="s2">&#39;; &quot;</span>
@@ -234,7 +267,7 @@
 <span class="sd">    ----------</span>
 <span class="sd">    fn: :term:`path_like`</span>
 <span class="sd">        The output file name, commonly having a suffix &#39;.obj&#39;.</span>
-<span class="sd">    mesh: Mesh</span>
+<span class="sd">    mesh: :class:`Mesh`</span>
 <span class="sd">        The Mesh to write to the file.</span>
 <span class="sd">    name: str, optional</span>
 <span class="sd">        Name of the Mesh to be written into the file. If not provided None</span>
@@ -284,27 +317,40 @@
     <span class="n">pf</span><span class="o">.</span><span class="n">verbose</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">f</span><span class="s2">&quot;File size: {fn.size()} bytes&quot;</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="writePLY"><a class="viewcode-back" href="../ref/filewrite.html#filewrite.writePLY">[docs]</a><span class="k">def</span> <span class="nf">writePLY</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">mesh</span><span class="p">,</span> <span class="n">comment</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">color_table</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">binary</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Write a mesh to a file in PLY format.</span>
+<div class="viewcode-block" id="writePLY"><a class="viewcode-back" href="../ref/filewrite.html#filewrite.writePLY">[docs]</a><span class="k">def</span> <span class="nf">writePLY</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">coords</span><span class="p">,</span> <span class="n">faces</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">edges</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">comment</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+             <span class="n">vcolor</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">fcolor</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ecolor</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+             <span class="n">binary</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Write polygons to a file in PLY format.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    fn: :term:`path_like`</span>
 <span class="sd">        The output file name, commonly having a suffix &#39;.ply&#39;.</span>
-<span class="sd">    mesh: Mesh</span>
-<span class="sd">        The Mesh to write to the file.</span>
+<span class="sd">        If the name ends in &#39;.gz. or &#39;.bz2&#39;, the file will tranasparently</span>
+<span class="sd">        be compressed.</span>
+<span class="sd">    coords: :term:`coords_like` | :class:`Mesh`</span>
+<span class="sd">        A float array (ncoords, 3) with the coordinates of all vertices.</span>
+<span class="sd">        As a convenience, if a :class:`Mesh` is specified, the coords and faces</span>
+<span class="sd">        arguments are taken from the :attr:`Mesh.coords` and :`Mesh.elems`</span>
+<span class="sd">        attributes.</span>
+<span class="sd">    faces: dict</span>
+<span class="sd">        A dict where the keys are plexitudes (&lt;= mplex) and the values are</span>
+<span class="sd">        the Connectivity tables of all the polygons of the plexitude.</span>
+<span class="sd">        This should not be provided if a Mesh was given as the coords argument.</span>
 <span class="sd">    comment: str, optional</span>
 <span class="sd">        An extra comment to add in the file header.</span>
+<span class="sd">    binary: bool</span>
+<span class="sd">        If True, a binary file is written. The default is ascii.</span>
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
-<span class="sd">    See `&lt;https://en.wikipedia.org/wiki/PLY_(file_format)&gt;`_).</span>
+<span class="sd">    For PLY format, see `&lt;https://en.wikipedia.org/wiki/PLY_(file_format)&gt;`_).</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; f = Path(&#39;test_filewrite.ply&#39;)</span>
 <span class="sd">    &gt;&gt;&gt; M = Mesh(eltype=&#39;quad4&#39;).convert(&#39;tri3-u&#39;)</span>
-<span class="sd">    &gt;&gt;&gt; writePLY(f, M, comment=&#39;This is a test&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; writePLY(f, M.coords, {3:M.elems}, comment=&#39;This is a test&#39;)</span>
 <span class="sd">    &gt;&gt;&gt; print(f.read_text())</span>
 <span class="sd">    ply</span>
 <span class="sd">    format ascii 1.0</span>
@@ -315,7 +361,7 @@
 <span class="sd">    property float y</span>
 <span class="sd">    property float z</span>
 <span class="sd">    element face 2</span>
-<span class="sd">    property list uchar int vertex_indices</span>
+<span class="sd">    property list int int vertex_indices</span>
 <span class="sd">    end_header</span>
 <span class="sd">    0.0 0.0 0.0</span>
 <span class="sd">    1.0 0.0 0.0</span>
@@ -326,68 +372,87 @@
 <span class="sd">    &lt;BLANKLINE&gt;</span>
 <span class="sd">    &gt;&gt;&gt; f.remove()</span>
 <span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">def</span> <span class="nf">int_color</span><span class="p">(</span><span class="n">color</span><span class="p">):</span>
+         <span class="k">return</span> <span class="p">(</span><span class="mi">255</span><span class="o">*</span><span class="n">vcolor</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">Int</span><span class="p">)</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">255</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span> <span class="n">Mesh</span><span class="p">):</span>
+        <span class="n">coords</span><span class="p">,</span> <span class="n">faces</span> <span class="o">=</span> <span class="n">coords</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span> <span class="p">{</span><span class="n">coords</span><span class="o">.</span><span class="n">nplex</span><span class="p">():</span><span class="n">coords</span><span class="o">.</span><span class="n">elems</span><span class="p">}</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">coords</span> <span class="o">=</span> <span class="n">Coords</span><span class="p">(</span><span class="n">coords</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">faces</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;writePLY: faces should be a dict&quot;</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">nplex</span> <span class="ow">in</span> <span class="n">faces</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">faces</span><span class="p">[</span><span class="n">nplex</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="n">nplex</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;faces[</span><span class="si">{nplex}</span><span class="s2">]: plexitude does not match the key&quot;</span><span class="p">)</span>
+
     <span class="n">fn</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">verbose</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">f</span><span class="s2">&quot;Write PLY file {fn.absolute()}&quot;</span><span class="p">)</span>
-    <span class="n">binary</span> <span class="o">=</span> <span class="kc">False</span>    <span class="c1"># currently only ascii</span>
-    <span class="n">color_table</span> <span class="o">=</span> <span class="kc">None</span>   <span class="c1"># broken anyway</span>
-    <span class="n">coords</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">coords</span>
-    <span class="n">elems</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">elems</span>
-    <span class="k">with</span> <span class="n">utils</span><span class="o">.</span><span class="n">File</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fil</span><span class="p">:</span>
+    <span class="n">now</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="o">.</span><span class="n">isoformat</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">binary</span><span class="p">:</span>
+        <span class="n">fmt</span> <span class="o">=</span> <span class="n">f</span><span class="s2">&quot;binary_</span><span class="si">{sys.byteorder}</span><span class="s2">_endian 1.0&quot;</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">fmt</span> <span class="o">=</span> <span class="s2">&quot;ascii 1.0&quot;</span>
+    <span class="n">header</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">&quot;ply&quot;</span><span class="p">,</span>
+               <span class="n">f</span><span class="s2">&quot;format </span><span class="si">{fmt}</span><span class="s2">&quot;</span><span class="p">,</span>
+               <span class="n">f</span><span class="s2">&quot;comment .ply file written by {pf.Version()} on </span><span class="si">{now}</span><span class="s2">&quot;</span>
+    <span class="p">]</span>
+    <span class="k">if</span> <span class="n">comment</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">header</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;comment </span><span class="si">{comment}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">cprop_type</span> <span class="o">=</span> <span class="s1">&#39;uchar&#39;</span>
+    <span class="n">color_type</span> <span class="o">=</span> <span class="p">[</span><span class="n">f</span><span class="s2">&quot;property </span><span class="si">{cprop_type}</span><span class="s2"> </span><span class="si">{color}</span><span class="s2">&quot;</span>
+                  <span class="k">for</span> <span class="n">color</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;red&#39;</span><span class="p">,</span> <span class="s1">&#39;green&#39;</span><span class="p">,</span> <span class="s1">&#39;blue&#39;</span><span class="p">]]</span>
+    <span class="c1"># vertices</span>
+    <span class="n">ncoords</span> <span class="o">=</span> <span class="n">coords</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">header</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="n">f</span><span class="s2">&quot;element vertex </span><span class="si">{ncoords}</span><span class="s2">&quot;</span><span class="p">,</span>
+                   <span class="s2">&quot;property float x&quot;</span><span class="p">,</span>
+                   <span class="s2">&quot;property float y&quot;</span><span class="p">,</span>
+                   <span class="s2">&quot;property float z&quot;</span><span class="p">,</span>
+    <span class="p">])</span>
+    <span class="k">if</span> <span class="n">vcolor</span><span class="p">:</span>
+        <span class="n">header</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">color_type</span><span class="p">)</span>
+        <span class="n">vcolor</span> <span class="o">=</span> <span class="n">int_color</span><span class="p">(</span><span class="n">vcolor</span><span class="p">)</span>
+    <span class="c1"># faces</span>
+    <span class="n">nelems</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">([</span><span class="n">faces</span><span class="p">[</span><span class="n">nplex</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">nplex</span> <span class="ow">in</span> <span class="n">faces</span><span class="p">])</span>
+    <span class="n">header</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="n">f</span><span class="s2">&quot;element face </span><span class="si">{nelems}</span><span class="s2">&quot;</span><span class="p">,</span>
+                   <span class="s2">&quot;property list int int vertex_indices&quot;</span><span class="p">,</span>
+    <span class="p">])</span>
+    <span class="k">if</span> <span class="n">fcolor</span><span class="p">:</span>
+        <span class="n">header</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">color_type</span><span class="p">)</span>
+        <span class="n">fcolor</span> <span class="o">=</span> <span class="n">int_color</span><span class="p">(</span><span class="n">fcolor</span><span class="p">)</span>
+    <span class="c1"># edges</span>
+    <span class="k">if</span> <span class="n">edges</span><span class="p">:</span>
+        <span class="n">edges</span> <span class="o">=</span> <span class="p">[</span><span class="n">Mesh</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span> <span class="n">faces</span><span class="p">[</span><span class="n">nplex</span><span class="p">])</span><span class="o">.</span><span class="n">getEdges</span><span class="p">()</span> <span class="k">for</span> <span class="n">nplex</span> <span class="ow">in</span> <span class="n">faces</span><span class="p">]</span>
+        <span class="n">edges</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">edges</span><span class="p">)</span>
+        <span class="n">nedges</span> <span class="o">=</span> <span class="n">edges</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">header</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;element edge </span><span class="si">{nedges}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">header</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="s2">&quot;property int vertex{</span><span class="si">%i</span><span class="s2">}&quot;</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">)])</span>
+        <span class="k">if</span> <span class="n">ecolor</span><span class="p">:</span>
+            <span class="n">header</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">color_type</span><span class="p">)</span>
+            <span class="n">ecolor</span> <span class="o">=</span> <span class="n">int_color</span><span class="p">(</span><span class="n">ecolor</span><span class="p">)</span>
+    <span class="c1"># end header</span>
+    <span class="n">header</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;end_header</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">header</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">header</span><span class="p">)</span>
+    <span class="c1">#print(header)</span>
+    <span class="k">with</span> <span class="n">utils</span><span class="o">.</span><span class="n">File</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="s1">&#39;wb&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fil</span><span class="p">:</span>
+        <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">header</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s1">&#39;utf-8&#39;</span><span class="p">))</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">verbose</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">f</span><span class="s2">&quot;Write </span><span class="si">{ncoords}</span><span class="s2"> vertices&quot;</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">binary</span><span class="p">:</span>
-            <span class="n">fmt</span> <span class="o">=</span> <span class="s1">&#39;binary_&#39;</span> <span class="o">+</span> <span class="n">sys</span><span class="o">.</span><span class="n">byteorder</span> <span class="o">+</span> <span class="s1">&#39;_endian 1.0&#39;</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">coords</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">coords</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+            <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">coords</span><span class="o">.</span><span class="n">tobytes</span><span class="p">())</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">fmt</span> <span class="o">=</span> <span class="s1">&#39;ascii 1.0&#39;</span>
-
-        <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;&quot;&quot;ply</span>
-<span class="s2">format </span><span class="si">{fmt}</span><span class="s2"></span>
-<span class="s2">comment .ply file written by {pf.Version()}</span>
-<span class="s2">&quot;&quot;&quot;</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">comment</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;comment </span><span class="si">%s</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="nb">str</span><span class="p">(</span><span class="n">comment</span><span class="p">))</span>
-        <span class="n">nplex</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">nplex</span><span class="p">()</span>
-        <span class="n">el_type</span> <span class="o">=</span> <span class="p">{</span><span class="mi">2</span><span class="p">:</span> <span class="s1">&#39;edge&#39;</span><span class="p">}</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">nplex</span><span class="p">,</span> <span class="s1">&#39;face&#39;</span><span class="p">)</span>
-        <span class="n">vcol_type</span> <span class="o">=</span> <span class="n">ecol_type</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span>
-        <span class="k">if</span> <span class="n">el_type</span> <span class="o">==</span> <span class="s1">&#39;edge&#39;</span><span class="p">:</span>
-            <span class="n">eprop_type</span> <span class="o">=</span> <span class="s2">&quot;property int vertex1</span><span class="se">\n</span><span class="s2">property int vertex2&quot;</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">eprop_type</span> <span class="o">=</span> <span class="s2">&quot;property list uchar int vertex_indices&quot;</span>
-        <span class="k">if</span> <span class="n">color_table</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="c1"># color_table currently is a list of 2 elements. The first entry</span>
-            <span class="c1"># is a string that can assume 2 values &#39;v&#39; or &#39;e&#39;, to indicate</span>
-            <span class="c1"># whether the color table represents nodal or element</span>
-            <span class="c1"># values. The second entry is an array of shape (ncoords,3) or</span>
-            <span class="c1"># (nelems,3) of interger RGB values between 0 and 255. If RGB</span>
-            <span class="c1"># values are passed as float between 0 and 1, they will be</span>
-            <span class="c1"># converted to RGB integers.</span>
-            <span class="n">color_location</span><span class="p">,</span> <span class="n">color_table</span> <span class="o">=</span> <span class="n">color_table</span>
-            <span class="k">if</span> <span class="ow">not</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">issubclass_</span><span class="p">(</span><span class="n">color_table</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">type</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">)):</span>
-                <span class="n">color_table</span> <span class="o">=</span> <span class="p">(</span><span class="mi">255</span><span class="o">*</span><span class="n">color_table</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">)</span>
-            <span class="c1"># float can be added but they are implemented yet</span>
-            <span class="n">cprop_type</span> <span class="o">=</span> <span class="p">{}</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">color_table</span><span class="o">.</span><span class="n">dtype</span><span class="p">,</span> <span class="s1">&#39;uchar&#39;</span><span class="p">)</span>
-            <span class="n">cprop_types</span> <span class="o">=</span> <span class="n">f</span><span class="s2">&quot;&quot;&quot;</span><span class="se">\</span>
-<span class="s2">property </span><span class="si">{cprop_type}</span><span class="s2"> red</span>
-<span class="s2">property </span><span class="si">{cprop_type}</span><span class="s2"> green</span>
-<span class="s2">property </span><span class="si">{cprop_type}</span><span class="s2"> blue</span>
-<span class="s2">&quot;&quot;&quot;</span>
-            <span class="k">if</span> <span class="n">color_location</span> <span class="o">==</span> <span class="s1">&#39;v&#39;</span><span class="p">:</span>
-                <span class="n">vcol_type</span> <span class="o">=</span> <span class="n">cprop_types</span>
-                <span class="n">coords</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">coords</span><span class="p">,</span> <span class="n">color_table</span><span class="p">])</span>
-            <span class="k">if</span> <span class="n">color_location</span> <span class="o">==</span> <span class="s1">&#39;e&#39;</span><span class="p">:</span>
-                <span class="n">ecol_type</span> <span class="o">=</span> <span class="n">cprop_types</span>
-                <span class="n">elems</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">elems</span><span class="p">,</span> <span class="n">color_table</span><span class="p">])</span>
-        <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;&quot;&quot;</span><span class="se">\</span>
-<span class="s2">element vertex {mesh.ncoords()}</span>
-<span class="s2">property float x</span>
-<span class="s2">property float y</span>
-<span class="s2">property float z</span>
-<span class="si">{vcol_type}</span><span class="s2">element </span><span class="si">{el_type}</span><span class="s2"> {mesh.nelems()}</span>
-<span class="si">{eprop_type}{ecol_type}</span><span class="s2"></span>
-<span class="s2">end_header</span>
-<span class="s2">&quot;&quot;&quot;</span><span class="p">)</span>
-        <span class="n">writeData</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="n">coords</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s1">&#39;</span><span class="si">%s</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">)</span>
-        <span class="n">nelems</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full_like</span><span class="p">(</span><span class="n">elems</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">1</span><span class="p">],</span> <span class="n">mesh</span><span class="o">.</span><span class="n">elems</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
-        <span class="n">elemdata</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">nelems</span><span class="p">,</span> <span class="n">elems</span><span class="p">])</span>
-        <span class="n">writeData</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="n">elemdata</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s1">&#39;</span><span class="si">%i</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">)</span>
+            <span class="n">writeData</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="n">coords</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s1">&#39;</span><span class="si">%s</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">nplex</span> <span class="ow">in</span> <span class="n">faces</span><span class="p">:</span>
+            <span class="n">elems</span> <span class="o">=</span> <span class="n">faces</span><span class="p">[</span><span class="n">nplex</span><span class="p">]</span>
+            <span class="n">nelems</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full_like</span><span class="p">(</span><span class="n">elems</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">1</span><span class="p">],</span> <span class="n">nplex</span><span class="p">)</span>
+            <span class="n">pf</span><span class="o">.</span><span class="n">verbose</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">f</span><span class="s2">&quot;Write </span><span class="si">{elems.shape[0]}</span><span class="s2"> faces of plexitude </span><span class="si">{nplex}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">elemdata</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">nelems</span><span class="p">,</span> <span class="n">elems</span><span class="p">])</span>
+            <span class="k">if</span> <span class="n">binary</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="n">elemdata</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="n">elemdata</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+                <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">elemdata</span><span class="o">.</span><span class="n">tobytes</span><span class="p">())</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">writeData</span><span class="p">(</span><span class="n">fil</span><span class="p">,</span> <span class="n">elemdata</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s1">&#39;</span><span class="si">%i</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">)</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">verbose</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">f</span><span class="s2">&quot;File size: {fn.size()} bytes&quot;</span><span class="p">)</span></div>
 
 
@@ -649,14 +714,12 @@
 <span class="sd">        for float data.</span>
 <span class="sd">    sep: str, optional</span>
 <span class="sd">        A string to be used as separator between single items.</span>
-<span class="sd">        If an empty string and no `fmt` is provided, the data are written</span>
-<span class="sd">        in binary mode. This is the default.</span>
-<span class="sd">        For any other string, the data are written in ascii mode with</span>
-<span class="sd">        the specified string inserted as separator between any two items.</span>
+<span class="sd">        Only used if fmt is provided and the file is written in ascii mode.</span>
 <span class="sd">    end: str, optional</span>
 <span class="sd">        A string to be written at the end of the data block (if no `fmt`)</span>
 <span class="sd">        or at the end of each row (with `fmt`). The default value is a newline</span>
 <span class="sd">        character.</span>
+<span class="sd">        Only used if fmt is provided and the file is written in ascii mode.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -792,7 +855,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -800,7 +863,7 @@
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 25, 2021.
+      Last updated on Mar 24, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

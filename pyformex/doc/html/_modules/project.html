@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>project &#8212; pyFormex 2.4 documentation</title>
+    <title>project &#8212; pyFormex 2.5 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,12 +97,12 @@
   <h1>Source code for project</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 2.4  (Thu Feb 25 13:39:20 CET 2021)</span>
+<span class="c1">##  This file is part of pyFormex 2.5  (Wed Mar 24 20:37:37 CET 2021)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
 <span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
-<span class="c1">##  Copyright 2004-2020 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Copyright 2004-2021 (C) Benedict Verhegghe (bverheg@gmail.com)</span>
 <span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
 <span class="c1">##</span>
 <span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
@@ -243,79 +243,87 @@
 <span class="sd">       this uses a stable ascii based format. It can however (currently) only</span>
 <span class="sd">       store obects of class Geometry or one of its subclasses.</span>
 
-<span class="sd">    Parameters:</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    filename: :term:`path_like`</span>
+<span class="sd">        The name of the file where the Project data will be saved.</span>
+<span class="sd">        If the file exists (and `access` is not `w`), it should be a previously</span>
+<span class="sd">        saved Project and an attempt will be made to load the data from this</span>
+<span class="sd">        file into the Project. If this fails, an error is raised.</span>
 
-<span class="sd">    - `filename`: the name of the file where the Project data will be saved.</span>
-<span class="sd">      If the file exists (and `access` is not `w`), it should be a previously</span>
-<span class="sd">      saved Project and an attempt will be made to load the data from this</span>
-<span class="sd">      file into the Project.</span>
-<span class="sd">      If this fails, an error is raised.</span>
+<span class="sd">        If the file exists and `access` is `w`, it will be overwritten,</span>
+<span class="sd">        destroying any previous contents.</span>
 
-<span class="sd">      If the file exists and `access` is `w`, it will be overwritten,</span>
-<span class="sd">      destroying any previous contents.</span>
+<span class="sd">        If no filename is specified, a temporary file will be created when</span>
+<span class="sd">        the Project is saved for the first time. The file with not be</span>
+<span class="sd">        automatically deleted. The generated name can be retrieved from the</span>
+<span class="sd">        filename attribute.</span>
 
-<span class="sd">      If no filename is specified, a temporary file will be created when</span>
-<span class="sd">      the Project is saved for the first time. The file with not be</span>
-<span class="sd">      automatically deleted. The generated name can be retrieved from the</span>
-<span class="sd">      filename attribute.</span>
+<span class="sd">    access: str, optional</span>
+<span class="sd">        The access mode of the project file: &#39;wr&#39; (default), &#39;rw&#39;, &#39;w&#39; or &#39;r&#39;.</span>
+<span class="sd">        If the string contains an &#39;r&#39; the data from an existing file will be</span>
+<span class="sd">        read into the Project. If the string starts with an &#39;r&#39;, the file should</span>
+<span class="sd">        exist. If the string contains a &#39;w&#39;, the data can be written back to</span>
+<span class="sd">        the file. The &#39;r&#39; access mode is a read-only mode.</span>
 
-<span class="sd">    - `access`: One of &#39;wr&#39; (default), &#39;rw&#39;, &#39;w&#39; or &#39;r&#39;.</span>
-<span class="sd">      If the string contains an &#39;r&#39; the data from an existing file will be</span>
-<span class="sd">      read into the dict. If the string starts with an &#39;r&#39;, the file should</span>
-<span class="sd">      exist. If the string contains a &#39;w&#39;, the data can be written back to</span>
-<span class="sd">      the file. The &#39;r&#39; access mode is thus a read-only mode.</span>
+<span class="sd">        ======  ===============  ============  ===================</span>
+<span class="sd">        access  File must exist  File is read  File can be written</span>
+<span class="sd">        ======  ===============  ============  ===================</span>
+<span class="sd">          r           yes             yes             no</span>
+<span class="sd">          rw          yes             yes             yes</span>
+<span class="sd">          wr          no         if it exists         yes</span>
+<span class="sd">          w           no              no              yes</span>
+<span class="sd">        ======  ===============  ============  ===================</span>
 
-<span class="sd">      ======  ===============  ============  ===================</span>
-<span class="sd">      access  File must exist  File is read  File can be written</span>
-<span class="sd">      ======  ===============  ============  ===================</span>
-<span class="sd">        r           yes             yes             no</span>
-<span class="sd">        rw          yes             yes             yes</span>
-<span class="sd">        wr          no         if it exists         yes</span>
-<span class="sd">        w           no              no              yes</span>
-<span class="sd">      ======  ===============  ============  ===================</span>
+<span class="sd">    convert: bool, optional</span>
+<span class="sd">        If True (default), and the file is opened for reading, an</span>
+<span class="sd">        attempt is made to open old projects in a compatibility mode, doing the</span>
+<span class="sd">        necessary conversions to new data formats. If convert is set to False,</span>
+<span class="sd">        only the latest format can be read and older formats will generate</span>
+<span class="sd">        an error.</span>
 
-<span class="sd">    - `convert`: if True (default), and the file is opened for reading, an</span>
-<span class="sd">      attempt is made to open old projects in a compatibility mode, doing the</span>
-<span class="sd">      necessary conversions to new data formats. If convert is set False,</span>
-<span class="sd">      only the latest format can be read and older formats will generate</span>
-<span class="sd">      an error.</span>
+<span class="sd">    signature: str, optional</span>
+<span class="sd">        A text that will be written in the header record of the</span>
+<span class="sd">        file. This can e.g. be used to record format version info.</span>
 
-<span class="sd">    - `signature`: A text that will be written in the header record of the</span>
-<span class="sd">      file. This can e.g. be used to record format version info.</span>
+<span class="sd">    compression: int (0-9)</span>
+<span class="sd">        The compression level. For large data sets, compression leads</span>
+<span class="sd">        to much smaller files. 0 is no compression, 9 is maximal compression.</span>
+<span class="sd">        The default is 4.</span>
 
-<span class="sd">    - `compression`: An integer from 0 to 9: compression level. For large</span>
-<span class="sd">      data sets, compression leads to much smaller files. 0 is no compression,</span>
-<span class="sd">      9 is maximal compression. The default is 4.</span>
+<span class="sd">    binary: bool</span>
+<span class="sd">        If False and no compression is used, storage is done</span>
+<span class="sd">        in an ASCII format, allowing to edit the file. Otherwise, storage</span>
+<span class="sd">        uses a binary format. Using binary=False is deprecated.</span>
 
-<span class="sd">    - `binary`: if False and no compression is used, storage is done</span>
-<span class="sd">      in an ASCII format, allowing to edit the file. Otherwise, storage</span>
-<span class="sd">      uses a binary format. Using binary=False is deprecated.</span>
+<span class="sd">    data: dict, optional</span>
+<span class="sd">        A dict-like object to initialize the Project contents. These data</span>
+<span class="sd">        may override values read from the file.</span>
 
-<span class="sd">    - `data`: a dict-like object to initialize the Project contents. These data</span>
-<span class="sd">      may override values read from the file.</span>
+<span class="sd">    protocol: int,optional</span>
+<span class="sd">        The protocol to be used in pickling the data to file. If not specified,</span>
+<span class="sd">        the highest protocol supported by the pickle module is used.</span>
 
-<span class="sd">    Example:</span>
-
-<span class="sd">      &gt;&gt;&gt; d = dict(a=1,b=2,c=3,d=[1,2,3],e={&#39;f&#39;:4,&#39;g&#39;:5})</span>
-<span class="sd">      &gt;&gt;&gt; P = Project()</span>
-<span class="sd">      &gt;&gt;&gt; P.update(d)</span>
-<span class="sd">      &gt;&gt;&gt; print(P)</span>
-<span class="sd">      Project name: None</span>
-<span class="sd">        access: wr    mode: b     gzip: 5</span>
-<span class="sd">        signature: pyFormex ...</span>
-<span class="sd">        contents: [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;, &#39;d&#39;, &#39;e&#39;]</span>
-<span class="sd">      &lt;BLANKLINE&gt;</span>
-<span class="sd">      &gt;&gt;&gt; print(utils.dictStr(P))</span>
-<span class="sd">      {&#39;a&#39;: 1, &#39;b&#39;: 2, &#39;c&#39;: 3, &#39;d&#39;: [1, 2, 3], &#39;e&#39;: ...}</span>
-<span class="sd">      &gt;&gt;&gt; with utils.TempFile() as tmp:</span>
-<span class="sd">      ...     P.save(filename=tmp.path, quiet=True)</span>
-<span class="sd">      ...     P.clear()</span>
-<span class="sd">      ...     print(utils.dictStr(P))</span>
-<span class="sd">      ...     P.load(quiet=True)</span>
-<span class="sd">      {}</span>
-<span class="sd">      &gt;&gt;&gt; print(utils.dictStr(P))</span>
-<span class="sd">      {&#39;a&#39;: 1, &#39;b&#39;: 2, &#39;c&#39;: 3, &#39;d&#39;: [1, 2, 3], &#39;e&#39;: ...}</span>
-
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; d = dict(a=1,b=2,c=3,d=[1,2,3],e={&#39;f&#39;:4,&#39;g&#39;:5})</span>
+<span class="sd">    &gt;&gt;&gt; P = Project()</span>
+<span class="sd">    &gt;&gt;&gt; P.update(d)</span>
+<span class="sd">    &gt;&gt;&gt; print(P)</span>
+<span class="sd">    Project name: None</span>
+<span class="sd">      access: wr    mode: b     gzip: 5</span>
+<span class="sd">      signature: pyFormex ...</span>
+<span class="sd">      contents: [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;, &#39;d&#39;, &#39;e&#39;]</span>
+<span class="sd">    &gt;&gt;&gt; print(repr(P))</span>
+<span class="sd">    {&#39;a&#39;: 1, &#39;b&#39;: 2, &#39;c&#39;: 3, &#39;d&#39;: [1, 2, 3], &#39;e&#39;: ...}</span>
+<span class="sd">    &gt;&gt;&gt; with utils.TempFile() as tmp:</span>
+<span class="sd">    ...     P.save(filename=tmp.path, quiet=True)</span>
+<span class="sd">    ...     P.clear()</span>
+<span class="sd">    ...     print(repr(P))</span>
+<span class="sd">    ...     P.load(quiet=True)</span>
+<span class="sd">    {}</span>
+<span class="sd">    &gt;&gt;&gt; print(repr(P))</span>
+<span class="sd">    {&#39;a&#39;: 1, &#39;b&#39;: 2, &#39;c&#39;: 3, &#39;d&#39;: [1, 2, 3], &#39;e&#39;: ...}</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
     <span class="c1"># Historically there have been a few different formats of the</span>
@@ -323,16 +331,10 @@
     <span class="c1"># version.</span>
     <span class="n">latest_format</span> <span class="o">=</span> <span class="mi">3</span>
 
-
     <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">filename</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">access</span><span class="o">=</span><span class="s1">&#39;wr&#39;</span><span class="p">,</span> <span class="n">convert</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
                  <span class="n">signature</span><span class="o">=</span><span class="n">_signature_</span><span class="p">,</span> <span class="n">compression</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">binary</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-                 <span class="n">data</span><span class="o">=</span><span class="p">{},</span> <span class="n">protocol</span><span class="o">=</span><span class="n">default_protocol</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+                 <span class="n">data</span><span class="o">=</span><span class="p">{},</span> <span class="n">protocol</span><span class="o">=</span><span class="n">default_protocol</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Create a new project.&quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="s1">&#39;create&#39;</span> <span class="ow">in</span> <span class="n">kargs</span><span class="p">:</span>
-            <span class="n">utils</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">&quot;warn_project_create&quot;</span><span class="p">)</span>
-        <span class="k">if</span> <span class="s1">&#39;legacy&#39;</span> <span class="ow">in</span> <span class="n">kargs</span><span class="p">:</span>
-            <span class="n">utils</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">&quot;warn_project_legacy&quot;</span><span class="p">)</span>
-
         <span class="bp">self</span><span class="o">.</span><span class="n">filename</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span> <span class="k">if</span> <span class="n">filename</span> <span class="k">else</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">access</span> <span class="o">=</span> <span class="n">access</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">signature</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">signature</span><span class="p">)</span>
@@ -571,7 +573,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -579,7 +581,7 @@
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 25, 2021.
+      Last updated on Mar 24, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>gui.widgets &#8212; pyFormex 2.4 documentation</title>
+    <title>gui.widgets &#8212; pyFormex 2.5 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,12 +97,12 @@
   <h1>Source code for gui.widgets</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 2.4  (Thu Feb 25 13:39:20 CET 2021)</span>
+<span class="c1">##  This file is part of pyFormex 2.5  (Wed Mar 24 20:37:37 CET 2021)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
 <span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
-<span class="c1">##  Copyright 2004-2020 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Copyright 2004-2021 (C) Benedict Verhegghe (bverheg@gmail.com)</span>
 <span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
 <span class="c1">##</span>
 <span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
@@ -128,16 +128,17 @@
 <span class="sd">&quot;&quot;&quot;</span>
 <span class="kn">import</span> <span class="nn">pyformex</span> <span class="k">as</span> <span class="nn">pf</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">Path</span>
-<span class="kn">from</span> <span class="nn">pyformex.mydict</span> <span class="k">import</span> <span class="n">Dict</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">olist</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">arraytools</span> <span class="k">as</span> <span class="n">at</span>
-<span class="kn">from</span> <span class="nn">pyformex.exceptions</span> <span class="k">import</span> <span class="n">ValidationError</span>
+<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">colors</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">gui</span>
 <span class="kn">from</span> <span class="nn">pyformex.gui</span> <span class="k">import</span> <span class="n">QtCore</span><span class="p">,</span> <span class="n">QtGui</span><span class="p">,</span> <span class="n">QtWidgets</span><span class="p">,</span> <span class="n">QPixmap</span><span class="p">,</span> <span class="n">QImage</span>
 <span class="kn">from</span> <span class="nn">pyformex.gui</span> <span class="k">import</span> <span class="n">signals</span>
 <span class="kn">from</span> <span class="nn">pyformex.gui</span> <span class="k">import</span> <span class="n">image</span>
-<span class="kn">from</span> <span class="nn">pyformex.opengl</span> <span class="k">import</span> <span class="n">colors</span>
+
+<span class="kn">from</span> <span class="nn">pyformex.mydict</span> <span class="k">import</span> <span class="n">Dict</span>
+<span class="kn">from</span> <span class="nn">pyformex.exceptions</span> <span class="k">import</span> <span class="n">ValidationError</span>
 
 <span class="c1"># timeout value for all widgets providing timeout feature</span>
 <span class="c1">#  (currently: Dialog, MessageBox)</span>
@@ -162,6 +163,17 @@
     <span class="s1">&#39;extended&#39;</span><span class="p">:</span> <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QAbstractItemView</span><span class="o">.</span><span class="n">ExtendedSelection</span><span class="p">,</span>
     <span class="s1">&#39;checked&#39;</span><span class="p">:</span> <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QAbstractItemView</span><span class="o">.</span><span class="n">SingleSelection</span><span class="p">,</span>
     <span class="p">}</span>
+
+<span class="c1"># QT File selection mode</span>
+<span class="n">FILE_SELECTION_MODES</span> <span class="o">=</span> <span class="p">[</span> <span class="s1">&#39;file&#39;</span><span class="p">,</span> <span class="s1">&#39;exist&#39;</span><span class="p">,</span> <span class="s1">&#39;dir&#39;</span><span class="p">,</span> <span class="s1">&#39;any&#39;</span><span class="p">,</span> <span class="s1">&#39;multi&#39;</span> <span class="p">]</span>
+<span class="c1"># we only use the first character as key:</span>
+<span class="n">FILE_SELECTION_MODE</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">&#39;f&#39;</span><span class="p">:</span> <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QFileDialog</span><span class="o">.</span><span class="n">AnyFile</span><span class="p">,</span>
+    <span class="s1">&#39;e&#39;</span><span class="p">:</span> <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QFileDialog</span><span class="o">.</span><span class="n">ExistingFile</span><span class="p">,</span>
+    <span class="s1">&#39;d&#39;</span><span class="p">:</span> <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QFileDialog</span><span class="o">.</span><span class="n">Directory</span><span class="p">,</span>
+    <span class="s1">&#39;a&#39;</span><span class="p">:</span> <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QFileDialog</span><span class="o">.</span><span class="n">AnyFile</span><span class="p">,</span>
+    <span class="s1">&#39;m&#39;</span><span class="p">:</span> <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QFileDialog</span><span class="o">.</span><span class="n">ExistingFiles</span><span class="p">,</span>
+<span class="p">}</span>
 
 <span class="c1"># icons</span>
 <div class="viewcode-block" id="standardIcon"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.standardIcon">[docs]</a><span class="k">def</span> <span class="nf">standardIcon</span><span class="p">(</span><span class="n">label</span><span class="p">):</span>
@@ -295,6 +307,10 @@
     <span class="k">return</span> <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QSpacerItem</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QSizePolicy</span><span class="o">.</span><span class="n">Expanding</span><span class="p">,</span>
                                  <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QSizePolicy</span><span class="o">.</span><span class="n">Minimum</span><span class="p">)</span>
 
+
+<div class="viewcode-block" id="fileUrls"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.fileUrls">[docs]</a><span class="k">def</span> <span class="nf">fileUrls</span><span class="p">(</span><span class="n">files</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Transform a list of local file names to urls&quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">QtCore</span><span class="o">.</span><span class="n">QUrl</span><span class="o">.</span><span class="n">fromLocalFile</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">f</span><span class="p">))</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">files</span><span class="p">]</span></div>
 
 <span class="c1">#####################################################################</span>
 <span class="c1">########### General Input Dialog ####################################</span>
@@ -1352,7 +1368,7 @@
 <span class="sd">    name: str</span>
 <span class="sd">        Name of the item.</span>
 <span class="sd">    value: int</span>
-<span class="sd">        The inital value.</span>
+<span class="sd">        The initial value.</span>
 <span class="sd">    min: int, optional</span>
 <span class="sd">        The lowest acceptable value. Default 0.</span>
 <span class="sd">    max: int, optional</span>
@@ -1405,7 +1421,7 @@
 <span class="sd">    name: str</span>
 <span class="sd">        Name of the item.</span>
 <span class="sd">    value: int</span>
-<span class="sd">        The inital value.</span>
+<span class="sd">        The initial value.</span>
 <span class="sd">    min: int, optional</span>
 <span class="sd">        The lowest acceptable value for the slider. Default 0.</span>
 <span class="sd">    max: int, optional</span>
@@ -1711,13 +1727,13 @@
 <span class="sd">    value: str</span>
 <span class="sd">        The initial file name.</span>
 <span class="sd">    filter: str</span>
-<span class="sd">        The filter for the accepted filenames. See also :func:`askFilename`.</span>
-<span class="sd">        Default is &#39;*&#39;.</span>
-<span class="sd">    exist: boolean</span>
-<span class="sd">        If True, the file should exist. If False (default) new files can</span>
-<span class="sd">        be created.</span>
+<span class="sd">        The filter for the accepted filenames. See also :class:`InputFile`.</span>
+<span class="sd">        Default is &#39;\*&#39;.</span>
+<span class="sd">    mode: str</span>
+<span class="sd">        If True, the file selection mode. One of &#39;file&#39;, &#39;exist&#39;, &#39;dir&#39;,</span>
+<span class="sd">        &#39;any&#39; or &#39;multi&#39;. Default is False. See :class:`InputFile` for details.</span>
 <span class="sd">    preview: ImageView, optional</span>
-<span class="sd">        A widget having a `showImage` method. This can be used with image</span>
+<span class="sd">        A widget having a ``showImage`` method. This can be used with image</span>
 <span class="sd">        files to show a preview of the selected file. In most cases the</span>
 <span class="sd">        preview widget is inserted in a dialog directly below the</span>
 <span class="sd">        InputFilename field.</span>
@@ -1727,13 +1743,13 @@
 <span class="sd">    InputFile: a file selection dialog integrated in the InputItem</span>
 
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="s1">&#39;*&#39;</span><span class="p">,</span> <span class="n">exist</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">preview</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="s1">&#39;*&#39;</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;file&#39;</span><span class="p">,</span> <span class="n">preview</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
                  <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Initialize the input item.&quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="s1">&#39;func&#39;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kargs</span><span class="p">:</span>
             <span class="n">kargs</span><span class="p">[</span><span class="s1">&#39;func&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">InputFilename</span><span class="o">.</span><span class="n">changeFilename</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_filter</span> <span class="o">=</span> <span class="nb">filter</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_exist</span> <span class="o">=</span> <span class="n">exist</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_mode</span> <span class="o">=</span> <span class="n">mode</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_preview</span> <span class="o">=</span> <span class="n">preview</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">value</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
 
@@ -1741,8 +1757,7 @@
 <div class="viewcode-block" id="InputFilename.changeFilename"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.InputFilename.changeFilename">[docs]</a>    <span class="k">def</span> <span class="nf">changeFilename</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Pop up a FileDialog to change the filename&quot;&quot;&quot;</span>
         <span class="kn">from</span> <span class="nn">pyformex.gui.draw</span> <span class="k">import</span> <span class="n">askFilename</span>
-        <span class="n">fn</span> <span class="o">=</span> <span class="n">askFilename</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">value</span><span class="p">(),</span> <span class="nb">filter</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_filter</span><span class="p">,</span> <span class="n">exist</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_exist</span><span class="p">)</span>
-        <span class="c1">#print(f&quot;filename {fn}&quot;)</span>
+        <span class="n">fn</span> <span class="o">=</span> <span class="n">askFilename</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">value</span><span class="p">(),</span> <span class="nb">filter</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_filter</span><span class="p">,</span><span class="n">mode</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_mode</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">fn</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">setValue</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_preview</span><span class="p">:</span>
@@ -1757,40 +1772,131 @@
 <div class="viewcode-block" id="InputFile"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.InputFile">[docs]</a><span class="k">class</span> <span class="nc">InputFile</span><span class="p">(</span><span class="n">InputItem</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;An input item to select a file.</span>
 
-<span class="sd">    A filename input field with Integrated file selection dialog.</span>
+<span class="sd">    A filename input field with an integrated file selection widget</span>
+<span class="sd">    that allows to interactively select one (or more) file(s) or a</span>
+<span class="sd">    directory from the file system, even create new directories.</span>
+
+<span class="sd">    The returned value is a single :class:`Path` except for the &#39;multi&#39;</span>
+<span class="sd">    mode, which returns a (possibly empty) list of Paths.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    name: str</span>
 <span class="sd">        Name of the item.</span>
-<span class="sd">    value: str</span>
-<span class="sd">        The initial file name.</span>
-<span class="sd">    value, pattern, exist, multi, dir, compr:</span>
-<span class="sd">        Arguments are passed to the FileDialog widget.</span>
+<span class="sd">    value: :term:`path_like`</span>
+<span class="sd">        The path of the initially shown directory.  It should be an existing</span>
+<span class="sd">        path on the file system. If a filename is specified,</span>
+<span class="sd">        that file will be marked as the initial selection.</span>
+<span class="sd">    filter: str | list of str</span>
+<span class="sd">        One or more filter(s) to restrict the selectable files in the dialog.</span>
+<span class="sd">        If multiple filters are given, the user can select which one to use.</span>
+<span class="sd">        Each string can be one of the following:</span>
+
+<span class="sd">        - a string in the format &#39;DESCRIPTION (PATTERNS)&#39;</span>
+<span class="sd">          where DESCRIPTION is a text describing the file type</span>
+<span class="sd">          and PATTERNS is one or more filename matching patterns,</span>
+<span class="sd">          separated by blanks. Example: &#39;Image files (\*.png \*.jpg)&#39;</span>
+<span class="sd">        - a key that can be passed to :func:`utils.fileDescriptions`</span>
+<span class="sd">          to generate such a string. The function contains ready</span>
+<span class="sd">          made filters for most common file types used in pyFormex.</span>
+<span class="sd">    mode: str</span>
+<span class="sd">        Determines what can be selected. One of:</span>
+
+<span class="sd">        - &#39;file&#39;: select a file (existing or not). This is the default.</span>
+<span class="sd">        - &#39;exist&#39;: select an existing file</span>
+<span class="sd">        - &#39;dir&#39;: select an existing directory (widget allows to create a new)</span>
+<span class="sd">        - &#39;any&#39;: select a file (existing or not) or a directory</span>
+<span class="sd">        - &#39;multi&#39;: select multiple existing paths from the same directory</span>
+<span class="sd">    compr: bool</span>
+<span class="sd">        If True, the specified filters will be expanded to also include</span>
+<span class="sd">        compressed files of the specified patterns. Compression algorithms</span>
+<span class="sd">        include &#39;gz&#39; and &#39;bz2&#39;. For example, a filter &#39;Python files (\*.py)&#39;</span>
+<span class="sd">        would be changed to &#39;Python files (\*.py \*.py.gz \*.py.bz2)&#39;.</span>
+<span class="sd">    auto_suffix: bool</span>
+<span class="sd">        If True (default), new file names will automatically be changed</span>
+<span class="sd">        to have an extension matching the current filter.</span>
+<span class="sd">        If False, any name is accepted as a new file name.</span>
+<span class="sd">    sidebar: list</span>
+<span class="sd">        A list of :term:`path_like` strings to add to the sidebar of the</span>
+<span class="sd">        filedialog. This is typically used to provide shortcuts to</span>
+<span class="sd">        some often used directories.</span>
 
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
 <span class="sd">    InputFilename: a filename input field with popup file selection dialog</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="s1">&#39;*&#39;</span><span class="p">,</span> <span class="n">exist</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">multi</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-                 <span class="nb">dir</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">compr</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="s1">&#39;*&#39;</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;file&#39;</span><span class="p">,</span> <span class="n">compr</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                  <span class="n">auto_suffix</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">sidebar</span><span class="o">=</span><span class="p">[],</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Initialize the input item.&quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="s1">&#39;pattern&#39;</span> <span class="ow">in</span> <span class="n">kargs</span><span class="p">:</span>
-            <span class="n">utils</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
-                <span class="s2">&quot;InputFile: &#39;pattern&#39; is deprecated. Use &#39;filter&#39; instead&quot;</span><span class="p">)</span>
-            <span class="nb">filter</span> <span class="o">=</span> <span class="n">kargs</span><span class="p">[</span><span class="s1">&#39;pattern&#39;</span><span class="p">]</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">input</span> <span class="o">=</span> <span class="n">FileDialog</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">filter</span><span class="p">,</span> <span class="n">exist</span><span class="p">,</span> <span class="n">multi</span><span class="p">,</span> <span class="nb">dir</span><span class="p">,</span> <span class="n">compr</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">value</span> <span class="o">=</span> <span class="s1">&#39;.&#39;</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+        <span class="nb">filter</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">fileDescription</span><span class="p">(</span><span class="nb">filter</span><span class="p">,</span> <span class="n">compr</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">=</span> <span class="n">mode</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="ow">not</span> <span class="ow">in</span> <span class="s1">&#39;fedam&#39;</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">=</span> <span class="s1">&#39;f&#39;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">auto_suffix</span> <span class="o">=</span> <span class="n">auto_suffix</span>
+        <span class="n">qt_mode</span> <span class="o">=</span> <span class="n">FILE_SELECTION_MODE</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">mode</span><span class="p">]</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QFileDialog</span><span class="p">(</span><span class="n">caption</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">)</span>
+        <span class="n">w</span><span class="o">.</span><span class="n">setOption</span><span class="p">(</span><span class="n">QtWidgets</span><span class="o">.</span><span class="n">QFileDialog</span><span class="o">.</span><span class="n">DontUseNativeDialog</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">path</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+            <span class="n">w</span><span class="o">.</span><span class="n">setDirectory</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">parent</span><span class="p">))</span>
+            <span class="n">w</span><span class="o">.</span><span class="n">selectFile</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">w</span><span class="o">.</span><span class="n">setDirectory</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="nb">filter</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+            <span class="nb">filter</span> <span class="o">=</span> <span class="p">[</span><span class="nb">filter</span><span class="p">]</span>
+        <span class="n">w</span><span class="o">.</span><span class="n">setNameFilters</span><span class="p">(</span><span class="nb">filter</span><span class="p">)</span>
+        <span class="n">w</span><span class="o">.</span><span class="n">setFileMode</span><span class="p">(</span><span class="n">qt_mode</span><span class="p">)</span>
+        <span class="n">sidebardirs</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;gui/sidebardirs&#39;</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">sidebar</span><span class="p">:</span>
+            <span class="n">sidebardirs</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">sidebar</span><span class="p">)</span>
+        <span class="n">w</span><span class="o">.</span><span class="n">setSidebarUrls</span><span class="p">(</span><span class="n">fileUrls</span><span class="p">(</span><span class="n">sidebardirs</span><span class="p">))</span>
         <span class="c1"># remove the dialog buttons, since the widget is embedded</span>
-        <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">input</span><span class="o">.</span><span class="n">findChildren</span><span class="p">(</span><span class="n">QtWidgets</span><span class="o">.</span><span class="n">QPushButton</span><span class="p">):</span>
-            <span class="n">b</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
-        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">w</span><span class="o">.</span><span class="n">findChildren</span><span class="p">(</span><span class="n">QtWidgets</span><span class="o">.</span><span class="n">QPushButton</span><span class="p">):</span>
+           <span class="n">b</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+        <span class="c1"># Capture the widgets done method</span>
+        <span class="n">w</span><span class="o">.</span><span class="n">done</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">done</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">input</span> <span class="o">=</span> <span class="n">w</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">value</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+        <span class="c1"># store the dialog for the sake of overloaded self.input.done</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_dialog</span> <span class="o">=</span> <span class="n">kargs</span><span class="p">[</span><span class="s1">&#39;dialog&#39;</span><span class="p">]</span>
+
+
+<div class="viewcode-block" id="InputFile.done"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.InputFile.done">[docs]</a>    <span class="k">def</span> <span class="nf">done</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Close the dialog when the selector is closed, e.g. on double click&quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">value</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_dialog</span><span class="o">.</span><span class="n">accept</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_dialog</span><span class="o">.</span><span class="n">reject</span><span class="p">()</span></div>
+
 
 <div class="viewcode-block" id="InputFile.value"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.InputFile.value">[docs]</a>    <span class="k">def</span> <span class="nf">value</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Return the widget&#39;s value.&quot;&quot;&quot;</span>
-        <span class="n">val</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">input</span><span class="o">.</span><span class="n">value</span><span class="p">()</span>
-        <span class="k">if</span> <span class="n">val</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">ValidationError</span><span class="p">(</span>
-                <span class="n">f</span><span class="s2">&quot;A filename should be specified&quot;</span><span class="p">)</span>
+        <span class="n">val</span> <span class="o">=</span> <span class="p">[</span><span class="n">Path</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">input</span><span class="o">.</span><span class="n">selectedFiles</span><span class="p">()]</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="s1">&#39;m&#39;</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">val</span><span class="p">:</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">v</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+                    <span class="k">raise</span> <span class="n">ValidationError</span><span class="p">(</span><span class="s2">&quot;The paths should exist&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">val</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">ValidationError</span><span class="p">(</span><span class="s2">&quot;Selection is empty&quot;</span><span class="p">)</span>
+            <span class="n">val</span> <span class="o">=</span> <span class="n">val</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="s1">&#39;d&#39;</span><span class="p">:</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">val</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+                    <span class="k">raise</span> <span class="n">ValidationError</span><span class="p">(</span><span class="s2">&quot;Select a directory, not a file&quot;</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="ow">in</span> <span class="s1">&#39;ef&#39;</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">val</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+                    <span class="k">raise</span> <span class="n">ValidationError</span><span class="p">(</span><span class="s2">&quot;Select a file, not a directory&quot;</span><span class="p">)</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="s1">&#39;e&#39;</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="ow">not</span> <span class="n">val</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+                        <span class="k">raise</span> <span class="n">ValidationError</span><span class="p">(</span><span class="s2">&quot;The file should exist&quot;</span><span class="p">)</span>
+                <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="s1">&#39;f&#39;</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">auto_suffix</span><span class="p">:</span>
+                    <span class="c1"># force suffix</span>
+                    <span class="nb">filter</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">input</span><span class="o">.</span><span class="n">selectedNameFilter</span><span class="p">()</span>
+                    <span class="n">val</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">setFiletypeFromFilter</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="nb">filter</span><span class="p">)</span>
+
         <span class="k">return</span> <span class="n">val</span></div>
 
 
@@ -1907,9 +2013,12 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">setLayout</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">form</span><span class="p">)</span>
         <span class="k">if</span> <span class="s1">&#39;maxwidth&#39;</span> <span class="ow">in</span> <span class="n">kargs</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">setMaximumWidth</span><span class="p">(</span><span class="n">kargs</span><span class="p">[</span><span class="s1">&#39;maxwidth&#39;</span><span class="p">])</span>
-        <span class="k">if</span> <span class="n">kargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;spacer&#39;</span><span class="p">,</span><span class="kc">False</span><span class="p">):</span>
+        <span class="n">spacer</span> <span class="o">=</span> <span class="n">kargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;spacer&#39;</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="s1">&#39;l&#39;</span> <span class="ow">in</span> <span class="n">spacer</span><span class="p">:</span>
             <span class="n">hbox</span><span class="o">.</span><span class="n">addItem</span><span class="p">(</span><span class="n">hspacer</span><span class="p">())</span>
         <span class="n">hbox</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="k">if</span> <span class="s1">&#39;r&#39;</span> <span class="ow">in</span> <span class="n">spacer</span><span class="p">:</span>
+            <span class="n">hbox</span><span class="o">.</span><span class="n">addItem</span><span class="p">(</span><span class="n">hspacer</span><span class="p">())</span>
 
     <span class="k">def</span> <span class="nf">name</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">key</span></div>
@@ -2051,6 +2160,14 @@
 <span class="sd">        The dialog returns its results as a dict where the value() of each</span>
 <span class="sd">        input item is stored with its name as key. The name can also be used</span>
 <span class="sd">        as an index in the Dialog to get the corresponding InputItem.</span>
+<span class="sd">    enablers: list of tuples, optional</span>
+<span class="sd">        Each item is a tuple of the form (key,value,key1,...) defining a field</span>
+<span class="sd">        whose value will enable other fields. If the input itemm named key</span>
+<span class="sd">        has the specified value, the the fields key1,... are enabled.</span>
+<span class="sd">        Currently, key should be a field of type boolean, [radio],</span>
+<span class="sd">        combo or group. Also, any input field should only have one enabler,</span>
+<span class="sd">        or incorrect operation may result.</span>
+<span class="sd">        Note: this feature is currently scheduled for revision.</span>
 <span class="sd">    actions: list of tuples, optional</span>
 <span class="sd">        A list of pushbutton definitions, acceptable as actions argument in</span>
 <span class="sd">        the :class:`ButtonBox` class. The generated buttons are added to</span>
@@ -2069,17 +2186,14 @@
 <span class="sd">        defined in the actions parameter. If not specified, it is set to the</span>
 <span class="sd">        first of the actions. If no actions were defined either, it is set</span>
 <span class="sd">        to &#39;OK&#39;.</span>
-<span class="sd">    enablers: list of tuples, optional</span>
-<span class="sd">        Each item is a tuple of the form (key,value,key1,...) defining a field</span>
-<span class="sd">        whose value will enable other fields. If the input itemm named key</span>
-<span class="sd">        has the specified value, the the fields key1,... are enabled.</span>
-<span class="sd">        Currently, key should be a field of type boolean, [radio],</span>
-<span class="sd">        combo or group. Also, any input field should only have one enabler,</span>
-<span class="sd">        or incorrect operation may result.</span>
-<span class="sd">        Note: this feature is currently scheduled for revision.</span>
+<span class="sd">    message: str, optional</span>
+<span class="sd">        A text to be displayed in front of the action buttons. It is most</span>
+<span class="sd">        functional if the action buttons are on top, to show information</span>
+<span class="sd">        about the input form below.</span>
 <span class="sd">    caption: str, optional</span>
 <span class="sd">        The title to be shown in the window decoration. Default is</span>
-<span class="sd">        &#39;pyFormex-dialog&#39;.</span>
+<span class="sd">        &#39;pyFormex-dialog&#39;. Dialog windows remember their position based</span>
+<span class="sd">        on this caption.</span>
 <span class="sd">    parent: QWidget, optional</span>
 <span class="sd">        The parent widget. Setting this will destroy the dialog when the parent</span>
 <span class="sd">        is destroyed. The default is the pyFormex main window.</span>
@@ -2149,7 +2263,11 @@
 <span class="sd">    See the :doc:`../input-dialogs`.</span>
 
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">items</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">actions</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">enablers</span><span class="o">=</span><span class="p">[],</span>
+
+    <span class="n">default_caption</span> <span class="o">=</span> <span class="s1">&#39;pyFormex-dialog&#39;</span>
+
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">items</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">enablers</span><span class="o">=</span><span class="p">[],</span>
+                 <span class="n">actions</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">message</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
                  <span class="n">caption</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">parent</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">modal</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="c1">#flags=None,</span>
                  <span class="n">store</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">autoprefix</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">flat</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
                  <span class="n">scroll</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">buttonsattop</span><span class="o">=</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;gui/buttonsattop&#39;</span><span class="p">],</span>
@@ -2163,7 +2281,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">signals</span> <span class="o">=</span> <span class="n">signals</span><span class="o">.</span><span class="n">Signals</span><span class="p">()</span>
 
         <span class="k">if</span> <span class="n">caption</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">caption</span> <span class="o">=</span> <span class="s1">&#39;pyFormex-dialog&#39;</span>
+            <span class="n">caption</span> <span class="o">=</span> <span class="n">Dialog</span><span class="o">.</span><span class="n">default_caption</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">caption</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">caption</span><span class="p">)</span>
         <span class="c1"># Disallow multiple windows with same name</span>
@@ -2174,7 +2292,8 @@
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">d</span><span class="o">.</span><span class="n">raise_</span><span class="p">()</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                    <span class="n">f</span><span class="s2">&quot;A Dialog with the name &#39;</span><span class="si">{caption}</span><span class="s2">&#39; already exists&quot;</span><span class="p">)</span>
+                    <span class="n">f</span><span class="s2">&quot;A Dialog with the name &#39;</span><span class="si">{caption}</span><span class="s2">&#39; already exists.&quot;</span>
+                    <span class="s2">&quot; You can close all dialogs with Actions-&gt;Reset GUI.&quot;</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">setObjectName</span><span class="p">(</span><span class="n">caption</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">setWindowTitle</span><span class="p">(</span><span class="n">caption</span><span class="p">)</span>
@@ -2236,7 +2355,7 @@
             <span class="k">if</span> <span class="n">default</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">default</span> <span class="o">=</span> <span class="s1">&#39;OK&#39;</span>
         <span class="k">if</span> <span class="n">actions</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">actions</span> <span class="o">=</span> <span class="n">ButtonBox</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">actions</span> <span class="o">=</span> <span class="n">ButtonBox</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">message</span><span class="p">,</span>
                 <span class="n">actions</span><span class="o">=</span><span class="n">actions</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">default</span><span class="p">,</span> <span class="n">parent</span><span class="o">=</span><span class="bp">self</span><span class="p">,</span> <span class="n">spacer</span><span class="o">=</span><span class="s1">&#39;l&#39;</span><span class="p">)</span>
             <span class="c1"># MOVED actions to self._layout instead of input form</span>
             <span class="c1"># if buttonsattop:</span>
@@ -2248,13 +2367,11 @@
         <span class="c1"># add the enablers</span>
         <span class="n">init_signals</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">en</span> <span class="ow">in</span> <span class="n">enablers</span><span class="p">:</span>
-            <span class="c1">#print &quot;Enabler %s &quot; % str(en)</span>
             <span class="n">src</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="n">en</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
             <span class="k">if</span> <span class="n">src</span><span class="p">:</span>
                 <span class="n">val</span> <span class="o">=</span> <span class="n">en</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
                 <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">en</span><span class="p">[</span><span class="mi">2</span><span class="p">:]:</span>
                     <span class="n">tgt</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="n">t</span><span class="p">]</span>
-                    <span class="c1">#print &quot;%s&quot; % (tgt)</span>
                     <span class="k">if</span> <span class="n">tgt</span><span class="p">:</span>
                         <span class="k">try</span><span class="p">:</span>
                             <span class="n">tgt</span><span class="o">.</span><span class="n">enabled_by</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">src</span><span class="p">,</span> <span class="n">val</span><span class="p">))</span>
@@ -2293,6 +2410,16 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">_layout</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">actions</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">setLayout</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_layout</span><span class="p">);</span>
 
+        <span class="c1"># smart placement keeps pos/size for dialogs with same caption</span>
+        <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;gui/smart_placement&#39;</span><span class="p">]:</span>
+            <span class="n">saved_geom</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;gui/saved_geom&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">caption</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">saved_geom</span><span class="p">:</span>
+                <span class="c1"># do not set size for windows with default caption:</span>
+                <span class="c1"># there may be a very wide range os sizes</span>
+                <span class="k">if</span> <span class="n">caption</span> <span class="o">!=</span> <span class="n">Dialog</span><span class="o">.</span><span class="n">default_caption</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">resize</span><span class="p">(</span><span class="o">*</span><span class="n">saved_geom</span><span class="p">[</span><span class="mi">2</span><span class="p">:])</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="o">*</span><span class="n">saved_geom</span><span class="p">[:</span><span class="mi">2</span><span class="p">])</span>
+
 
 <div class="viewcode-block" id="Dialog.add_items"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.Dialog.add_items">[docs]</a>    <span class="k">def</span> <span class="nf">add_items</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">form</span><span class="p">,</span> <span class="n">prefix</span><span class="p">,</span> <span class="n">items</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Add input items to a form in the Dialog.</span>
@@ -2313,6 +2440,8 @@
         <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">items</span><span class="p">:</span>
 
             <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+                <span class="c1"># always pass the dialog to the children</span>
+                <span class="n">item</span><span class="p">[</span><span class="s1">&#39;dialog&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span>
                 <span class="n">itemtype</span> <span class="o">=</span> <span class="n">item</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;itemtype&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
 
                 <span class="k">if</span> <span class="n">itemtype</span> <span class="o">==</span> <span class="s1">&#39;tab&#39;</span><span class="p">:</span>
@@ -2368,7 +2497,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">add_items</span><span class="p">(</span><span class="n">w</span><span class="o">.</span><span class="n">form</span><span class="p">,</span> <span class="n">prefix</span><span class="p">,</span> <span class="n">items</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="Dialog.add_hbox"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.Dialog.add_hbox">[docs]</a>    <span class="k">def</span> <span class="nf">add_hbox</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">form</span><span class="p">,</span> <span class="n">prefix</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">items</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+<div class="viewcode-block" id="Dialog.add_hbox"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.Dialog.add_hbox">[docs]</a>    <span class="k">def</span> <span class="nf">add_hbox</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">form</span><span class="p">,</span> <span class="n">prefix</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">items</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Add a column with input items.</span>
 
 <span class="sd">        Parameters</span>
@@ -2385,7 +2514,7 @@
 <span class="sd">        **kargs: keyword arguments</span>
 <span class="sd">            Extra arguments passed to the InputHbox initialization.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="n">form</span><span class="o">.</span><span class="n">last</span> <span class="o">==</span> <span class="s1">&#39;hbox&#39;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">form</span><span class="o">.</span><span class="n">last</span> <span class="o">==</span> <span class="s1">&#39;hbox&#39;</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">newline</span><span class="p">:</span>
             <span class="c1"># Add to previous hbox widget</span>
             <span class="n">hbox</span> <span class="o">=</span> <span class="n">form</span><span class="o">.</span><span class="n">hboxes</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
         <span class="k">else</span><span class="p">:</span>
@@ -2450,10 +2579,6 @@
 <span class="sd">            Keyword arguments for the initialization of the InputItem.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">item</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">prefix</span> <span class="o">+</span> <span class="n">item</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;name&#39;</span><span class="p">,</span> <span class="nb">next</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">autoname</span><span class="p">))</span>
-        <span class="c1"># if &#39;value&#39; in item:</span>
-        <span class="c1">#     print(f&quot;VALUE of {item[&#39;name&#39;]} is {item[&#39;value&#39;]}&quot;)</span>
-        <span class="c1"># else:</span>
-        <span class="c1">#     print(f&quot;NO VALUE for {item[&#39;name&#39;]}&quot;)</span>
         <span class="k">if</span> <span class="s1">&#39;value&#39;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">item</span><span class="p">:</span>
             <span class="n">item</span><span class="p">[</span><span class="s1">&#39;value&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">if</span> <span class="n">item</span><span class="p">[</span><span class="s1">&#39;value&#39;</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -2495,7 +2620,6 @@
         <span class="n">item</span><span class="p">[</span><span class="s1">&#39;parent&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span>
 
         <span class="c1"># Create the InputItem</span>
-        <span class="c1">#print(f&quot;CREATE InputItem {item}&quot;)</span>
         <span class="n">itemtype</span> <span class="o">=</span> <span class="n">item</span><span class="p">[</span><span class="s1">&#39;itemtype&#39;</span><span class="p">]</span>  <span class="c1"># Make sure we have the final value</span>
         <span class="k">if</span> <span class="n">itemtype</span> <span class="o">==</span> <span class="s1">&#39;list&#39;</span><span class="p">:</span>
             <span class="n">utils</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">&quot;&quot;&quot;..</span>
@@ -2544,21 +2668,12 @@
         <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)):</span>
             <span class="k">for</span> <span class="n">val</span> <span class="ow">in</span> <span class="n">value</span><span class="p">:</span>
                 <span class="k">if</span> <span class="n">val</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">choices</span><span class="p">:</span>
-                    <span class="n">choices</span><span class="o">.</span><span class="n">apend</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
+                    <span class="n">choices</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">choices</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+            <span class="c1"># we have a value and choices</span>
+            <span class="k">if</span> <span class="n">value</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">choices</span><span class="p">:</span>
+                <span class="n">choices</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">value</span><span class="p">,</span> <span class="n">choices</span></div>
-
-
-<div class="viewcode-block" id="Dialog.close"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.Dialog.close">[docs]</a>    <span class="k">def</span> <span class="nf">close</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Close the Dialog.</span>
-
-<span class="sd">        This unregisters the Dialog from the GUI and then closes</span>
-<span class="sd">        the Dialog window.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="bp">self</span> <span class="ow">in</span> <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">dialogs</span><span class="p">:</span>
-            <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">dialogs</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
-        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">close</span><span class="p">()</span></div>
 
 
     <span class="k">def</span> <span class="nf">__getitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
@@ -2616,7 +2731,6 @@
 
         <span class="bp">self</span><span class="o">.</span><span class="n">setModal</span><span class="p">(</span><span class="n">modal</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">modal</span><span class="p">:</span>
-            <span class="c1">#print &quot;DELETE ON CLOSE&quot;</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">setAttribute</span><span class="p">(</span><span class="n">QtCore</span><span class="o">.</span><span class="n">Qt</span><span class="o">.</span><span class="n">WA_DeleteOnClose</span><span class="p">)</span>
 
         <span class="c1">#self.adjustSize()</span>
@@ -2634,12 +2748,18 @@
 <span class="sd">        In non-modal dialogs however, you can call it to update the</span>
 <span class="sd">        results without having to raise the accepted() signal (which</span>
 <span class="sd">        would close the dialog).</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        bool</span>
+<span class="sd">            True if all fields got validated. As a side effect, self.results</span>
+<span class="sd">            will then contain the validated results. If some field failed</span>
+<span class="sd">            validation, the corresponding result is set to None, and the return</span>
+<span class="sd">            value is False.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="c1">#print(&quot;VALIDATE&quot;)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">results</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">valid</span> <span class="o">=</span> <span class="kc">True</span>
         <span class="k">for</span> <span class="n">fld</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">fields</span><span class="p">:</span>
-            <span class="c1">#print(fld.name())</span>
             <span class="k">try</span><span class="p">:</span>
                 <span class="n">val</span> <span class="o">=</span> <span class="n">fld</span><span class="o">.</span><span class="n">value</span><span class="p">()</span>
                 <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">fld</span><span class="p">,</span> <span class="s1">&#39;showError&#39;</span><span class="p">):</span>
@@ -2667,6 +2787,28 @@
         <span class="k">else</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">returncode</span> <span class="o">=</span> <span class="n">REJECTED</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">results</span> <span class="o">=</span> <span class="p">{}</span></div>
+
+
+
+<div class="viewcode-block" id="Dialog.close"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.Dialog.close">[docs]</a>    <span class="k">def</span> <span class="nf">close</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;Close the Dialog.</span>
+
+<span class="sd">        Unregisters the Dialog from the GUI and then closes the Dialog window.</span>
+<span class="sd">        If smart_placement is configured, the relative geometry of the</span>
+<span class="sd">        window is stored in the user&#39;s settings with the caption as key.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;gui/smart_placement&#39;</span><span class="p">]:</span>
+            <span class="n">geom</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">height</span><span class="p">()</span>
+            <span class="c1"># DEV: !! the Config class does not allow the direct</span>
+            <span class="c1"># setting of a dict element in subsections of prefcfg:</span>
+            <span class="c1"># it will be set in refcfg instead !!</span>
+            <span class="c1"># so we make a copy and set the full dict</span>
+            <span class="n">saved_geom</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;gui/saved_geom&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+            <span class="n">saved_geom</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">windowTitle</span><span class="p">()]</span> <span class="o">=</span> <span class="n">geom</span>
+            <span class="n">pf</span><span class="o">.</span><span class="n">prefcfg</span><span class="p">[</span><span class="s1">&#39;gui/saved_geom&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">saved_geom</span>
+        <span class="k">if</span> <span class="bp">self</span> <span class="ow">in</span> <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">dialogs</span><span class="p">:</span>
+            <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">dialogs</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">close</span><span class="p">()</span></div>
 
 
 <div class="viewcode-block" id="Dialog.timeout"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.Dialog.timeout">[docs]</a>    <span class="k">def</span> <span class="nf">timeout</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -2712,7 +2854,7 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span></div>
 
 
-<div class="viewcode-block" id="Dialog.getResults"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.Dialog.getResults">[docs]</a>    <span class="k">def</span> <span class="nf">getResults</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+<div class="viewcode-block" id="Dialog.getResults"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.Dialog.getResults">[docs]</a>    <span class="k">def</span> <span class="nf">getResults</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Show the dialog and wait for the results.</span>
 
 <span class="sd">        Parameters: same as for :meth:`show`. This is a convenience function</span>
@@ -2807,7 +2949,7 @@
 <span class="sd">        - &#39;Close&#39;: close the parent dialog</span>
 
 <span class="sd">    value: str, optional</span>
-<span class="sd">        The test of the default button. The default button is the button</span>
+<span class="sd">        The text of the default button. The default button is the button</span>
 <span class="sd">        that will be pressed when the user presses ENTER on the keyboard.</span>
 <span class="sd">        If not specified, there is no default action.</span>
 <span class="sd">    choices: list of str, optional</span>
@@ -3121,9 +3263,7 @@
                 <span class="bp">self</span><span class="o">.</span><span class="n">dataChanged</span><span class="o">.</span><span class="n">emit</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">index</span><span class="p">)</span>  <span class="c1"># not sure if needed</span>
                 <span class="k">return</span> <span class="kc">True</span>
             <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-                <span class="k">raise</span>
-                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Could not set the value&quot;</span><span class="p">)</span>
-                <span class="k">return</span> <span class="kc">False</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Could not set the value in cell </span><span class="si">{index}</span><span class="s2">&quot;</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;CAN  NOT EDIT&quot;</span><span class="p">)</span>
         <span class="k">return</span> <span class="kc">False</span></div>
@@ -3263,9 +3403,7 @@
                 <span class="bp">self</span><span class="o">.</span><span class="n">dataChanged</span><span class="o">.</span><span class="n">emit</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">index</span><span class="p">)</span>  <span class="c1"># not sure if needed</span>
                 <span class="k">return</span> <span class="kc">True</span>
             <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-                <span class="k">raise</span>
-                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Could not set the value&quot;</span><span class="p">)</span>
-                <span class="k">return</span> <span class="kc">False</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;Could not set the value in cell </span><span class="si">{index}</span><span class="s2">&quot;</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
              <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;CAN  NOT EDIT&quot;</span><span class="p">)</span>
         <span class="k">return</span> <span class="kc">False</span></div>
@@ -3392,458 +3530,6 @@
 <span class="c1">#####################################################################</span>
 
 
-<span class="c1">###################### File Selection Dialog #########################</span>
-
-<div class="viewcode-block" id="fileUrls"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.fileUrls">[docs]</a><span class="k">def</span> <span class="nf">fileUrls</span><span class="p">(</span><span class="n">files</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Transform a list of local file names to urls&quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="p">[</span><span class="n">QtCore</span><span class="o">.</span><span class="n">QUrl</span><span class="o">.</span><span class="n">fromLocalFile</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">f</span><span class="p">))</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">files</span><span class="p">]</span></div>
-
-
-<div class="viewcode-block" id="FileDialog"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.FileDialog">[docs]</a><span class="k">class</span> <span class="nc">FileDialog</span><span class="p">(</span><span class="n">QtWidgets</span><span class="o">.</span><span class="n">QFileDialog</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;A file selection dialog.</span>
-
-<span class="sd">    The FileDialog dialog is a special purpose complex dialog widget</span>
-<span class="sd">    that allows to interactively select a file or directory from the file</span>
-<span class="sd">    system, possibly even multiple files, create new files or directories.</span>
-
-<span class="sd">    Parameters</span>
-<span class="sd">    ----------</span>
-<span class="sd">    path: :term:`path_like`</span>
-<span class="sd">        The file name shown on initial display of the dialog. It should</span>
-<span class="sd">        be an existing path in the file system. The default is &#39;.&#39; for the</span>
-<span class="sd">        current directory.</span>
-<span class="sd">    pattern: str | list of str</span>
-<span class="sd">        One or more UNIX glob patterns, used to limit the set of displayed</span>
-<span class="sd">        filenames to those matching the glob. Each string can have the</span>
-<span class="sd">        following format, containing one or more globs in parentheses and</span>
-<span class="sd">        an optional explanation string in front::</span>
-
-<span class="sd">           &#39;Image files (*.png *.jpg)&#39;</span>
-
-<span class="sd">      The ``pattern`` argument is passed to the :func:`utils.fileDescription`</span>
-<span class="sd">      function, together with the ``compr`` argument, to generate the actual</span>
-<span class="sd">      pattern set. This allows the creation of filters for common file types</span>
-<span class="sd">      with a minimal input.</span>
-
-<span class="sd">      If a list of strings is given, a combo box will allow the</span>
-<span class="sd">      user to select between one of them.</span>
-<span class="sd">    exist: bool</span>
-<span class="sd">        If True, the filename must exist. The default (False) will</span>
-<span class="sd">        allow any new filename to be created.</span>
-<span class="sd">    multi: bool</span>
-<span class="sd">        If True, multiple files can be selected. The default (False) is</span>
-<span class="sd">        to allow only a single file.</span>
-<span class="sd">    dir: bool</span>
-<span class="sd">        If True, only directories can be selected. If False (default), only</span>
-<span class="sd">        files can be selected. If ``dir`` evaluates to True, but is not the</span>
-<span class="sd">        value True, either a directory or a filename can be selected.</span>
-<span class="sd">    compr: bool</span>
-<span class="sd">        If True, compressed files of the specified type(s) will be</span>
-<span class="sd">        selectable as well. This is passed together with the ``pattern``</span>
-<span class="sd">        argument to the :func:`utils.fileDescription` to generate the</span>
-<span class="sd">        actual patterns.</span>
-<span class="sd">    button: str</span>
-<span class="sd">        The label to be displayed on the accept button. The</span>
-<span class="sd">        default is set to &#39;Save&#39; if new files are allowed or &#39;Open&#39; if only</span>
-<span class="sd">        existing files can be selected.</span>
-
-<span class="sd">    &quot;&quot;&quot;</span>
-
-    <span class="k">def</span> <span class="nf">accept_any</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">done</span><span class="p">(</span><span class="n">ACCEPTED</span><span class="p">)</span>
-
-    <span class="c1"># Default timeout function</span>
-    <span class="n">timeout</span> <span class="o">=</span> <span class="n">accept_any</span>
-
-
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="s1">&#39;.&#39;</span><span class="p">,</span> <span class="n">pattern</span><span class="o">=</span><span class="s1">&#39;*&#39;</span><span class="p">,</span> <span class="n">exist</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">multi</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-                 <span class="nb">dir</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">compr</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">button</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">sidebar</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-                 <span class="n">caption</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">native</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;The constructor shows the widget.&quot;&quot;&quot;</span>
-        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">native</span><span class="p">:</span>
-            <span class="c1"># native file dialogs can not be customized !!!</span>
-            <span class="c1"># therefore we use non-native by default</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">setOption</span><span class="p">(</span><span class="n">QtWidgets</span><span class="o">.</span><span class="n">QFileDialog</span><span class="o">.</span><span class="n">DontUseNativeDialog</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
-
-        <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">path</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">setDirectory</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">parent</span><span class="p">))</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">selectFile</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">setDirectory</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
-        <span class="n">pattern</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">fileDescription</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">compr</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">setFilters</span><span class="p">(</span><span class="n">pattern</span><span class="p">)</span>
-        <span class="k">if</span> <span class="nb">dir</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">caption</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="n">caption</span> <span class="o">=</span> <span class="s2">&quot;Select a directory&quot;</span>
-            <span class="k">if</span> <span class="nb">dir</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
-                <span class="n">mode</span> <span class="o">=</span> <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QFileDialog</span><span class="o">.</span><span class="n">Directory</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="n">mode</span> <span class="o">=</span> <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QFileDialog</span><span class="o">.</span><span class="n">ExistingFile</span>
-                <span class="n">l</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">findChild</span><span class="p">(</span><span class="n">QtWidgets</span><span class="o">.</span><span class="n">QListView</span><span class="p">,</span> <span class="s1">&#39;listView&#39;</span><span class="p">)</span>
-                <span class="n">l</span><span class="o">.</span><span class="n">setSelectionMode</span><span class="p">(</span><span class="n">QtWidgets</span><span class="o">.</span><span class="n">QAbstractItemView</span><span class="o">.</span><span class="n">MultiSelection</span><span class="p">)</span>
-                <span class="n">c</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">findChild</span><span class="p">(</span><span class="n">QtWidgets</span><span class="o">.</span><span class="n">QTreeView</span><span class="p">)</span>
-                <span class="n">c</span><span class="o">.</span><span class="n">setSelectionMode</span><span class="p">(</span><span class="n">QtWidgets</span><span class="o">.</span><span class="n">QAbstractItemView</span><span class="o">.</span><span class="n">MultiSelection</span><span class="p">)</span>
-                <span class="n">b</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">findChild</span><span class="p">(</span><span class="n">QtWidgets</span><span class="o">.</span><span class="n">QPushButton</span><span class="p">)</span>
-                <span class="n">b</span><span class="o">.</span><span class="n">clicked</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
-                <span class="n">b</span><span class="o">.</span><span class="n">clicked</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">accept_any</span><span class="p">)</span>
-        <span class="k">elif</span> <span class="n">exist</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">multi</span><span class="p">:</span>
-                <span class="n">mode</span> <span class="o">=</span> <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QFileDialog</span><span class="o">.</span><span class="n">ExistingFiles</span>
-                <span class="k">if</span> <span class="n">caption</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-                    <span class="n">caption</span> <span class="o">=</span> <span class="s2">&quot;Select existing files&quot;</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="n">mode</span> <span class="o">=</span> <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QFileDialog</span><span class="o">.</span><span class="n">ExistingFile</span>
-                <span class="k">if</span> <span class="n">caption</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-                    <span class="n">caption</span> <span class="o">=</span> <span class="s2">&quot;Open existing file&quot;</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">mode</span> <span class="o">=</span> <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QFileDialog</span><span class="o">.</span><span class="n">AnyFile</span>
-            <span class="k">if</span> <span class="n">caption</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="n">caption</span> <span class="o">=</span> <span class="s2">&quot;Save file as&quot;</span>
-
-        <span class="bp">self</span><span class="o">.</span><span class="n">setFileMode</span><span class="p">(</span><span class="n">mode</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">setWindowTitle</span><span class="p">(</span><span class="n">caption</span><span class="p">)</span>
-        <span class="c1">#self.return_dir = bool(dir) and dir is not True</span>
-        <span class="k">if</span> <span class="n">button</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">if</span> <span class="nb">dir</span><span class="p">:</span>
-                <span class="n">button</span> <span class="o">=</span> <span class="s1">&#39;&amp;Select&#39;</span>
-            <span class="k">elif</span> <span class="n">exist</span><span class="p">:</span>
-                <span class="n">button</span> <span class="o">=</span> <span class="s1">&#39;&amp;Open&#39;</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="n">button</span> <span class="o">=</span> <span class="s1">&#39;&amp;Save&#39;</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">setLabelText</span><span class="p">(</span><span class="n">QtWidgets</span><span class="o">.</span><span class="n">QFileDialog</span><span class="o">.</span><span class="n">Accept</span><span class="p">,</span> <span class="n">button</span><span class="p">)</span>
-        <span class="n">sidebarfiles</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;gui/sidebarfiles&#39;</span><span class="p">]</span>
-        <span class="k">if</span> <span class="n">sidebar</span><span class="p">:</span>
-            <span class="n">sidebarfiles</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">sidebar</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">setSidebarUrls</span><span class="p">(</span><span class="n">fileUrls</span><span class="p">(</span><span class="n">sidebarfiles</span><span class="p">))</span>
-
-
-<div class="viewcode-block" id="FileDialog.setFilters"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.FileDialog.setFilters">[docs]</a>    <span class="k">def</span> <span class="nf">setFilters</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">patterns</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Set filter based on name patterns.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        patterns: list of str</span>
-<span class="sd">            Each string has the format &#39;DESCRIPTION (PATTERNS)&#39;</span>
-<span class="sd">            where DESCRIPTION is a text describing the file type</span>
-<span class="sd">            and PATTERNS is one or more filename matching patterns,</span>
-<span class="sd">            separated by blanks.</span>
-
-<span class="sd">        See Also</span>
-<span class="sd">        --------</span>
-<span class="sd">        :func:`utils.fileDescriptions`: predefined patterns for most</span>
-<span class="sd">            common file types.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">patterns</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
-            <span class="n">patterns</span> <span class="o">=</span> <span class="p">[</span><span class="n">patterns</span><span class="p">]</span>
-        <span class="k">return</span> <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QFileDialog</span><span class="o">.</span><span class="n">setNameFilters</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">patterns</span><span class="p">)</span></div>
-
-
-    <span class="k">def</span> <span class="nf">show</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">timeoutfunc</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">modal</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">setModal</span><span class="p">(</span><span class="n">modal</span><span class="p">)</span>
-        <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QFileDialog</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
-        <span class="n">addTimeOut</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">timeout</span><span class="p">,</span> <span class="n">timeoutfunc</span><span class="p">)</span>
-
-
-<div class="viewcode-block" id="FileDialog.value"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.FileDialog.value">[docs]</a>    <span class="k">def</span> <span class="nf">value</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Return the selected value&quot;&quot;&quot;</span>
-        <span class="n">ret</span> <span class="o">=</span> <span class="p">[</span><span class="n">Path</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">selectedFiles</span><span class="p">()]</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">fileMode</span><span class="p">()</span> <span class="o">!=</span> <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QFileDialog</span><span class="o">.</span><span class="n">ExistingFiles</span><span class="p">:</span>
-            <span class="c1"># not multiple selection</span>
-            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">ret</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-                <span class="n">ret</span> <span class="o">=</span> <span class="n">ret</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-                <span class="k">if</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">fileMode</span><span class="p">()</span> <span class="o">==</span> <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QFileDialog</span><span class="o">.</span><span class="n">AnyFile</span> <span class="ow">and</span>
-                    <span class="n">ret</span><span class="o">.</span><span class="n">is_dir</span><span class="p">()):</span>
-                    <span class="n">ret</span> <span class="o">=</span> <span class="kc">None</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="n">ret</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="k">return</span> <span class="n">ret</span></div>
-
-
-<div class="viewcode-block" id="FileDialog.getResults"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.FileDialog.getResults">[docs]</a>    <span class="k">def</span> <span class="nf">getResults</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Ask the user to fill in the dialog.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        dict:</span>
-<span class="sd">            If the user accepts the results, the dict has a single entry with</span>
-<span class="sd">            key &#39;fn&#39; and the selected filename(s) as value.</span>
-<span class="sd">            If the user hits CANCEL or ESC, an empty dict is returned.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">timeout</span><span class="o">=</span><span class="n">timeout</span><span class="p">,</span> <span class="n">modal</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">exec_</span><span class="p">()</span>
-        <span class="n">res</span> <span class="o">=</span> <span class="n">Dict</span><span class="p">()</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">result</span><span class="p">()</span> <span class="o">==</span> <span class="n">ACCEPTED</span><span class="p">:</span>
-            <span class="n">res</span><span class="o">.</span><span class="n">fn</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">value</span><span class="p">()</span>
-        <span class="k">return</span> <span class="n">res</span></div>
-
-
-<div class="viewcode-block" id="FileDialog.getFilename"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.FileDialog.getFilename">[docs]</a>    <span class="k">def</span> <span class="nf">getFilename</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Ask for filename(s) by user interaction.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        Path | list of Paths | None</span>
-<span class="sd">            The filename(s) selected by the user if the user accepts the</span>
-<span class="sd">            selection. Returns None if the user hits CANCEL or ESC.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">res</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">getResults</span><span class="p">(</span><span class="n">timeout</span><span class="o">=</span><span class="n">timeout</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">res</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">res</span><span class="o">.</span><span class="n">fn</span></div></div>
-
-
-<div class="viewcode-block" id="GeometryFileDialog"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.GeometryFileDialog">[docs]</a><span class="k">class</span> <span class="nc">GeometryFileDialog</span><span class="p">(</span><span class="n">FileDialog</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;A file selection dialog specialized for opening pgf files.</span>
-
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">pattern</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">exist</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-                 <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;binary&#39;</span><span class="p">,</span> <span class="n">compression</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
-                 <span class="n">access</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">convert</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-                 <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Create the dialog.&quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="n">path</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">path</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;workdir&#39;</span><span class="p">]</span>
-        <span class="k">if</span> <span class="n">pattern</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">pattern</span> <span class="o">=</span> <span class="s1">&#39;pgf&#39;</span>
-        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">pattern</span><span class="p">,</span> <span class="n">exist</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
-        <span class="n">grid</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">layout</span><span class="p">()</span>
-        <span class="n">nr</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">rowCount</span><span class="p">()</span>
-
-        <span class="k">if</span> <span class="n">access</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">access</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;rw&#39;</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">]</span> <span class="k">if</span> <span class="n">exist</span> <span class="k">else</span> <span class="p">[</span><span class="s1">&#39;wr&#39;</span><span class="p">,</span> <span class="s1">&#39;rw&#39;</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">]</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">acc</span> <span class="o">=</span> <span class="n">InputRadio</span><span class="p">(</span><span class="s2">&quot;Access Mode&quot;</span><span class="p">,</span> <span class="n">default</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="n">access</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">acc</span><span class="o">.</span><span class="n">setToolTip</span><span class="p">(</span><span class="s2">&quot;wr=read if exist; rw=must exist; w=overwrite; r=readonly&quot;</span><span class="p">)</span>
-        <span class="n">grid</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">acc</span><span class="p">,</span> <span class="n">nr</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
-        <span class="n">nr</span> <span class="o">+=</span> <span class="mi">1</span>
-
-        <span class="c1">## if exist:</span>
-        <span class="c1">##     self.cvt = InputBool(&quot;Automatically convert file to latest format&quot;, convert)</span>
-        <span class="c1">##     self.cvt.setToolTip(&quot;It is recommended to automatically convert your project files to the latest format, to avoid future compatibility problems. The only reason to not convert is if you still need to read your files with older versions of pyFormex. The conversion will not be performed if pyFormex can not correctly read your file.&quot;)</span>
-        <span class="c1">##     grid.addWidget(self.cvt, nr, 0, 1, -1)</span>
-        <span class="c1">##     nr += 1</span>
-
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">exist</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">mod</span> <span class="o">=</span> <span class="n">InputRadio</span><span class="p">(</span><span class="s2">&quot;Mode&quot;</span><span class="p">,</span> <span class="n">mode</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;binary&#39;</span><span class="p">,</span> <span class="s1">&#39;ascii&#39;</span><span class="p">,</span> <span class="s1">&#39;short lines ascii&#39;</span><span class="p">],</span> <span class="n">tooltip</span><span class="o">=</span><span class="s2">&quot;&#39;binary&#39; produces smaller files, &#39;short lines ascii&#39; is easier to edit, &#39;ascii&#39; types may be compressed to produce smaller files&quot;</span><span class="p">)</span>
-            <span class="n">grid</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mod</span><span class="p">,</span> <span class="n">nr</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
-            <span class="n">nr</span> <span class="o">+=</span> <span class="mi">1</span>
-
-            <span class="bp">self</span><span class="o">.</span><span class="n">cpr</span> <span class="o">=</span> <span class="n">InputSlider</span><span class="p">(</span><span class="s2">&quot;Compression level (0-9)&quot;</span><span class="p">,</span> <span class="n">compression</span><span class="p">,</span> <span class="nb">min</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="nb">max</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">ticks</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">cpr</span><span class="o">.</span><span class="n">setToolTip</span><span class="p">(</span><span class="s2">&quot;Higher compression levels result in smaller files, but higher load and save times.&quot;</span><span class="p">)</span>
-            <span class="n">grid</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cpr</span><span class="p">,</span> <span class="n">nr</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
-            <span class="n">nr</span> <span class="o">+=</span> <span class="mi">1</span>
-
-
-<div class="viewcode-block" id="GeometryFileDialog.getResults"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.GeometryFileDialog.getResults">[docs]</a>    <span class="k">def</span> <span class="nf">getResults</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Ask the user to fill in the dialog.</span>
-
-<span class="sd">        Returns a Dict or dict.</span>
-<span class="sd">        If the user accepts the results, a Dict with the following entries</span>
-<span class="sd">        is returned: fn, acc, and optional mod, cpr, cvt</span>
-<span class="sd">        If the user hits CANCEL or ESC, an empty dict is returned.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">res</span> <span class="o">=</span> <span class="n">FileDialog</span><span class="o">.</span><span class="n">getResults</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">timeout</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">res</span><span class="p">:</span>
-            <span class="n">res</span><span class="o">.</span><span class="n">access</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">acc</span><span class="o">.</span><span class="n">value</span><span class="p">()</span>
-            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;mod&#39;</span><span class="p">):</span>
-                <span class="n">res</span><span class="o">.</span><span class="n">mode</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mod</span><span class="o">.</span><span class="n">value</span><span class="p">()</span>
-            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;cpr&#39;</span><span class="p">):</span>
-                <span class="n">res</span><span class="o">.</span><span class="n">compression</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cpr</span><span class="o">.</span><span class="n">value</span><span class="p">()</span>
-            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;cvt&#39;</span><span class="p">):</span>
-                <span class="n">res</span><span class="o">.</span><span class="n">cvt</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cvt</span><span class="o">.</span><span class="n">value</span><span class="p">()</span>
-        <span class="k">return</span> <span class="n">res</span></div></div>
-
-
-<div class="viewcode-block" id="ProjectSelection"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.ProjectSelection">[docs]</a><span class="k">class</span> <span class="nc">ProjectSelection</span><span class="p">(</span><span class="n">FileDialog</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;A file selection dialog specialized for opening projects.&quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">pattern</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">exist</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">compression</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
-                 <span class="n">protocol</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">access</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">convert</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Create the dialog.&quot;&quot;&quot;</span>
-        <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">project</span>
-        <span class="kn">import</span> <span class="nn">pickle</span>
-        <span class="k">if</span> <span class="n">path</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">path</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;workdir&#39;</span><span class="p">]</span>
-        <span class="k">if</span> <span class="n">pattern</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">pattern</span> <span class="o">=</span> <span class="s1">&#39;pyf&#39;</span>
-        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">pattern</span><span class="p">,</span> <span class="n">exist</span><span class="p">)</span>
-        <span class="n">grid</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">layout</span><span class="p">()</span>
-        <span class="n">nr</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">rowCount</span><span class="p">()</span>
-
-        <span class="k">if</span> <span class="n">access</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">access</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;rw&#39;</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">]</span> <span class="k">if</span> <span class="n">exist</span> <span class="k">else</span> <span class="p">[</span><span class="s1">&#39;wr&#39;</span><span class="p">,</span> <span class="s1">&#39;rw&#39;</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">]</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">acc</span> <span class="o">=</span> <span class="n">InputRadio</span><span class="p">(</span><span class="s2">&quot;Access Mode&quot;</span><span class="p">,</span> <span class="n">default</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="n">access</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">acc</span><span class="o">.</span><span class="n">setToolTip</span><span class="p">(</span><span class="s2">&quot;wr=read if exist; rw=must exist; w=overwrite; r=readonly&quot;</span><span class="p">)</span>
-        <span class="n">grid</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">acc</span><span class="p">,</span> <span class="n">nr</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
-        <span class="n">nr</span> <span class="o">+=</span> <span class="mi">1</span>
-
-        <span class="k">if</span> <span class="n">exist</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">cvt</span> <span class="o">=</span> <span class="n">InputBool</span><span class="p">(</span><span class="s2">&quot;Automatically convert file to latest format&quot;</span><span class="p">,</span> <span class="n">convert</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">cvt</span><span class="o">.</span><span class="n">setToolTip</span><span class="p">(</span><span class="s2">&quot;It is recommended to automatically convert your project files to the latest format, to avoid future compatibility problems. The only reason to not convert is if you still need to read your files with older versions of pyFormex. The conversion will not be performed if pyFormex can not correctly read your file.&quot;</span><span class="p">)</span>
-            <span class="n">grid</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cvt</span><span class="p">,</span> <span class="n">nr</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
-            <span class="n">nr</span> <span class="o">+=</span> <span class="mi">1</span>
-
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">exist</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">protocol</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="n">protocol</span> <span class="o">=</span> <span class="n">project</span><span class="o">.</span><span class="n">default_protocol</span>
-            <span class="n">tooltip</span> <span class="o">=</span> <span class="s2">&quot;Use at most protocol 2 if you need to read the project back from Python2 version&quot;</span>
-
-            <span class="bp">self</span><span class="o">.</span><span class="n">pro</span> <span class="o">=</span> <span class="n">InputInt</span><span class="p">(</span><span class="s2">&quot;Protocol&quot;</span><span class="p">,</span> <span class="n">protocol</span><span class="p">,</span> <span class="nb">min</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="nb">max</span><span class="o">=</span><span class="n">pickle</span><span class="o">.</span><span class="n">HIGHEST_PROTOCOL</span><span class="p">,</span> <span class="n">ticks</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">tooltip</span><span class="o">=</span><span class="n">tooltip</span><span class="p">)</span>
-            <span class="n">grid</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pro</span><span class="p">,</span> <span class="n">nr</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
-            <span class="n">nr</span> <span class="o">+=</span> <span class="mi">1</span>
-
-            <span class="bp">self</span><span class="o">.</span><span class="n">cpr</span> <span class="o">=</span> <span class="n">InputSlider</span><span class="p">(</span><span class="s2">&quot;Compression level (0-9)&quot;</span><span class="p">,</span> <span class="n">compression</span><span class="p">,</span> <span class="nb">min</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="nb">max</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">ticks</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">cpr</span><span class="o">.</span><span class="n">setToolTip</span><span class="p">(</span><span class="s2">&quot;Higher compression levels result in smaller files, but higher load and save times.&quot;</span><span class="p">)</span>
-            <span class="n">grid</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cpr</span><span class="p">,</span> <span class="n">nr</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
-            <span class="n">nr</span> <span class="o">+=</span> <span class="mi">1</span>
-
-
-<div class="viewcode-block" id="ProjectSelection.getResults"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.ProjectSelection.getResults">[docs]</a>    <span class="k">def</span> <span class="nf">getResults</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">exec_</span><span class="p">()</span>
-        <span class="n">res</span> <span class="o">=</span> <span class="n">Dict</span><span class="p">()</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">result</span><span class="p">()</span> <span class="o">==</span> <span class="n">ACCEPTED</span><span class="p">:</span>
-            <span class="n">res</span><span class="o">.</span><span class="n">fn</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">selectedFiles</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
-            <span class="n">res</span><span class="o">.</span><span class="n">acc</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">acc</span><span class="o">.</span><span class="n">value</span><span class="p">()</span>
-            <span class="n">res</span><span class="o">.</span><span class="n">pro</span> <span class="o">=</span> <span class="n">res</span><span class="o">.</span><span class="n">cpr</span> <span class="o">=</span> <span class="n">res</span><span class="o">.</span><span class="n">cvt</span> <span class="o">=</span> <span class="kc">None</span>
-            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;pro&#39;</span><span class="p">):</span>
-                <span class="n">res</span><span class="o">.</span><span class="n">pro</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pro</span><span class="o">.</span><span class="n">value</span><span class="p">()</span>
-            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;cpr&#39;</span><span class="p">):</span>
-                <span class="n">res</span><span class="o">.</span><span class="n">cpr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cpr</span><span class="o">.</span><span class="n">value</span><span class="p">()</span>
-            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;cvt&#39;</span><span class="p">):</span>
-                <span class="n">res</span><span class="o">.</span><span class="n">cvt</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cvt</span><span class="o">.</span><span class="n">value</span><span class="p">()</span>
-        <span class="k">return</span> <span class="n">res</span></div></div>
-
-
-<div class="viewcode-block" id="SaveImageDialog"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.SaveImageDialog">[docs]</a><span class="k">class</span> <span class="nc">SaveImageDialog</span><span class="p">(</span><span class="n">Dialog</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;A dialog for saving an image to a file.</span>
-
-<span class="sd">    This is a specialized Dialog for the input of all data required to</span>
-<span class="sd">    save the current pyFormex rendering to an image file. It is a</span>
-<span class="sd">    convenient interactive frontend for the :func:`image.saveImage`</span>
-<span class="sd">    function. The Dialog ask for the target file name and all the</span>
-<span class="sd">    other parameters accepted by that function.</span>
-
-<span class="sd">    Parameters</span>
-<span class="sd">    ----------</span>
-<span class="sd">    path: :term:`path_like`</span>
-<span class="sd">        The initial path displayed in the file selector widget.</span>
-<span class="sd">        See FileDialog.</span>
-<span class="sd">    filer: list of str</span>
-<span class="sd">        The filters for the files selectable in the file selecter widget.</span>
-<span class="sd">        See FileDialog.</span>
-<span class="sd">    multi: bool</span>
-<span class="sd">        If True, the dialog will show the multisave option initially</span>
-<span class="sd">        checked.</span>
-
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">default_size</span> <span class="o">=</span> <span class="kc">None</span>
-
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">multi</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Create the dialog.&quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="n">path</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">path</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;workdir&#39;</span><span class="p">]</span>
-        <span class="k">if</span> <span class="nb">filter</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="nb">filter</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;img&#39;</span><span class="p">,</span> <span class="s1">&#39;icon&#39;</span><span class="p">,</span> <span class="s1">&#39;all&#39;</span><span class="p">]</span>
-        <span class="k">if</span> <span class="n">SaveImageDialog</span><span class="o">.</span><span class="n">default_size</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="c1"># Late initialization because pf.canvas needed</span>
-            <span class="n">SaveImageDialog</span><span class="o">.</span><span class="n">default_size</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">getSize</span><span class="p">()</span>
-
-        <span class="n">items</span><span class="o">=</span><span class="p">[</span>
-            <span class="n">_I</span><span class="p">(</span><span class="s1">&#39;filename&#39;</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">itemtype</span><span class="o">=</span><span class="s1">&#39;file&#39;</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="nb">filter</span><span class="p">,</span> <span class="n">exist</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-               <span class="nb">dir</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="s2">&quot;Filename:&quot;</span><span class="p">,</span> <span class="p">),</span>
-            <span class="n">_C</span><span class="p">(</span><span class="s1">&#39;&#39;</span><span class="p">,[</span>
-                <span class="n">_I</span><span class="p">(</span><span class="s1">&#39;extent&#39;</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="n">image</span><span class="o">.</span><span class="n">extent_choices</span><span class="p">,</span>
-                   <span class="n">func</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">change_extent</span><span class="p">,</span>
-                   <span class="n">text</span><span class="o">=</span><span class="s2">&quot;Extent:&quot;</span><span class="p">,</span>
-                   <span class="n">tooltip</span><span class="o">=</span><span class="s2">&quot;The part(s) of the pyFormex window to be saved&quot;</span><span class="p">),</span>
-                <span class="n">_I</span><span class="p">(</span><span class="s1">&#39;tool&#39;</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="n">image</span><span class="o">.</span><span class="n">tool_choices</span><span class="p">,</span>
-                   <span class="n">text</span><span class="o">=</span><span class="s2">&quot;Tool:&quot;</span><span class="p">,</span>
-                   <span class="n">tooltip</span><span class="o">=</span><span class="s2">&quot;The tool to be used for saving the image.&quot;</span>
-                   <span class="s2">&quot; The possible extents and formats depend on it.&quot;</span><span class="p">),</span>
-                <span class="n">_I</span><span class="p">(</span><span class="s1">&#39;set_size&#39;</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;No&#39;</span><span class="p">,</span> <span class="s1">&#39;Width&#39;</span><span class="p">,</span> <span class="s1">&#39;Height&#39;</span><span class="p">,</span> <span class="s1">&#39;Both&#39;</span><span class="p">],</span>
-                   <span class="n">text</span><span class="o">=</span><span class="s1">&#39;Set Size:&#39;</span><span class="p">,</span>
-                   <span class="n">tooltip</span><span class="o">=</span><span class="s2">&quot;Adjust one or both image dimensions. Beware, &quot;</span>
-                   <span class="s2">&quot; this may give incorrect results if transparency is used.&quot;</span><span class="p">),</span>
-                <span class="n">_I</span><span class="p">(</span><span class="s1">&#39;size&#39;</span><span class="p">,</span> <span class="n">itemtype</span><span class="o">=</span><span class="s1">&#39;ivector&#39;</span><span class="p">,</span>
-                   <span class="n">value</span><span class="o">=</span><span class="n">SaveImageDialog</span><span class="o">.</span><span class="n">default_size</span><span class="p">,</span>
-                   <span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;W&#39;</span><span class="p">,</span> <span class="s1">&#39;H&#39;</span><span class="p">],</span>
-                   <span class="n">text</span><span class="o">=</span><span class="s2">&quot;Size:&quot;</span><span class="p">,</span>
-                   <span class="n">tooltip</span><span class="o">=</span><span class="s2">&quot;The size of the save image.&quot;</span><span class="p">),</span>
-            <span class="p">]),</span>
-            <span class="n">_C</span><span class="p">(</span><span class="s1">&#39;&#39;</span><span class="p">,[</span>
-                <span class="n">_I</span><span class="p">(</span><span class="s1">&#39;format&#39;</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;From Extension&#39;</span><span class="p">],</span>
-                   <span class="n">text</span><span class="o">=</span><span class="s2">&quot;Format:&quot;</span><span class="p">,</span>
-                   <span class="n">tooltip</span><span class="o">=</span><span class="s2">&quot;The image format to be used. Normally derived from&quot;</span>
-                   <span class="s2">&quot;extension&quot;</span><span class="p">),</span>
-                <span class="n">_I</span><span class="p">(</span><span class="s1">&#39;quality&#39;</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="nb">min</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="nb">max</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
-                   <span class="n">text</span><span class="o">=</span><span class="s2">&quot;Quality:&quot;</span><span class="p">,</span>
-                   <span class="n">tooltip</span><span class="o">=</span><span class="s2">&quot;For compressed image formats (like JPG), specifies&quot;</span>
-                   <span class="s2">&quot; the compression level (PNG:0..9; JPEG: 1..100&quot;</span><span class="p">),</span>
-                <span class="n">_I</span><span class="p">(</span><span class="s1">&#39;alpha&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="s2">&quot;Keep Alpha&quot;</span><span class="p">,</span>
-                   <span class="n">tooltip</span><span class="o">=</span><span class="s2">&quot;Keep the alpha channel in the result (Experimental!)&quot;</span><span class="p">),</span>
-            <span class="p">],</span> <span class="n">spacer</span><span class="o">=</span><span class="s1">&#39;l&#39;</span><span class="p">),</span>
-            <span class="n">_C</span><span class="p">(</span><span class="s1">&#39;&#39;</span><span class="p">,[</span>
-                <span class="n">_I</span><span class="p">(</span><span class="s1">&#39;multi&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span>
-                   <span class="n">text</span><span class="o">=</span><span class="s2">&quot;Multisave mode&quot;</span><span class="p">,</span>
-                   <span class="n">tooltip</span><span class="o">=</span><span class="s2">&quot;In multisave mode you can save sequences of images,&quot;</span>
-                   <span class="s2">&quot; by pressing a hotkey and/or automatically on drawing&quot;</span><span class="p">),</span>
-                <span class="n">_I</span><span class="p">(</span><span class="s1">&#39;hotkey&#39;</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span>
-                   <span class="n">text</span><span class="o">=</span><span class="s2">&quot;Activate hotkey&quot;</span><span class="p">,</span>
-                   <span class="n">tooltip</span><span class="o">=</span><span class="n">f</span><span class="s2">&quot;A new image will be saved every time you hit the hotkey&quot;</span>
-                   <span class="n">f</span><span class="s2">&quot; (</span><span class="si">{pf.cfg[&#39;keys/save&#39;]}</span><span class="s2">) while the focus is on the canvas&quot;</span><span class="p">),</span>
-                <span class="n">_I</span><span class="p">(</span><span class="s1">&#39;autosave&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span>
-                   <span class="n">text</span><span class="o">=</span><span class="s2">&quot;Activate ausave mode&quot;</span><span class="p">,</span>
-                   <span class="n">tooltip</span><span class="o">=</span><span class="s2">&quot;In autosave mode, a new image will be saved&quot;</span>
-                   <span class="s2">&quot; at each draw operation&quot;</span><span class="p">),</span>
-            <span class="p">],</span> <span class="n">spacer</span><span class="o">=</span><span class="s1">&#39;l&#39;</span><span class="p">),</span>
-        <span class="p">]</span>
-        <span class="n">enablers</span><span class="o">=</span><span class="p">[</span>
-            <span class="p">(</span><span class="s1">&#39;multi&#39;</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="s1">&#39;hotkey&#39;</span><span class="p">,</span> <span class="s1">&#39;autosave&#39;</span><span class="p">),</span>
-            <span class="p">(</span><span class="s1">&#39;set_size&#39;</span><span class="p">,</span> <span class="s1">&#39;Width&#39;</span><span class="p">,</span> <span class="s1">&#39;size&#39;</span><span class="p">),</span>
-            <span class="p">(</span><span class="s1">&#39;set_size&#39;</span><span class="p">,</span> <span class="s1">&#39;Height&#39;</span><span class="p">,</span> <span class="s1">&#39;size&#39;</span><span class="p">),</span>
-            <span class="p">(</span><span class="s1">&#39;set_size&#39;</span><span class="p">,</span> <span class="s1">&#39;Both&#39;</span><span class="p">,</span> <span class="s1">&#39;size&#39;</span><span class="p">),</span>
-        <span class="p">]</span>
-
-        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">items</span><span class="o">=</span><span class="n">items</span><span class="p">,</span> <span class="n">enablers</span><span class="o">=</span><span class="n">enablers</span><span class="p">,</span> <span class="n">modal</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-                       <span class="n">caption</span><span class="o">=</span><span class="s2">&quot;pyFormex Save Image Dialog&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">change_extent</span><span class="p">(</span><span class="bp">self</span><span class="p">[</span><span class="s1">&#39;extent&#39;</span><span class="p">])</span>
-
-
-    <span class="k">def</span> <span class="nf">change_tool</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">):</span>
-        <span class="n">tool</span> <span class="o">=</span> <span class="n">item</span><span class="o">.</span><span class="n">value</span><span class="p">()</span>
-        <span class="bp">self</span><span class="p">[</span><span class="s1">&#39;extent&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">setChoices</span><span class="p">(</span><span class="n">tool_extent_choices</span><span class="p">[</span><span class="n">tool</span><span class="p">])</span>
-        <span class="n">formats</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;From Extension&#39;</span><span class="p">]</span> <span class="o">+</span> <span class="n">image</span><span class="o">.</span><span class="n">imageFormats</span><span class="p">(</span><span class="n">tool</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="p">[</span><span class="s1">&#39;format&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">setChoices</span><span class="p">(</span><span class="n">formats</span><span class="p">)</span>
-
-
-    <span class="k">def</span> <span class="nf">change_extent</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">):</span>
-        <span class="n">extent</span> <span class="o">=</span> <span class="n">item</span><span class="o">.</span><span class="n">value</span><span class="p">()</span>
-        <span class="n">tools</span> <span class="o">=</span> <span class="n">image</span><span class="o">.</span><span class="n">extent_tool_choices</span><span class="p">(</span><span class="n">extent</span><span class="p">)</span>
-        <span class="bp">self</span><span class="p">[</span><span class="s1">&#39;tool&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">setChoices</span><span class="p">(</span><span class="n">tools</span><span class="p">)</span>
-        <span class="bp">self</span><span class="p">[</span><span class="s1">&#39;tool&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">setValue</span><span class="p">(</span><span class="n">tools</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
-        <span class="n">formats</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;From Extension&#39;</span><span class="p">]</span> <span class="o">+</span> <span class="n">image</span><span class="o">.</span><span class="n">imageFormats</span><span class="p">(</span><span class="n">tools</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="p">[</span><span class="s1">&#39;format&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">setChoices</span><span class="p">(</span><span class="n">formats</span><span class="p">)</span>
-
-
-<div class="viewcode-block" id="SaveImageDialog.validate"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.SaveImageDialog.validate">[docs]</a>    <span class="k">def</span> <span class="nf">validate</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">if</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">validate</span><span class="p">():</span>
-            <span class="n">w</span><span class="p">,</span> <span class="n">h</span> <span class="o">=</span> <span class="n">SaveImageDialog</span><span class="o">.</span><span class="n">default_size</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;size&#39;</span><span class="p">]</span>
-            <span class="n">resize</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;set_size&#39;</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
-            <span class="k">if</span> <span class="n">resize</span> <span class="o">==</span> <span class="s1">&#39;W&#39;</span><span class="p">:</span>
-                <span class="n">h</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
-            <span class="k">elif</span> <span class="n">resize</span> <span class="o">==</span> <span class="s1">&#39;H&#39;</span><span class="p">:</span>
-                <span class="n">w</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
-            <span class="k">elif</span> <span class="n">resize</span> <span class="o">==</span> <span class="s1">&#39;N&#39;</span><span class="p">:</span>
-                <span class="n">w</span> <span class="o">=</span> <span class="n">h</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>    <span class="c1"># This would use unscaled offline rendering</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;size&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">h</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">resize</span> <span class="o">==</span> <span class="s1">&#39;N&#39;</span><span class="p">:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;size&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># Instead grab from screen buffer</span>
-            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;format&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;From Extension&#39;</span><span class="p">:</span>
-                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;filename&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">suffix</span> <span class="o">==</span> <span class="s1">&#39;&#39;</span><span class="p">:</span>
-                    <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;filename&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;filename&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s1">&#39;.png&#39;</span><span class="p">)</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s1">&#39;format&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">valid</span></div></div>
-
-
 <div class="viewcode-block" id="selectFont"><a class="viewcode-back" href="../../ref/gui.widgets.html#gui.widgets.selectFont">[docs]</a><span class="k">def</span> <span class="nf">selectFont</span><span class="p">():</span>
     <span class="sd">&quot;&quot;&quot;Ask the user to select a font.</span>
 
@@ -3933,11 +3619,14 @@
     <span class="c1"># TODO: This could be replaced with a generic Dialog</span>
     <span class="c1"># Beware: the check option is used in warnings</span>
     <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s1">&#39;info&#39;</span><span class="p">,</span> <span class="n">actions</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;OK&#39;</span><span class="p">],</span>
-                 <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">modal</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">parent</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-                 <span class="n">check</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+                 <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">modal</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">caption</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                 <span class="n">parent</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">check</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">parent</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">parent</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">parent</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">caption</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">caption</span> <span class="o">=</span> <span class="n">f</span><span class="s2">&quot;pyFormex </span><span class="si">{level}</span><span class="s2">&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">setWindowTitle</span><span class="p">(</span><span class="n">caption</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">modal</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">setModal</span><span class="p">(</span><span class="n">modal</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">default</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -4171,7 +3860,7 @@
         <span class="n">dia</span><span class="o">.</span><span class="n">setCustomColor</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">col</span><span class="p">)</span></div>
 
 <span class="k">if</span> <span class="ow">not</span> <span class="n">custom_colors</span><span class="p">:</span>
-    <span class="n">setCustomColors</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">colors</span><span class="o">.</span><span class="n">palette</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span>
+    <span class="n">setCustomColors</span><span class="p">(</span><span class="n">colors</span><span class="o">.</span><span class="n">palette</span><span class="p">)</span>
 
 
 
@@ -4193,7 +3882,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -4201,7 +3890,7 @@
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 25, 2021.
+      Last updated on Mar 24, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

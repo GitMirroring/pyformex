@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>&lt;no title&gt; &#8212; pyFormex 2.4 documentation</title>
+    <title>43. gui.appMenu — Menu with pyFormex apps. &#8212; pyFormex 2.5 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -43,8 +43,8 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="40. gui.colorscale — Mapping numerical values into colors." href="gui.colorscale.html" />
-    <link rel="prev" title="39. track — track.py" href="track.html" />
+    <link rel="next" title="44. gui.colorscale — Mapping numerical values into colors." href="gui.colorscale.html" />
+    <link rel="prev" title="42. varray — Working with variable width tables." href="varray.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -66,12 +66,12 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="gui.colorscale.html" title="40. gui.colorscale — Mapping numerical values into colors."
+          <a href="gui.colorscale.html" title="44. gui.colorscale — Mapping numerical values into colors."
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="track.html" title="39. track — track.py"
+          <a href="varray.html" title="42. varray — Working with variable width tables."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -81,12 +81,21 @@
 <!-- PYFORMEX_SIDEBAR_LOGO -->
 <!-- PYFORMEX_WEBSITE_SIDEBAR_TOP -->
 
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="#">43. <code class="docutils literal notranslate"><span class="pre">gui.appMenu</span></code> — Menu with pyFormex apps.</a><ul>
+<li><a class="reference internal" href="#classes-defined-in-module-gui-appmenu">43.1. Classes defined in module gui.appMenu</a></li>
+<li><a class="reference internal" href="#functions-defined-in-module-gui-appmenu">43.2. Functions defined in module gui.appMenu</a></li>
+</ul>
+</li>
+</ul>
+
   <h4>Previous topic</h4>
-  <p class="topless"><a href="track.html"
-                        title="previous chapter">39. <code class="docutils literal notranslate"><span class="pre">track</span></code> — track.py</a></p>
+  <p class="topless"><a href="varray.html"
+                        title="previous chapter">42. <code class="docutils literal notranslate"><span class="pre">varray</span></code> — Working with variable width tables.</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="gui.colorscale.html"
-                        title="next chapter">40. <code class="docutils literal notranslate"><span class="pre">gui.colorscale</span></code> — Mapping numerical values into colors.</a></p>
+                        title="next chapter">44. <code class="docutils literal notranslate"><span class="pre">gui.colorscale</span></code> — Mapping numerical values into colors.</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -108,7 +117,236 @@
         <div class="bodywrapper">
           <div class="body" role="main">
             
-  
+  <div class="section" id="module-gui.appMenu">
+<span id="gui-appmenu-menu-with-pyformex-apps"></span><span id="sec-ref-gui-appmenu"></span><h1>43. <a class="reference internal" href="#module-gui.appMenu" title="gui.appMenu: Menu with pyFormex apps."><code class="xref py py-mod docutils literal notranslate"><span class="pre">gui.appMenu</span></code></a> — Menu with pyFormex apps.<a class="headerlink" href="#module-gui.appMenu" title="Permalink to this headline">¶</a></h1>
+<div class="section" id="classes-defined-in-module-gui-appmenu">
+<h2>43.1. Classes defined in module gui.appMenu<a class="headerlink" href="#classes-defined-in-module-gui-appmenu" title="Permalink to this headline">¶</a></h2>
+<dl class="class">
+<dt id="gui.appMenu.AppMenu">
+<em class="property">class </em><code class="descclassname">gui.appMenu.</code><code class="descname">AppMenu</code><span class="sig-paren">(</span><em>title</em>, <em>dir=None</em>, <em>files=None</em>, <em>mode='app'</em>, <em>ext=None</em>, <em>recursive=None</em>, <em>max=0</em>, <em>autoplay=False</em>, <em>toplevel=True</em>, <em>parent=None</em>, <em>before=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#AppMenu"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.AppMenu" title="Permalink to this definition">¶</a></dt>
+<dd><p>A menu of pyFormex applications in a directory or list.</p>
+<p>This class creates a menu of pyFormex applications or scripts
+collected from a directory or specified as a list of modules.
+It is used in the pyFormex GUI to create
+the examples menu, and for the apps history. The pyFormex apps
+can then be run from the menu or from the button toolbar.
+The user may use this class to add his own apps/scripts
+into the pyFormex GUI.</p>
+<p>Apps are simply Python modules that have a ‘run’ function.
+Only these modules will be added to the menu.
+Only files that are recognized by <a class="reference internal" href="utils.html#utils.is_pyFormex" title="utils.is_pyFormex"><code class="xref py py-func docutils literal notranslate"><span class="pre">utils.is_pyFormex()</span></code></a> as being
+pyFormex scripts will be added to the menu.</p>
+<p>The constructor takes the following arguments:</p>
+<ul class="simple">
+<li><cite>title</cite>: the top level label for the menu</li>
+<li><cite>dir</cite>: an optional directory path. If specified, and no <cite>files</cite> argument
+is specified, all Python files in <cite>dir</cite> that do not start with either
+‘.’ or ‘_’, will be considered for inclusion in the menu.
+If mode==’app’, they will only be included if
+they can be loaded as a module. If mode==’script’, they will only be
+included if they are considered a pyFormex script by utils.is_pyFormex.
+If <cite>files</cite> is specified, <cite>dir</cite> will just be prepended to each file in
+the list.</li>
+<li><cite>files</cite>: an explicit list of file names of pyFormex scripts.
+If no <cite>dir</cite> nor <cite>ext</cite> arguments are given, these should be the full path
+names to the script files. Otherwise, <cite>dir</cite> is prepended and <cite>ext</cite> is
+appended to each filename.</li>
+<li><cite>ext</cite>: an extension to be added to each filename. If <cite>dir</cite> was specified,
+the default extension is ‘.py’. If no <cite>dir</cite> was specified, the default
+extension is an empty string.</li>
+<li><cite>recursive</cite>: if True, a cascading menu of all pyFormex scripts in the
+directory and below will be constructed. If only <cite>dir</cite> and no <cite>files</cite>
+are specified, the default is True</li>
+<li><cite>max</cite>: if specified, the list of files will be truncated to this number
+of items. Adding more files to the menu will then be done at the top and
+the surplus number of files will be dropped from the bottom of the list.</li>
+</ul>
+<p>The defaults were thus chosen to be convenient for the three most frequent
+uses of this class:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">AppMenu</span><span class="p">(</span><span class="s1">&#39;My Apps&#39;</span><span class="p">,</span><span class="nb">dir</span><span class="o">=</span><span class="s2">&quot;/path/to/my/appsdir&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>creates a menu with all pyFormex apps in the specified path and its
+subdirectories.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ApptMenu</span><span class="p">(</span><span class="s1">&#39;My Scripts&#39;</span><span class="p">,</span><span class="nb">dir</span><span class="o">=</span><span class="s2">&quot;/path/to/my/sciptsdir&quot;</span><span class="p">,</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;scripts&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>creates a menu with all pyFormex scripts in the specified path and its
+subdirectories.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">AppMenu</span><span class="p">(</span><span class="s1">&#39;History&#39;</span><span class="p">,</span><span class="n">files</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;/my/script1.py&quot;</span><span class="p">,</span><span class="s2">&quot;/some/other/script.pye&quot;</span><span class="p">],</span>          <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;script&#39;</span><span class="p">,</span><span class="n">recursive</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>is typically used to create a history menu of previously visited script
+files.</p>
+<p>With the resulting file list, a menu is created. Selecting a menu item
+will make the corresponding file the current script and unless the
+<cite>autoplay</cite> configuration variable was set to False, the script is executed.</p>
+<p>Furthermore, if the menu is a toplevel one, it will have the following
+extra options:</p>
+<ul class="simple">
+<li><span class="menuselection">Classify scripts</span></li>
+<li><span class="menuselection">Remove catalog</span></li>
+<li><span class="menuselection">Reload scripts</span></li>
+</ul>
+<p>The first option uses the keyword specifications in the scripts docstring
+to make a classification of the scripts according to keywords.
+See the <code class="xref py py-func docutils literal notranslate"><span class="pre">scriptKeywords()</span></code> function for more info. The second option
+removes the classification. Both options are especially useful for the
+pyFormex examples.</p>
+<p>The last option reloads a ScriptMenu. This can be used to update the menu
+when you created a new script file.</p>
+<dl class="method">
+<dt id="gui.appMenu.AppMenu.getFiles">
+<code class="descname">getFiles</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#AppMenu.getFiles"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.AppMenu.getFiles" title="Permalink to this definition">¶</a></dt>
+<dd><p>Get a list of scripts in self.dir</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.appMenu.AppMenu.filterFiles">
+<code class="descname">filterFiles</code><span class="sig-paren">(</span><em>files</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#AppMenu.filterFiles"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.AppMenu.filterFiles" title="Permalink to this definition">¶</a></dt>
+<dd><p>Filter a list of scripts</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.appMenu.AppMenu.loadFiles">
+<code class="descname">loadFiles</code><span class="sig-paren">(</span><em>files=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#AppMenu.loadFiles"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.AppMenu.loadFiles" title="Permalink to this definition">¶</a></dt>
+<dd><p>Load the app/script files in this menu</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.appMenu.AppMenu.fileName">
+<code class="descname">fileName</code><span class="sig-paren">(</span><em>script</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#AppMenu.fileName"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.AppMenu.fileName" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the full pathname for a script.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.appMenu.AppMenu.fullAppName">
+<code class="descname">fullAppName</code><span class="sig-paren">(</span><em>app</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#AppMenu.fullAppName"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.AppMenu.fullAppName" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return the pkg.module name for an app.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.appMenu.AppMenu.listApps">
+<code class="descname">listApps</code><span class="sig-paren">(</span><em>recursive=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#AppMenu.listApps"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.AppMenu.listApps" title="Permalink to this definition">¶</a></dt>
+<dd><p>Returns the full AppNAme of all apps under this menu.</p>
+<p>The default recursive=True includes all apps under submenus as well.</p>
+<p>This is only for app mode menus!</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.appMenu.AppMenu.run">
+<code class="descname">run</code><span class="sig-paren">(</span><em>action</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#AppMenu.run"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.AppMenu.run" title="Permalink to this definition">¶</a></dt>
+<dd><p>Run the selected app.</p>
+<p>This function is executed when the menu item is selected.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.appMenu.AppMenu.runApp">
+<code class="descname">runApp</code><span class="sig-paren">(</span><em>app</em>, <em>play=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#AppMenu.runApp"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.AppMenu.runApp" title="Permalink to this definition">¶</a></dt>
+<dd><p>Set/Run the specified app.</p>
+<p>Set the specified app as the current app,
+and run it if play==True.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.appMenu.AppMenu.runAll">
+<code class="descname">runAll</code><span class="sig-paren">(</span><em>startfrom='A'</em>, <em>stopat='['</em>, <em>count=-1</em>, <em>recursive=True</em>, <em>timeout=1.0</em>, <em>pause=1.0</em>, <em>random=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#AppMenu.runAll"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.AppMenu.runAll" title="Permalink to this definition">¶</a></dt>
+<dd><p>Run all apps with a name in the range [startfrom,stopat[.</p>
+<p>Runs the apps with a name &gt;= <cite>startfrom</cite> and &lt; <cite>stopat</cite>.
+The default will run all apps starting with a capital (like
+the examples). Specify None to disable the limit.
+If count is positive, at most count scripts are executed.
+If recursive is True, also the files in submenu are played.
+If random is True, the files in any submenu are shuffled before running.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.appMenu.AppMenu.reload">
+<code class="descname">reload</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#AppMenu.reload"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.AppMenu.reload" title="Permalink to this definition">¶</a></dt>
+<dd><p>Reload the scripts from dir.</p>
+<p>This is only available if a directory path was specified and
+no files.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="gui.appMenu.AppMenu.add">
+<code class="descname">add</code><span class="sig-paren">(</span><em>name</em>, <em>strict=True</em>, <em>skipconfig=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#AppMenu.add"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.AppMenu.add" title="Permalink to this definition">¶</a></dt>
+<dd><p>Add a new filename to the front of the menu.</p>
+<p>This function is used to add app/scripts to the history menus.
+By default, only legal pyFormex apps or scripts can be added, and
+scripts from the user config will not be added.
+Setting strict and or skipconfig to False will skip the filter(s).</p>
+</dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="section" id="functions-defined-in-module-gui-appmenu">
+<h2>43.2. Functions defined in module gui.appMenu<a class="headerlink" href="#functions-defined-in-module-gui-appmenu" title="Permalink to this headline">¶</a></h2>
+<dl class="function">
+<dt id="gui.appMenu.sortSets">
+<code class="descclassname">gui.appMenu.</code><code class="descname">sortSets</code><span class="sig-paren">(</span><em>d</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#sortSets"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.sortSets" title="Permalink to this definition">¶</a></dt>
+<dd><p>Turn the set values in d into sorted lists.</p>
+<ul class="simple">
+<li><cite>d</cite>: a Python dictionary</li>
+</ul>
+<p>All the values in the dictionary are checked. Those that are of type
+<cite>set</cite> are converted to a sorted list.</p>
+</dd></dl>
+
+<dl class="function">
+<dt id="gui.appMenu.classify">
+<code class="descclassname">gui.appMenu.</code><code class="descname">classify</code><span class="sig-paren">(</span><em>appdir</em>, <em>pkg</em>, <em>nmax=0</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#classify"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.classify" title="Permalink to this definition">¶</a></dt>
+<dd><p>Classify the files in submenus according to keywords.</p>
+</dd></dl>
+
+<dl class="function">
+<dt id="gui.appMenu.splitAlpha">
+<code class="descclassname">gui.appMenu.</code><code class="descname">splitAlpha</code><span class="sig-paren">(</span><em>strings</em>, <em>n</em>, <em>ignorecase=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#splitAlpha"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.splitAlpha" title="Permalink to this definition">¶</a></dt>
+<dd><p>Split a series of strings in alphabetic collections.</p>
+<p>The strings are split over a series of bins in alphabetical order.
+Each bin can contain strings starting with multiple successive
+characters, but not more than n items. Items starting with the same
+character are always in the same bin. If any starting character
+occurs more than n times, the maximum will be exceeded.</p>
+<ul class="simple">
+<li><cite>files</cite>: a list of strings start with an upper case letter (‘A’-‘Z’)</li>
+<li><cite>n</cite>: the desired maximum number of items in a bin.</li>
+</ul>
+<p>Returns: a tuple of</p>
+<ul class="simple">
+<li><cite>labels</cite>: a list of strings specifying the range of start characters
+(or the single start character) for the bins</li>
+<li><cite>groups</cite>: a list with the contents of the bins. Each item is a list
+of sorted strings starting with one of the characters in the
+corresponding label</li>
+</ul>
+</dd></dl>
+
+<dl class="function">
+<dt id="gui.appMenu.createAppMenu">
+<code class="descclassname">gui.appMenu.</code><code class="descname">createAppMenu</code><span class="sig-paren">(</span><em>mode='app'</em>, <em>parent=None</em>, <em>before=None</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#createAppMenu"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.createAppMenu" title="Permalink to this definition">¶</a></dt>
+<dd><p>Create the menu(s) with pyFormex apps</p>
+<p>This creates a menu with all examples distributed with pyFormex.
+By default, this menu is put in the top menu bar with menu label ‘Examples’.</p>
+<p>The user can add his own app directories through the configuration
+settings. In that case the ‘Examples’ menu and menus for all the
+configured app paths will be gathered in a top level popup menu labeled
+‘Apps’.</p>
+<p>The menu will be placed in the top menu bar before the specified item.
+If a menu item named ‘Examples’ or ‘Apps’ already exists, it is
+replaced.</p>
+</dd></dl>
+
+<dl class="function">
+<dt id="gui.appMenu.reloadMenu">
+<code class="descclassname">gui.appMenu.</code><code class="descname">reloadMenu</code><span class="sig-paren">(</span><em>mode='app'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/appMenu.html#reloadMenu"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.appMenu.reloadMenu" title="Permalink to this definition">¶</a></dt>
+<dd><p>Reload the named menu.</p>
+</dd></dl>
+
+</div>
+</div>
+
 
           </div>
         </div>
@@ -126,12 +364,12 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="gui.colorscale.html" title="40. gui.colorscale — Mapping numerical values into colors."
+          <a href="gui.colorscale.html" title="44. gui.colorscale — Mapping numerical values into colors."
              >next</a> |</li>
         <li class="right" >
-          <a href="track.html" title="39. track — track.py"
+          <a href="varray.html" title="42. varray — Working with variable width tables."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -139,7 +377,7 @@
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 25, 2021.
+      Last updated on Mar 24, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

@@ -1,12 +1,12 @@
 ..   -*- rst -*-
   
 ..
-  This file is part of pyFormex 2.4  (Thu Feb 25 13:39:20 CET 2021)
+  This file is part of pyFormex 2.5  (Wed Mar 24 20:37:37 CET 2021)
   pyFormex is a tool for generating, manipulating and transforming 3D
   geometrical models by sequences of mathematical operations.
   Home page: http://pyformex.org
   Project page:  http://savannah.nongnu.org/projects/pyformex/
-  Copyright 2004-2020 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)
+  Copyright 2004-2021 (C) Benedict Verhegghe (bverheg@gmail.com)
   Distributed under the GNU General Public License version 3 or later.
   
   This program is free software: you can redistribute it and/or modify
@@ -88,7 +88,7 @@ the need to explicitely import them.
    ref/arraytools
    ref/script
    ref/gui.draw
-   ref/opengl.colors
+   ref/colors
 
 
 .. _sec:core-modules:
@@ -106,52 +106,40 @@ main pyformex path are considered to belong to the pyformex core functionality.
 
    ref/adjacency
    ref/apps
+   ref/attributes
    ref/candy
    ref/cmdtools
+   ref/collection
+   ref/config
    ref/connectivity
    ref/coordsys
    ref/elements
    ref/field
    ref/fileread
    ref/filewrite
+   ref/flatkeydb
    ref/geometry
    ref/geomfile
    ref/geomtools
    ref/inertia
+   ref/main
    ref/multi
+   ref/mydict
+   ref/olist
    ref/options
+   ref/path
+   ref/process
    ref/project
+   ref/saveload
    ref/simple
    ref/software
+   ref/startup
+   ref/timer
+   ref/track
    ref/trisurface
    ref/utils
    ref/varray
 
-.. _sec:tools-modules:
-
-pyFormex tools
-==============
-
-The main pyformex path contains a number of modules that are not
-considered to be part of the pyFormex core, but are rather tools that
-were used in the implementation of other modules, but can also be useful
-elsewhere.
-
-.. mytoctree::
-   :maxdepth: 1
-   :numbered:
-   :numberedfrom: -1
-
-   ref/attributes
-   ref/collection
-   ref/config
-   ref/flatkeydb
-   ref/mydict
-   ref/olist
-   ref/process
-   ref/path
-   ref/timer
-   ref/track
 
 ..   ref/sendmail  currently fails to be imported
 
@@ -172,13 +160,16 @@ These modules create the components of the pyFormex GUI. They are located under 
 
    ref/gui.appMenu
    ref/gui.colorscale
+   ref/gui.dialogs
    ref/gui.drawlock
    ref/gui.guifunc
    ref/gui.guimain
-   ref/gui.menu
    ref/gui.image
-   ref/gui.imageViewer
+   ref/gui.menu
    ref/gui.pyconsole
+   ref/gui.qtcanvas
+   ref/gui.qtgl
+   ref/gui.qtutils
    ref/gui.signals
    ref/gui.toolbar
    ref/gui.viewport
@@ -186,12 +177,13 @@ These modules create the components of the pyFormex GUI. They are located under 
    ref/gui.widgets
 
 
+
 .. _sec:plugins-modules:
 
 pyFormex plugins
 ================
 
-Plugin modules extend the basic pyFormex functions to variety of
+Plugin modules extend the basic pyFormex functions to a variety of
 specific applications. Apart from being located under the pyformex/plugins
 path, these modules are in no way different from other pyFormex modules.
 
@@ -206,6 +198,7 @@ path, these modules are in no way different from other pyFormex modules.
    ref/plugins.ccxinp
    ref/plugins.curve
    ref/plugins.datareader
+   ref/plugins.dicomstack
    ref/plugins.dxf
    ref/plugins.fe
    ref/plugins.fe_abq
@@ -259,8 +252,10 @@ These modules are responsible for rendering the 3D models and depend on OpenGL. 
    :numbered:
    :numberedfrom: -1
 
+   ref/opengl.actors
    ref/opengl.camera
    ref/opengl.canvas
+   ref/opengl.canvas_settings
    ref/opengl.decors
    ref/opengl.drawable
    ref/opengl.matrix

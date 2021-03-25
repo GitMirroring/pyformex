@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>11. cmdtools — pyFormex command line tools &#8212; pyFormex 2.4 documentation</title>
+    <title>12. cmdtools — pyFormex command line tools &#8212; pyFormex 2.5 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -43,8 +43,8 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="12. connectivity — A class and functions for handling nodal connectivity." href="connectivity.html" />
-    <link rel="prev" title="10. candy — Predefined geometries for a special purpose." href="candy.html" />
+    <link rel="next" title="13. collection — Tools for handling collections of elements belonging to multiple parts." href="collection.html" />
+    <link rel="prev" title="11. candy — Predefined geometries for a special purpose." href="candy.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -66,12 +66,12 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="connectivity.html" title="12. connectivity — A class and functions for handling nodal connectivity."
+          <a href="collection.html" title="13. collection — Tools for handling collections of elements belonging to multiple parts."
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="candy.html" title="10. candy — Predefined geometries for a special purpose."
+          <a href="candy.html" title="11. candy — Predefined geometries for a special purpose."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -83,18 +83,18 @@
 
   <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">11. <code class="docutils literal notranslate"><span class="pre">cmdtools</span></code> — pyFormex command line tools</a><ul>
-<li><a class="reference internal" href="#functions-defined-in-module-cmdtools">11.1. Functions defined in module cmdtools</a></li>
+<li><a class="reference internal" href="#">12. <code class="docutils literal notranslate"><span class="pre">cmdtools</span></code> — pyFormex command line tools</a><ul>
+<li><a class="reference internal" href="#functions-defined-in-module-cmdtools">12.1. Functions defined in module cmdtools</a></li>
 </ul>
 </li>
 </ul>
 
   <h4>Previous topic</h4>
   <p class="topless"><a href="candy.html"
-                        title="previous chapter">10. <code class="docutils literal notranslate"><span class="pre">candy</span></code> — Predefined geometries for a special purpose.</a></p>
+                        title="previous chapter">11. <code class="docutils literal notranslate"><span class="pre">candy</span></code> — Predefined geometries for a special purpose.</a></p>
   <h4>Next topic</h4>
-  <p class="topless"><a href="connectivity.html"
-                        title="next chapter">12. <code class="docutils literal notranslate"><span class="pre">connectivity</span></code> — A class and functions for handling nodal connectivity.</a></p>
+  <p class="topless"><a href="collection.html"
+                        title="next chapter">13. <code class="docutils literal notranslate"><span class="pre">collection</span></code> — Tools for handling collections of elements belonging to multiple parts.</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -116,26 +116,14 @@
         <div class="bodywrapper">
           <div class="body" role="main">
             
-  <p>make[3]: Map ‘/home/benedict/prj/pyformex’ wordt binnengegaan
-running build_ext
-building ‘pyformex/lib/<a href="#id1"><span class="problematic" id="id2">misc_</span></a>’ extension
-x86_64-linux-gnu-gcc -pthread -DNDEBUG -g -fwrapv -O2 -Wall -g -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -fPIC -I/usr/lib/python3/dist-packages/numpy/core/include -I/usr/include/python3.7m -c pyformex/lib/<a href="#id3"><span class="problematic" id="id4">misc_</span></a>.c -o build/temp.linux-x86_64-3.7/pyformex/lib/<a href="#id5"><span class="problematic" id="id6">misc_</span></a>.o
-make[3]: Map ‘/home/benedict/prj/pyformex’ wordt verlaten</p>
-<p>The compiled library ‘<a href="#id7"><span class="problematic" id="id8">misc_</span></a>’ is not up to date!
-The compiled library ‘<a href="#id9"><span class="problematic" id="id10">nurbs_</span></a>’ is not up to date!
-Rebuilding pyFormex libraries, please wait
-Running command: cd /home/benedict/prj/pyformex/pyformex/..; make lib3
-..  -<em>- rst -</em>-
-.. pyformex reference manual — cmdtools
-.. CREATED WITH pyformex –docmodule: DO NOT EDIT</p>
-<div class="section" id="module-cmdtools">
-<span id="cmdtools-pyformex-command-line-tools"></span><span id="sec-ref-cmdtools"></span><h1>11. <a class="reference internal" href="#module-cmdtools" title="cmdtools: pyFormex command line tools"><code class="xref py py-mod docutils literal notranslate"><span class="pre">cmdtools</span></code></a> — pyFormex command line tools<a class="headerlink" href="#module-cmdtools" title="Permalink to this headline">¶</a></h1>
+  <div class="section" id="module-cmdtools">
+<span id="cmdtools-pyformex-command-line-tools"></span><span id="sec-ref-cmdtools"></span><h1>12. <a class="reference internal" href="#module-cmdtools" title="cmdtools: pyFormex command line tools"><code class="xref py py-mod docutils literal notranslate"><span class="pre">cmdtools</span></code></a> — pyFormex command line tools<a class="headerlink" href="#module-cmdtools" title="Permalink to this headline">¶</a></h1>
 <p>This module contains some command line tools that are run through the
 pyformex command, but do not start a full pyFormex program: just execute
 some small task and exit.</p>
 <p>Furthermore it contains some functions for handling the user preferences.</p>
 <div class="section" id="functions-defined-in-module-cmdtools">
-<h2>11.1. Functions defined in module cmdtools<a class="headerlink" href="#functions-defined-in-module-cmdtools" title="Permalink to this headline">¶</a></h2>
+<h2>12.1. Functions defined in module cmdtools<a class="headerlink" href="#functions-defined-in-module-cmdtools" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="cmdtools.remove_pyFormex">
 <code class="descclassname">cmdtools.</code><code class="descname">remove_pyFormex</code><span class="sig-paren">(</span><em>pyformexdir</em>, <em>executable</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/cmdtools.html#remove_pyFormex"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#cmdtools.remove_pyFormex" title="Permalink to this definition">¶</a></dt>
@@ -299,12 +287,12 @@ warning formatting.</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="connectivity.html" title="12. connectivity — A class and functions for handling nodal connectivity."
+          <a href="collection.html" title="13. collection — Tools for handling collections of elements belonging to multiple parts."
              >next</a> |</li>
         <li class="right" >
-          <a href="candy.html" title="10. candy — Predefined geometries for a special purpose."
+          <a href="candy.html" title="11. candy — Predefined geometries for a special purpose."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -312,7 +300,7 @@ warning formatting.</p>
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 25, 2021.
+      Last updated on Mar 24, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>gui.guimain &#8212; pyFormex 2.4 documentation</title>
+    <title>gui.guimain &#8212; pyFormex 2.5 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,12 +97,12 @@
   <h1>Source code for gui.guimain</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 2.4  (Thu Feb 25 13:39:20 CET 2021)</span>
+<span class="c1">##  This file is part of pyFormex 2.5  (Wed Mar 24 20:37:37 CET 2021)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
 <span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
-<span class="c1">##  Copyright 2004-2020 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Copyright 2004-2021 (C) Benedict Verhegghe (bverheg@gmail.com)</span>
 <span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
 <span class="c1">##</span>
 <span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
@@ -136,24 +136,22 @@
 
 <span class="c1"># If we get here, either PySide2, PySide, PyQt5 or PyQt4 are imported</span>
 <span class="c1"># Check for OpenGL</span>
-<span class="n">software</span><span class="o">.</span><span class="n">Module</span><span class="o">.</span><span class="n">has</span><span class="p">(</span><span class="s1">&#39;pyopengl&#39;</span><span class="p">,</span> <span class="n">fatal</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">if</span> <span class="ow">not</span> <span class="n">pf</span><span class="o">.</span><span class="n">sphinx</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">mgl</span><span class="p">:</span>
+        <span class="n">software</span><span class="o">.</span><span class="n">Module</span><span class="o">.</span><span class="n">has</span><span class="p">(</span><span class="s1">&#39;moderngl&#39;</span><span class="p">,</span> <span class="n">fatal</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="ow">not</span> <span class="n">pf</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">gl3</span><span class="p">:</span>
+        <span class="n">software</span><span class="o">.</span><span class="n">Module</span><span class="o">.</span><span class="n">has</span><span class="p">(</span><span class="s1">&#39;pyopengl&#39;</span><span class="p">,</span> <span class="n">fatal</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">software</span><span class="o">.</span><span class="n">Module</span><span class="o">.</span><span class="n">has</span><span class="p">(</span><span class="s1">&#39;pil&#39;</span><span class="p">,</span> <span class="n">fatal</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
 <span class="kn">from</span> <span class="nn">pyformex.gui</span> <span class="k">import</span> <span class="p">(</span>
-    <span class="n">signals</span><span class="p">,</span> <span class="n">QtCore</span><span class="p">,</span> <span class="n">QtGui</span><span class="p">,</span> <span class="n">QtWidgets</span><span class="p">,</span> <span class="n">QPixmap</span><span class="p">,</span>
+    <span class="n">signals</span><span class="p">,</span> <span class="n">QtCore</span><span class="p">,</span> <span class="n">QtGui</span><span class="p">,</span> <span class="n">QtWidgets</span><span class="p">,</span> <span class="n">QPixmap</span><span class="p">,</span> <span class="n">qtgl</span><span class="p">,</span>
     <span class="n">menu</span><span class="p">,</span> <span class="n">appMenu</span><span class="p">,</span>
     <span class="n">toolbar</span><span class="p">,</span> <span class="n">viewport</span><span class="p">,</span> <span class="n">guifunc</span><span class="p">,</span> <span class="n">draw</span><span class="p">,</span> <span class="n">widgets</span><span class="p">,</span> <span class="n">drawlock</span><span class="p">,</span> <span class="n">views</span><span class="p">,</span>
     <span class="p">)</span>
 <span class="kn">from</span> <span class="nn">pyformex.gui.menus</span> <span class="k">import</span> <span class="n">File</span><span class="p">,</span> <span class="n">Settings</span><span class="p">,</span> <span class="n">Viewport</span><span class="p">,</span> <span class="n">Globals</span>
-<span class="kn">from</span> <span class="nn">pyformex.opengl</span> <span class="k">import</span> <span class="n">canvas</span>
+<span class="kn">from</span> <span class="nn">pyformex.opengl</span> <span class="k">import</span> <span class="n">canvas_settings</span>
 <span class="kn">from</span> <span class="nn">pyformex.gui.qtutils</span> <span class="k">import</span> <span class="o">*</span>
 
-
-<div class="viewcode-block" id="hasDRI"><a class="viewcode-back" href="../../ref/gui.guimain.html#gui.guimain.hasDRI">[docs]</a><span class="k">def</span> <span class="nf">hasDRI</span><span class="p">():</span>
-    <span class="sd">&quot;&quot;&quot;Check whether the OpenGL canvas has DRI enabled.&quot;&quot;&quot;</span>
-    <span class="n">viewport</span><span class="o">.</span><span class="n">setOpenGLFormat</span><span class="p">()</span>
-    <span class="n">dri</span> <span class="o">=</span> <span class="n">viewport</span><span class="o">.</span><span class="n">opengl_format</span><span class="o">.</span><span class="n">directRendering</span><span class="p">()</span>
-    <span class="k">return</span> <span class="n">dri</span></div>
 
 <span class="c1">################# Message Board ###############</span>
 
@@ -599,7 +597,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">runallmode</span> <span class="o">=</span> <span class="kc">False</span>
 
         <span class="c1"># Materials and Lights database</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">materials</span> <span class="o">=</span> <span class="n">canvas</span><span class="o">.</span><span class="n">createMaterials</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">materials</span> <span class="o">=</span> <span class="n">canvas_settings</span><span class="o">.</span><span class="n">createMaterials</span><span class="p">()</span>
         <span class="c1">## for m in self.materials:</span>
         <span class="c1">##     print self.materials[m]</span>
 
@@ -637,10 +635,19 @@
 <span class="sd">            The dialog with the specified caption, or None if there is no</span>
 <span class="sd">            such dialog.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">found</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">delete</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">dialogs</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">d</span><span class="o">.</span><span class="n">windowTitle</span><span class="p">()</span> <span class="o">==</span> <span class="n">caption</span><span class="p">:</span>
-                <span class="k">return</span> <span class="n">d</span>
-        <span class="k">return</span> <span class="kc">None</span></div>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">d</span><span class="o">.</span><span class="n">windowTitle</span><span class="p">()</span> <span class="o">==</span> <span class="n">caption</span><span class="p">:</span>
+                    <span class="n">found</span> <span class="o">=</span> <span class="n">d</span>
+                    <span class="k">break</span>
+            <span class="k">except</span> <span class="ne">RuntimeError</span><span class="p">:</span>
+                <span class="c1"># Window has disappeared</span>
+                <span class="n">delete</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">delete</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">dialogs</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">found</span></div>
 
 
 <div class="viewcode-block" id="Gui.addStatusbarButtons"><a class="viewcode-back" href="../../ref/gui.guimain.html#gui.guimain.Gui.addStatusbarButtons">[docs]</a>    <span class="k">def</span> <span class="nf">addStatusbarButtons</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">actions</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
@@ -1374,6 +1381,8 @@
 <span class="sd">    running pyFormex GUI processes, if any.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">windowname</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">Version</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">gl3</span><span class="p">:</span>
+        <span class="n">windowname</span> <span class="o">+=</span> <span class="s1">&#39;--gl3&#39;</span>
     <span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
     <span class="n">running</span> <span class="o">=</span> <span class="p">[]</span>
 
@@ -1485,9 +1494,9 @@
     <span class="c1">#</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Arguments left after constructing the QApplication: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">args</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">INFO</span><span class="p">)</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Arguments left after constructing the QApplication: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">app</span><span class="o">.</span><span class="n">arguments</span><span class="p">()),</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">INFO</span><span class="p">)</span>
-    <span class="c1">#pf.options.debug = 0</span>
-    <span class="c1"># As far as I have been testing this, the args passed to the Qt application are</span>
-    <span class="c1"># NOT acknowledged and neither are they removed!!</span>
+    <span class="c1"># TODO: decide how to use the args or remove this</span>
+    <span class="c1"># As far as I have been testing this, the args passed to the Qt application</span>
+    <span class="c1"># are NOT acknowledged and neither are they removed!!</span>
 
 
     <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Setting application attributes&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">INFO</span><span class="p">)</span>
@@ -1506,7 +1515,8 @@
     <span class="n">pf</span><span class="o">.</span><span class="n">app</span><span class="o">.</span><span class="n">lastWindowClosed</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">app</span><span class="o">.</span><span class="n">quit</span><span class="p">)</span>
 
     <span class="c1"># Set OpenGL format and check if we have DRI</span>
-    <span class="n">dri</span> <span class="o">=</span> <span class="n">hasDRI</span><span class="p">()</span>
+    <span class="n">qtgl</span><span class="o">.</span><span class="n">setOpenGLFormat</span><span class="p">()</span>
+    <span class="n">dri</span> <span class="o">=</span> <span class="n">qtgl</span><span class="o">.</span><span class="n">hasDRI</span><span class="p">()</span>
 
     <span class="c1"># Check for existing pyFormex processes</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Checking for running pyFormex&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">INFO</span><span class="p">)</span>
@@ -1648,10 +1658,8 @@
         <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">processEvents</span><span class="p">()</span>
         <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">viewports</span><span class="o">.</span><span class="n">changeLayout</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
         <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">viewports</span><span class="o">.</span><span class="n">setCurrent</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
-        <span class="c1">#pf.canvas = pf.GUI.viewports.current</span>
         <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">setRenderMode</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;draw/rendermode&#39;</span><span class="p">])</span>
         <span class="n">draw</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
-
         <span class="c1"># set canvas background</span>
         <span class="c1"># (does not work before a draw.reset, do not know why)</span>
         <span class="n">pf</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">setBackground</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;canvas/bgcolor&#39;</span><span class="p">],</span>
@@ -1740,6 +1748,15 @@
     <span class="n">pf</span><span class="o">.</span><span class="n">app_started</span> <span class="o">=</span> <span class="kc">True</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">processEvents</span><span class="p">()</span>
 
+    <span class="c1">##### GUI ready ########</span>
+    <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">runall</span><span class="p">:</span>
+       <span class="kn">from</span> <span class="nn">pyformex.appsdir.RunAll</span> <span class="k">import</span> <span class="n">runAll</span>
+       <span class="n">runAll</span><span class="p">(</span><span class="n">count</span><span class="o">=</span><span class="n">pf</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">runall</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+       <span class="c1"># TODO: should we continue or exit here?</span>
+       <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+       <span class="n">pf</span><span class="o">.</span><span class="n">app</span><span class="o">.</span><span class="n">quit</span><span class="p">()</span>
+       <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">()</span>
+
     <span class="c1"># load last project</span>
     <span class="c1">#</span>
     <span class="c1">#  TODO</span>
@@ -1776,7 +1793,7 @@
         <span class="p">}</span></div>
 
 
-<span class="n">easter_egg</span><span class="o">=</span><span class="s1">&#39;ZnJvbSBkYXRldGltZSBpbXBvcnQgZGF0ZQp0b2RheSA9IGRhdGUudG9kYXkoKQppZiB0b2RheSA8IGRhdGUoMjAxOSw2LDEpIG9yIHRvZGF5ID4gZGF0ZSgyMDE5LDYsMzApOgogICAgZXhpdCgpCmNsZWFyKCkKdGV4dCA9ICdweUZvcm1leCAqMTUgeWVhcnMqIDotKSAnKjMKRiA9IEZvcm1leCgnNDowMTIzJykucmVwbGljKGxlbih0ZXh0KSkKZGEgPSAwLjAwNQpuPTEwMApyID0gbGlzdChyYW5nZShuKSkKRkEgPSBOb25lCmZvciBpIGluIHIgKyByWzo6LTFdOgogICAgYSA9IGkqZGEKICAgIHRvcnNlID0gbGFtYmRhIHgsIHksIHo6IFt4LCBjb3MoYSp4KSp5LXNpbihhKngpKnosIGNvcyhhKngpKnorc2luKGEqeCkqeV0KICAgIEcgPSBGLm1hcCh0b3JzZSkKICAgIEdBID0gZHJhd1RleHQodGV4dCxzaXplPTQwLHBvcz0oMTAsMjAwKSxncmlkPUcpCiAgICB1bmRyYXcoRkEpCiAgICBGQSA9IEdBCiAgICBzbGVlcCgwLjAxKQphdXRvZ2xvYmFscz1Ob25lCg==&#39;</span>
+<span class="n">easter_egg</span><span class="o">=</span><span class="s1">&#39;&#39;</span>
 
 <div class="viewcode-block" id="runGUI"><a class="viewcode-back" href="../../ref/gui.guimain.html#gui.guimain.runGUI">[docs]</a><span class="k">def</span> <span class="nf">runGUI</span><span class="p">():</span>
     <span class="sd">&quot;&quot;&quot;Go into interactive mode&quot;&quot;&quot;</span>
@@ -1793,7 +1810,7 @@
 
     <span class="n">pf</span><span class="o">.</span><span class="n">interactive</span> <span class="o">=</span> <span class="kc">True</span>
 
-    <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;gui/easter_egg&#39;</span><span class="p">]</span> <span class="ow">and</span> <span class="kc">True</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">easter_egg</span><span class="p">:</span>
         <span class="n">pf</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Show easter egg&quot;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">DEBUG</span><span class="o">.</span><span class="n">INFO</span><span class="p">)</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">draw</span><span class="o">.</span><span class="n">playScript</span><span class="p">(</span><span class="n">easter_egg</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">&#39;egg&#39;</span><span class="p">)</span>
@@ -1824,7 +1841,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -1832,7 +1849,7 @@
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 25, 2021.
+      Last updated on Mar 24, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

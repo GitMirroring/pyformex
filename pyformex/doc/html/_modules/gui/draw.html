@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>gui.draw &#8212; pyFormex 2.4 documentation</title>
+    <title>gui.draw &#8212; pyFormex 2.5 documentation</title>
 
     <link rel="stylesheet" href="../../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,12 +97,12 @@
   <h1>Source code for gui.draw</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 2.4  (Thu Feb 25 10:34:28 CET 2021)</span>
+<span class="c1">##  This file is part of pyFormex 2.5  (Wed Mar 24 20:37:37 CET 2021)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
 <span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
-<span class="c1">##  Copyright 2004-2020 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Copyright 2004-2021 (C) Benedict Verhegghe (bverheg@gmail.com)</span>
 <span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
 <span class="c1">##</span>
 <span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
@@ -135,19 +135,21 @@
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">coords</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">Path</span>
+<span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">colors</span>
 <span class="kn">from</span> <span class="nn">pyformex.attributes</span> <span class="k">import</span> <span class="n">Attributes</span>
 <span class="kn">from</span> <span class="nn">pyformex.formex</span> <span class="k">import</span> <span class="n">Formex</span><span class="p">,</span> <span class="n">connect</span>
-<span class="kn">from</span> <span class="nn">pyformex.gui</span> <span class="k">import</span> <span class="n">widgets</span><span class="p">,</span> <span class="n">QtCore</span>
+<span class="kn">from</span> <span class="nn">pyformex.gui</span> <span class="k">import</span> <span class="n">dialogs</span>
+<span class="kn">from</span> <span class="nn">pyformex.gui</span> <span class="k">import</span> <span class="n">widgets</span>
+<span class="kn">from</span> <span class="nn">pyformex.gui</span> <span class="k">import</span> <span class="n">QtCore</span>
 <span class="kn">from</span> <span class="nn">pyformex.gui</span> <span class="k">import</span> <span class="n">toolbar</span>
 <span class="kn">from</span> <span class="nn">pyformex.gui</span> <span class="k">import</span> <span class="n">image</span>
 <span class="kn">from</span> <span class="nn">pyformex.gui</span> <span class="k">import</span> <span class="n">drawlock</span>
-<span class="kn">from</span> <span class="nn">pyformex.opengl</span> <span class="k">import</span> <span class="n">colors</span><span class="p">,</span> <span class="n">actors</span><span class="p">,</span> <span class="n">decors</span>
+<span class="kn">from</span> <span class="nn">pyformex.opengl</span> <span class="k">import</span> <span class="n">actors</span><span class="p">,</span> <span class="n">decors</span>
 
 <span class="c1"># Extra things that we want in the scripting language</span>
-<span class="kn">from</span> <span class="nn">pyformex.gui.widgets</span> <span class="k">import</span> <span class="n">Dialog</span><span class="p">,</span> <span class="n">_I</span><span class="p">,</span> <span class="n">_G</span><span class="p">,</span> <span class="n">_C</span><span class="p">,</span> <span class="n">_T</span>
 <span class="kn">from</span> <span class="nn">pyformex.script</span> <span class="k">import</span> <span class="o">*</span>
 <span class="kn">from</span> <span class="nn">pyformex.lazy</span> <span class="k">import</span> <span class="o">*</span>
-<span class="kn">from</span> <span class="nn">pyformex.opengl.colors</span> <span class="k">import</span> <span class="o">*</span>
+<span class="kn">from</span> <span class="nn">pyformex.gui.widgets</span> <span class="k">import</span> <span class="n">Dialog</span><span class="p">,</span> <span class="n">_I</span><span class="p">,</span> <span class="n">_C</span><span class="p">,</span> <span class="n">_G</span><span class="p">,</span> <span class="n">_T</span>
 <span class="kn">from</span> <span class="nn">pyformex.gui.toolbar</span> <span class="k">import</span> <span class="n">timeout</span>
 <span class="kn">from</span> <span class="nn">pyformex.gui</span> <span class="k">import</span> <span class="n">image</span>
 <span class="kn">from</span> <span class="nn">pyformex.gui</span> <span class="k">import</span> <span class="n">views</span>
@@ -212,17 +214,17 @@
         <span class="k">return</span> <span class="n">w</span><span class="o">.</span><span class="n">getResults</span><span class="p">()</span></div>
 
 
-<div class="viewcode-block" id="showInfo"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.showInfo">[docs]</a><span class="k">def</span> <span class="nf">showInfo</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">actions</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;OK&#39;</span><span class="p">],</span> <span class="n">modal</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<div class="viewcode-block" id="showInfo"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.showInfo">[docs]</a><span class="k">def</span> <span class="nf">showInfo</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">actions</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;OK&#39;</span><span class="p">],</span> <span class="n">modal</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Show an informational message and wait for user acknowledgement.&quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="n">showMessage</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">actions</span><span class="p">,</span> <span class="s1">&#39;info&#39;</span><span class="p">,</span> <span class="n">modal</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">showMessage</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">actions</span><span class="p">,</span> <span class="s1">&#39;info&#39;</span><span class="p">,</span> <span class="n">modal</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span></div>
 
-<div class="viewcode-block" id="warning"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.warning">[docs]</a><span class="k">def</span> <span class="nf">warning</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">actions</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;OK&#39;</span><span class="p">]):</span>
+<div class="viewcode-block" id="warning"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.warning">[docs]</a><span class="k">def</span> <span class="nf">warning</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">actions</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;OK&#39;</span><span class="p">],</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Show a warning message and wait for user acknowledgement.&quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="n">showMessage</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">actions</span><span class="p">,</span> <span class="s1">&#39;warning&#39;</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">showMessage</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">actions</span><span class="p">,</span> <span class="s1">&#39;warning&#39;</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span></div>
 
-<div class="viewcode-block" id="error"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.error">[docs]</a><span class="k">def</span> <span class="nf">error</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">actions</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;OK&#39;</span><span class="p">]):</span>
+<div class="viewcode-block" id="error"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.error">[docs]</a><span class="k">def</span> <span class="nf">error</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">actions</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;OK&#39;</span><span class="p">],</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Show an error message and wait for user acknowledgement.&quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="n">showMessage</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">actions</span><span class="p">,</span> <span class="s1">&#39;error&#39;</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">showMessage</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">actions</span><span class="p">,</span> <span class="s1">&#39;error&#39;</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="ask"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.ask">[docs]</a><span class="k">def</span> <span class="nf">ask</span><span class="p">(</span><span class="n">question</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
@@ -476,18 +478,6 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">return</span> <span class="n">_dialog_widget</span></div>
 
-<span class="c1"># def dialogAccepted():</span>
-<span class="c1">#     &quot;&quot;&quot;Returns True if the last askItems() dialog was accepted.&quot;&quot;&quot;</span>
-<span class="c1">#     return _dialog_result == widgets.ACCEPTED</span>
-
-<span class="c1"># def dialogRejected():</span>
-<span class="c1">#     &quot;&quot;&quot;Returns True if the last askItems() dialog was rejected.&quot;&quot;&quot;</span>
-<span class="c1">#     return _dialog_result == widgets.REJECTED</span>
-
-<span class="c1"># def dialogTimedOut():</span>
-<span class="c1">#     &quot;&quot;&quot;Returns True if the last askItems() dialog timed out.&quot;&quot;&quot;</span>
-<span class="c1">#     return _dialog_result == widgets.TIMEOUT</span>
-
 
 <div class="viewcode-block" id="selectItems"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.selectItems">[docs]</a><span class="k">def</span> <span class="nf">selectItems</span><span class="p">(</span><span class="n">choices</span><span class="p">,</span> <span class="n">caption</span><span class="o">=</span><span class="s1">&#39;Select from list&#39;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="p">[],</span> <span class="n">single</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
                 <span class="n">check</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">sort</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
@@ -512,60 +502,34 @@
      <span class="k">return</span> <span class="n">res</span></div>
 
 
-<div class="viewcode-block" id="askFile"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.askFile">[docs]</a><span class="k">def</span> <span class="nf">askFile</span><span class="p">(</span><span class="n">cur</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">,</span> <span class="n">exist</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">multi</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">compr</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-            <span class="n">change</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">caption</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">sidebar</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
+<div class="viewcode-block" id="askFile"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.askFile">[docs]</a><span class="k">def</span> <span class="nf">askFile</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;file&#39;</span><span class="p">,</span> <span class="n">compr</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="n">timeout</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">caption</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">sidebar</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">extra</span><span class="o">=</span><span class="p">[],</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Ask for one or more files using a customized file dialog.</span>
 
-<span class="sd">    This is like :func:`askFileName` but returns a Dict with the full</span>
-<span class="sd">    dialog results instead of the filename(s) themselves. This is</span>
-<span class="sd">    especially intended for file types that add custom fields to the</span>
-<span class="sd">    FileDialog.</span>
+<span class="sd">    Shows a modal :class:`FileDialog` and allows the user to select file(s)</span>
+<span class="sd">    according to the parameters. See the :class:`FileDialog` for the meaning</span>
+<span class="sd">    of the parameters. The timeout parameter is passed to</span>
+<span class="sd">    :meth:`FileDialog.getresults`.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
-<span class="sd">    Dict | None</span>
-<span class="sd">        A Dict with the results of the file dialog. If the user accepted the</span>
-<span class="sd">        selection, the Dict has at least a key &#39;fn&#39; holding the selected</span>
-<span class="sd">        filename(s): a single file name is if `multi` is False, or a list of</span>
-<span class="sd">        file names if `multi` is True. If the user canceled the selection</span>
-<span class="sd">        process, the Dict is empty.</span>
+<span class="sd">    dict</span>
+<span class="sd">        A dict with the results of the :class:`FileDialog`. If the user</span>
+<span class="sd">        canceled the selection process, the dict is empty.</span>
+<span class="sd">        If the user accepted the selection, the dict has at least a key</span>
+<span class="sd">        &#39;filename&#39; with the selection: a single Path, except for &#39;multi&#39;</span>
+<span class="sd">        mode, which returns a list of Path.</span>
+<span class="sd">        More keys are present if the dialog contains more input items,</span>
+<span class="sd">        either specified in the extra argument, or forced by some specific</span>
+<span class="sd">        filter.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">cur</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">cur</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;workdir&#39;</span><span class="p">]</span>
-    <span class="n">cur</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">cur</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">cur</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
-        <span class="n">fn</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">fn</span> <span class="o">=</span> <span class="n">cur</span><span class="o">.</span><span class="n">name</span>
-        <span class="n">cur</span> <span class="o">=</span> <span class="n">cur</span><span class="o">.</span><span class="n">parent</span>
     <span class="k">if</span> <span class="nb">filter</span> <span class="o">==</span> <span class="s1">&#39;pgf&#39;</span><span class="p">:</span>
-        <span class="n">w</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">GeometryFileDialog</span><span class="p">(</span><span class="n">cur</span><span class="p">,</span> <span class="nb">filter</span><span class="p">,</span> <span class="n">exist</span><span class="p">,</span> <span class="n">compr</span><span class="o">=</span><span class="n">compr</span><span class="p">,</span> <span class="n">caption</span><span class="o">=</span><span class="n">caption</span><span class="p">,</span> <span class="n">sidebar</span><span class="o">=</span><span class="n">sidebar</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+        <span class="n">_Dialog</span> <span class="o">=</span> <span class="n">dialogs</span><span class="o">.</span><span class="n">GeometryFileDialog</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">w</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">FileDialog</span><span class="p">(</span><span class="n">cur</span><span class="p">,</span> <span class="nb">filter</span><span class="p">,</span> <span class="n">exist</span><span class="p">,</span> <span class="n">multi</span><span class="o">=</span><span class="n">multi</span><span class="p">,</span> <span class="n">compr</span><span class="o">=</span><span class="n">compr</span><span class="p">,</span> <span class="n">caption</span><span class="o">=</span><span class="n">caption</span><span class="p">,</span> <span class="n">sidebar</span><span class="o">=</span><span class="n">sidebar</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">fn</span><span class="p">:</span>
-        <span class="n">w</span><span class="o">.</span><span class="n">selectFile</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
-    <span class="n">res</span> <span class="o">=</span> <span class="n">w</span><span class="o">.</span><span class="n">getResults</span><span class="p">(</span><span class="n">timeout</span><span class="p">)</span>  <span class="c1"># results dict</span>
-    <span class="n">_dialog_result</span> <span class="o">=</span> <span class="n">w</span><span class="o">.</span><span class="n">result</span><span class="p">()</span>  <span class="c1"># Accepted, rejected or timeout</span>
-    <span class="k">if</span> <span class="n">res</span><span class="p">:</span>
-        <span class="n">fn</span> <span class="o">=</span> <span class="n">res</span><span class="o">.</span><span class="n">fn</span>
-        <span class="c1">#print(f&quot;Original: {fn}&quot;)</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">exist</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">multi</span><span class="p">:</span>
-            <span class="c1"># Check and force extension for single new file</span>
-            <span class="n">filtr</span> <span class="o">=</span> <span class="n">w</span><span class="o">.</span><span class="n">selectedNameFilter</span><span class="p">()</span>
-            <span class="c1">#print(filtr)</span>
-            <span class="n">okext</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">fileTypesFromFilter</span><span class="p">(</span><span class="n">filtr</span><span class="p">)</span>
-            <span class="c1">#print(f&quot;Selected filter: {w.selectedNameFilter()}&quot;)</span>
-            <span class="c1">#print(f&quot;Accepted extensions: {okext}&quot;)</span>
-            <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="s1">&#39;&#39;</span> <span class="ow">in</span> <span class="n">okext</span> <span class="ow">or</span> <span class="n">fn</span><span class="o">.</span><span class="n">filetype</span><span class="p">()</span> <span class="ow">in</span> <span class="n">okext</span><span class="p">):</span>
-                <span class="n">res</span><span class="o">.</span><span class="n">fn</span> <span class="o">=</span> <span class="n">fn</span> <span class="o">=</span> <span class="n">fn</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="o">+</span><span class="n">okext</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
-            <span class="c1">#print(f&quot;Got filename {fn}&quot;)</span>
-
-        <span class="k">if</span> <span class="n">fn</span> <span class="ow">and</span> <span class="n">change</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">multi</span><span class="p">:</span>
-                <span class="n">cur</span> <span class="o">=</span> <span class="n">fn</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="n">cur</span> <span class="o">=</span> <span class="n">fn</span>
-            <span class="n">chdir</span><span class="p">(</span><span class="n">cur</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span>
+        <span class="n">_Dialog</span> <span class="o">=</span> <span class="n">dialogs</span><span class="o">.</span><span class="n">FileDialog</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">_Dialog</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="nb">filter</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="n">mode</span><span class="p">,</span> <span class="n">compr</span><span class="o">=</span><span class="n">compr</span><span class="p">,</span>
+                <span class="n">caption</span><span class="o">=</span><span class="n">caption</span><span class="p">,</span> <span class="n">sidebar</span><span class="o">=</span><span class="n">sidebar</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+    <span class="n">res</span> <span class="o">=</span> <span class="n">w</span><span class="o">.</span><span class="n">getResults</span><span class="p">(</span><span class="n">timeout</span><span class="o">=</span><span class="n">timeout</span><span class="p">)</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">update</span><span class="p">()</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">app</span><span class="o">.</span><span class="n">processEvents</span><span class="p">()</span>
     <span class="k">return</span> <span class="n">res</span></div>
@@ -589,12 +553,14 @@
 <span class="sd">        through the :func:`utils.fileDescription` function to create the</span>
 <span class="sd">        actual filter set. If multiple filters are included, the user can</span>
 <span class="sd">        switch between them in the dialog.</span>
-<span class="sd">    exist: bool</span>
-<span class="sd">        If True, the filename must exist. The default (False) will</span>
-<span class="sd">        allow a new file to be created or an existing to be used.</span>
-<span class="sd">    multi: bool</span>
-<span class="sd">        If True, allows the user to pick multiple file names</span>
-<span class="sd">        in a single operation.</span>
+<span class="sd">    mode: str</span>
+<span class="sd">        Determines what can be selected. One of:</span>
+
+<span class="sd">        - &#39;file&#39;: select a file (existing or not). This is the default.</span>
+<span class="sd">        - &#39;exist&#39;: select an existing file</span>
+<span class="sd">        - &#39;dir&#39;: select an existing directory (widget allows to create a new)</span>
+<span class="sd">        - &#39;any&#39;: select a file (existing or not) or a directory</span>
+<span class="sd">        - &#39;multi&#39;: select multiple existing paths from the same directory</span>
 <span class="sd">    compr: bool</span>
 <span class="sd">        If True, the specified filter pattern will be extended with</span>
 <span class="sd">        the corresponding compressed file types. For example, a filter</span>
@@ -621,9 +587,15 @@
 <span class="sd">        The selected file Path(s) if the user accepted the dialog, or None</span>
 <span class="sd">        if the user canceled the dialog.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;exist&#39;</span><span class="p">,</span> <span class="s1">&#39;multi&#39;</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">kargs</span><span class="p">:</span>
+            <span class="n">utils</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s1">&#39;deprecated_filemode&#39;</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">kargs</span><span class="p">[</span><span class="n">key</span><span class="p">]:</span>
+                <span class="n">kargs</span><span class="p">[</span><span class="s1">&#39;mode&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">key</span>
+            <span class="k">del</span> <span class="n">kargs</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
     <span class="n">res</span> <span class="o">=</span> <span class="n">askFile</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">res</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">res</span><span class="o">.</span><span class="n">fn</span>
+        <span class="k">return</span> <span class="n">res</span><span class="p">[</span><span class="s1">&#39;filename&#39;</span><span class="p">]</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">return</span> <span class="kc">None</span></div>
 
@@ -635,12 +607,12 @@
 <span class="sd">    This is a convenience function for calling askFilename with the</span>
 <span class="sd">    argument exist=False.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="n">askFilename</span><span class="p">(</span><span class="n">cur</span><span class="o">=</span><span class="n">cur</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="nb">filter</span><span class="p">,</span> <span class="n">exist</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">multi</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="k">return</span> <span class="n">askFilename</span><span class="p">(</span><span class="n">cur</span><span class="o">=</span><span class="n">cur</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="nb">filter</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;file&#39;</span><span class="p">,</span>
                        <span class="n">compr</span><span class="o">=</span><span class="n">compr</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="n">timeout</span><span class="p">,</span> <span class="n">caption</span><span class="o">=</span><span class="n">caption</span><span class="p">,</span>
                        <span class="n">sidebar</span><span class="o">=</span><span class="n">sidebar</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="askDirname"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.askDirname">[docs]</a><span class="k">def</span> <span class="nf">askDirname</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">change</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">byfile</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">caption</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="askDirname"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.askDirname">[docs]</a><span class="k">def</span> <span class="nf">askDirname</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">change</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">byfile</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Interactively select a directory and change the current workdir.</span>
 
 <span class="sd">    The user is asked to select a directory through the standard file</span>
@@ -650,30 +622,32 @@
 <span class="sd">    The selected directory becomes the new working directory, unless the</span>
 <span class="sd">    user canceled the operation, or the change parameter was set to False.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">path</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">path</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;workdir&#39;</span><span class="p">]</span>
-    <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">path</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
-        <span class="n">path</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">parent</span>
-    <span class="k">if</span> <span class="n">byfile</span><span class="p">:</span>
-        <span class="n">dirmode</span> <span class="o">=</span> <span class="s1">&#39;auto&#39;</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">dirmode</span> <span class="o">=</span> <span class="kc">True</span>
-    <span class="n">fn</span> <span class="o">=</span> <span class="n">widgets</span><span class="o">.</span><span class="n">FileDialog</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s1">&#39;*&#39;</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="n">dirmode</span><span class="p">,</span> <span class="n">caption</span><span class="o">=</span><span class="n">caption</span><span class="p">)</span><span class="o">.</span><span class="n">getFilename</span><span class="p">()</span>
-    <span class="k">if</span> <span class="n">fn</span><span class="p">:</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">fn</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
-            <span class="n">fn</span> <span class="o">=</span> <span class="n">fn</span><span class="o">.</span><span class="n">parent</span>
+    <span class="c1"># if path is None:</span>
+    <span class="c1">#     path = pf.cfg[&#39;workdir&#39;]</span>
+    <span class="c1"># path = Path(path)</span>
+    <span class="c1"># if not path.is_dir():</span>
+    <span class="c1">#     path = path.parent</span>
+    <span class="n">mode</span> <span class="o">=</span> <span class="s1">&#39;any&#39;</span> <span class="k">if</span> <span class="n">byfile</span> <span class="k">else</span> <span class="s1">&#39;dir&#39;</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">dialogs</span><span class="o">.</span><span class="n">FileDialog</span><span class="p">(</span>
+        <span class="n">path</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="s1">&#39;*&#39;</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="n">mode</span><span class="p">,</span> <span class="n">chdir</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kargs</span><span class="p">)</span>
+    <span class="n">res</span> <span class="o">=</span> <span class="n">w</span><span class="o">.</span><span class="n">getResults</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">res</span><span class="p">:</span>
+        <span class="n">dirname</span> <span class="o">=</span> <span class="n">res</span><span class="p">[</span><span class="s1">&#39;filename&#39;</span><span class="p">]</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">dirname</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+            <span class="n">dirname</span> <span class="o">=</span> <span class="n">dirname</span><span class="o">.</span><span class="n">parent</span>
         <span class="k">if</span> <span class="n">change</span><span class="p">:</span>
-            <span class="n">chdir</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
+            <span class="n">chdir</span><span class="p">(</span><span class="n">dirname</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">dirname</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="o">.</span><span class="n">update</span><span class="p">()</span>
     <span class="n">pf</span><span class="o">.</span><span class="n">app</span><span class="o">.</span><span class="n">processEvents</span><span class="p">()</span>
-    <span class="k">return</span> <span class="n">fn</span></div>
+    <span class="k">return</span> <span class="n">dirname</span></div>
 
 
 <span class="k">def</span> <span class="nf">askImageFile</span><span class="p">(</span><span class="n">fn</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">compr</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">fn</span><span class="p">:</span>
         <span class="n">fn</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">cfg</span><span class="p">[</span><span class="s1">&#39;pyformexdir&#39;</span><span class="p">]</span>
-    <span class="k">return</span> <span class="n">askFilename</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;img&#39;</span><span class="p">,</span> <span class="s1">&#39;all&#39;</span><span class="p">],</span> <span class="n">multi</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">exist</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">askFilename</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;img&#39;</span><span class="p">,</span> <span class="s1">&#39;all&#39;</span><span class="p">],</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;exist&#39;</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="checkWorkdir"><a class="viewcode-back" href="../../ref/gui.draw.html#gui.draw.checkWorkdir">[docs]</a><span class="k">def</span> <span class="nf">checkWorkdir</span><span class="p">():</span>
@@ -2236,17 +2210,19 @@
 <span class="sd">    See also :func:`drawImage`.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="kn">from</span> <span class="nn">pyformex.plugins.imagearray</span> <span class="k">import</span> <span class="n">qimage2glcolor</span><span class="p">,</span> <span class="n">resizeImage</span>
-    <span class="kn">from</span> <span class="nn">pyformex.opengl.colors</span> <span class="k">import</span> <span class="n">GLcolorA</span>
+    <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">colors</span>
 
     <span class="k">with</span> <span class="n">busyCursor</span><span class="p">():</span>
         <span class="c1"># Create the colors</span>
         <span class="c1">#print(&quot;TYPE %s&quot; % type(image))</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
             <span class="c1"># undocumented feature: allow direct draw of 2d array</span>
-            <span class="n">color</span> <span class="o">=</span> <span class="n">GLcolorA</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>
+            <span class="n">color</span> <span class="o">=</span> <span class="n">image</span>
+            <span class="k">if</span> <span class="n">color</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="s1">&#39;i&#39;</span><span class="p">:</span>
+                <span class="n">color</span> <span class="o">=</span> <span class="n">color</span> <span class="o">/</span> <span class="mi">255</span>
             <span class="n">nx</span><span class="p">,</span> <span class="n">ny</span> <span class="o">=</span> <span class="n">color</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span>
             <span class="n">colortable</span> <span class="o">=</span> <span class="kc">None</span>
-            <span class="nb">print</span><span class="p">(</span><span class="n">color</span><span class="p">)</span>
+            <span class="c1">#print(color)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">image</span> <span class="o">=</span> <span class="n">resizeImage</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">nx</span><span class="p">,</span> <span class="n">ny</span><span class="p">)</span>
             <span class="n">nx</span><span class="p">,</span> <span class="n">ny</span> <span class="o">=</span> <span class="n">image</span><span class="o">.</span><span class="n">width</span><span class="p">(),</span> <span class="n">image</span><span class="o">.</span><span class="n">height</span><span class="p">()</span>
@@ -2919,7 +2895,7 @@
         <li class="right" >
           <a href="../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -2927,7 +2903,7 @@
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 25, 2021.
+      Last updated on Mar 24, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

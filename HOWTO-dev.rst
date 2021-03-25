@@ -191,6 +191,10 @@ official relererase number::
   - SpaceTrussRoof_abq
   - WebGL
 
+.. The above could be automated with
+   pyformex examples.FePlast ++ examples.SpaceTrussRoof_abq ++ examples.WebGL
+
+
 - Create updated documentation, in sphinx ::
 
    make html

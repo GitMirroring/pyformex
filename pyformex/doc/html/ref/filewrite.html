@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>17. filewrite — Write geometry to file in a whole number of formats. &#8212; pyFormex 2.4 documentation</title>
+    <title>20. filewrite — Write geometry to file in a whole number of formats. &#8212; pyFormex 2.5 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -43,8 +43,8 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="18. geometry — A generic interface to the Coords transformation methods" href="geometry.html" />
-    <link rel="prev" title="16. fileread — Read geometry from files in a number of formats." href="fileread.html" />
+    <link rel="next" title="21. flatkeydb — Flat Text File Database." href="flatkeydb.html" />
+    <link rel="prev" title="19. fileread — Read geometry from files in a number of formats." href="fileread.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -66,12 +66,12 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="geometry.html" title="18. geometry — A generic interface to the Coords transformation methods"
+          <a href="flatkeydb.html" title="21. flatkeydb — Flat Text File Database."
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="fileread.html" title="16. fileread — Read geometry from files in a number of formats."
+          <a href="fileread.html" title="19. fileread — Read geometry from files in a number of formats."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -83,18 +83,18 @@
 
   <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">17. <code class="docutils literal notranslate"><span class="pre">filewrite</span></code> — Write geometry to file in a whole number of formats.</a><ul>
-<li><a class="reference internal" href="#functions-defined-in-module-filewrite">17.1. Functions defined in module filewrite</a></li>
+<li><a class="reference internal" href="#">20. <code class="docutils literal notranslate"><span class="pre">filewrite</span></code> — Write geometry to file in a whole number of formats.</a><ul>
+<li><a class="reference internal" href="#functions-defined-in-module-filewrite">20.1. Functions defined in module filewrite</a></li>
 </ul>
 </li>
 </ul>
 
   <h4>Previous topic</h4>
   <p class="topless"><a href="fileread.html"
-                        title="previous chapter">16. <code class="docutils literal notranslate"><span class="pre">fileread</span></code> — Read geometry from files in a number of formats.</a></p>
+                        title="previous chapter">19. <code class="docutils literal notranslate"><span class="pre">fileread</span></code> — Read geometry from files in a number of formats.</a></p>
   <h4>Next topic</h4>
-  <p class="topless"><a href="geometry.html"
-                        title="next chapter">18. <code class="docutils literal notranslate"><span class="pre">geometry</span></code> — A generic interface to the Coords transformation methods</a></p>
+  <p class="topless"><a href="flatkeydb.html"
+                        title="next chapter">21. <code class="docutils literal notranslate"><span class="pre">flatkeydb</span></code> — Flat Text File Database.</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -117,14 +117,16 @@
           <div class="body" role="main">
             
   <div class="section" id="module-filewrite">
-<span id="filewrite-write-geometry-to-file-in-a-whole-number-of-formats"></span><span id="sec-ref-filewrite"></span><h1>17. <a class="reference internal" href="#module-filewrite" title="filewrite: Write geometry to file in a whole number of formats."><code class="xref py py-mod docutils literal notranslate"><span class="pre">filewrite</span></code></a> — Write geometry to file in a whole number of formats.<a class="headerlink" href="#module-filewrite" title="Permalink to this headline">¶</a></h1>
+<span id="filewrite-write-geometry-to-file-in-a-whole-number-of-formats"></span><span id="sec-ref-filewrite"></span><h1>20. <a class="reference internal" href="#module-filewrite" title="filewrite: Write geometry to file in a whole number of formats."><code class="xref py py-mod docutils literal notranslate"><span class="pre">filewrite</span></code></a> — Write geometry to file in a whole number of formats.<a class="headerlink" href="#module-filewrite" title="Permalink to this headline">¶</a></h1>
 <p>This module defines both the basic routines to write geometrical data
 to a file and the specialized exporters to write files in a number of
 well known standardized formats.</p>
-<p>The basic routines are very versatile as well as optimizedand allow to
+<p>Most of the exporters support transparent compression of the output files
+by just specifying a file name that ends in ‘.gz’ or ‘.bz2’.</p>
+<p>The basic routines are very versatile as well as optimized and allow to
 easily create new exporters for other formats.</p>
 <div class="section" id="functions-defined-in-module-filewrite">
-<h2>17.1. Functions defined in module filewrite<a class="headerlink" href="#functions-defined-in-module-filewrite" title="Permalink to this headline">¶</a></h2>
+<h2>20.1. Functions defined in module filewrite<a class="headerlink" href="#functions-defined-in-module-filewrite" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="filewrite.writePGF">
 <code class="descclassname">filewrite.</code><code class="descname">writePGF</code><span class="sig-paren">(</span><em>filename</em>, <em>objects</em>, <em>sep=' '</em>, <em>mode='w'</em>, <em>shortlines=False</em>, <em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/filewrite.html#writePGF"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#filewrite.writePGF" title="Permalink to this definition">¶</a></dt>
@@ -133,20 +135,48 @@ easily create new exporters for other formats.</p>
 native format that can be efficiently read back into pyFormex.
 The format is portable over different pyFormex versions and
 even to other software.</p>
-<ul class="simple">
-<li><cite>filename</cite>: the name of the file to be written. If it ends with ‘.gz’
-or ‘.bz2’, the file will be compressed with gzip or bzip2, respectively.</li>
-<li><cite>objects</cite>: a list or a dictionary. If it is a dictionary,
-the objects will be saved with the key values as there names.
-Objects that can not be exported to a Geometry File will be
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>filename</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – The name of the file to be written. Usually this has a suffix ‘.pgf’.
+If a ‘.gz’ or ‘.bz2’ is added, the file will be compressed with gzip
+or bzip2, respectively.</li>
+<li><strong>objects</strong> (<em>object | list | dict</em>) – One or more objects to be saved on the file.
+If it is a dictionary, the keys are saved in the file as the names
+of the objects.
+Objects that can not be exported to a pyFormex Geometry File are
 silently ignored.</li>
-<li><cite>mode</cite>: can be set to ‘a’ to append to an existing file.</li>
-<li><cite>sep</cite>: the string used to separate data. If set to an empty
-string, the data will be written in binary format and the resulting file
-will be smaller but less portable.</li>
-<li><cite>kargs</cite>: more arguments are passed to <a class="reference internal" href="geomfile.html#geomfile.GeometryFile.write" title="geomfile.GeometryFile.write"><code class="xref py py-meth docutils literal notranslate"><span class="pre">geomfile.GeometryFile.write()</span></code></a>.</li>
+<li><strong>mode</strong> (<em>'w' | 'a'</em>) – The mode in which to open the file. The default ‘w’ will overwrite
+an existing file. Use ‘a’ to append to an existing file.</li>
+<li><strong>sep</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – The string used to separate data. If set to an empty string, the
+data will be written in binary format and the resulting file
+will be smaller, but less portable.</li>
+<li><strong>**kargs</strong> – Extra keyword arguments are passed to
+<a class="reference internal" href="geomfile.html#geomfile.GeometryFile.write" title="geomfile.GeometryFile.write"><code class="xref py py-meth docutils literal notranslate"><span class="pre">write()</span></code></a>.</li>
 </ul>
-<p>Returns the number of objects written to the file.</p>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>int</em> – The number of objects that were written to the file.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">&#39;test_filewrite.pgf&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">M</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;quad4&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s1">&#39;tri3-u&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">writePGF</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">M</span><span class="p">)</span>
+<span class="go">1</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+<span class="go"># pyFormex Geometry File (http://pyformex.org) version=&#39;2.1&#39;; sep=&#39; &#39;</span>
+<span class="go"># objtype=&#39;Mesh&#39;; ncoords=4; nelems=2; nplex=3; props=False; normals=False; color=None; sep=&#39; &#39;; name=&#39;test_filewrite-0&#39;; eltype=&#39;tri3&#39;</span>
+<span class="go">0.0 0.0 0.0 1.0 0.0 0.0 1.0 1.0 0.0 0.0 1.0 0.0</span>
+<span class="go">0 1 2 2 3 0</span>
+<span class="go">&lt;BLANKLINE&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">remove</span><span class="p">()</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="function">
@@ -196,7 +226,7 @@ will be smaller but less portable.</li>
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
 <li><strong>fn</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – The output file name, commonly having a suffix ‘.obj’.</li>
-<li><strong>mesh</strong> (<a class="reference internal" href="mesh.html#mesh.Mesh" title="mesh.Mesh"><em>Mesh</em></a>) – The Mesh to write to the file.</li>
+<li><strong>mesh</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code>) – The Mesh to write to the file.</li>
 <li><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a><em>, </em><em>optional</em>) – Name of the Mesh to be written into the file. If not provided None
 and the Mesh has an .attrib.name, that name will be used.</li>
 </ul>
@@ -228,27 +258,36 @@ and the Mesh has an .attrib.name, that name will be used.</li>
 
 <dl class="function">
 <dt id="filewrite.writePLY">
-<code class="descclassname">filewrite.</code><code class="descname">writePLY</code><span class="sig-paren">(</span><em>fn</em>, <em>mesh</em>, <em>comment=None</em>, <em>color_table=None</em>, <em>binary=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/filewrite.html#writePLY"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#filewrite.writePLY" title="Permalink to this definition">¶</a></dt>
-<dd><p>Write a mesh to a file in PLY format.</p>
+<code class="descclassname">filewrite.</code><code class="descname">writePLY</code><span class="sig-paren">(</span><em>fn</em>, <em>coords</em>, <em>faces=None</em>, <em>*</em>, <em>edges=False</em>, <em>comment=None</em>, <em>vcolor=None</em>, <em>fcolor=None</em>, <em>ecolor=None</em>, <em>binary=False</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/filewrite.html#writePLY"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#filewrite.writePLY" title="Permalink to this definition">¶</a></dt>
+<dd><p>Write polygons to a file in PLY format.</p>
 <table class="docutils field-list" frame="void" rules="none">
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
 <tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
-<li><strong>fn</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – The output file name, commonly having a suffix ‘.ply’.</li>
-<li><strong>mesh</strong> (<a class="reference internal" href="mesh.html#mesh.Mesh" title="mesh.Mesh"><em>Mesh</em></a>) – The Mesh to write to the file.</li>
+<li><strong>fn</strong> (<a class="reference internal" href="../glossary.html#term-path-like"><span class="xref std std-term">path_like</span></a>) – The output file name, commonly having a suffix ‘.ply’.
+If the name ends in ‘.gz. or ‘.bz2’, the file will tranasparently
+be compressed.</li>
+<li><strong>coords</strong> (<a class="reference internal" href="../glossary.html#term-coords-like"><span class="xref std std-term">coords_like</span></a> | <code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code>) – A float array (ncoords, 3) with the coordinates of all vertices.
+As a convenience, if a <code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code> is specified, the coords and faces
+arguments are taken from the <code class="xref py py-attr docutils literal notranslate"><span class="pre">Mesh.coords</span></code> and :<cite>Mesh.elems</cite>
+attributes.</li>
+<li><strong>faces</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.9)"><em>dict</em></a>) – A dict where the keys are plexitudes (&lt;= mplex) and the values are
+the Connectivity tables of all the polygons of the plexitude.
+This should not be provided if a Mesh was given as the coords argument.</li>
 <li><strong>comment</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a><em>, </em><em>optional</em>) – An extra comment to add in the file header.</li>
+<li><strong>binary</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.9)"><em>bool</em></a>) – If True, a binary file is written. The default is ascii.</li>
 </ul>
 </td>
 </tr>
 </tbody>
 </table>
 <p class="rubric">Notes</p>
-<p>See <a class="reference external" href="https://en.wikipedia.org/wiki/PLY_(file_format)">https://en.wikipedia.org/wiki/PLY_(file_format)</a>).</p>
+<p>For PLY format, see <a class="reference external" href="https://en.wikipedia.org/wiki/PLY_(file_format)">https://en.wikipedia.org/wiki/PLY_(file_format)</a>).</p>
 <p class="rubric">Examples</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">&#39;test_filewrite.ply&#39;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">M</span> <span class="o">=</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">eltype</span><span class="o">=</span><span class="s1">&#39;quad4&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s1">&#39;tri3-u&#39;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">writePLY</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">M</span><span class="p">,</span> <span class="n">comment</span><span class="o">=</span><span class="s1">&#39;This is a test&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">writePLY</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">M</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span> <span class="p">{</span><span class="mi">3</span><span class="p">:</span><span class="n">M</span><span class="o">.</span><span class="n">elems</span><span class="p">},</span> <span class="n">comment</span><span class="o">=</span><span class="s1">&#39;This is a test&#39;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
 <span class="go">ply</span>
 <span class="go">format ascii 1.0</span>
@@ -259,7 +298,7 @@ and the Mesh has an .attrib.name, that name will be used.</li>
 <span class="go">property float y</span>
 <span class="go">property float z</span>
 <span class="go">element face 2</span>
-<span class="go">property list uchar int vertex_indices</span>
+<span class="go">property list int int vertex_indices</span>
 <span class="go">end_header</span>
 <span class="go">0.0 0.0 0.0</span>
 <span class="go">1.0 0.0 0.0</span>
@@ -477,13 +516,11 @@ spacing or separator.
 Examples are ‘%5i ‘ for int data and ‘%f,’ or ‘%10.3e’
 for float data.</li>
 <li><strong>sep</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a><em>, </em><em>optional</em>) – A string to be used as separator between single items.
-If an empty string and no <cite>fmt</cite> is provided, the data are written
-in binary mode. This is the default.
-For any other string, the data are written in ascii mode with
-the specified string inserted as separator between any two items.</li>
+Only used if fmt is provided and the file is written in ascii mode.</li>
 <li><strong>end</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a><em>, </em><em>optional</em>) – A string to be written at the end of the data block (if no <cite>fmt</cite>)
 or at the end of each row (with <cite>fmt</cite>). The default value is a newline
-character.</li>
+character.
+Only used if fmt is provided and the file is written in ascii mode.</li>
 </ul>
 </td>
 </tr>
@@ -596,12 +633,12 @@ text is encoded to/decoded from utf-8</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="geometry.html" title="18. geometry — A generic interface to the Coords transformation methods"
+          <a href="flatkeydb.html" title="21. flatkeydb — Flat Text File Database."
              >next</a> |</li>
         <li class="right" >
-          <a href="fileread.html" title="16. fileread — Read geometry from files in a number of formats."
+          <a href="fileread.html" title="19. fileread — Read geometry from files in a number of formats."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -609,7 +646,7 @@ text is encoded to/decoded from utf-8</p>
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 25, 2021.
+      Last updated on Mar 24, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

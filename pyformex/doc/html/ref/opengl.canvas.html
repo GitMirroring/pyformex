@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>88. opengl.canvas — This implements an OpenGL drawing widget for painting 3D scenes. &#8212; pyFormex 2.4 documentation</title>
+    <title>96. opengl.canvas — This implements an OpenGL drawing widget for painting 3D scenes. &#8212; pyFormex 2.5 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -43,8 +43,8 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="89. opengl.decors — Decorations for the OpenGL canvas." href="opengl.decors.html" />
-    <link rel="prev" title="87. opengl.camera — OpenGL camera handling" href="opengl.camera.html" />
+    <link rel="next" title="97. opengl.canvas_settings — This modules defines the CanvasSettings class" href="opengl.canvas_settings.html" />
+    <link rel="prev" title="95. opengl.camera — OpenGL camera handling" href="opengl.camera.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -66,12 +66,12 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="opengl.decors.html" title="89. opengl.decors — Decorations for the OpenGL canvas."
+          <a href="opengl.canvas_settings.html" title="97. opengl.canvas_settings — This modules defines the CanvasSettings class"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="opengl.camera.html" title="87. opengl.camera — OpenGL camera handling"
+          <a href="opengl.camera.html" title="95. opengl.camera — OpenGL camera handling"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -83,19 +83,19 @@
 
   <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">88. <code class="docutils literal notranslate"><span class="pre">opengl.canvas</span></code> — This implements an OpenGL drawing widget for painting 3D scenes.</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-opengl-canvas">88.1. Classes defined in module opengl.canvas</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-opengl-canvas">88.2. Functions defined in module opengl.canvas</a></li>
+<li><a class="reference internal" href="#">96. <code class="docutils literal notranslate"><span class="pre">opengl.canvas</span></code> — This implements an OpenGL drawing widget for painting 3D scenes.</a><ul>
+<li><a class="reference internal" href="#classes-defined-in-module-opengl-canvas">96.1. Classes defined in module opengl.canvas</a></li>
+<li><a class="reference internal" href="#functions-defined-in-module-opengl-canvas">96.2. Functions defined in module opengl.canvas</a></li>
 </ul>
 </li>
 </ul>
 
   <h4>Previous topic</h4>
   <p class="topless"><a href="opengl.camera.html"
-                        title="previous chapter">87. <code class="docutils literal notranslate"><span class="pre">opengl.camera</span></code> — OpenGL camera handling</a></p>
+                        title="previous chapter">95. <code class="docutils literal notranslate"><span class="pre">opengl.camera</span></code> — OpenGL camera handling</a></p>
   <h4>Next topic</h4>
-  <p class="topless"><a href="opengl.decors.html"
-                        title="next chapter">89. <code class="docutils literal notranslate"><span class="pre">opengl.decors</span></code> — Decorations for the OpenGL canvas.</a></p>
+  <p class="topless"><a href="opengl.canvas_settings.html"
+                        title="next chapter">97. <code class="docutils literal notranslate"><span class="pre">opengl.canvas_settings</span></code> — This modules defines the CanvasSettings class</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -118,97 +118,9 @@
           <div class="body" role="main">
             
   <div class="section" id="module-opengl.canvas">
-<span id="opengl-canvas-this-implements-an-opengl-drawing-widget-for-painting-3d-scenes"></span><span id="sec-ref-opengl-canvas"></span><h1>88. <a class="reference internal" href="#module-opengl.canvas" title="opengl.canvas: This implements an OpenGL drawing widget for painting 3D scenes."><code class="xref py py-mod docutils literal notranslate"><span class="pre">opengl.canvas</span></code></a> — This implements an OpenGL drawing widget for painting 3D scenes.<a class="headerlink" href="#module-opengl.canvas" title="Permalink to this headline">¶</a></h1>
+<span id="opengl-canvas-this-implements-an-opengl-drawing-widget-for-painting-3d-scenes"></span><span id="sec-ref-opengl-canvas"></span><h1>96. <a class="reference internal" href="#module-opengl.canvas" title="opengl.canvas: This implements an OpenGL drawing widget for painting 3D scenes."><code class="xref py py-mod docutils literal notranslate"><span class="pre">opengl.canvas</span></code></a> — This implements an OpenGL drawing widget for painting 3D scenes.<a class="headerlink" href="#module-opengl.canvas" title="Permalink to this headline">¶</a></h1>
 <div class="section" id="classes-defined-in-module-opengl-canvas">
-<h2>88.1. Classes defined in module opengl.canvas<a class="headerlink" href="#classes-defined-in-module-opengl-canvas" title="Permalink to this headline">¶</a></h2>
-<dl class="class">
-<dt id="opengl.canvas.Light">
-<em class="property">class </em><code class="descclassname">opengl.canvas.</code><code class="descname">Light</code><span class="sig-paren">(</span><em>ambient=0.0, diffuse=0.0, specular=0.0, position=[0.0, 0.0, 1.0], enabled=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/canvas.html#Light"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.canvas.Light" title="Permalink to this definition">¶</a></dt>
-<dd><p>A class representing an OpenGL light.</p>
-<p>The light can emit 3 types of light: ambient, diffuse and specular,
-which can have different color and are all off by default.</p>
-</dd></dl>
-
-<dl class="class">
-<dt id="opengl.canvas.LightProfile">
-<em class="property">class </em><code class="descclassname">opengl.canvas.</code><code class="descname">LightProfile</code><span class="sig-paren">(</span><em>ambient</em>, <em>lights</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/canvas.html#LightProfile"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.canvas.LightProfile" title="Permalink to this definition">¶</a></dt>
-<dd><p>A lightprofile contains all the lighting parameters.</p>
-<p>Currently this consists off:
-- <cite>ambient</cite>: the global ambient lighting (currently a float)
-- <cite>lights</cite>: a list of 1 to 4 Lights</p>
-</dd></dl>
-
-<dl class="class">
-<dt id="opengl.canvas.CanvasSettings">
-<em class="property">class </em><code class="descclassname">opengl.canvas.</code><code class="descname">CanvasSettings</code><span class="sig-paren">(</span><em>**kargs</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/canvas.html#CanvasSettings"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.canvas.CanvasSettings" title="Permalink to this definition">¶</a></dt>
-<dd><p>A collection of settings for an OpenGL Canvas.</p>
-<p>The canvas settings are a collection of settings and default values
-affecting the rendering in an individual viewport. There are two type of
-settings:</p>
-<ul class="simple">
-<li>mode settings are set during the initialization of the canvas and
-can/should not be changed during the drawing of actors and decorations;</li>
-<li>default settings can be used as default values but may be changed during
-the drawing of actors/decorations: they are reset before each individual
-draw instruction.</li>
-</ul>
-<p>Currently the following mode settings are defined:</p>
-<ul class="simple">
-<li>bgmode: the viewport background color mode</li>
-<li>bgcolor: the viewport background color: a single color or a list of
-colors (max. 4 are used).</li>
-<li>bgimage: background image filename</li>
-<li>slcolor: the highlight color</li>
-<li>alphablend: boolean (transparency on/off)</li>
-</ul>
-<p>The list of default settings includes:</p>
-<ul class="simple">
-<li>fgcolor: the default drawing color</li>
-<li>bkcolor: the default backface color</li>
-<li>colormap: the default color map to be used if color is an index</li>
-<li>bklormap: the default color map to be used if bkcolor is an index</li>
-<li>smooth: boolean (smooth/flat shading)</li>
-<li>lighting: boolean (lights on/off)</li>
-<li>culling: boolean</li>
-<li>transparency: float (0.0..1.0)</li>
-<li>avgnormals: boolean</li>
-<li>wiremode: integer -3..3</li>
-<li>pointsize: the default size for drawing points</li>
-<li>marksize: the default size for drawing markers</li>
-<li>linewidth: the default width for drawing lines</li>
-</ul>
-<p>Any of these values can be set in the constructor using a keyword argument.
-All items that are not set, will get their value from the configuration
-file(s).</p>
-<dl class="method">
-<dt id="opengl.canvas.CanvasSettings.reset">
-<code class="descname">reset</code><span class="sig-paren">(</span><em>d={}</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/canvas.html#CanvasSettings.reset"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.canvas.CanvasSettings.reset" title="Permalink to this definition">¶</a></dt>
-<dd><p>Reset the CanvasSettings to its defaults.</p>
-<p>The default values are taken from the configuration files.
-An optional dictionary may be specified to override (some of) these defaults.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="opengl.canvas.CanvasSettings.update">
-<code class="descname">update</code><span class="sig-paren">(</span><em>d</em>, <em>strict=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/canvas.html#CanvasSettings.update"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.canvas.CanvasSettings.update" title="Permalink to this definition">¶</a></dt>
-<dd><p>Update current values with the specified settings</p>
-<p>Returns the sanitized update values.</p>
-</dd></dl>
-
-<dl class="classmethod">
-<dt id="opengl.canvas.CanvasSettings.checkDict">
-<em class="property">classmethod </em><code class="descname">checkDict</code><span class="sig-paren">(</span><em>dict</em>, <em>strict=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/canvas.html#CanvasSettings.checkDict"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.canvas.CanvasSettings.checkDict" title="Permalink to this definition">¶</a></dt>
-<dd><p>Transform a dict to acceptable settings.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="opengl.canvas.CanvasSettings.activate">
-<code class="descname">activate</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/canvas.html#CanvasSettings.activate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.canvas.CanvasSettings.activate" title="Permalink to this definition">¶</a></dt>
-<dd><p>Activate the default canvas settings in the GL machine.</p>
-</dd></dl>
-
-</dd></dl>
-
+<h2>96.1. Classes defined in module opengl.canvas<a class="headerlink" href="#classes-defined-in-module-opengl-canvas" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="opengl.canvas.Canvas">
 <em class="property">class </em><code class="descclassname">opengl.canvas.</code><code class="descname">Canvas</code><span class="sig-paren">(</span><em>settings={}</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/canvas.html#Canvas"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.canvas.Canvas" title="Permalink to this definition">¶</a></dt>
@@ -496,8 +408,8 @@ See also: <a class="reference internal" href="#opengl.canvas.Canvas.setGrid" tit
 </dd></dl>
 
 <dl class="method">
-<dt id="opengl.canvas.Canvas.glupdate">
-<code class="descname">glupdate</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/canvas.html#Canvas.glupdate"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.canvas.Canvas.glupdate" title="Permalink to this definition">¶</a></dt>
+<dt id="opengl.canvas.Canvas.glFinish">
+<code class="descname">glFinish</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/canvas.html#Canvas.glFinish"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.canvas.Canvas.glFinish" title="Permalink to this definition">¶</a></dt>
 <dd><p>Flush all OpenGL commands, making sure the display is updated.</p>
 </dd></dl>
 
@@ -532,6 +444,12 @@ It is assumed that you will not try to change/refresh the normal
 <dt id="opengl.canvas.Canvas.end_2D_drawing">
 <code class="descname">end_2D_drawing</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/canvas.html#Canvas.end_2D_drawing"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.canvas.Canvas.end_2D_drawing" title="Permalink to this definition">¶</a></dt>
 <dd><p>Cancel the 2D drawing mode initiated by begin_2D_drawing.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="opengl.canvas.Canvas.addHighlight">
+<code class="descname">addHighlight</code><span class="sig-paren">(</span><em>itemlist</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/canvas.html#Canvas.addHighlight"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.canvas.Canvas.addHighlight" title="Permalink to this definition">¶</a></dt>
+<dd><p>Add a highlight or a list thereof to the 3D scene</p>
 </dd></dl>
 
 <dl class="method">
@@ -706,64 +624,34 @@ the Collection K.</p>
 
 </div>
 <div class="section" id="functions-defined-in-module-opengl-canvas">
-<h2>88.2. Functions defined in module opengl.canvas<a class="headerlink" href="#functions-defined-in-module-opengl-canvas" title="Permalink to this headline">¶</a></h2>
+<h2>96.2. Functions defined in module opengl.canvas<a class="headerlink" href="#functions-defined-in-module-opengl-canvas" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
-<dt id="opengl.canvas.gl_pickbuffer">
-<code class="descclassname">opengl.canvas.</code><code class="descname">gl_pickbuffer</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/canvas.html#gl_pickbuffer"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.canvas.gl_pickbuffer" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return a list of the 2nd numbers in the openGL pick buffer.</p>
+<dt id="opengl.canvas.drawDot">
+<code class="descclassname">opengl.canvas.</code><code class="descname">drawDot</code><span class="sig-paren">(</span><em>x</em>, <em>y</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/canvas.html#drawDot"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.canvas.drawDot" title="Permalink to this definition">¶</a></dt>
+<dd><p>Draw a dot at canvas coordinates (x,y).</p>
 </dd></dl>
 
 <dl class="function">
-<dt id="opengl.canvas.glLineStipple">
-<code class="descclassname">opengl.canvas.</code><code class="descname">glLineStipple</code><span class="sig-paren">(</span><em>factor</em>, <em>pattern</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/canvas.html#glLineStipple"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.canvas.glLineStipple" title="Permalink to this definition">¶</a></dt>
-<dd><p>Set the line stipple pattern.</p>
-<p>When drawing lines, OpenGl can use a stipple pattern. The stipple
-is defined by two values: a pattern (on/off) of maximum 16 bits,
-used on the pixel level, and a multiplier factor for each bit.</p>
-<p>If factor &lt;= 0, the stippling is disabled.</p>
+<dt id="opengl.canvas.drawLine">
+<code class="descclassname">opengl.canvas.</code><code class="descname">drawLine</code><span class="sig-paren">(</span><em>x1</em>, <em>y1</em>, <em>x2</em>, <em>y2</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/canvas.html#drawLine"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.canvas.drawLine" title="Permalink to this definition">¶</a></dt>
+<dd><p>Draw a straight line from (x1,y1) to (x2,y2) in canvas coordinates.</p>
 </dd></dl>
 
 <dl class="function">
-<dt id="opengl.canvas.glSmooth">
-<code class="descclassname">opengl.canvas.</code><code class="descname">glSmooth</code><span class="sig-paren">(</span><em>smooth=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/canvas.html#glSmooth"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.canvas.glSmooth" title="Permalink to this definition">¶</a></dt>
-<dd><p>Enable smooth shading</p>
+<dt id="opengl.canvas.drawGrid">
+<code class="descclassname">opengl.canvas.</code><code class="descname">drawGrid</code><span class="sig-paren">(</span><em>x1</em>, <em>y1</em>, <em>x2</em>, <em>y2</em>, <em>nx</em>, <em>ny</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/canvas.html#drawGrid"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.canvas.drawGrid" title="Permalink to this definition">¶</a></dt>
+<dd><p>Draw a rectangular grid of lines</p>
+<p>The rectangle has (x1,y1) and and (x2,y2) as opposite corners.
+There are (nx,ny) subdivisions along the (x,y)-axis. So the grid
+has (nx+1) * (ny+1) lines. nx=ny=1 draws a rectangle.
+nx=0 draws 1 vertical line (at x1). nx=-1 draws no vertical lines.
+ny=0 draws 1 horizontal line (at y1). ny=-1 draws no horizontal lines.</p>
 </dd></dl>
 
 <dl class="function">
-<dt id="opengl.canvas.glFlat">
-<code class="descclassname">opengl.canvas.</code><code class="descname">glFlat</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/canvas.html#glFlat"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.canvas.glFlat" title="Permalink to this definition">¶</a></dt>
-<dd><p>Disable smooth shading</p>
-</dd></dl>
-
-<dl class="function">
-<dt id="opengl.canvas.onOff">
-<code class="descclassname">opengl.canvas.</code><code class="descname">onOff</code><span class="sig-paren">(</span><em>onoff</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/canvas.html#onOff"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.canvas.onOff" title="Permalink to this definition">¶</a></dt>
-<dd><p>Convert On/Off strings to a boolean</p>
-</dd></dl>
-
-<dl class="function">
-<dt id="opengl.canvas.glEnable">
-<code class="descclassname">opengl.canvas.</code><code class="descname">glEnable</code><span class="sig-paren">(</span><em>facility</em>, <em>onoff</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/canvas.html#glEnable"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.canvas.glEnable" title="Permalink to this definition">¶</a></dt>
-<dd><p>Enable/Disable an OpenGL facility, depending on onoff value</p>
-<p>facility is an OpenGL facility.
-onoff can be True or False to enable, resp. disable the facility, or
-None to leave it unchanged.</p>
-</dd></dl>
-
-<dl class="function">
-<dt id="opengl.canvas.glViewport">
-<code class="descclassname">opengl.canvas.</code><code class="descname">glViewport</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/canvas.html#glViewport"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.canvas.glViewport" title="Permalink to this definition">¶</a></dt>
-<dd><p>Return the current OpenGL Viewport</p>
-<p>Returns a tuple x,y,w,h spcifying the position and size of the
-current OpenGL viewport (in pixels).</p>
-</dd></dl>
-
-<dl class="function">
-<dt id="opengl.canvas.extractCanvasSettings">
-<code class="descclassname">opengl.canvas.</code><code class="descname">extractCanvasSettings</code><span class="sig-paren">(</span><em>d</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/canvas.html#extractCanvasSettings"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.canvas.extractCanvasSettings" title="Permalink to this definition">¶</a></dt>
-<dd><p>Split a dict in canvas settings and other items.</p>
-<p>Returns a tuple of two dicts: the first one contains the items
-that are canvas settings, the second one the rest.</p>
+<dt id="opengl.canvas.drawRect">
+<code class="descclassname">opengl.canvas.</code><code class="descname">drawRect</code><span class="sig-paren">(</span><em>x1</em>, <em>y1</em>, <em>x2</em>, <em>y2</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/canvas.html#drawRect"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.canvas.drawRect" title="Permalink to this definition">¶</a></dt>
+<dd><p>Draw the circumference of a rectangle.</p>
 </dd></dl>
 
 </div>
@@ -786,12 +674,12 @@ that are canvas settings, the second one the rest.</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="opengl.decors.html" title="89. opengl.decors — Decorations for the OpenGL canvas."
+          <a href="opengl.canvas_settings.html" title="97. opengl.canvas_settings — This modules defines the CanvasSettings class"
              >next</a> |</li>
         <li class="right" >
-          <a href="opengl.camera.html" title="87. opengl.camera — OpenGL camera handling"
+          <a href="opengl.camera.html" title="95. opengl.camera — OpenGL camera handling"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -799,7 +687,7 @@ that are canvas settings, the second one the rest.</p>
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 25, 2021.
+      Last updated on Mar 24, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

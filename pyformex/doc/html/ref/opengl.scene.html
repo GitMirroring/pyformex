@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>95. opengl.scene — This implements an OpenGL drawing widget for painting 3D scenes. &#8212; pyFormex 2.4 documentation</title>
+    <title>104. opengl.scene — This implements an OpenGL drawing widget for painting 3D scenes. &#8212; pyFormex 2.5 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -43,8 +43,8 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="96. opengl.shader — OpenGL shader programs" href="opengl.shader.html" />
-    <link rel="prev" title="94. opengl.sanitize — Sanitize data before rendering." href="opengl.sanitize.html" />
+    <link rel="next" title="105. opengl.shader — OpenGL shader programs" href="opengl.shader.html" />
+    <link rel="prev" title="103. opengl.sanitize — Sanitize data before rendering." href="opengl.sanitize.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -66,12 +66,12 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="opengl.shader.html" title="96. opengl.shader — OpenGL shader programs"
+          <a href="opengl.shader.html" title="105. opengl.shader — OpenGL shader programs"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="opengl.sanitize.html" title="94. opengl.sanitize — Sanitize data before rendering."
+          <a href="opengl.sanitize.html" title="103. opengl.sanitize — Sanitize data before rendering."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -83,19 +83,19 @@
 
   <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">95. <code class="docutils literal notranslate"><span class="pre">opengl.scene</span></code> — This implements an OpenGL drawing widget for painting 3D scenes.</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-opengl-scene">95.1. Classes defined in module opengl.scene</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-opengl-scene">95.2. Functions defined in module opengl.scene</a></li>
+<li><a class="reference internal" href="#">104. <code class="docutils literal notranslate"><span class="pre">opengl.scene</span></code> — This implements an OpenGL drawing widget for painting 3D scenes.</a><ul>
+<li><a class="reference internal" href="#classes-defined-in-module-opengl-scene">104.1. Classes defined in module opengl.scene</a></li>
+<li><a class="reference internal" href="#functions-defined-in-module-opengl-scene">104.2. Functions defined in module opengl.scene</a></li>
 </ul>
 </li>
 </ul>
 
   <h4>Previous topic</h4>
   <p class="topless"><a href="opengl.sanitize.html"
-                        title="previous chapter">94. <code class="docutils literal notranslate"><span class="pre">opengl.sanitize</span></code> — Sanitize data before rendering.</a></p>
+                        title="previous chapter">103. <code class="docutils literal notranslate"><span class="pre">opengl.sanitize</span></code> — Sanitize data before rendering.</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="opengl.shader.html"
-                        title="next chapter">96. <code class="docutils literal notranslate"><span class="pre">opengl.shader</span></code> — OpenGL shader programs</a></p>
+                        title="next chapter">105. <code class="docutils literal notranslate"><span class="pre">opengl.shader</span></code> — OpenGL shader programs</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -118,9 +118,9 @@
           <div class="body" role="main">
             
   <div class="section" id="module-opengl.scene">
-<span id="opengl-scene-this-implements-an-opengl-drawing-widget-for-painting-3d-scenes"></span><span id="sec-ref-opengl-scene"></span><h1>95. <a class="reference internal" href="#module-opengl.scene" title="opengl.scene: This implements an OpenGL drawing widget for painting 3D scenes."><code class="xref py py-mod docutils literal notranslate"><span class="pre">opengl.scene</span></code></a> — This implements an OpenGL drawing widget for painting 3D scenes.<a class="headerlink" href="#module-opengl.scene" title="Permalink to this headline">¶</a></h1>
+<span id="opengl-scene-this-implements-an-opengl-drawing-widget-for-painting-3d-scenes"></span><span id="sec-ref-opengl-scene"></span><h1>104. <a class="reference internal" href="#module-opengl.scene" title="opengl.scene: This implements an OpenGL drawing widget for painting 3D scenes."><code class="xref py py-mod docutils literal notranslate"><span class="pre">opengl.scene</span></code></a> — This implements an OpenGL drawing widget for painting 3D scenes.<a class="headerlink" href="#module-opengl.scene" title="Permalink to this headline">¶</a></h1>
 <div class="section" id="classes-defined-in-module-opengl-scene">
-<h2>95.1. Classes defined in module opengl.scene<a class="headerlink" href="#classes-defined-in-module-opengl-scene" title="Permalink to this headline">¶</a></h2>
+<h2>104.1. Classes defined in module opengl.scene<a class="headerlink" href="#classes-defined-in-module-opengl-scene" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="opengl.scene.ItemList">
 <em class="property">class </em><code class="descclassname">opengl.scene.</code><code class="descname">ItemList</code><span class="sig-paren">(</span><em>scene</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/scene.html#ItemList"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.scene.ItemList" title="Permalink to this definition">¶</a></dt>
@@ -262,7 +262,7 @@ If None is specified, all items from all lists will be removed.</p>
 
 </div>
 <div class="section" id="functions-defined-in-module-opengl-scene">
-<h2>95.2. Functions defined in module opengl.scene<a class="headerlink" href="#functions-defined-in-module-opengl-scene" title="Permalink to this headline">¶</a></h2>
+<h2>104.2. Functions defined in module opengl.scene<a class="headerlink" href="#functions-defined-in-module-opengl-scene" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="opengl.scene.sane_bbox">
 <code class="descclassname">opengl.scene.</code><code class="descname">sane_bbox</code><span class="sig-paren">(</span><em>bb</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/opengl/scene.html#sane_bbox"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#opengl.scene.sane_bbox" title="Permalink to this definition">¶</a></dt>
@@ -294,12 +294,12 @@ has zero size. Also, any NaNs will be transformed to numbers.</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="opengl.shader.html" title="96. opengl.shader — OpenGL shader programs"
+          <a href="opengl.shader.html" title="105. opengl.shader — OpenGL shader programs"
              >next</a> |</li>
         <li class="right" >
-          <a href="opengl.sanitize.html" title="94. opengl.sanitize — Sanitize data before rendering."
+          <a href="opengl.sanitize.html" title="103. opengl.sanitize — Sanitize data before rendering."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -307,7 +307,7 @@ has zero size. Also, any NaNs will be transformed to numbers.</p>
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 25, 2021.
+      Last updated on Mar 24, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

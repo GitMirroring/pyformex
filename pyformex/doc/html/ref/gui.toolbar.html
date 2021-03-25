@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>49. gui.toolbar — Toolbars for the pyFormex GUI. &#8212; pyFormex 2.4 documentation</title>
+    <title>56. gui.toolbar — Toolbars for the pyFormex GUI. &#8212; pyFormex 2.5 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -43,8 +43,8 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="50. gui.viewport — Interactive OpenGL Canvas embedded in a Qt widget." href="gui.viewport.html" />
-    <link rel="prev" title="48. gui.signals — signals.py: Definition of our own signals used in the GUI communication." href="gui.signals.html" />
+    <link rel="next" title="57. gui.viewport — Multiple OpenGL viewports in a Qt widget." href="gui.viewport.html" />
+    <link rel="prev" title="55. gui.signals — signals.py: Definition of our own signals used in the GUI communication." href="gui.signals.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -66,12 +66,12 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="gui.viewport.html" title="50. gui.viewport — Interactive OpenGL Canvas embedded in a Qt widget."
+          <a href="gui.viewport.html" title="57. gui.viewport — Multiple OpenGL viewports in a Qt widget."
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="gui.signals.html" title="48. gui.signals — signals.py: Definition of our own signals used in the GUI communication."
+          <a href="gui.signals.html" title="55. gui.signals — signals.py: Definition of our own signals used in the GUI communication."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -83,18 +83,18 @@
 
   <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">49. <code class="docutils literal notranslate"><span class="pre">gui.toolbar</span></code> — Toolbars for the pyFormex GUI.</a><ul>
-<li><a class="reference internal" href="#functions-defined-in-module-gui-toolbar">49.1. Functions defined in module gui.toolbar</a></li>
+<li><a class="reference internal" href="#">56. <code class="docutils literal notranslate"><span class="pre">gui.toolbar</span></code> — Toolbars for the pyFormex GUI.</a><ul>
+<li><a class="reference internal" href="#functions-defined-in-module-gui-toolbar">56.1. Functions defined in module gui.toolbar</a></li>
 </ul>
 </li>
 </ul>
 
   <h4>Previous topic</h4>
   <p class="topless"><a href="gui.signals.html"
-                        title="previous chapter">48. <code class="docutils literal notranslate"><span class="pre">gui.signals</span></code> — signals.py: Definition of our own signals used in the GUI communication.</a></p>
+                        title="previous chapter">55. <code class="docutils literal notranslate"><span class="pre">gui.signals</span></code> — signals.py: Definition of our own signals used in the GUI communication.</a></p>
   <h4>Next topic</h4>
   <p class="topless"><a href="gui.viewport.html"
-                        title="next chapter">50. <code class="docutils literal notranslate"><span class="pre">gui.viewport</span></code> — Interactive OpenGL Canvas embedded in a Qt widget.</a></p>
+                        title="next chapter">57. <code class="docutils literal notranslate"><span class="pre">gui.viewport</span></code> — Multiple OpenGL viewports in a Qt widget.</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -117,10 +117,10 @@
           <div class="body" role="main">
             
   <div class="section" id="module-gui.toolbar">
-<span id="gui-toolbar-toolbars-for-the-pyformex-gui"></span><span id="sec-ref-gui-toolbar"></span><h1>49. <a class="reference internal" href="#module-gui.toolbar" title="gui.toolbar: Toolbars for the pyFormex GUI."><code class="xref py py-mod docutils literal notranslate"><span class="pre">gui.toolbar</span></code></a> — Toolbars for the pyFormex GUI.<a class="headerlink" href="#module-gui.toolbar" title="Permalink to this headline">¶</a></h1>
+<span id="gui-toolbar-toolbars-for-the-pyformex-gui"></span><span id="sec-ref-gui-toolbar"></span><h1>56. <a class="reference internal" href="#module-gui.toolbar" title="gui.toolbar: Toolbars for the pyFormex GUI."><code class="xref py py-mod docutils literal notranslate"><span class="pre">gui.toolbar</span></code></a> — Toolbars for the pyFormex GUI.<a class="headerlink" href="#module-gui.toolbar" title="Permalink to this headline">¶</a></h1>
 <p>This module defines the functions for creating the pyFormex window toolbars.</p>
 <div class="section" id="functions-defined-in-module-gui-toolbar">
-<h2>49.1. Functions defined in module gui.toolbar<a class="headerlink" href="#functions-defined-in-module-gui-toolbar" title="Permalink to this headline">¶</a></h2>
+<h2>56.1. Functions defined in module gui.toolbar<a class="headerlink" href="#functions-defined-in-module-gui-toolbar" title="Permalink to this headline">¶</a></h2>
 <dl class="function">
 <dt id="gui.toolbar.addButton">
 <code class="descclassname">gui.toolbar.</code><code class="descname">addButton</code><span class="sig-paren">(</span><em>toolbar</em>, <em>tooltip</em>, <em>icon</em>, <em>func</em>, <em>repeat=False</em>, <em>toggle=False</em>, <em>checked=False</em>, <em>icon0=None</em>, <em>enabled=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/gui/toolbar.html#addButton"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#gui.toolbar.addButton" title="Permalink to this definition">¶</a></dt>
@@ -232,12 +232,12 @@ until pressed again.</li>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="gui.viewport.html" title="50. gui.viewport — Interactive OpenGL Canvas embedded in a Qt widget."
+          <a href="gui.viewport.html" title="57. gui.viewport — Multiple OpenGL viewports in a Qt widget."
              >next</a> |</li>
         <li class="right" >
-          <a href="gui.signals.html" title="48. gui.signals — signals.py: Definition of our own signals used in the GUI communication."
+          <a href="gui.signals.html" title="55. gui.signals — signals.py: Definition of our own signals used in the GUI communication."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -245,7 +245,7 @@ until pressed again.</li>
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 25, 2021.
+      Last updated on Mar 24, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

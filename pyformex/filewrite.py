@@ -1,11 +1,11 @@
 #
 ##
-##  This file is part of pyFormex 2.4  (Thu Feb 25 13:39:20 CET 2021)
+##  This file is part of pyFormex 2.5  (Wed Mar 24 20:37:37 CET 2021)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: http://pyformex.org
 ##  Project page:  http://savannah.nongnu.org/projects/pyformex/
-##  Copyright 2004-2020 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)
+##  Copyright 2004-2021 (C) Benedict Verhegghe (bverheg@gmail.com)
 ##  Distributed under the GNU General Public License version 3 or later.
 ##
 ##  This program is free software: you can redistribute it and/or modify
@@ -231,9 +231,9 @@ def writePLY(fn, coords, faces=None, *, edges=False, comment=None,
         The output file name, commonly having a suffix '.ply'.
         If the name ends in '.gz. or '.bz2', the file will tranasparently
         be compressed.
-    coords: :term:`coords_like` | :clas:`Mesh`
+    coords: :term:`coords_like` | :class:`Mesh`
         A float array (ncoords, 3) with the coordinates of all vertices.
-        As a convenience, if a :clas:`Mesh` is specified, the coords and faces
+        As a convenience, if a :class:`Mesh` is specified, the coords and faces
         arguments are taken from the :attr:`Mesh.coords` and :`Mesh.elems`
         attributes.
     faces: dict

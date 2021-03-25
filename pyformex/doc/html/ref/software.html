@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>26. software — Detecting and checking installed software &#8212; pyFormex 2.4 documentation</title>
+    <title>36. software — Detecting and checking installed software &#8212; pyFormex 2.5 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -43,8 +43,8 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="27. trisurface — Operations on triangulated surfaces." href="trisurface.html" />
-    <link rel="prev" title="25. simple — Predefined geometries with a simple shape." href="simple.html" />
+    <link rel="next" title="37. startup — pyFormex, a free program for creating and manipulating 3D geometry." href="startup.html" />
+    <link rel="prev" title="35. simple — Predefined geometries with a simple shape." href="simple.html" />
 <link rel="icon" type="image/png" href="../_static/pyformex_fav.png" />
 
   </head><body>
@@ -66,12 +66,12 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="trisurface.html" title="27. trisurface — Operations on triangulated surfaces."
+          <a href="startup.html" title="37. startup — pyFormex, a free program for creating and manipulating 3D geometry."
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="simple.html" title="25. simple — Predefined geometries with a simple shape."
+          <a href="simple.html" title="35. simple — Predefined geometries with a simple shape."
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" accesskey="U">pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -83,19 +83,19 @@
 
   <h3><a href="../index.html">Table of Contents</a></h3>
   <ul>
-<li><a class="reference internal" href="#">26. <code class="docutils literal notranslate"><span class="pre">software</span></code> — Detecting and checking installed software</a><ul>
-<li><a class="reference internal" href="#classes-defined-in-module-software">26.1. Classes defined in module software</a></li>
-<li><a class="reference internal" href="#functions-defined-in-module-software">26.2. Functions defined in module software</a></li>
+<li><a class="reference internal" href="#">36. <code class="docutils literal notranslate"><span class="pre">software</span></code> — Detecting and checking installed software</a><ul>
+<li><a class="reference internal" href="#classes-defined-in-module-software">36.1. Classes defined in module software</a></li>
+<li><a class="reference internal" href="#functions-defined-in-module-software">36.2. Functions defined in module software</a></li>
 </ul>
 </li>
 </ul>
 
   <h4>Previous topic</h4>
   <p class="topless"><a href="simple.html"
-                        title="previous chapter">25. <code class="docutils literal notranslate"><span class="pre">simple</span></code> — Predefined geometries with a simple shape.</a></p>
+                        title="previous chapter">35. <code class="docutils literal notranslate"><span class="pre">simple</span></code> — Predefined geometries with a simple shape.</a></p>
   <h4>Next topic</h4>
-  <p class="topless"><a href="trisurface.html"
-                        title="next chapter">27. <code class="docutils literal notranslate"><span class="pre">trisurface</span></code> — Operations on triangulated surfaces.</a></p>
+  <p class="topless"><a href="startup.html"
+                        title="next chapter">37. <code class="docutils literal notranslate"><span class="pre">startup</span></code> — pyFormex, a free program for creating and manipulating 3D geometry.</a></p>
 <div id="searchbox" style="display: none" role="search">
   <h3>Quick search</h3>
     <div class="searchformwrapper">
@@ -118,11 +118,11 @@
           <div class="body" role="main">
             
   <div class="section" id="module-software">
-<span id="software-detecting-and-checking-installed-software"></span><span id="sec-ref-software"></span><h1>26. <a class="reference internal" href="#module-software" title="software: Detecting and checking installed software"><code class="xref py py-mod docutils literal notranslate"><span class="pre">software</span></code></a> — Detecting and checking installed software<a class="headerlink" href="#module-software" title="Permalink to this headline">¶</a></h1>
+<span id="software-detecting-and-checking-installed-software"></span><span id="sec-ref-software"></span><h1>36. <a class="reference internal" href="#module-software" title="software: Detecting and checking installed software"><code class="xref py py-mod docutils literal notranslate"><span class="pre">software</span></code></a> — Detecting and checking installed software<a class="headerlink" href="#module-software" title="Permalink to this headline">¶</a></h1>
 <p>A module to help with detecting required software and helper software,
 and to check the versions of it.</p>
 <div class="section" id="classes-defined-in-module-software">
-<h2>26.1. Classes defined in module software<a class="headerlink" href="#classes-defined-in-module-software" title="Permalink to this headline">¶</a></h2>
+<h2>36.1. Classes defined in module software<a class="headerlink" href="#classes-defined-in-module-software" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="software.Software">
 <em class="property">class </em><code class="descclassname">software.</code><code class="descname">Software</code><span class="sig-paren">(</span><em>name</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/software.html#Software"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#software.Software" title="Permalink to this definition">¶</a></dt>
@@ -270,7 +270,7 @@ registered softwares.</p>
 <col class="field-name" />
 <col class="field-body" />
 <tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><em>OrderedDict</em> – A dict with the software name as key and the detected version
+<tr class="field-odd field"><th class="field-name">Returns:</th><td class="field-body"><em>dict</em> – A dict with the software name as key and the detected version
 as value.</td>
 </tr>
 </tbody>
@@ -485,7 +485,40 @@ reuse. Thus subsequent tests will not try to re-detect.</p>
 
 </div>
 <div class="section" id="functions-defined-in-module-software">
-<h2>26.2. Functions defined in module software<a class="headerlink" href="#functions-defined-in-module-software" title="Permalink to this headline">¶</a></h2>
+<h2>36.2. Functions defined in module software<a class="headerlink" href="#functions-defined-in-module-software" title="Permalink to this headline">¶</a></h2>
+<dl class="function">
+<dt id="software.CompareVersion">
+<code class="descclassname">software.</code><code class="descname">CompareVersion</code><span class="sig-paren">(</span><em>a</em>, <em>cmp</em>, <em>b</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/software.html#CompareVersion"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#software.CompareVersion" title="Permalink to this definition">¶</a></dt>
+<dd><p>Compare versions a and b with comparator cmp</p>
+<p>Comparisons are done after converting the values with
+distutils.version.LooseVersion</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
+<li><strong>b</strong> (<em>a</em><em>,</em>) – The two version strings to compare. Version strings can
+be something like ‘3.1.7a5’.</li>
+<li><strong>cmp</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – The comparator to be used. For example: ‘&gt;=’.</li>
+</ul>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns:</th><td class="field-body"><p class="first last"><em>bool</em> – The result of <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">cmp</span> <span class="pre">b</span></code>.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">CompareVersion</span><span class="p">(</span><span class="s1">&#39;3.2.7a5&#39;</span><span class="p">,</span> <span class="s1">&#39;&gt;=&#39;</span><span class="p">,</span> <span class="s1">&#39;3.2.7&#39;</span><span class="p">)</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">CompareVersion</span><span class="p">(</span><span class="s1">&#39;3.2.7a5&#39;</span><span class="p">,</span> <span class="s1">&#39;&lt;&#39;</span><span class="p">,</span> <span class="s1">&#39;3.2.8&#39;</span><span class="p">)</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">CompareVersion</span><span class="p">(</span><span class="s1">&#39;3.3&#39;</span><span class="p">,</span> <span class="s1">&#39;&lt;&#39;</span><span class="p">,</span> <span class="s1">&#39;3.30&#39;</span><span class="p">)</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</dd></dl>
+
 <dl class="function">
 <dt id="software.Shaders">
 <code class="descclassname">software.</code><code class="descname">Shaders</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/software.html#Shaders"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#software.Shaders" title="Permalink to this definition">¶</a></dt>
@@ -502,21 +535,6 @@ currently available. The default shader programs do not have the
 <dt id="software.detectedSoftware">
 <code class="descclassname">software.</code><code class="descname">detectedSoftware</code><span class="sig-paren">(</span><em>all=True</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/software.html#detectedSoftware"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#software.detectedSoftware" title="Permalink to this definition">¶</a></dt>
 <dd><p>Return a dict with all detected helper software</p>
-</dd></dl>
-
-<dl class="function">
-<dt id="software.formatDict">
-<code class="descclassname">software.</code><code class="descname">formatDict</code><span class="sig-paren">(</span><em>d</em>, <em>indent=4</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/software.html#formatDict"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#software.formatDict" title="Permalink to this definition">¶</a></dt>
-<dd><p>Format a dict in nicely formatted Python source representation.</p>
-<p>Each (key, alue) pair is formatted on a line of the form:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">key</span> <span class="o">=</span> <span class="n">value</span>
-</pre></div>
-</div>
-<p>If all the keys are strings containing only characters that are
-allowed in Python variable names, the resulting text is a legal
-Python script to define the items in the dict. It can be stored
-on a file and executed.</p>
-<p>This format is the storage format of the Config class.</p>
 </dd></dl>
 
 <dl class="function">
@@ -578,21 +596,39 @@ If report=True, also returns a string with a full report.</p>
 </dd></dl>
 
 <dl class="function">
+<dt id="software.formatDict">
+<code class="descclassname">software.</code><code class="descname">formatDict</code><span class="sig-paren">(</span><em>d</em>, <em>indent=2</em>, <em>sort_keys=False</em>, <em>mode='json'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/software.html#formatDict"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#software.formatDict" title="Permalink to this definition">¶</a></dt>
+<dd><p>Format a possibly nested dict</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">d</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;a&#39;</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;d&#39;</span><span class="p">:{</span><span class="s1">&#39;y&#39;</span><span class="p">:</span><span class="s1">&#39;s&#39;</span><span class="p">,</span> <span class="s1">&#39;x&#39;</span><span class="p">:</span><span class="s1">&#39;t&#39;</span><span class="p">},</span> <span class="s1">&#39;b&#39;</span><span class="p">:</span><span class="mi">1</span><span class="p">}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">formatDict</span><span class="p">(</span><span class="n">d</span><span class="p">))</span>
+<span class="go">{</span>
+<span class="go">  &quot;a&quot;: 0,</span>
+<span class="go">  &quot;d&quot;: {</span>
+<span class="go">    &quot;y&quot;: &quot;s&quot;,</span>
+<span class="go">    &quot;x&quot;: &quot;t&quot;</span>
+<span class="go">  },</span>
+<span class="go">  &quot;b&quot;: 1</span>
+<span class="go">}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">formatDict</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;python&#39;</span><span class="p">))</span>
+<span class="go">{&#39;a&#39;: 0, &#39;d&#39;: {&#39;y&#39;: &#39;s&#39;, &#39;x&#39;: &#39;t&#39;}, &#39;b&#39;: 1}</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="function">
 <dt id="software.storeSoftware">
-<code class="descclassname">software.</code><code class="descname">storeSoftware</code><span class="sig-paren">(</span><em>soft</em>, <em>fn</em>, <em>mode='pretty'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/software.html#storeSoftware"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#software.storeSoftware" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">software.</code><code class="descname">storeSoftware</code><span class="sig-paren">(</span><em>soft</em>, <em>fn</em>, <em>mode='json'</em>, <em>indent=2</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/software.html#storeSoftware"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#software.storeSoftware" title="Permalink to this definition">¶</a></dt>
 <dd><p>Store the software collection on file.</p>
+<p>The collection is by default stored in JSON format.</p>
 </dd></dl>
 
 <dl class="function">
 <dt id="software.readSoftware">
-<code class="descclassname">software.</code><code class="descname">readSoftware</code><span class="sig-paren">(</span><em>fn</em>, <em>mode='python'</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/software.html#readSoftware"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#software.readSoftware" title="Permalink to this definition">¶</a></dt>
+<code class="descclassname">software.</code><code class="descname">readSoftware</code><span class="sig-paren">(</span><em>fn</em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/software.html#readSoftware"><span class="viewcode-link">[source]</span></a><a class="headerlink" href="#software.readSoftware" title="Permalink to this definition">¶</a></dt>
 <dd><p>Read the software collection from file.</p>
-<ul class="simple">
-<li><cite>mode</cite> = ‘pretty’: readable, editable</li>
-<li><cite>mode</cite> = ‘python’: readable, editable</li>
-<li><cite>mode</cite> = ‘config’: readable, editable</li>
-<li><cite>mode</cite> = ‘pickle’: binary</li>
-</ul>
+<p>Default mode is ‘python’ because it reads json as well as python.
+‘legacy’ can be used to read old software files, though the it is
+recommended to change the files by removing the ‘soft = ‘ at the start.</p>
 </dd></dl>
 
 </div>
@@ -615,12 +651,12 @@ If report=True, also returns a string with a full report.</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="trisurface.html" title="27. trisurface — Operations on triangulated surfaces."
+          <a href="startup.html" title="37. startup — pyFormex, a free program for creating and manipulating 3D geometry."
              >next</a> |</li>
         <li class="right" >
-          <a href="simple.html" title="25. simple — Predefined geometries with a simple shape."
+          <a href="simple.html" title="35. simple — Predefined geometries with a simple shape."
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="../refman.html" >pyFormex reference manual</a> &gt;</li> 
       </ul>
     </div>
@@ -628,7 +664,7 @@ If report=True, also returns a string with a full report.</p>
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 25, 2021.
+      Last updated on Mar 24, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>

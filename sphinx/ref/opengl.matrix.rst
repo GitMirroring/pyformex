@@ -13,19 +13,16 @@
 
 .. automodule:: opengl.matrix
    :synopsis: opengl/matrix.py
-
+   
    Classes defined in module opengl.matrix
    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
+   
 
    .. autoclass:: Vector4
+      :members: 
 
    .. autoclass:: Matrix4
-      :members: gl,identity,translate,rotate,scale,swapRows,swapCols,inverse,transform,invtransform,transinv
-
-   Functions defined in module opengl.matrix
-   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
+      :members: 
 
 
 .. moduleauthor:: pyFormex project (http://pyformex.org)

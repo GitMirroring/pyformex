@@ -31,7 +31,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 -->
-    <title>software &#8212; pyFormex 2.4 documentation</title>
+    <title>software &#8212; pyFormex 2.5 documentation</title>
 
     <link rel="stylesheet" href="../_static/pyformex.css" type="text/css" />
     <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
@@ -63,7 +63,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -97,12 +97,12 @@
   <h1>Source code for software</h1><div class="highlight"><pre>
 <span></span><span class="c1">#</span>
 <span class="c1">##</span>
-<span class="c1">##  This file is part of pyFormex 2.4  (Thu Feb 25 13:39:20 CET 2021)</span>
+<span class="c1">##  This file is part of pyFormex 2.5  (Wed Mar 24 20:37:37 CET 2021)</span>
 <span class="c1">##  pyFormex is a tool for generating, manipulating and transforming 3D</span>
 <span class="c1">##  geometrical models by sequences of mathematical operations.</span>
 <span class="c1">##  Home page: http://pyformex.org</span>
 <span class="c1">##  Project page:  http://savannah.nongnu.org/projects/pyformex/</span>
-<span class="c1">##  Copyright 2004-2020 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)</span>
+<span class="c1">##  Copyright 2004-2021 (C) Benedict Verhegghe (bverheg@gmail.com)</span>
 <span class="c1">##  Distributed under the GNU General Public License version 3 or later.</span>
 <span class="c1">##</span>
 <span class="c1">##  This program is free software: you can redistribute it and/or modify</span>
@@ -128,12 +128,43 @@
 <span class="kn">import</span> <span class="nn">sys</span>
 <span class="kn">import</span> <span class="nn">re</span>
 <span class="kn">import</span> <span class="nn">operator</span>
+<span class="kn">import</span> <span class="nn">json</span>
 <span class="kn">from</span> <span class="nn">distutils.version</span> <span class="k">import</span> <span class="n">LooseVersion</span> <span class="k">as</span> <span class="n">SaneVersion</span>
-<span class="kn">from</span> <span class="nn">collections</span> <span class="k">import</span> <span class="n">OrderedDict</span>
 <span class="kn">from</span> <span class="nn">importlib</span> <span class="k">import</span> <span class="n">import_module</span>
 
 <span class="kn">import</span> <span class="nn">pyformex</span> <span class="k">as</span> <span class="nn">pf</span>
 <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">process</span>
+
+
+<div class="viewcode-block" id="CompareVersion"><a class="viewcode-back" href="../ref/software.html#software.CompareVersion">[docs]</a><span class="k">def</span> <span class="nf">CompareVersion</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="nb">cmp</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Compare versions a and b with comparator cmp</span>
+
+<span class="sd">    Comparisons are done after converting the values with</span>
+<span class="sd">    distutils.version.LooseVersion</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    a, b: str</span>
+<span class="sd">        The two version strings to compare. Version strings can</span>
+<span class="sd">        be something like &#39;3.1.7a5&#39;.</span>
+<span class="sd">    cmp: str</span>
+<span class="sd">        The comparator to be used. For example: &#39;&gt;=&#39;.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    bool</span>
+<span class="sd">        The result of ``a cmp b``.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; CompareVersion(&#39;3.2.7a5&#39;, &#39;&gt;=&#39;, &#39;3.2.7&#39;)</span>
+<span class="sd">    True</span>
+<span class="sd">    &gt;&gt;&gt; CompareVersion(&#39;3.2.7a5&#39;, &#39;&lt;&#39;, &#39;3.2.8&#39;)</span>
+<span class="sd">    True</span>
+<span class="sd">    &gt;&gt;&gt; CompareVersion(&#39;3.3&#39;, &#39;&lt;&#39;, &#39;3.30&#39;)</span>
+<span class="sd">    True</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="nb">eval</span><span class="p">(</span><span class="n">f</span><span class="s2">&quot;SaneVersion(</span><span class="si">{a!r}</span><span class="s2">) </span><span class="si">{cmp}</span><span class="s2"> SaneVersion(</span><span class="si">{b!r}</span><span class="s2">)&quot;</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Software"><a class="viewcode-back" href="../ref/software.html#software.Software">[docs]</a><span class="k">class</span> <span class="nc">Software</span><span class="p">():</span>
@@ -189,7 +220,7 @@
 <span class="sd">    ValueError: A Software with name &#39;foo&#39; is already registered</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
-    <span class="n">register</span> <span class="o">=</span> <span class="n">OrderedDict</span><span class="p">()</span>
+    <span class="n">register</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
 
     <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Create a registered software name&quot;&quot;&quot;</span>
@@ -290,12 +321,12 @@
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
-<span class="sd">        OrderedDict</span>
+<span class="sd">        dict</span>
 <span class="sd">            A dict with the software name as key and the detected version</span>
 <span class="sd">            as value.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="n">OrderedDict</span><span class="p">([(</span><span class="n">k</span><span class="p">,</span> <span class="n">clas</span><span class="o">.</span><span class="n">register</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">version</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span>
-                            <span class="n">clas</span><span class="o">.</span><span class="n">register</span> <span class="k">if</span> <span class="nb">all</span> <span class="ow">or</span> <span class="n">clas</span><span class="o">.</span><span class="n">register</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">version</span><span class="p">])</span></div>
+        <span class="k">return</span> <span class="nb">dict</span><span class="p">([(</span><span class="n">k</span><span class="p">,</span> <span class="n">clas</span><span class="o">.</span><span class="n">register</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">version</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span>
+                <span class="n">clas</span><span class="o">.</span><span class="n">register</span> <span class="k">if</span> <span class="nb">all</span> <span class="ow">or</span> <span class="n">clas</span><span class="o">.</span><span class="n">register</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">version</span><span class="p">])</span></div>
 
 
 <div class="viewcode-block" id="Software.has"><a class="viewcode-back" href="../ref/software.html#software.Software.has">[docs]</a>    <span class="nd">@classmethod</span>
@@ -445,7 +476,7 @@
 
 <span class="sd">    &quot;&quot;&quot;</span>
 
-    <span class="n">register</span> <span class="o">=</span> <span class="n">OrderedDict</span><span class="p">()</span>
+    <span class="n">register</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
 
     <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">modname</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">attr</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Create a registered Python module detection rule&quot;&quot;&quot;</span>
@@ -515,6 +546,7 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">version</span></div></div>
 
 
+<span class="n">Module</span><span class="p">(</span><span class="s1">&#39;pyformex&#39;</span><span class="p">)</span>
 <span class="n">Module</span><span class="p">(</span><span class="s1">&#39;calpy&#39;</span><span class="p">)</span>
 <span class="n">Module</span><span class="p">(</span><span class="s1">&#39;docutils&#39;</span><span class="p">)</span>
 <span class="n">Module</span><span class="p">(</span><span class="s1">&#39;gl2ps&#39;</span><span class="p">,</span> <span class="n">attr</span><span class="o">=</span><span class="s1">&#39;GL2PS_VERSION&#39;</span><span class="p">)</span>
@@ -525,8 +557,8 @@
 <span class="n">Module</span><span class="p">(</span><span class="s1">&#39;numpy&#39;</span><span class="p">)</span>
 <span class="n">Module</span><span class="p">(</span><span class="s1">&#39;pil&#39;</span><span class="p">,</span> <span class="n">modname</span><span class="o">=</span><span class="s1">&#39;PIL&#39;</span><span class="p">)</span>
 <span class="n">Module</span><span class="p">(</span><span class="s1">&#39;pydicom&#39;</span><span class="p">)</span>
-<span class="n">Module</span><span class="p">(</span><span class="s1">&#39;pyformex&#39;</span><span class="p">)</span>
 <span class="n">Module</span><span class="p">(</span><span class="s1">&#39;pyopengl&#39;</span><span class="p">,</span> <span class="n">modname</span><span class="o">=</span><span class="s1">&#39;OpenGL&#39;</span><span class="p">)</span>
+<span class="n">Module</span><span class="p">(</span><span class="s1">&#39;moderngl&#39;</span><span class="p">)</span>
 <span class="n">Module</span><span class="p">(</span><span class="s1">&#39;pyqt4&#39;</span><span class="p">,</span> <span class="n">modname</span><span class="o">=</span><span class="s1">&#39;PyQt4.QtCore&#39;</span><span class="p">,</span> <span class="n">attr</span><span class="o">=</span><span class="s1">&#39;QT_VERSION_STR&#39;</span><span class="p">)</span>
 <span class="n">Module</span><span class="p">(</span><span class="s1">&#39;pyqt4gl&#39;</span><span class="p">,</span> <span class="n">modname</span><span class="o">=</span><span class="s1">&#39;PyQt4.QtOpenGL&#39;</span><span class="p">,</span> <span class="n">attr</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;PyQt4.QtCore&#39;</span><span class="p">,</span> <span class="s1">&#39;QT_VERSION_STR&#39;</span><span class="p">))</span>
 <span class="n">Module</span><span class="p">(</span><span class="s1">&#39;pyqt5&#39;</span><span class="p">,</span> <span class="n">modname</span><span class="o">=</span><span class="s1">&#39;PyQt5.QtCore&#39;</span><span class="p">,</span> <span class="n">attr</span><span class="o">=</span><span class="s1">&#39;PYQT_VERSION_STR&#39;</span><span class="p">)</span>
@@ -575,7 +607,7 @@
 <span class="sd">    &gt;&gt;&gt; External.print_all()</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
-    <span class="n">register</span> <span class="o">=</span> <span class="n">OrderedDict</span><span class="p">()</span>
+    <span class="n">register</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
 
     <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">command</span><span class="p">,</span> <span class="n">regex</span><span class="p">):</span>
         <span class="sd">&quot;&quot;&quot;Create a registered external executable detection rule&quot;&quot;&quot;</span>
@@ -628,6 +660,7 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">version</span></div></div>
 
 
+<span class="n">External</span><span class="p">(</span><span class="s1">&#39;python&#39;</span><span class="p">,</span> <span class="s1">&#39;python3 --version&#39;</span><span class="p">,</span> <span class="sa">r</span><span class="s1">&#39;Python (\S+)&#39;</span><span class="p">)</span>
 <span class="n">External</span><span class="p">(</span><span class="s1">&#39;admesh&#39;</span><span class="p">,</span> <span class="s1">&#39;admesh --version&#39;</span><span class="p">,</span> <span class="sa">r</span><span class="s1">&#39;ADMesh - version (\S+)&#39;</span><span class="p">)</span>
 <span class="n">External</span><span class="p">(</span><span class="s1">&#39;calculix&#39;</span><span class="p">,</span> <span class="s2">&quot;ccx -v|tr &#39;</span><span class="se">\n</span><span class="s2">&#39; &#39; &#39;&quot;</span><span class="p">,</span> <span class="sa">r</span><span class="s1">&#39;[\n]*.*ersion (\S+)&#39;</span><span class="p">)</span>
 <span class="n">External</span><span class="p">(</span><span class="s1">&#39;calix&#39;</span><span class="p">,</span> <span class="s1">&#39;calix --version&#39;</span><span class="p">,</span> <span class="sa">r</span><span class="s1">&#39;CALIX-(\S+)&#39;</span><span class="p">)</span>
@@ -641,7 +674,6 @@
 <span class="n">External</span><span class="p">(</span><span class="s1">&#39;imagemagick&#39;</span><span class="p">,</span> <span class="s1">&#39;import -version&#39;</span><span class="p">,</span> <span class="sa">r</span><span class="s1">&#39;Version: ImageMagick (\S+)&#39;</span><span class="p">)</span>
 <span class="n">External</span><span class="p">(</span><span class="s1">&#39;instant-meshes&#39;</span><span class="p">,</span> <span class="s1">&#39;instant-meshes -h&#39;</span><span class="p">,</span> <span class="sa">r</span><span class="s1">&#39;Syntax: (instant-meshes)&#39;</span><span class="p">)</span>
 <span class="n">External</span><span class="p">(</span><span class="s1">&#39;postabq&#39;</span><span class="p">,</span> <span class="s1">&#39;pyformex-postabq -V&#39;</span><span class="p">,</span> <span class="sa">r</span><span class="s1">&#39;postabq (\S+).*&#39;</span><span class="p">)</span>
-<span class="n">External</span><span class="p">(</span><span class="s1">&#39;python&#39;</span><span class="p">,</span> <span class="s1">&#39;python3 --version&#39;</span><span class="p">,</span> <span class="sa">r</span><span class="s1">&#39;Python (\S+)&#39;</span><span class="p">)</span>
 <span class="n">External</span><span class="p">(</span><span class="s1">&#39;recordmydesktop&#39;</span><span class="p">,</span> <span class="s1">&#39;recordmydesktop --version&#39;</span><span class="p">,</span> <span class="sa">r</span><span class="s1">&#39;recordMyDesktop v(\S+)&#39;</span><span class="p">)</span>
 <span class="n">External</span><span class="p">(</span><span class="s1">&#39;tetgen&#39;</span><span class="p">,</span> <span class="s2">&quot;bash -c &#39;type -p tetgen&#39;&quot;</span><span class="p">,</span> <span class="sa">r</span><span class="s1">&#39;\S+(tetgen)&#39;</span><span class="p">)</span>
 <span class="n">External</span><span class="p">(</span><span class="s1">&#39;units&#39;</span><span class="p">,</span> <span class="s1">&#39;units --version&#39;</span><span class="p">,</span> <span class="sa">r</span><span class="s1">&#39;GNU Units version (\S+)&#39;</span><span class="p">)</span>
@@ -679,20 +711,20 @@
     <span class="n">External</span><span class="o">.</span><span class="n">detect_all</span><span class="p">()</span>
 
     <span class="n">system</span><span class="p">,</span> <span class="n">host</span><span class="p">,</span> <span class="n">release</span><span class="p">,</span> <span class="n">version</span><span class="p">,</span> <span class="n">arch</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">uname</span><span class="p">()</span>
-    <span class="n">System</span> <span class="o">=</span> <span class="n">OrderedDict</span><span class="p">([</span>
-        <span class="p">(</span><span class="s1">&#39;pyFormex_version&#39;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">__version__</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">]),</span>
-        <span class="p">(</span><span class="s1">&#39;pyFormex_installtype&#39;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">installtype</span><span class="p">),</span>
-        <span class="p">(</span><span class="s1">&#39;pyFormex_fullversion&#39;</span><span class="p">,</span> <span class="n">pf</span><span class="o">.</span><span class="n">fullVersion</span><span class="p">()),</span>
-        <span class="p">(</span><span class="s1">&#39;pyFormex_libraries&#39;</span><span class="p">,</span> <span class="s1">&#39;, &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">Libraries</span><span class="p">())),</span>
-        <span class="p">(</span><span class="s1">&#39;pyFormex_shaders&#39;</span><span class="p">,</span> <span class="s1">&#39;, &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">Shaders</span><span class="p">())),</span>
-        <span class="p">(</span><span class="s1">&#39;Python_version&#39;</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">version</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">]),</span>
-        <span class="p">(</span><span class="s1">&#39;Python_fullversion&#39;</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">version</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">,</span> <span class="s1">&#39; &#39;</span><span class="p">)),</span>
-        <span class="p">(</span><span class="s1">&#39;System&#39;</span><span class="p">,</span> <span class="n">system</span><span class="p">),</span>
-        <span class="p">(</span><span class="s1">&#39;Host&#39;</span><span class="p">,</span> <span class="n">host</span><span class="p">),</span>
-        <span class="p">(</span><span class="s1">&#39;Release&#39;</span><span class="p">,</span> <span class="n">release</span><span class="p">),</span>
-        <span class="p">(</span><span class="s1">&#39;Version&#39;</span><span class="p">,</span> <span class="n">version</span><span class="p">),</span>
-        <span class="p">(</span><span class="s1">&#39;Arch&#39;</span><span class="p">,</span> <span class="n">arch</span><span class="p">),</span>
-    <span class="p">])</span>
+    <span class="n">System</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s1">&#39;pyFormex_version&#39;</span><span class="p">:</span> <span class="n">pf</span><span class="o">.</span><span class="n">__version__</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">],</span>
+        <span class="s1">&#39;pyFormex_installtype&#39;</span><span class="p">:</span> <span class="n">pf</span><span class="o">.</span><span class="n">installtype</span><span class="p">,</span>
+        <span class="s1">&#39;pyFormex_fullversion&#39;</span><span class="p">:</span> <span class="n">pf</span><span class="o">.</span><span class="n">fullVersion</span><span class="p">(),</span>
+        <span class="s1">&#39;pyFormex_libraries&#39;</span><span class="p">:</span> <span class="s1">&#39;, &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">Libraries</span><span class="p">()),</span>
+        <span class="s1">&#39;pyFormex_shaders&#39;</span><span class="p">:</span> <span class="s1">&#39;, &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">Shaders</span><span class="p">()),</span>
+        <span class="s1">&#39;Python_version&#39;</span><span class="p">:</span> <span class="n">sys</span><span class="o">.</span><span class="n">version</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">],</span>
+        <span class="s1">&#39;Python_fullversion&#39;</span><span class="p">:</span> <span class="n">sys</span><span class="o">.</span><span class="n">version</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">,</span> <span class="s1">&#39; &#39;</span><span class="p">),</span>
+        <span class="s1">&#39;System&#39;</span><span class="p">:</span> <span class="n">system</span><span class="p">,</span>
+        <span class="s1">&#39;Host&#39;</span><span class="p">:</span> <span class="n">host</span><span class="p">,</span>
+        <span class="s1">&#39;Release&#39;</span><span class="p">:</span> <span class="n">release</span><span class="p">,</span>
+        <span class="s1">&#39;Version&#39;</span><span class="p">:</span> <span class="n">version</span><span class="p">,</span>
+        <span class="s1">&#39;Arch&#39;</span><span class="p">:</span> <span class="n">arch</span><span class="p">,</span>
+    <span class="p">}</span>
     <span class="k">if</span> <span class="n">pf</span><span class="o">.</span><span class="n">GUI</span><span class="p">:</span>
         <span class="n">System</span><span class="p">[</span><span class="s1">&#39;Qt bindings&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">gui</span><span class="o">.</span><span class="n">bindings</span>
     <span class="n">soft</span> <span class="o">=</span> <span class="p">{</span>
@@ -707,7 +739,7 @@
     <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
     <span class="n">notfound</span> <span class="o">=</span> <span class="s1">&#39;** Not Found **&#39;</span>
 
-    <span class="k">def</span> <span class="nf">format_dict</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">sort</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">format_dict</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">sort</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="n">keys</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span> <span class="k">if</span> <span class="n">sort</span> <span class="k">else</span> <span class="n">d</span>
         <span class="n">items</span> <span class="o">=</span> <span class="p">[</span><span class="n">f</span><span class="s2">&quot;  </span><span class="si">{k}</span><span class="s2"> ({d[k] if d[k] else notfound})&quot;</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">]</span>
         <span class="k">return</span> <span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">items</span><span class="p">)</span>
@@ -720,39 +752,13 @@
         <span class="n">s</span> <span class="o">+=</span> <span class="n">utils</span><span class="o">.</span><span class="n">underlineHeader</span><span class="p">(</span><span class="n">header</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">desc</span><span class="p">,</span> <span class="n">sort</span> <span class="ow">in</span> <span class="p">[</span>
             <span class="p">(</span><span class="s1">&#39;System&#39;</span><span class="p">,</span> <span class="s1">&#39;Installed System&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span>
-            <span class="p">(</span><span class="s1">&#39;Modules&#39;</span><span class="p">,</span> <span class="s1">&#39;Detected Python Modules&#39;</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span>
-            <span class="p">(</span><span class="s1">&#39;Externals&#39;</span><span class="p">,</span> <span class="s1">&#39;Detected External Programs&#39;</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+            <span class="p">(</span><span class="s1">&#39;Modules&#39;</span><span class="p">,</span> <span class="s1">&#39;Detected Python Modules&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span>
+            <span class="p">(</span><span class="s1">&#39;Externals&#39;</span><span class="p">,</span> <span class="s1">&#39;Detected External Programs&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
     <span class="p">]:</span>
         <span class="n">s</span> <span class="o">+=</span> <span class="n">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="si">{desc}</span><span class="s2">:</span><span class="se">\n</span><span class="s2">&quot;</span>
         <span class="n">s</span> <span class="o">+=</span> <span class="n">format_dict</span><span class="p">(</span><span class="n">soft</span><span class="p">[</span><span class="n">key</span><span class="p">],</span> <span class="n">sort</span><span class="o">=</span><span class="n">sort</span><span class="p">)</span>
         <span class="n">s</span> <span class="o">+=</span> <span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span>
     <span class="k">return</span> <span class="n">s</span>
-
-
-<div class="viewcode-block" id="formatDict"><a class="viewcode-back" href="../ref/software.html#software.formatDict">[docs]</a><span class="k">def</span> <span class="nf">formatDict</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Format a dict in nicely formatted Python source representation.</span>
-
-<span class="sd">    Each (key, alue) pair is formatted on a line of the form::</span>
-
-<span class="sd">       key = value</span>
-
-<span class="sd">    If all the keys are strings containing only characters that are</span>
-<span class="sd">    allowed in Python variable names, the resulting text is a legal</span>
-<span class="sd">    Python script to define the items in the dict. It can be stored</span>
-<span class="sd">    on a file and executed.</span>
-
-<span class="sd">    This format is the storage format of the Config class.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">s</span> <span class="o">=</span> <span class="s2">&quot;{</span><span class="se">\n</span><span class="s2">&quot;</span>
-    <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">d</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-        <span class="n">s</span> <span class="o">+=</span> <span class="s2">&quot;</span><span class="si">%s</span><span class="s2">&#39;</span><span class="si">%s</span><span class="s2">&#39; : &quot;</span> <span class="o">%</span> <span class="p">(</span><span class="s1">&#39; &#39;</span><span class="o">*</span><span class="n">indent</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
-            <span class="n">s</span> <span class="o">+=</span> <span class="n">formatDict</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">indent</span><span class="o">+</span><span class="mi">4</span><span class="p">)</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">s</span> <span class="o">+=</span> <span class="s2">&quot;</span><span class="si">%r</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">v</span>
-        <span class="n">s</span> <span class="o">+=</span> <span class="s2">&quot;,</span><span class="se">\n</span><span class="s2">&quot;</span>
-    <span class="n">s</span> <span class="o">+=</span> <span class="s2">&quot;</span><span class="si">%s</span><span class="s2">}&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="s1">&#39; &#39;</span><span class="o">*</span><span class="n">indent</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">s</span></div>
 
 
 <span class="n">comparators</span> <span class="o">=</span> <span class="p">{</span>
@@ -848,7 +854,7 @@
     <span class="sd">&quot;&quot;&quot;Register the current values of required software&quot;&quot;&quot;</span>
     <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
     <span class="n">soft</span> <span class="o">=</span> <span class="n">detectedSoftware</span><span class="p">()</span>
-    <span class="n">reg</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">reg</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
     <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">req</span><span class="p">:</span>
         <span class="n">reg</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">selectDict</span><span class="p">(</span><span class="n">soft</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="nb">list</span><span class="p">(</span><span class="n">req</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">keys</span><span class="p">()))</span>
     <span class="k">return</span> <span class="n">reg</span></div>
@@ -867,50 +873,58 @@
 <div class="viewcode-block" id="config2soft"><a class="viewcode-back" href="../ref/software.html#software.config2soft">[docs]</a><span class="k">def</span> <span class="nf">config2soft</span><span class="p">(</span><span class="n">conf</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Convert software collection from config&quot;&quot;&quot;</span>
     <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
-    <span class="n">soft</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">soft</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
     <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;System&#39;</span><span class="p">,</span> <span class="s1">&#39;Modules&#39;</span><span class="p">,</span> <span class="s1">&#39;Externals&#39;</span><span class="p">]:</span>
         <span class="n">soft</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">subDict</span><span class="p">(</span><span class="n">conf</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="n">k</span><span class="o">+</span><span class="s1">&#39;/&#39;</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">soft</span></div>
 
 
-<div class="viewcode-block" id="storeSoftware"><a class="viewcode-back" href="../ref/software.html#software.storeSoftware">[docs]</a><span class="k">def</span> <span class="nf">storeSoftware</span><span class="p">(</span><span class="n">soft</span><span class="p">,</span> <span class="n">fn</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;pretty&#39;</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Store the software collection on file.&quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s1">&#39;pretty&#39;</span><span class="p">:</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fil</span><span class="p">:</span>
-            <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;soft = &quot;</span><span class="o">+</span><span class="n">formatDict</span><span class="p">(</span><span class="n">soft</span><span class="p">)</span><span class="o">+</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
-    <span class="k">elif</span> <span class="n">mode</span> <span class="o">==</span> <span class="s1">&#39;python&#39;</span><span class="p">:</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fil</span><span class="p">:</span>
-            <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;soft=</span><span class="si">%r</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">soft</span><span class="p">)</span>
-    <span class="k">elif</span> <span class="n">mode</span> <span class="o">==</span> <span class="s1">&#39;config&#39;</span><span class="p">:</span>
-        <span class="n">conf</span> <span class="o">=</span> <span class="n">soft2config</span><span class="p">(</span><span class="n">soft</span><span class="p">)</span>
-        <span class="n">conf</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
-    <span class="k">elif</span> <span class="n">mode</span> <span class="o">==</span> <span class="s1">&#39;pickle&#39;</span><span class="p">:</span>
-        <span class="kn">import</span> <span class="nn">pickle</span>
-        <span class="nb">print</span><span class="p">((</span><span class="s2">&quot;PICKLING&quot;</span><span class="p">,</span> <span class="n">soft</span><span class="p">))</span>
-        <span class="n">pickle</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">soft</span><span class="p">,</span> <span class="nb">open</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">))</span></div>
+<div class="viewcode-block" id="formatDict"><a class="viewcode-back" href="../ref/software.html#software.formatDict">[docs]</a><span class="k">def</span> <span class="nf">formatDict</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">sort_keys</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;json&#39;</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Format a possibly nested dict</span>
+
+<span class="sd">    &gt;&gt;&gt; d = {&#39;a&#39;:0, &#39;d&#39;:{&#39;y&#39;:&#39;s&#39;, &#39;x&#39;:&#39;t&#39;}, &#39;b&#39;:1}</span>
+<span class="sd">    &gt;&gt;&gt; print(formatDict(d))</span>
+<span class="sd">    {</span>
+<span class="sd">      &quot;a&quot;: 0,</span>
+<span class="sd">      &quot;d&quot;: {</span>
+<span class="sd">        &quot;y&quot;: &quot;s&quot;,</span>
+<span class="sd">        &quot;x&quot;: &quot;t&quot;</span>
+<span class="sd">      },</span>
+<span class="sd">      &quot;b&quot;: 1</span>
+<span class="sd">    }</span>
+<span class="sd">    &gt;&gt;&gt; print(formatDict(d, mode=&#39;python&#39;))</span>
+<span class="sd">    {&#39;a&#39;: 0, &#39;d&#39;: {&#39;y&#39;: &#39;s&#39;, &#39;x&#39;: &#39;t&#39;}, &#39;b&#39;: 1}</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s1">&#39;json&#39;</span><span class="p">:</span>
+        <span class="kn">import</span> <span class="nn">json</span>
+        <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="n">indent</span><span class="p">,</span> <span class="n">sort_keys</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">f</span><span class="s2">&quot;</span><span class="si">{d!r}</span><span class="s2">&quot;</span></div>
 
 
-<div class="viewcode-block" id="readSoftware"><a class="viewcode-back" href="../ref/software.html#software.readSoftware">[docs]</a><span class="k">def</span> <span class="nf">readSoftware</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;python&#39;</span><span class="p">):</span>
+<div class="viewcode-block" id="storeSoftware"><a class="viewcode-back" href="../ref/software.html#software.storeSoftware">[docs]</a><span class="k">def</span> <span class="nf">storeSoftware</span><span class="p">(</span><span class="n">soft</span><span class="p">,</span> <span class="n">fn</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;json&#39;</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;Store the software collection on file.</span>
+
+<span class="sd">    The collection is by default stored in JSON format.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fil</span><span class="p">:</span>
+        <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">formatDict</span><span class="p">(</span><span class="n">soft</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="n">indent</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="n">mode</span><span class="p">))</span>
+        <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="readSoftware"><a class="viewcode-back" href="../ref/software.html#software.readSoftware">[docs]</a><span class="k">def</span> <span class="nf">readSoftware</span><span class="p">(</span><span class="n">fn</span><span class="p">):</span>
     <span class="sd">&quot;&quot;&quot;Read the software collection from file.</span>
 
-<span class="sd">    - `mode` = &#39;pretty&#39;: readable, editable</span>
-<span class="sd">    - `mode` = &#39;python&#39;: readable, editable</span>
-<span class="sd">    - `mode` = &#39;config&#39;: readable, editable</span>
-<span class="sd">    - `mode` = &#39;pickle&#39;: binary</span>
+<span class="sd">    Default mode is &#39;python&#39; because it reads json as well as python.</span>
+<span class="sd">    &#39;legacy&#39; can be used to read old software files, though the it is</span>
+<span class="sd">    recommended to change the files by removing the &#39;soft = &#39; at the start.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">config</span>
-    <span class="kn">from</span> <span class="nn">pyformex</span> <span class="k">import</span> <span class="n">utils</span>
-    <span class="n">soft</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s1">&#39;python&#39;</span><span class="p">:</span>
-        <span class="n">d</span> <span class="o">=</span> <span class="p">{}</span>
-        <span class="n">utils</span><span class="o">.</span><span class="n">execFile</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="p">{},</span> <span class="n">d</span><span class="p">)</span>
-        <span class="n">soft</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s1">&#39;soft&#39;</span><span class="p">]</span>
-    <span class="k">elif</span> <span class="n">mode</span> <span class="o">==</span> <span class="s1">&#39;config&#39;</span><span class="p">:</span>
-        <span class="n">conf</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">Config</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
-        <span class="n">soft</span> <span class="o">=</span> <span class="n">config2soft</span><span class="p">(</span><span class="n">conf</span><span class="p">)</span>
-    <span class="k">elif</span> <span class="n">mode</span> <span class="o">==</span> <span class="s1">&#39;pickle&#39;</span><span class="p">:</span>
-        <span class="kn">import</span> <span class="nn">pickle</span>
-        <span class="n">soft</span> <span class="o">=</span> <span class="n">pickle</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="nb">open</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">))</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fil</span><span class="p">:</span>
+        <span class="n">txt</span> <span class="o">=</span> <span class="n">fil</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">txt</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;soft&#39;</span><span class="p">):</span>
+            <span class="c1"># This is probably a legacy format</span>
+            <span class="n">txt</span> <span class="o">=</span> <span class="n">txt</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;=&#39;</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">soft</span> <span class="o">=</span> <span class="nb">eval</span><span class="p">(</span><span class="n">txt</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">soft</span></div>
 
 
@@ -924,8 +938,9 @@
             <span class="s1">&#39;Python_version&#39;</span><span class="p">:</span> <span class="s1">&#39;&gt;= 3.6.0&#39;</span><span class="p">,</span>
         <span class="p">},</span>
         <span class="s1">&#39;Modules&#39;</span><span class="p">:</span> <span class="p">{</span>
-            <span class="s1">&#39;pyformex&#39;</span><span class="p">:</span> <span class="s1">&#39;&gt;= 0.9.1&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;pyformex&#39;</span><span class="p">:</span> <span class="s1">&#39;&gt;= 2.4&#39;</span><span class="p">,</span>
             <span class="s1">&#39;matplotlib&#39;</span><span class="p">:</span> <span class="s1">&#39;1.1.1&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;numpy&#39;</span><span class="p">:</span> <span class="s1">&#39;1.11&#39;</span><span class="p">,</span>
         <span class="p">},</span>
         <span class="s1">&#39;Externals&#39;</span><span class="p">:</span> <span class="p">{</span>
             <span class="s1">&#39;admesh&#39;</span><span class="p">:</span> <span class="s1">&#39;&gt;= 0.95&#39;</span><span class="p">,</span>
@@ -946,15 +961,13 @@
     <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;REGISTER&quot;</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">formatDict</span><span class="p">(</span><span class="n">reg</span><span class="p">))</span>
 
-    <span class="n">storeSoftware</span><span class="p">(</span><span class="n">reg</span><span class="p">,</span> <span class="s1">&#39;checksoft.py&#39;</span><span class="p">)</span>
-    <span class="n">req</span> <span class="o">=</span> <span class="n">readSoftware</span><span class="p">(</span><span class="s1">&#39;checksoft.py&#39;</span><span class="p">)</span>
+    <span class="n">storeSoftware</span><span class="p">(</span><span class="n">reg</span><span class="p">,</span> <span class="s1">&#39;checksoft.json&#39;</span><span class="p">)</span>
+    <span class="n">req</span> <span class="o">=</span> <span class="n">readSoftware</span><span class="p">(</span><span class="s1">&#39;checksoft.json&#39;</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;CHECK REGISTERED&#39;</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">formatDict</span><span class="p">(</span><span class="n">req</span><span class="p">))</span>
 
     <span class="n">ok</span><span class="p">,</span> <span class="n">report</span> <span class="o">=</span> <span class="n">checkSoftware</span><span class="p">(</span><span class="n">req</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="p">)</span>
-
-
 
 <span class="c1"># End</span>
 </pre></div>
@@ -974,7 +987,7 @@
         <li class="right" >
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.4 documentation</a> &gt;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">pyFormex 2.5 documentation</a> &gt;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Module code</a> &gt;</li> 
       </ul>
     </div>
@@ -982,7 +995,7 @@
     <span class="left">
         &copy; Copyright 2004-2021, Benedict Verhegghe.
     </span>
-      Last updated on Feb 25, 2021.
+      Last updated on Mar 24, 2021.
     <span class="right">
       Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.8.4.
     </span>
