@@ -336,19 +336,19 @@ def busy(state=True):
 
 
 ######################################################################
-###  DEBUG levels
+###  DEBUG items
 ################################
 
 
-class DebugLevels(object):
+class DEBUG(object):
 
-    """A class with debug levels.
+    """A class with debug items.
 
-    This class holds the defined debug levels as attributes.
-    Each debug level is a binary value with a single bit set (a power of 2).
-    Debug levels can be combined with & (AND), | (OR) and ^ (XOR).
-    Two extra values are defined: None swtiches off all debugging, All
-    activates all debug levels.
+    This class holds the defined debug items as attributes.
+    Each debug topic is a binary value with a single bit set (a power of 2).
+    Debug items can be combined with & (AND), | (OR) and ^ (XOR).
+    Two extra values are defined: NONE switches off all debugging, ALL
+    activates all debug items.
 
     """
     ALL = -1
@@ -359,22 +359,13 @@ class DebugLevels(object):
      ) = [2 ** i for i in range(29)]
 
 
-try:
-    # Python2 stores the local variable 'i'
-    delattr(DebugLevels, 'i')
-except Exception:
-    # Python3 seems not to store it
-    pass
-
-DEBUG = DebugLevels
-
-
 def debugItems():
     """Return all existing debug items"""
-    return [k.lower() for k in dir(DebugLevels) if not k.startswith('_')]
+    return [k.lower() for k in dir(DEBUG) if not k.startswith('_')]
 
 
 def debugLevel(sl):
+    """Return the combined debug level for a list of debug items"""
     lev = 0
     for l in sl:
         try:
