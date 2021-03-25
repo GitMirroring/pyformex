@@ -1,5 +1,5 @@
 ..   -*- rst -*-
-  
+
 ..
   This file is part of pyFormex 2.5  (Wed Mar 24 20:37:37 CET 2021)
   pyFormex is a tool for generating, manipulating and transforming 3D
@@ -8,21 +8,21 @@
   Project page:  http://savannah.nongnu.org/projects/pyformex/
   Copyright 2004-2021 (C) Benedict Verhegghe (bverheg@gmail.com)
   Distributed under the GNU General Public License version 3 or later.
-  
+
   This program is free software: you can redistribute it and/or modify
   it under the terms of the GNU General Public License as published by
   the Free Software Foundation, either version 3 of the License, or
   (at your option) any later version.
-  
+
   This program is distributed in the hope that it will be useful,
   but WITHOUT ANY WARRANTY; without even the implied warranty of
   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   GNU General Public License for more details.
-  
+
   You should have received a copy of the GNU General Public License
   along with this program.  If not, see http://www.gnu.org/licenses/.
-  
-  
+
+
 .. note:: As of version 2.0, pyFormex only supports Python3. The last
 	  version with support for Python2.x was pyFormex 1.0.7.
 	  Although the functionality of version 2.0 has is not very
@@ -35,7 +35,7 @@ pyFormex 2.5 Releasenotes
 - improved Dialogs
 - smart Dialog placement
 - new customizable FileDialog class and subclasses
-- draw supports colors with 4 componenents (RGBA)
+- draw supports colors with 4 components (RGBA)
 - add interactive nongui console
 - Varray.__init__ avoids numpy deprecation
 - readPLY can read compressed PLY files

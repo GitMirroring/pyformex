@@ -220,7 +220,7 @@ official relererase number::
 
 - Create a Tag::
 
-    make tag      # requires signing!! and record the created RELEASETAG
+    make tag      # requires signing!! and record the creagit ted RELEASETAG
 
 - Create the final distribution ::
 
@@ -228,9 +228,8 @@ official relererase number::
     make signdist
     make latest
 
-- Push the last commit and the new tag::
+- Push the new tag::
 
-    git push    # can skip: there shouldn't be anything to do
     make pushtag
 
 - Push source to Savannah::
