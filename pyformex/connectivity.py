@@ -973,7 +973,7 @@ class Connectivity(np.ndarray):
 
 
     def frontGenerator(self, startat=0, frontinc=1, partinc=1):
-        # TODO: This is still much slower that Adjacency.frontwalk
+        # TODO: This is still much slower than Adjacency.frontwalk
         #   Maybe we should just remove this (or else implement in C)
         """Generator function returning the frontal elements.
 
@@ -998,8 +998,6 @@ class Connectivity(np.ndarray):
         --------
         >>> C = Connectivity([[2,8,7],[2,3,8],[3,9,8],[4,10,9],[5,6,11],
         ...                   [6,12,11]])
-        >>> C.adjacentElements([0])
-        array([[1, 2]])
         >>> for p in C.frontGenerator(): print(p)
         [ 0 -1 -1 -1 -1 -1]
         [ 0  1  1 -1 -1 -1]

@@ -2725,6 +2725,64 @@ class Mesh(Geometry):
 
     ##############################################################
     #
+    # Cutting
+    #
+
+    def cutWithPlane(self, p, n, side='', atol=None, newprops=None):
+        """Cut a Mesh with the plane (p,n).
+
+        Note
+        ----
+        This is currently limited to 'line2' Mesh.
+
+        Parameters
+        ----------
+        p: :term:`array_like` (3,)
+            A point in the cutting plane.
+        n: :term:`array_like` (3,)
+            The normal vector to the cutting plane.
+        side: str, one of '', '+' or '-'
+            Specifies which side of the plane should be returned.
+            If an empty string (default), both sides are returned.
+            If '+' or '-', only the part at the positive, resp. negative
+            side of the plane (as defined by its normal) is returned.
+
+        Returns
+        -------
+        Mpos: Mesh
+            Mesh with the part of the input Mesh at the positive side of
+            the plane. Not returned if side=='-'.
+        Mneg: Mesh
+            Mesh with the part of the input Mesh at the negative side of
+            the plane. Not returned if side=='+'.
+
+        Notes
+        -----
+        Elements of the input Mesh that are lying completely on one side
+        of the plane will return unaltered. Elements that are cut by the
+        plane are split up into multiple parts.
+
+        See Also
+        --------
+        intersectionWithPlane: return intersection of Formex and plane
+
+        """
+        return
+        if atol is None:
+            atol = 1.e-5*self.dsize()
+        if self.nplex() == 2:
+            return _cut2AtPlane(self, p, n, side, atol, newprops)
+        elif self.nplex() == 3:
+            return _cut3AtPlane(self, p, n, side, atol, newprops)
+        else:
+            # OTHER PLEXITUDES NEED TO BE IMPLEMENTED
+            raise ValueError("Formex should be plex-2 or plex-3")
+
+
+
+
+    ##############################################################
+    #
     # Connection, Extrusion, Sweep, Revolution
     #
 
@@ -3313,10 +3371,12 @@ class Mesh(Geometry):
         array([ True, False,  True,  True])
         >>> M.test(nodes=[0],min=0.0,max=0.2)
         array([ True, False,  True, False])
-        >>> M.test(dir=[1.,1.,0.],min=[0.25,0.25,0.],atol=0.01)
-        array([False,  True,  True,  True])
-        >>> M.test(nodes='any',dir=[1.,-1.,0.],min=[1.,1.,0.])
-        array([ True,  True, False,  True])
+        >>> M.test(dir=(-1.,1.,0.), min=(0.,0.,0.))
+        array([False, False,  True, False])
+        >>> M.test(dir=(-1.,1.,0.), min=(0.,0.,0.), nodes='any')
+        array([ True,  True,  True,  True])
+        >>> M.test(dir=(-1.,1.,0.), min=(0.,0.,0.), nodes='any', atol=-1.e-5)
+        array([ True, False,  True,  True])
         """
         if min is None and max is None:
             raise ValueError("At least one of min or max have to be specified.")

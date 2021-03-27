@@ -37,6 +37,7 @@ from pyformex import simple
 
 def run():
     resetAll()
+    smoothwire()
     setDrawOptions({'clear': True, 'shrink': True})
     delay(1)
 
@@ -57,16 +58,12 @@ def run():
 
 
     # Define a plane
-    plane_p = [3.2, 3.0, 0.0]
-    plane_n = [2.0, 1.0, 0.0]
-    #compute number of nodes above/below the plane
-    dist = F.distanceFromPlane(plane_p, plane_n)
-    above = (dist>0.0).sum(-1)
-    below = (dist<0.0).sum(-1)
+    plane_p = (n/2, n/2, 0.0)
+    plane_n = (2.0, 1.0, 0.0)
 
     # Define a line by a point and direction
-    line_p = [0.0, 0.0, 0.0]
-    line_n = [1., 1., 1./3]
+    line_p = (0.0, 0.0, 0.0)
+    line_n = (1., 1., 0.25)
     d = F.distanceFromLine(line_p, line_n)
     # compute number of nodes closer that 2.2 to line
     close = (d < 2.2).sum(-1)
@@ -74,38 +71,36 @@ def run():
     sel = [F.test(nodes=0, dir=0, min=1.5, max=3.5),
             F.test(nodes=[0, 1], dir=0, min=1.5, max=3.5),
             F.test(nodes=[0, 1, 2], dir=0, min=1.5, max=3.5),
-            F.test(nodes='all', dir=1, min=1.5, max=3.5),
             F.test(nodes='any', dir=1, min=1.5, max=3.5),
+            F.test(nodes='all', dir=1, min=1.5, max=3.5),
             F.test(nodes='none', dir=1, min=1.5),
-            (above > 0) * (below > 0),
+            F.testPlane(plane_p, plane_n)[1],
             close == 3,
             ]
 
     txt = ['First node has x between 1.5 and 3.5',
             'First two nodes have x between 1.5 and 3.5',
             'First 3 nodes have x between 1.5 and 3.5',
-            'All nodes have y between 1.5 and 3.5',
             'Any node has y between 1.5 and 3.5',
+            'All nodes have y between 1.5 and 3.5',
             'No node has y larger than 1.5',
-            'Touching the plane P = [3.2,3.0,0.0], n = [2.0,1.0,0.0]',
-            '3 nodes close to line through [0.0,0.0,0.0] and [1.0,1.0,1.0]',
+            f'Cut by the plane P = {plane_p}, n = {plane_n}',
+            f'3 nodes closer than 2.2 from line ({line_p}, {line_n})',
             ]
 
     draw(F)
 
-    color = getcfg('canvas/colormap')[1:]  # omit the black
-    while len(color) < len(sel):
-        color.extend(color)
-    color[0:0] = ['black']  # restore the black
+    color = getcfg('canvas/colormap')
     prop = zeros(F.nelems(), dtype=Int)
-    i = 1
+    i = 0
     for s, t in zip(sel, txt):
         prop[s] = i
         F.setProp(prop)
         print('%s (%s): %s' % (color[i], sum(s), t))
-        draw(F)
+        draw(F,mode='flat')
         i += 1
 
+    delay(2)
     print('Clip Formex to last selection')
     draw(F.clip(s), view=None)
 

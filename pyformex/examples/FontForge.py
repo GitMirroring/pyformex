@@ -42,7 +42,7 @@ from collections import OrderedDict
 from pyformex.plugins.curve import BezierSpline, PolyLine
 from pyformex.trisurface import fillBorder
 from pyformex.plugins.polygon import Polygon  # , delaunay
-from pyformex.geomtools import closestPair, intersectionSWP
+from pyformex import geomtools
 from pyformex import utils
 
 try:
@@ -58,7 +58,7 @@ try:
         # create planes // z
         P = other.coords
         N = other.vectors().rotate(90)
-        return intersectionSWP(F, P, N)
+        return geomtools.intersectSegmentWithPlane(F, P, N)
 
 
     def partitionByContour(self, contour):
@@ -158,7 +158,7 @@ try:
     def connect2curves(c0, c1):
         x0 = c0.coords
         x1 = c1.coords
-        i, j, d = closestPair(x0, x1)
+        i, j, d = geomtools.closestPair(x0, x1)
         x = concatenate([roll(x0, -i, axis=0), roll(x1, -j, axis=0)])
         return BezierSpline(control=x, degree=2, closed=True)
 

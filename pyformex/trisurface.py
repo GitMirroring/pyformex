@@ -1374,9 +1374,8 @@ Quality: {qual.min()} .. {qual.max()}
 
         # Compute the intersection points
         M = Mesh(S.coords, edg[cutedg])
-        x = geomtools.intersectionPointsSWP(
-            M.toFormex().coords, p, n, mode='pair', return_all=True,
-            atol=atol).reshape(-1, 3)
+        x = geomtools.intersectSegmentWithPlane(
+            M.toFormex().coords, p, n, mode='pair', atol=atol)
         # Create inverse index to lookup the point using the edge number
         rev = at.inverseUniqueIndex(ind) + coords.shape[0]
         # Concatenate the coords arrays
@@ -1588,41 +1587,44 @@ Quality: {qual.min()} .. {qual.max()}
             self.coords[self.elems], p, p1, method=method, atol=atol)
 
 
-    def intersectionWithPlane(self, p, n, atol=0., sort='number'):
+    def intersectionWithPlane(self, p, n, atol=1.e-5, sort='number'):
         """Return the intersection lines with plane (p,n).
 
-        Returns a plex-2 mesh with the line segments obtained by cutting
-        all triangles of the surface with the plane (p,n)
-        p is a point specified by 3 coordinates.
-        n is the normal vector to a plane, specified by 3 components.
+        Parameters
+        ----------
+        p: :term:`coords_like` (3,)
+            A point in the cutting plane.
+        n: :term:`coords_like` (3,)
+            The positive normal on the plane
+        atol: float
+            Tolerance value to consider points lying in the plane. A small
+            positive value is recommended in order to include triangle edges
+            that happen to fall exactly in the cutting plane.
+        sort: 'number' | 'distance'
+            The sorting method for the connected components in the output Mesh.
+            The default 'number' sorts in decreasing number of elements in the
+            component. Setting to 'distance' will sort the parts according to
+            increasing distance from the point p.
 
-        The return value is a plex-2 Mesh where the line segments defining
-        the intersection are sorted to form continuous lines. The Mesh has
-        property numbers such that all segments forming a single continuous
-        part have the same property value.
+        Returns
+        -------
+        :Mesh
+            The intersection of the TriSurface with the plane. This is a Mesh
+            of eltype 'line'. The line segments in the Mesh are ordered in a
+            way to form continuous lines. The Mesh has property numbers such
+            that all segments forming a single continuous part have the same
+            property value. The parts are assigned property numbers
+            according to their sort order.
 
-        By default the parts are assigned property numbers in decreasing
-        order of the number of line segments in the part. Setting the sort
-        argument to 'distance' will sort the parts according to increasing
-        distance from the point p.
-
-        The splitProp() method can be used to get a list of Meshes.
+        Notes
+        -----
+        The splitProp() method can be used to get a list of separate Meshes.
         """
         n = np.asarray(n)
         p = np.asarray(p)
-        # The vertices are classified based on their distance d from the plane:
-        # - inside: d = 0
-        # - up: d > 0
-        # - down: d < 0
-
-        # First, reduce the surface to the part intersecting with the plane:
-        # remove triangles with all up or all down vertices
-        d = self.distanceFromPlane(p, n)
-        d_ele = d[self.elems]
-        ele_all_up = (d_ele > 0.).all(axis=1)
-        ele_all_do = (d_ele < 0.).all(axis=1)
-        S = self.cselect(ele_all_up+ele_all_do, compact=False)
-
+        # First reduce the surface to the part cutting the plane
+        tp, tc, tn = self.testPlane(p, n, atol=-atol)
+        S = self.select(tc)
         # If there is no intersection, we're done
         if S.nelems() == 0:
             return Mesh(Coords(), Connectivity(nplex=2, eltype='line2'))
@@ -1632,8 +1634,7 @@ Quality: {qual.min()} .. {qual.max()}
         edg = S.getEdges()
         fac = S.getElemEdges()
         ele = S.elems
-        # No need to recompute distances, as clipping does not compact!
-        # Get the edges intersecting with the plane: 1 up and 1 down vertex
+        d = coords.distanceFromPlane(p,n)
         d_edg = d[edg]
         edg_1_up = (d_edg > 0.).sum(axis=1) == 1
         edg_1_do = (d_edg < 0.).sum(axis=1) == 1
@@ -1644,9 +1645,8 @@ Quality: {qual.min()} .. {qual.max()}
         if ind.size != 0:
             rev = at.inverseUniqueIndex(ind)
             M = Mesh(S.coords, edg[w])
-            x = geomtools.intersectionPointsSWP(
-                M.toFormex().coords, p, n, mode='pair',
-                return_all=True, atol=atol).reshape(-1, 3)
+            x = geomtools.intersectSegmentWithPlane(M.toFormex().coords,
+                p, n, mode='pair', atol=atol, returns='x')
 
         # For each triangle, compute the number of cutting edges
         cut = w[fac]

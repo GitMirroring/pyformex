@@ -1910,7 +1910,7 @@ def drawVectors(P, v, size=None, nolight=True, **drawOptions):
     return draw(connect([P, Q]), nolight=nolight, **drawOptions)
 
 
-def drawPlane(P, N, size, **drawOptions):
+def drawPlane(P, N, size=(1.0,1.0), **drawOptions):
     from pyformex.plugins.tools import Plane
     p = Plane(P, N, size)
     return draw(p, bbox='last', **drawOptions)

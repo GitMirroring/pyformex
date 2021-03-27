@@ -456,6 +456,40 @@ class Geometry(ABC):
         return self.coords.convexHull(dir, return_mesh)
 
 
+    def testPlane(self, p, n, atol=0.0):
+        """Test what parts of a Formex or Mesh are at either side of a plane.
+
+        Parameters
+        ----------
+        p: :term:`array_like` (3,)
+            A point in the testing plane
+        n: :term:`array_like` (3,)
+            The positive normal on the plane
+        atol: float
+            Tolerance value to be added to the tests. Specifying a small
+            positive value will make sure that elements located at one
+            side of the plane, but having one or more points inside the
+            plane, will be considered completely at one side. A negative
+            value will include these elements with the ones vut by the
+            plane.
+
+
+        Returns
+        -------
+        tp: bool array (nelems,)
+            True for the elements that are completely at the positive side
+            of the plane
+        tc: bool array (nelems,)
+            True for the elements that are cut by the plane
+        tn: bool array (nelems,)
+            True for the elements that are completely at the negative side
+        """
+        tp = self.test(dir=n, min=p, atol=atol)
+        tn = self.test(dir=n, max=p, atol=atol)
+        tc = ~(tp+tn)
+        return tp, tc, tn
+
+
     def testBbox(self, bb, dirs=(0, 1, 2), nodes='any', atol=0.):
         """Test which part of a Formex or Mesh is inside a given bbox.
 

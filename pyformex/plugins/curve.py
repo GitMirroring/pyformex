@@ -1223,7 +1223,7 @@ class PolyLine(Curve):
 
         for j in w:
             pts = self.coords.take(range(j, j+2), axis=0, mode='wrap')
-            P = gt.intersectionPointsSWP(pts, p, n, mode='pair')[0]
+            P = gt.intersectSegmentWithPlane(pts, p, n, mode='pair')
             x = Coords.concatenate([Q, self.coords[i:j+1], P])
             res[sid].append(PolyLine(x))
             sid = 1-sid

@@ -68,7 +68,8 @@ class Plane(object):
         return self.P.bbox()
 
     def __str__(self):
-        return 'P:%s n:%s s:%s' % (list(self.P), list(self.n), (list(self.s[0]), list(self.s[1])))
+        return 'P:%s n:%s s:%s' % (list(self.P), list(self.n),
+                                   (list(self.s[0]), list(self.s[1])))
 
 
     def actor(self, **kargs):

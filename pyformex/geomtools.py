@@ -38,6 +38,9 @@ Renamed functions::
     intersectionTimesLWL     -> intersectLineWithLine
     intersectionPointsLWP    -> intersectLineWithPlane
     intersectionTimesLWP     -> intersectLineWithPlane
+    intersectionTimesSWP     -> intersectSegmentWithPlane
+    intersectionSWP          -> intersectSegmentWithPlane
+    intersectionPointsSWP    -> intersectSegmentWithPlane
 
     intersectionTimesPOP     -> projectPointOnPlane
     intersectionPointsPOP    -> projectPointOnPlane
@@ -76,9 +79,6 @@ Planned renaming of functions::
 
     pointsAtLines            -> pointOnLine
     pointsAtSegments         -> pointOnSegment
-    intersectionTimesSWP     -> remove or intersectLineWithLine
-    intersectionSWP          -> intersectSegmentWithPlane
-    intersectionPointsSWP    -> intersectSegmentWithPlane
     intersectionTimesLWT     -> intersectLineWithTriangle
     intersectionPointsLWT    -> intersectLineWithTriangle
     intersectionTimesSWT     -> intersectSegmentWithTriangle
@@ -101,9 +101,7 @@ from pyformex import arraytools as at
 from pyformex import utils
 from pyformex import multi
 from pyformex.coords import Coords
-from pyformex.formex import Formex
 from pyformex.connectivity import Connectivity
-from pyformex.mesh import Mesh
 
 
 class Lines(object):
@@ -250,6 +248,7 @@ class Lines(object):
         {[2.0,0.0,0.0; 2.0,3.0,0.0], [0.0,1.0,0.0; 1.0,1.0,0.0]}
 
         """
+        from pyformex.formex import Formex
         return Formex(self.coords)
 
 
@@ -279,7 +278,9 @@ def pointsAtLines(q, m, t):
 
     """
     t = t[..., np.newaxis]
-    return Coords(q + t*m)
+    with np.errstate(all='ignore'):
+        x = q + t*m
+    return Coords(x)
 
 
 def pointsAtSegments(S, t):
@@ -341,7 +342,6 @@ def intersectLineWithLine(q1, m1, q2, m2, mode='all', times=False):
     ar2: float array
         The intersection points of the common perpendiculars with the second
         set of lines. See Notes.
-
 
     Notes
     -----
@@ -437,27 +437,47 @@ def intersectLineWithLine(q1, m1, q2, m2, mode='all', times=False):
 def intersectLineWithPlane(q, m, p, n, mode='all', times=False):
     """Find the intersection of lines (q,m) and planes (p,n).
 
-    Return the intersection points of lines (q,m) and planes (p,n).
+    Parameters
+    ----------
+    q: float array (nq, 3)
+        Points on the nq lines. A first dimension 1 will be broadcasted
+        to size of ``m``.
+    m: float array (nq, 3)
+        Direction vectors of nq lines. A first dimension 1 will be
+        broadcasted to size of ``q``.
+    p: float array (np, 3)
+        Points on the np planes. A first dimension 1 will be broadcasted
+        to size of ``n``.
+    n: float array (np, 3)
+        Direction vectors of the np planes (i.e. perpendicular on the planes).
+        A first dimension 1 will be broadcasted to size of ``p``.
+    mode: 'all' | 'pair'
+        If 'all', the intersection of all lines (q,m) with all planes
+        (p,n) is computed; nq and np can be different.
+        If 'pair', nq and np should be equal (or 1) and the
+        pairwise intersection lines and planes is computed.
+    times: bool
+        If True, return the parameter values of the intersection
+        points instead of the coordinates.
 
-    Parameters:
+    Returns
+    -------
+    ar: float array
+        If times is False (default) returns the intersection points of the
+        lines and the planes. If mode=='all' (default), the shape is
+        (nq,np,3), while for mode=='all' the shape is (nq,3) (with nq==np).
 
-    - `q`,`m`: (nq,3) shaped arrays of points and vectors (`mode=all`)
-      or broadcast compatible arrays (`mode=pair`), defining a single line
-      or a set of lines.
-    - `p`,`n`: (np,3) shaped arrays of points and normals (`mode=all`)
-      or broadcast compatible arrays (`mode=pair`), defining a single plane
-      or a set of planes.
-    - `mode`: `all` to calculate the intersection of each line (q,m) with
-      all planes (p,n) or `pair` for pairwise intersections.
+        If times is True, returns parameter values t, such that the
+        intersection points are given by q+t*m. The shape of the array is
+        (nq,np) for mode=='all' and (nq,) for mode='pair'.
 
-    Returns a (nq,np) shaped (`mode=all`) array of parameter values t,
-    such that the intersection points are given by q+t*m.
-
-    Notice that the result will contain an INF value for lines that are
+    Notes
+    -----
+    The result will contain an INF value for lines that are
     parallel to the plane.
 
-    Example:
-
+    Examples
+    --------
     >>> q,m = [[0,0,0],[0,1,0],[0,0,3]], [[1,0,0],[0,1,0],[0,0,1]]
     >>> p,n = [[1.,1.,1.],[1.,1.,1.]], [[1.,1.,0.],[1.,1.,1.]]
 
@@ -502,6 +522,152 @@ def intersectLineWithPlane(q, m, p, n, mode='all', times=False):
         return pointsAtLines(q, m, t)
 
 
+def intersectSegmentWithPlane(s, p, n, mode='all', atol=0., returns='x'):
+    """Find the intersection of line segments S with planes (p,n).
+
+    Parameters
+    ----------
+    s: float array (ns, 2, 3)
+        ns line segments each defined by two points.
+    p: float array (np, 3)
+        Points on the np planes. A first dimension 1 will be broadcasted
+        to size of ``n``.
+    n: float array (np, 3)
+        Direction vectors of the np planes (i.e. perpendicular on the planes).
+        A first dimension 1 will be broadcasted to size of ``p``.
+    mode: 'all' | 'pair'
+        If 'all', the intersection of all segments S with all planes
+        (p,n) is computed; ns and np can be different.
+        If 'pair', ns and np should be equal (or 1) and the
+        pairwise intersection lines and planes is computed.
+    atol: float
+        A tolerance in the determination whether a point is inside a
+        segment or not.
+    returns: str
+        A string defining what is to be returned. The string can contain
+        the three characters 't', 'x' and 'i', which will return the
+        following data:
+
+        - 't': the parametric values of the intersection points along the
+          segments
+        - 'x': the coordinates of the intersection points
+        - 'i': the indices of segments and planes corresponding with the
+          intersection points and parameter values
+
+        If the value contains an 'i', then only the actual intersection
+        points are returned. If no 'i' is included, intersection values
+        't' and 'x' are returned for all combinations of segments and planes
+        (depending on the mode). The results will then include INF
+        values where a plane does not cut a segment.
+
+        A value ``returns='t'`` is equivalent with::
+
+          intersectLineWithPlane(s[:,0], s[:,1]-s[:,0], p, n, mode, times=True)
+
+    Returns
+    -------
+    t: float array
+        The parameter values such that the intersection points are given
+        by ``(1-t)*s[:,0] + t*s[:,1]``. The shape of the array is (ns,np)
+        for mode=='all' and (ns,) for mode='pair'. Only returned if
+        ``returns`` contains a 't'.
+    x: float array (nx,3)
+        The actual intersection points of the segments. Segments that are
+        completely at one side of the plane do not intersect.
+        Only returned if ``returns`` contains an 'x'.
+    ind: int array
+        Index array identifying the line segments and planes that gave rise
+        to the intersection points x. For mode='all' the shape is (nx,2):
+        the first column contains the line segment indices, the second column
+        holds the plane indices. For mode='pair' the shape is (nx,) and the
+        indices are the same for line and plane.
+        Only returned if ``returns`` contains an 'i'.
+
+    Examples
+    --------
+    Three line segments and three planes:
+    >>> X = np.array([
+    ...    [(0, 0, 0), (1., 0, 0)],
+    ...    [(1, 0, 0), (1., 1, 0)],
+    ...    [(1, 1, 0), (0., 0, 0)]])
+    >>> P = np.array([(0.3,0,0), (0.5,0.5,0), (0.7,0,0)])
+    >>> n = np.array([(1.0,0,0), (0,1.0,0), (1.0, -1.0,0)])
+
+    Compute the intersection parameter values for the three lines
+    with the first two planes.
+    >>> intersectSegmentWithPlane(X, P[:2], n[:2], returns='t')
+    array([[ 0.3,  inf],
+           [-inf,  0.5],
+           [ 0.7,  0.5]])
+
+    Compute the intersection points and the indices for the same case:
+    >>> x, ind = intersectSegmentWithPlane(X, P[:2], n[:2], returns='xi')
+    >>> print(x)
+    [[ 0.3  0.   0. ]
+     [ 1.   0.5  0. ]
+     [ 0.3  0.3  0. ]
+     [ 0.5  0.5  0. ]]
+    >>> print(ind)
+    [[0 0]
+     [1 1]
+     [2 0]
+     [2 1]]
+
+    Compute the pairwise intersection for three lines and planes:
+    >>> x, ind = intersectSegmentWithPlane(X, P, n, mode='pair', returns='xi')
+    >>> print(x)
+    [[ 0.3  0.   0. ]
+     [ 1.   0.5  0. ]]
+    >>> print(ind)
+    [0 1]
+
+    Computer the pairwise intersection with a single plane (uses broadcasting):
+    >>> x, t = intersectSegmentWithPlane(X, P[0], n[0], mode='pair', returns='xt')
+    >>> print(x)
+    [[ 0.3  0.   0. ]
+     [ nan -inf  nan]
+     [ 0.3  0.3  0. ]]
+    >>> print(t)
+    [ 0.3 -inf  0.7]
+    """
+    s = at.checkArray(s, (-1, 2, 3), 'f', 'i')
+    p = np.reshape(p, (-1,3))
+    n = np.reshape(n, (-1,3))
+    q = s[..., 0, :]
+    m = s[..., 1, :] - q
+    t = intersectLineWithPlane(q, m, p, n, mode=mode, times=True)
+    if returns == 't':
+        return t
+
+    if 'i' in returns:
+        # Find the actual intersections and remember the indices
+        ok = (t >= 0.0-atol) * (t <= 1.0+atol)
+        if mode == 'all':
+            i = np.column_stack(np.where(ok))
+        elif mode == 'pair':
+            s = s[ok]
+            t = t[ok]
+            i = np.where(ok)[0]
+
+    if len(t) > 0:
+        if mode == 'all':
+            s = s[:, np.newaxis]
+        x = pointsAtSegments(s, t)
+        if x.ndim == 1:
+            np.reshape(x, (1, 3))
+        if mode == 'all':
+            x = x[ok]
+    else:
+        # No intersection: return empty Coords
+        x = Coords()
+
+    d = locals()  # Do not put locals() in the following statement!
+    if len(returns) == 1:
+        return d[returns]
+    else:
+        return tuple(d[c] for c in returns[:3])
+
+
 def intersectLineWithTriangle(T, p, p1, method='line', atol=1.e-5):
     # TODO: add an optional argument return_index to return the index
     #       put index rows in order of intersection points
@@ -541,6 +707,7 @@ def intersectLineWithTriangle(T, p, p1, method='line', atol=1.e-5):
 
     Examples
     -------
+    >>> from pyformex.formex import Formex
     >>> T = Formex('3:.12.34').coords
     >>> L = Coords([[[0.,0.,0.], [0.,0.,1.]],
     ...             [[0.5,0.5,0.5], [0.5,0.5,1.]],
@@ -607,113 +774,6 @@ def intersectLineWithTriangle(T, p, p1, method='line', atol=1.e-5):
         i = i[i3]
     P, j = P[i].fuse()
     return P, np.column_stack([j, il[i], it[i]])
-
-
-def intersectionTimesSWP(S, p, n, mode='all'):
-    """Return the intersection of line segments S with planes (p,n).
-
-    This is like intersectionTimesLWP, but the lines are defined by two points
-    instead of by a point and a vector.
-    Parameters:
-
-    - `S`: (nS,2,3) shaped array (`mode=all`) or broadcast compatible array
-      (`mode=pair`), defining one or more line segments.
-    - `p`,`n`: (np,3) shaped arrays of points and normals (`mode=all`)
-      or broadcast compatible arrays (`mode=pair`), defining a single plane
-      or a set of planes.
-    - `mode`: `all` to calculate the intersection of each line segment S with
-      all planes (p,n) or `pair` for pairwise intersections.
-
-    Returns a (nS,np) shaped (`mode=all`) array of parameter values t,
-    such that the intersection points are given by
-    `(1-t)*S[...,0,:] + t*S[...,1,:]`.
-
-    """
-    q0 = S[..., 0, :]
-    q1 = S[..., 1, :]
-    return intersectLineWithPlane(q0, q1-q0, p, n, mode, times=True)
-
-
-def intersectionSWP(S, p, n, mode='all', return_all=False, atol=0.):
-    """Return the intersection points of line segments S with planes (p,n).
-
-    Parameters:
-
-    - `S`: (nS,2,3) shaped array, defining a single line segment or a set of
-      line segments.
-    - `p`,`n`: (np,3) shaped arrays of points and normals, defining a single
-      plane or a set of planes.
-    - `mode`: `all` to calculate the intersection of each line segment S with
-      all planes (p,n) or `pair` for pairwise intersections.
-    - `return_all`: if True, all intersection points of the lines along the
-      segments are returned. Default is to return only the points that lie
-      on the segments.
-    - `atol`: float tolerance of the points inside the line segments.
-
-
-    Return values if `return_all==True`:
-
-    - `t`: (nS,NP) parametric values of the intersection points along the line
-      segments.
-    - `x`: the intersection points themselves (nS,nP,3).
-
-    Return values if `return_all==False`:
-
-    - `t`: (n,) parametric values of the intersection points along the line
-      segments (n <= nS*nP)
-    - `x`: the intersection points themselves (n,3).
-    - `wl`: (n,) line indices corresponding with the returned intersections.
-    - `wp`: (n,) plane indices corresponding with the returned intersections
-
-    """
-    S = np.asanyarray(S).reshape(-1, 2, 3)
-    p = np.asanyarray(p).reshape(-1, 3)
-    n = np.asanyarray(n).reshape(-1, 3)
-    # Find intersection parameters
-    t = intersectionTimesSWP(S, p, n, mode)
-
-    if not return_all:
-        # Find points inside segments
-        ok = (t >= 0.0-atol) * (t <= 1.0+atol)
-        t = t[ok]
-        if mode == 'all':
-            wl, wt = np.where(ok)
-        elif mode == 'pair':
-            S = S[ok]
-            wl = wt = np.where(ok)[0]
-
-    if len(t) > 0:
-        if mode == 'all':
-            S = S[:, np.newaxis]
-        x = pointsAtSegments(S, t)
-        if x.ndim == 1:
-            np.reshape(x, (1, 3))
-        if mode == 'all' and not return_all:
-            x = x[ok]
-    else:
-        # No intersection: return empty Coords
-        x = Coords()
-
-    if return_all:
-        return t, x
-    else:
-        return t, x, wl, wt
-
-
-def intersectionPointsSWP(S, p, n, mode='all', return_all=False, atol=0.):
-    """Return the intersection points of line segments S with planes (p,n).
-
-    This is like :func:`intersectionSWP` but does not return the parameter
-    values. It is equivalent to::
-
-      intersectionSWP(S,p,n,mode,return_all)[1:]
-
-    """
-    res = intersectionSWP(S, p, n, mode, return_all, atol)
-    if return_all:
-        return res[1]
-    else:
-        return res[1:]
 
 
 def intersectionTimesLWT(q, m, F, mode='all'):
@@ -816,7 +876,7 @@ def intersectionTimesSWT(S, F, mode='all'):
 
     """
     Fn = np.cross(F[..., 1, :]-F[..., 0, :], F[..., 2, :]-F[..., 1, :])
-    return intersectionTimesSWP(S, F[..., 0, :], Fn, mode)
+    return intersectionSegmentWithPlane(S, F[..., 0, :], Fn, mode, times=True)
 
 
 def intersectionPointsSWT(S, F, mode='all', return_all=False):
@@ -1674,6 +1734,7 @@ def split_polygon(coords, faces):
     --------
     splitPolygon: splits sets of polygons with different plexitude
     """
+    from pyFormex.mesh import Mesh
     if not isinstance(coords, Coords):
         coords = Coords(coords)
     if not isinstance(faces, Connectivity):
@@ -1773,8 +1834,9 @@ def triangleInCircle(x):
     Returns a tuple r,C,n with the radii, Center and unit normals of the
     incircles.
 
-    Example:
-
+    Examples
+    --------
+    >>> from pyformex.formex import Formex
     >>> X = Formex(Coords([1.,0.,0.])).rosette(3,120.)
     >>> print(X)
     {[1.0,0.0,0.0], [-0.5,0.866025,0.0], [-0.5,-0.866025,0.0]}

@@ -35,6 +35,7 @@ import numpy as np
 
 from pyformex import utils
 from pyformex import arraytools as at
+from pyformex import geomtools
 from pyformex.coords import Coords, origin, pattern, xpattern
 from pyformex.geometry import Geometry
 
@@ -162,11 +163,11 @@ class Formex(Geometry):
       F = Formex('2:010207')
       G = Formex('l:127')
 
+
     Note
     ----
     The legacy variant of initializing a Formex with a string without the
     leading '#:' is no longer accepted.
-
 
 
     Because the :class:`Formex` class is derived from
@@ -1453,9 +1454,9 @@ maxprop  = %s
         array([ True, False, False, False])
         >>> F.test(nodes=[0],min=0.0,max=1.0)
         array([ True,  True, False, False])
-        >>> F.test(dir=[1.,-1.,0.],min=[1.,1.,0.])
-        array([False,  True,  True, False])
-        >>> F.test(nodes='any',dir=[1.,-1.,0.],min=[1.,1.,0.])
+        >>> F.test(dir=[-1.,1.,0.],min=[1.,0.,0.])
+        array([ True, False, False,  True])
+        >>> F.test(dir=[-1.,1.,0.],min=[1.,0.,0.],nodes='any')
         array([ True,  True,  True,  True])
 
         """
@@ -1481,6 +1482,7 @@ maxprop  = %s
                 T = T.all(axis=1)
 
         return np.asarray(T)
+
 
     #######################################################################
     #
@@ -2186,8 +2188,9 @@ maxprop  = %s
 
         """
         if self.nplex() == 2:
-            from pyformex.geomtools import intersectionSWP
-            return Formex(intersectionSWP(self.coords, p, n, mode='pair', atol=atol)[1])
+            x, i = geomtools.intersectSegmentWithPlane(
+                self.coords, p, n, mode='pair', atol=atol, returns='xi')
+            return Formex(x.reshape(-1,1,3))
         elif self.nplex() == 3:
             m = self.toSurface().intersectionWithPlane(p, n, atol=atol)
             if m.nelems() > 0:
@@ -2282,8 +2285,7 @@ maxprop  = %s
         """
         if self.nplex() != 2:
             raise ValueError("Expected a 2-plex Formex, got %s" % self.nplex())
-        from pyformex.geomtools import levelVolumes
-        return levelVolumes(self.coords)
+        return geomtools.levelVolumes(self.coords)
 
     def areas(self):
         """Compute the areas of all elements of a 3-plex Formex.
@@ -2309,8 +2311,7 @@ maxprop  = %s
         """
         if self.nplex() != 3:
             raise ValueError("Expected a 3-plex Formex, got %s" % self.nplex())
-        from pyformex.geomtools import levelVolumes
-        return levelVolumes(self.coords)
+        return geomtools.levelVolumes(self.coords)
 
     def volumes(self):
         """Compute the volume of all elements of a 4-plex Formex.
@@ -2336,8 +2337,7 @@ maxprop  = %s
         """
         if self.nplex() != 4:
             raise ValueError("Expected a 4-plex Formex, got %s" % self.nplex())
-        from pyformex.geomtools import levelVolumes
-        return levelVolumes(self.coords)
+        return geomtools.levelVolumes(self.coords)
 
     #################### Read from string/file ################################
     #
@@ -2476,6 +2476,8 @@ maxprop  = %s
 #
 ##################################################
 
+# TODO: this should be made a Formex class method
+
 def connect(Flist, nodid=None, bias=None, loop=False, eltype=None):
     """Return a Formex which connects the Formices in list.
 
@@ -2598,10 +2600,6 @@ def connect(Flist, nodid=None, bias=None, loop=False, eltype=None):
     return Formex(f, eltype=eltype)
 
 
-# TODO: deprecate after some time
-interpolate = Formex.interpolate
-
-
 def _sane_side(side):
     """Allow some old variants of arguments_"""
     if isinstance(side, str):
@@ -2650,34 +2648,28 @@ def _cut2AtPlane(F, p, n, side='', atol=None, newprops=None):
     >>> F = Formex('l:2').replic(2)
     """
     side = _sane_side(side)
-    dist = F.distanceFromPlane(p, n)
     if atol is None:
-        atol = 1.e-5*dist.max()
-    above = np.sum(dist>atol, axis=-1)
-    below = np.sum(dist<-atol, axis=-1)
-    A = F.clip(below==0)
-    B = F.clip(above==0)
-    cutting = (above>0)*(below>0)
+        atol = 1.e-5 * F.dsize()
+    tp, tc, tn = F.testPlane(p, n, atol)
+    A = F.select(tp)
+    B = F.select(tn)
     if newprops:
         A.setProp(newprops[0])
         B.setProp(newprops[1])
-
-    if cutting.any():
-        G = F.clip(cutting)
+    if tc.any():
+        G = F.select(tc)
         H = G.copy()
-
-        g = G.intersectionWithPlane(p, n)
-        dist = dist[cutting]
-        i0 = dist[:, 0] < 0.
-        i1 = dist[:, 1] < 0.
-        G[i0, 0, :] = H[i0, 1, :] = g[i0].reshape(-1, 3)
-        G[i1, 1, :] = H[i1, 0, :] = g[i1].reshape(-1, 3)
+        x = geomtools.intersectSegmentWithPlane(
+            G.coords, p, n, mode='pair', atol=atol)
+        i0 = G.coords[:,1].distanceFromPlane(p,n) >= 0.0
+        i1 = ~i0
+        G[i0, 0, :] = H[i0, 1, :] = x[i0]
+        G[i1, 1, :] = H[i1, 0, :] = x[i1]
         if newprops:
             G.setProp(newprops[2])
             H.setProp(newprops[3])
         A += G
         B += H
-
     return _select_side(side, [A, B])
 
 
@@ -2828,11 +2820,12 @@ def _cutElements3AtPlane(F, p, n, newprops=None, side='', atol=0.):
         else:
             return newp
 
-    from pyformex.geomtools import intersectionSWP
+    # TODO: this should go via trisurface?
     C = [connect([F, F], nodid=ax) for ax in [[0, 1], [1, 2], [2, 0]]]
     with np.errstate(divide='ignore', invalid='ignore'):
-        res = [intersectionSWP(Ci.coords, p, n, mode='pair',
-                               return_all=True, atol=atol) for Ci in C]
+        res = [geomtools.intersectSegmentWithPlane(
+            Ci.coords, p, n, mode='pair', atol=atol, returns='tx')
+               for Ci in C]
     t = np.column_stack([r[0] for r in res])
     P = np.stack([r[1] for r in res], axis=1)
     del res

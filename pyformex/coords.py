@@ -1372,9 +1372,9 @@ class Coords(np.ndarray):
         atol: float
             Tolerance value added to the tests to account for accuracy
             and rounding errors.
-            A `min` test will be ok if the point's distance from the
-            `min` clipping plane is `> -atol` and/or the distance from the
-            `max` clipping plane is `< atol`. Thus a positive atol widens the
+            A test will return  True if the point's distance from the
+            `min` clipping plane is `>= -atol` and/or the distance from the
+            `max` clipping plane is `<= atol`. Thus a positive atol widens the
             clipping planes.
 
         Returns
@@ -1415,9 +1415,9 @@ class Coords(np.ndarray):
                 T2 = self[..., dir] <= (max + atol)
         else:
             if min is not None:
-                T1 = self.distanceFromPlane(min, dir) > - atol
+                T1 = self.distanceFromPlane(min, dir) >= - atol
             if max is not None:
-                T2 = self.distanceFromPlane(max, dir) < atol
+                T2 = self.distanceFromPlane(max, dir) <= atol
 
         if min is None:
             T = T2
@@ -3278,15 +3278,6 @@ class Coords(np.ndarray):
         from pyformex.geomtools import anyPerpendicularVector
         if missing not in ('e', 'o', 'r'):
             raise ValueError("Invalid value for 'missing'")
-        # try:
-        #     missing = float(missing)
-        # except Exception:
-        #     if isinstance(missing, str) and len(missing) > 0:
-        #         if missing[0] not in '+-':
-        #             missing = '+' + missing
-        #         missing = missing[:2]
-        #     else:
-        #         missing = None
 
         if at.isInt(dir):
             dir = at.unitVector(dir)
