@@ -4,11 +4,12 @@
 #
 #
 
-# source the version data
-. ../RELEASE
+# get the latest version
+TARGZ=$(readlink ../dist/pyformex-latest.tar.gz)
+PYFVER=${TARGZ%.tar.gz}
+RELEASE=${PYFVER#pyformex-}
 
 TEMPLATES=debian/
-
 
 usage() {
     cat << EOF
@@ -80,13 +81,24 @@ unpack() {
     tar xf $SOURCE
     # python setup.py does not understand DESTDIR
     # so we should not use the upstream Makefile
-    rm -f $PYFDIR/Makefile
+    #rm -f $PYFDIR/Makefile
     rsync $TEMPLATES $PYFDIR/debian --exclude .svn -a
     ln -fn ${SOURCE} ${ORIG}
-    ln -fn ${SOURCE}.asc ${ORIG}.asc
+    #ln -fn ${SOURCE}.asc ${ORIG}.asc
     # For now !!!
     #rm $PYFDIR/debian/*.doc-base
 }
+
+patch() {
+    echo "=== Patching ==="
+    echo "!!! THis should only be done once !!"
+    return
+    sed -i "s/installtype =.*/installtype = 'D'/" ${PYFDIR}/pyformex/__init__.py
+    cd PYFDIR
+    dpkg-source --commit . 000-installtype.patch
+    cd ..
+}
+
 
 
 build() {
@@ -98,13 +110,11 @@ build() {
     )  | tee $PYFDIR.log
 }
 
-
 buildlib() {
     pushd $PYFDIR
     debuild -i -us -uc -B
     popd
 }
-
 
 install() {
     sudo debi pyformex_${PKGVER}_amd64.changes
@@ -113,7 +123,6 @@ install() {
 pkglst() {
     debc pyformex_${PKGVER}_amd64.changes > pkglst
 }
-
 
 final() {
     (
@@ -131,20 +140,17 @@ final2() {
     popd
 }
 
-
 # return the name of the changes file
 getchanges() {
     PKGVER=$(expr "$(head -n 1 $PYFDIR/debian/changelog)" : '.*(\(.*\)).*')
     echo "pyformex_${PKGVER}_amd64.changes"
 }
 
-
 # upload() {
 #     CHANGES=$(getchanges)
 #     echo Uploading ${CHANGES}
 #     [ -f "$CHANGES" ] && dput mentors $CHANGES
 # }
-
 
 REPOHOST=bumps
 REPOPATH=/srv/packages/deb/mini-dinstall
@@ -160,20 +166,17 @@ uploadlocal() {
     fi
 }
 
-
 clean() {
     pushd $PYFDIR
     dh_clean
     popd
 }
 
-
 # Remove workdir
 distclean() {
     clean
     rm -rf $PYFDIR
 }
-
 
 # Remove all: workdir + packages
 mrproper() {
@@ -195,16 +198,16 @@ _bump() {
     cp $PYFDIR/debian/control $PYFDIR/debian/changelog debian-ex
 }
 
-
 [ "$1" = "-r" ] && {
     RELEASE="$2"
     shift 2
 }
+VERSION=${RELEASE%%-*}
 
-[ "$1" = "-v" ] && {
-    VERSION="$2"
-    shift 2
-}
+# [ "$1" = "-v" ] && {
+#     VERSION="$2"
+#     shift 2
+# }
 
 setup
 [ -n "$1" ] || { echo "For help about usage: _do usage" ; exit; }

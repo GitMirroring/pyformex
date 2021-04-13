@@ -1,3 +1,9 @@
+pyformex (2.5-1) unstable; urgency=medium
+
+  * New upstream release
+
+ -- Benedict Verhegghe <benedict.verhegghe@ugent.be>  Tue, 30 Mar 2021 19:35:10 +0200
+
 pyformex (1.0.5-1) unstable; urgency=medium
 
   * New upstream release
