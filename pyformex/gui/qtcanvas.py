@@ -1184,8 +1184,8 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
             for method, state, value, size in zip(self.state[2], [self.statex, self.statey], [x, y], [w, h]):
                 if method == 'area':
                     d = float(state-value)/size
-                    f = exp(4*d)
-                    self.camera.zoomArea(f, area=asarray(self.state[1]).reshape(2, 2))
+                    f = math.exp(4*d)
+                    self.camera.zoomArea(f, area=np.asarray(self.state[1]).reshape(2, 2))
                 elif method == 'dolly':
                     d = stuur(value, [0, state, size], [5, 1, 0.2], 1.2)
                     self.camera.dist = d*self.state[0]
