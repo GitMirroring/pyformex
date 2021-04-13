@@ -901,9 +901,7 @@ def reverseMesh():
     """Fuse the nodes of a Mesh"""
     if not selection.check():
         selection.ask()
-
     narrow_selection(Mesh)
-
     if not selection.names:
         return
 
@@ -918,9 +916,7 @@ def doOnSelectedMeshes(method):
     """Apply some method to all selected meshes"""
     if not selection.check():
         selection.ask()
-
     narrow_selection(Mesh)
-
     if not selection.names:
         return
 
@@ -942,9 +938,7 @@ def compactMesh():
     """Compact the Mesh"""
     if not selection.check():
         selection.ask()
-
     narrow_selection(Mesh)
-
     if not selection.names:
         return
 
@@ -955,43 +949,23 @@ def compactMesh():
     selection.draw()
 
 
-def peelOffMesh():
-    """Peel the Mesh"""
-    if not selection.check():
-        selection.ask()
-
-    narrow_selection(Mesh)
-
-    if not selection.names:
-        return
-
-    meshes = [named(n) for n in selection.names]
-    meshes = [m.peel() for m in meshes]
-    export2(selection.names, meshes)
-    clear()
-    selection.draw()
-
-
 def fuseMesh():
     """Fuse the nodes of a Mesh"""
     if not selection.check():
         selection.ask()
-
     narrow_selection(Mesh)
-
     if not selection.names:
         return
 
-    meshes = [named(n) for n in selection.names]
-    res = askItems([
+    res = askItems(caption='Fuse parameters', items=[
         _I('Relative Tolerance', 1.e-5),
         _I('Absolute Tolerance', 1.e-5),
         _I('Shift', 0.5),
         _I('Points per box', 1)])
-
     if not res:
         return
 
+    meshes = [named(n) for n in selection.names]
     before = [m.ncoords() for m in meshes]
     meshes = [m.fuse(
         rtol = res['Relative Tolerance'],
@@ -1010,6 +984,58 @@ def fuseMesh():
     selection.draw()
 
 
+def smoothMesh():
+    """Smooth the Mesh."""
+    if not selection.check():
+        selection.ask()
+    narrow_selection(Mesh)
+    if not selection.names:
+        return
+
+    _name_ = 'Smoothing parameters'
+    store = pf.PF.get(_name_, {
+        'niter': 1,
+        'lamb': 0.5,
+        'mu': -0.5,
+        'border': 'sep',
+        'level': 1,
+        'exclude': [],
+        'weight': 'uniform',
+        })
+    res = askItems(caption=_name_, store=store, items=[
+        _I('niter', min=1),
+        _I('lamb', min=0.0, max=1.0),
+        _I('mu', min=-1.0, max=0.0),
+        _I('border', choices=['sep', 'fix', 'incl'],),
+        _I('level', min=0, max=3),
+        _I('exclude',),
+        _I('weight', choices=['uniform', 'inverse', 'distance',
+                              'sqinverse', 'sqdistance']),
+    ],)
+    if not res:
+        return
+
+    meshes = [named(n) for n in selection.names]
+    meshes = [m.smooth(**res) for m in meshes]
+    export2(selection.names, meshes)
+    clear()
+    selection.draw()
+
+
+def peelOffMesh():
+    """Peel the Mesh"""
+    if not selection.check():
+        selection.ask()
+    narrow_selection(Mesh)
+    if not selection.names:
+        return
+
+    meshes = [named(n) for n in selection.names]
+    meshes = [m.peel() for m in meshes]
+    export2(selection.names, meshes)
+    clear()
+    selection.draw()
+
 
 def subdivideMesh():
     """Create a mesh by subdividing existing elements.
@@ -1017,9 +1043,7 @@ def subdivideMesh():
     """
     if not selection.check():
         selection.ask()
-
     narrow_selection(Mesh)
-
     if not selection.names:
         return
 
@@ -1060,9 +1084,7 @@ def convertMesh():
     """
     if not selection.check():
         selection.ask()
-
     narrow_selection(Mesh)
-
     if not selection.names:
         return
 
@@ -1151,9 +1173,7 @@ def getBorderMesh():
     """
     if not selection.check():
         selection.ask()
-
     narrow_selection(Mesh)
-
     if not selection.names:
         return
 
@@ -1338,6 +1358,7 @@ def create_menu():
             ("&Reverse mesh elements", reverseMesh),
             ("&Convert element type", convertMesh),
             ("&Subdivide", subdivideMesh),
+            ("&Smooth", smoothMesh),
             ("&Compact", compactMesh),
             ("&Fuse nodes", fuseMesh),
             ("&Remove degenerate", removeDegenerate),

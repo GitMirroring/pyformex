@@ -408,7 +408,7 @@ class Mesh(Geometry):
         except Exception:
             # We need this in intermediary states of a Mesh.convert,
             # where element types are used that are not (yet) defined.
-            self.elems.eltype = 'plex%d' % self.nplex()
+            self.elems.eltype = f'plex{self.nplex()}'
 
 
     def setEltype(self, eltype=None):
@@ -672,11 +672,11 @@ class Mesh(Geometry):
              f"\n  BBox: {bb[0]}, {bb[1]}"
              f"\n  Size: {bb[1]-bb[0]}")
         if self.level() == 1:
-            s += "\n  Length: %s" % self.length()
+            s += f"\n  Length: {self.length()}"
         elif self.level() == 2:
-            s += "\n  Area: %s" % self.area()
+            s += f"\n  Area: {self.area()}"
         elif self.level() == 3:
-            s += "\n  Volume: %s" % self.volume()
+            s += f"\n  Volume: {self.volume()}"
 
         if full:
             s += '\n' + at.stringar("  Coords: ", self.coords) + \
@@ -1289,6 +1289,18 @@ class Mesh(Geometry):
         return np.unique(brd)
 
 
+    def getInnerNodes(self):
+        """Find the nodes that are not on the border of the Mesh.
+
+        Returns
+        -------
+        int array
+            A list of the numbers of the nodes that are not on the
+            border of the Mesh.
+        """
+        return at.complement(self.getBorderNodes(), self.ncoords())
+
+
     def peel(self, nodal=False):
         """Remove the border elements from a Mesh.
 
@@ -1409,11 +1421,14 @@ class Mesh(Geometry):
     # Adjacency #
 
 
-    def adjacency(self, level=0, diflevel=-1):
+    def adjacency(self, level=0, diflevel=-1, kind='e'):
         """Create an element adjacency table.
 
+        This creates an element adjacenty table (kind='e') or a node adjacency
+        table (kind='n').
         Two elements are said to be adjacent if they share a lower
-        entity of the specified level.
+        entity of the specified level. Two nodes are said to be adjacent if
+        they share a higher entity of the specified level.
 
         Parameters
         ----------
@@ -1423,25 +1438,30 @@ class Mesh(Geometry):
             the level of the Mesh itself make sense. Default is to consider
             nodes as the connection between elements.
         diflevel: int, optional
+            Only used with kind='e'.
             If >= level, and smaller than the level of the Mesh itself,
             elements that have a connection of this level are removed.
             Thus, in a Mesh with volume elements, self.adjacency(0,1) gives the
             adjacency of elements by a node but not by an edge.
+        kind: 'e' or 'n'
+            Select element ('e') or node (n') adjacency table. Default is
+            element adjacency.
 
         Returns
         -------
         adj: :class:`~adjacency.Adjacency`
-            An Adjaceny table specifying for each element its neighbours
-            connected by the specified geometrical subitems.
+            An Adjacency table specifying for each element or node its
+            neighbours connected by the specified geometrical subitems.
         """
-        if diflevel > level:
-            return self.adjacency(level).symdiff(self.adjacency(diflevel))
+        if kind == 'e' and diflevel > level:
+            return self.adjacency(level, kind=kind).symdiff(
+                self.adjacency(diflevel, kind=kind))
 
         if level == 0:
             elems = self.elems
         else:
-            elems = self.elems.insertLevel(level)[0]
-        return elems.adjacency()
+            elems = self.elems.insertLevel(level)[0 if kind=='e' else 1]
+        return elems.adjacency(kind=kind)
 
 
     def frontWalk(self, level=0, startat=0, frontinc=1, partinc=1, maxval=-1):
@@ -2361,7 +2381,7 @@ class Mesh(Geometry):
 
         # Execute a strategy
         if verbose:
-            print("Convert Mesh from %s to %s" % (self.elName(), totype))
+            print(f"Convert Mesh from {self.elName()} to {totype}")
         mesh = self
         totype = totype.split('-')[0]
         for step in strategy:
@@ -2380,7 +2400,7 @@ class Mesh(Geometry):
                 mesh = globals()[stepdata](mesh)
 
             else:
-                raise ValueError("Unknown conversion step type '%s'" % steptype)
+                raise ValueError(f"Unknown conversion step type '{steptype}'")
 
         if fuse:
             mesh = mesh.fuse()
@@ -2460,7 +2480,7 @@ class Mesh(Geometry):
             mesh_wts = globals()[elname+'_wts']
             mesh_els = globals()[elname+'_els']
         except Exception:
-            raise ValueError("Can not subdivide element of type '%s'" % elname)
+            raise ValueError(f"Can not subdivide element of type '{elname}'")
 
         wts = mesh_wts(*ndiv)
         lndiv = [nd if at.isInt(nd) else len(nd)-1 for nd in ndiv]
@@ -2935,7 +2955,6 @@ class Mesh(Geometry):
         # Create the connectivity table
         nnod = self.ncoords()
         nrep = (x.shape[0]//nnod - 1) // degree
-        ## print("NREP %s" % nrep)
         e = self.elems.extrude(nnod, degree).replic(nrep, nnod*degree)
 
         # Create the Mesh
@@ -3071,109 +3090,6 @@ class Mesh(Geometry):
         loop = path.closed
         seq = path.sweep2(self.coords, **kargs)
         return self.connect(seq, eltype=eltype, loop=loop)
-
-
-    def smooth(self, iterations=1, lamb=0.5, k=0.1, edg=True,
-               exclnod=[], exclelem=[], weight=None):
-        """Smooth a Mesh.
-
-        Smoothing tries to reduce sudden changes in geometry.
-        The algorithm is based on a lowpass filter. The more iterations
-        through the filter, the smoother the result, at the cost of
-        increasing shrinkage.
-
-        Parameters
-        ----------
-        iterations: int
-            The number of iterations of the smoothing algorithm to perform.
-        lamb: float
-            Lambda value for the lowpass filter.
-        k: float
-            k-value for the lowpass filter.
-            Values of k higher than the default can reduce shrinkage
-            (up to a point where the mesh expands again), but will result
-            in less smoothing per iteration.
-        edg: bool
-            If True, the algorithm tries to smooth the outer border of the
-            mesh separately to reduce mesh shrinkage.
-        exclnod: list of int | 'border' | 'inner'
-            A list of node indices to exclude from the smoothing and thus
-            retaining their position.
-            If set to 'border', all nodes on the border of the mesh will
-            be unchanged, and the smoothing will only act inside.
-            If set to 'inner', only the nodes on the border of the mesh will
-            take part to the smoothing.
-        exclelem: list of int
-            A list of elements to exclude from the smoothing.
-            The nodes of these elements will not take part to the smoothing.
-        weight : 'inversedistance' | 'distance'
-            Specifies the weight of the adjacent points depending on their
-            to their distance to the point. If not provided, all points have
-            weight 1.
-
-        Notes
-        -----
-        If both `exclnod` and `exclelem` are used the union of all specified
-        nodes will be exluded from smoothing.
-
-        """
-        if self.elType().ndim == 1 and edg is True:
-            raise ValueError("Cannot use edg=True with a line mesh")
-
-        if iterations < 1:
-            return self
-
-        if lamb*k == 1:
-            raise ValueError(
-                "Cannot assign values of lamb and k which result in lamb*k==1")
-
-        mu = -lamb/(1-k*lamb)
-        adj = self.getEdges().adjacency(kind='n')
-        incl = np.resize(True, self.ncoords())
-
-        if exclnod == 'border':
-            exclnod = np.unique(self.getBorder())
-            k = 0.  # k can be zero because it cannot shrink
-            edg = False  # there is no border edge
-        if exclnod == 'inner':
-            exclnod = np.delete(np.arange(self.ncoords()),
-                                np.unique(self.getBorder()))
-        exclelemnod = np.unique(self.elems[exclelem])
-        exclude = np.array(np.unique(np.concatenate([exclnod, exclelemnod])),
-                           dtype=at.Int)
-
-        incl[exclude] = False
-
-        if edg:
-            externals = np.resize(False, self.ncoords())
-            expoints = np.unique(self.getFreeEntities())
-            if len(expoints) not in [0, self.ncoords()]:
-                externals[expoints] = True
-                a = adj[externals].ravel()
-                inpoints = np.delete(np.arange(self.ncoords()), expoints)
-                a[at.findFirst(inpoints, a) != -1] = -2
-                adj[externals] = a.reshape(adj[externals].shape)
-            else:
-                print("Failed to recognize external points.\n"
-                      "Shrinkage may be considerable.")
-        w = np.ones(adj.shape, dtype=float)
-
-        if weight == 'inversedistance':
-            dist = at.length(self.coords[adj]-self.coords.reshape(-1, 1, 3))
-            w[dist!=0] /= dist[dist!=0]
-
-        if weight == 'distance':
-            w = at.length(self.coords[adj]-self.coords.reshape(-1, 1, 3))
-
-        w[adj<0] = 0.
-        w /= w.sum(-1).reshape(-1, 1)
-        w = w.reshape(adj.shape[0], adj.shape[1], 1)
-        c = self.coords.copy()
-        for i in range(iterations):
-            c[incl] = (1.-lamb)*c[incl] + lamb*(w[incl] *c[adj][incl]).sum(1)
-            c[incl] = (1.-mu)*c[incl] + mu*(w[incl] *c[adj][incl]).sum(1)
-        return self.__class__(c, self.elems, prop=self.prop,
-                              eltype=self.elType())
 
 
     def __add__(self, other):
@@ -3482,7 +3398,7 @@ class Mesh(Geometry):
             try:
                 M = self.shallowCopy(prop=np.arange(self.nelems())).convert(base)
             except Exception:
-                print("CONVERSION TO %s FAILED!" % base)
+                print(f"CONVERSION TO {base} FAILED!")
                 return None
 
         V = levelVolumes(M.coords[M.elems])
@@ -3598,6 +3514,159 @@ class Mesh(Geometry):
         elements can be computed.
         """
         return self.reverse(self.volumes() < 0.)
+
+
+    def smooth(self, niter=1, lamb=0.5, *, mu=None,
+               border='sep', level=1, exclude=[], weight='uniform',
+               data=None, **kargs):
+        """Smooth the geometry of a Mesh or data defined over a Mesh.
+
+        Uses Taubin lambda/mu method to smooth the node positions or any
+        other float data defined on the nodes of the Mesh. This is a two-step
+        iteration method. In the first (smoothing) step, the new nodal values
+        are set to a weighted interpolation of the old values and the weighted
+        mean values at the neighboring nodes. The relaxation factor lambda
+        determines how far the value moves towards the local centroid.
+        As this smoothing causes shrinkage of the model, it is followed
+        by a compensating scaling (expansion) step, governed by the value mu.
+        The more iterations the smoother the result will be, possibly at the
+        cost of increased shrinkage. Options are available to tune the
+        weights, exclude nodes from smoothing, or separately smooth border
+        and inner nodes.
+
+        Parameters
+        ----------
+        niter: int
+            The number of smoothing iterations to be performed.
+        lamb: float
+            Relaxation factor (0 <= lamb <= 1) for the smoothing step.
+            A value 0 keeps the old values, while a value 1 replaces them
+            with the (weighted) mean values at the neighbors.
+        mu: float
+            Relaxation factor for the expansion step (mu < -lambda).
+            The value should be negative to undo the shrinkage of the first
+            step. If not provided, the default value used is
+            ``-lamb / (1.0 - 0.1*lamb)``. The higher the absolute value of
+            mu, the more the shrinkage is reduced, and the model may even
+            start to expand. If a value of 0.0 is specified, no second
+            step is done.
+        border: 'sep' | 'fix' | 'incl'
+            Specifies how border nodes are handled.
+            With 'sep' (default), border nodes are smoothed independently
+            from internal nodes. Internal nodes still remain dependent on
+            border nodes though.
+            With 'fix', border nodes remain in place and do not take part
+            in the smoothing.
+            With 'incl', border nodes are included in the smoothing process
+            just like other nodes.
+            For a borderless mesh (like a closed surface), 'sep' and 'incl'
+            are obviously the same.
+        level: int
+            The level of connections between the nodes that will define the
+            neighbors in the smoothing process. If an int, nodes are only
+            considered neighbors if the belong to the same lower level
+            entities: 1 for edges, 2 for faces, 3 for 3D-cells. The default
+            uses neigbors by edge. A value 0 will use the highest (element)
+            level. For simplex meshes (line2, tri3, tet4) the value makes no
+            difference, as all nodes in an element are connected by an edge.
+            Using a value different from 1 tends to produce more shrinkage.
+            Therefore the default is set to 1 even for non-simplex meshes.
+        exclude: list of int
+            A list of nodes that should retain their position throughout
+            the smoothing process. When using ``border='fix'``, the border
+            nodes are automatically added to this list.
+        weight: 'uniform' | 'inverse' | 'distance'
+            Specifies how the relative weight of the neighboring points is
+            calculated. With 'uniform' all neighbor points have the
+            same weight. With 'distance', neighbor points have a
+            weight proportional to their distance to the point to
+            be moved. With 'inverse', the weight is proportional to
+            the inverse of the distances. Prepending 'sq' to 'inverse'
+            or  'distance' will make the weights proportional to the
+            square (inverse) distances.
+        data: :term:`array_like`
+            An array of floating point data defined at the nodes. The first
+            dimension of the array should be equal to the number of nodes.
+            If data is provided, returns the smoothed data instead of a
+            Mesh with smoothed geometry.
+
+        Returns
+        -------
+        :Mesh | array
+            If no data was provided, returns a smoothed Mesh with otherwise
+            same characteristics. If data was provided, returns an array
+            of the same shape containing the smoothed data.
+
+        Notes
+        -----
+        For the smoothing algorithm, see Taubin, Curve and Surface
+        Smoothing without Shrinkage, ICCV 1995.
+
+        The default ``border='sep'`` works well in most cases. For models
+        with a border, shrinkage is prominent near the border and the
+        setting helps in reducing it. For models without a border, there
+        is no difference between 'sep' and 'incl'.
+
+        The weights are currently only computed once before starting the
+        smoothing iterations. As a result, there is a difference between
+        using a single smooth with niter iterations and using niter
+        successive smooths with a single iteration.
+        This behavior may be changed in future.
+        """
+        # TODO: add a ring parameter that specifies the depth of connections
+        # to include in the neighbors
+
+        if kargs:
+            # Probably using old API?
+            utils.warn("The Mesh.smooth and TrisSurface.smooth methods have"
+                       " changed. Consult the docs for the new API")
+
+        if mu is None:
+            k = 0.1
+            mu = -lamb/(1.-k*lamb)
+        # compute adjaceny table
+        adj = self.adjacency(kind='n', level=level)
+        # identify movable nodes
+        incl = np.full((self.ncoords(),), True)
+        if exclude:
+            incl[exclude] = False
+        if border== 'fix':
+            incl[self.getBorderNodes()] = False
+        elif border == 'sep':
+            bordernodes = self.getBorderNodes()
+            a = adj[bordernodes].ravel()
+            internal = at.complement(bordernodes, self.ncoords())
+            a[at.findFirst(internal, a) != -1] = -2
+            adj[bordernodes] = a.reshape(adj[bordernodes].shape)
+        # compute weigths
+        w = np.ones(adj.shape, dtype=at.Float)
+        if weight[-7:] == 'inverse':
+            dist = at.length(self.coords[adj]-self.coords.reshape(-1, 1, 3))
+            w[dist!=0] /= dist[dist!=0]
+        elif weight == 'distance':
+            w = at.length(self.coords[adj]-self.coords.reshape(-1, 1, 3))
+        if weight[:2] == 'sq':
+            w = w*w
+        w[adj<0] = 0.
+        w /= w.sum(axis=-1).reshape(-1,1)
+        w = w[..., np.newaxis]
+        # make a copy of original data, because we change in-place
+        if data is None:
+            x = self.coords.copy()
+        else:
+            if data.shape[0] != self.coords.shape[0]:
+                raise ValueError('data should have same length as coords')
+            x = data.copy()
+        # perform smoothing iterations
+        for i in range(niter):
+            x[incl] = (1.-lamb)*x[incl] + lamb*(w[incl] *x[adj][incl]).sum(1)
+            if mu != 0.0:
+                x[incl] = (1.-mu)*x[incl] + mu*(w[incl] *x[adj][incl]).sum(1)
+        if data is None:
+            return self.__class__(x, self.elems, prop=self.prop,
+                                  eltype=self.elType())
+        else:
+            return x
 
 
     ##########################################

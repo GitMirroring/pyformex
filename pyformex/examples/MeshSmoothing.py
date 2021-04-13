@@ -43,11 +43,6 @@ _techniques = ['dialog', 'smooth', 'noise', 'convert', 'extrude']
 
 from pyformex.gui.draw import *
 
-eltype = 'quad4'
-n = 6            # Number of elements in each direction (should be even)
-noise = 0.05     # Amount of noise added to the coordinates
-niter = 5        # Number of smoothing iterations
-
 
 def createMesh(eltype, n):
     """Create a mesh of the given type with n cells in each direction.
@@ -64,33 +59,50 @@ def createMesh(eltype, n):
     return M
 
 
-def noiseSmooth(M, noise, niter):
+def noiseSmooth(M, noise, **kargs):
     """Draw 3 versions of a mesh: original, with noise, smoothed noise
 
     M is any mesh. A version with added noise is created. Then that version
     is smoothed. The three versions are displayed.
     """
     draw(M)
-    M1 = M.addNoise(noise).trl(0, M.dsize()).setProp(1)
+    M1 = M.addNoise(noise)
+    # Remove the noise on the first half of the nodes
+    nfix = M.ncoords()//2
+    M1.coords[:nfix] = M.coords[:nfix]
+    M1 = M1.trl(0, M.dsize()).setProp(1)
     draw(M1)
-    M2 = M1.smooth(niter).trl(0, M.dsize()).setProp(3)
+    M2 = M1.smooth(**kargs).trl(0, M.dsize()).setProp(3)
     draw([M, M1, M2])
+
+dialog_store = dict(
+    eltype = 'quad4',
+    n = 6,            # Number of elements in each direction
+    noise = 0.05,     # Amount of noise added to the coordinates
+    niter = 5,        # Number of smoothing iterations
+    border = 'sep',
+    weight = 'uniform',
+)
 
 
 def run():
     clear()
-
-    res = askItems(items=[
-        _I('eltype', eltype, text='Element type', itemtype='radio', choices=['quad4', 'tri3', 'hex8', 'tet4']),
-        _I('n', n, text='Grid size', itemtype='slider', min=2, max=24),
-        _I('noise', noise, text='Noise', itemtype='fslider', min=0, max=100, scale=0.01),
-        _I('niter', niter, text='Smoothing iterations', itemtype='slider', min=1, max=20),
+    if __name__ in pf.PF:
+        dialog_store.update(pf.PF[__name__])
+    res = askItems(caption=__name__, store=dialog_store, items=[
+        _I('eltype', text='Element type', itemtype='radio', choices=['quad4', 'tri3', 'hex8', 'tet4']),
+        _I('n', text='Grid size', itemtype='slider', min=2, max=24),
+        _I('noise', text='Noise', itemtype='fslider', min=0, max=100, scale=0.01),
+        _I('niter', text='Smoothing iterations', itemtype='slider', min=1, max=20),
+        _I('border', text='Border handling', choices=['sep', 'fix', 'incl']),
+        _I('weight', text='Weight', choices=[
+            'uniform', 'inverse', 'distance', 'sqinverse', 'sqdistance']),
     ])
 
     if res:
-        globals().update(res)
-        M = createMesh(eltype, n)
-        noiseSmooth(M, noise, niter)
+        pf.PF[__name__] = res
+        M = createMesh(res.pop('eltype'), res.pop('n'))
+        noiseSmooth(M, **res)
 
 
 if __name__ == '__draw__':

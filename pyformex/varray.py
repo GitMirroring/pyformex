@@ -347,6 +347,12 @@ class Varray(object):
         return (self.nrows, self.width)
 
 
+    @property
+    def dtype(self):
+        """Return the data type of the elements in the Varray"""
+        return self.data.dtype
+
+
     def length(self, i):
         """Return the length of row i"""
         return self.ind[i + 1] - self.ind[i]
@@ -771,6 +777,7 @@ class Varray(object):
         for row in self:
             s += '  ' + row.__str__() + '\n'
         return s
+
 
 
 # End

@@ -1718,15 +1718,27 @@ Quality: {qual.min()} .. {qual.max()}
 
 
     def slice(self, dir=0, nplanes=20):
-        """Intersect a surface with a sequence of planes.
+        """Intersect a surface with a series of parallel planes.
 
-        A sequence of nplanes planes with normal dir is constructed
-        at equal distances spread over the bbox of the surface.
+        Parameters
+        ----------
+        dir: int | :term:`array_like` (3,)
+            The direction of the normal on the planes. A single
+            int (0..2) may be used to specify one of the global axes.
+        nplanes: int
+            The number of planes to be used. The planes are spread at
+            equal distances over the bbox of the surface.
 
-        The return value is a list of intersectionWithPlane() return
-        values, i.e. a list of Meshes, one for every cutting plane.
-        In each Mesh the simply connected parts are identified by
-        property number.
+        Returns
+        -------
+        : list of :class:`Mesh`
+           A list of `nplanes` Meshes of type 'line2', being the
+           intersections of the surface with each of the planes.
+
+        Notes
+        -----
+        The intersections are obtained with :meth:`intersectionWithPlane`.
+        See there for more dretails on the returned Meshes.
         """
         o = self.center()
         if at.isInt(dir):
@@ -1736,89 +1748,8 @@ Quality: {qual.min()} .. {qual.max()}
         return [self.intersectionWithPlane(p, dir) for p in P]
 
 
-    ##################  Smooth a surface #############################
-
-
-    def smooth(self, method='lowpass', iterations=1, lambda_value=0.5,
-               neighbourhood=1, alpha=0.0, beta=0.2):
-        """Smooth the surface.
-
-        Returns a TriSurface which is a smoothed version of the original.
-        Two smoothing methods are available: 'lowpass' and 'laplace'.
-
-        Parameters:
-
-        - `method`: 'lowpass' or 'laplace'
-        - `iterations`: int: number of iterations
-        - `lambda_value`: float: lambda value used in the filters
-
-        Extra parameters for 'lowpass' and 'laplace':
-
-        - `neighbourhood`: int: maximum number of edges followed in defining
-          the node neighbourhood
-
-        Extra parameters for 'laplace':
-
-        - `alpha`, `beta`: float: parameters for the laplace method.
-
-        Returns the smoothed TriSurface
-        """
-        method = method.lower()
-
-        # find adjacency
-        adj = _adjacencyArrays(self.getEdges(), nsteps=neighbourhood)[1:]
-        adj = np.column_stack(adj)
-        # find interior vertices
-        bound_edges = self.borderEdgeNrs()
-        inter_vertex = np.resize(True, self.ncoords())
-        inter_vertex[np.unique(self.getEdges()[bound_edges])] = False
-        # calculate weights
-        w = np.ones(adj.shape, dtype=float)
-        w[adj<0] = 0.
-        val = (adj>=0).sum(-1).reshape(-1, 1)
-        w /= val
-        w = w.reshape(adj.shape[0], adj.shape[1], 1)
-
-        # recalculate vertices
-
-        if method == 'laplace':
-            xo = self.coords
-            x = self.coords.copy()
-            for step in range(iterations):
-                xn = x + lambda_value*(w*(x[adj]-x.reshape(-1, 1, 3))).sum(1)
-                xd = xn - (alpha*xo + (1-alpha)*x)
-                x[inter_vertex] = xn[inter_vertex] - (
-                    beta*xd[inter_vertex]
-                    + (1-beta)*(w[inter_vertex]*xd[adj[inter_vertex]]).sum(1))
-
-        else:  # default: lowpass
-            k = 0.1
-            mu_value = -lambda_value/(1-k*lambda_value)
-            x = self.coords.copy()
-            for step in range(iterations):
-                x[inter_vertex] = x[inter_vertex] + lambda_value*(
-                    w[inter_vertex]*(x[adj[inter_vertex]]
-                                     - x[inter_vertex].reshape(-1, 1, 3))).sum(1)
-                x[inter_vertex] = x[inter_vertex] + mu_value*(
-                    w[inter_vertex]*(x[adj[inter_vertex]]
-                                     - x[inter_vertex].reshape(-1, 1, 3))).sum(1)
-
-        return TriSurface(x, self.elems, prop=self.prop)
-
-
-    def smoothLowPass(self, iterations=2, lambda_value=0.5, neighbours=1):
-        """Apply a low pass smoothing to the surface."""
-        return self.smooth('lowpass', iterations//2, lambda_value, neighbours)
-
-
-    def smoothLaplaceHC(self, iterations=2, lambda_value=0.5, alpha=0., beta=0.2):
-        """Apply Laplace smoothing with shrinkage compensation to the surface."""
-        return self.smooth('laplace', iterations, lambda_value,
-                           alpha=alpha, beta=beta)
-
-
-    def refine(self, max_edges=None, min_cost=None, method='gts'):
-        """Refine the TriSurface.
+    def refine(self, max_edges=None, min_cost=None, method='gts', log=False):
+        """Refine a TriSurface.
 
         Refining a TriSurface means increasing the number of triangles and
         reducing their size, while keeping the changes to the modeled surface
@@ -1838,7 +1769,7 @@ Quality: {qual.min()} .. {qual.max()}
         - `verbose`: boolean: print statistics about the surface
         """
         if method == 'gts':
-            return self.gts_refine(max_edges, min_cost)
+            return self.gts_refine(max_edges, min_cos, log)
 
         # THIS IS WORK IN PROGRESS
         self.getElemEdges()
@@ -2129,10 +2060,16 @@ Quality: {qual.min()} .. {qual.max()}
             Stop the refining process if the number of edges exceeds this value.
         min_cost: float
             Stop the refining process if the cost of refining an edge is smaller.
+            (Not recommended).
         log: bool
             If True, log the evolution of the cost.
         verbose: bool
             If True, print statistics about the surface.
+
+        Notes
+        -----
+        If neither max_edges nor min_cost are specified, the refining process
+        aims to double the number of edges.
         """
         if max_edges is None and min_cost is None:
             max_edges = self.nedges() * 2
@@ -2141,8 +2078,9 @@ Quality: {qual.min()} .. {qual.max()}
             cmd += f" -n {max_edges}"
         if min_cost:
             cmd += f" -c {min_cost}"
-        if log:
-            cmd += " -L"
+        # TODO: DANGEROUS OPTION: the program gets into an infinite loop!
+        # if log:
+        #     cmd += " -L"
         if verbose:
             cmd += " -v"
         with utils.TempDir() as tmpdir:
@@ -2159,7 +2097,7 @@ Quality: {qual.min()} .. {qual.max()}
             return S
 
 
-    def gts_smooth(self, iterations=1, lambda_value=0.5, verbose=False):
+    def gts_smooth(self, niter=1, lamb=0.5, verbose=False):
         """Smooth the surface using gtssmooth.
 
         Smooth a surface by applying iterations of a Laplacian filter.
@@ -2169,23 +2107,18 @@ Quality: {qual.min()} .. {qual.max()}
 
         Parameters
         ----------
-        lambda_value: float
+        lamb: float
             Laplacian filter parameter.
-        iterations: int
+        niter: int
             Number of iterations.
         verbose: bool
             If True, print statistics about the surface.
-
-        See Also
-        --------
-        smoothLowPass
-        smoothLaplaceHC
 
         """
         cmd = "gtssmooth"
         # if fold_smoothing:
         #     cmd += f" -f {fold_smoothing}"
-        cmd += f" {lambda_value} {iterations}"
+        cmd += f" {lamb} {niter}"
         if verbose:
             cmd += " -v"
         with utils.TempDir() as tmpdir:

@@ -1132,33 +1132,6 @@ def spliner():
         export({'%s/splines' % selection[0]: splines})
 
 
-##################  Smooth the selected surface #############################
-
-def smooth():
-    """Smooth the selected surface."""
-    S = selection.check(single=True)
-    if S:
-        res = askItems([
-            _I('method', choices=['lowpass', 'laplace']),
-            _I('iterations', 1, min=1),
-            _I('lambda_value', 0.5, min=0.0, max=1.0),
-            _I('neighbourhood', 1),
-            _I('alpha', 0.0),
-            _I('beta', 0.2),
-        ], enablers=[
-            ('method', 'lowpass', 'neighbourhood'),
-            ('method', 'laplace', 'alpha', 'beta'),
-        ])
-        if res:
-            if not 0.0 <= res['lambda_value'] <= 1.0:
-                warning("Lambda should be between 0 and 1.")
-                return
-            selection.remember(True)
-            S = S.smooth(**res)
-            selection.changeValues([S])
-            selection.drawChanges()
-
-
 def refine():
     S = selection.check(single=True)
     if S:
@@ -1705,7 +1678,6 @@ def create_menu():
             ("&Slicer", slicer),
             ("&Spliner", spliner),
         ]),
-        ("&Smooth", smooth),
         ("&Refine", refine),
         ("&Undo Last Changes", selection.undoChanges),
         ("---", None),
@@ -1714,7 +1686,6 @@ def create_menu():
             ('&Split surface', split),
             ("&Coarsen surface", coarsen),
             ("&Refine", refine),
-            ## ("&Smooth surface",smooth),
             ("&Boolean operation on two surfaces", boolean),
             ("&Intersection curve of two surfaces", intersection),
             #          ("&Voxelize the volume inside a surface", voxelize),

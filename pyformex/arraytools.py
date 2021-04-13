@@ -3820,10 +3820,10 @@ def findFirst(target, values):
     Examples
     --------
     >>> A = np.array([1,3,4,5,7,3,8,9])
-    >>> B = np.array([0,7,1,3])
+    >>> B = np.array([0,7,-1,1,3])
     >>> ind = findFirst(A,B)
     >>> print(ind)
-    [-1  4  0 1]
+    [-1  4 -1  0  1]
     >>> (A[ind[ind>=0]] == B[ind>=0]).all()
     True
     """
@@ -3831,7 +3831,8 @@ def findFirst(target, values):
     target = checkArray1D(target, kind='i').reshape(-1, 1)
     values = checkArray1D(values, kind='i')
     inv = varray.Varray(target).inverse(sort=True)
-    return np.array([inv[i][0] if i < inv.nrows and len(inv[i]) > 0 else -1
+    return np.array([inv[i][0]
+                     if i >= 0 and i < inv.nrows and len(inv[i]) > 0 else -1
                      for i in values])
 
 
