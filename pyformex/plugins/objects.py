@@ -102,6 +102,27 @@ class Objects(object):
         self.set([])
 
 
+    def narrow(self, allowed=()):
+        """Narrow the current selection to objects of the specified classes
+
+        Parameters
+        ----------
+        allowed: type | tuple of type
+            The allowed instance types. All objects in the current selection
+            that are not instances of any of the allowed types, are removed.
+            The default (empty tuple) clears the selection. A value None leaves
+            the selection untouched.
+        """
+        if allowed is None:
+            return
+        if isinstance(allowed, type):
+            allowed = (allowed,)
+        oknames = [n for n in self.names if isinstance(named(n), allowed)]
+        if len(oknames) < len(self.names):
+            print(f"Current selection is narrowed to: {oknames}")
+        self.set(oknames)
+
+
     def __getitem__(self, i):
         """Return selection item i"""
         return self.names[i]
@@ -148,28 +169,64 @@ class Objects(object):
         export2(self.names, self.values)
 
 
-    def check(self, single=False, warn=True):
-        """Check that we have a current selection.
+    def check(self, *, allowed=None, single=False, warn=True):
+        """Check and return the current selection.
 
-        Returns the list of Objects corresponding to the current selection.
-        If single==True, the selection should hold exactly one Object name and
-        a single Object instance is returned.
-        If there is no selection, or more than one in case of single==True,
-        an error message is displayed and None is returned
+        Checks that a current selection exists and conforms to the
+        provided requirements.
+
+        Parameters
+        ----------
+        allowed: type or tuple of type, optional
+            One or more object types. If provided, the current selection
+            will be narrowed down to objects of this type.
+        single: bool, optional
+            If True, only a single object should be selected. The default
+            allows a multiple objects selection.
+        warn: bool, optional
+            If True (default), a warning is displayed if the selection
+            is empty or there is more than one selected object when
+            ``single=True`` was specified. Setting to False suppresses
+            the warning, which may be useful in batch processing.
+
+        Returns
+        -------
+        object | list of objects | None
+            With ``single=True``, a single selected object, else a list
+            of objects. These objects constitute the current selection.
+            If there is no current selection, or more than one in case
+            of ``single=True``, None is returned.
         """
         self.names = [n for n in self.names if n in pf.PF]
+        if allowed is not None:
+            self.narrow(allowed)
         if len(self.names) == 0:
             if warn:
-                warning("No %sobjects were selected" % self.object_type())
+                warning(f"No {self.object_type()} objects were selected")
             return None
         if single and len(self.names) > 1:
             if warn:
-                warning("You should select exactly one %sobject" %  self.object_type())
+                warning(f"You should select exactly one {self.object_type()}")
             return None
         if single:
             return named(self.names[0])
         else:
             return [named(n) for n in self.names]
+
+
+    # TODO: this could/should become an option of check
+    def checkOrAsk(self, *, allowed=None, single=False, warn=True):
+        """Check, ask and return the current selection.
+
+        This is like :meth:`check`, but if the selection does not
+        conform, lets the user change it.
+        """
+        sel = self.check(allowed=allowed, single=single, warn=False)
+        if sel is None:
+            res = self.ask(single=single)
+            if res is not None:
+                sel = self.check(allowed=allowed, single=single, warn=False)
+        return sel
 
 
     def odict(self):

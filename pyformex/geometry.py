@@ -121,6 +121,7 @@ class Geometry(ABC):
     :meth:`mapd`,
     :meth:`copyAxes`,
     :meth:`swapAxes`,
+    :meth:`permuteAxes`,
     :meth:`rollAxes`,
     :meth:`projectOnPlane`,
     :meth:`projectOnSphere`,
@@ -659,6 +660,10 @@ class Geometry(ABC):
 
     @_coords_transform
     def swapAxes(self, *args, **kargs):
+        pass
+
+    @_coords_transform
+    def permuteAxes(self, *args, **kargs):
         pass
 
     @_coords_transform

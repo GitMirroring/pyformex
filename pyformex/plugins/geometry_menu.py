@@ -558,28 +558,107 @@ def toSurface(suffix=''):
 ### Perform operations on selection #########
 #############################################
 
-def getSelectedObjects():
-    """Return the currently selected objects.
-
-    If None, give the user a change to selected some.
-    """
-    print("CHECK SELECTED")
-    if not selection.check():
-        print("NOTHING SELECTED")
-        selection.ask()
-    return List([named(n) for n in selection.names])
-
 
 def scaleSelection():
     """Scale the selection."""
-    FL = getSelectedObjects()
+    FL = List(selection.checkOrAsk())
     if FL:
-        res = askItems([['scale', 1.0]],
-                       caption = 'Scale Factor')
+        res = askItems(caption = 'Scale Parameters', items=[
+            _I('uniform', True),
+            _I('scale1', 1.0, text='Uniform scale'),
+            _I('scale3', (1.0, 1.0, 1.0), itemtype='point',
+               text='Non-uniform scale'),
+            ], enablers=[
+                ('uniform', True, 'scale1'),
+                ('uniform', False, 'scale3'),
+            ])
         if res:
-            scale = float(res['scale'])
-            selection.changeValues(FL.scale(scale))
+            scale = res['scale1'] if res['uniform'] else res['scale3']
+            selection.changeValues(FL.scale(scale=scale))
             selection.drawChanges()
+
+
+def translateSelection():
+    """Translate the selection."""
+    FL = List(selection.checkOrAsk())
+    if FL:
+        res = askItems(caption = 'Translation Parameters', items=[
+            _C('',[
+                _I('global', True,
+                   tooltip='If checked, translate in global axis direction')
+            ]),
+            _C('',[
+                _I('axis', 0, min=0, max=2)
+            ]),
+            _I('direction', (1.,0.,0.), itemtype='point'),
+            _I('distance', 1.0),
+            ], enablers=[
+                ('global', True, 'axis'),
+                ('global', False, 'direction'),
+            ])
+        if res:
+            dir = res['axis'] if res['global'] else res['direction']
+            dist = res['distance']
+            selection.changeValues([
+                F.translate(dir=dir, step=dist)
+                for F in FL])
+            selection.drawChanges()
+
+
+def centerSelection():
+    """Center the selection."""
+    FL = List(selection.checkOrAsk())
+    if FL:
+        selection.changeValues([F.translate(-F.center()) for F in FL])
+        selection.drawChanges()
+
+
+def rotateSelection():
+    """Rotate the selection."""
+    FL = List(selection.checkOrAsk())
+    if FL:
+        res = askItems(caption = 'Rotation Parameters', items=[
+            _C('',[
+                _I('global', True,
+                   tooltip='If checked, rotate around global axis')
+            ]),
+            _C('',[
+                _I('axis', 0, min=0, max=2)
+            ]),
+            _I('direction', (1.,0.,0.), itemtype='point',
+               tooltip='Vector along rotation axis'),
+            _I('point', (0.,0.,0.), itemtype='point',
+               tooltip='Point on rotation axis'),
+            _I('angle', 90.0, tooltip='Rotation angle in degrees'),
+            ], enablers=[
+                ('global', True, 'axis'),
+                ('global', False, 'direction'),
+            ])
+        if res:
+            axis = res['axis'] if res['global'] else res['direction']
+            angle = res['angle']
+            around = res['point']
+            print(type(around))
+            if all([x==0.0 for x in around]):
+                around = None
+            selection.changeValues([
+                F.rotate(angle=angle, axis=axis, around=around) for F in FL])
+            selection.drawChanges()
+
+
+def permuteAxes():
+    """Permute the global axes."""
+    FL = List(selection.checkOrAsk())
+    if FL:
+        res = askItems(caption = 'Axes Permutation Parameters', items=[
+            _I('order', (0,1,2), itemtype='ivector',
+               tooltip='The old axes to become the new x,y,z')
+            ])
+        if res:
+            order = res['order']
+            selection.changeValues([F.permuteAxes(order) for F in FL])
+            selection.drawChanges()
+
 
 #############################################
 ###  Property functions
@@ -826,7 +905,7 @@ def createSphere():
 
 
 #############################################
-###  Transformations
+###  Principal Axes
 #############################################
 
 
@@ -890,42 +969,22 @@ def transformPrincipal():
 ###  Mesh functions
 #############################################
 
-def narrow_selection(clas):
-    global selection
-    print("SELECTION ALL TYPES", selection.names)
-    selection.set([n for n in selection.names if isinstance(named(n), clas)])
-    print("SELECTION MESH TYPE", selection.names)
-
-
-def reverseMesh():
-    """Fuse the nodes of a Mesh"""
-    if not selection.check():
-        selection.ask()
-    narrow_selection(Mesh)
-    if not selection.names:
-        return
-
-    meshes = [named(n) for n in selection.names]
-    meshes = [m.reverse() for m in meshes]
-    export2(selection.names, meshes)
-    clear()
-    selection.draw()
-
 
 def doOnSelectedMeshes(method):
     """Apply some method to all selected meshes"""
-    if not selection.check():
-        selection.ask()
-    narrow_selection(Mesh)
-    if not selection.names:
+    meshes = selection.checkOrAsk(allowed=Mesh)
+    if not meshes:
         return
 
-    meshes = [named(n) for n in selection.names]
     meshes = [method(m) for m in meshes]
     export2(selection.names, meshes)
     clear()
     selection.draw()
 
+
+def reverseMesh():
+    """Fuse the nodes of a Mesh"""
+    doOnSelectedMeshes(Mesh.reverse)
 
 def removeDegenerate():
     doOnSelectedMeshes(Mesh.removeDegenerate)
@@ -933,28 +992,19 @@ def removeDegenerate():
 def removeDuplicate():
     doOnSelectedMeshes(Mesh.removeDuplicate)
 
-
 def compactMesh():
     """Compact the Mesh"""
-    if not selection.check():
-        selection.ask()
-    narrow_selection(Mesh)
-    if not selection.names:
-        return
+    doOnSelectedMeshes(Mesh.compact)
 
-    meshes = [named(n) for n in selection.names]
-    meshes = [m.compact() for m in meshes]
-    export2(selection.names, meshes)
-    clear()
-    selection.draw()
+def peelOffMesh():
+    """Peel the Mesh"""
+    doOnSelectedMeshes(Mesh.peel)
 
 
 def fuseMesh():
     """Fuse the nodes of a Mesh"""
-    if not selection.check():
-        selection.ask()
-    narrow_selection(Mesh)
-    if not selection.names:
+    meshes = selection.checkOrAsk(allowed=Mesh)
+    if not meshes:
         return
 
     res = askItems(caption='Fuse parameters', items=[
@@ -965,7 +1015,6 @@ def fuseMesh():
     if not res:
         return
 
-    meshes = [named(n) for n in selection.names]
     before = [m.ncoords() for m in meshes]
     meshes = [m.fuse(
         rtol = res['Relative Tolerance'],
@@ -976,7 +1025,6 @@ def fuseMesh():
     after = [m.ncoords() for m in meshes]
     print("Number of points before fusing: %s" % before)
     print("Number of points after fusing: %s" % after)
-
     names = ["%s_fused" % n for n in selection.names]
     export2(names, meshes)
     selection.set(names)
@@ -986,10 +1034,8 @@ def fuseMesh():
 
 def smoothMesh():
     """Smooth the Mesh."""
-    if not selection.check():
-        selection.ask()
-    narrow_selection(Mesh)
-    if not selection.names:
+    meshes = selection.checkOrAsk(allowed=Mesh)
+    if not meshes:
         return
 
     _name_ = 'Smoothing parameters'
@@ -1015,23 +1061,7 @@ def smoothMesh():
     if not res:
         return
 
-    meshes = [named(n) for n in selection.names]
     meshes = [m.smooth(**res) for m in meshes]
-    export2(selection.names, meshes)
-    clear()
-    selection.draw()
-
-
-def peelOffMesh():
-    """Peel the Mesh"""
-    if not selection.check():
-        selection.ask()
-    narrow_selection(Mesh)
-    if not selection.names:
-        return
-
-    meshes = [named(n) for n in selection.names]
-    meshes = [m.peel() for m in meshes]
     export2(selection.names, meshes)
     clear()
     selection.draw()
@@ -1041,13 +1071,10 @@ def subdivideMesh():
     """Create a mesh by subdividing existing elements.
 
     """
-    if not selection.check():
-        selection.ask()
-    narrow_selection(Mesh)
-    if not selection.names:
+    meshes = selection.checkOrAsk(allowed=Mesh)
+    if not meshes:
         return
 
-    meshes = [named(n) for n in selection.names]
     eltypes = {m.elName() for m in meshes}
     print("eltypes in selected meshes: %s" % eltypes)
     if len(eltypes) > 1:
@@ -1082,13 +1109,10 @@ def convertMesh():
     """Transform the element type of the selected meshes.
 
     """
-    if not selection.check():
-        selection.ask()
-    narrow_selection(Mesh)
-    if not selection.names:
+    meshes = selection.checkOrAsk(allowed=Mesh)
+    if not meshes:
         return
 
-    meshes = [named(n) for n in selection.names]
     eltypes = {m.elType() for m in meshes}
     print("eltypes in selected meshes: %s" % [str(e) for e in eltypes])
     if len(eltypes) > 1:
@@ -1136,19 +1160,12 @@ def renumberMesh(order='elems'):
     """Renumber the nodes of the selected Meshes.
 
     """
-    if not selection.check():
-        selection.ask()
-
-    narrow_selection(Mesh)
-
-    if not selection.names:
+    meshes = selection.checkOrAsk(allowed=Mesh)
+    if not meshes:
         return
 
-    meshes = [named(n) for n in selection.names]
-    names = selection.names
     meshes = [M.renumber(order) for M in meshes]
-    export2(names, meshes)
-    selection.set(names)
+    export2(selection.names, meshes)
     clear()
     selection.draw()
 
@@ -1171,16 +1188,11 @@ def getBorderMesh():
     """Create the border Meshes for the selected Meshes.
 
     """
-    if not selection.check():
-        selection.ask()
-    narrow_selection(Mesh)
-    if not selection.names:
+    meshes = selection.checkOrAsk(allowed=Mesh)
+    if not meshes:
         return
 
-    meshes = [named(n) for n in selection.names]
-    names = selection.names
     meshes = [M.getBorderMesh() for M in meshes]
-
     names = ["%s_border" % n for n in selection.names]
     export2(names, meshes)
     selection.set(names)
@@ -1261,6 +1273,7 @@ def create_menu():
             (utils.fileDescription('obj'), exportObj),
             (utils.fileDescription('ply'), exportPly),
             ]),
+        ("---", None),
         ("&Select ", [
             ('Any', set_selection),
             ('Formex', set_selection, {'data': 'formex'}),
@@ -1270,15 +1283,15 @@ def create_menu():
             ('Curve', set_selection, {'data': 'curve'}),
             ('NurbsCurve', set_selection, {'data': 'nurbs'}),
             ]),
-        ("&List Selection", selection.printNames),
-        ("&Draw Selection", selection.draw),
-        ("&Clear Selection", selection.clear),
-        ("&Forget Selection", selection.forget),
-        ("---", None),
-        ("Print &Information ", [
-            ('&Bounding Box', selection.printbbox),
-            ('&Type and Size', printDataSize),
+        ("&Selection ", [
+            ("&List", selection.printNames),
+            ('&Print BBox', selection.printbbox),
+            ('&Print Type/Size', printDataSize),
+            ("&Clear", selection.clear),
+            ("&Forget", selection.forget),
             ]),
+        ("&(Re)Draw", selection.draw),
+        ("---", None),
         ("Set &Attributes ", setAttributes),
         ("&Annotations ", [
              ("&Names", selection.toggleNames, dict(checkable=True)),
@@ -1301,13 +1314,12 @@ def create_menu():
             ('&Sphere', createSphere),
             ]),
         ("&Transform Objects", [
-            ("&Scale Selection", scaleSelection),
-            ## ("&Scale non-uniformly",scale3Selection),
-            ## ("&Translate",translateSelection),
-            ## ("&Center",centerSelection),
-            ## ("&Rotate",rotateSelection),
-            ## ("&Rotate Around",rotateAround),
-            ## ("&Roll Axes",rollAxes),
+            ("&Scale", scaleSelection),
+            ("&Translate", translateSelection),
+            ("&Center", centerSelection),
+            ("&Rotate", rotateSelection),
+            ("&Permute Axes", permuteAxes),
+            ("&Undo Last Changes", selection.undoChanges),
             ]),
         ("&Convert Objects", [
             ("To &Formex", toFormex),
@@ -1326,15 +1338,6 @@ def create_menu():
         ## ("&Bbox",
         ##  [('&Show Bbox Planes',showBbox),
         ##   ('&Remove Bbox Planes',removeBbox),
-        ##   ]),
-        ## ("&Transform",
-        ##  [("&Scale Selection",scaleSelection),
-        ##   ("&Scale non-uniformly",scale3Selection),
-        ##   ("&Translate",translateSelection),
-        ##   ("&Center",centerSelection),
-        ##   ("&Rotate",rotateSelection),
-        ##   ("&Rotate Around",rotateAround),
-        ##   ("&Roll Axes",rollAxes),
         ##   ]),
         ## ("&Clip/Cut",
         ##  [("&Clip",clipSelection),

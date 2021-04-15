@@ -2964,6 +2964,43 @@ class Coords(np.ndarray):
         return f
 
 
+    def permuteAxes(self, order):
+        """Permute the coordinate axes.
+
+        Parameters
+        ----------
+        order: list of 3 int
+            The new order of the axes. Normally this is a list of the 3 values
+            0, 1, 2. It is however allowed to have identical value, like
+            0, 0, 2. The latter will effectively project all points in the
+            y-direction onto the (x,y) bisector plane.
+
+
+        Returns
+        -------
+        Coords
+
+        Examples
+        --------
+        >>> X = Coords(np.arange(6).reshape(-1,3))
+        >>> X
+        Coords([[ 0.,  1.,  2.],
+               [ 3.,  4.,  5.]])
+        >>> X.permuteAxes([2,1,0])
+        Coords([[ 2.,  1.,  0.],
+               [ 5.,  4.,  3.]])
+        >>> X.permuteAxes([1,2,0])
+        Coords([[ 1.,  2.,  0.],
+                [ 4.,  5.,  3.]])
+        >>> X.permuteAxes([0,2,2])
+        Coords([[ 0.,  2.,  2.],
+                [ 3.,  5.,  5.]])
+        """
+        if len(order) == 3 and min(order) >= 0 and max(order) <= 2:
+            return self[..., order]
+        raise ValueError("Expectd a list of three values 0, 1, 2")
+
+
     def swapAxes(self, i, j):
         """Swap two coordinate axes.
 

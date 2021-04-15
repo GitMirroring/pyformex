@@ -1483,6 +1483,7 @@ class InputIVector(InputItem):
         super().__init__(name, **kargs)
 
         # TODO: allow self.input to be a list
+        # TODO: pass min,max to InputInt
         layout = self.layout()
         self.fields = []
         for fld, val in zip(fields, value):

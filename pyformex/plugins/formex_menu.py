@@ -72,85 +72,6 @@ def removeBbox():
 ################### Perform operations on Formex #######################
 
 
-def scaleSelection():
-    """Scale the selection."""
-    FL = selection.check()
-    if FL:
-        res = askItems([['scale', 1.0]],
-                       caption = 'Scale Factor')
-        if res:
-            scale = float(res['scale'])
-            selection.changeValues([F.scale(scale) for F in FL])
-            selection.drawChanges()
-
-
-def scale3Selection():
-    """Scale the selection with 3 scale values."""
-    FL = selection.check()
-    if FL:
-        res = askItems([['x-scale', 1.0], ['y-scale', 1.0], ['z-scale', 1.0]],
-                       caption = 'Scaling Factors')
-        if res:
-            scale = [float(res['%c-scale'%c]) for c in 'xyz']
-            selection.changeValues([F.scale(scale) for F in FL])
-            selection.drawChanges()
-
-
-def translateSelection():
-    """Translate the selection."""
-    FL = selection.check()
-    if FL:
-        res = askItems([['direction', 0], ['distance', '1.0']],
-                       caption = 'Translation Parameters')
-        if res:
-            dir = int(res['direction'])
-            dist = float(res['distance'])
-            selection.changeValues([F.translate(dir, dist) for F in FL])
-            selection.drawChanges()
-
-
-def centerSelection():
-    """Center the selection."""
-    FL = selection.check()
-    if FL:
-        selection.changeValues([F.translate(-F.center()) for F in FL])
-        selection.drawChanges()
-
-
-def rotateSelection():
-    """Rotate the selection."""
-    FL = selection.check()
-    if FL:
-        res = askItems([['axis', 2], ['angle', '90.0']])
-        if res:
-            axis = int(res['axis'])
-            angle = float(res['angle'])
-            selection.changeValues([F.rotate(angle, axis) for F in FL])
-            selection.drawChanges()
-
-
-def rotateAround():
-    """Rotate the selection."""
-    FL = selection.check()
-    if FL:
-        res = askItems([['axis', 2], ['angle', '90.0'], ['around', '[0.0,0.0,0.0]']])
-        if res:
-            axis = int(res['axis'])
-            angle = float(res['angle'])
-            around = eval(res['around'])
-            pf.debug('around = %s'%around)
-            selection.changeValues([F.rotate(angle, axis, around) for F in FL])
-            selection.drawChanges()
-
-
-def rollAxes():
-    """Rotate the selection."""
-    FL = selection.check()
-    if FL:
-        selection.changeValues([F.rollAxes() for F in FL])
-        selection.drawChanges()
-
-
 def clipSelection():
     """Clip the selection."""
     FL = selection.check()
@@ -317,23 +238,14 @@ _menu = 'Formex'
 def create_menu():
     """Create the Formex menu."""
     MenuData = [
-        ("&Bbox",
-         [('&Show Bbox Planes', showBbox),
-          ('&Remove Bbox Planes', removeBbox),
-          ]),
-        ("&Transform",
-         [("&Scale Selection", scaleSelection),
-          ("&Scale non-uniformly", scale3Selection),
-          ("&Translate", translateSelection),
-          ("&Center", centerSelection),
-          ("&Rotate", rotateSelection),
-          ("&Rotate Around", rotateAround),
-          ("&Roll Axes", rollAxes),
-          ]),
-        ("&Clip/Cut",
-         [("&Clip", clipSelection),
-          ("&Cut With Plane", cutSelection),
-          ]),
+        ("&Bbox", [
+            ('&Show Bbox Planes', showBbox),
+            ('&Remove Bbox Planes', removeBbox),
+        ]),
+        ("&Clip/Cut", [
+            ("&Clip", clipSelection),
+            ("&Cut With Plane", cutSelection),
+        ]),
         ("&Undo Last Changes", selection.undoChanges),
         ("---", None),
         ("&Concatenate Selection", concatenateSelection),
