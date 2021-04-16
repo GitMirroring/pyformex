@@ -499,24 +499,6 @@ def setRendering():
     dia.show()
 
 
-def setDirs(dircfg):
-    """Configure the paths from which to read apps/scripts
-
-    dircfg is a config variable that is a list of directories.
-    It should be one of 'appdirs' or 'scriptdirs'.
-    The config value should be a list of tuples ['text','path'].
-    """
-    dia = createDirsDialog(dircfg)
-    dia.exec_()
-    if (dia.result()==widgets.ACCEPTED):
-        from pyformex.gui import appMenu
-        #print(dia.results)
-        data = dia.results[dircfg]
-        pf.prefcfg[dircfg] = pf.cfg[dircfg] = [tuple(d) for d in data]
-        #print("SET %s to %s" % (dircfg,pf.prefcfg[dircfg]))
-        appMenu.reloadMenu(mode=dircfg[:-4])
-
-
 def addAppdir(path, name=None, dircfg='appdirs'):
     """Add a path to the appdirs"""
     from pyformex.gui import appMenu
@@ -533,14 +515,19 @@ def addAppdir(path, name=None, dircfg='appdirs'):
     appMenu.reloadMenu(mode=dircfg[:-4])
 
 
-# TODO: this should be moved to gui.dialogs
-def createDirsDialog(dircfg):
-    """Create a Dialog to set a list of paths.
+def setDirs(dircfg):
+    """Configure the paths from which to read apps/scripts
 
-    dircfg is a config variable that is a list of directories.
+    Parameters
+    ----------
+    dircfg: str
+        The name of a config variable that holds a list of directories.
+        It should be one of 'appdirs' or 'scriptdirs'.
+        The config value should be a list of tuples ('label','path').
     """
-    _dia=None
-    _table=None
+    print(f"SETDIRS {dircfg}")
+    _dia = None
+    _table = None
 
     mode = dircfg[:-4]
     if mode == 'app':
@@ -571,24 +558,28 @@ def createDirsDialog(dircfg):
         pf.app.processEvents()
 
     def reloadMenu():
-        from pyformex.gui import appMenu
-        appMenu.reloadMenu(mode=mode)
+        if _dia.validate():
+            data = [tuple(d) for d in _dia.results[dircfg]]
+            pf.prefcfg[dircfg] = pf.cfg[dircfg] = [tuple(d) for d in data]
+            pf.debug(f"Set {dircfg} to {pf.prefcfg[dircfg]}", pf.DEBUG.CONFIG)
+            from pyformex.gui import appMenu
+            appMenu.reloadMenu(mode=mode)
+
+    def close():
+        _dia.close()
 
     data = [list(c) for c in pf.cfg[dircfg]]
-    _dia = widgets.Dialog(
-        items = [
-            _I(dircfg, data, itemtype='table', chead = ['Label', 'Path']),
-            ],
-        actions = [
-            ('New', insertRow),
-            ('Delete', removeRow),
-            ('Move Up', moveUp),
-            ('OK',),
-            ('Cancel',),
-            ],
-        caption=title)
+    _dia = widgets.Dialog(caption=title, items = [
+        _I(dircfg, data, itemtype='table', chead = ['Label', 'Path']),
+    ], actions = [
+        ('New', insertRow),
+        ('Delete', removeRow),
+        ('Move Up', moveUp),
+        ('Apply', reloadMenu),
+        ('Close', close),
+    ])
     _table = _dia[dircfg].input
-
+    _dia.show()
 
     return _dia
 

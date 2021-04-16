@@ -65,6 +65,7 @@ siteprefs = Path('/etc/pyformex.conf')
 localprefs = Path('pyformex.conf')
 autorun = userconfdir / 'startup.py'
 scripttemplate = datadir / 'template.py'
+logging = 'logfile'
 logfile = userconfdir / 'pyformex.log'
 curfile = ''
 curproj = ''

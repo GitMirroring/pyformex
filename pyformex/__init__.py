@@ -69,16 +69,6 @@ started = False
 
 #########  Check Python version #############
 
-# A single variable to flag Python2
-PY2 = sys.hexversion < 0x03000000
-PY3 = not PY2
-
-if PY2:
-    raise RuntimeError("This version of pyFormex does not support Python2.x. "
-                       "Please use Python3 instead, or use an older pyFormex "
-                       "version (<= 1.0.7)")
-
-
 # intended Python version
 # We only support 3.6+
 minimal_version = 0x03060000
@@ -175,6 +165,14 @@ LOGGING = {
             'capacity': 100,
             'formatter': 'default',
         },
+        # 'logfile': {
+        #     'level':'DEBUG',
+        #     'class':'logging.handlers.RotatingFileHandler',
+        #     'filename': pf.cfg['logfile'],
+        #     'maxBytes': 1024*1024*5, # 5 MB
+        #     'backupCount': 100,
+        #     'formatter':'standard',
+        # },
     },
     'loggers': {
         'pyformex': {
@@ -411,17 +409,23 @@ def run(args=[]):
 
 
 ###################################################################
-## Load selected Path class
-###########################
+## Parse the options
+####################
 
+#
+# TODO: this was put here when we had an option to select the Path
+# implementation, which had to be done before loading the Path class
+# but now it could probably be move elsewhere
+#
 if len(sys.argv) > 1 and sys.argv[1].endswith('pyformex'):
     from pyformex.options import parseOptions
     if not parseOptions(sys.argv[2:]):
         sys.exit(1)
 
-# if options.pathlib:
-#     from pathlib import Path
-# else:
+###################################################################
+## Load Path class
+##################
+
 from pyformex.path import Path
 
 # Placeholder for excutable, if pyformex: filled in by startup.py
