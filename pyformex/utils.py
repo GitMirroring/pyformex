@@ -1271,11 +1271,11 @@ def zipExtract(filename, members=None):
 def setSaneLocale(localestring=''):
     """Set a sane local configuration for LC_NUMERIC.
 
-    `localestring` is the locale string to be set, e.g. 'en_US.UTF-8' or 'C'
-    for no locale.
+    `localestring` is the locale string to be set, e.g. 'en_US.UTF-8' or
+    'C.UTF-8' for no locale.
 
     Sets the ``LC_ALL`` locale to the specified string if that is not empty,
-    and (always) sets ``LC_NUMERIC`` and ``LC_COLLATE`` to 'C'.
+    and (always) sets ``LC_NUMERIC`` and ``LC_COLLATE`` to 'C.UTF-8'.
 
     Changing the LC_NUMERIC setting is a very bad idea! It makes floating
     point values to be read or written with a comma instead of a the decimal
@@ -1293,7 +1293,7 @@ def setSaneLocale(localestring=''):
         locale.setlocale(locale.LC_ALL, localestring)
     #locale.setlocale(locale.LC_NUMERIC, 'C')
     #locale.setlocale(locale.LC_COLLATE, 'C')
-    locale.setlocale(locale.LC_ALL, 'C')
+    locale.setlocale(locale.LC_ALL, 'C.UTF-8')
 
 
 ##########################################################################
