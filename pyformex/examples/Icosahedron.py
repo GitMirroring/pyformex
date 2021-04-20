@@ -66,7 +66,7 @@ def run():
     n = 100
     delay(0.05)
     with busyCursor():
-        for i in arange(n+1)/float(n):
+        for i in np.arange(n+1)/float(n):
             B = draw(I.scale(a0+i*a1), color='yellow', bbox='last')
             undraw(A)
             A = B

@@ -100,8 +100,8 @@ def analysis(stent):
     print("Compressed number of nodes: %s" % nnod)
 
     # Create an extra node on the axis for beam orientations
-    extra_node = array([[0.0, 0.0, -10.0]])
-    coords = concatenate([nodes, extra_node])
+    extra_node = np.array([[0.0, 0.0, -10.0]])
+    coords = np.concatenate([nodes, extra_node])
     nnod = coords.shape[0]
     print("After adding a node for orientation: %s" % nnod)
 
@@ -111,17 +111,17 @@ def analysis(stent):
 
     thirdnode = nnod*ones(shape=(nel, 1), dtype=int)
     matnr = reshape(stent.prop, (nel, 1))
-    elements = concatenate([elems+1, thirdnode, matnr], 1)
+    elements = np.concatenate([elems+1, thirdnode, matnr], 1)
 
     # Create endnode sets (with calpy numbering)
     bb = stent.bbox()
     zlo = bb[0][2]
     zhi = bb[1][2]
     zmi = (zhi+zlo)/2.
-    count = zeros(nnod)
+    count = np.zeros(nnod)
     for n in elems.flat:
         count[n] += 1
-    unconnected = arange(nnod)[count==1]
+    unconnected = np.arange(nnod)[count==1]
     zvals = nodes[unconnected][:, 2]
     #print zlo,zhi,zmi,zvals
     end0 = unconnected[zvals<zmi]
@@ -133,18 +133,18 @@ def analysis(stent):
     coords_end0 = coords[end0]
     extra_nodes = coords_end0 * array([0.80, 0.80, 1.0])
     nnod0 = nnod
-    coords = concatenate([coords, extra_nodes])
+    coords = np.concatenate([coords, extra_nodes])
     nnod = coords.shape[0]
     print("Nodes added for boundary connectors: %s" % (nnod-nnod0))
     print("Final number of nodes: %s" % nnod)
-    extra_elems = zeros((nnod-nnod0, 4), dtype=int)
-    end0_ext = arange(nnod0, nnod)
+    extra_elems = np.zeros((nnod-nnod0, 4), dtype=int)
+    end0_ext = np.arange(nnod0, nnod)
     extra_elems[:, 0] = end0_ext + 1
     extra_elems[:, 1] = end0 + 1
     extra_elems[:, 2] = nnod0
     extra_elems[:, 3] = 4  # Extra elements have matnr 4
     print(extra_elems)
-    elements = concatenate([elements, extra_elems])
+    elements = np.concatenate([elements, extra_elems])
 
     # Boundary conditions
     s = ""
@@ -159,7 +159,7 @@ def analysis(stent):
     print(bcon)
 
     # Materials (E, G, rho, A, Izz, Iyy, J)
-    mats = zeros((4, 7), float)
+    mats = np.zeros((4, 7), float)
     A = math.pi * wire_diameter ** 2
     Izz = Iyy = math.pi * wire_diameter ** 4 / 4
     J = math.pi * wire_diameter ** 4 / 2
@@ -175,7 +175,7 @@ def analysis(stent):
     # Create loads
     nlc = 1
     ndof = bcon.max()
-    loads = zeros((ndof, nlc), float)
+    loads = np.zeros((ndof, nlc), float)
     zforce = [0.0, 0.0, 1.0, 0.0, 0.0, 0.0]
     for n in end1:  # NO +1 HERE!
         loads[:, 0] = AssembleVector(loads[:, 0], zforce, bcon[n, :])
@@ -220,7 +220,7 @@ def postproc(coords, elements, displ, frc):
     val = frc[:, 0, 0]
     # create a colorscale
     CS = ColorScale([blue, yellow, red], val.min(), val.max(), 0., 2., 2.)
-    cval = array([CS.color(v) for v in val])
+    cval = np.array([CS.color(v) for v in val])
     #aprint(cval,header=['Red','Green','Blue'])
     clear()
     draw(results, color=cval)
@@ -234,7 +234,7 @@ def postproc(coords, elements, displ, frc):
     sleep(3)
 
     # and a deformed plot on multiple scales
-    dscales = arange(1, 6) * 1.0
+    dscales = np.arange(1, 6) * 1.0
     loadcase = 0
     for dscale in dscales:
         dcoords = coords + dscale * displ[:, 0:3, loadcase]

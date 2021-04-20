@@ -26,7 +26,6 @@
 
 """
 
-
 _status = 'checked'
 _level = 'advanced'
 _topics = ['FEA']
@@ -45,7 +44,7 @@ from pyformex import simple
 def centralPoint(X):
     """Find the most central point of a Coords"""
     d = X.distanceFromPoint(X.center())
-    return argmin(d)
+    return np.argmin(d)
 
 def globalNodeNr(M, group, nodid):
     """Return the global node number of a node with group id.
@@ -141,7 +140,7 @@ def run():
         }
 
     # Set the element properties
-    eset = dict([(p, where(FEM.prop==p)[0]) for p in [pbol, ptop, pbot]])
+    eset = dict([(p, np.where(FEM.prop==p)[0]) for p in [pbol, ptop, pbot]])
 
     # Bol is elasto/plastic
     PDB.elemProp(set=eset[pbol], name='Bol', eltype='C3D4', section=ElemSection(section=solid_steel, material=steel))
@@ -168,12 +167,12 @@ def run():
 
     # Set the boundary conditions
     # Bottom plate is fixed
-    fixed = unique(FEM.elems[2])
+    fixed = np.unique(FEM.elems[2])
     PDB.nodeProp(tag='init', set=[refbot], name='Fixed', bound=[1, 1, 1, 1, 1, 1])
 
     # Set the loading conditions
     # Top plate gets z-displacement of -5 mm
-    displ = unique(FEM.elems[1])
+    displ = np.unique(FEM.elems[1])
     PDB.nodeProp(tag='init', set=[reftop], name='Displ', bound=[1, 1, 0, 1, 1, 1])
     PDB.nodeProp(tag='step1', set=[reftop], name='Refnod', displ=[(2, -0.5)])
 

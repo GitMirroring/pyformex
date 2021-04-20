@@ -168,8 +168,8 @@ def run():
     tol = 0.001*elsize         # a tolerance to avoid roundoff errors
     nyz = FEM.coords.test(dir=0, max=tol)  # test for points in the yz plane
     nxz = FEM.coords.test(dir=1, max=tol)  # test for points in the xz plane
-    nyz = where(nyz)[0]  # the node numbers passing the above test
-    nxz = where(nxz)[0]
+    nyz = np.where(nyz)[0]  # the node numbers passing the above test
+    nxz = np.where(nxz)[0]
     draw(FEM.coords[nyz], color=cyan)
     draw(FEM.coords[nxz], color=green)
 
@@ -190,11 +190,11 @@ def run():
     xmax = BRD.bbox()[1][0]   # the maximum x coordinate
     loaded = BRD.test(dir=0, min=xmax-tol)
     # The loaded border elements
-    loaded = where(loaded)[0]
+    loaded = np.where(loaded)[0]
     draw(BRD.select(loaded), color=blue, linewidth=4)
     # sort the load elements by the local loaded edge number
     lind = ind[loaded]
-    samefacerows = collectRowsByColumnValue(ind[loaded], 1)
+    samefacerows = at.collectRowsByColumnValue(ind[loaded], 1)
     sortedelems = dict((k,ind[loaded][samefacerows[k],0]) for k in samefacerows)
     # Define the load
     # Apply 4 load steps:

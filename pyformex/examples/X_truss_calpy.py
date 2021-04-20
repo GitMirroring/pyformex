@@ -125,10 +125,10 @@ def run():
     """ % (nr_fixed_support + 1, nr_moving_support + 1))
     NumberEquations(bcon)
     mats=array([getmat(i) for i in range(max(propset)+1)])
-    matnod = concatenate([reshape(props+1, (nelems, 1)), elems+1], 1)
+    matnod = np.concatenate([reshape(props+1, (nelems, 1)), elems+1], 1)
     ndof=bcon.max()
     nlc=1
-    loads=zeros((ndof, nlc), Float)
+    loads=np.zeros((ndof, nlc), at.Float)
     loads[:, 0]=AssembleVector(loads[:, 0], [0.0, -50.0, 0.0], bcon[nr_loaded, :])
 
     # Running calpy analysis
@@ -167,7 +167,7 @@ def run():
     from pyformex.opengl.decors import ColorLegend
 
     # Creating a formex for displaying results is fairly easy
-    results = Formex(coords[elems], arange(nelems))
+    results = Formex(coords[elems], np.arange(nelems))
     # Now try to give the formex some meaningful colors.
     # The frc array returns element forces and has shape
     #  (nelems,nforcevalues,nloadcases)
@@ -178,7 +178,7 @@ def run():
     val = frc[:, 0, 0]
     # create a colorscale
     CS = ColorScale([blue, yellow, red], val.min(), val.max(), 0., 2., 2.)
-    cval = array([CS.color(v) for v in val])
+    cval = np.array([CS.color(v) for v in val])
     #aprint(cval,header=['Red','Green','Blue'])
     clear()
     draw(results, color=cval)
@@ -193,7 +193,7 @@ def run():
     dscale = 10000.
     dcoords = coords + dscale * displ[:, :, 0]
     # first load case
-    deformed = Formex(dcoords[elems], arange(nelems))
+    deformed = Formex(dcoords[elems], np.arange(nelems))
     clear()
     pf.canvas.addDecoration(CLA)
     linewidth(1)

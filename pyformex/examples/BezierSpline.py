@@ -83,7 +83,7 @@ def run():
             collection["BezierSpline-degree:%s-closed:%s" % (d, closed)] = B
             draw(B, color=c)
 
-            t = arange(2*B.nparts)*0.5
+            t = np.arange(2*B.nparts)*0.5
             ipts = B.pointsAt(t)
             draw(ipts, color=c, marksize=10)
             idir = B.directionsAt(t)

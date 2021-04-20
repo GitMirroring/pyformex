@@ -62,7 +62,7 @@ def run():
     F = [F[i].scale(sc[i]) for i in range(n)]
 
     # display all lines in one (randomly choosen) of three ways
-    mode = random.randint(3)
+    mode = np.random.randint(3)
     if mode == 0:
         # all on top of each other
         draw([F[i].translate([0, sz*(i-1), 0]) for i in range(n)])

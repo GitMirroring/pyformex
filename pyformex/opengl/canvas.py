@@ -1036,7 +1036,7 @@ class Canvas(object):
         self.renderer.render(self.scene, pick=self.pick_window)
         # Store pick window for debugging
         pf.PF['pick_window'] = self.pick_window
-        libGL.glRenderMode(GL.GL_RENDER)
+        GL.glRenderMode(GL.GL_RENDER)
         # Read the selection buffer
         store_closest = self.selection_filter == 'single' or \
                         self.selection_filter == 'closest'
@@ -1158,7 +1158,7 @@ class Canvas(object):
         #print("HIGHLIGHT_ACTORS", K)
         self.scene.removeHighlight()
         for i in K.get(-1, []):
-            self.scene.actors[i].addHighlight()
+            self.scene.actors[i].setHighlight()
 
 
     def highlightElements(self, K):
@@ -1180,19 +1180,23 @@ class Canvas(object):
     def highlightEdges(self, K):
         pass
 
+
     def removeHighlight(self):
         """Remove a highlight or a list thereof from the 3D scene.
 
         Without argument, removes all highlights from the scene.
         """
         self.scene.removeHighlight()
+        for actor in self.scene.actors:
+            actor.removeHighlight()
 
 
-    highlight_funcs = {'actor': highlightActors,
-                        'element': highlightElements,
-                        'point': highlightPoints,
-                        'edge': highlightEdges,
-                        }
+    highlight_funcs = {
+        'actor': highlightActors,
+        'element': highlightElements,
+        'point': highlightPoints,
+        'edge': highlightEdges,
+    }
 
 
 ### End

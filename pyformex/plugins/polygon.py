@@ -25,7 +25,7 @@
 """Polygonal facets.
 
 """
-
+import numpy as np
 
 import pyformex as pf
 from pyformex.lazy import *
@@ -100,13 +100,13 @@ class Polygon(Geometry):
     def vectors(self):
         """Return the vectors from each point to the next one."""
         x = self.coords
-        return roll(x, -1, axis=0) - x
+        return np.roll(x, -1, axis=0) - x
 
 
     def angles(self):
         """Return the angles of the line segments with the x-axis."""
         v = self.vectors()
-        return arctand2(v[:, 1], v[:, 0])
+        return at.arctand2(v[:, 1], v[:, 0])
 
 
     def externalAngles(self):
@@ -119,7 +119,7 @@ class Polygon(Geometry):
         A convex polygon has all angles of the same sign.
         """
         a = self.angles()
-        va =  a - roll(a, 1)
+        va =  a - np.roll(a, 1)
         va[va <= -180.] += 360.
         va[va > 180.] -= 360.
         return va
@@ -150,7 +150,7 @@ class Polygon(Geometry):
 
     def reverse(self):
         """Return the Polygon with reversed order of vertices."""
-        return Polygon(Coords(reverseAxis(self.coords, 0)))
+        return Polygon(Coords(at.reverseAxis(self.coords, 0)))
 
 
     def fill(self):
@@ -164,9 +164,9 @@ class Polygon(Geometry):
         from pyformex.geomtools import insideTriangle
         x = self.coords
         n = x.shape[0]
-        tri = -ones((n-2, 3), dtype=Int)
+        tri = -np.ones((n-2, 3), dtype=at.Int)
         # compute all internal angles
-        e = arange(x.shape[0])
+        e = np.arange(x.shape[0])
         c = self.internalAngles()
         # loop in order of smallest angles
         itri = 0
@@ -197,7 +197,7 @@ class Polygon(Geometry):
                 PQ = Polygon(x[iq])
                 cn = PQ.internalAngles()
                 cnew = cn[1:3]
-                reme = roll(e, -j)[2:-1]
+                reme = np.roll(e, -j)[2:-1]
                 T = x[newtri].reshape(1, 3, 3)
                 P = x[reme].reshape(1, -1, 3)
                 check = insideTriangle(T, P)
@@ -207,8 +207,8 @@ class Polygon(Geometry):
             #draw(TriSurface(x,newtri),bbox='last',color='red')
             # accept new triangle
             tri[itri] = newtri
-            c = roll(concatenate([cnew, roll(c, 1-j)[3:]]), j-1)
-            e = roll(roll(e, -j)[1:], j)
+            c = np.roll(np.concatenate([cnew, np.roll(c, 1-j)[3:]]), j-1)
+            e = np.roll(np.roll(e, -j)[1:], j)
             n -= 1
             itri += 1
         tri[itri] = e
@@ -225,14 +225,14 @@ class Polygon(Geometry):
 
     def toMesh(self):
         from pyformex.mesh import Mesh
-        a = arange(self.coords.shape[0])
-        e = column_stack([a, roll(a, -1)])
+        a = np.arange(self.coords.shape[0])
+        e = np.column_stack([a, np.roll(a, -1)])
         return Mesh(self.coords, e)
 
 
     def toFormex(self):
         from pyformex.formex import Formex
-        x = stack([self.coords, roll(self.coords, -1, axis=0)], axis=1)
+        x = np.stack([self.coords, np.roll(self.coords, -1, axis=0)], axis=1)
         return Formex(x)
 
 
@@ -240,11 +240,11 @@ class Polygon(Geometry):
 if __name__ == '__draw__':
 
     def randomPL(n=5, r=0.7, noise=0.0):
-        x = randomNoise((n), r*3., 3.)
-        y = sorted(randomNoise((n), 0., 360.))
+        x = at.randomNoise((n), r*3., 3.)
+        y = sorted(at.randomNoise((n), 0., 360.))
         #y = y[::-1] # reverse
-        z = zeros(n)
-        X = Coords(column_stack([x, y, z])).cylindrical().addNoise(noise)
+        z = np.zeros(n)
+        X = Coords(np.column_stack([x, y, z])).cylindrical().addNoise(noise)
         return PolyLine(X, closed=True)
 
     def readPL(n=5, r=0.7, noise=0.0):
@@ -281,7 +281,7 @@ if __name__ == '__draw__':
         #drawNumbers(X)
         draw(PL, color=cyan, linewidth=3)
 
-        v = normalize(PG.vectors())
+        v = at.normalize(PG.vectors())
         #drawVectors(PG.coords,v,color=red,linewidth=2)
 
         a = PG.angles()

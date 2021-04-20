@@ -22,7 +22,6 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 
-
 """Centerline.py
 
 Determine the (inner) voronoi diagram of a triangulated surface.
@@ -49,7 +48,7 @@ def circumcenter(nodes, elems):
     The output are the circumcenters and the corresponding radii.
     """
     kwadSum = (nodes*nodes).sum(axis=-1)
-    one = zeros(nodes.shape[0])+1
+    one = np.zeros(nodes.shape[0])+1
     nodesOne = append(nodes, one.reshape(-1, 1), 1)
     nodesKwadOne = append(kwadSum.reshape(-1, 1), nodesOne, 1)
     #construct necessary 4 by 4 arrays
@@ -62,7 +61,7 @@ def circumcenter(nodes, elems):
     Dz = det4(Wz[elems])
     alfa = det4(nodesOne[elems[:]])
     #circumcenters
-    centers = column_stack([Dx[:]/(2*alfa[:]), Dy[:]/(2*alfa[:]), Dz[:]/(2*alfa[:])])
+    centers = np.column_stack([Dx[:]/(2*alfa[:]), Dy[:]/(2*alfa[:]), Dz[:]/(2*alfa[:])])
     #calculate radii of the circumscribed spheres
     vec = centers[:]-nodes[elems[:, 0]]
     radii = sqrt((vec*vec).sum(axis=-1))
@@ -116,17 +115,17 @@ def voronoiInner(fn):
     elems = tetgen.readEleFile(fn.with_suffix('.1.ele'))[0]
     nodes = tetgen.readNodeFile(fn.with_suffix('.1.node'))[0]
     #calculate surface normal for each point
-    elemsS = array(S.elems)
+    elemsS = np.array(S.elems)
     NT = S.areaNormals()[1]
-    NP = zeros([nodes.shape[0], 3])
+    NP = np.zeros([nodes.shape[0], 3])
     for i in [0, 1, 2]:
         NP[elemsS[:, i]] = NT
     #calculate centrum circumsphere of each tetrahedron
     centers = circumcenter(nodes, elems)[0]
     #check if circumcenter falls within the geomety described by the surface
-    ie = column_stack([((nodes[elems[:, j]] - centers[:])*NP[elems[:, j]]).sum(axis=-1) for j in [0, 1, 2, 3]])
+    ie = np.column_stack([((nodes[elems[:, j]] - centers[:])*NP[elems[:, j]]).sum(axis=-1) for j in [0, 1, 2, 3]])
     ie = ie[:, :]>=0
-    w = where(ie.all(1))[0]
+    w = np.where(ie.all(1))[0]
     elemsInner = elems[w]
     nodesVorInner = centers[w]
     #calculate the radii of the voronoi spheres
@@ -151,12 +150,12 @@ def selectMaxVor(nodesVor, radii, r1=1., r2=2., q=0.7, maxruns=-1):
         b) the edge length which is 2*r2*R.
     4) These three operations are repeated until all nodes are deleted.
     """
-    nodesCent = array([])
-    radCent = array([])
+    nodesCent = np.array([])
+    radCent = np.array([])
     run = 0
     while nodesVor.shape[0] and (maxruns < 0 or run < maxruns):
         #find maximum voronoi sphere in the record
-        w = where(radii[:] == radii[:].max())[0]
+        w = np.where(radii[:] == radii[:].max())[0]
         maxR = radii[w].reshape(-1)
         maxP = nodesVor[w].reshape(-1)
         #remove all the nodes within the first cube
@@ -189,14 +188,14 @@ def connectVorNodes(nodes, radii):
     is smaller than the sum of their corresponding radii.
     The output is an array containing the connectivity information.
     """
-    connections = array([]).astype(int)
+    connections = np.array([]).astype(int)
     v = 4
     for i in range(nodes.shape[0]):
         t1 =  (nodes[:] > (nodes[i]-v*radii[i])).all(axis=2)
         t2 =  (nodes[:] < (nodes[i]+v*radii[i])).all(axis=2)
         t = t1*t2
         t[i] = False
-        w1 = where(t == 1)[0]
+        w1 = np.where(t == 1)[0]
         c = Coords(nodes[w1])
         d =c.distanceFromPoint(nodes[i]).reshape(-1)
         w2 = d < radii[w1] + radii[i]
@@ -217,7 +216,7 @@ def removeTriangles(elems):
     """
     rev = Connectivity(elems).inverse(expand=True)
     if rev.shape[1] > 2:
-        w =  where(rev[:, -3] != -1)[0]
+        w = np.where(rev[:, -3] != -1)[0]
         for i in w:
             el = rev[i].compress(rev[i] != -1)
             u = unique(elems[el].reshape(-1))
@@ -225,10 +224,10 @@ def removeTriangles(elems):
             int = intersect1d(w, NB)
             if int.shape[0] == 2:
                 tri = append(int, i)
-                w1 = where(tri != tri.min())[0]
+                w1 = np.where(tri != tri.min())[0]
                 t = (elems[:, 0] == tri[w1[0]])*(elems[:, 1] == tri[w1[1]])
                 elems[t] = -1
-    w2 = where(elems[:, 0] != -1)[0]
+    w2 = np.where(elems[:, 0] != -1)[0]
     return elems[w2]
 
 

@@ -2320,7 +2320,7 @@ def insideRay(Q, v, P, atol=0.):
         S = np.stack([Q, Q+v], axis=1)
         P = P[:,np.newaxis]
         B = geomtools.baryCoords(S,P).reshape(-1,2)
-        t = where(B[:,1] >= atol)
+        t = np.where(B[:,1] >= atol)
 
     See Also
     --------

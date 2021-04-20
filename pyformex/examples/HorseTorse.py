@@ -56,7 +56,7 @@ def run():
 
     angle = 360.
     n = 120
-    da = angle*DEG/n
+    da = angle*at.DEG/n
 
     F.setProp(1)
     for i in range(n+1):

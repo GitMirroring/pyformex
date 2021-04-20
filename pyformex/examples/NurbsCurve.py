@@ -46,7 +46,7 @@ def drawThePoints(N, n, color=None):
     umin = N.knots[N.degree]
     umax = N.knots[-N.degree-1]
     #print "Umin = %s, Umax = %s" % (umin,umax)
-    u = umin + arange(n+1) * (umax-umin) / float(n)
+    u = umin + np.arange(n+1) * (umax-umin) / float(n)
     P = N.pointsAt(u)
     draw(P, color=color, marksize=5)
     drawNumbers(P, color=color)
@@ -110,7 +110,7 @@ def drawNurbs(points, pointtype, degree, strategy, closed, blended, weighted=Fal
         nX = ((len(X)-1) // degree) * degree + 1
         X = X[:nX]
     if weighted:
-        wts = array([1.]*len(X))
+        wts = np.array([1.]*len(X))
         wts[1::2] = 0.5
         #print wts,wts.shape
     else:

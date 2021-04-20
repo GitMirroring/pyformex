@@ -38,7 +38,7 @@ def gradColor(n):
     """Create gradually varying colors for n values"""
     from pyformex.gui.colorscale import ColorScale
     CS = ColorScale('RGB', 0, float(n))
-    return array([CS.color(i) for i in 1.*arange(n+1)])
+    return np.array([CS.color(i) for i in 1.*np.arange(n+1)])
 
 def run():
     from pyformex.mesh import rectangle
@@ -56,13 +56,13 @@ def run():
     p1 = M.frontWalk(startat=e1)
 
     # Walk 2: start at elements and nodes
-    e2 = concatenate([e0, e1])
+    e2 = np.concatenate([e0, e1])
     p2 = M.frontWalk(startat=e2)
 
     # Walk 3: start at elements and nodes, but the nodes start 1 step later
     q = M.frontWalk(startat=e0, maxval=1)  # single step from elements e0
-    eq = where(q==1)[0]  # find the first next front
-    e3 = concatenate([eq, e1])
+    eq = np.where(q==1)[0]  # find the first next front
+    e3 = np.concatenate([eq, e1])
     p3 = M.frontWalk(startat=e3) + 1  # add 1 to account for first step
     p3[e0] = 0
 

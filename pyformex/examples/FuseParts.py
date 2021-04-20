@@ -72,7 +72,7 @@ def run():
     # fuse between parts, but only in the right halve
     M = M.trl([3.5, 0.0, 0.])
     t = M.coords.test(min=M.coords.center()[0])
-    w = where(t)[0]
+    w = np.where(t)[0]
     print("NODES TO FUSE: %s" % w)
     M = M.fuse(nodes=w, atol=0.2)
     print(M.coords)

@@ -52,7 +52,7 @@ def run():
     transparent()
 
     n = 100
-    X = Coords(randomNoise((n, 3)))
+    X = Coords(at.randomNoise((n, 3)))
     draw(X)
 
     try:

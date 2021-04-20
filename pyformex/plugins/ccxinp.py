@@ -263,7 +263,7 @@ def do_SYSTEM(opts, data):
     else:
         B[2] = 0.
         C = [-B[1], B[0], 0.]
-    t = array(A)
+    t = np.array(A)
     if B is None:
         r = None
     else:
@@ -347,9 +347,9 @@ def readInput(fn):
 
     - `name`: string: the part name
     - `coords`: float (nnod,3) array: the nodal coordinates
-    - `nodid`: int (nnod,) array: node numbers; default is arange(nnod)
+    - `nodid`: int (nnod,) array: node numbers; default is np.arange(nnod)
     - `elems`: int (nelems,nplex) array: element connectivity
-    - `elid`: int (nelems,) array: element numbers; default is arange(nelems)
+    - `elid`: int (nelems,) array: element numbers; default is np.arange(nelems)
     """
     global line, part, log, model
     fn = Path(fn)

@@ -61,7 +61,7 @@ def run():
     #set the camera focus to the center of the cut and the eye set in the z direction with distance D
     focus = I.selectProp(2).compact().center()
     D = 4
-    dir = array([1, 0, 0, ])
+    dir = np.array([1, 0, 0, ])
     pf.canvas.camera.lookAt(focus=focus, eye=focus+dir*D)
     #ensure that the object is between the camera clipping planes
     pf.canvas.camera.setClip(D*1e-5, D*10000)

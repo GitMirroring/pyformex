@@ -31,8 +31,6 @@ Make sure you have version 1.5-a8 or higher.
 
 See example BeamFreq for a version that does not require calix.
 """
-
-
 _status = 'checked'
 _level = 'normal'
 _topics = ['FEA', 'curve', 'drawing']
@@ -172,15 +170,15 @@ stop
 
         # read results from eigenvalue analysis
         with open('test.out', 'r') as fil:
-            nnod, ndof = fromfile(fil, sep=' ', count=2, dtype=int)
-            eig = fromfile(fil, sep=' ', count=4*ndof).reshape(ndof, 4)
+            nnod, ndof = np.fromfile(fil, sep=' ', count=2, dtype=int)
+            eig = np.fromfile(fil, sep=' ', count=4*ndof).reshape(ndof, 4)
             nshow = min(nshow, ndof)
             freq = eig[:nshow, 2]
             basefreq = freq[0]
             print("Frequencies: %s" % freq)
             print("Multipliers: %s" % (freq/freq[0]))
 
-            a = fromfile(fil, sep=' ',).reshape(-1, nnod, 6)
+            a = np.fromfile(fil, sep=' ',).reshape(-1, nnod, 6)
             # print a.shape
             # remove the extra node
             a = a[:, :-1, :]
@@ -206,7 +204,7 @@ def showResults(hscale):
         draw(M)
         ai = a[i]
         u = ai[:, 0]
-        imax = argmax(abs(u))
+        imax = np.argmax(abs(u))
         r = ai[:, 5]
         sc = hscale / u[imax]
         u *= sc

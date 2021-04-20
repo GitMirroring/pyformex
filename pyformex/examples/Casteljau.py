@@ -117,7 +117,7 @@ def run():
     # Compute and show many points on the Bezier
     delay(0)
     n = 100
-    u = arange(n+1)*1.0/n
+    u = np.arange(n+1)*1.0/n
     P = nurbs.pointsOnBezierCurve(C.coords, u)
     draw(Coords(P))
 

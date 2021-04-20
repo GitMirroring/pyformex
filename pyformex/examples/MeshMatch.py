@@ -52,7 +52,7 @@ def run():
     ny=2*n
 
     # construct a Quad4 Mesh
-    M = Formex('4:0123').replic2(nx, ny).cselect(arange(4*nx, int(7.5*nx))).toMesh().setProp(1)
+    M = Formex('4:0123').replic2(nx, ny).cselect(np.arange(4*nx, int(7.5*nx))).toMesh().setProp(1)
     draw(M)
     drawNumbers(M.coords, color=red)
 
@@ -66,11 +66,11 @@ def run():
     match = M.matchCoords(M1)
 
     # get the matching node numbers
-    n1 = where(match>=0)[0]     # node numbers in Mesh M1
+    n1 = np.where(match>=0)[0]     # node numbers in Mesh M1
     n0 = match[n1]              # node numbers in Mesh M
 
     print("List of the %s matching nodes" % len(n1))
-    print(column_stack([n0, n1]))
+    print(np.column_stack([n0, n1]))
 
     draw(M.coords[n0], marksize=10, bbox='last', ontop=True)
 

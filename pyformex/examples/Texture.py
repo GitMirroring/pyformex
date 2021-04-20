@@ -44,7 +44,7 @@ def run():
     F = simple.cuboid().centered().toMesh().getBorderMesh()
     F.attrib(color=white)
     G = Formex('4:0123')
-    H = G.replicm((3, 2)).toMesh().setProp(arange(1, 7)).centered()
+    H = G.replicm((3, 2)).toMesh().setProp(np.arange(1, 7)).centered()
     K = G.scale(200).toMesh()
     K.attrib(color=yellow, rendertype=2, texture=image)
     draw([F, H, K], texture=image)

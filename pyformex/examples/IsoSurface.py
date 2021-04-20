@@ -47,7 +47,7 @@ def loadImage(file, grey=True):
 
 def loadImages(files, glmode=True):
     images = [loadImage(f) for f in files]
-    images = dstack(images)
+    images = np.dstack(images)
     if images.dtype.kind == 'u':
         images = images/255.
     return images
@@ -126,8 +126,8 @@ def run():
         dist = lambda x, y, z: sqrt(x*x+y*y+z*z)
         # a bit more spectacular:
         dist = lambda x, y, z: sin(sqrt(x*y*z)/20)
-        data = fromfunction(dist, (nz+1, ny+1, nx+1))
-        scale = ones(3)
+        data = np.fromfunction(dist, (nz+1, ny+1, nx+1))
+        scale = np.ones(3)
 
         # level at which the isosurface is computed
         level = 0.5*data.max()

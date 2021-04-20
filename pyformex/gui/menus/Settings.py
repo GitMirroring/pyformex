@@ -124,7 +124,7 @@ def settings():
         res['_save_'] = save
         ok_plugins = utils.subDict(res, '_plugins/')
         res['gui/console'] = utils.inverseDict(gui_console_options)[res['gui/console']]
-        res['gui/plugins'] = [p for p in ok_plugins if ok_plugins[p]]
+        res['gui/pluginmenus'] = [p for p in ok_plugins if ok_plugins[p]]
         res['gui/actionbuttons'] = [t for t in _actionbuttons if res['_gui/%sbutton'%t]]
         if res['webgl/script'] == 'custom':
             res['webgl/script'] = res['_webgl_script']
@@ -152,7 +152,7 @@ def settings():
     enablers = []
 
     # Use _ to avoid adding these items in the config
-    plugin_items = [_I('_plugins/'+name, name in pf.cfg['gui/plugins'], text=text) for name, text in plugins.pluginMenus()]
+    plugin_items = [_I('_plugins/'+name, name in pf.cfg['gui/pluginmenus'], text=text) for name, text in plugins.PluginMenu.list()]
 
     ##### GENERAL settings #####
     general_settings = [
@@ -165,10 +165,13 @@ def settings():
         _I('autorun', text='Startup script', tooltip='This script will automatically be run at pyFormex startup'),
         _I('scriptdirs', text='Script Paths', tooltip='pyFormex will look for scripts in these directories', buttons=[('Edit', changeScriptDirs)]),
         _I('appdirs', text='Applicationt Paths', tooltip='pyFormex will look for applications in these directories', buttons=[('Edit', changeAppDirs)]),
+        _I('scriptmode', text='Script Mode', choices=['lazy', 'strict'],
+           itemtype='radio', spacer='r',
+           tooltip="'strict' imports numpy as np, arraytools as at "
+           "(recommended); 'lazy' imports everything (deprecated)"),
         _I('autoglobals', text='Auto Globals', tooltip='If checked, global Application variables of any Geometry type will automatically be copied to the pyFormex global variable dictionary (PF), and thus become available in the GUI'),
-        _I('showapploaderrors', text='Show Application Load Error Traceback', tooltip='If checked, a traceback of exceptions occurring at Application Load time will be output. If unchecked, such exceptions will be suppressed, and the application will not run.'),
+        _I('showapploaderrors', text='Show Application Load Error Traceback', tooltip='Show a traceback of exceptions occurring at Application Load time instead of just ignoring failing apps.'),
         _I('openlastproj', text="Reload last project on startup"),
-        _I('check_print', text="Check scripts for the use of the print statement"),
         _I('plot2d', text="Prefered 2D plot library", choices=['matplotlib', 'gnuplot']),
     ]
 
@@ -206,6 +209,7 @@ def settings():
         _I('gui/console', gui_console_options[pf.cfg['gui/console']], choices=list(gui_console_options.values()), text="Board"),
         _I('gui/redirect', pf.cfg['gui/redirect']),
         _I('gui/coordsbox'),
+        _I('gui/shrinkbutton', pf.cfg['gui/shrinkbutton']),
         _I('gui/timeoutbutton', pf.cfg['gui/timeoutbutton']),
         _I('gui/timeoutvalue', pf.cfg['gui/timeoutvalue']),
     ]
@@ -480,7 +484,7 @@ def setRendering():
             ('render/lighting', True, 'render/ambient', 'render/material', 'material'),
             ]
         dia = widgets.Dialog(
-            caption='pyFormex Settings',
+            caption='pyFormex Render Settings',
             enablers = enablers,
             #store=pf.cfg,
             items=items,
@@ -664,6 +668,7 @@ def updateToolbars():
     pf.GUI.updateToolBars()
 
 def updatePlugins():
+    print("UPDATEPLUGINS")
     plugins.loadConfiguredPlugins()
 
 def updateBackground():
@@ -696,7 +701,7 @@ _activate_settings = {
     'gui/camerabar': updateToolbars,
     'gui/viewbar': updateToolbars,
     'gui/modebar': updateToolbars,
-    'gui/plugins': updatePlugins,
+    'gui/pluginmenus': updatePlugins,
     'canvas/bgmode': updateBackground,
     'canvas/bgcolor': updateBackground,
     'canvas/bgimage': updateBackground,

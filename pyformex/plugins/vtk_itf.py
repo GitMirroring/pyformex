@@ -291,13 +291,13 @@ def convert2VPD(M, clean=False):
         M = M.toMesh()
 
     if isinstance(M, Coords):
-        M = Mesh(M, arange(M.ncoords()))
+        M = Mesh(M, np.arange(M.ncoords()))
         elems = M.elems
     elif isinstance(M, PolyLine):
         if M.closed == True:
             raise ValueError('only an OPEN polyline can be convert to a vtkPolyData. Convert a closed polyline into a line2 Mesh.')
         M = M.toMesh()
-        elems = arange(M.ncoords()).reshape(1, -1)  # a polyline in vtk has one single element
+        elems = np.arange(M.ncoords()).reshape(1, -1)  # a polyline in vtk has one single element
     elif isinstance(M, Mesh):
         elems = M.elems
     else:
@@ -722,7 +722,7 @@ def pointInsideObject(S, P, tol=0., check_surface=True):
     enclosed_pts.Complete()
     del enclosed_pts
     if inside_arr is None:
-        return zeros(P.shape[0], dtype='bool')
+        return np.zeros(P.shape[0], dtype='bool')
     return array2N(inside_arr, 'bool')
 
 
@@ -743,7 +743,7 @@ def inside(surf, pts, tol='auto'):
     """
     if tol == 'auto':
         tol = 0.
-    return where(pointInsideObject(surf, pts, tol))[0]
+    return np.where(pointInsideObject(surf, pts, tol))[0]
 
 
 def intersectionWithLines(self, q, q2, method='line', atol=1e-5, closest=False, reorder=False):
@@ -770,8 +770,8 @@ def intersectionWithLines(self, q, q2, method='line', atol=1e-5, closest=False, 
     from pyformex.formex import connect
     from pyformex.gui.draw import draw
 
-    q = asarray(q).reshape(-1, 3)
-    q2 = asarray(q2).reshape(-1, 3)
+    q = np.asarray(q).reshape(-1, 3)
+    q2 = np.asarray(q2).reshape(-1, 3)
 
     if method=='line':
         # expand the segments to ensure to be in the bbox of self.
@@ -800,7 +800,7 @@ def intersectionWithLines(self, q, q2, method='line', atol=1e-5, closest=False, 
         if verts is None:
             return
 
-        idprops = at.inverseIndex(verts.prop[..., newaxis])
+        idprops = at.inverseIndex(verts.prop[..., np.newaxis])
         idprops = idprops[(idprops==-1).sum(axis=1)==0, :]
 
         if idprops.shape[0]!=q.shape[0]:
@@ -837,15 +837,15 @@ def intersectionWithLines(self, q, q2, method='line', atol=1e-5, closest=False, 
     [[lineids.append(i) for j in range(cellidstmp[i].GetNumberOfIds())] for i in range(q.shape[0])]
     [[pts.append(ptstmp[i].GetData().GetTuple3(j)) for j in range(ptstmp[i].GetData().GetNumberOfTuples())] for i in range(q.shape[0])]
 
-    cellids=asarray(cellids)
-    lineids=asarray(lineids)
-    pts=asarray(pts)
+    cellids=np.asarray(cellids)
+    lineids=np.asarray(lineids)
+    pts=np.asarray(pts)
 
     if closest:
         d = at.length((pts-q[lineids]))
         ind = ma.masked_values(at.inverseIndex(lineids.reshape(-1, 1)), -1)
         d = ma.array(d[ind], mask=ind<0).argmin(axis=1)
-        ind = ind[arange(ind.shape[0]), d].compressed()
+        ind = ind[np.arange(ind.shape[0]), d].compressed()
         pts = pts[ind]
         lineids = lineids[ind]
         cellids = cellids[ind]
@@ -855,16 +855,16 @@ def intersectionWithLines(self, q, q2, method='line', atol=1e-5, closest=False, 
     # This option has been tested only with closest=True
     if reorder:
         hitsxline = at.inverseIndex(lineids.reshape(-1, 1))
-        j = j[hitsxline[where(hitsxline>-1)]]
-        lineids = lineids[hitsxline[where(hitsxline>-1)]]
-        cellids = cellids[hitsxline[where(hitsxline>-1)]]
+        j = j[hitsxline[np.where(hitsxline>-1)]]
+        lineids = lineids[hitsxline[np.where(hitsxline>-1)]]
+        cellids = cellids[hitsxline[np.where(hitsxline>-1)]]
         pts=pts[j]
 
 
     if method=='line':
         lineids=verts.prop[idprops[:, 0]][lineids]
 
-    return pts, column_stack([j, lineids, cellids])
+    return pts, np.column_stack([j, lineids, cellids])
 
 
 def convertTransform4x4FromVtk(transform):
@@ -874,7 +874,7 @@ def convertTransform4x4FromVtk(transform):
     matrix array
     """
     trMat4x4 = [[transform.GetMatrix().GetElement(r, c) for c in range(4)] for r in range(4)]
-    return asarray(trMat4x4)
+    return np.asarray(trMat4x4)
 
 
 def convertTransform4x4ToVtk(trMat4x4):
@@ -1261,7 +1261,7 @@ def distance(self, ref, normals=None, loctol=1e-3, normtol=1e-5, return_cellids=
     Returns a tuple with the distances, distance vectors, and signed distances.
 
     """
-    point = zeros([3])
+    point = np.zeros([3])
 
     self = convert2VPD(self, clean=False)
     ref = convert2VPD(ref, clean=False)
@@ -1294,7 +1294,7 @@ def distance(self, ref, normals=None, loctol=1e-3, normtol=1e-5, return_cellids=
         cellidtmp = vtk.mutable(0)
         subid = vtk.mutable(0)
         disttmp = vtk.mutable(0.)
-        closestPoint = zeros([3])
+        closestPoint = np.zeros([3])
         loc.FindClosestPoint(point, closestPoint, celltmp, cellidtmp, subid, disttmp)
 
         distanceVector = closestPoint-point
@@ -1309,15 +1309,15 @@ def distance(self, ref, normals=None, loctol=1e-3, normtol=1e-5, return_cellids=
         if normals is not None:
             nxcell.append(normals.GetTuple3(cellnids[-1]))
 
-    dist[2] = asarray(dist[0]).copy()
-    nxcell = asarray(nxcell)
-    cellnids = asarray(cellnids)
-    hitcellid = asarray(hitcellid)
+    dist[2] = np.asarray(dist[0]).copy()
+    nxcell = np.asarray(nxcell)
+    cellnids = np.asarray(cellnids)
+    hitcellid = np.asarray(hitcellid)
 
     if normals is not None:
-        dist[2][where(at.dotpr(nxcell, dist[1])<=normtol)] *= -1
+        dist[2][np.where(at.dotpr(nxcell, dist[1])<=normtol)] *= -1
 
-    dist=[asarray(d) for d in dist]
+    dist=[np.asarray(d) for d in dist]
     if not(return_cellids):
         return dist
     else:
@@ -1386,14 +1386,14 @@ def octree(surf, tol=0.0, npts=1, return_levels = False):
     levels = []
 
     for lf in range(loc.GetNumberOfLeafNodes()):
-        bds = zeros(6)
+        bds = np.zeros(6)
         loc.GetRegionBounds(lf, bds)
         bds = bds.reshape(3, 2).T
         region = cuboid(bds[0], bds[1],)
         ptsinregion.append(loc.GetPointsInRegion(lf).GetNumberOfTuples())
         regions.append(region.coords[0])
 
-    regions = Formex(regions).toMesh().setProp(asarray(ptsinregion, dtype=int32))
+    regions = Formex(regions).toMesh().setProp(np.asarray(ptsinregion, dtype=int32))
     if not(return_levels):
         loc.FreeSearchStructure()
         del loc
@@ -1407,7 +1407,7 @@ def octree(surf, tol=0.0, npts=1, return_levels = False):
         reptmp[0] = reptmp[0][Connectivity(reptmp[2]).renumber()[1]]
         lm = Mesh(reptmp[0], reptmp[2])
         centroids = lm.matchCentroids(regions)
-        pfrep.append(where(centroids>-1))
+        pfrep.append(np.where(centroids>-1))
 
     loc.FreeSearchStructure()
     del loc
@@ -1577,7 +1577,7 @@ def findElemContainingPoint(self, pts):
     cellLocator=vtk.vtkCellLocator()
     cellLocator.SetDataSet(vpd)
     cellLocator.BuildLocator()
-    cellids = array([cellLocator.FindCell(pts[i]) for i in range(len(pts))])
+    cellids = np.array([cellLocator.FindCell(pts[i]) for i in range(len(pts))])
     pf.debug('%d (of %d) points have not been found inside any cell'%(sum(cellids==-1), len(pts)), pf.DEBUG.VTK)
     return cellids
 

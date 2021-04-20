@@ -30,13 +30,11 @@ on a plane with any orientation in space. The constructed geometry always
 has 3D coordinates in the global cartesian coordinate system.
 """
 
-from pyformex import plugins
-from pyformex.plugins.geometry_menu import *
+from pyformex.gui import menu
+from pyformex.plugins import geometry_menu as gm
 from pyformex.plugins.draw2d import *
 
 ################################## Menu #############################
-
-_menu = 'Draw'
 
 def create_menu(before='help'):
     """Create the menu."""
@@ -54,40 +52,12 @@ def create_menu(before='help'):
         ("---", None),
         ("&Split Curve", split_curve),
         ("---", None),
-        ("&Reload Menu", reload_menu),
-        ("&Close Menu", close_menu),
-        ("Test menu", test_menu),
         ]
-    w = menu.Menu(_menu, items=MenuData, parent=pf.GUI.menu, before=before)
+    w = menu.Menu('Draw2d', items=MenuData, parent=pf.GUI.menu, before=before)
     return w
 
-def show_menu(before='help'):
-    """Show the menu."""
-    if not pf.GUI.menu.action(_menu):
-        create_menu(before=before)
-
-def close_menu():
-    """Close the menu."""
-    pf.GUI.menu.removeItem(_menu)
-
-
-def reload_menu():
-    """Reload the menu."""
-    before = pf.GUI.menu.nextitem(_menu)
-    print("Menu %s was before %s" % (_menu, before))
-    close_menu()
-    plugins.refresh('draw2d_menu')
-    show_menu(before=before)
+def on_reload():
     setDrawOptions({'bbox': 'last'})
-    print(pf.GUI.menu.actionList())
 
-def test_menu():
-    print("TEST2")
-
-####################################################################
-
-if __name__ == '__draw__':
-    # If executed as a pyformex script
-    reload_menu()
 
 # End

@@ -24,8 +24,6 @@
 """Scallop Dome
 
 """
-
-
 _status = 'checked'
 _level = 'normal'
 _topics = ['geometry', 'domes']
@@ -72,7 +70,8 @@ def run():
     # c = height of the dome at the center of the dome.
     # r = height of the arcs at the circumference of the dome.
     def scallop(n, f, c, r):
-        func = lambda x, y, z: [x, y, c*(1.-x*x/64.)+r*x*x/64.*4*power((1.-y)*y, f)]
+        func = lambda x, y, z: [
+            x, y, c*(1.-x*x/64.)+r*x*x/64.*4*np.power((1.-y)*y, f)]
         a=360./n
         f3 = f2.toCylindrical([0, 1, 2]).scale([1., 1./60., 1.])
         f4 = f3.map(func).cylindrical([0, 1, 2], [1., a, 1.]).rosette(n, a)

@@ -30,6 +30,8 @@ on a plane with any orientation in space. The constructed geometry always
 has 3D coordinates in the global cartesian coordinate system.
 """
 
+import numpy as np
+
 from pyformex.geomtools import triangleCircumCircle
 from pyformex.plugins.curve import *
 from pyformex.plugins.nurbs import *
@@ -312,8 +314,8 @@ def create_grid():
         pf.canvas._grid_data = res
         globals().update(res)
 
-        nx = int(ceil(width/dx))
-        ny = int(ceil(height/dy))
+        nx = int(np.ceil(width/dx))
+        ny = int(np.ceil(height/dy))
         obj = None
         if autosize:
             obj = geomList()

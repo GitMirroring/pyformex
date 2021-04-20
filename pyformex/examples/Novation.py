@@ -25,7 +25,6 @@
 
 """
 
-
 _status = 'checked'
 _level = 'normal'
 _topics = ['geometry', 'surface']
@@ -74,7 +73,7 @@ def run():
 
     # create the bumps
     for p in a:
-        e = e.bump(2, p, lambda x: exp(-0.5*x), [0, 1])
+        e = e.bump(2, p, lambda x: np.exp(-0.5*x), [0, 1])
 
     renderMode(rendermode)
     setDrawOptions({'shrink': shrink})

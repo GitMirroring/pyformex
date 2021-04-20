@@ -89,15 +89,14 @@ sourcedirs = ['gui', 'menus', 'plugins', 'apps', 'scripts', 'examples', 'lib', '
 # searchdirs are the paths outside pyformex also searched with --search option
 searchdirs = []
 
+# Script mode: defines what is imported in scripts:
+# 'lazy' : imports everything from numpy and arraytools
+# 'strict': requires explicit importing of numpy and arraytools
+scriptmode = 'lazy'
 autoglobals = True
 showapploaderrors = False
 openlastproj = False
 uselib = True
-check_print = True
-
-# required numpy version
-numpy_version = '>= 1.10'
-
 # prefered system for creating 2d plots
 plot2d = 'matplotlib'
 
@@ -143,7 +142,7 @@ icontypes = ['.png', '.xpm', '.gif']
 # splash image
 splash = icondir / 'pyformex-splash.png'
 
-plugins = ['geometry_menu']
+pluginmenus = ['Geometry']
 style = "Plastique"
 fontfamily = "Sans"
 fontsize = 9
@@ -395,6 +394,13 @@ devpath = pyformexdir / 'opengl'
 logo = 'http://pyformex.org/images/pyformex_createdby.png'
 logo_link = 'http://pyformex.org'
 avoid_fewgl_read_pgf_bug = True
+
+
+[geometry_menu]
+numbersontop = True
+bbox = 'bbox'
+outline_linewidth = 2
+outline_color = 'red'
 
 
 #End

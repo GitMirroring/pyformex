@@ -54,7 +54,7 @@ def run():
     a = [[r*i, r*j, h]  for j in range(1, s) for i in range(1, s)]
 
     for p in a:
-        F = F.bump(2, p, lambda x: exp(-0.75*x), [0, 1])
+        F = F.bump(2, p, lambda x: np.exp(-0.75*x), [0, 1])
 
 
     # Define a plane
@@ -91,7 +91,7 @@ def run():
     draw(F)
 
     color = getcfg('canvas/colormap')
-    prop = zeros(F.nelems(), dtype=Int)
+    prop = np.zeros(F.nelems(), dtype=at.Int)
     i = 0
     for s, t in zip(sel, txt):
         prop[s] = i

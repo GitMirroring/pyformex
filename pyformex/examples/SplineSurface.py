@@ -151,7 +151,7 @@ class SplineSurface(object):
         print("There are %s curves" % len(CA))
         if not self.uclosed:
             nu += 1
-        grid = Coords(stack([CAi.coords[:nu] for CAi in CA]))
+        grid = Coords(np.stack([CAi.coords[:nu] for CAi in CA]))
         print("Created grid %s x %s" % grid.shape[:2])
         return grid
 
@@ -177,17 +177,17 @@ def gridToMesh(grid, closed=False):
     """Convert a Grid Surface to a Quad Mesh"""
     nu = grid.shape[1]
     nv = grid.shape[0] -1
-    elems = array([[0, 1, nu+1, nu]])
+    elems = np.array([[0, 1, nu+1, nu]])
     if closed:
-        elems = concatenate([(elems+i) for i in range(nu-1)], axis=0)
-        elems = concatenate([elems, [[nu-1, 0, nu, 2*nu-1]]], axis=0)
+        elems = np.concatenate([(elems+i) for i in range(nu-1)], axis=0)
+        elems = np.concatenate([elems, [[nu-1, 0, nu, 2*nu-1]]], axis=0)
     else:
         #drawNumbers(self.grid.reshape(-1,3))
         #print elems
-        elems = concatenate([(elems+i) for i in range(nu-1)], axis=0)
+        elems = np.concatenate([(elems+i) for i in range(nu-1)], axis=0)
     #print elems
     #print nu
-    elems = concatenate([(elems+i*nu) for i in range(nv)], axis=0)
+    elems = np.concatenate([(elems+i*nu) for i in range(nv)], axis=0)
 
     x = grid.reshape(-1, 3)
     #print nu,nv
@@ -208,10 +208,10 @@ def createCircles(n):
     and translated.
     """
     C = circle()
-    t = arange(n+1) /float(n)
-    CL = [C.scale([1., a, 0.]) for a in 0.5 + arange(n+1) /float(n)]
-    CL = [Ci.rot(a, 2) for Ci, a in zip(CL, arange(n+1)/float(n)*45.)]
-    CL = [Ci.trl(2, a) for Ci, a in zip(CL, arange(n+1)/float(n)*4.)]
+    t = np.arange(n+1) /float(n)
+    CL = [C.scale([1., a, 0.]) for a in 0.5 + np.arange(n+1) /float(n)]
+    CL = [Ci.rot(a, 2) for Ci, a in zip(CL, np.arange(n+1)/float(n)*45.)]
+    CL = [Ci.trl(2, a) for Ci, a in zip(CL, np.arange(n+1)/float(n)*4.)]
     return CL
 
 
@@ -227,7 +227,7 @@ def createPowerCurves(nu, nv):
     sx = C.dsize()
     sy = 0.5*sx
     sz = 0.25*sx
-    powers = 1. * (arange(nv+1) * 2 - nv) / float(nv)
+    powers = 1. * (np.arange(nv+1) * 2 - nv) / float(nv)
     print(powers)
     powers = exp(powers)
     print(powers)
@@ -256,7 +256,7 @@ def removeInvalid(CL):
     of curves.
     """
     nc = len(CL)
-    CL = [Ci for Ci in CL if not isnan(Ci.coords).any()]
+    CL = [Ci for Ci in CL if not np.isnan(Ci.coords).any()]
     nd = len(CL)
     if nc > nd:
         print("Removed %s invalid curves, leaving %s" % (nc-nd, nd))

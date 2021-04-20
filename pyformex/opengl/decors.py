@@ -257,24 +257,54 @@ class ColorLegend(Actor):
                     yok = y + dh
 
 
-def Grid(nx=(1, 1, 1), ox=(0.0, 0.0, 0.0), dx=(1.0, 1.0, 1.0), lines='b', planes='b', linecolor=colors.black, planecolor=colors.white, alpha=0.3, **kargs):
+def Grid(nx=(1, 1, 1), ox=(0.0, 0.0, 0.0), dx=(1.0, 1.0, 1.0),
+         planes='b', lines='b', planecolor=colors.white, linecolor=colors.black,
+         alpha=0.3, name='_grid_', **kargs):
     """Creates a (set of) grid(s) in (some of) the coordinate planes.
 
-    Parameters:
+    Parameters
+    ----------
+    nx: tuple of int
+        A tuple of three ints, specifying the number of divisions of the
+        grid in the three coordinate directions. A zero value may be specified
+        to avoid the grid to extend in that direction. Thus, setting the last
+        value to zero will result in a planar grid in the xy-plane.
+    ox: tuple of float
+        The coordinates of the origin of the grid.
+    dx: tuple of float
+        The step size in each coordinate direction.
+    plane: str
+        One of 'first', 'box', 'all', 'no'. The string can be shortened to
+        the first character.  Specifies how many planes to draw in each
+        direction: 'first' only draws the first, 'box' draws the first and the
+        last, 'all' draws all planes, 'no' draws no planes.
+    lines: str
+        One of 'first', 'box', 'all', 'no'. The string can be shortened to
+        the first character.  Specifies how many lines to draw in each
+        direction: 'first' only draws the first, 'box' draws the first and the
+        last, 'all' draws all lines, 'no' draws no lines.
+    plane_color: :term:`color_like`
+        The color to use for drawing the planes
+    line_color: :term:`color_like`
+        The color to use for drawing the lines
+    alpha: float
+        Alpha transparency value (0.0 <= alpha <= 1.0)
+    name: str
+        Base name for the attributes set on the items in the returned List.
 
-    - `nx`: a list of 3 integers, specifying the number of divisions of the
-      grid in the three coordinate directions. A zero value may be specified
-      to avoid the grid to extend in that direction. Thus, setting the last
-      value to zero will result in a planar grid in the xy-plane.
-    - `ox`: a list of 3 floats: the origin of the grid.
-    - `dx`: a list of 3 floats: the step size in each coordinate direction.
-    - `planes`: one of 'first', 'box', 'all', 'no' (the string can be
-      shortened to the first chartacter): specifies how many planes are
-      drawn in each direction: 'f' only draws the first, 'b' draws the first
-      and the last, resulting in a box, 'a' draws all planes,
-      'n' draws no planes.
+    Returns
+    -------
+    :class:`List`
+        A List with up to two Meshes: the planes and the lines. The Meshes
+        come with the following :class:`Attributes` set:
 
-    Returns a list with up to two Meshes: the planes, and the lines.
+        - name: the provided name with '_planes_' or '_lines_' appended.
+        - color: the provided plane or line color
+        - alpha: the provided alpha value for the planes, 0.6 for the lines.
+        - mode: 'flat'
+        - lighting: False
+
+        The user can of course change these before drawing the List.
 
     """
     from pyformex import simple
@@ -310,11 +340,13 @@ def Grid(nx=(1, 1, 1), ox=(0.0, 0.0, 0.0), dx=(1.0, 1.0, 1.0), lines='b', planes
 
     if P:
         M = Mesh.concatenate(P)
-        M.attrib(name='__grid_planes__', mode='flat', lighting=False, color=planecolor, alpha=alpha, **kargs)
+        M.attrib(name=f'{name}_planes_', mode='flat', lighting=False,
+                 color=planecolor, alpha=alpha, **kargs)
         G.append(M)
     if L:
         M = Mesh.concatenate(L)
-        M.attrib(name='__grid_lines__', mode='flat', lighting=False, color=linecolor, alpha=0.6, **kargs)
+        M.attrib(name=f'{name}_lines_', mode='flat', lighting=False,
+                 color=linecolor, alpha=0.6, **kargs)
         G.append(M)
 
     return G.trl(ox)

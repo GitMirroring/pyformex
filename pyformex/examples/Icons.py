@@ -30,7 +30,6 @@ Create an icon file from a pyFormex model rendering.
 This application was used to create some of the toolbar icons for pyFormex
 """
 
-
 _status = 'checked'
 _level = 'normal'
 _topics = ['geometry']
@@ -120,7 +119,7 @@ def spiral(X, dir=[0, 1, 2], rfunc=lambda x: 1, zfunc=lambda x: 1):
     x = r * cos(theta)
     y = r * sin(theta)
     z = zfunc(theta) + X[..., dir[2]]
-    X = hstack([x, y, z]).reshape(X.shape)
+    X = np.hstack([x, y, z]).reshape(X.shape)
     return Coords(X)
 
 def icon_reset():

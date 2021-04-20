@@ -30,7 +30,6 @@ then extruded over a gioven length in the direction of the plane's positive
 normal.
 """
 
-
 _status = 'checked'
 _level = 'normal'
 _topics = ['surface']
@@ -49,7 +48,6 @@ def cutBorderClose(S, P, N):
 
 
 def run():
-    from pyformex import simple
     smooth()
     linewidth(2)
     clear()
@@ -68,7 +66,7 @@ def run():
         B, S = cutBorderClose(S, P, N)
         draw(B)
         p += 1
-        E = B.extrude(div, dir=normalize(N), length=L, eltype='tri3').setProp(p)
+        E = B.extrude(div, dir=at.normalize(N), length=L, eltype='tri3').setProp(p)
         draw(E)
 
     draw(S)

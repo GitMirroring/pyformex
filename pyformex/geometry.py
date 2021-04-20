@@ -32,6 +32,7 @@ from abc import ABC, abstractmethod
 
 import numpy as np
 
+import pyformex as pf
 from pyformex import utils
 import pyformex.arraytools as at
 from pyformex.coords import Coords
@@ -203,6 +204,27 @@ class Geometry(ABC):
         self.prop = None
         self.coords = None
         self.attrib = Attributes()
+
+
+    def setAttrib(self, **kargs):
+        """Set attributes on the Geometry.
+
+        While the attributes can be directly set by calling self.attrib,
+        using this function returns the parent object and can thus be chained
+        in a sequence of calls::
+
+            M = Mesh(...)
+            M.attrib(**kargs)
+            M = M.transform(...)
+
+        can thus be replaced by::
+
+            M = Mesh(...).attrib(**kargs).transform(...)
+        """
+        self.attrib(**kargs)
+        if 'name' in kargs:
+            pf.PF[kargs['name']] = self
+        return self
 
 
     ##########################################################################

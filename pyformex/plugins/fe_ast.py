@@ -114,7 +114,7 @@ def writeElems(fil, elems, type, name=None, eid=None, eofs=0, nofs=0):
             fmt += (nn%4)*' N%d' + '\n'
 
     if eid is None:
-        eid = arange(elems.shape[0])
+        eid = np.arange(elems.shape[0])
     else:
         eid = asarray(eid)
     for i, e in zip(eid+eofs, elems+nofs):
@@ -431,10 +431,10 @@ Script: %s
                 # element set is specified by eprop nrs
                 if self.eprop is None:
                     raise ValueError("elemProp has a 'prop' field but no 'eprop' was specified")
-                set = where(self.eprop == p.prop)[0]
+                set = np.where(self.eprop == p.prop)[0]
             else:
                 # default is all elements
-                set = arange(telems)
+                set = np.arange(telems)
 
             setname = esetName(p)
 
@@ -443,8 +443,8 @@ Script: %s
                 gl, gr = self.model.splitElems(set)
                 elems = self.model.getElems(gr)
 
-                elnrs = array([]).astype(int)
-                els = array([]).astype(int)
+                elnrs = np.array([]).astype(int)
+                els = np.array([]).astype(int)
                 for i in elems:
                     nels = len(i)
                     if nels > 0:
@@ -470,10 +470,10 @@ Script: %s
                 # set is specified by nprop nrs
                 if self.nprop is None:
                     raise ValueError("nodeProp has a 'prop' field but no 'nprop' was specified")
-                set = where(self.nprop == p.prop)[0]
+                set = np.where(self.nprop == p.prop)[0]
             else:
                 # default is all nodes
-                set = arange(self.model.nnodes())
+                set = np.arange(self.model.nnodes())
 
             setname = nsetName(p)
             writeSet(fil, 'NSET', setname, set)
@@ -489,7 +489,7 @@ Script: %s
                 ## # element set is specified by eprop nrs
                 ## if self.eprop is None:
                     ## raise ValueError("elemProp has a 'prop' field but no 'eprop' was specified"
-                ## set = where(self.eprop == p.prop)[0]
+                ## set = np.where(self.eprop == p.prop)[0]
             ## else:
                 ## # default is all elements
                 ## set = range(telems)

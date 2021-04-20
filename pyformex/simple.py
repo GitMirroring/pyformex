@@ -230,17 +230,26 @@ def rectangle(nx=1, ny=1, b=None, h=None, bias=0., diag=None):
     return base.replic2(nx, ny, bias=bias).scale([sx, sy, 0.])
 
 
-def Cube():
-    """Create the surface of a cube
+def Cube(level=2):
+    """Create a cube
 
-    Returns a TriSurface representing the surface of a unit cube.
-    Each face of the cube is represented by two triangles.
+    Parameters
+    ----------
+    level: int
+        The geometric level (0..3) of the cube: 3 for volume, 2 for surfaces,
+        1 for edges, 0 for points.
+
+    Returns
+    -------
+    Mesh
+        A Mesh with the representation of a unit cube, either as a volume,
+        as its 6 faces, as its 12 edges or as its 8 vertices.
     """
-    from pyformex.trisurface import TriSurface
-    back = Formex('3:012934')
-    fb = back.reverse() + back.translate(2, 1)
-    faces = fb + fb.rollAxes(1) + fb.rollAxes(2)
-    return TriSurface(faces)
+    from pyformex.elements import Hex8
+    if not level in range(4):
+        level = 2
+    M = Hex8.toMesh(level)
+    return M
 
 
 def circle(a1=2., a2=0., a3=360., r=None, n=None, c=None, eltype='line2',
@@ -415,10 +424,10 @@ def sphere(ndiv=6, base='icosa', equiv='max'):
     spherical surface with radius 1 and center at the origin.
 
     """
-    from pyformex import elements
+    from pyformex.elements import ElementType
     from pyformex.trisurface import TriSurface
 
-    base = getattr(elements, base.capitalize())
+    base = ElementType.get(base)
     M = TriSurface(base.vertices, base.faces)
     M = M.subdivide(ndiv).fuse()
     M = M.projectOnSphere()
@@ -606,7 +615,7 @@ def cuboid(xmin=[0., 0., 0.], xmax=[1., 1., 1.], cs=None):
 
     Create a rectangular prism from two opposite corners. The vertices
     are specified in the global or a given coordinate system. The faces
-    faces are parallel to the coordinate planes.
+    are parallel to the coordinate planes.
 
     Parameters:
 

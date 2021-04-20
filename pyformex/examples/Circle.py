@@ -66,7 +66,7 @@ def run():
     C = 0.5*(B+A)
     D = B-A
     # vector initially normal to circle defined above
-    nuc = array([0., 0., 1.])
+    nuc = np.array([0., 0., 1.])
     # rotation angles and vectors
     ang, rot = rotationAngle(nuc, D)
     # diameters varying linearly with the |x| coordinate
@@ -87,14 +87,14 @@ def run():
     if res:
 
         if res['Connect circles'] or res['Create Triangles']:
-            conn = arange(0, 180, 15)
+            conn = np.arange(0, 180, 15)
 
         if res['Connect circles']:
             G = Formex.concatenate([connect([c1.select(conn), c2.select(conn)]) for c1, c2 in zip(circles[:-1], circles[1:])])
             draw(G)
 
         if res['Create Triangles']:
-            conn1 = concatenate([conn[1:], conn[:1]])
+            conn1 = np.concatenate([conn[1:], conn[:1]])
             G = Formex.concatenate([connect([c1.select(conn), c2.select(conn), c2.select(conn1)]) for c1, c2 in zip(circles[:-1], circles[1:])])
             smooth()
             draw(G)

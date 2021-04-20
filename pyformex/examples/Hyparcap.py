@@ -27,11 +27,10 @@
 
 """
 
-
 _status = 'checked'
 _level = 'beginner'
 _topics = ['geometry']
-_techniques = ['color']
+_techniques = ['Formex', 'color']
 
 from pyformex.gui.draw import *
 
@@ -46,7 +45,7 @@ def run():
     k1 = 0.035  # steilte
     hoek = (90.-b)/2
     d = 2.  # laagdikte
-    c = (x*s+k1*s*s/2*sin(radians(2*hoek)))/(k1*s*cos(radians(hoek))+k1*s*sin(radians(hoek)))  # pentacapvoorwaarde
+    c = (x*s+k1*s*s/2*at.sind(2*hoek))/(k1*s*at.cosd(hoek)+k1*s*at.sind(hoek))  # pentacapvoorwaarde
 
     # compret van 1 blad
     T = Formex([[[-a, 0, d], [-a+2, 0, d]], [[-a, 0, d], [1-a, 3, d]], [[1-a, 3, d], [2-a, 0, d]]], 1)
@@ -59,7 +58,7 @@ def run():
     web = W1.replic2(a-1, a-1, 2, 3, bias=1, taper=-1) + W2.replic2(a, a, 2, -3, bias=1, taper=-1) + W3
     blad = (top+bot+web).scale([1., 1./3, 1.]).translate([0, a, 0])
     # herschalen
-    vlakblad = blad.scale([s*sin(radians(b/2))/a, s*cos(radians(b/2))/a, 1.]).rotate(-45.)
+    vlakblad = blad.scale([s*at.sind(b/2)/a, s*at.cosd(b/2)/a, 1.]).rotate(-45.)
     # transleren en mappen op hyperbolische paraboloide (z=k1*x*y)
     vlakblad2=vlakblad.translate([-c, -c, 0])
     j=vlakblad2.map(lambda x, y, z: [x, y, k1*x*y])

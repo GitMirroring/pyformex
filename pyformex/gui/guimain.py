@@ -54,6 +54,7 @@ from pyformex.gui import (
 from pyformex.gui.menus import File, Settings, Viewport, Globals
 from pyformex.opengl import canvas_settings
 from pyformex.gui.qtutils import *
+from pyformex import plugins
 
 
 ################# Message Board ###############
@@ -226,16 +227,6 @@ def getMenuData(name):
     __import__(modname)
     module = sys.modules[modname]
     return module.MenuData
-
-    # try:
-    #     print("Importing %s menu" % name)
-    #     __import__('pyformex.plugins.menus.'+name)
-    # except Exception:
-    #     print("Could not load menu '%s'" % name)
-    # module = globals().get(name, None)
-    # if isinstance(module, types.ModuleType) and hasattr(module, 'MenuData'):
-    #     return module.MenuData
-
 
 
 # TODO: THESE FUNCTION SHOULD BECOME app METHODS after we create an app class
@@ -438,9 +429,8 @@ class Gui(QtWidgets.QMainWindow):
             toolbar.addLightButton(self.modebar)
         if self.modebar and pf.cfg['gui/normalsbutton']:
             toolbar.addNormalsButton(self.modebar)
-        if self.modebar and pf.cfg['gui/shrinkbutton']:
-            toolbar.addShrinkButton(self.modebar)
-
+        # We can not add the shrinkButton here, because
+        # we can not yet import the geometry menu
         if self.modebar:
             toolbar.addButton(self.modebar, "Popup dialog to interactively change object rendering", 'objects', Viewport.showObjectDialog)
 
@@ -1591,13 +1581,9 @@ pyFormex comes with ABSOLUTELY NO WARRANTY. This is free software, and you are w
     # Link them in Globals menu
     Globals._init_(pf.GUI.database, pf.GUI.selection['geometry'])
 
-    # Plugin menus
+    # Load configured plugin menus
     if splash is not None:
         splash.showMessage("Loading plugins");
-    from pyformex import plugins
-    filemenu = pf.GUI.menu.item('file')
-    pf.gui.plugin_menu = plugins.create_plugin_menu(filemenu, before='---1')
-    # Load configured plugins, ignore if not found
     plugins.loadConfiguredPlugins()
 
     # show current application/file
@@ -1694,6 +1680,7 @@ def createDatabases():
         'nurbs': objects.DrawableObjects(clas=NurbsCurve),
         'curve': objects.DrawableObjects(clas=BezierSpline),
         }
+    pf.GS = pf.GUI.selection['geometry']
 
 
 easter_egg=''

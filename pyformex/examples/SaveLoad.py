@@ -39,7 +39,6 @@ from pyformex.simple import cylinder
 from pyformex.mesh import rectangleWithHole
 from pyformex.examples.Spirals import createSpiral
 
-
 def run():
     clear()
     smoothwire()
@@ -56,7 +55,7 @@ def run():
     F.setProp('range')
     M.attrib(color='fld:dist3n', lighting=False)
     T.attrib(color='gold', mode='smooth')
-    data = length(M.coords - [5., 3., 0.])
+    data = at.length(M.coords - [5., 3., 0.])
     M.addField('node', data, 'dist')
     data = abs(M.coords - [5., 3., 0.])
     data /= data.max()
@@ -87,7 +86,7 @@ T: TriSurface: a surface representing a man, colored in gold, standing
    inside the cylinder.
 
 You can now change the camera settings like you wish.
-When you hit the button, we will ask you for a .pzf filename to save the
+When you hit the PLAY button, we will ask you for a .pzf filename to save the
 model to.
 """)
 

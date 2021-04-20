@@ -61,7 +61,7 @@ def IndexedLineSet(coords, lines):
     F = Formex(coords, _prop_)
     draw(F)
     export({"%s-%s" % (_name_, 'coords'): F})
-    lines = column_stack([lines[:-1], lines[1:]])
+    lines = np.column_stack([lines[:-1], lines[1:]])
     print(lines.shape)
     G = Formex(coords[lines], _prop_)
     export({_name_: G})

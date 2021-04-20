@@ -42,30 +42,170 @@ from pyformex.gui import menu
 from pyformex.plugins import objects
 from pyformex.plugins import partition
 from pyformex.plugins import sectionize
+from pyformex.gui import draw as gs
 from pyformex.gui.draw import *
 
-_name_ = 'geometry_menu'
-
-# settings for this module
-outline_linewidth = 2
-outline_color = 'red'
-
+_name_ = 'geometry_menu_'
 
 ##################### selection of objects ##########################
 
-# We put these in an init function to allow --doctest to run without GUI
+selection = pf.GS
 
-def _init_():
-    global selection
-    global selection_F, selection_M, selection_TS, selection_PL, selection_NC, setSelection, drawSelection
-    if pf.GUI:
-        selection = pf.GUI.selection['geometry']
+#############  Print info about selction ###############
+
+def printNames():
+    print(selection.names)
+
+
+def printInfo(info, allowed=None):
+    """Print some info about an object"""
+    for name in selection.names:
+        obj = named(name)
+        s = f"* {name} ({obj.__class__.__name__})"
+        if allowed is None or isinstance(obj, allowed):
+            s += objectInfo(obj, info)
+        print(s)
+    if info=='bbox' and len(selection.names) > 0:
+        bb = coords.bbox(selection.check())
+        print(f"** Overal bbox: {bb}")
+
+
+def objectInfo(obj, info):
+    """Return some info about an object"""
+    if info == 'value':
+        s = f"{obj}"
+    elif info == 'size':
+        s = (f" has {obj.ncoords()} vertices, {obj.nedges()} edges "
+             f"and {obj.nelems()} faces")
+    elif info == 'bbox':
+        s = f" has bbox: {obj.bbox()}"
+    elif info == 'type' and isinstance(obj, TriSurface):
+        if obj.isClosedManifold():
+            s = " is a closed manifold"
+        elif obj.isManifold():
+            s = " is an open manifold"
+        else:
+            s = " is not a manifold"
+    elif info == 'area':
+        s = f" has area {obj.area()}"
+    elif info == 'volume':
+        s = f" has volume {obj.volume()}"
+    elif info == 'stats' and isinstance(obj, TriSurface):
+        s = f" stats:\n{obj.stats()}"
+    else:
+        s = ""
+    return s
+
+####### Annotation functions ########
+
+def annotation(name):
+    """Decorator function to register an annotation"""
+    def decorator(func):
+        kargs = {name: func}
+        pf.GS.registerAnnotation(**kargs)
+        return func
+    return decorator
+
+
+@annotation('Object name')
+def draw_object_name(n):
+    """Draw the name of an object at its center."""
+    return drawText3D(n, named(n).center())
+
+@annotation('Element numbers')
+def draw_elem_numbers(n):
+    """Draw the numbers of an object's elements."""
+    return drawNumbers(named(n), color='blue')
+
+@annotation('Node marks')
+def draw_nodes(n):
+    """Draw the nodes of an object."""
+    return draw(named(n).coords, nolight=True, wait=False)
+
+@annotation('Node numbers')
+def draw_node_numbers(n):
+    """Draw the numbers of an object's nodes."""
+    return drawNumbers(named(n).coords, color='red')
+
+@annotation('Edge numbers')
+def draw_edge_numbers(n):
+    """Draw the edge numbers of an object."""
+    O = named(n)
+    if isinstance(O, Mesh):
+        E = Formex(O.coords[O.getEdges()])
+        return drawNumbers(E, color='green')
+
+@annotation('Free edges')
+def draw_free_edges(n):
+    """Draw the feature edges of an object."""
+    O = named(n)
+    if isinstance(O, Mesh):
+        return drawFreeEdges(O, color='black')
+
+@annotation('Bounding box')
+def draw_bbox(n):
+    """Draw the bbox of an object."""
+    from pyformex.gui.draw import drawBbox
+    return drawBbox(named(n))
+
+@annotation('Convex hull')
+def draw_convex_hull(n):
+    """Draw the convex hull of a Geometry.
+
+    """
+    pf.PF['_convex_hull_'] = H = named(n).convexHull()
+    draw(H, color='red')
+
+@annotation('Convex hull 2D')
+def draw_convex_hull2D(n):
+    """Draw the 2D convex hulls of a Geometry.
+
+    """
+    pf.PF['_convex_hull_2D'] = H = [named(n).convexHull(i) for i in range(3)]
+    draw(H, color='green')
+
+####### TriSurfce annotation functions ########
+
+@annotation('Surface Normals')
+def draw_normals(n, avg=False):
+    """Draw the surface normals at centers or averaged normals at the nodes."""
+    S = named(n)
+    if not isinstance(S, TriSurface):
+        return
+    if avg:
+        C = S.coords
+        N = S.avgVertexNormals()
+    else:
+        C = S.centroids()
+        A, N = S.areaNormals()
+    siz = pf.cfg['draw/normalsize']
+    if siz == 'area' and not avg:
+        siz = sqrt(A).reshape(-1, 1)
+    else:
+        try:
+            siz = float(siz)
+        except Exception:
+            siz = 0.05 * C.dsize()
+    if avg:
+        color = 'orange'
+    else:
+        color = 'red'
+    return drawVectors(C, N, size=siz, color=color, wait=False)
+
+@annotation('AVG Surface Normals')
+def draw_avg_normals(n):
+    return draw_normals(n, True)
+
+
+def shrinkRedraw():
+    """Toggle the shrink mode"""
+    setShrink()
+    selection.draw()
 
 
 def geomList():
     """Return a list with all the currently displayed geometry actors"""
     return selection.check()
-
 
 def set_selection(clas='geometry'):
     sel = pf.GUI.selection.get(clas)
@@ -81,38 +221,7 @@ def set_selection(clas='geometry'):
         selection.set(sel.names)
         selection.draw()
 
-
-def shrinkRedraw():
-    """Toggle the shrink mode"""
-    setShrink()
-    selection.draw()
-
-
-def draw_convex_hull(n):
-    """Draw the convex hull of a Geometry.
-
-    """
-    pf.PF['_convex_hull_'] = H = named(n).convexHull()
-    draw(H, color='red')
-
-def draw_convex_hull2D(n):
-    """Draw the 2D convex hulls of a Geometry.
-
-    """
-    pf.PF['_convex_hull_2D'] = H = [named(n).convexHull(i) for i in range(3)]
-    draw(H, color='green')
-
-# add a toggle for drawing the convex hulls
-def toggleConvexHull(self, onoff=None):
-    self.toggleAnnotation(draw_convex_hull, onoff)
-def toggleConvexHull2D(self, onoff=None):
-    self.toggleAnnotation(draw_convex_hull2D, onoff)
-
-objects.DrawableObjects.toggleConvexHull = toggleConvexHull
-objects.DrawableObjects.toggleConvexHull2D = toggleConvexHull2D
-
 ##################### read and write ##########################
-
 
 # TODO: this should be moved to core (in script?)
 def readGeometry(filename, filetype=None, **kargs):
@@ -168,9 +277,9 @@ def readGeometry(filename, filetype=None, **kargs):
     # Beware! this should come after 'obj', otherwise
     # non-triangles in the .obj file will be skipped
     elif filetype in utils.fileTypes('surface'):
-        surf = TriSurface.read(filename)
+        S = TriSurface.read(filename)
         name = next(utils.autoName(TriSurface))
-        res = {name: surf}
+        res = {name: S}
 
     elif filetype == 'inp':
         parts = fileread.readInpFile(filename)
@@ -225,8 +334,6 @@ def importGeometry(select=True, draw=True, ftype=None, compr=False):
         print("Items read: %s" % ', '.join(["'%s'(%s)" % (k, res[k].__class__.__name__) for k in res]))
         if select:
             selection.set([k for k in res.keys() if not k.startswith('_')])
-            pf.GUI.selection['surface'].set([n for n in selection.names if isinstance(named(n), TriSurface)])
-
             if draw:
                 selection.draw()
                 zoomAll()
@@ -326,7 +433,7 @@ def writeGeometry(obj, filename, ftype=None, compr=False, **kargs):
     if ftype is None:
         ftype, compr = filename.ftype_compr()
 
-    if ftype in ['pzf']:
+    if ftype == 'pzf':
         res = ask("Include the current camera/canvas settings?", ["No", "Camera only", "Full Canvas Layout"])
         if res.startswith("Camera"):
             obj['_camera'] = True
@@ -335,34 +442,44 @@ def writeGeometry(obj, filename, ftype=None, compr=False, **kargs):
 
     print("Writing file of type %s" % ftype)
 
-    if ftype in utils.fileTypes('pgf', compr=compr):
+    if ftype == 'pgf':
         sep = '' if kargs['mode']=='binary' else ' '
         shortlines = kargs['mode'].startswith('short')
         nobj = writeGeomFile(filename, obj, sep=sep, shortlines=shortlines)
 
-    elif ftype in utils.fileTypes('pzf', compr=compr):
+    elif ftype == 'pzf':
         saveload.savePZF(filename, **obj)
         nobj = len(obj)
 
-    elif ftype in utils.fileTypes('obj', compr=compr) or \
-         ftype in utils.fileTypes('off', compr=compr) or \
-         ftype in utils.fileTypes('ply', compr=compr):
-        for name in obj:
-            # There is only one because of the single selection mode
+    elif ftype in ('obj', 'off', 'ply'):
+        for name in obj: # There is only one and it's a Mesh
             mesh = obj[name]
-            if not isinstance(mesh, Mesh):
-                try:
-                    mesh = mesh.toMesh()
-                except Exception:
-                    error("Object is not a Mesh and can not be converted to a Mesh.")
-                    continue
-            if ftype in utils.fileTypes('obj', compr=compr):
+            if ftype == 'obj':
                 filewrite.writeOBJ(filename, mesh)
-            elif ftype in utils.fileTypes('off', compr=compr):
+            elif ftype == 'off':
                 filewrite.writeOFF(filename, mesh)
-            elif ftype in utils.fileTypes('ply', compr=compr):
+            elif ftype == 'ply':
                 filewrite.writePLY(filename, mesh.coords,
                                    {mesh.nplex():mesh.elems})
+            nobj += 1
+
+    elif ftype == 'stl':
+        if kargs['binary']:
+            from pyformex import colors
+            ftype = 'stlb'
+            color = colors.RGBAcolor(kargs['color'], kargs['alpha'])
+            print(f"Also saving color {color}")
+        else:
+            color = None
+        for name in obj:  # There is only one and it's a TriSurface
+            S = obj[name]
+            S.write(filename, ftype, color=color)
+            nobj += 1
+
+    elif ftype in ('gts', 'neu', 'smesh', 'vtp', 'vtk'):
+        for name in obj: # There is only one and it's a TriSurface
+            S = obj[name]
+            S.write(filename, ftype)
             nobj += 1
 
     else:
@@ -371,28 +488,33 @@ def writeGeometry(obj, filename, ftype=None, compr=False, **kargs):
     return nobj
 
 
-def exportGeometry(ftype, single=False, compr=True, **kargs):
+def exportGeometry(ftype, single=False, compr=True, allowed=None, **kargs):
     """Write geometry to file.
 
-    - ftype: output file format
-    - single = True: write one object
-    - compr = True: allow transparent compression
+    Parameters
+    ----------
+    ftype: str
+        The output file format. This is the filename extension in lower case
+        and without a leading dot.
+    single: bool
+        If True, only a single object can be written to the file.
+    compr: bool
+        If True, transparent compression is supported for the format.
+    allowed: class | tuple of class
+        Allowed Geometry types for this format.
     """
     if ftype=='pzf':
         from pyformex.gui.menus.Globals import database as db
     else:
         db = selection
-    db.ask(single=single)
-    if not db.check(single=single):
+    if not db.checkOrAsk(single=single, allowed=allowed):
         return
 
     cur = pf.cfg['workdir']
     res = askFile(cur=cur, filter=ftype, compr=compr, **kargs)
     if res:
-        fn = res['filename']
-        del res['filename']
+        fn = res.pop('filename')
         print(f"Writing geometry file {fn}")
-        print(res)
         res = writeGeometry(db.odict(), fn, compr=compr, **res)
         print(f"Contents: {res}")
 
@@ -407,12 +529,40 @@ def exportPgf():
 
 def exportPzf():
     exportGeometry('pzf', single=False)
+
 def exportOff():
-    exportGeometry('off', single=True)
+    exportGeometry('off', single=True, allowed=Mesh)
+
 def exportObj():
-    exportGeometry('obj', single=True)
+    exportGeometry('obj', single=True, allowed=Mesh)
+
 def exportPly():
-    exportGeometry('ply', single=True)
+    exportGeometry('ply', single=True, allowed=Mesh)
+
+def exportStl():
+    exportGeometry('stl', single=True, allowed=TriSurface, extra=[
+            _I('binary', True),
+            _I('color', 'red', itemtype='color'),
+            _I('alpha', 0.5),
+    ])
+
+def exportGts():
+    exportGeometry('gts', single=True, allowed=TriSurface)
+
+def exportSurf():
+    exportGeometry(['neu', 'smesh', 'vtp', 'vtk'],
+                   single=True, allowed=TriSurface, compr=False)
+
+# TODO: this should be merged with export_surface
+
+def exportWebgl():
+    F = selection.check(single=True)
+    if F:
+        fn = askNewFilename(pf.cfg['workdir'], 'stl')
+        if fn:
+            print("Exporting surface model to %s" % fn)
+            with busyCursor():
+                F.webgl(fn)
 
 
 def convertGeometryFile():
@@ -457,16 +607,6 @@ def setAttributes():
             for F in FL:
                 F.color = color
             selection.draw()
-
-
-def printDataSize():
-    for s in selection.names:
-        S = named(s)
-        try:
-            size = S.info()
-        except Exception:
-            size = 'no info available'
-        print("* %s (%s): %s" % (s, S.__class__.__name__, size))
 
 
 ##################### conversion ##########################
@@ -660,6 +800,75 @@ def permuteAxes():
             selection.drawChanges()
 
 
+def clipSelection():
+    """Clip the selection."""
+    FL = List(selection.checkOrAsk())
+    if FL:
+        res = askItems(caption = 'Clip Parameters', items=[
+            _I('relative', True, readonly=True),
+            _I('axis', 0, min=0, max=2),
+            _I('min', 0.0, min=0., max=1.),
+            _I('max', 1.0, min=0., max=1.),
+            _I('nodes', 'all', choices=['all', 'any', 'none']),
+        ])
+        if res:
+            bb = bbox(FL)
+            axis = res['axis']
+            xmi = bb[0][axis]
+            xma = bb[1][axis]
+            dx = xma-xmi
+            xc1 = xmi + res['min'] * dx
+            xc2 = xmi + res['max'] * dx
+            selection.changeValues([F.clip(F.test(
+                nodes=res['nodes'], dir=axis, min=xc1, max=xc2)) for F in FL])
+            selection.drawChanges()
+
+
+def cutSelection():
+    """Cut the selection with a plane."""
+    FL = List(selection.checkOrAsk())
+    if FL:
+        FLok = [F for F in FL if F.nplex() in [2, 3]]
+        if len(FLok) < len(FL):
+            warning(
+                "Currently I can only cut Geometries with plexitude 2 or 3.\n"
+                "I will ignore the others.")
+        FL = FLok
+    if not FL:
+        return
+    dsize = bbox(FL).dsize()
+    if dsize > 0.:
+        esize = 10 ** (niceLogSize(dsize)-5)
+    else:
+        esize = 1.e-5
+    res = askItems(caption='Cut Plane Parameters', items=[
+        _I('Point', (0.0, 0.0, 0.0), itemtype='point'),
+        _I('Normal', (1.0, 0.0, 0.0)),
+        _I('New props', [1, 2, 2, 3, 4, 5, 6]),
+        _I('Side', 'positive', itemtype='radio',
+           choices=['positive', 'negative', 'both']),
+        _I('Tolerance', esize),
+    ])
+    if res:
+        P = res['Point']
+        N = res['Normal']
+        atol = res['Tolerance']
+        p = res['New props']
+        side = res['Side']
+        if side == 'both':
+            G = [F.cutWithPlane(P, N, side=side, atol=atol, newprops=p) for F in FL]
+            draw(G[0])
+            G_pos = [g[0] for g in G]
+            G_neg = [g[1] for g in G]
+            export(dict([('%s/pos' % n, g) for n, g in zip(selection, G_pos)]))
+            export(dict([('%s/neg' % n, g) for n, g in zip(selection, G_neg)]))
+            selection.set(['%s/pos' % n for n in selection] + ['%s/neg' % n for n in selection])
+            selection.draw()
+        else:
+            selection.changeValues([F.cutWithPlane(P, N, side=side, atol=atol, newprops=p) for F in FL])
+            selection.drawChanges()
+
+
 #############################################
 ###  Property functions
 #############################################
@@ -667,8 +876,6 @@ def permuteAxes():
 
 def splitProp():
     """Split the selected object based on property values"""
-    from pyformex.plugins import partition
-
     F = selection.check(single=True)
     if not F:
         return
@@ -680,6 +887,13 @@ def splitProp():
 #############################################
 ###  Create Geometry functions
 #############################################
+
+def exportSelectDraw(name, obj):
+    if name == '__auto__':
+        name = next(utils.autoName(obj.__class__.__name__))
+    export({name: obj})
+    selection.set([name])
+    selection.draw()
 
 
 def convertFormex(F, totype):
@@ -733,46 +947,45 @@ def createGrid():
             t1=res['stepx'], t2=res['stepy'],
             bias=res['bias'], taper=res['taper'])
         F = convertFormex(F, res['object type'])
-        export({name: F})
-        selection.set([name])
-        if res['object type'] == 'TriSurface':
-            surface_menu.selection.set([name])
-        selection.draw()
+        exportSelectDraw(name,F)
 
 
 def createRectangle():
-    from pyformex.plugins import surface_menu
     _data_ = _name_+'createRectangle_data'
-    dia = Dialog(
-        items = [
-            _I('name', '__auto__'),
-            _I('object type', choices=['Formex', 'Mesh', 'TriSurface']),
-            _I('nx', 1),
-            _I('ny', 1),
-            _I('width', 1.),
-            _I('height', 1.),
-            _I('bias', 0.),
-            _I('diag', 'up', choices=['none', 'up', 'down', 'x-both']),
-             ]
-        )
+    dia = Dialog([
+        _I('name', '__auto__'),
+        _I('object type', choices=['Formex', 'Mesh', 'TriSurface']),
+        _I('nx', 1),
+        _I('ny', 1),
+        _I('width', 1.),
+        _I('height', 1.),
+        _I('bias', 0.),
+        _I('diag', 'up', choices=['none', 'up', 'down', 'x-both']),
+    ])
     if _data_ in pf.PF:
         dia.updateData(pf.PF[_data_])
     res = dia.getResults()
     if res:
         pf.PF[_data_] = res
         name = res['name']
-        if name == '__auto__':
-            name = next(utils.autoName(res['object type']))
         F = simple.rectangle(
             nx=res['nx'], ny=res['ny'],
             b=res['width'], h=res['height'],
             bias=res['bias'], diag=res['diag'][0])
         F = convertFormex(F, res['object type'])
-        export({name: F})
-        selection.set([name])
-        if res['object type'] == 'TriSurface':
-            surface_menu.selection.set([name])
-        selection.draw()
+        exportSelectDraw(name,F)
+
+
+def createCube():
+    res = askItems([
+        _I('name', '__auto__'),
+        _I('level', 2, min=0, max=3,
+           tooltip="3:volume, 2:faces, 1:edges, 0:points"),
+    ])
+    if res:
+        name = res['name']
+        M = simple.Cube(res['level'])
+        exportSelectDraw(name, M)
 
 
 def createCylinder():
@@ -923,23 +1136,23 @@ def showPrincipal():
         I = F.inertia()
     C = I.ctr
     Iprin, Iaxes = I.principal()
-    printar("Center of gravity: ", C)
-    printar("Principal Directions: ", Iaxes)
-    printar("Principal Values: ", Iprin)
-    printar("Inertia tensor: ", I)
+    at.printar("Center of gravity: ", C)
+    at.printar("Principal Directions: ", Iaxes)
+    at.printar("Principal Values: ", Iprin)
+    at.printar("Inertia tensor: ", I)
     # display the axes
     CS = coordsys.CoordSys(rot=Iaxes, trl=C)
     size = F.dsize()
-    drawAxes(CS, size=size, psize=0.1*size)
+    gs.drawAxes(CS, size=size, psize=0.1*size)
     data = (I, Iprin, Iaxes)
-    export({'_principal_data_': data})
+    gs.export({'_principal_data_': data})
     return data
 
 
 def rotatePrincipal():
     """Rotate the selection according to the last shown principal axes."""
     try:
-        data = named('_principal_data_')
+        data = gs.named('_principal_data_')
     except Exception:
         data = showPrincipal()
     FL = selection.check()
@@ -955,7 +1168,7 @@ def transformPrincipal():
     This is analog to rotatePrincipal, but positions the object at its center.
     """
     try:
-        data = named('_principal_data_')
+        data = gs.named('_principal_data_')
     except Exception:
         data = showPrincipal()
     FL = selection.check()
@@ -964,240 +1177,112 @@ def transformPrincipal():
         selection.changeValues([F.trl(-ctr).rot(rot.transpose()) for F in FL])
         selection.drawChanges()
 
-
-#############################################
-###  Mesh functions
-#############################################
+# TODO: generalize for Formex + Mesh (Curve?)
+################### Perform operations on Formex #######################
 
 
-def doOnSelectedMeshes(method):
-    """Apply some method to all selected meshes"""
-    meshes = selection.checkOrAsk(allowed=Mesh)
-    if not meshes:
+def concatenateSelection():
+    """Concatenate the selection."""
+    FL = selection.checkOrAsk(allowed=Formex)
+    if not FL:
         return
 
-    meshes = [method(m) for m in meshes]
-    export2(selection.names, meshes)
-    clear()
-    selection.draw()
-
-
-def reverseMesh():
-    """Fuse the nodes of a Mesh"""
-    doOnSelectedMeshes(Mesh.reverse)
-
-def removeDegenerate():
-    doOnSelectedMeshes(Mesh.removeDegenerate)
-
-def removeDuplicate():
-    doOnSelectedMeshes(Mesh.removeDuplicate)
-
-def compactMesh():
-    """Compact the Mesh"""
-    doOnSelectedMeshes(Mesh.compact)
-
-def peelOffMesh():
-    """Peel the Mesh"""
-    doOnSelectedMeshes(Mesh.peel)
-
-
-def fuseMesh():
-    """Fuse the nodes of a Mesh"""
-    meshes = selection.checkOrAsk(allowed=Mesh)
-    if not meshes:
-        return
-
-    res = askItems(caption='Fuse parameters', items=[
-        _I('Relative Tolerance', 1.e-5),
-        _I('Absolute Tolerance', 1.e-5),
-        _I('Shift', 0.5),
-        _I('Points per box', 1)])
-    if not res:
-        return
-
-    before = [m.ncoords() for m in meshes]
-    meshes = [m.fuse(
-        rtol = res['Relative Tolerance'],
-        atol = res['Absolute Tolerance'],
-        shift = res['Shift'],
-        ppb = res['Points per box'],
-        ) for m in meshes]
-    after = [m.ncoords() for m in meshes]
-    print("Number of points before fusing: %s" % before)
-    print("Number of points after fusing: %s" % after)
-    names = ["%s_fused" % n for n in selection.names]
-    export2(names, meshes)
-    selection.set(names)
-    clear()
-    selection.draw()
-
-
-def smoothMesh():
-    """Smooth the Mesh."""
-    meshes = selection.checkOrAsk(allowed=Mesh)
-    if not meshes:
-        return
-
-    _name_ = 'Smoothing parameters'
-    store = pf.PF.get(_name_, {
-        'niter': 1,
-        'lamb': 0.5,
-        'mu': -0.5,
-        'border': 'sep',
-        'level': 1,
-        'exclude': [],
-        'weight': 'uniform',
-        })
-    res = askItems(caption=_name_, store=store, items=[
-        _I('niter', min=1),
-        _I('lamb', min=0.0, max=1.0),
-        _I('mu', min=-1.0, max=0.0),
-        _I('border', choices=['sep', 'fix', 'incl'],),
-        _I('level', min=0, max=3),
-        _I('exclude',),
-        _I('weight', choices=['uniform', 'inverse', 'distance',
-                              'sqinverse', 'sqdistance']),
-    ],)
-    if not res:
-        return
-
-    meshes = [m.smooth(**res) for m in meshes]
-    export2(selection.names, meshes)
-    clear()
-    selection.draw()
-
-
-def subdivideMesh():
-    """Create a mesh by subdividing existing elements.
-
-    """
-    meshes = selection.checkOrAsk(allowed=Mesh)
-    if not meshes:
-        return
-
-    eltypes = {m.elName() for m in meshes}
-    print("eltypes in selected meshes: %s" % eltypes)
-    if len(eltypes) > 1:
-        warning("I can only subdivide meshes with the same element type\nPlease narrow your selection before trying conversion.")
-        return
-
-    oktypes = ['tri3', 'quad4']
-    eltype = eltypes.pop()
-    if eltype not in ['tri3', 'quad4']:
-        warning("I can only subdivide meshes of types %s" % ', '.join(oktypes))
-        return
-
-    if eltype == 'tri3':
-        items = [_I('ndiv', 4)]
-    elif eltype == 'quad4':
-        items = [_I('nx', 4), _I('ny', 4)]
-    res = askItems(items)
-
-    if not res:
-        return
-    if eltype == 'tri3':
-        ndiv = [res['ndiv']]
-    elif eltype == 'quad4':
-        ndiv = [res['nx'], res['ny']]
-    meshes = [m.subdivide(*ndiv) for m in meshes]
-    export2(selection.names, meshes)
-    clear()
-    selection.draw()
-
-
-def convertMesh():
-    """Transform the element type of the selected meshes.
-
-    """
-    meshes = selection.checkOrAsk(allowed=Mesh)
-    if not meshes:
-        return
-
-    eltypes = {m.elType() for m in meshes}
-    print("eltypes in selected meshes: %s" % [str(e) for e in eltypes])
-    if len(eltypes) > 1:
-        warning("I can only convert meshes with the same element type\nPlease narrow your selection before trying conversion.")
-        return
-    if len(eltypes) == 1:
-        fromtype = eltypes.pop()
-        choices = ["%s -> %s" % (fromtype, to) for to in fromtype.conversions]
-        if len(choices) == 0:
-            warning("Sorry, can not convert a %s mesh"%fromtype)
-            return
-        res = askItems([
-            _I('_conversion', itemtype='vradio', text='Conversion Type', choices=choices),
-            _I('_compact', True),
-            _I('_merge', itemtype='hradio', text="Merge Meshes", choices=['None', 'Each', 'All']),
+    plexitude = np.array([F.nplex() for F in FL])
+    if plexitude.min() == plexitude.max():
+        res = gs.askItems(caption='Concatenate Formices', items=[
+            _I('name', utils.autoName('formex'))
             ])
         if res:
-            globals().update(res)
-            print("Selected conversion %s" % _conversion)
-            totype = _conversion.split()[-1]
-            names = ["%s_converted" % n for n in selection.names]
-            meshes = [m.convert(totype) for m in meshes]
-            if _merge == 'Each':
-                meshes = [m.fuse() for m in meshes]
-            elif  _merge == 'All':
-                from pyformex.mesh import mergeMeshes
-                #print(_merge)
-                coords, elems = mergeMeshes(meshes)
-                #print(elems)
-                ## names = [ "_merged_mesh_%s" % e.nplex() for e in elems ]
-                ## meshes = [ Mesh(coords,e,eltype=meshes[0].elType()) for e in elems ]
-                ## print meshes[0].elems
-                meshes = [Mesh(coords, e, m.prop, m.eltype) for e, m in zip(elems, meshes)]
-            if _compact:
-                print("compacting meshes")
-                meshes = [m.compact() for m in meshes]
-
-            export2(names, meshes)
-            selection.set(names)
-            clear()
+            name = res['name']
+            gs.export({name: Formex.concatenate(FL)})
+            selection.set(name)
             selection.draw()
+    else:
+        warning('You can only concatenate Formices with the same plexitude!')
 
-
-def renumberMesh(order='elems'):
-    """Renumber the nodes of the selected Meshes.
-
-    """
-    meshes = selection.checkOrAsk(allowed=Mesh)
-    if not meshes:
+# TODO: merge with above and call concatenate
+def merge():
+    """Merge the selected surfaces."""
+    SL = selection.check(warn=False)
+    if len(SL) < 2:
+        warning("You should at least select two surfaces!")
         return
 
-    meshes = [M.renumber(order) for M in meshes]
-    export2(selection.names, meshes)
-    clear()
+    S = TriSurface.concatenate(SL)
+    name = '--merged-surface--'
+    export({name: S})
+    selection.set(name)
     selection.draw()
 
 
-def renumberMeshRandom():
-    """Renumber the nodes of the selected Meshes in random order.
-
-    """
-    renumberMesh('random')
-
-
-def renumberMeshFront():
-    """Renumber the nodes of the selected Meshes in random order.
-
-    """
-    renumberMesh('front')
-
-
-def getBorderMesh():
-    """Create the border Meshes for the selected Meshes.
-
-    """
-    meshes = selection.checkOrAsk(allowed=Mesh)
-    if not meshes:
+def partitionSelection():
+    """Partition the selection."""
+    F = selection.checkOrAsk(allowed=Formex, single=True)
+    if not F:
         return
 
-    meshes = [M.getBorderMesh() for M in meshes]
-    names = ["%s_border" % n for n in selection.names]
-    export2(names, meshes)
-    selection.set(names)
-    clear()
+    name = selection[0]
+    print("Partitioning Formex '%s'" % name)
+    cuts = partition.partition(F)
+    print("Subsequent cutting planes: %s" % cuts)
+    if gs.ack('Save cutting plane data?'):
+        types = ['Text Files (*.txt)', 'All Files (*)']
+        fn = gs.askNewFilename(pf.cfg['workdir'], types)
+        if fn:
+            gs.chdir(fn)
+            fil = open(fn, 'w')
+            fil.write("%s\n" % cuts)
+            fil.close()
+
+
+def sectionizeSelection():
+    """Sectionize the selection."""
+    F = selection.checkOrAsk(allowed=Formex, single=True)
+    if not F:
+        return
+
+    name = selection[0]
+    print("Sectionizing Formex '%s'" % name)
+    ns, th, segments = sectionize.createSegments(F)
+    if not ns:
+        return
+
+    sections, ctr, diam = sectionize.sectionize(F, segments, th)
+    #print("Centers: %s" % ctr)
+    #print("Diameters: %s" % diam)
+    if ack('Save section data?'):
+        types = ['Text Files (*.txt)', 'All Files (*)']
+        fn = askNewFilename(pf.cfg['workdir'], types)
+        if fn:
+            chdir(fn)
+            fil = open(fn, 'w')
+            fil.write("%s\n" % ctr)
+            fil.write("%s\n" % diam)
+            fil.close()
+    if ack('Draw circles?'):
+        circles = sectionize.drawCircles(sections, ctr, diam)
+        ctrline = sectionize.connectPoints(ctr)
+        if ack('Draw circles on Formex ?'):
+            sectionize.drawAllCircles(F, circles)
+        circles = Formex.concatenate(circles)
+        circles.setProp(3)
+        ctrline.setProp(1)
+        draw(ctrline, color='red')
+        export({'circles': circles, 'ctrline': ctrline, 'flypath': ctrline})
+        if ack('Fly through the Formex ?'):
+            flyAlong(ctrline)
+##        if ack('Fly through in smooth mode ?'):
+##            smooth()
+##            flytruCircles(ctr)
     selection.draw()
+
+
+def fly():
+    path = named('flypath')
+    if path is not None:
+        flyAlong(path)
+    else:
+        warning("You should define the flypath first")
 
 
 def addOutline():
@@ -1215,7 +1300,9 @@ def addOutline():
         return
 
     G = pf.canvas.outline(size=(res['w'], res['h']), level=res['level'], nproc=res['nproc'])
-    OA = draw(G, color=outline_color, view='cur', bbox='last', linewidth=outline_linewidth, flat=-True, ontop=True)
+    OA = draw(G, color=pf.cfg['geometry_menu/outline_color'], view='cur',
+              bbox='last', linewidth=pf.cfg['geometry_menu/outline_linewidth'],
+              flat=-True, ontop=True)
     if OA:
         OA = OA.object
         export({'_outline_': OA})
@@ -1223,16 +1310,17 @@ def addOutline():
 
 ################### menu #################
 
-_menu = 'Geometry'
-
-
 def mySettings():
-    res = askItems([
-        _I('outline_linewidth', outline_linewidth),
-        _I('outline_color', outline_color),
+    from pyformex.gui.menus.Settings import updateSettings
+    res = askItems(caption='Geometry menu settings', store=pf.cfg, items=[
+        _I('geometry_menu/numbersontop'),
+        _I('geometry_menu/bbox', choices=['bbox', 'grid']),
+        _I('geometry_menu/outline_linewidth', ),
+        _I('geometry_menu/outline_color', ),
+        _I('_save_', False, text='Save in my preferences'),
         ])
     if res:
-        globals().update(res)
+        updateSettings(res)
 
 
 def loadDxfMenu():
@@ -1243,10 +1331,19 @@ def toggleNumbersOntop():
     selection.editAnnotations(ontop='')
 
 
-def create_menu():
+def create_menu(before='help'):
     """Create the plugin menu."""
-    from pyformex.plugins.dxf_menu import importDxf
-    _init_()
+    annotations_menu = [
+        (f, selection.toggleAnnotation,
+         dict(checkable=True, checked=selection.hasAnnotation(f), data=f))
+        for f in pf.GS.registeredAnnotations()]
+
+            # ('&Toggle Convex Hull', selection.toggleConvexHull, dict(checkable=True)),
+            # ('&Toggle Convex Hull 2D', selection.toggleConvexHull2D, dict(checkable=True)),
+            # ('&Toggle Shrink Mode', shrinkRedraw, dict(checkable=True)),
+            # ("&Toggle Numbers On Top", toggleNumbersOntop),
+            # ]),
+
     MenuData = [
         ("&Import ", [
             (utils.fileDescription('pzf').replace('z', '&z'), importPzf),
@@ -1272,6 +1369,10 @@ def create_menu():
             (utils.fileDescription('off').replace('ob', '&ob'), exportOff),
             (utils.fileDescription('obj'), exportObj),
             (utils.fileDescription('ply'), exportPly),
+            (utils.fileDescription('stl'), exportStl),
+            (utils.fileDescription('gts'), exportGts),
+            ("&Alternate Surface Models", exportSurf),
+            ("&Export WebGL", exportWebgl),
             ]),
         ("---", None),
         ("&Select ", [
@@ -1284,42 +1385,26 @@ def create_menu():
             ('NurbsCurve', set_selection, {'data': 'nurbs'}),
             ]),
         ("&Selection ", [
-            ("&List", selection.printNames),
-            ('&Print BBox', selection.printbbox),
-            ('&Print Type/Size', printDataSize),
+            ("&List", print, {'data':selection.names}),
+            ('&Print Type', printInfo, {'data':'type'}),
+            ('&Print Data Size', printInfo, {'data':'size'}),
+            ('&Print BBox', printInfo, {'data':'bbox'}),
+            ('&Print Object', printInfo, {'data':'value'}),
+            ('&Print Area', printInfo, {'data':'area'}),
+            ('&Print Volume', printInfo, {'data':'volume'}),
+            ('&Print Stats', printInfo, {'data':'stats'}),
             ("&Clear", selection.clear),
             ("&Forget", selection.forget),
             ]),
         ("&(Re)Draw", selection.draw),
         ("---", None),
-        ("Set &Attributes ", setAttributes),
-        ("&Annotations ", [
-             ("&Names", selection.toggleNames, dict(checkable=True)),
-            ("&Elem Numbers", selection.toggleNumbers, dict(checkable=True)),
-            ("&Node Numbers", selection.toggleNodeNumbers, dict(checkable=True, checked=selection.hasNodeNumbers())),
-            ("&Free Edges", selection.toggleFreeEdges, dict(checkable=True, checked=selection.hasFreeEdges())),
-            ("&Node Marks", selection.toggleNodes, dict(checkable=True, checked=selection.hasNodeMarks())),
-            ('&Toggle Bbox', selection.toggleBbox, dict(checkable=True)),
-            ('&Toggle Convex Hull', selection.toggleConvexHull, dict(checkable=True)),
-            ('&Toggle Convex Hull 2D', selection.toggleConvexHull2D, dict(checkable=True)),
-            ('&Toggle Shrink Mode', shrinkRedraw, dict(checkable=True)),
-            ("&Toggle Numbers On Top", toggleNumbersOntop),
-            ]),
-        ("---", None),
         ("&Create Object", [
             ('&Grid', createGrid),
             ('&Rectangle', createRectangle),
+            ('&Cube', createCube),
             ('&Cylinder, Cone, Truncated Cone', createCylinder),
             ('&Circle, Sector, Cone', createCone),
             ('&Sphere', createSphere),
-            ]),
-        ("&Transform Objects", [
-            ("&Scale", scaleSelection),
-            ("&Translate", translateSelection),
-            ("&Center", centerSelection),
-            ("&Rotate", rotateSelection),
-            ("&Permute Axes", permuteAxes),
-            ("&Undo Last Changes", selection.undoChanges),
             ]),
         ("&Convert Objects", [
             ("To &Formex", toFormex),
@@ -1329,94 +1414,52 @@ def create_menu():
             ## ("To &BezierSpline",toBezierSpline),
             ## ("To &NurbsCurve",toNurbsCurve),
             ]),
+        ("&Transform Objects", [
+            ("&Scale", scaleSelection),
+            ("&Translate", translateSelection),
+            ("&Center", centerSelection),
+            ("&Rotate", rotateSelection),
+            ("&Permute Axes", permuteAxes),
+            ("&Clip", clipSelection),
+            ("&Cut With Plane", cutSelection),
+            ("&Undo Last Changes", selection.undoChanges),
+            ]),
         ("&Property Numbers", [
             ("&Set", selection.setProp),
             ("&Delete", selection.delProp),
             ("&Split", splitProp),
             ]),
-        ## ("&Shrink",shrink),
-        ## ("&Bbox",
-        ##  [('&Show Bbox Planes',showBbox),
-        ##   ('&Remove Bbox Planes',removeBbox),
-        ##   ]),
-        ## ("&Clip/Cut",
-        ##  [("&Clip",clipSelection),
-        ##   ("&Cut With Plane",cutSelection),
-        ##   ]),
-        ## ("&Undo Last Changes",selection.undoChanges),
+        ("Set &Attributes ", setAttributes),
         ("---", None),
         ("Principal", [
             ("Show &Principal Axes", showPrincipal),
             ("Rotate to &Principal Axes", rotatePrincipal),
             ("Transform to &Principal Axes", transformPrincipal),
             ]),
-        ## ("---",None),
-        ## ("&Concatenate Selection",concatenateSelection),
-        ## ("&Partition Selection",partitionSelection),
-        ## ("&Create Parts",createParts),
-        ## ("&Sectionize Selection",sectionizeSelection),
-        ## ("---",None),
-        ## ("&Fly",fly),
-        ("Mesh", [
-            ("&Reverse mesh elements", reverseMesh),
-            ("&Convert element type", convertMesh),
-            ("&Subdivide", subdivideMesh),
-            ("&Smooth", smoothMesh),
-            ("&Compact", compactMesh),
-            ("&Fuse nodes", fuseMesh),
-            ("&Remove degenerate", removeDegenerate),
-            ("&Remove duplicate", removeDuplicate),
-            ("&Renumber nodes", [
-                ("In element order", renumberMesh),
-                ("In random order", renumberMeshRandom),
-                ("In frontal order", renumberMeshFront),
-                ]),
-            ("&Get border mesh", getBorderMesh),
-            ("&Peel off border", peelOffMesh),
-            ]),
+        # TODO: Needs to be reactivated or moved to scripts/attic
+        # ("Formex", [
+        #     ("&Concatenate Selection", concatenateSelection),
+        #     ("&Partition Selection", partitionSelection),
+        #     ("&Sectionize Selection", sectionizeSelection),
+        #     ]),
         ("Outline", addOutline),
+        ("&Fly", fly),
         ("---", None),
+        ("&Annotations ", annotations_menu),
+        ("&Toggle Shrink", shrinkRedraw),
         ("Geometry Settings", mySettings),
-        ("&Reload menu", reload_menu),
-        ("&Close", close_menu),
+        ("---", None),
         ]
-    M = menu.Menu(_menu, items=MenuData, parent=pf.GUI.menu, before='help')
+    M = menu.Menu('Geometry', items=MenuData, parent=pf.GUI.menu, before=before)
     ## if not utils.External.has('dxfparser'):
     ##     I = M.item("&Import ").item("AutoCAD .dxf")
     ##     I.setEnabled(False)
+
+    if pf.GUI.modebar and pf.cfg['gui/shrinkbutton']:
+        from pyformex.gui.toolbar import addButton
+        addButton(pf.GUI.modebar, 'Toggle Shrink', 'shrink', shrinkRedraw,
+                  toggle=True)
     return M
-
-
-def show_menu():
-    """Show the menu."""
-    if not pf.GUI.menu.item(_menu):
-        create_menu()
-
-
-def close_menu():
-    """Close the menu."""
-    m = pf.GUI.menu.item(_menu)
-    if m:
-        m.remove()
-
-
-def reload_menu():
-    """Reload the menu."""
-    from pyformex.plugins import refresh
-    close_menu()
-    refresh(_menu)
-    show_menu()
-
-
-####################################################################
-######### What to do when the script is executed ###################
-
-def run():
-    _init_()
-    reload_menu()
-
-# if __name__ == '__draw__':
-#     run()
 
 
 # End

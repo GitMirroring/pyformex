@@ -56,7 +56,7 @@ def run():
     #   to specify texcoords to flip the image
     F = Formex('4:0123').centered().scale(10).scale([ftcols, ftrows, 1]).toMesh()
     A = draw(F, color=yellow, texture=ft,
-             texcoords=array([[0, 1], [1, 1], [1, 0], [0, 0]]), texmode=2)
+             texcoords=np.array([[0, 1], [1, 1], [1, 0], [0, 0]]), texmode=2)
 
     # - draw 10x2 squares
     # - fill with specific text
@@ -92,7 +92,7 @@ def run():
     image = image2array(imagefile, 'RGBA')
     X = Formex('4:0123').scale(40).toMesh().align('000')
     # at the upper left corner using direct texture drawing techniques
-    draw(X, texture=image, texcoords=array([[0, 1], [1, 1], [1, 0], [0, 0]]), texmode=0, rendertype=-1, opak=False, ontop=True, offset3d=[corners[3], corners[3], corners[3], corners[3]])
+    draw(X, texture=image, texcoords=np.array([[0, 1], [1, 1], [1, 0], [0, 0]]), texmode=0, rendertype=-1, opak=False, ontop=True, offset3d=[corners[3], corners[3], corners[3], corners[3]])
     # at the upper right corner, using a Mark
     drawActor(Mark(corners[2], image, size=40, color=red))
 

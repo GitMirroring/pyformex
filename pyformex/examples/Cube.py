@@ -29,8 +29,6 @@ of the cube are drawn as triangles or as quadrilaterals, and what color
 scheme is to be used: no color (black), a single color, a single color per
 face, or a color gradient over the faces.
 """
-
-
 _status = 'checked'
 _level = 'normal'
 _topics = ['geometry', 'surface']
@@ -55,9 +53,9 @@ def cube_tri(color=None):
     elif color == 'Single':
         color = 'blue'
     elif color == 'Face':
-        color = arange(1, 7).repeat(2)
+        color = np.arange(1, 7).repeat(2)
     elif color == 'Full':
-        color = array([[4, 5, 7], [7, 6, 4], [7, 3, 2], [2, 6, 7], [7, 5, 1], [1, 3, 7],
+        color = np.array([[4, 5, 7], [7, 6, 4], [7, 3, 2], [2, 6, 7], [7, 5, 1], [1, 3, 7],
                        [3, 1, 0], [0, 2, 3], [0, 1, 5], [5, 4, 0], [0, 4, 6], [6, 2, 0]])
     faces.attrib(color=color)
     return faces
@@ -73,7 +71,7 @@ def cube_quad(color=None):
     elif color == 'Face':
         color = [4, 1, 5, 2, 6, 3]
     elif color == 'Full':
-        color = array([7, 6, 4, 5, 3, 2, 0, 1])[elems]
+        color = np.array([7, 6, 4, 5, 3, 2, 0, 1])[elems]
     faces.attrib(color=color)
     return faces
 

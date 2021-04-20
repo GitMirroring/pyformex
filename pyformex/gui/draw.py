@@ -431,7 +431,7 @@ def askFile(path=None, filter='all', *, mode='file', compr=False,
     else:
         _Dialog = dialogs.FileDialog
     w = _Dialog(path, filter, mode=mode, compr=compr,
-                caption=caption, sidebar=sidebar, **kargs)
+                caption=caption, sidebar=sidebar, extra=extra, **kargs)
     res = w.getResults(timeout=timeout)
     pf.GUI.update()
     pf.app.processEvents()
@@ -977,7 +977,7 @@ def flyAlong(path, upvector=[0., 1., 0.], sleeptime=None):
     delay(saved)
     pf.GUI.enableButtons(pf.GUI.actions, ['Continue'], saved1)
     pf.canvas.camera.focus = center
-    pf.canvas.camera.dist = length(center-eye)
+    pf.canvas.camera.dist = at.length(center-eye)
     pf.canvas.update()
 
 
@@ -1845,7 +1845,7 @@ def resetAll():
     wireframe()
 
 
-def setShrink(shrink=None, factor=None):
+def setShrink(shrink=None):
     """Set shrink mode on or off, and optionally the shrink factor.
 
     In shrink mode, all elements are drawn shrinked around their
@@ -1858,27 +1858,22 @@ def setShrink(shrink=None, factor=None):
     shrink: float | bool | None
         If a float, switches shrink mode on and sets the shrink factor to the
         provided value. If True, switches on shrink mode with the current
-        shrink factor (pf.canvas.drawoptions['shrink_factor']).
+        shrink factor (see notes).
         If False, switches off shrink mode.
-    factor: float, optional, *deprecated*
-        If provided, sets the default shrink factor to this value.
 
     Notes
     -----
     Useful values for the shrink factor are in the range 0.0 to 1.0.
     The initial value is 0.8.
-    The current shrink status and factor are stored in pf.canvas.drawoptions.
+    The current shrink status and factor are stored in
+    ``pf.canvas.drawoptions['shrink_factor']``.
     """
-    if factor is not None:
-        warnings.warn("The use of the 'factor' argument in setShrink is deprecated.")
     if at.isFloat(shrink):
         factor = shrink
         shrink = True
     elif shrink is None:
         shrink = not pf.canvas.drawoptions['shrink']
     d = {'shrink': bool(shrink)}
-    if factor:
-        d['shrink_factor'] = float(factor)
     setDrawOptions(d)
 
 
@@ -2009,15 +2004,47 @@ def drawVertexNumbers(F, color='black', trl=None, ontop=False):
     return drawMarks(FC, np.resize(np.arange(F.coords.shape[-2]), (FC.shape[0])), color=color, ontop=ontop)
 
 
-def drawBbox(F, color='black', **kargs):
-    """Draw the bounding box of the geometric object F.
+def drawBbox(F, *, actor=None, color='black', **kargs):
+    """Draw the bounding box of the Geometry object F.
+
+    Parameters
+    ----------
+    F: Geometry
+        Any object that has a 'bbox' method to compute its bounding box.
+    actor: 'bbox' | 'grid'
+        The type of actor to be used to represent the bounding box.
+        'bbox' is simple cuboid drawn in line mode. 'grid' is a more
+        complex actor that can show a series of planes and or lines.
+        The default can be configured in the user settings.
+
+    Returns
+    -------
+    The drawn Annotation(s).
+    """
+    bb = F.bbox()
+    print(pf.cfg['geometry_menu/bbox'])
+    if actor is None:
+        actor = pf.cfg['geometry_menu/bbox']
+    if actor == 'bbox':
+        A = actors.BboxActor(F.bbox(), color=color, **kargs)
+        drawActor(A)
+    else:
+        nx = np.array([4, 4, 4])
+        A = actors.Grid(nx=nx, ox=bb[0], dx=(bb[1]-bb[0])/nx, planes='f')
+        # Beware! Grid is a Geometry, not an Actor
+        A = draw(A)
+    return A
+
+
+def drawBboxGrid():
+    """Draw a grid in the bbox of the Geometry object F.
 
     F is any object that has a `bbox` method.
     Returns the drawn Annotation.
     """
-    A = actors.BboxActor(F.bbox(), color=color, **kargs)
-    drawActor(A)
-    return A
+    bb = F.bbox()
+    nx = np.array([4, 4, 4])
+    G = actors.Grid(nx=nx, ox=bb[0], dx=(bb[1]-bb[0])/nx, planes='f')
 
 
 @utils.warning("warn_drawText")
@@ -2769,9 +2796,9 @@ def loadCanvas(fn=None):
         pf.GUI.viewports.load(fn)
 
 
-@utils.deprecated_by('draw.shrink', 'draw.setShrink')
-def shrink(onoff, factor=None):
-    return setShrink(onoff, factor)
+def select(*args):
+    """Select exported symbols in geometry_menu"""
+    pf.GUI.selection['geometry'].set(args)
 
 
 ###########################################################################

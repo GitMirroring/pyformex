@@ -132,7 +132,7 @@ def reportProps(K):
         t = A.getType()
         s += "Actor %s (type %s); Props %s\n" % (k, t, v)
         for p in v:
-            w = where(A.object.prop == p)[0]
+            w = np.where(A.object.prop == p)[0]
             s += "  Elements with prop %s: %s\n" % (p, w)
     return s
 
@@ -231,7 +231,7 @@ def partitionCollection(K):
         actor_numbers = K.get(-1, [])
         K.clear()
         for i in actor_numbers:
-            K.add(arange(sel[int(i)].nelems()), i)
+            K.add(np.arange(sel[int(i)].nelems()), i)
     prop = 1
     j = 0
     for i in K.keys():

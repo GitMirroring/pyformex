@@ -87,7 +87,7 @@ def run():
     pause()
 
     say('A method as yet unknown!')
-    colors = 0.1 * random.random((10, 3))
+    colors = 0.5 * np.random.random((10, 3))
     for color in colors:
         B = draw(T, color=color)
         undraw(A)

@@ -51,7 +51,7 @@ def elNameLinear(elname):
     E.g. quad8 -> quad4
     """
     i = [elname[:3] == l[:3] for l in linearElements]
-    i = where(i)[0][0]
+    i = np.where(i)[0][0]
     return linearElements[i]
 
 # This does not work for all elements
@@ -148,7 +148,7 @@ def scaledJacobian(self, scaled=True, blksize=100000):
     ne = self.nelems()
     if blksize>0 and ne>blksize:
         slices = splitrange(n=self.nelems(), nblk=self.nelems()//blksize)
-        return concatenate([self.select(arange(slices[i], slices[i+1])).scaledJacobian(scaled=scaled, blksize=-1) for i in range(len(slices)-1)])
+        return concatenate([self.select(np.arange(slices[i], slices[i+1])).scaledJacobian(scaled=scaled, blksize=-1) for i in range(len(slices)-1)])
     if self.elName()=='hex20':
         self = self.convert('hex8')
     elif self.elName()=='tet10':
@@ -236,7 +236,7 @@ def nodalAveraging(self, val, iter=1, mask=None, includeself=False):
         return avgval
     nadj = self.getEdges().adjacency(kind='n')
     if includeself:
-        nadj = concatenate([nadj, arange(alen(nadj)).reshape(-1, 1)], axis=1)
+        nadj = np.concatenate([nadj, np.arange(alen(nadj)).reshape(-1, 1)], axis=1)
     inadj = nadj>=0  # False if == -1
     lnadj = inadj.sum(axis=1)  # nr of adjacent nodes
 
@@ -275,14 +275,14 @@ def edgeSpin(edges, elems, check=True):
     edgeSpin([[3,0],...],[[0,2,3]]) is [True,...]
     edgeSpin([[0,3],...],[[0,2,3],..]) is [False,...]
     """
-    n = arange(elems.shape[1])
-    n0 = column_stack([n, roll(n, -1, 0)])
+    n = np.arange(elems.shape[1])
+    n0 = np.column_stack([n, np.roll(n, -1, 0)])
     spinok = [(edges == elems[:, i]).sum(axis=1)==2 for i in n0]
-    spinok = array(sum(spinok, axis=0), dtype=bool)
+    spinok = np.array(sum(spinok, axis=0), dtype=bool)
     if check:  # check that edges are valid edges
         n1 = n0[:, ::-1]
         spinbad = [(edges == elems[:, i]).sum(axis=1)==2 for i in n1]
-        spinbad = array(sum(spinbad, axis=0), dtype=bool)
+        spinbad = np.array(sum(spinbad, axis=0), dtype=bool)
         diff = np.sum(spinok==spinbad)
         if diff>0:
             raise ValueError("there are %d edges which are not in elems" % diff)
@@ -314,9 +314,9 @@ def frontWalkEdge(self, maskedge, **kargs):
     """Front walk over elems connected by edges not in maskedge"""
     adj = self.adjacency(level=1)
     cadj = self.getElemEdges().inverse(expand=True)[maskedge]
-    cadj = concatenate([cadj, cadj[:, ::-1]])
+    cadj = np.concatenate([cadj, cadj[:, ::-1]])
     cpos = adj[cadj[:, 0]] == cadj[:, 1].reshape(-1, 1)
-    adj[cadj[:, 0], where(cpos)[1]]=-1
+    adj[cadj[:, 0], np.where(cpos)[1]]=-1
     return adj.frontWalk(**kargs)
 
 def findSpinFaces(self):
@@ -346,30 +346,30 @@ def findSpinFaces(self):
     maxpart = parts.max()
     if maxpart > 0:  # to handle multiple edge-connected parts
         prev = [findSpinFaces(self.select(parts==pi)) for pi in range(maxpart+1)]
-        pw = [where(parts==pi)[0] for pi in range(maxpart+1)]
+        pw = [np.where(parts==pi)[0] for pi in range(maxpart+1)]
         rev = [iw[irev] for iw, irev in zip(pw, prev) if len(irev)>0]
         return concatenate(rev)
 
     spin2, mask = doubleSpinEdges(s, True)
     if all(~spin2):
         return array([])
-    espin = where(mask)[0][spin2]  # spin edges
+    espin = np.where(mask)[0][spin2]  # spin edges
     p0 = s.connectedTo(espin, level=1)
     i0 = delete(range(s.nelems()), p0, 0)[0]  # this face is chosen as the start for the correct normals
     p = frontWalkEdge(s, maskedge=espin, startat=i0, frontinc=0, partinc=0, maxval=1)
-    oldfront = where(p==0)[0]
+    oldfront = np.where(p==0)[0]
     p = s.adjacency(level=1).frontWalk(startat=oldfront, frontinc=1, partinc=0, maxval=1)
-    tmpRev = where(p==1)[0]
+    tmpRev = np.where(p==1)[0]
     rev = [tmpRev]
     completed = False
     while(completed==False):
         s = s.reverse(tmpRev)
         spin2, mask = doubleSpinEdges(s, True)
         if any(spin2):
-            espin = where(mask)[0][spin2]
+            espin = np.where(mask)[0][spin2]
             p = frontWalkEdge(s, maskedge=espin, startat=i0, frontinc=0, partinc=1, maxval=1)
-            p = s.adjacency(level=1).frontWalk(startat=where(p==0)[0], frontinc=1, partinc=1, maxval=1)
-            tmpRev = where(p==1)[0]
+            p = s.adjacency(level=1).frontWalk(startat=np.where(p==0)[0], frontinc=1, partinc=1, maxval=1)
+            tmpRev = np.where(p==1)[0]
             rev.append(tmpRev)
         else:
             completed = True
@@ -392,9 +392,8 @@ def fixNormals2(self, outwards=True):
         for p in range(parts.max()+1):
             s1 = s.select(parts==p).compact()
             if s1.isClosedManifold() and s1.volume() < 0.:
-                S = S.reverse(where(parts==p)[0])
+                S = S.reverse(np.where(parts==p)[0])
     return S
-
 
 
 ########### Deprecated #####################

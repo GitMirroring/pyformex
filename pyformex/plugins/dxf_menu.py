@@ -413,7 +413,7 @@ def drawParts(zoom=True, showpoints=None, shownumbers=None, showbif=None):
     if zoom:
         zoomAll()
     if shownumbers:
-        nrs = array([p.prop for p in parts])
+        nrs = np.array([p.prop for p in parts])
         X = Coords.concatenate([p.pointsAt([0.5])[0] for p in parts])
         drawMarks(X, nrs, color=blue)  # ,color=nrs)
     if showpoints:
@@ -456,10 +456,7 @@ def drawDirs():
 ##########################################################################
 ######### Create a menu with interactive tasks #############
 
-
-_menu = 'Dxf'
-
-def create_menu():
+def create_menu(before='help'):
     """Create the DXF menu."""
     MenuData = [
         ("&Read DXF file", importDxf),
@@ -484,36 +481,8 @@ def create_menu():
         ("&Toggle drawing property numbers", toggleProps),
         ("&Toggle drawing property colors", toggleColors),
         ("---", None),
-        ("&Close Menu", close_menu),
         ]
-    return menu.Menu(_menu, items=MenuData, parent=pf.GUI.menu, before='help')
+    return menu.Menu('Dxf', items=MenuData, parent=pf.GUI.menu, before=before)
 
-
-def show_menu():
-    """Show the menu."""
-    if not pf.GUI.menu.item('Dxf'):
-        create_menu()
-
-def close_menu():
-    """Close the menu."""
-    m = pf.GUI.menu.item('Dxf')
-    if m:
-        m.remove()
-
-def reload_menu():
-    """Reload the menu."""
-    close_menu()
-    show_menu()
-
-
-####################################################################
-######### What to do when the script/app is executed ###############
-
-def run():
-    _init_()
-    reload_menu()
-
-if __name__ == '__draw__':
-    run()
 
 # End

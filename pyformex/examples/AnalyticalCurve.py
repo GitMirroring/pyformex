@@ -25,8 +25,6 @@
 
 Play with analytical curves.
 """
-
-
 _status = 'checked'
 _level = 'normal'
 _topics = ['curve']
@@ -68,8 +66,8 @@ class AnalyticalCurve(object):
             trange = self._range
         if self._closed:
             n += 1
-        t = trange[0] + (trange[1]-trange[0])*arange(n)/float(n-1)
-        return Coords(column_stack(self._func(t, *self._args)))
+        t = trange[0] + (trange[1]-trange[0])*np.arange(n)/float(n-1)
+        return Coords(np.column_stack(self._func(t, *self._args)))
 
 
 def Viviani(t):
@@ -161,7 +159,7 @@ def run():
     n = 100 if not pf.GUI.runallmode else 10
     delay(0.1)
     clear()
-    for a in arange(n+1)/float(n):
+    for a in np.arange(n+1)/float(n):
         print(a)
         NA = draw(Curve(Lissajous, (0, 12*pi), (a, 0), True, 4, 120), color=red)
         if NB:

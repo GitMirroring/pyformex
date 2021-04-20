@@ -308,7 +308,9 @@ class options:
 # Are we importing from Sphinx doc generator?
 sphinx = installtype == 'G' and 'sphinx' in sys.modules
 
+# Important pyFormex globals
 PF = {}  # explicitely exported globals
+GS = None # only set in gui mode
 
 scriptName = None
 scriptlock = set()
@@ -382,7 +384,7 @@ def debug(s, level=DEBUG.ALL):
     """Print a debug message"""
     try:  # to make sure that debug() can be used before options are set
         if options.debuglevel & level:
-            raise exception
+            raise Exception
     except Exception:
         print(f"DEBUG({level}): {s}")
 

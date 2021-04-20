@@ -64,7 +64,7 @@ from pyformex.plugins.nurbs import *
 def drawThePoints(N, n, color=None):
     umin = N.knots[N.degree]
     umax = N.knots[-N.degree-1]
-    u = umin + arange(n+1) * (umax-umin) / float(n)
+    u = umin + np.arange(n+1) * (umax-umin) / float(n)
     P = N.pointsAt(u)
     draw(P, color=color, marksize=5)
 
@@ -90,10 +90,10 @@ def run():
         drawThePoints(N, 16, color=c)
 
     for w, c in zip([sqrt(2.), sqrt(2.)/2., 0.25, 0.], [blue, cyan, magenta, white]):
-        wts = array([1., w] * 4).reshape(8, 1)
+        wts = np.array([1., w] * 4).reshape(8, 1)
         pts4 = Coords4(pts)
         pts4.deNormalize(wts)
-        pts4 = Coords4(concatenate([pts4, pts4[:1]], axis=0))
+        pts4 = Coords4(np.concatenate([pts4, pts4[:1]], axis=0))
         N = NurbsCurve(pts4, degree=2, closed=False, blended=False)
         draw(N, color=c)
         drawThePoints(N, 16, color=c)

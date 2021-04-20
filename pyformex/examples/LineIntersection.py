@@ -62,12 +62,12 @@ def intersection(F1, F2):
     t1, t2 = gt.intersectLineWithLine(q1, m1, q2, m2, mode='all', times=True)
     t1 = np.nan_to_num(t1)
     t2 = np.nan_to_num(t2)
-    X1 = pointsAtLines(q1[:, newaxis], m1[:, newaxis], t1)
+    X1 = pointsAtLines(q1[:, np.newaxis], m1[:, np.newaxis], t1)
     X2 = pointsAtLines(q2, m2, t2)
 
     # Keep intersecting segments
     inside = (t1>=0.0)*(t1<=1.0)*(t2>=0.0)*(t2<=1.0)
-    w1, w2 = where(inside)
+    w1, w2 = np.where(inside)
 
     # Find coinciding intersection points and the intersecting segments
     X1, X2 = X1[inside], X2[inside]

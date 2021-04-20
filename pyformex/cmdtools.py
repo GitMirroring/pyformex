@@ -411,7 +411,7 @@ def _sanitize_warnings_filters(c):
     return c
 
 
-def apply_config_changes(cfg):
+def _sanitize_config(cfg):
     """Apply incompatible changes in the configuration
 
     cfg is the user configuration that is to be saved.
@@ -430,6 +430,10 @@ def apply_config_changes(cfg):
             cfg[p] = Path(p)
 
     # Adhoc changes
+    if cfg['gui/plugins'] is not None:
+        cfg['gui/pluginmenus'] = [p.split('_')[0].capitalize() for p in cfg['gui/plugins']]
+        del cfg['gui/plugins']
+
     if isinstance(cfg['gui/dynazoom'], str):
         cfg['gui/dynazoom'] = [cfg['gui/dynazoom'], '']
 

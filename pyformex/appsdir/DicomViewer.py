@@ -31,7 +31,6 @@ Then use the slider to traverse the images.
 
 """
 
-
 _status = 'checked'
 _level = 'advanced'
 _topics = ['image', 'field']
@@ -148,7 +147,7 @@ def run():
 
         for iz in range(nz):
             color = pixar[:, :, iz] / Float(maxval)
-            color = repeat(color[..., newaxis], 3).reshape(-1, 3)
+            color = repeat(color[..., np.newaxis], 3).reshape(-1, 3)
             F.addField('elemc', color, 'slice_%s' % iz)
 
         FA = draw(F, color='fld:slice_0', colormap=None, marksize=dotsize, name='image')

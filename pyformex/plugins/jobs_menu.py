@@ -432,9 +432,7 @@ def getResultsFromServer(jobname=None, targetdir=None, ext=['.fil']):
 ####################################################################
 ######### MENU #############
 
-_menu = 'Jobs'
-
-def create_menu():
+def create_menu(before='help'):
     """Create the Jobs menu."""
     MenuData = [
         ("&About", about),
@@ -447,34 +445,7 @@ def create_menu():
         ("&Get results from server", getResultsFromServer),
         ("&Execute remote command", remoteCommand),
         ("---", None),
-        ("&Reload Menu", reload_menu),
-        ("&Close Menu", close_menu),
         ]
-    return menu.Menu(_menu, items=MenuData, parent=pf.GUI.menu, before='help')
-
-
-def show_menu():
-    """Show the menu."""
-    if not pf.GUI.menu.item(_menu):
-        create_menu()
-
-
-def close_menu():
-    """Close the menu."""
-    pf.GUI.menu.removeItem(_menu)
-
-
-def reload_menu():
-    """Reload the menu."""
-    close_menu()
-    show_menu()
-
-
-####################################################################
-######### What to do when the script is executed ###################
-
-if __name__ == '__draw__':
-
-    reload_menu()
+    return menu.Menu('Jobs', items=MenuData, parent=pf.GUI.menu, before=before)
 
 # End

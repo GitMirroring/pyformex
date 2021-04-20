@@ -101,17 +101,17 @@ def run():
     #Creating elemsets
     ###################
     # Remember: elements in mesh are in the same order as elements in M
-    topbar = where(M.prop==3)[0]
-    bottombar = where(M.prop==0)[0]
-    diabar = where(M.prop==1)[0]
+    topbar = np.where(M.prop==3)[0]
+    bottombar = np.where(M.prop==0)[0]
+    diabar = np.where(M.prop==1)[0]
 
     ###############
     #Creating nodesets
     ###################
 
     nnod = M.ncoords()
-    nlist = arange(nnod)
-    count = zeros(nnod)
+    nlist = np.arange(nnod)
+    count = np.zeros(nnod)
     for n in M.elems.flat:
         count[n] += 1
     field = nlist[count==8]
@@ -119,8 +119,8 @@ def run():
     topcorner = nlist[count==6]
     bottomedge = nlist[count==5]
     bottomcorner = nlist[count==3]
-    edge =  concatenate([topedge, topcorner])
-    support = concatenate([bottomedge, bottomcorner])
+    edge = np.concatenate([topedge, topcorner])
+    support = np.concatenate([bottomedge, bottomcorner])
 
     ########################
     #Defining and assigning the properties
@@ -151,21 +151,21 @@ def run():
     ###################
 
     # boundary conditions
-    bcon = zeros([nnod, 3], dtype=int)
+    bcon = np.zeros([nnod, 3], dtype=int)
     bcon[support] = [1, 1, 1]
     fe_util.NumberEquations(bcon)
 
     #materials
-    mats = array([[p.young_modulus, p.density, p.cross_section] for p in props])
-    matnr = zeros_like(F.prop)
+    mats = np.array([[p.young_modulus, p.density, p.cross_section] for p in props])
+    matnr = np.zeros_like(F.prop)
     for i, p in enumerate(props):
         matnr[p.set] = i+1
-    matnod = concatenate([matnr.reshape((-1, 1)), M.elems+1], axis=-1)
+    matnod = np.concatenate([matnr.reshape((-1, 1)), M.elems+1], axis=-1)
     ndof = bcon.max()
 
     # loads
     nlc=1
-    loads=zeros((ndof, nlc), Float)
+    loads = np.zeros((ndof, nlc), at.Float)
     for n in field:
         loads[:, 0] = fe_util.AssembleVector(loads[:, 0], [0.0, 0.0, Q], bcon[n, :])
     for n in edge:
@@ -220,7 +220,7 @@ def run():
             val = frc[:, 0, 0]
             # create a colorscale
             CS = ColorScale([blue, yellow, red], val.min(), val.max(), 0., 2., 2.)
-            cval = array([CS.color(v) for v in val])
+            cval = np.array([CS.color(v) for v in val])
             clear()
             linewidth(3)
             draw(M, color=cval)
@@ -257,7 +257,7 @@ def run():
             dF = Formex(displ[:, :, 0][M.elems])
             #clear(); draw(dF,color=black)
             siz1 = dF.sizes()
-            return niceNumber(1./(siz1/siz0).max())
+            return at.niceNumber(1./(siz1/siz0).max())
 
 
         def showDeformation():

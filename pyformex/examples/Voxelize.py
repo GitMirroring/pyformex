@@ -157,10 +157,10 @@ def run():
         nmax = res['resolution']
         with busyCursor():
             vox, P = S.voxelize(nmax, return_formex=True)
-        scale = P.sizes() / array(vox.shape)
+        scale = P.sizes() / np.array(vox.shape)
         origin = P.bbox()[0]
         print("Box size: %s" % P.sizes())
-        print("Data size: %s " % array(vox.shape))
+        print("Data size: %s " % np.array(vox.shape))
         print("Scale: %s" % scale)
         print("Origin: %s" % P.bbox()[0])
         draw(P, marksize=5)

@@ -41,7 +41,7 @@ m = 10    # number of sides at the base
 n = 8     # number of levels
 a = (r-r1)/h1**2; b = -2*a*h1; c = r; d = h/n
 g = lambda i: a*(d*i)**2 + b*d*i + c
-f = concatenate([
+f = np.concatenate([
     [[[g(i), i, i], [g(i+1), i-1, i+1]],
      [[g(i), i, i], [g(i+1), i+1, i+1]],
      [[g(i+1), i-1, i+1], [g(i+1), i+1, i+1]]]

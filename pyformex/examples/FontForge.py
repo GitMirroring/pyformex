@@ -52,7 +52,7 @@ try:
 
     def intersection(self, other):
         """Find the intersection points of two plane curves"""
-        X = stack([self.coords, roll(self.coords, -1, axis=0)], axis=1)
+        X = np.stack([self.coords, roll(self.coords, -1, axis=0)], axis=1)
         print(X.shape)
         F = self.toMesh().toFormex()
         # create planes // z
@@ -85,7 +85,7 @@ try:
         control = []
         P0 = c[0]
         points.append([P0.x, P0.y])
-        for i in (arange(len(c))+1) % len(c):
+        for i in (np.arange(len(c))+1) % len(c):
             P = c[i]
             if P0.on_curve and P.on_curve:
                 # straight segment
@@ -159,7 +159,7 @@ try:
         x0 = c0.coords
         x1 = c1.coords
         i, j, d = geomtools.closestPair(x0, x1)
-        x = concatenate([roll(x0, -i, axis=0), roll(x1, -j, axis=0)])
+        x = np.concatenate([roll(x0, -i, axis=0), roll(x1, -j, axis=0)])
         return BezierSpline(control=x, degree=2, closed=True)
 
 

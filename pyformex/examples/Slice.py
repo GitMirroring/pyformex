@@ -50,7 +50,7 @@ def askSlices(bb):
         totalrot = res['total rot']
         xmin, xmax = bb[:, axis]
         dx =  (xmax-xmin) / nslices
-        x = arange(nslices+1) * dx
+        x = np.arange(nslices+1) * dx
         N = unitVector(axis)
         P = [bb[0]+N*s for s in x]
         return P, N, totalrot

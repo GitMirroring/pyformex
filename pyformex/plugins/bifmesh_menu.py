@@ -118,7 +118,7 @@ def longestItem(geomlist):
 def largestSubMesh(M):
     """Return the largest part with single prop value."""
     p = M.propSet()
-    n = array([(M.prop==i).sum() for i in p])
+    n = np.array([(M.prop==i).sum() for i in p])
     i = n.argmax()
     return M.selectProp(p[i])
 
@@ -197,7 +197,7 @@ def meshToPolyLine1(m):
     """Convert a 2-plex mesh with ordered segments to a PolyLine."""
     pts = m.elems[:, 0]
     if m.elems[-1, -1] != m.elems[0, 0]:
-        pts = concatenate([pts, m.elems[-1:, -1]])
+        pts = np.concatenate([pts, m.elems[-1:, -1]])
     return PolyLine(m.coords[pts])
 
 def meshToPolyLine2(m2):
@@ -209,12 +209,12 @@ def meshToPolyLine2(m2):
     m2 = Mesh(m2.coords, m2.elems.removeDegenerate().removeDuplicate())
     # Split in connected loops
     parts = m2.elems.chained()
-    prop = concatenate([[i]*p.nelems() for i, p in enumerate(parts)])
-    elems = concatenate(parts, axis=0)
+    prop = np.concatenate([[i]*p.nelems() for i, p in enumerate(parts)])
+    elems = np.concatenate(parts, axis=0)
     m2= Mesh(m2.coords, elems, prop=prop)
     pts = m2.elems[:, 0]
     if m2.elems[-1, -1] != m2.elems[0, 0]:
-        pts = concatenate([pts, m2.elems[-1:, -1]])
+        pts = np.concatenate([pts, m2.elems[-1:, -1]])
         return PolyLine(m2.coords[pts], closed=False)
     else: return PolyLine(m2.coords[pts], closed=True)
 
@@ -317,8 +317,8 @@ def sliceIt():
             for i in range(len(temp)): h[ibr][0][i].coords[[0, -1]]=h[ibr][1][i].coords[[0, -1]]=temp[i]
 
         ##mergethe 3 points on the top  and the 3 points on the bottom (at the bif center)
-        t0= array([h[ibr][sbr][0].coords[0] for ibr in [0, 1, 2] for sbr in [0, 1]]).mean(axis=0)
-        t1= array([h[ibr][sbr][0].coords[-1] for ibr in [0, 1, 2] for sbr in [0, 1]]).mean(axis=0)
+        t0= np.array([h[ibr][sbr][0].coords[0] for ibr in [0, 1, 2] for sbr in [0, 1]]).mean(axis=0)
+        t1= np.array([h[ibr][sbr][0].coords[-1] for ibr in [0, 1, 2] for sbr in [0, 1]]).mean(axis=0)
         for ibr in [0, 1, 2]:
             for sbr in [0, 1]:
                 h[ibr][sbr][0].coords[0]=t0
@@ -411,7 +411,7 @@ def seeding3zones(nseeds=[10, 10], zonesizes=[0.3, 0.3]):
     #transition zone is seeded using an approximated geometrical series
 
     if sum(zonesizes)>1.: raise 'the sum of zone lengths has to be < 1.'
-    seed0, seed1= [arange(nseeds[i]+1.)/float(nseeds[i])*zonesizes[i] for i in range(2)]
+    seed0, seed1= [np.arange(nseeds[i]+1.)/float(nseeds[i])*zonesizes[i] for i in range(2)]
     seed1=1.+seed1-seed1[-1]
 
     transzone=seed1[0]-seed0[-1]  # transition zone
@@ -503,10 +503,10 @@ def seedLongSplines(H, at,  curvedSection=True, nPushedSections=6, napproxlong=4
     def BezierCurve(X):
         """Create a Bezier curve between 4 points"""
         ns = (X.shape[0]-1) // 3
-        ip = 3*arange(ns+1)
+        ip = 3*np.arange(ns+1)
         P = X[ip]
-        ip = 3*arange(ns)
-        ic = column_stack([ip+1, ip+2]).ravel()
+        ip = 3*np.arange(ns)
+        ic = np.column_stack([ip+1, ip+2]).ravel()
         C = X[ic].reshape(-1, 2, 3)
         return BezierSpline(P, control=C, closed=False)
 
@@ -515,7 +515,7 @@ def seedLongSplines(H, at,  curvedSection=True, nPushedSections=6, napproxlong=4
         if pt0.shape[1]!=2: raise ValueError("only for 2D arras (no z)")
         np = (pt0.reshape(-1, 1, 2)-pt1.reshape(1, -1, 2))  # create a matrix!!!
         npl = (np[:, :,  0]**2+np[:, :,  1]**2)**0.5
-        nearest = where(npl==npl.min())
+        nearest = np.where(npl==npl.min())
         return nearest[0][0], nearest[1][0]
 
     def cutLongSplinesWithCurvedProfile(sideA, sideB, curvA, curvB, npb):
@@ -523,7 +523,7 @@ def seedLongSplines(H, at,  curvedSection=True, nPushedSections=6, napproxlong=4
         ssh = sideA.shape[0]
         hsh = ssh // 2  # half point
         s12 = (sideA[0]+ sideB[0])*0.5
-        cutProfilePts = array([sideA[hsh], s12, s12, sideB[hsh]])
+        cutProfilePts = np.array([sideA[hsh], s12, s12, sideB[hsh]])
 
         #[draw(BezierCurve(cutProfilePts[:, i]), alpha=1, flat=True) for i in range(1, sideA[0].shape[0]-1)]
         cutProfile2D=array([BezierCurve(cutProfilePts[:, i]).subPoints(npb)[:, :2] for i in range(1, sideA[0].shape[0]-1)])
@@ -547,8 +547,8 @@ def seedLongSplines(H, at,  curvedSection=True, nPushedSections=6, napproxlong=4
         TB=[cutLongSplinesWithCurvedProfile(B[i], B[i+1], H[i], H[i+1], napproxcut) for i in [0, 2, 4]]
         TB=TB[0]+TB[1]+TB[2]
         if nPushedSections>0:  # this part pushes 'nPushedSections' sections closer to the bifurcation center!
-            cv = arange(nPushedSections+2)
-            mcv= array(cv, dtype=float)/cv[-1]
+            cv = np.arange(nPushedSections+2)
+            mcv= np.array(cv, dtype=float)/cv[-1]
             for tbi, bi in zip(TB, B):
                 for i in cv:  tbi[:, i]=(tbi[:, i]*mcv[i] +bi[:, i]*(1.-mcv[i]))
         B=TB
@@ -598,7 +598,7 @@ def meshBranch(HC, OC, nlong, ncirc, ntr, nbl):
     #M=[correctHexMeshOrientation(m) for m in M ]
     #crate quad mesh on the external surface
     nq, eq = vsm.structuredQuadMeshGrid(nlong, ncirc)
-    nq = Coords(column_stack([nq, ones([len(nq)])]))
+    nq = Coords(np.column_stack([nq, ones([len(nq)])]))
     gnq, eq = vsm.mapHexLong([nq, eq, bl_block[2]], hex_cp[2])  # group of nodes
     xsurf = gnq[:, eq].reshape(-1, 4, 3)
     return M, xsurf
@@ -1085,10 +1085,11 @@ def resetDraw():
     linewidth(2)
 
 
-_menu_ = 'BifMesh'
+##########################################################################
+######### Create a menu with interactive tasks #############
 
-def create_menu():
-    """Create the %s menu.""" % _menu_
+def create_menu(before='help'):
+    """Create the Bifmesh menu."""
     MenuData = [
         ("&Run through example", example),
         ("---", None),
@@ -1125,38 +1126,14 @@ def create_menu():
         ("---", None),
         ("&Fly Along Center Lines", flyThru),
         ("---", None),
-        ("&Close Menu", close_menu),
         ]
-    return menu.Menu(_menu_, items=MenuData, parent=pf.GUI.menu, before='help')
+    return menu.Menu('Bifmesh', items=MenuData, parent=pf.GUI.menu, before=before)
 
 
-def show_menu():
-    """Show the menu."""
-    if not pf.GUI.menu.item(_menu_):
-        create_menu()
-
-def close_menu():
-    """Close the menu."""
-    m = pf.GUI.menu.item(_menu_)
-    if m:
-        m.remove()
-
-def reload_menu():
-    """Reload the menu."""
-    close_menu()
-    show_menu()
-
-
-####################################################################
-######### What to do when the script is executed ###################
-
-def run():
+def on_reload():
     resetGUI()
     resetData()
     resetDraw()
-    reload_menu()
 
-if __name__ == '__draw__':
-    run()
 
 # End

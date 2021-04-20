@@ -203,7 +203,7 @@ class BaseMenu(object):
             return self.addAction(name, val)
 
 
-    def insertItems(self, items, before=None, debug=False):
+    def insertItems(self, items, before=None):
         """Insert a list of items in the menu.
 
         Parameters:
@@ -237,13 +237,12 @@ class BaseMenu(object):
           of the items in the Menu (not the items list!): the new list of
           items will be inserted before the specified item.
         """
-        if debug:
-            print("Inserting %s items in menu %s" % (len(items), self.title()))
+        pf.debug("Inserting %s items in menu %s" % (len(items), self.title()),
+                 pf.DEBUG.MENU)
         before = self.action(before)
         for item in items:
             txt, val = item[:2]
-            if debug:
-                print("INSERTING %s: %s" % (txt, val))
+            pf.debug("INSERTING %s: %s" % (txt, val), pf.DEBUG.MENU)
             if len(item) > 2:
                 options = item[2]
             else:
@@ -262,17 +261,17 @@ class BaseMenu(object):
                     val = eval(val)
                 if 'data' in options:
                     # DActions should be saved to keep them alive !!!
-                    if debug:
-                        print("INSERTING DAction %s" % txt)
+                    pf.debug("INSERTING DAction %s" % txt, pf.DEBUG.MENU)
+                    pf.debug("VAL %s" % val, pf.DEBUG.MENU)
+                    pf.debug("DATA %s" % options['data'], pf.DEBUG.MENU)
                     a = DAction(txt, data = options['data'])
                     a.signal.connect(val)
                     self.insert_action(a, before)
                     # We need to store the DActions, or else they are
-                    # destroyed. QActions are stroed by Qt
+                    # destroyed. QActions are stored by Qt
                     self._actions_.append(a)
                 else:
-                    if debug:
-                        print("INSERTING QAction %s" % txt)
+                    pf.debug("INSERTING QAction %s" % txt, pf.DEBUG.MENU)
                     if before is not None:
                         raise RuntimeError("I can not insert a QAction menu item before an existing one.")
                     a = self.create_insert_action(txt, val, before)
@@ -406,8 +405,8 @@ class DAction(QtWidgets.QAction):
         # triggering an action will send the CLICKED(name) signal
         self.triggered[bool].connect(self.activated)
 
-
     def activated(self, ok):
+        print(f"EMIT SIGNAL WITH DATA {self.data()}")
         self.signal.emit(self.data())
 
 

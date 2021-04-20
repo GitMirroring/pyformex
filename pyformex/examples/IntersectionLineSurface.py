@@ -61,11 +61,11 @@ def run():
     id_intersected_line = X[:, 1]
     id_hit_triangle = X[:, 2]
 
-    hitsxline = inverseIndex(id_intersected_line.reshape(-1, 1))
+    hitsxline = at.inverseIndex(id_intersected_line.reshape(-1, 1))
     Nhitsxline = (hitsxline>-1).sum(axis=1)
 
-    ptsok = id_pts[hitsxline[where(hitsxline>-1)]]
-    hittriangles = id_hit_triangle[hitsxline[where(hitsxline>-1)]]
+    ptsok = id_pts[hitsxline[np.where(hitsxline>-1)]]
+    hittriangles = id_hit_triangle[hitsxline[np.where(hitsxline>-1)]]
 
 
     colors = ['red', 'green', 'blue', 'cyan']

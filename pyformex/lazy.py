@@ -45,9 +45,9 @@ import numpy as np
 import pyformex as pf
 from pyformex import utils
 from pyformex import arraytools as at
-from pyformex import coords
-from pyformex import formex
-from pyformex import mesh
+#from pyformex import coords
+#from pyformex import formex
+#from pyformex import mesh
 from pyformex import simple
 
 from pyformex import Path
@@ -68,5 +68,6 @@ from pyformex.saveload import savePZF, loadPZF
 from numpy import pi, sin, cos, tan, arcsin, arccos, arctan, arctan2, sqrt, abs
 from numpy.linalg import norm
 
-from pyformex.arraytools import *
-from numpy import *
+if pf.cfg['scriptmode'] == 'lazy':
+    from pyformex.arraytools import *
+    from numpy import *

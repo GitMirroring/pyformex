@@ -49,7 +49,10 @@ def circle(n=60):
     # we do not have the 'polygon' mode anymore!
     #return Formex([[[cosd(i*a1), sind(i*a1), 0.] for i in range(n)]])
     # therefore create all triangles
-    return Formex([[[0., 0.], [cosd(i*a1), sind(i*a1)], [cosd((i+1)*a1), sind((i+1)*a1)]] for i in range(n)])
+    return Formex([[[0., 0.],
+                    [at.cosd(i*a1), at.sind(i*a1)],
+                    [at.cosd((i+1)*a1), at.sind((i+1)*a1)]]
+                   for i in range(n)])
 
 def triangle():
     return Formex([[[0., 0., 0.], [1., 0., 0.], [0.5, 0.5*sqrt(3.), 0.]]])
@@ -61,7 +64,7 @@ def square():
 class Shape(object):
     def __init__(self, shape, size, position, color):
         self.shape = shape
-        self.size = resize(size, (3))
+        self.size = np.resize(size, (3))
         self.position = position
         self.color = color
         self.F = None

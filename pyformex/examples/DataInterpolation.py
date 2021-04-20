@@ -39,8 +39,6 @@ The application shows two viewports. In the left viewport element per
 element interpolation is shown. The right viewport shows the result of the
 nodal averaging.
 """
-
-
 _status = 'checked'
 _level = 'advanced'
 _topics = ['mesh', 'postprocess']
@@ -79,8 +77,8 @@ def run():
 
     # Define some random data at the GP.
     # We use 3 data per GP, because we will use the data directly as colors
-    ngp = prod(gprule)  # number of datapoints per element
-    data = random.rand(M.nelems(), ngp, 3)
+    ngp = np.prod(gprule)  # number of datapoints per element
+    data = np.random.rand(M.nelems(), ngp, 3)
     print("Number of data points per element: %s" % ngp)
     print("Original element data: %s" % str(data.shape))
     # compute the data at the nodes, per element

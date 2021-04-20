@@ -74,7 +74,7 @@ def run():
 
     setDrawOptions({'bbox': None})
     n = 100
-    u = arange(n+1)*1.0/n
+    u = np.arange(n+1)*1.0/n
     P = pointsOnBezierCurve(C.coords, u)
     draw(P)
 

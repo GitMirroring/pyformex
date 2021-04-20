@@ -42,7 +42,6 @@ around when its end is reached, and the number of multiplex elements is thus
 always equal to the number of points.
 """
 
-
 _status = 'checked'
 _level = 'beginner'
 _topics = ['formex']
@@ -56,8 +55,8 @@ def run():
     delay(2)
     setDrawOptions({'clear': True})
     npoints = 30
-    p = random.randint(0, 7, (npoints,))
-    P = Formex(random.random((npoints, 1, 3)), p)
+    p = np.random.randint(0, 7, (npoints,))
+    P = Formex(np.random.random((npoints, 1, 3)), p)
     draw(P)
     smooth()
     for n in range(1, 5):

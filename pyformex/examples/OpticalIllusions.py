@@ -103,7 +103,7 @@ def SquaresAndCircles():
     R = 0.2/sqrt(2.)
     G = sector(R, 360., 1, 16).translate([1.1, 1.1, 0]).replicm((B-1, H-1), (1.2, 1.2))
     G.setProp(7)
-    draw(F, color=random.rand(3)/2)
+    draw(F, color=np.random.rand(3)/2)
     draw(G)
 
 
@@ -150,7 +150,7 @@ def RunningInCircles():
     R = 10
     C = circle(a1=360./N).points()
     O =[0, 0, 0]
-    F = Formex([[C[i], C[i+1], O] for i in arange(0, 2*N, 2)]).scale([R, R, 0])
+    F = Formex([[C[i], C[i+1], O] for i in np.arange(0, 2*N, 2)]).scale([R, R, 0])
     F.setProp([0, 7])
     p = circle(a1=360./N).points()
     centre = simple.polygonSector(N).rosette(N, 360./N).scale(R/3)
@@ -163,7 +163,7 @@ def RunningInCircles():
     b2 = Formex('4:0123').scale([1.5, 0.8, 0]).translate([0, 7, 0.1])
     b2.setProp(6)
     b = b1+b2
-    col = [random.rand(3)/3, [1, 1, 1]-random.rand(3)/8]
+    col = [np.random.rand(3)/3, [1, 1, 1]-np.random.rand(3)/8]
     with busyCursor():
         n = 8*N
         for i in range(n):
@@ -184,7 +184,7 @@ def HowManyColors():
     Lots of zooming might convince you that this is the case.
     """
     resetview()
-    magenta, orange, cyan = array([1., 0., 1.]), array([1., 0.6, 0.]), array([0., 1., 0.6])
+    magenta, orange, cyan = np.array([1., 0., 1.]), array([1., 0.6, 0.]), array([0., 1., 0.6])
     b, h, B, H = 10, 0.5, 11, 99
     F = Formex('4:0123').scale([b, h, 1]).replicm((B, H), (b, h))
     col = resize(magenta, (H, B, 3))
@@ -212,7 +212,7 @@ def AlignedLines():
     mask = Formex('4:0123').scale([1, 20.*sin(a*pi/180.), 1]).rep(11, step=2)
     mask.setProp(6)
     savedelay = pf.GUI.drawwait
-    draw(mask, color=random.rand(3))
+    draw(mask, color=np.random.rand(3))
     delay(2)
     draw(lines, linewidth=2)
     for i in range(3):
@@ -266,14 +266,14 @@ def MotionInducedBlindness():
     nr, res, rot, back, n = res['Number of random points'], res['Resolution'], res['Revolutions'], res['Background'], res['Number of static points']
     draw(shape('star').scale(0.4), color=red, linewidth=2)
     points = Formex([[0, -10, 0]]).rosette(n, 360./n)
-    draw(points, color=random.rand(3), marksize=10)
-    col=random.rand(3)
+    draw(points, color=np.random.rand(3), marksize=10)
+    col=np.random.rand(3)
     if back=='Tiles':
         F = shape('plus').replicm((11, 11), (3, 3)).translate([-15, -15, 0])
     elif back=='Structured points':
         F = Formex([[0, 0, 0]]).replicm((30, 30)).translate([-15, -15, 0])
     else:
-        F = Formex(random.rand(nr, 3)).scale([30, 30, 0]).translate([-15, -15, 0])
+        F = Formex(np.random.rand(nr, 3)).scale([30, 30, 0]).translate([-15, -15, 0])
     # TODO: fix this example to get an integer value here
     # perhaps use # of revolutions and # of steps per revolution
     a = 360. / res
@@ -351,8 +351,8 @@ def CirclesAndLines():
     for i in range(2, nc+1): C += c.scale(i)
     C = C.replicm((n, m), (2*nc, 2*nc))
     lines = lines.replicm((n, m), (2*nc, 2*nc))
-    draw(C, linewidth=2, color=random.rand(3))
-    draw(lines, linewidth=3, color=random.rand(3))
+    draw(C, linewidth=2, color=np.random.rand(3))
+    draw(lines, linewidth=3, color=np.random.rand(3))
 
 
 def Crater():
@@ -362,7 +362,7 @@ def Crater():
     Look carefully and you'll see the whirlabout of a crater shaped object.
     """
     resetview()
-    deg, rot, col = 5, 3, random.rand(2, 3)
+    deg, rot, col = 5, 3, np.random.rand(2, 3)
     r1, r2, r3, r4, r5, r6, r7, r8 = 1, 1.9, 2.9, 4, 5.1, 6.1, 7, 7.8
     p = circle(a1=5).points()
     C = PolyLine(p[0:len(p):2])
@@ -397,7 +397,7 @@ def Cussion():
     if b%2==0: b+=1
     if h%2==0: h+=1
     chess = Formex('4:0123').replicm((b, h)).translate([-b/2+0.5, -h/2+0.5, 0])
-    col=[random.rand(3), random.rand(3)]
+    col=[np.random.rand(3), np.random.rand(3)]
     sq1 = Formex('4:0123').scale([0.25, 0.25, 1]).translate([-0.45, 0.2, 0])
     sq2 = Formex('4:0123').scale([0.25, 0.25, 1]).translate([0.2, -0.45, 0])
     F = sq1.translate([1, 0, 0]).replic(int(b/2)-1, 1)+sq2.translate([0, 1, 0]).replic(int(h/2)-1, 1, dir=1)

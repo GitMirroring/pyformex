@@ -538,7 +538,7 @@ def polygoniseCube(pos, val, level):
     if edgetable[cubeindex] == 0:
         return []
 
-    vertlist = zeros((12, 3))
+    vertlist = np.zeros((12, 3))
 
     # Find the vertices where the surface intersects the cube
     edge_table = [

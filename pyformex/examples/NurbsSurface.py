@@ -145,7 +145,7 @@ def run():
 
     if draw_surf:
         # draw the Nurbs surface, with random colors
-        #colors = 0.5*random.rand(*S.coords.shape)
+        #colors = 0.5*np.random.rand(*S.coords.shape)
         draw(S, color=red)  # colors[..., :3])
     return
 
@@ -185,7 +185,7 @@ def run():
     if draw_isocurves:
         # draw the isocurves
         draw(Vc, color=red, linewidth=2, nolight=True)  # ,ontop=True)
-        color = 0.5*random.rand(Uc[0].coords.shape[0], 3)
+        color = 0.5*np.random.rand(Uc[0].coords.shape[0], 3)
         print(color.shape)
         print(color)
         draw(Uc, color=[red, yellow, green, cyan, blue, magenta], linewidth=3, nolight=True)  # ,ontop=True)
@@ -195,7 +195,7 @@ def run():
     ###########################
 
     if draw_tangents:
-        uv = zeros((len(u), len(v), 2))
+        uv = np.zeros((len(u), len(v), 2))
         uv[..., 0] = u.reshape(-1, 1)
         uv[:, :, 1] = v
         uv = uv.reshape(-1, 2)
@@ -212,7 +212,7 @@ def run():
     ###########################
 
     # create random parametric values and compute points on the surface
-    u = random.random(2*nP).reshape(-1, 2)
+    u = np.random.random(2*nP).reshape(-1, 2)
     P = S.pointsAt(u)
     if draw_randompoints:
         # draw the random points

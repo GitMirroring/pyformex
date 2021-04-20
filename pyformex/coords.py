@@ -4555,7 +4555,7 @@ def xpattern(s, nplex=1):
         raise ValueError("Could not reshape points list to plexitude %s" % nplex)
 
 
-def align(L, align, offset=(0., 0., 0.)):
+def align(L, align='|--', offset=(0., 0., 0.)):
     """Align a list of geometrical objects.
 
     Parameters

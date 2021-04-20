@@ -25,8 +25,6 @@
 
 Create, measure and approximate cross section of a Formex.
 """
-
-
 import pyformex as pf
 from pyformex.plugins.curve import PolyLine
 from pyformex import simple
@@ -43,9 +41,9 @@ def connectPoints(F, close=False):
     If close=True, the last point is connected back to the first to create a
     closed polyline.
     """
-    if not isinstance(F, formex.Formex):
+    if not isinstance(F, Formex):
         F = Formex(F)
-    return formex.connect([F, F], bias=[0, 1], loop=close)
+    return connect([F, F], bias=[0, 1], loop=close)
 
 
 def centerline(F, dir, nx=2, mode=2, th=0.2):
@@ -57,13 +55,13 @@ def centerline(F, dir, nx=2, mode=2, th=0.2):
     x1 = F.center()
     x0[dir] = bb[0][dir]
     x1[dir] = bb[1][dir]
-    n = array((0, 0, 0))
+    n = np.array((0, 0, 0))
     n[dir] = nx
 
     grid = simple.regularGrid(x0, x1, n, swapaxes=True).reshape((-1, 3))
 
     th *= (x1[dir]-x0[dir])/nx
-    n = zeros((3,))
+    n = np.zeros((3,))
     n[dir] = 1.0
 
     def localCenter(X, P, n):

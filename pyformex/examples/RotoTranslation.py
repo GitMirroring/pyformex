@@ -62,7 +62,7 @@ def createScene(text=None, caged=True, color=None, move=0):
     else:
         cage = None
     if color is None:
-        color = 1 + random.randint(6)
+        color = 1 + np.random.randint(6)
     H.setProp(color)
     horse = draw(H)
     if text:

@@ -140,7 +140,7 @@ def run():
     pause(msg="%s border elements" % e.nelems())
 
     clear()
-    m = m.setProp(arange(m.nelems()))
+    m = m.setProp(np.arange(m.nelems()))
     draw(m)
     drawNumbers(m)
     pause(msg="mesh with properties")

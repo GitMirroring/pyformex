@@ -76,11 +76,11 @@ def run():
 
     def carpet(M):
         conversions = []
-        nconv = random.randint(minconv, maxconv)
+        nconv = np.random.randint(minconv, maxconv)
 
         while (len(conversions) < nconv and M.nelems() < maxelems) or M.nelems() < minelems:
             possible_conversions = list(M.elType().conversions)
-            i = random.randint(len(possible_conversions))
+            i = np.random.randint(len(possible_conversions))
             conv = possible_conversions[i]
             conversions.append(conv)
             M = M.convert(conv,fuse=False)
@@ -93,7 +93,7 @@ def run():
         print("%s patches" % M.nelems())
         print("conversions: %s" % conversions)
         # Coloring
-        key = possible_keys[random.randint(nkeys)]
+        key = possible_keys[np.random.randint(nkeys)]
         print("colored by %s" % key)
         func = V[key][0]
         S = TriSurface(M)

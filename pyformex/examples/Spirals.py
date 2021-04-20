@@ -46,7 +46,7 @@ def spiral(X, dir=[0, 1, 2], rfunc=lambda x: 1, zfunc=lambda x: 0):
     x = r * cos(theta)
     y = r * sin(theta)
     z = zfunc(theta) + X[..., dir[2]]
-    X = hstack([x, y, z]).reshape(X.shape)
+    X = np.hstack([x, y, z]).reshape(X.shape)
     return Coords(X)
 
 def createLine(nseg, turns):
@@ -59,10 +59,10 @@ def createLine(nseg, turns):
 
 def createSpiral(nseg=100, turns=1., phi=30., alpha=70., c=0.):
     F = createLine(nseg, turns)
-    a = tand(phi)
-    b = tand(phi) / tand(alpha)
-    zf = lambda x: c * exp(b*x)
-    rf = lambda x: a * exp(b*x)
+    a = at.tand(phi)
+    b = at.tand(phi) / at.tand(alpha)
+    zf = lambda x: c * np.exp(b*x)
+    rf = lambda x: a * np.exp(b*x)
     S = spiral(F.coords, [0, 1, 2], rf, zf)
     PL = curve.PolyLine(S[:, 0, :])
     return PL

@@ -50,7 +50,7 @@ def run():
 
     # 1. distance from point 7, defined at nodes
 
-    data = length(M.coords - M.coords[7])
+    data = at.length(M.coords - M.coords[7])
     M.addField('node', data, 'dist')
 
 

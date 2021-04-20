@@ -25,17 +25,16 @@
 
 """
 
-import numpy
+import numpy as np
 
 import pyformex as pf
 from pyformex import Path
 from pyformex import colors
 from pyformex import geomtools
 from pyformex.opengl import decors
-from pyformex.gui.draw import *
-from pyformex.lazy import *
+from pyformex.gui import draw as ps
 
-inverse = numpy.linalg.linalg.inv
+inverse = np.linalg.linalg.inv
 
 VA=None
 
@@ -45,7 +44,7 @@ def prepare(V):
     V = V.translate(-V.center())
     P = V.center()
     print("Initial P = %s" % P)
-    VA = draw(V, bbox=None, color='black')
+    VA = ps.draw(V, bbox=None, color='black')
     area, norm = geomtools.areaNormals(V.coords)
     N = norm[0]
     return V, P, N
@@ -53,11 +52,11 @@ def prepare(V):
 
 def testview(F, V, P):
     global VA, waiting
-    p = array(pf.canvas.camera.focus)
+    p = np.array(pf.canvas.camera.focus)
     waiting = True
     while waiting:
         pf.app.processEvents()
-    p -= array(pf.canvas.camera.focus)
+    p -= np.array(pf.canvas.camera.focus)
     print("TRANSLATE: %s" % p)
     m = pf.canvas.camera.getRot()
     P += p
@@ -65,10 +64,10 @@ def testview(F, V, P):
     V = V.affine(inverse(m[0:3, 0:3])).translate(-P)
     print(V.center())
     print(F.center())
-    undraw(VA)
+    ps.undraw(VA)
     VA = draw(V)
     area, norm = geomtools.areaNormals(V.coords)
-    N = norm[0]
+    N = np.norm[0]
     return P, N
 
 
@@ -80,7 +79,7 @@ def colorCut(F, P, N, prop):
     print(prop)
     dist = F.distanceFromPlane(P, N)
     print(dist)
-    right = any(dist>0.0, axis=1)
+    right = np.any(dist>0.0, axis=1)
     print(right)
     F.prop[right] = prop
     nright = right.sum()
@@ -98,8 +97,8 @@ def splitProp(G, name):
     """
     split = G.splitProp(compact=True)
     if split:
-        names = ['%s-%s' % (name, i) for i in unique(G.prop)]
-        export2(names, split)
+        names = ['%s-%s' % (name, i) for i in np.unique(G.prop)]
+        ps.export2(names, split)
 
 
 waiting = True
@@ -141,15 +140,15 @@ def partition(Fin, prop=0):
     F.setProp(prop)
 
     # draw it
-    linewidth(1)
-    perspective(False)
-    clear()
-    FA = draw(F, view='front')
+    ps.linewidth(1)
+    ps.perspective(False)
+    ps.clear()
+    FA = ps.draw(F, view='front')
 
     # create a centered cross plane, large enough
     bb = F.bbox()
     siz = F.sizes().max()
-    V = Formex([[[0., 0., 0.], [1., 0., 0.], [1., 1., 0.]],
+    V = ps.Formex([[[0., 0., 0.], [1., 0., 0.], [1., 1., 0.]],
                 [[1., 1., 0.], [0., 1., 0.], [0., 0., 0.]]],
                0)
     V = V.translate(-V.center()).rotate(90, 1).scale(siz)
@@ -158,48 +157,48 @@ def partition(Fin, prop=0):
 
     pf.GUI.signals.WAKEUP.connect(wakeup)
 
-    linewidth(2)
+    ps.linewidth(2)
     w, h = pf.canvas.width(), pf.canvas.height()
-    fgcolor('magenta')
+    ps.fgcolor('magenta')
     SD = decors.Line(w/2, 0, w/2, h)
-    decorate(SD)
+    ps.decorate(SD)
 
-    fgcolor(colors.black)
+    ps.fgcolor(colors.black)
 
     V, P, N = prepare(V)
     while True:
-        res = ask("", ["Adjust Cut", "Keep Cut", "Finish"])
+        res = ps.ask("", ["Adjust Cut", "Keep Cut", "Finish"])
         if res == "Adjust Cut":
             P, N = testview(F, V, P)
             print("Plane: point %s, normal %s" % (P, N))
         elif res == "Keep Cut":
-            undraw(FA)
+            ps.undraw(FA)
             #undraw(VA)
             cut_planes.append((P, N))
             prop += 1
             F = colorCut(F, -P, N, prop)
-            FA = draw(F)
-            undraw(VA)
+            FA = ps.draw(F)
+            ps.undraw(VA)
             V, P, N = prepare(V)
         else:
             break
 
     pf.GUI.signals.WAKEUP.disconnect(wakeup)
-    clear()
-    draw(F)
+    ps.clear()
+    ps.draw(F)
     Fin.setProp(F.prop)
-    return array(cut_planes)
+    return np.array(cut_planes)
 
 
 def savePartitions(F):
     print("Current dir is %s" % Path.cwd())
     if ack("Save the partitioned Formex?"):
         writeFormex(F, 'part.fmx')
-        clear()
+        ps.clear()
 
     if ack("Reread/draw the partitioned Formex?"):
         F = readFormex('part.fmx')
-        draw(F)
+        ps.draw(F)
 
     splitProp(F, 'part')
 

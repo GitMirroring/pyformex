@@ -24,8 +24,6 @@
 """Double Layer Flat Space Truss Roof
 
 """
-
-
 _status = 'checked'
 _level = 'advanced'
 _topics = ['FEA']
@@ -80,17 +78,17 @@ def run():
     #Creating elemsets
     ###################
     # Remember: elements in mesh are in the same order as elements in F
-    topbar = where(M.prop==3)[0]
-    bottombar = where(M.prop==0)[0]
-    diabar = where(M.prop==1)[0]
+    topbar = np.where(M.prop==3)[0]
+    bottombar = np.where(M.prop==0)[0]
+    diabar = np.where(M.prop==1)[0]
 
     ###############
     #Creating nodesets
     ###################
 
     nnod = M.ncoords()
-    nlist = arange(nnod)
-    count = zeros(nnod)
+    nlist = np.arange(nnod)
+    count = np.zeros(nnod)
     for n in M.elems.flat:
         count[n] += 1
     field = nlist[count==8]
@@ -98,8 +96,8 @@ def run():
     topcorner = nlist[count==6]
     bottomedge = nlist[count==5]
     bottomcorner = nlist[count==3]
-    edge =  concatenate([topedge, topcorner])
-    support = concatenate([bottomedge, bottomcorner])
+    edge =  np.concatenate([topedge, topcorner])
+    support = np.concatenate([bottomedge, bottomcorner])
 
     ########################
     #Defining and assigning the properties

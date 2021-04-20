@@ -375,9 +375,9 @@ class Mesh(Geometry):
         One cannot set an element type with nonmatching plexitude:
 
         >>> M.eltype = 'quad4'
-        >>> M.eltype
-        'plex3'
-
+        Traceback (most recent call last):
+        ...
+        pyformex.exceptions.InvalidElementType: Data plexitude (3) != eltype plexitude (4)
         """
         return self.elems.eltype
 
@@ -405,10 +405,11 @@ class Mesh(Geometry):
             eltype = self.elems.eltype
         try:
             self.elems = Elems(self.elems, eltype)
-        except Exception:
+        except Exception as e:
             # We need this in intermediary states of a Mesh.convert,
             # where element types are used that are not (yet) defined.
             self.elems.eltype = f'plex{self.nplex()}'
+            raise e
 
 
     def setEltype(self, eltype=None):
@@ -630,10 +631,7 @@ class Mesh(Geometry):
         This is the total number of edges for all elements.
         Edges shared by multiple elements are counted multiple times.
         """
-        try:
-            return self.nelems() * self.elType().nedges()
-        except Exception:
-            return 0
+        return self.nelems() * self.elType().nedges()
 
 
     def info(self):
@@ -2111,70 +2109,6 @@ class Mesh(Geometry):
         return Mesh(self.coords, elems, prop=prop, eltype=eltype)
 
 
-    def avgNodes(self, nodsel, wts=None):
-        """Create average nodes from the existing nodes of a mesh.
-
-        Parameters
-        ----------
-        nodsel:
-            is a local node selector as in :meth:`selectNodes`
-        wts:
-            is a 1-D array of weights to be attributed to the points.
-            Its length should be equal to that of nodsel.
-
-        Returns
-        -------
-        array
-            the (weighted) average coordinates of the points in the
-            selector as `(nelems*nnod,3)` array of coordinates, where
-            nnod is the length of the node selector.
-        """
-        elems = self.elems.selectNodes(nodsel)
-        return self.coords[elems].average(wts=wts, axis=1)
-
-
-    def meanNodes(self, nodsel):
-        # This is equivalent to avgNodes(self,nodsel,wts=None)
-        # but is probably more efficient
-        """Create nodes from the existing nodes of a mesh.
-
-        `nodsel` is a local node selector as in :meth:`selectNodes`
-        Returns the mean coordinates of the points in the selector as
-        `(nelems*nnod,3)` array of coordinates, where nnod is the length
-        of the node selector.
-        """
-        elems = self.elems.selectNodes(nodsel)
-        return self.coords[elems].mean(axis=1)
-
-
-    def addNodes(self, newcoords, eltype=None):
-        """Add new nodes to elements.
-
-        `newcoords` is an `(nelems,nnod,3)` or`(nelems*nnod,3)` array of
-        coordinates. Each element gets exactly `nnod` extra nodes from this
-        array. The result is a Mesh with plexitude `self.nplex() + nnod`.
-        """
-        newcoords = newcoords.reshape(-1, 3)
-        newnodes = np.arange(newcoords.shape[0]).reshape(
-            self.elems.shape[0], -1) + self.coords.shape[0]
-        elems = Connectivity(np.concatenate([self.elems, newnodes], axis=-1))
-        coords = Coords.concatenate([self.coords, newcoords])
-        return Mesh(coords, elems, self.prop, eltype)
-
-
-    def addMeanNodes(self, nodsel, eltype=None):
-        """Add new nodes to elements by averaging existing ones.
-
-        `nodsel` is a local node selector as in :meth:`selectNodes`
-        Returns a Mesh where the mean coordinates of the points in the
-        selector are added to each element, thus increasing the plexitude
-        by the length of the items in the selector.
-        The new element type should be set to correct value.
-        """
-        newcoords = self.meanNodes(nodsel)
-        return self.addNodes(newcoords, eltype)
-
-
     @utils.deprecated_by('Mesh.withProp', 'Mesh.selectProp')
     def withProp(self, val):
         return self.selectProp(val, compact=False)
@@ -2291,6 +2225,72 @@ class Mesh(Geometry):
         return M
 
 
+    def addNodes(self, newcoords, eltype=None):
+        """Add new nodes to elements.
+
+        Parameters
+        ----------
+        newcoords: :term:`coords_like`
+            A Coords array with shape `(nelems,nnod,3)` or`(nelems*nnod,3)`.
+            Each element gets exactly `nnod` extra nodes from this array.
+        eltype: str, optional
+            An optional element type for the returned Mesh. If not provided,
+            or if the plexitude of the specified element does not match
+            the constructed plexitude, a temporary 'plex..' element type
+            is set. The user then has to set the correct element type
+            afterwards.
+
+        Returns
+        -------
+        Mesh
+            A Mesh where the coords are the concatenation of self.coords
+            and newcoords, and the connectivity table defining the new
+            elements has a plexitude `self.nplex() + nnod`.
+
+        Notes
+        -----
+        This is mainly intended for use in :meth:`convert`.
+        """
+        newcoords = newcoords.reshape(-1, 3)
+        coords = Coords.concatenate([self.coords, newcoords])
+        newnodes = np.arange(newcoords.shape[0]).reshape(
+            self.elems.shape[0], -1) + self.coords.shape[0]
+        elems = np.concatenate([self.elems, newnodes], axis=-1)
+        nplex = elems.shape[-1]
+        if ElementType.get(eltype).nplex() != nplex:
+            eltype = f"plex{nplex}"
+        elems = Elems(elems, eltype=eltype)
+        return Mesh(coords, elems, self.prop)
+
+
+    def addMeanNodes(self, nodsel, eltype):
+        """Add new nodes to elements by averaging existing ones.
+
+        Parameters
+        ----------
+        nodsel: :term:`array_like`
+            A local node selector as in :meth:`selectNodes`.
+        eltype: str, optional
+            An optional element type for the returned Connecitivity.
+
+        Returns
+        -------
+        coords: Coords
+            The concatenation of self.coords and the mean coordinates of
+            the points selected by ``nodsel``.
+        elems: Connectivity
+            A connectivity table with plexitude `self.nplex() + nnod`,
+            defining the new elements.
+
+        Notes
+        -----
+        This is mainly intended for use in :meth:`convert`.
+        """
+        elems = self.elems.selectNodes(nodsel)
+        newcoords = self.coords[elems].mean(axis=1)
+        return self.addNodes(newcoords, eltype)
+
+
     def convert(self, totype, fuse=None, verbose=False):
         """Convert a Mesh to another element type.
 
@@ -2400,8 +2400,10 @@ class Mesh(Geometry):
                 mesh = globals()[stepdata](mesh)
 
             else:
-                raise ValueError(f"Unknown conversion step type '{steptype}'")
-
+                raise ValueError(
+                    f"Unknown conversion step type '{steptype}'")
+        if not mesh.elName() == totype:
+            mesh.eltype = totype
         if fuse:
             mesh = mesh.fuse()
         return mesh
@@ -2748,55 +2750,57 @@ class Mesh(Geometry):
     # Cutting
     #
 
-    def cutWithPlane(self, p, n, side='', atol=None, newprops=None):
-        """Cut a Mesh with the plane (p,n).
+    # TODO:
 
-        Note
-        ----
-        This is currently limited to 'line2' Mesh.
+    # def cutWithPlane(self, p, n, side='', atol=None, newprops=None):
+    #     """Cut a Mesh with the plane (p,n).
 
-        Parameters
-        ----------
-        p: :term:`array_like` (3,)
-            A point in the cutting plane.
-        n: :term:`array_like` (3,)
-            The normal vector to the cutting plane.
-        side: str, one of '', '+' or '-'
-            Specifies which side of the plane should be returned.
-            If an empty string (default), both sides are returned.
-            If '+' or '-', only the part at the positive, resp. negative
-            side of the plane (as defined by its normal) is returned.
+    #     Note
+    #     ----
+    #     This is currently limited to 'line2' Mesh.
 
-        Returns
-        -------
-        Mpos: Mesh
-            Mesh with the part of the input Mesh at the positive side of
-            the plane. Not returned if side=='-'.
-        Mneg: Mesh
-            Mesh with the part of the input Mesh at the negative side of
-            the plane. Not returned if side=='+'.
+    #     Parameters
+    #     ----------
+    #     p: :term:`array_like` (3,)
+    #         A point in the cutting plane.
+    #     n: :term:`array_like` (3,)
+    #         The normal vector to the cutting plane.
+    #     side: str, one of '', '+' or '-'
+    #         Specifies which side of the plane should be returned.
+    #         If an empty string (default), both sides are returned.
+    #         If '+' or '-', only the part at the positive, resp. negative
+    #         side of the plane (as defined by its normal) is returned.
 
-        Notes
-        -----
-        Elements of the input Mesh that are lying completely on one side
-        of the plane will return unaltered. Elements that are cut by the
-        plane are split up into multiple parts.
+    #     Returns
+    #     -------
+    #     Mpos: Mesh
+    #         Mesh with the part of the input Mesh at the positive side of
+    #         the plane. Not returned if side=='-'.
+    #     Mneg: Mesh
+    #         Mesh with the part of the input Mesh at the negative side of
+    #         the plane. Not returned if side=='+'.
 
-        See Also
-        --------
-        intersectionWithPlane: return intersection of Formex and plane
+    #     Notes
+    #     -----
+    #     Elements of the input Mesh that are lying completely on one side
+    #     of the plane will return unaltered. Elements that are cut by the
+    #     plane are split up into multiple parts.
 
-        """
-        return
-        if atol is None:
-            atol = 1.e-5*self.dsize()
-        if self.nplex() == 2:
-            return _cut2AtPlane(self, p, n, side, atol, newprops)
-        elif self.nplex() == 3:
-            return _cut3AtPlane(self, p, n, side, atol, newprops)
-        else:
-            # OTHER PLEXITUDES NEED TO BE IMPLEMENTED
-            raise ValueError("Formex should be plex-2 or plex-3")
+    #     See Also
+    #     --------
+    #     intersectionWithPlane: return intersection of Formex and plane
+
+    #     """
+    #     return
+    #     if atol is None:
+    #         atol = 1.e-5*self.dsize()
+    #     if self.nplex() == 2:
+    #         return _cut2AtPlane(self, p, n, side, atol, newprops)
+    #     elif self.nplex() == 3:
+    #         return _cut3AtPlane(self, p, n, side, atol, newprops)
+    #     else:
+    #         # OTHER PLEXITUDES NEED TO BE IMPLEMENTED
+    #         raise ValueError("Formex should be plex-2 or plex-3")
 
 
 
@@ -3648,7 +3652,7 @@ class Mesh(Geometry):
         if weight[:2] == 'sq':
             w = w*w
         w[adj<0] = 0.
-        w /= w.sum(axis=-1).reshape(-1,1)
+        w /= w.sum(axis=-1).reshape(-1, 1)
         w = w[..., np.newaxis]
         # make a copy of original data, because we change in-place
         if data is None:
@@ -4047,10 +4051,10 @@ def rectangleWithHole(L, W, r, nr, nl, nw=None):
         A Mesh of eltype Quad4 representing a quarter of a rectangular
         domain with a central hole.
     """
-    from pyformex import elements
+    from pyformex.elements import Quad9
     if nw is None:
         nw = nl
-    base = elements.Quad9.vertices.scale([L, W, 1.])
+    base = Quad9.vertices.scale([L, W, 1.])
     F0 = Formex([[[r, 0., 0.]]]).rosette(5, 90./4)
     F2 = Formex([[[L, 0.]], [[L, W/2.]], [[L, W]], [[L/2., W]], [[0., W]]])
     F1 = F0.interpolate(F2, div=[0.5])

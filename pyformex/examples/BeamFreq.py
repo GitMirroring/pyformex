@@ -89,8 +89,8 @@ def run():
 
     F = Formex('l:1')
     x = Formex('l:1').scale(lt).toCurve().approx(nel).coords
-    u = zeros((nel+1, 3))
-    d = zeros((nel+1, 3))
+    u = np.zeros((nel+1, 3))
+    d = np.zeros((nel+1, 3))
 
     # Create the stiffness and mass matrix
     K, M = createBeam(lt, nel, addbc=True)
@@ -120,7 +120,7 @@ def run():
         # store deflections in u
         u[:, 1] = vi[:, 0]
         # compute direction vectors
-        d = Coords.concatenate([Coords([1.0, 0.0, 0.0]).rotate(ri) for ri in vi[:, 1]/DEG])
+        d = Coords.concatenate([Coords([1.0, 0.0, 0.0]).rotate(ri) for ri in vi[:, 1]/at.DEG])
         if separate:
             viewport(i)
             clear()

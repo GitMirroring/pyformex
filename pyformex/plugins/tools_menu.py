@@ -568,7 +568,7 @@ def query_angle(color=0):
             undraw(D)
             break
         Anum, Atype, Pnum, p2 = out
-        angle, n = rotationAngle(A=p0-p1, B=p2-p1, m=None, angle_spec=DEG)
+        angle, n = rotationAngle(A=p0-p1, B=p2-p1, m=None, angle_spec=at.DEG)
         angle, n = angle[0], n[0]
         s = "*** Angle report ***\n"
         s += '%s degrees around rotation axis [%s, %s, %s]'%(angle, n[0], n[1], n[2])
@@ -958,7 +958,7 @@ def query_angle2D(p0=None, p1=None, p2=None, drawopt=None):
         warning('You can not perform 2D measurements if you rotate the camera. Repeat.')
         undraw(D)
         return query_angle2D(*args)
-    angle = rotationAngle(A=p0-p1, B=p2-p1, m=w0, angle_spec=DEG)
+    angle = rotationAngle(A=p0-p1, B=p2-p1, m=w0, angle_spec=at.DEG)
     angle = angle[0]
     s = "*** Angle 2D report ***\n"
     s += '%s degrees around camera axis'%angle
@@ -1129,9 +1129,7 @@ def showImage3D():
 
 ################### menu #################
 
-_menu = 'Tools'
-
-def create_menu():
+def create_menu(before='help'):
     """Create the Tools menu."""
     MenuData = [
         ('&Execute pyFormex command', command),
@@ -1189,34 +1187,8 @@ def create_menu():
             ('&Angles 2D', query_angles2D),
             ]),
         ("---", None),
-        ('&Reload', reload_menu),
-        ("&Close", close_menu),
         ]
-    return menu.Menu(_menu, items=MenuData, parent=pf.GUI.menu, before='help')
+    return menu.Menu('Tools', items=MenuData, parent=pf.GUI.menu, before=before)
 
-
-def show_menu():
-    """Show the menu."""
-    if not pf.GUI.menu.item(_menu):
-        create_menu()
-
-
-def close_menu():
-    """Close the menu."""
-    pf.GUI.menu.removeItem(_menu)
-
-
-def reload_menu():
-    """Reload the menu."""
-    close_menu()
-    show_menu()
-
-
-####################################################################
-######### What to do when the script is executed ###################
-
-if __name__ == '__draw__':
-
-    reload_menu()
 
 # End

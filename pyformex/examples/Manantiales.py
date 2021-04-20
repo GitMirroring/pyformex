@@ -59,7 +59,7 @@ def scallop(F, sx, sy, n, f, c, r):
     """
     print("Scallop Dome with n=%d, f=%d, c=%f, r=%f" % (n, f, c, r))
     F = F.scale([1./sx, 1./sy, 1.])
-    F = F.map(lambda x, y, z: [x, y, c*(1.-x*x)+r*x*x*power(4*(1.-y)*y, f)])
+    F = F.map(lambda x, y, z: [x, y, c*(1.-x*x)+r*x*x*np.power(4*(1.-y)*y, f)])
     a = 360./n
     F = F.scale([sx, a, 1.])
     F = F.cylindrical([0, 1, 2]).rosette(n, a)

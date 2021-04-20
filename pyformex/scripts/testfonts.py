@@ -41,7 +41,7 @@ def run1(f, save=False):
     nrows, ncols = font.layout
     x, y = 20, pf.canvas.getSize()[1] - 20
     drawText(f, (x, y), font=font, size=24)
-    c = arange(32, 128).reshape(nrows, ncols)
+    c = np.arange(32, 128).reshape(nrows, ncols)
     a = [''.join([chr(c) for c in range(32+i*ncols, 32+(i+1)*ncols)]) for i in range(nrows)]
     #print(a)
     for ai in a:

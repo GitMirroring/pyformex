@@ -167,8 +167,6 @@ def fromPolyLine():
 
 ################################## Menu #############################
 
-_menu = 'Nurbs'
-
 def create_menu(before='help'):
     """Create the menu."""
     MenuData = [
@@ -185,41 +183,9 @@ def create_menu(before='help'):
 #            ("Convert BezierSpline",fromBezierSpline),
             ]),
         ("---", None),
-        ("&Reload Menu", reload_menu),
-        ("&Close Menu", close_menu),
-        ("Test menu", test_menu),
         ]
-    w = menu.Menu(_menu, items=MenuData, parent=pf.GUI.menu, before=before)
+    w = menu.Menu('Nurbs', items=MenuData, parent=pf.GUI.menu, before=before)
     return w
 
-def show_menu(before='help'):
-    """Show the menu."""
-    if not pf.GUI.menu.action(_menu):
-        create_menu(before=before)
-
-def close_menu():
-    """Close the menu."""
-    pf.GUI.menu.removeItem(_menu)
-
-
-def reload_menu():
-    """Reload the menu."""
-    before = pf.GUI.menu.nextitem(_menu)
-    print("Menu %s was before %s" % (_menu, before))
-    close_menu()
-    from pyformex import plugins
-    plugins.refresh('draw2d')
-    show_menu(before=before)
-    setDrawOptions({'bbox': 'last'})
-    print(pf.GUI.menu.actionList())
-
-def test_menu():
-    print("TEST2")
-
-####################################################################
-
-if __name__ == '__draw__':
-    # If executed as a pyformex script
-    reload_menu()
 
 # End

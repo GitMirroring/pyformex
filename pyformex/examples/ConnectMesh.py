@@ -53,7 +53,7 @@ def run():
     draw([M1, M2])
 
     # Leave out the first and the last two elements
-    sel = arange(M1.nelems())[1:-2]
+    sel = np.arange(M1.nelems())[1:-2]
     m1 = M1.select(sel)
     m2 = M2.select(sel)
     clear()

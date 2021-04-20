@@ -62,9 +62,9 @@ def run():
     ftmin, ftmax = 12, 48
     rotmin, rotmax = -90., +90.
 
-    R = random.random((n, 9))
+    R = np.random.random((n, 9))
     w, h = pf.canvas.width(), pf.canvas.height()
-    a = R[:, :2] * array([w, h]).astype(int)
+    a = R[:, :2] * np.array([w, h]).astype(int)
     size = (ftmin + R[:, 2] * (ftmax-ftmin)).astype(int)
     colors = R[:, 3:6]
     t = (R[:, 6] * len(T)).astype(int)
@@ -77,7 +77,7 @@ def run():
     TA = None
 
 
-    for i in arange(n):
+    for i in range(n):
         TB = drawText(T[t[i]], a[i], font=fonts[f[i]], size=size[i],
                       color=list(colors[i]), rotate=rot[i])
         sleep(0.4)

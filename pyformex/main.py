@@ -133,8 +133,8 @@ def loadUserConfig():  # noqa: C901
     pf.cfg = Config(default=pf.prefcfg)
 
     # Fix incompatible changes in configuration
-    from pyformex.cmdtools import apply_config_changes
-    apply_config_changes(pf.prefcfg)
+    from pyformex.cmdtools import _sanitize_config
+    _sanitize_config(pf.prefcfg)
 
 
 ###########################  main  ################################

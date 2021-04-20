@@ -26,9 +26,8 @@
 
 """
 
-from numpy import *
+#from numpy import *
 from pyformex.trisurface import *
-from pyformex.lazy import *
 from pyformex.lazy import *
 from pyformex.simple import *
 from pyformex.connectivity import *
@@ -62,10 +61,10 @@ def structuredHexMeshGrid(dx, dy, dz, isophex='hex64'):
     if not isinstance(dy, int): n3[..., 1]=array(dy).reshape(-1,  1)
     if not isinstance(dz, int): n3[..., 2]=array(dz).reshape(-1)
     nyz=(sgy+1)*(sgz+1)
-    xh0= array([0, nyz, nyz+sgz+1, 0+sgz+1])
-    xh0= concatenate([xh0, xh0+1])  # first cell
-    hz= array([xh0+j for j in range(sgz)])  # z column
-    hzy= array([hz+(sgz+1)*j for j in range(sgy)])  # zy 2D rectangle
+    xh0= np.array([0, nyz, nyz+sgz+1, 0+sgz+1])
+    xh0= np.concatenate([xh0, xh0+1])  # first cell
+    hz= np.array([xh0+j for j in range(sgz)])  # z column
+    hzy= np.array([hz+(sgz+1)*j for j in range(sgy)])  # zy 2D rectangle
     hzyx=array([hzy+nyz*k for k in range(sgx)]).reshape(-1, 8)  # zyx 3D
     if isophex=='hex64': return Coords(n3.reshape(-1, 3)), hzyx.reshape(-1, 8), regularGrid([0., 0., 0.], [1., 1., 1.], [3, 3, 3], swapaxes=True).reshape(-1, 3)  # control points for the hex64 applied to a basic struct hex grid
     else: return Coords(n3.reshape(-1, 3)), hzyx.reshape(-1, 8)
@@ -74,8 +73,8 @@ def structuredHexMeshGrid(dx, dy, dz, isophex='hex64'):
 
 def findBisectrixUsingPlanes(cpx, centx):
     """it returns a bisectrix-points at each point of a Polygon (unit vector of the bisectrix). All the bisectrix-points are on the side of centx (inside the Polygon), regardless to the concavity or convexity of the angle, thus avoiding the problem of collinear or concave segments. The points will point towards the centx if the centx is offplane. It uses the lines from intersection of 2 planes."""
-    cx=concatenate([cpx, [cpx[0]]], axis=0)
-    cx=concatenate([cx[:-1], cx[1:]], axis=-1).reshape(-1, 2, 3)
+    cx = np.concatenate([cpx, [cpx[0]]], axis=0)
+    cx = np.concatenate([cx[:-1], cx[1:]], axis=-1).reshape(-1, 2, 3)
 #    draw(Formex(cx))
 #    drawNumbers(Formex(cx))
 #    drawNumbers(Formex(cx[0]))
@@ -85,16 +84,16 @@ def findBisectrixUsingPlanes(cpx, centx):
     for i in range(cx.shape[0]):
         v0=cx[i, 1]-cx[i, 0]
         z0=cross(v0, centx-cx[i, 0])
-        nx0.append(normalize(cross(z0, v0)))
+        nx0.append(at.normalize(cross(z0, v0)))
     c1=cx[:, ::-1]
     nx1=[]
     for i in range(c1.shape[0]):
         v0=c1[i, 1]-c1[i, 0]
         z0=cross(v0, centx-c1[i, 0])
-        nx1.append(normalize(cross(z0, v0)))
-    nx1=roll(nx1, 1, 0)
-    nx=0.5*(nx0+nx1)
-    nx=normalize(nx)  # new added
+        nx1.append(at.normalize(cross(z0, v0)))
+    nx1 = np.roll(nx1, 1, 0)
+    nx = 0.5*(nx0+nx1)
+    nx = at.normalize(nx)  # new added
     #[draw(Formex([[cpx[i], cpx[i]+nx[i]]])) for i in range(cpx[:].shape[0])]
     return nx
 
@@ -118,7 +117,7 @@ def cpBoundaryLayer(BS,  centr, issection0=False,  bl_rel=0.2):
     cpblayer=swapaxes(cpblayer, 0, 1)
     #draw(Formex(cpblayer[:].reshape(-1, 3)))
     #drawNumbers(Formex(cpblayer[0]))
-    r4= concatenate([i*3+arange(4) for i in arange(cpblayer.shape[0]//3)])
+    r4= np.concatenate([i*3+np.arange(4) for i in np.arange(cpblayer.shape[0]//3)])
     r4[-1]=0
     r4= r4.reshape(-1, 4)
     return cpblayer[r4].reshape(-1, 16, 3), cpblayer[:, 0]  # control points of the boundaary layer, points on the border with the inner part of the lumen
@@ -138,11 +137,11 @@ def cpQuarterLumen(lumb, centp, edgesq=0.75, diag=0.6*2**0.5, verbos=False):
     gridint= Isopar('quad4', nc0, ncold).transform(grid16)  # 4 internal grids
     xa0=Coords.interpolate(Coords(ncold[[3]]), Coords(ncold[[2]]), div=3*fx)
     xa1=Coords.interpolate(Coords(ncold[[2]]), Coords(ncold[[1]]), div=3*fx)
-    xa= concatenate([xa0, xa1[1:]], axis=0)
+    xa= np.concatenate([xa0, xa1[1:]], axis=0)
     xa= Isopar('quad4', nc0, ncold).transform(xa).reshape(-1, 3)
-    xar3=concatenate([i*3+arange(4) for i in arange(2*fx)])
-    gridext=array(list(zip(xa[xar3], arcp[xar3])))
-    gridext=Coords.interpolate(Coords(gridext[:, 0]), Coords(gridext[:, 1]), div=3)
+    xar3 = np.concatenate([i*3+np.arange(4) for i in np.arange(2*fx)])
+    gridext = np.array(list(zip(xa[xar3], arcp[xar3])))
+    gridext = Coords.interpolate(Coords(gridext[:, 0]), Coords(gridext[:, 1]), div=3)
     gridext=swapaxes(gridext, 0, 1) .reshape(2*fx, 16,  3)
     if verbos: print('---one Quarter of section is submapped in %d internal and %d transitional quad regions---'%(gridint.shape[0], gridext.shape[0]))
 #    gridG=concatenate([gridint, gridext], axis=0)
@@ -191,7 +190,7 @@ def cpOneSection(hc, oc=None, isBranchingSection=False, verbos=False):
     if hlum.shape[0] % 24 != 0:
         raise ValueError("The number of points along each circular section should be a multiple of 24 in order to allow mapping!")
     npq = hlum.shape[0] // 4
-    hlum1=concatenate([hlum, [hlum[0]]], axis=0)
+    hlum1 = np.concatenate([hlum, [hlum[0]]], axis=0)
     quartsec=[hlum1[npq*i:npq*(i+1)+1] for i in range(4)]  # split in quarters
 
     ##created control points of each quarter
@@ -205,7 +204,7 @@ def cpOneSection(hc, oc=None, isBranchingSection=False, verbos=False):
 
 def cpAllSections(HC, OC, start_end_branching=[False, False]):
     """control points of all sections divided  in 3 groups of control points: for the inner part, for the transitional part and for the boundary layer. if start_end_branching is [True,True] the first and the last section are considered bifurcation sections and therefore meshed differently. """
-    isBranching=zeros([HC.shape[0]], dtype=bool)
+    isBranching=np.zeros([HC.shape[0]], dtype=bool)
     isBranching[[0, -1]]=start_end_branching  # if first section is a branching section
     #print isBranching
     cpain, cpatr, cpabl=[], [], []
@@ -229,7 +228,7 @@ def cpAllSections(HC, OC, start_end_branching=[False, False]):
 ##pause()
 def cpStackQ16toH64(cpq16):
     """sweeping trick: from sweeping sections longitudinally to mapping hex64: ittakes -1,16,3 (cp of the quad16) and groups them in -1,64,3 (cp of the hex63) but slice after slice: [0,1,2,3],[1,2,3,4],[2,3,4,5],... It is a trick to use the hex64 for sweeping along an arbitrary number of sections."""
-    cpqindex= concatenate([i+arange(4) for i in arange(cpq16.shape[0]-3)]).reshape(-1, 4)
+    cpqindex = np.concatenate([i+np.arange(4) for i in np.arange(cpq16.shape[0]-3)]).reshape(-1, 4)
     cpq16t=swapaxes(cpq16[cpqindex], 1, 2)
     shcp=cpq16t.shape
     return cpq16t.reshape([shcp[0], shcp[1], 64, 3])
@@ -253,7 +252,7 @@ def mapHexLong(mesh_block, cpvr):
     n_start, n_body, n_end=[n_block.scale([1./3., 1., 1.]).translate([i/3., 0., 0.]) for i in range(3)]
     cp_start, cp_body, cp_end=cpvr[0], cpvr.reshape(-1, 64, 3), cpvr[-1]
     n=[[Coords(n_tract).isopar('hex64', cpi, cp_block) for cpi in cp_tract] for n_tract, cp_tract in zip([n_start, n_body, n_end], [cp_start, cp_body, cp_end])]
-    n=concatenate(n, axis=0)
+    n = np.concatenate(n, axis=0)
     return n, e_block
 
 
@@ -265,7 +264,7 @@ def mapQuadLong(mesh_block, cpvr):
     cp_start=cp_body[:8]
     cp_end=cp_body[-8:]
     n=[[Coords(n_tract).isopar('quad16', cpi, cp_block) for cpi in cp_tract] for n_tract, cp_tract in zip([n_start, n_body, n_end], [cp_start, cp_body, cp_end])]
-    n=concatenate(n, axis=0)
+    n = np.concatenate(n, axis=0)
     return n, e_block
 
 # End

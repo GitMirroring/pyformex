@@ -123,6 +123,7 @@ class Attributes(Dict):
     # with kargs: set values
     def __call__(self, *args, **kargs):
         if len(args) > 0:
+            # This is required to make the default_factory work
             return self[args[0]]
         else:
             for k in kargs:

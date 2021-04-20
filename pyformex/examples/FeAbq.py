@@ -105,7 +105,7 @@ def run():
     A = baseA.replicm((na, ma)).setProp(pa)
     B = baseB.replicm((nb, mb)).translate([na, 0, 0]).setProp(pb)
     # Change every second element of B to property pb1
-    B.prop[arange(B.prop.size) % 2 == 1] = pb1
+    B.prop[np.arange(B.prop.size) % 2 == 1] = pb1
     print(B.prop)
     C = A.rotate(90).setProp(pc)
     parts = [A, B, C]
@@ -124,7 +124,7 @@ def run():
     #return
 
     # Transfer the properties from the parts in a global set
-    elemprops = concatenate([part.prop for part in parts])
+    elemprops = np.concatenate([part.prop for part in parts])
 
     # Create the property database
     P = PropertyDB()
@@ -160,7 +160,7 @@ def run():
     print(thick_plate)
 
     # Create element sets according to the properties pa,pb,pb1,pc:
-    esets = dict([(v, where(elemprops==v)[0]) for v in [pa, pb, pb1, pc]])
+    esets = dict([(v, np.where(elemprops==v)[0]) for v in [pa, pb, pb1, pc]])
 
     # Set the element properties
     ea, eb, ec = [abq_eltype(p.nplex()) for p in parts]
@@ -175,8 +175,8 @@ def run():
 
     # Set the nodal properties
     xmin, xmax = M.coords.bbox()[:, 0]
-    bnodes = where(M.coords.test(min=xmax-0.01))[0]  # Right end nodes
-    lnodes = where(M.coords.test(max=xmin+0.01))[0]  # Left end nodes
+    bnodes = np.where(M.coords.test(min=xmax-0.01))[0]  # Right end nodes
+    lnodes = np.where(M.coords.test(max=xmin+0.01))[0]  # Left end nodes
 
     print("Boundary nodes: %s" % bnodes)
     print("Loaded nodes: %s" % lnodes)

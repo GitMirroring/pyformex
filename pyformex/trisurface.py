@@ -1769,7 +1769,7 @@ Quality: {qual.min()} .. {qual.max()}
         - `verbose`: boolean: print statistics about the surface
         """
         if method == 'gts':
-            return self.gts_refine(max_edges, min_cos, log)
+            return self.gts_refine(max_edges, min_cost, log)
 
         # THIS IS WORK IN PROGRESS
         self.getElemEdges()

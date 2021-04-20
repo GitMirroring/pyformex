@@ -98,11 +98,11 @@ def create():
     if points == 'grid':
         P = simple.regularGrid([-1., -1., -1.], [1., 1., 1.], [nx-1, ny-1, nz-1])
     else:
-        P = random.rand(nx*ny*nz*3)
+        P = np.random.rand(nx*ny*nz*3)
 
-    sc = array(scale)
-    siz = array(S.sizes())
-    tr = array(trl)
+    sc = np.array(scale)
+    siz = np.array(S.sizes())
+    tr = np.array(trl)
     P = Formex(P.reshape(-1, 3)).resized(sc*siz).centered().translate(tr*siz)
     draw(P, marksize=1, color='black')
     zoomAll()
@@ -120,7 +120,7 @@ def testInside(S, P, method, nproc, atol):
     print("Testing %s points against %s faces" % (P.nelems(), S.nelems()))
 
     bb = bboxIntersection(S, P)
-    drawBbox(bb, color=array(red), linewidth=2)
+    drawBbox(bb, color=np.array(red), linewidth=2)
     P = Coords(P).points()
 
     t = timer.Timer()
@@ -135,11 +135,11 @@ def testInside(S, P, method, nproc, atol):
     else:
         datablocks = splitar(P, nproc)
         datalen = [0] + [d.shape[0] for d in datablocks]
-        shift = array(datalen[:-1]).cumsum()
+        shift = np.array(datalen[:-1]).cumsum()
         #print("METH %s" % method)
         tasks = [(inside, (S, d, method, atol)) for d in datablocks]
         ind = multitask(tasks, nproc)
-        ind = concatenate([i+s for i, s in zip(ind, shift)])
+        ind = np.concatenate([i+s for i, s in zip(ind, shift)])
 
     print("%sinside: %s points / %s faces: found %s inside points in %s seconds" % (method, P.shape[0], S.nelems(), len(ind), t.seconds()))
 

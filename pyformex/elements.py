@@ -41,7 +41,6 @@ data holders in the :class:`Mesh` model.
 #flake8: noqa
 
 import re
-from collections import OrderedDict
 
 import numpy as np
 
@@ -50,9 +49,10 @@ from pyformex.coords import Coords
 from pyformex.connectivity import Connectivity
 from pyformex import simple
 from pyformex import utils
+from pyformex.exceptions import InvalidElementType
 
 
-class ElementType(object):
+class ElementType():
     """Element types for :class:`Mesh` models.
 
     ElementType instances store all data that define a particular geometrical
@@ -363,7 +363,7 @@ class ElementType(object):
 
     """
     # Register of the created element types
-    register = OrderedDict()
+    register ={}
     default = {}
 
     ########
@@ -429,8 +429,8 @@ class ElementType(object):
         ElementType.register[name.lower()] = self
 
 
+    # TODO: remove this: just specify an Elems ?
     def _sanitize(self, ent):
-        # TODO: remove this: just specify an Elems ?
         # input is Elems or Connectivity or (table,eltype)
         # output is Elems
         if isinstance(ent, Elems):
@@ -446,14 +446,21 @@ class ElementType(object):
 
     def nplex(self):
         """Return the plexitude of the element"""
-        return self.vertices.shape[0]
+        if self._name[:4] == 'Plex':
+            return int(self._name[4:])
+        else:
+            return self.vertices.shape[0]
+
 
     nvertices = nplex
     nnodes = nplex
 
     def nedges(self):
         """Return the number of edges of the element"""
-        return self.edges.nelems()
+        try:
+            return self.edges.nelems()
+        except AttributeError:
+            return 0
 
     def nfaces(self):
         """Return the number of faces of the element"""
@@ -545,13 +552,16 @@ class ElementType(object):
             self.drawgl2edges = self.getEdges()  # .reduceDegenerate()
         return self.drawgl2edges
 
-    def toMesh(self):
+    def toMesh(self, level=None):
         """Convert the element type to a Mesh.
 
         Returns a Mesh with a single element of natural size.
         """
+        # import here to avoid circular import
         from pyformex.mesh import Mesh
-        return Mesh(self.vertices, self.getElement())
+        if level is None:
+            level = self.ndim
+        return Mesh(self.vertices, self.getEntities(level))
 
     def toFormex(self):
         """Convert the element type to a Formex.
@@ -636,8 +646,8 @@ class ElementType(object):
         for ndim in range(4):
             print("  %s-dimensional elements: %s" % (ndim, clas.list(ndim)))
 
-    @staticmethod
-    def get(eltype=None, nplex=None):
+    @classmethod
+    def get(clas, eltype=None, nplex=None):
         """Find the ElementType matching an element name and/or plexitude.
 
         Parameters
@@ -671,19 +681,27 @@ class ElementType(object):
         >>> ElementType.get('QUAD4')
         Quad4
         """
-        if isinstance(eltype, ElementType):
+        if isinstance(eltype, clas):
             return eltype
 
         if isinstance(eltype, str):
             eltype = eltype.lower()
-            if eltype in ElementType.register:
-                return ElementType.register[eltype]
+            if eltype in clas.register:
+                return clas.register[eltype]
+            else:
+                m = re.match(r"plex(\d+)$", eltype)
+                if m:
+                    # Create a fake Plex... element
+                    nplex = int(m.groups()[0])
+                    vert = np.array([],dtype=at.Int).reshape(0,3)
+                    return clas(eltype, 'A catch-all dummy element', ndim=0,
+                                vertices=vert)
 
         if eltype is None:
-            if nplex in ElementType.default:
-                return ElementType.default[nplex]
+            if nplex in clas.default:
+                return clas.default[nplex]
 
-        raise ValueError(f"No such element type: {eltype} {nplex}")
+        raise InvalidElementType(f"No such element type: {eltype} {nplex}")
 
 
 #########################################################################
@@ -714,96 +732,42 @@ class Elems(Connectivity):
         data. If not provided and the default element type for that plexitude
         will be used if such exists in :attr:`Elementtype.default`.
 
-    >>> C = Elems([[0,1,2,3],[4,5,6,7]])
-    >>> C
-    Elems([[0, 1, 2, 3],
-           [4, 5, 6, 7]], eltype=Quad4)
-    >>> C = Elems([[0,1,2],[0,1,3],[0,5,3]],'tri3')
-    >>> C
+    >>> L = [[0,1,2],[0,1,3]]
+    >>> Elems(L)
     Elems([[0, 1, 2],
-           [0, 1, 3],
-           [0, 5, 3]], eltype=Tri3)
-    >>> sel = C.levelSelector(1)
-    >>> sel
-    Elems([[0, 1],
-           [1, 2],
-           [2, 0]], eltype=Line2)
-    >>> C.selectNodes(sel)
-    Elems([[0, 1],
-          [1, 2],
-          [2, 0],
-          [0, 1],
-          [1, 3],
-          [3, 0],
-          [0, 5],
-          [5, 3],
-          [3, 0]], eltype=Line2)
-    >>> C.selectNodes(Elems([[0,1],[0,2]],eltype=Line2))
-    Elems([[0, 1],
-           [0, 2],
-           [0, 1],
-           [0, 3],
-           [0, 5],
-           [0, 3]], eltype=Line2)
-    >>> C.selectNodes([[0,1],[0,2]])
-    Connectivity([[0, 1],
-                  [0, 2],
-                  [0, 1],
-                  [0, 3],
-                  [0, 5],
-                  [0, 3]])
-    >>> hi, lo = C.insertLevel(1)
-    >>> hi
-    Connectivity([[0, 1, 2],
-                  [0, 3, 4],
-                  [5, 6, 4]])
-    >>> lo
-    Elems([[0, 1],
-           [1, 2],
-           [2, 0],
-           [1, 3],
-           [3, 0],
-           [0, 5],
-           [5, 3]], eltype=Line2)
-    >>> hi, lo = C.insertLevel([[0,1],[1,2],[2,0]])
-    >>> hi
-    Connectivity([[0, 1, 2],
-                  [0, 3, 4],
-                  [5, 6, 4]])
-    >>> lo
-    Connectivity([[0, 1],
-                  [1, 2],
-                  [2, 0],
-                  [1, 3],
-                  [3, 0],
-                  [0, 5],
-                  [5, 3]])
-    >>> C = Elems([[0,1,2,3]],'quad4')
-    >>> hi, lo = C.insertLevel([[0,1,2],[1,2,3],[0,1,1],[0,0,1],[1,0,0]])
-    >>> hi
-    Connectivity([[0, 1, 2, 2, 2]])
-    >>> lo
-    Connectivity([[0, 1, 2],
-                  [1, 2, 3],
-                  [0, 1, 1]])
+           [0, 1, 3]], eltype=Tri3)
+    >>> Elems(L, 'tri3')
+    Elems([[0, 1, 2],
+           [0, 1, 3]], eltype=Tri3)
+    >>> Elems(L, Tri3)
+    Elems([[0, 1, 2],
+           [0, 1, 3]], eltype=Tri3)
+    >>> C = Connectivity(L, eltype='tri3')
+    >>> Elems(C)
+    Elems([[0, 1, 2],
+           [0, 1, 3]], eltype=Tri3)
+    >>> Elems(C, 'tri3')
+    Elems([[0, 1, 2],
+           [0, 1, 3]], eltype=Tri3)
+    >>> Elems(C, Tri3)
+    Elems([[0, 1, 2],
+           [0, 1, 3]], eltype=Tri3)
     """
     def __new__(self, data, eltype=None):
         """Create a new Elems"""
-        # TODO: if data is an elems, do nothing, except maybe change eltype
         if not isinstance(data, Connectivity):
             data = Connectivity(data=data, eltype=eltype)
-        try:
+        if not isinstance(data.eltype, ElementType):
+            data.eltype = ElementType.get(data.eltype, data.nplex())
+        if eltype is not None:
             eltype = ElementType.get(eltype, data.nplex())
-        except Exception:
-            raise ValueError("Not a valid eltype: %s" % eltype)
-        if not isinstance(eltype, ElementType):
-            raise ValueError("Not a valid eltype: %s" % eltype)
-        if eltype.nplex() != data.nplex():
-            raise ValueError("Data plexitude (%s) != eltype plexitude (%s)" %
-                             (data.nplex(), eltype.nplex()))
-        data.eltype = eltype
+            if data.nplex() != eltype.nplex():
+                raise InvalidElementType(
+                    f"Data plexitude ({data.nplex()}) != "
+                    f"eltype plexitude ({eltype.nplex()})")
+            if data.eltype != eltype:
+                data.eltype = eltype
         return data.view(self)
-
 
     def __repr__(self):
         """String representation of an Elems"""
@@ -843,6 +807,15 @@ class Elems(Connectivity):
         :class:`Elems`
             A new Elems object with shape
             ``(self.nelems*selector.nelems,selector.nplex)``.
+
+        Examples
+        --------
+        >>> E = Elems([[0,1,2],[0,1,3],[0,5,3]],'tri3')
+        >>> E.levelSelector(1)
+        Elems([[0, 1],
+               [1, 2],
+               [2, 0]], eltype=Line2)
+
         """
         sel = self.eltype.getEntities(level)
         return Elems(sel, sel.eltype)
@@ -878,6 +851,35 @@ class Elems(Connectivity):
             will be Elems, else Connectivity.
             The shape is ``(self.nelems*selector.nelems,selector.nplex)``.
             Duplicate elements created by the selector are retained.
+
+        Examples
+        --------
+        >>> E = Elems([[0,1,2],[0,1,3],[0,5,3]])
+        >>> sel = E.levelSelector(1)
+        >>> E.selectNodes(sel)
+        Elems([[0, 1],
+              [1, 2],
+              [2, 0],
+              [0, 1],
+              [1, 3],
+              [3, 0],
+              [0, 5],
+              [5, 3],
+              [3, 0]], eltype=Line2)
+        >>> E.selectNodes(Elems([[0,1],[0,2]],eltype=Line2))
+        Elems([[0, 1],
+               [0, 2],
+               [0, 1],
+               [0, 3],
+               [0, 5],
+               [0, 3]], eltype=Line2)
+        >>> E.selectNodes([[0,1],[0,2]])
+        Connectivity([[0, 1],
+                      [0, 2],
+                      [0, 1],
+                      [0, 3],
+                      [0, 5],
+                      [0, 3]])
         """
         if at.isInt(selector):
             selector = self.levelSelector(selector)
@@ -948,6 +950,44 @@ class Elems(Connectivity):
         See also :meth:`mesh.Mesh.combine`, which is an almost inverse operation
         for the general case, if the selector is complete.
         The resulting rows may however be permutations of the original.
+
+        Examples
+        --------
+        >>> E = Elems([[0,1,2],[0,1,3],[0,5,3]], 'tri3')
+        >>> hi, lo = E.insertLevel(1)
+        >>> hi
+        Connectivity([[0, 1, 2],
+                      [0, 3, 4],
+                      [5, 6, 4]])
+        >>> lo
+        Elems([[0, 1],
+               [1, 2],
+               [2, 0],
+               [1, 3],
+               [3, 0],
+               [0, 5],
+               [5, 3]], eltype=Line2)
+        >>> hi, lo = E.insertLevel([[0,1],[1,2],[2,0]])
+        >>> hi
+        Connectivity([[0, 1, 2],
+                      [0, 3, 4],
+                      [5, 6, 4]])
+        >>> lo
+        Connectivity([[0, 1],
+                      [1, 2],
+                      [2, 0],
+                      [1, 3],
+                      [3, 0],
+                      [0, 5],
+                      [5, 3]])
+        >>> E = Elems([[0,1,2,3]],'quad4')
+        >>> hi, lo = E.insertLevel([[0,1,2],[1,2,3],[0,1,1],[0,0,1],[1,0,0]])
+        >>> hi
+        Connectivity([[0, 1, 2, 2, 2]])
+        >>> lo
+        Connectivity([[0, 1, 2],
+                      [1, 2, 3],
+                      [0, 1, 1]])
         """
         if at.isInt(selector):
             selector = self.levelSelector(selector)
@@ -1234,6 +1274,7 @@ class Elems(Connectivity):
 
 # A constant we use a lot
 e3 = 1./3.
+
 
 ##########
 # ndim = 0
@@ -1937,8 +1978,9 @@ Wedge6.degenerate = {
 }
 
 
-@utils.deprecated_by("elementType","ElementType.get")
-def elementType(*args,**kargs):
-    return ElementType.get(*args,**kargs)
+# @utils.deprecated_by("elementType","ElementType.get")
+# def elementType(*args,**kargs):
+#     return ElementType.get(*args,**kargs)
+
 
 # End

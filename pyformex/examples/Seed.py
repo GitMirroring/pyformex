@@ -50,7 +50,7 @@ def create_globals():
     ticks = Formex('l:4').scale(0.1).replicate(n+1, step=1./n)
     base = List([baseline, ticks])
     seed_ticks = Formex('l:2').scale(0.1).replicate(n+1, step=1./n)
-    x = unitDivisor(n)
+    x = at.unitDivisor(n)
 
 
 def show_base():
@@ -69,7 +69,7 @@ def redraw(e0, e1=None):
     if e1 is None:
         e1 = e0
     saved_e = (e0, e1)
-    seeds = unitAttractor(x, e0, e1)
+    seeds = at.unitAttractor(x, e0, e1)
     print("e0=%s, e1=%s: %s" % (e0, e1, seeds))
     seed_ticks.coords.x = seeds.reshape(-1, 1)
     SB = draw(seed_ticks, color=red)
@@ -116,22 +116,15 @@ def create_dialog():
     if dialog is not None:
         return
 
-    dialog = Dialog(
-        caption = 'Seed parameters',
-        items = [
-            _I('e0', 0.0, itemtype='fslider', min=-50.0, max=50.0, scale=0.02, func=do_slider, tooltip='Attractor force to 0.0'),
-            _I('e1', 0.0, itemtype='fslider', min=-50.0, max=50.0, scale=0.02, func=do_slider, tooltip='Attractor force to 1.0'),
-        ],
-        actions = [('Close', close),
-                     ('Show', show)
-        ],
-        default = 'Show',
+    dialog = Dialog(caption = 'Seed parameters', items = [
+        _I('e0', 0.0, itemtype='fslider', min=-50.0, max=50.0, scale=0.02,
+           func=do_slider, tooltip='Attractor force to 0.0'),
+        _I('e1', 0.0, itemtype='fslider', min=-50.0, max=50.0, scale=0.02,
+           func=do_slider, tooltip='Attractor force to 1.0'),
+        ], actions = [('Close', close), ('Show', show)], default = 'Show',
     )
     # Always install a timeout in official examples!
     dialog.show(timeoutfunc=timeOut)
-    size = dialog.size()
-    w, h = size.width(), size.height()
-    dialog.resize(2*w, h)
 
 
 def run():

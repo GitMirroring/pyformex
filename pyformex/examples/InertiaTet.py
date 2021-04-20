@@ -32,7 +32,7 @@ _topics = ['geometry']
 _techniques = ['inertia']
 
 from pyformex.gui.draw import *
-from pyformex.simple import sphere, cuboid
+from pyformex.simple import sphere, Cube
 from pyformex import inertia
 
 def run():
@@ -40,7 +40,7 @@ def run():
 
     print("======================")
     print("A cube with side = 1.0")
-    F = cuboid().toMesh().convert('tet4').toFormex()
+    F = Cube(3).convert('tet4').toFormex()
     clear()
     draw(F.toMesh().getBorderMesh())
     print("Number of tetrahedrons: %s" % F.shape[0])

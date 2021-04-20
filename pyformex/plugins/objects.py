@@ -27,13 +27,12 @@
 This is a support module for other pyFormex plugins.
 """
 
+from copy import deepcopy
+
 import pyformex as pf
 from pyformex import geomfile
 from pyformex.coords import bbox
-from pyformex.script import named
-from collections import OrderedDict
-
-from copy import deepcopy
+from pyformex.gui.draw import *
 
 
 class Objects(object):
@@ -232,10 +231,10 @@ class Objects(object):
     def odict(self):
         """Return the currently selected items as a dictionary.
 
-        Returns an OrderedDict with the currently selected objects in the order
+        Returns a dict with the currently selected objects in the order
         of the selection.names.
         """
-        return OrderedDict(zip(self.names, self.check(warn=False)))
+        return dict(zip(self.names, self.check(warn=False)))
 
 
     def ask(self, single=False):
@@ -261,8 +260,7 @@ class Objects(object):
         choices = self.listAll()
         if not choices:
             return None
-        res = selectItems(
-            caption='Known %sobjects' % self.object_type(),
+        res = selectItems(caption='Known %sobjects' % self.object_type(),
             choices=self.listAll(),
             default=self.names,
             single=single,
@@ -296,29 +294,6 @@ class Objects(object):
         forget([n for n in self.listAll() if not n in self.names])
 
 
-    def printNames(self):
-        print(self.names)
-
-
-    def printval(self):
-        """Print the selection."""
-        objects = self.check()
-        if objects:
-            for n, o in zip(self.names, objects):
-                print("%s = %s" % (n, str(o)))
-
-
-    def printbbox(self):
-        """Print the bbox of the current selection."""
-        objects = self.check()
-        if objects:
-            for n, o in zip(self.names, objects):
-                bb = o.bbox()
-                print("* %s (%s): bbox [%s, %s]" % (n, o.__class__.__name__, bb[0], bb[1]))
-            if len(self.names) > 1:
-                print("** Overal bbox: [%s, %s]" % (bb[0], bb[1]))
-
-
     def writeToFile(self, filename):
         """Write objects to a geometry file."""
         objects = self.odict()
@@ -335,75 +310,36 @@ class Objects(object):
 
 ###################### Drawable Objects #############################
 
-from pyformex.gui.draw import *
-
-# Default Annotations
-
-def draw_object_name(n):
-    """Draw the name of an object at its center."""
-    return drawText3D(n, named(n).center())
-
-def draw_elem_numbers(n):
-    """Draw the numbers of an object's elements."""
-    return drawNumbers(named(n), color='blue')
-
-def draw_nodes(n):
-    """Draw the nodes of an object."""
-    return draw(named(n).coords, nolight=True, wait=False)
-
-def draw_node_numbers(n):
-    """Draw the numbers of an object's nodes."""
-    return drawNumbers(named(n).coords, color='red')
-
-def draw_free_edges(n):
-    """Draw the feature edges of an object."""
-    return drawFreeEdges(named(n), color='black')
-
-def draw_bbox(n):
-    """Draw the bbox of an object."""
-    from pyformex.gui.draw import drawBbox
-    return drawBbox(named(n))
-
-
 class DrawableObjects(Objects):
     """A selection of drawable objects from the globals().
 
     This is a subclass of Objects. The constructor has the same arguments
-    as the Objects class, plus the following:
-
-    - `annotations`: a set of functions that draw annotations of the objects.
-      Each function should take an object name as argument, and draw the
-      requested annotation for the named object. If the object does not have
-      the annotation, it should be silently ignored.
-      Default annotation functions available are:
-
-      - draw_object_name
-      - draw_elem_numbers
-      - draw_nodes
-      - draw_node_numbers
-      - draw_bbox
-
-      No annotation functions are activated by default.
-
+    as the Objects class. THe difference is that when a selection is made
+    in the DrawableObjects class, the selection is drawn automatically.
+    This is therefore well suited to do interactive modeling.
+    Furthermore it has provisions to add annotations to the rendering, like
+    node and element numbers, or surface normals.
     """
+    # Registered annotations
+    Annotations = {}
+
     def __init__(self, **kargs):
-        Objects.__init__(self, **kargs)
+        super().__init__(**kargs)
         self.autodraw = False
-        self.annotations = set()  # Active annotations
-        self._annotations = {}  # Drawn annotations
-        self._actors = []
+        self.annotations = set()  # Active annotations (function names)
+        self._annotations = {}  # Drawn annotations (Drawables/Actors)
+        self._actors = []  # Drawn objects (Actors)
 
 
     def ask(self, single=False):
         """Interactively sets the current selection."""
-        new = Objects.ask(self, single=single)
+        new = super().ask(single=single)
         if new is not None:
             self.draw()
         return new
 
 
     def draw(self, **kargs):
-        from pyformex.gui.draw import busyCursor
         clear()
         pf.debug("Drawing SELECTION: %s" % self.names, pf.DEBUG.DRAW)
         with busyCursor():
@@ -425,8 +361,39 @@ class DrawableObjects(Objects):
 
     def undoChanges(self):
         """Undo the last changes of the values."""
-        Objects.undoChanges(self)
+        super().undoChanges()
         self.draw()
+
+
+    def registerAnnotation(self, **kargs):
+        """Register annotation function.
+
+        An annotation function is a function that takes the name of an
+        object as parameter and draws something related to that object.
+        The annotations drawn by these functions can be toggled on and off.
+        Annotion functions should silently ignore objects for which they
+        can not draw the annptation
+        The Geometry menu has many examples of annotation functions.
+
+        Parameters
+        ----------
+        kargs:
+            A dict where each key ia an annotation name and the value
+            is an annotation function.
+        """
+
+        DrawableObjects.Annotations.update(kargs)
+
+
+    def registeredAnnotations(self):
+        return DrawableObjects.Annotations
+
+
+    def hasAnnotation(self, f):
+        """Return the status of annotation f"""
+        if isinstance(f, str):
+            f = DrawableObjects.Annotations.get(f, None)
+        return f in self.annotations
 
 
     def toggleAnnotation(self, f, onoff=None):
@@ -435,6 +402,11 @@ class DrawableObjects(Objects):
         If given, onoff is True or False.
         If no onoff is given, this works as a toggle.
         """
+        print(f"toggleAnnotation {self} {f} {onoff}")
+        if isinstance(f, str):
+            f = DrawableObjects.Annotations.get(f, None)
+        if f is None:
+            return
         if onoff is None:
             # toggle
             active = f not in self.annotations
@@ -450,6 +422,7 @@ class DrawableObjects(Objects):
 
     def drawAnnotation(self, f):
         """Draw some annotation for the current selection."""
+        print(f"drawAnnotation {f}")
         self._annotations[f] = [f(n) for n in self.names]
 
 
@@ -483,36 +456,6 @@ class DrawableObjects(Objects):
                     a.ontop = ontop
 
 
-    def hasAnnotation(self, f):
-        """Return the status of annotation f"""
-        return f in self.annotations
-    def hasNames(self):
-        return self.hasAnnotation(draw_object_name)
-    def hasNumbers(self):
-        return self.hasAnnotation(draw_elem_numbers)
-    def hasNodeNumbers(self):
-        return self.hasAnnotation(draw_node_numbers)
-    def hasFreeEdges(self):
-        return self.hasAnnotation(draw_free_edges)
-    def hasNodeMarks(self):
-        return self.hasAnnotation(draw_nodes)
-    def hasBbox(self):
-        return self.hasAnnotation(draw_bbox)
-
-    def toggleNames(self, onoff=None):
-        self.toggleAnnotation(draw_object_name, onoff)
-    def toggleNumbers(self, onoff=None):
-        self.toggleAnnotation(draw_elem_numbers, onoff)
-    def toggleNodeNumbers(self, onoff=None):
-        self.toggleAnnotation(draw_node_numbers, onoff)
-    def toggleFreeEdges(self, onoff=None):
-        self.toggleAnnotation(draw_free_edges, onoff)
-    def toggleNodes(self, onoff=None):
-        self.toggleAnnotation(draw_nodes, onoff)
-    def toggleBbox(self, onoff=None):
-        self.toggleAnnotation(draw_bbox, onoff)
-
-
     def setProp(self, prop=None):
         """Set the property of the current selection.
 
@@ -524,8 +467,10 @@ class DrawableObjects(Objects):
         objects = self.check()
         if objects:
             if prop is None:
-                res = askItems([['property', 0]],
-                               caption = 'Set Property Number for Selection (negative value to remove)')
+                res = askItems(caption = 'Set Property Value', items=[
+                    _I('property', 0,
+                       tooltip='A negative value will remove the props'),
+                    ])
                 if res:
                     prop = int(res['property'])
                     if prop < 0:
@@ -539,8 +484,7 @@ class DrawableObjects(Objects):
     def delProp(self):
         """Delete the property of the current selection.
 
-        This well reset the `prop` attribute of all selected objects
-        to None.
+        Resets the `prop` attribute of all selected objects to None.
         """
         objects = self.check()
         if objects:
@@ -549,14 +493,5 @@ class DrawableObjects(Objects):
                     o.prop=None
             self.draw()
 
-
-
-
-if __name__ == '__draw__':
-    # If executed as a pyformex script
-    pf.debug('Reloading module %s' % __file__)
-
-elif __name__ == '__main__':
-    print(__doc__)
 
 # End

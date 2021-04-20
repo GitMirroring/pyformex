@@ -25,10 +25,16 @@
 
 This module provides access to GTS from inside pyFormex.
 """
+import numpy as np
+import re
+
 import pyformex as pf
-from pyformex.lazy import *
 from pyformex import utils
+from pyformex import arraytools as at
+from pyformex.path import Path
+from pyformex.coords import bboxIntersection
 from pyformex.multi import multitask
+from pyformex.formex import Formex
 
 # No warning when in sphinx/docmodule mode
 if not pf.sphinx:
@@ -37,13 +43,11 @@ if not pf.sphinx:
     if not utils.External.has('gts-extra'):
         utils.warn("error_no_gts_extra")
 
-
 #
 # gts commands used:
 #   in Debian package: stl2gts gts2stl gtscheck
 #   not in Debian package: gtssplit gtscoarsen gtsrefine gtssmooth gtsinside
 #
-
 
 def read_gts_intersectioncurve(fn):
     """Read the intersection curve of a boolean operation
@@ -54,8 +58,6 @@ def read_gts_intersectioncurve(fn):
         A Mesh of eltype Line2 containing the line segments on the
         intersection curve.
     """
-    import re
-    from pyformex.formex import Formex
     RE = re.compile(r"^VECT 1 2 0 2 0 (?P<data>.*)$")
     r = []
     for line in open(fn, 'r'):
@@ -224,7 +226,7 @@ def gtsinside(self, pts, dir=0, tmpdir=None):
             print(P.stdout)
             return None
         #print("Reading results from %s" % tmp2)
-        ind = fromfile(tmp2, sep=' ', dtype=Int)
+        ind = np.fromfile(tmp2, sep=' ', dtype=at.Int)
     return ind
 
 
@@ -240,7 +242,6 @@ def inside(self, pts, atol='auto', multi=True, tmpdir=None):
     inside the surface. The indices refer to the onedimensional list
     of points as obtained from pts.points().
     """
-    from pyformex.formex import Formex
     if not isinstance(pts, Formex):
         pts = Formex(pts)
 
@@ -255,14 +256,14 @@ def inside(self, pts, atol='auto', multi=True, tmpdir=None):
 
     # Limit the points to the common part
     # Add point numbers as property, to allow return of original numbers
-    pts.setProp(arange(pts.nelems()))
+    pts.setProp(np.arange(pts.nelems()))
     pts = pts.clip(pts.testBbox(bb, atol=atol))
     print(f"Clipped points: {pts.prop}")
 
-    ins = zeros((3, pts.nelems()), dtype=bool)
+    ins = np.zeros((3, pts.nelems()), dtype=bool)
     if pf.scriptMode == 'script' or not multi:
         for i in range(3):
-            dirs = roll(arange(3), -i)[1:]
+            dirs = np.roll(np.arange(3), -i)[1:]
             # clip the surface perpendicular to the shooting direction
             # !! gtsinside seems to fail sometimes when using clipping
             S = self  # .clip(testBbox(self,bb,dirs=dirs,atol=atol),compact=False)
@@ -276,7 +277,7 @@ def inside(self, pts, atol='auto', multi=True, tmpdir=None):
         ind = multitask(tasks, 3)
         for i in range(3):
             ins[i, ind[i]] = True
-    ok = where(ins.sum(axis=0) > 1)[0]
+    ok = np.where(ins.sum(axis=0) > 1)[0]
     return pts.prop[ok]
 
 

@@ -54,7 +54,7 @@ def run():
         a1 = Formex('4:0123').replicm((m, n))
 
     draw(a1, view='front')
-    p = array(a1.center())
+    p = np.array(a1.center())
     p[2] = e1
     f = lambda x: 1-(x/18)**2/2
     a2 = a1.bump(2, p, f, 1)

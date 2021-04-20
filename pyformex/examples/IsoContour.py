@@ -84,7 +84,7 @@ def run():
         data = FA.color[..., 2]
     data = data.reshape(ny, nx)
 
-    levels = levelmin + arange(1, n) * (levelmax-levelmin) / n  # change levels to adjust number and position of contours
+    levels = levelmin + np.arange(1, n) * (levelmax-levelmin) / n  # change levels to adjust number and position of contours
     #print(levels)
     pf.canvas.settings.colormap = pf.refcfg.canvas.colormap[:npalette]
     transparent()

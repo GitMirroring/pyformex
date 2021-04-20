@@ -51,7 +51,7 @@ def build_matrix(atoms, vars):
     """
     keys = list(vars)
     nval = len(vars[keys[0]])
-    aa = zeros((nval, len(atoms)), Float)
+    aa = np.zeros((nval, len(atoms)), at.Float)
     for k, a in enumerate(atoms):
         res = eval(a, vars)
         aa[:, k] = eval(a, vars)
@@ -81,7 +81,7 @@ class Bezier(object):
         """Returns the points of the curve for parameter values t"""
         deg = self.pts.shape[0] - 1
         aa = build_matrix(Bezier.atoms[deg], {'t': t})
-        return dot(aa, self.pts)
+        return np.dot(aa, self.pts)
 
 
 def drawNumberedPoints(x, color):
@@ -92,9 +92,9 @@ def drawNumberedPoints(x, color):
 def run():
     resetAll()
     n = 100
-    t = arange(n+1)/float(n)
+    t = np.arange(n+1)/float(n)
 
-    for d in arange(4) * 0.2:
+    for d in np.arange(4) * 0.2:
         x = Coords([[0., 0.], [1./3., d], [2./3., 4*d**2], [1., 0.]])
         drawNumberedPoints(x, red)
         H = Formex(x.reshape(2, 2, 3))

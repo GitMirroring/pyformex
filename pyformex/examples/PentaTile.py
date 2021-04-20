@@ -28,7 +28,6 @@ This example shows the tiling of a plane with different kind of pentagons.
 
 """
 
-
 _status = 'checked'
 _level = 'advanced'
 _topics = ['geometry']
@@ -37,7 +36,6 @@ _techniques = ['formex']
 from pyformex.gui.draw import *
 from pyformex.plugins.polygon import Polygon
 from pyformex.trisurface import fillBorder
-
 
 nroll = 1
 
@@ -48,13 +46,13 @@ def pentagonMann():
 
     """
     # lengths of the sides
-    lengths = array([1., 0.5, 1./sqrt(2.)/(sqrt(3.)-1), 0.5, 0.5])
+    lengths = np.array([1., 0.5, 1./sqrt(2.)/(sqrt(3.)-1), 0.5, 0.5])
     # inner angles of the pentagons
-    angles = array([60., 135., 105., 90., 150.])
-    lengths = roll(lengths, nroll)
-    angles = roll(angles, nroll)
+    angles = np.array([60., 135., 105., 90., 150.])
+    lengths = np.roll(lengths, nroll)
+    angles = np.roll(angles, nroll)
     rotations = 180.-angles
-    grotations = roll(cumsum(rotations), 1)
+    grotations = np.roll(rotations.cumsum(), 1)
 
     print("lengths: %s" % lengths)
     print("angles: %s" % angles)
@@ -63,7 +61,7 @@ def pentagonMann():
     u = Coords([1., 0., 0.])
     X = Coords([u.scale(l).rotate(r) for l, r in zip(lengths, grotations)])
     #print(X)
-    Y = cumsum(X, axis=0)
+    Y = X.cumsum(axis=0)
     print(Y)
     return fillBorder(Y, method='border')
 

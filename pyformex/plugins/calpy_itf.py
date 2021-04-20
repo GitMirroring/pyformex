@@ -30,8 +30,8 @@ add the path of the calpy module to sys.path.
 Importing this module will automatically check the availabilty of calpy
 and set the sys.path accordingly.
 """
-
 import sys
+import numpy as np
 
 import pyformex as pf
 from pyformex import utils
@@ -124,7 +124,7 @@ else:
                 plane.Quad.__init__(self, 'myQuad', gprule, self.Model)
                 self.nnod = nplex
                 self.nelems = nelems
-                self.natCoords = array([1, 1, -1, 1, -1, -1, 1, -1, 0, 1, -1, 0, 0, -1, 1, 0, 0, 0], dtype=float).reshape((9, 2))[:self.nnod, :]
+                self.natCoords = np.array([1, 1, -1, 1, -1, -1, 1, -1, 0, 1, -1, 0, 0, -1, 1, 0, 0, 0], dtype=float).reshape((9, 2))[:self.nnod, :]
 
 
     else:

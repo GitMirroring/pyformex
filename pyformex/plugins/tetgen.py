@@ -29,6 +29,7 @@ tetgen program
 tetgen is a quality tetrahedral mesh generator and a 3D Delaunay triangulator.
 See http://tetgen.org
 """
+import numpy as np
 
 from pyformex import utils
 utils.External.require('tetgen')
@@ -126,14 +127,14 @@ def readPolyFile(fn):
         # facet section
         line = skipComments(fil)
         nelems, nbmark = getInts(line, 2)
-        facetInfo = readFacetsBlock(fil, nelems, nbmark)
+        facetInfo = readFacesBlock(fil, nelems, nbmark)
         #print("NEXT LINE:")
         #print(line)
-        return nodeInfo[0], facetinfo[0]
+        return nodeInfo[0], facetInfo[0]
 
         ## s = line.strip('\n').split()
         ## nelems = int(s[0])
-        ## elems = fromfile(fil,sep=' ',dtype=int32, count=4*nelems)
+        ## elems = fromfile(fil,sep=' ',dtype=np.int32, count=4*nelems)
         ## elems = elems.reshape((-1,4))
         ## return elems[:,1:]
 
@@ -221,15 +222,15 @@ def readNodesBlock(fil, npts, ndim, nattr, nbmark):
     The last two may be None.
     """
     ndata = 1 + ndim + nattr + nbmark
-    data = fromfile(fil, sep=' ', dtype=Float, count=npts*(ndata)).reshape(npts, ndata)
-    nrs = data[:, 0].astype(int32)
+    data = np.fromfile(fil, sep=' ', dtype=at.Float, count=npts*(ndata)).reshape(npts, ndata)
+    nrs = data[:, 0].astype(np.int32)
     coords = Coords(data[:, 1:ndim+1])
     if nattr > 0:
-        attr = data[:, 1+ndim:1+ndim+nattr].astype(int32)
+        attr = data[:, 1+ndim:1+ndim+nattr].astype(np.int32)
     else:
         attr = None
     if nbmark == 1:
-        bmark = data[:, -1].astype(int32)
+        bmark = data[:, -1].astype(np.int32)
     else:
         bmark = None
     return coords, nrs, attr, bmark
@@ -247,7 +248,7 @@ def readElemsBlock(fil, nelems, nplex, nattr):
     The last can be None.
     """
     ndata = 1 + nplex + nattr
-    data = fromfile(fil, sep=' ', dtype=int32, count=ndata*nelems).reshape(nelems, ndata)
+    data = np.fromfile(fil, sep=' ', dtype=np.int32, count=ndata*nelems).reshape(nelems, ndata)
     nrs = data[:, 0]
     elems = data[:, 1:1+nplex]
     if nattr > 0:
@@ -276,7 +277,7 @@ def readFacesBlock(fil, nelems, nbmark):
     The last can be None.
     """
     ndata = 1 + 3 + nbmark
-    data = fromfile(fil, sep=' ', dtype=int32, count=ndata*nelems).reshape(nelems, ndata)
+    data = np.fromfile(fil, sep=' ', dtype=np.int32, count=ndata*nelems).reshape(nelems, ndata)
     nrs = data[:, 0]
     elems = data[:, 1:4]
     if nbmark == 1:
@@ -301,7 +302,7 @@ def readSmeshFacetsBlock(fil, nfacets, nbmark):
         line = fil.readline()
         line = line.strip()
         if len(line) > 0:
-            data = fromstring(line, sep=' ', dtype=int32)
+            data = np.fromstring(line, sep=' ', dtype=np.int32)
             nplex = data[0]
             if nplex > 0:
                 e = data[1:1+nplex]
@@ -310,15 +311,15 @@ def readSmeshFacetsBlock(fil, nfacets, nbmark):
             else:
                 raise ValueError("Invalid data line:\n%s" % line)
 
-    for np in elems:
-        if np == 3:
+    for nplex in elems:
+        if nplex == 3:
             eltype= 'tri3'
-        elif np == 4:
+        elif nplex == 4:
             eltype = 'quad4'
         else:
             eltype = None
-        elems[np] = Connectivity(elems[np], eltype=eltype)
-        nrs[np] = array(nrs[np])
+        elems[nplex] = Connectivity(elems[np], eltype=eltype)
+        nrs[nplex] = np.array(nrs[np])
     return elems, nrs
 
 
@@ -330,13 +331,13 @@ def readNeigh(fn):
     fil = open(fn, 'r')
     line = fil.readline()
     nelems, nneigh = [int(i) for i in line.strip('\n').split()]
-    elems = fromfile(fil, sep=' ', dtype=int32).reshape((nelems, nneigh+1))
+    elems = np.fromfile(fil, sep=' ', dtype=np.int32).reshape((nelems, nneigh+1))
     return elems[:, 1:]
 
 
 def writeNodes(fn, coords, offset=0):
     """Write a tetgen .node file"""
-    coords = asarray(coords).reshape((-1, 3))
+    coords = np.asarray(coords).reshape((-1, 3))
     with open(fn, 'w') as fil:
         fil.write("%d %d 0 0\n" % coords.shape)
         writeIData(fil, coords, fmt="%f ", ind=offset)

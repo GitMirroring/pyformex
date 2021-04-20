@@ -299,7 +299,7 @@ def showResults(nodes, elems, displ, text, val, showref=False, dscale=100.,
             #print("MULTIPLIER %s" % multiplier)
 
         CS = ColorScale('RAINBOW', vmin, vmax, vmid, 1., 1.)
-        cval = array([CS.color(v) for v in val])
+        cval = np.array([CS.color(v) for v in val])
         CLA = ColorLegend(CS, 100, 20, 20, 30, 200, scale=multiplier)
         drawActor(CLA)
 
@@ -317,7 +317,7 @@ def showResults(nodes, elems, displ, text, val, showref=False, dscale=100.,
     transparent(False)
 
     # create the frames while displaying them
-    dscale = array(dscale)
+    dscale = np.array(dscale)
     frames = []   # a place to store the drawn frames
     bboxes = []
     if sleeptime >= 0:
@@ -766,7 +766,7 @@ def show_results(data):
                 dscale = 1.
             else:
                 print(siz0, siz1)
-                w = where(siz0 > 0.0)[0]
+                w = np.where(siz0 > 0.0)[0]
                 print(w)
                 dscale = 0.5/(siz1[w]/siz0[w]).max()
                 print(dscale)
@@ -928,9 +928,7 @@ def askPoint():
 
 ################################## Menu #############################
 
-_menu = 'Postproc'
-
-def create_menu():
+def create_menu(before='help'):
     """Create the Postproc menu."""
     MenuData = [
 #        ("&Translate Abaqus .fil to FeResult database",P.postABQ),
@@ -945,40 +943,13 @@ def create_menu():
 #        ("Show Results",P.postProc),
         ("Results Dialog", open_dialog),
         ("---", None),
-        ("&Reload menu", reload_menu),
-        ("&Close menu", close_menu),
         ]
-    return menu.Menu(_menu, items=MenuData, parent=pf.GUI.menu, before='help')
+    return menu.Menu('PostProc', items=MenuData, parent=pf.GUI.menu, before=before)
 
 
-def show_menu():
-    """Show the menu."""
-    if not pf.GUI.menu.item(_menu):
-        create_menu()
-
-
-def close_menu():
-    """Close the menu."""
-    pf.GUI.menu.removeItem(_menu)
-
-
-def reload_menu():
-    """Reload the Postproc menu."""
+def on_reload():
     global DB
-    close_menu()
     DB = pf.PF.get('PostProcMenu_result', None)
-    print("Current database %s" % DB)
-    from pyformex import plugins
-    plugins.refresh('postproc_menu')
-    show_menu()
-
-
-####################################################################
-######### What to do when the script is executed ###################
-
-if __name__ == '__draw__':
-
-    reload_menu()
 
 
 # End

@@ -53,7 +53,7 @@ def run():
 
     # create a 2D xy mesh
     nx, ny = 6, 2
-    G = simple.rectangle(1, 1, 1., 1.).replicm((nx, ny)).setProp(arange(nx))
+    G = simple.rectangle(1, 1, 1., 1.).replicm((nx, ny)).setProp(np.arange(nx))
     M = G.toMesh()
     draw(M)
 

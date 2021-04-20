@@ -266,7 +266,7 @@ def remesh(self, elementsizemode='edgelength', edgelength=None, area=None,
             added =TriSurface(self.getBorderMesh().convert('line3').setEltype('tri3'))
             s1 = self+added.setProp(-1)+added.setProp(-2)  # add triangles on the border
             s1 = s1.fuse().compact().renumber()  # this would mix up the areaarray!!
-            excludeprop1 = array([-1, -2])
+            excludeprop1 = np.array([-1, -2])
             if excludeprop is not None:
                 excludeprop1 = append(excludeprop1, asarray(excludeprop).reshape(-1))
             return remesh(s1, elementsizemode=elementsizemode, edgelength=edgelength,
@@ -388,7 +388,7 @@ def vmtkDistanceOfPoints(self, X, tryfixsign=True, nproc=1):
     if nproc < 1:
         nproc = multi.cpu_count()
     if nproc==1:
-        S = TriSurface(X, arange(X.shape[0]).reshape(-1, 1)*ones(3, dtype=int).reshape(1, -1))
+        S = TriSurface(X, np.arange(X.shape[0]).reshape(-1, 1)*ones(3, dtype=int).reshape(1, -1))
         return vmtkDistanceOfSurface(self, S, tryfixsign)
     else:
         datablocks = multi.splitar(X, nproc, close=False)
@@ -410,7 +410,7 @@ def vmtkDistancePointsToSegments(X, L, atol=1.e-4):
     Points and lines are first converted into nearly degenerate triangles
     which are then used by vmtkDistanceOfSurface.
     """
-    SX = TriSurface(X, arange(X.shape[0]).reshape(-1, 1)*ones(3, dtype=int).reshape(1, -1))
+    SX = TriSurface(X, np.arange(X.shape[0]).reshape(-1, 1)*ones(3, dtype=int).reshape(1, -1))
     from pyformex.geomtools import anyPerpendicularVector
     Lf = L.coords[L.elems]
     L0, L1 = Lf[:, 0], Lf[:, 1]

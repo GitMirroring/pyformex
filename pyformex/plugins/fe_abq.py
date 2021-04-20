@@ -2243,7 +2243,7 @@ def writeAmplitude(fil, prop):
     P=PropertyDB()
     t=[0,1]
     a=[0,0.5]
-    amp = Amplitude(data=column_stack([t,a]))
+    amp = Amplitude(data=np.column_stack([t,a]))
     P.Prop(amplitude=amp,name='ampl1',options='definition=TABULAR,smooth=0.1')
 
     """

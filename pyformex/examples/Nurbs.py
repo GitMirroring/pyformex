@@ -111,7 +111,7 @@ def run():
             draw(N.knotPoints(), color=c, marksize=5)
 
     n = 100
-    u = arange(n+1)*1.0/n
+    u = np.arange(n+1)*1.0/n
     x = N.pointsAt(u)
     draw(x)
 

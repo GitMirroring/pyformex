@@ -85,9 +85,9 @@ def run():
     else:
         tol = 0.01
         d = x1.distanceFromPoint(x1[0])
-        w = where((d > 0.5+tol) * (d < 1.0 - tol))[0]
+        w = np.where((d > 0.5+tol) * (d < 1.0 - tol))[0]
         x1[w] = x1.projectOnSphere(0.5)[w]
-        w = where(d > 1.+tol)[0]
+        w = np.where(d > 1.+tol)[0]
         x1[w] = x1.projectOnSphere(1.)[w]
 
     clear()
