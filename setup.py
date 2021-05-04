@@ -60,9 +60,9 @@ ext_modules = [Extension('pyformex/lib/%s'%m,
 
 
 class BuildFailed(Exception):
+    def __init__(self, msg):
+        Exception.__init__(self,msg)
 
-    def __init__(self):
-        self.cause = sys.exc_info()[1] # work around py 2/3 different syntax
 
 def status_msgs(*msgs):
     """Print status messages"""
@@ -246,23 +246,19 @@ except ValueError:
 
 # Try with compilation
 if accel:
+    print("Run with accel")
     try:
         run_setup(accel)
-    except BuildFailed:
-        exc = sys.exc_info()[1] # work around py 2/3 different syntax
-        status_msgs(
-            exc.cause,
+    except BuildFailed as e:
+        status_msgs(e,
             "WARNING: The acceleration library could not be compiled, "
             "I will retry without them.")
         sys.exit()
 
 else:
     # Run without compilation
+    print("Run without accel")
     run_setup(False)
     status_msgs("WARNING: Building without the acceleration library")
-
-# Final messages
-
-# status_msgs("NOTE: You should also run the command 'make -C pyformex/extra build install' to build and install some extra executables used by pyFormex.")
 
 # End

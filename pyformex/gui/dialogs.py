@@ -118,6 +118,7 @@ class FileDialog(Dialog):
                  caption="pyFormex File Dialog",
                  **kargs):
         """Create the dialog."""
+        print(f"FILEDIALOG mode {mode} kargs {kargs}")
         items=[
             _I('filename', path, itemtype='file', filter=filter, mode=mode,
                compr=compr, auto_suffix=auto_suffix, sidebar=sidebar, text=''),
@@ -168,22 +169,28 @@ class GeometryFileDialog(FileDialog):
     """
     def __init__(self, path=None, filter='pgf', *,
                  fmode='binary', compression=4,
-                 access=None, convert=True,
+                 intend=None, convert=True,
                  **kargs):
         """Create the dialog."""
+        print(f"KARGS1 {kargs}")
         kargs.setdefault('caption', "pyFormex Geometry File Dialog")
-        exist = kargs.get('exist', False)
-        if access is None:
-            access = ['rw', 'r'] if exist else ['wr', 'rw', 'w', 'r']
+        # TODO: should set mode based on access and exist
+        kargs['mode'] = 'file'
+        exist = kargs.setdefault('exist', False)
+        if intend == 'r':
+            access = ['r']
+        elif intend == 'w':
+            access = ['wr', 'rw', 'w']
+        else:
+            access = ['wr', 'rw', 'w', 'r']
         extra = [
             _I('access', itemtype='radio', text="Access Mode", choices=access,
                spacer='r',
                tooltip="wr=read if exist; rw=must exist; w=overwrite; r=readonly"
-            ),
-        ]
-        if mode=='file':
+            )]
+        if 'w' in access:
             extra.extend([
-                _I('mode', fmode, itemtype='radio', text="Mode",
+                _I('mode', fmode, itemtype='radio', text="Write mode",
                    choices=['binary', 'ascii', 'short lines ascii'],
                    tooltip="'binary' produces smaller files, "
                    "'short lines ascii' is easier to edit, "
@@ -196,6 +203,7 @@ class GeometryFileDialog(FileDialog):
                    "files, but higher load and save times."
                 )
             ])
+        print(f"KARGS2 {kargs}")
         super().__init__(path, filter='pgf', extra=extra, **kargs)
 
 

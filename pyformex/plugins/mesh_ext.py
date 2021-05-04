@@ -40,47 +40,16 @@ from pyformex.elements import ElementType
 
 # If any of these functions is useful, they should be incorporated in elements
 
-# This is incorrect and insecure
-# BV: Not sure what this should be??
-linearElements = [e.name() for e in ElementType.default.values()] # ['line2','tri3','quad4','tet4','wedge6','hex8']
-
-# This does not work for all elements
-def elNameLinear(elname):
-    """Return the linear element name
-
-    E.g. quad8 -> quad4
-    """
-    i = [elname[:3] == l[:3] for l in linearElements]
-    i = np.where(i)[0][0]
-    return linearElements[i]
-
-# This does not work for all elements
-def isLinear(self):
-    """Return True if the element is a linear element"""
-    return self.elName() in linearElements
-
-# This does not work for all elements
-# It should probably be left to the user
-# Or we have to add data to elements that specify possible
-# toLinear transforms.
-def convertToLinear(self, fuse=False):
-    """Return the linear conversion of the mesh
-
-    E.g. if self.elName is quad8 the mesh is converted to quad4
-    """
-    return self.convert(totype=elNameLinear(self.elName()), fuse=fuse)
-
-# Better leave this to the user
-# There is no guarantee tha we can convert to linear nor back.
 def subdivideLinear(self, ndiv, fuse=True):
     """Linear subdivision
 
-    A supra-linear mesh is first converted to linear mesh, then subdivided and converted back.
+    A nonlinear mesh is first converted to linear mesh, then subdivided and
+    converted back.
     """
-    if isLinear(self):
+    if self.elType().isLinear():
         return self.subdivide(*ndiv, fuse=fuse)
     elname = self.elName()
-    M = convertToLinear(self, fuse=fuse)
+    M = self.convert('linear', fuse=fuse)
     M = M.subdivide(*ndiv, fuse=fuse)
     return M.convert(elname, fuse=fuse)
 
@@ -179,77 +148,6 @@ def scaledJacobian(self, scaled=True, blksize=100000):
         normvol = np.prod(arraytools.length(cvacre), axis=0).reshape(ne, nc)
         Jscaled = J/normvol
         return Jscaled.min(axis=1)
-
-
-
-
-# BV:
-# - name is misleading with other nodal averaging methods (which average
-#   the nodal values at the same point, but obtained from different elems)
-# - docstring still does not compile: the example script should go to
-#   the example directory, as a pyFormex example
-# - should be generalized: not only adjacency over edges
-# - should be merged with smooth method
-
-#GDS:
-# - this is an image-processing function: see http://www.markschulze.net/java/meanmed.html
-# - it should probably be renamed Field.mean() or Field.meanFilter() and placed in fields.py
-# - it should be working also for fields defined at elem centers
-# - leter a similar function can be added: medianFilter()
-
-# BV: this looks like a smoothing function. Is it?
-#     If so, it should be merged with other smoothing filters
-#
-
-
-def nodalAveraging(self, val, iter=1, mask=None, includeself=False):
-    """_Replace a nodal value with the mean value of the adjacent nodes.
-
-    Parameters:
-
-    `val` : 1D float array of self.ncoords()
-    `includeself` : bool, if True, the node will take part to the averaging process.
-    `iter` : int, how many times the averaging procedure should be iterated.
-    `mask` : either None or a boolean array or index flagging the nodes of which
-      the value has to be changed. If None, all nodal values are replaced.
-
-    This function could be used to apply blurring on a image,
-    or smooth sharp variations on a countour plot.
-
-    Example:
-
-      3(5.0)---6(4.0)---2(3.3)
-      |        |        |
-      |        |        |
-      7(6.5)---8(3.2)---5(8.0)
-      |        |        |
-      |        |        |
-      0(1.0)---4(1.2)---1(2.2)
-
-    node 8 is adjacent via edge to nodes 4,5,6,7.
-    One avg iteration with includeself=False will give val[8] = (1.2+8.0+4.0+6.5)/4. = 4.925
-    One avg iteration with includeself=True will give val[8] = (1.2+8.0+4.0+6.5+3.2)/5. = 4.580
-    """
-
-    avgval = arraytools.checkArray1D(val, kind='f', size=self.ncoords())
-    if iter==0:
-        return avgval
-    nadj = self.getEdges().adjacency(kind='n')
-    if includeself:
-        nadj = np.concatenate([nadj, np.arange(alen(nadj)).reshape(-1, 1)], axis=1)
-    inadj = nadj>=0  # False if == -1
-    lnadj = inadj.sum(axis=1)  # nr of adjacent nodes
-
-    lnadj = lnadj.astype(np.float32)  # NEEDED!!!, otherwise it becomes float64 and fails if mask is not None !
-
-    if mask is None:
-        for j in range(iter):
-            avgval = np.sum(avgval[nadj]*inadj, axis=1)/lnadj  # multiplying by inadj set to zero the values where nadj==-1
-    else:
-        for j in range(iter):
-            avgval[mask] = (np.sum(avgval[nadj]*inadj, axis=1)/lnadj)[mask]
-    return avgval
-
 
 
 ####
@@ -395,40 +293,11 @@ def fixNormals2(self, outwards=True):
                 S = S.reverse(np.where(parts==p)[0])
     return S
 
-
-########### Deprecated #####################
-
-
-# BV:
-# While this function seems to make sense, it should be avoided
-# The creator of the mesh normally KNOWS the correct connectivity,
-# and should immediately fix it, instead of calculating it from
-# coordinate data
-# It could be used in a general Mesh checking/fixing utility
-
-
-@utils.deprecated_future()
-def correctHexMeshOrientation(hm):
-    """_hexahedral elements have an orientation.
-
-    Some geometrical transformation (e.g. reflect) may produce
-    inconsistent orientation, which results in negative (signed)
-    volume of the hexahedral (triple product).
-    This function fixes the hexahedrals without orientation.
-    """
-    from pyformex.formex import vectorTripleProduct
-    hf=hm.coords[hm.elems]
-    tp=vectorTripleProduct(hf[:, 1]-hf[:, 0], hf[:, 2]-hf[:, 1], hf[:, 4]-hf[:, 0])  # from formex.py
-    hm.elems[tp<0.]=hm.elems[tp<0.][:,  [4, 5, 6, 7, 0, 1, 2, 3]]
-    return hm
-
-
 #####################################################
 #
 # Install
 #
 Mesh.scaledJacobian = scaledJacobian
-Mesh.nodalAveraging = nodalAveraging
 Mesh.fixNormals2 = fixNormals2
 Mesh.subdivideIsopar = subdivideIsopar
 # End

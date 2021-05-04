@@ -352,7 +352,7 @@ class TriSurface(Mesh):
             ftype, compr = Path('a.'+ftype).ftype_compr()
 
         if ftype == 'off':
-            data = fileread.readOFF(fn)
+            data = fileread.readOFF(fn)[:2]
         elif ftype == 'gts':
             data = fileread.readGTS(fn)
         elif ftype == 'stl':

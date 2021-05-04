@@ -598,6 +598,12 @@ class ElementType():
         return "ElementType %s: ndim=%s, nplex=%s, nedges=%s, nfaces=%s" % (
             self._name, self.ndim, self.nplex(), self.nedges(), self.nfaces())
 
+    def isLinear(self):
+        return (
+            hasattr(self, 'conversions') and
+            self.conversions.get('linear', '') == self.name()
+            )
+
     @classmethod
     def list(clas, ndim=None, types=False):
         """Return a list of available ElementTypes.
@@ -1737,6 +1743,7 @@ ElementType.default = {
 # element type conversions
 ##########################
 Line2.conversions = {
+    'linear': 'line2',
     'line3': [('a', [(0, 1)]),
                ('s', [(0, 2, 1)]),
     ],
@@ -1744,10 +1751,12 @@ Line2.conversions = {
                  ('s', [(0, 2), (2, 1)]), ],
 }
 Line3.conversions = {
+    'linear': 'line2',
     'line2': [('s', [(0, 2)]), ],
     'line2-2': [('s', [(0, 1), (1, 2)]), ],
 }
 Tri3.conversions =  {
+    'linear': 'tri3',
     'tri3-3': [('a', [(0, 1, 2), ]),
                 ('s', [(0, 1, 3), (1, 2, 3), (2, 0, 3)]),
     ],
@@ -1756,6 +1765,7 @@ Tri3.conversions =  {
     'quad4': [('v', 'tri6'), ],
 }
 Tri6.conversions = {
+    'linear': 'tri3',
     'tri3': [('s', [(0, 1, 2)]), ],
     'tri3-4': [('s', [(0, 3, 5), (3, 1, 4), (4, 2, 5), (3, 4, 5)]), ],
     'quad4': [('a', [(0, 1, 2), ]),
@@ -1763,6 +1773,7 @@ Tri6.conversions = {
     ],
 }
 Quad4.conversions = {
+    'linear': 'quad4',
     'tri3': 'tri3-u',
     'tri3-r': [('r', ['tri3-u', 'tri3-d']), ],
     'tri3-u': [('s', [(0, 1, 2), (2, 3, 0)]), ],
@@ -1776,6 +1787,7 @@ Quad4.conversions = {
     'quad9': [('v', 'quad8'), ],
 }
 Quad6.conversions = {
+    'linear': 'quad4',
     'tri3': [('v', 'quad4'), ],
     'quad4': [('s', [(0, 4, 5, 3), (4, 1, 2, 5)]), ],
     'quad8': [('a', [(0, 3), (1, 2)]),
@@ -1783,6 +1795,7 @@ Quad6.conversions = {
     'quad9': [('a', [(0, 3), (1, 2), (4, 5)]), ],
 }
 Quad8.conversions = {
+    'linear': 'quad4',
     'tri3': [('v', 'quad9'), ],
     'tri3-v': [('s', [(0, 4, 7), (1, 5, 4), (2, 6, 5),
                       (3, 7, 6), (5, 6, 4), (7, 4, 6)]), ],
@@ -1793,6 +1806,7 @@ Quad8.conversions = {
     'quad9': [('a', [(4, 5, 6, 7)]), ],
 }
 Quad9.conversions = {
+    'linear': 'quad4',
     'quad8': [('s', [(0, 1, 2, 3, 4, 5, 6, 7)]), ],
     'quad4': [('v', 'quad8'), ],
     'quad4-4': [
@@ -1804,6 +1818,7 @@ Quad9.conversions = {
                         (2, 6, 8), (6, 3, 8), (3, 7, 8), (7, 0, 8)]), ],
 }
 Tet4.conversions = {
+    'linear': 'tet4',
     'tet4-4': [
         ('a', [(0, 1, 2, 3)]),
         ('s', [(0, 1, 2, 4), (0, 3, 1, 4), (1, 3, 2, 4), (2, 3, 0, 4)]), ],
@@ -1813,18 +1828,21 @@ Tet4.conversions = {
     'hex8': [('v', 'tet15'), ],
 }
 Tet10.conversions = {
+    'linear': 'tet4',
     'tet4':  [('s', [(0, 1, 2, 3,)]), ],
     'tet14': [('a', [(0, 1, 2), (0, 2, 3), (0, 3, 1), (1, 2, 3), ]), ],
     'tet15': [('v', 'tet14'), ],
     'hex8': [('v', 'tet15'), ],
 }
 Tet14.conversions = {
+    'linear': 'tet4',
     'tet10': [('s', [(0, 1, 2, 3, 4, 5, 6, 7, 8, 9)]), ],
     'tet4': [('v', 'tet10'), ],
     'tet15': [('a', [(0, 1, 2, 3), ]), ],
     'hex8': [('v', 'tet15'), ],
 }
 Tet15.conversions = {
+    'linear': 'tet4',
     'tet14':  [('s', [(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13)]), ],
     'tet10':  [('v', 'tet14'), ],
     'tet4':  [('v', 'tet10'), ],
@@ -1833,6 +1851,7 @@ Tet15.conversions = {
                (5, 10, 7, 2, 11, 14, 13, 8), (6, 12, 14, 11, 3, 9, 13, 8)]), ],
 }
 Wedge6.conversions = {
+    'linear': 'wedge6',
     'tet4': 'tet4-3',
     # tet4-3 is a compatible tet4-3 scheme
     'tet4-3': [('x', 'wedge6_tet4'), ],
@@ -1856,6 +1875,7 @@ Wedge6.conversions = {
                (3, 7, 8, 5), (3, 4, 7, 5), (3, 6, 7, 4)]), ],
 }
 Hex8.conversions = {
+    'linear': 'hex8',
     'wedge6': [('s', [(0, 1, 2, 4, 5, 6), (2, 3, 0, 6, 7, 4)]), ],
     'wedge6-r': [('s', [(0, 4, 5, 3, 7, 6), (0, 5, 1, 3, 6, 2)]), ],
     'tet4': 'tet4-24',
@@ -1887,11 +1907,14 @@ Hex8.conversions = {
     'hex27': [('v', 'hex20'), ],
 }
 Hex16.conversions = {
+    'linear': 'hex8',
+    'hex8': [('v', 'hex20'), ],
     'hex20': [('a', [(0, 4), (1, 5), (2, 6), (3, 7)]),
                ('s', [(0, 1, 2, 3, 4, 5, 6, 7, 8, 9,
                        10, 11, 12, 13, 14, 15, 16, 17, 18, 19)])],
 }
 Hex20.conversions = {
+    'linear': 'hex8',
     'hex8': [('s', [(0, 1, 2, 3, 4, 5, 6, 7)]), ],
     'hex8-8': [('v', 'hex27'), ],
     'hex27': [('a', [(8, 9, 10, 11), (8, 17, 12, 16), (11, 19, 15, 16),
@@ -1903,6 +1926,7 @@ Hex20.conversions = {
     'tet4': [('v', 'hex8'), ],
 }
 Hex27.conversions = {
+    'linear': 'hex8',
     'hex8-8': [('s', [(0, 1, 4, 3, 9, 10, 13, 12),
                       (1, 2, 5, 4, 10, 11, 14, 13),
                       (3, 4, 7, 6, 12, 13, 16, 15),
@@ -1976,11 +2000,6 @@ Wedge6.degenerate = {
            (((0, 3), (2, 5)), (0, 1, 2, 4)),
            (((1, 4), (2, 5)), (0, 1, 2, 3)), ],
 }
-
-
-# @utils.deprecated_by("elementType","ElementType.get")
-# def elementType(*args,**kargs):
-#     return ElementType.get(*args,**kargs)
 
 
 # End

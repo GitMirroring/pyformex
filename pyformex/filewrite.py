@@ -153,12 +153,23 @@ def writeOFF(fn, mesh):
     pf.verbose(1, f"Write OFF file {fn}")
     coords = mesh.coords
     elems = mesh.elems
+    ncoords = coords.shape[0]
+    if mesh.nplex() == 3:
+        nelems = elems.shape[0]
+        nedges = 0
+    elif mesh.nplex() == 2:
+        nelems = 0
+        nedges = elems.shape[0]
+    else:
+        raise ValueError("Can only write Tri3 or Line2 meshes to OFF format")
     with utils.File(fn, 'wb') as fil:
         writeText(fil, "OFF\n")
-        writeText(fil, "%d %d 0\n" % (coords.shape[0], elems.shape[0]))
+        # don't write comments: we can't read it yet
+        # fil.write("# OFF file written by %s\n" % pf.Version())
+        writeText(fil, f"{ncoords} {nelems} {nedges}\n")
         writeData(fil, coords, fmt='%s', sep=' ')
-        nelems = np.full_like(elems[:, :1], elems.shape[1])
-        elemdata = np.column_stack([nelems, elems])
+        plex = np.full_like(elems[:, :1], elems.shape[1])
+        elemdata = np.column_stack([plex, elems])
         writeData(fil, elemdata, fmt='%i', sep=' ')
     pf.verbose(2, f"File size: {fn.size()} bytes")
 
@@ -186,7 +197,7 @@ def writeOBJ(fn, mesh, name=None):
     >>> M = Mesh(eltype='quad4').convert('tri3-u')
     >>> writeOBJ(f, M, name='test')
     >>> print(f.read_text())
-    # .obj file written by pyFormex ...
+    # OBJ file written by pyFormex ...
     o test
     v 0.0 0.0 0.0
     v 1.0 0.0 0.0
@@ -205,7 +216,7 @@ def writeOBJ(fn, mesh, name=None):
     if name is None and hasattr(mesh, 'attrib'):
         name = mesh.attrib.name
     with utils.File(fn, 'w') as fil:
-        fil.write("# .obj file written by %s\n" % pf.Version())
+        fil.write("# OBJ file written by %s\n" % pf.Version())
         if name is not None:
             fil.write("o %s\n" % str(name))
         for v in coords:

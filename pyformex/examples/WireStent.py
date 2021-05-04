@@ -33,7 +33,8 @@ _level = 'normal'
 _topics = ['geometry']
 _techniques = ['dialog', 'persistence', 'color']
 
-_mydata = '_WireStent_data_'
+_name = 'WireStent'
+_data = _name +'_data'
 
 from pyformex.gui.draw import *
 
@@ -72,6 +73,7 @@ class DoubleHelixStent(object):
     """
     def __init__(self, De, L, d, nx, be, ds=0.0, nb=4, connectors=True):
         """Create the Wire Stent."""
+        print(De, L, d, nx, be)
         D = De - 2*d - ds
         r = 0.5*D
         dz = 0.5*(ds+d)
@@ -102,7 +104,8 @@ class DoubleHelixStent(object):
         dx, dy = base.bbox()[1][:2]
         F = base.replicm((nx, ny), (dx, dy))
         # fold it into a cylinder
-        self.F = F.translate([0., 0., r]).cylindrical(dir=[2, 0, 1], scale=[1., 360./(nx*dx), p/nx/dy])
+        self.F = F.translate([0., 0., r]).cylindrical(
+            dir=[2, 0, 1], scale=[1., 360./(nx*dx), p/nx/dy])
         self.ny = ny
 
     def getFormex(self):
@@ -122,8 +125,9 @@ class DoubleHelixStent(object):
         M = self.F.toMesh()
         ML = [M.selectProp(i) for i in [1, 3]]
         wires = [Mi.elems.chained() for Mi in ML]
-        wireaxes = [[Formex(Mi.coords[wi]) for wi in wiresi] for Mi, wiresi in zip(ML, wires)]
-        wireaxes = [[w.toCurve() for w in wi] for wi in wireaxes]
+        wireaxes = [[Formex(Mi.coords[wi]) for wi in wiresi]
+                    for Mi, wiresi in zip(ML, wires)]
+        wireaxes = [List([w.toCurve() for w in wi]) for wi in wireaxes]
         return wireaxes
 
 
@@ -132,46 +136,39 @@ def run():
     wireframe()
     reset()
 
-    dia = Dialog([
+    dia = Dialog(caption=_name, store=pf.PF.get(_data,{}), save=_data, items=[
+        _I('De', 10., text='External diameter of the stent'),
         _I('L', 80., text='Length of the stent'),
-        _I('D', 10., text='Diameter of the stent'),
-        _I('n', 12, text='Total number of wires'),
-        _I('b', 30., text='Pitch angle of the wires'),
+        _I('nx', 6, min=1, text='Number of wires in a single winding direction '),
         _I('d', 0.2, text='Diameter of the wires'),
-        _I('show', itemtype='radio', choices=['Formex', 'Curves']),
+        _I('be', 30., text='Pitch angle of the wires'),
+        _I('show', itemtype='radio', choices=['Mesh', 'Formex', 'Curves'],
+           text='Export as'),
         ])
-
-    if _mydata in pf.PF:
-        dia.updateData(pf.PF[_mydata])
-
     res = dia.getResults()
-    pf.PF[_mydata] = res
-
     if not res:
         return
 
-    globals().update(res)
-    if (n % 2) != 0:
-        warning('Number of wires must be even!')
-        return
-
-    nx = n // 2
-
-    H = DoubleHelixStent(D, L, d, nx, b)
+    show = res.pop('show')
+    H = DoubleHelixStent(**res)
     clear()
     smooth()
     view('iso')
 
-    if show=='Formex':
-        F = H.getFormex()
-        draw(F)
-
-    else:
+    if show=='Curves':
         wires = H.getWireAxes()
         # Draw the clockwise and anticlockwise wires with different color
         draw(wires[0], color='black')
         draw(wires[1], color='magenta')
+        pf.PF[_name+'_curves'] = wires[0]
+    else:
+        F = H.getFormex()
+        if show=='Mesh':
+            F = F.toMesh()
+        draw(F)
+        pf.PF[_name] = F
 
 if __name__ == '__draw__':
     run()
+
 # End

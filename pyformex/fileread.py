@@ -81,6 +81,7 @@ def readOFF(filename):
     Note
     ----
     All the faces in the file should have 3 vertices.
+    There should be no comments lines on the file.
 
     Parameters
     ----------
@@ -102,7 +103,7 @@ def readOFF(filename):
     >>> f = Path('test_filewrite.off')
     >>> M = Mesh(eltype='quad4').convert('tri3-u')
     >>> writeOFF(f, M)
-    >>> coords, elems = readOFF(f)
+    >>> coords, elems = readOFF(f)[:2]
     >>> print(coords)
     [[ 0.  0.  0.]
      [ 1.  0.  0.]
@@ -119,11 +120,19 @@ def readOFF(filename):
         if head != "OFF":
             raise ValueError(f"{filename} is not an OFF file!")
         nnodes, nelems, nedges = [int(i) for i in fil.readline().split()]
-        nodes = np.fromfile(file=fil, dtype=at.Float, count=3 * nnodes, sep=' ')
+        coords = np.fromfile(file=fil, dtype=at.Float, count=3 * nnodes, sep=' ')
         # elems have number of vertices + 3 vertex numbers
         elems = np.fromfile(file=fil, dtype=np.int32, count=4 * nelems, sep=' ')
+        # edges have number of vertices + 2 vertex numbers
+        edges = np.fromfile(file=fil, dtype=np.int32, count=3 * nedges, sep=' ')
     pf.verbose(2, f"Got {nnodes} nodes and {nelems} elems")
-    return nodes.reshape((-1, 3)), elems.reshape((-1, 4))[:, 1:]
+    coords = coords.reshape(nnodes, 3)
+    elems = elems.reshape(nelems, 4)
+    edges = edges.reshape(nedges, 3)
+    if (elems[:,0] != 3).any() or (edges[:,0] != 2).any():
+        raise ValueError("Currently we can only read OFF files consisting"
+                         "off pure triangles and files (sorted).")
+    return coords, elems[:, 1:], edges[:, 1:]
 
 
 def readOBJ(filename, mplex=None):
@@ -194,7 +203,7 @@ def readOBJ(filename, mplex=None):
             # We currently skip texture and normals
             if typ == 'v':
                 coords[''].append([float(d) for d in data])
-            elif typ == 'f':
+            elif typ in 'lf':
                 data = [vertex_data(d)[0] for d in data]
                 nplex = len(data)
                 if nplex not in elems:
@@ -210,6 +219,8 @@ def readOBJ(filename, mplex=None):
                      for k in elems if len(elems[k]) > 0)
     except:
         raise ValueError("This file is too complex for our current .OBJ reader")
+    if not faces:
+        raise ValueError("Could not read any faces or lines")
     if mplex and max(faces) > mplex:
         faces = splitPolygon(coords, faces, mplex)
 

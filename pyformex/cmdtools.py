@@ -331,6 +331,9 @@ def run_doctest(modules):
         todo.remove(m)
         todo.append(m)
 
+    # Remove modules that we can not test:
+    todo = [ m for m in todo if 'vtk' not in m and 'vmtk' not in m ]
+
     pf.debug(f"Final list of modules to test: {todo}", pf.DEBUG.DOCTEST)
     # Now perform the tests
     FAILED, failed, attempted = 0, 0, 0
@@ -348,7 +351,7 @@ def run_doctest(modules):
     if len(todo) > 1:
         print('-'*60)
         print(f"Totals: attempted={attempted} tests, failed={failed} tests, "
-              f"FAILED={FAILED} modules")
+              f"FAILED={FAILED}/{len(todo)} modules")
 
 
 def doctest_module(module):

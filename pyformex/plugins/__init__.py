@@ -164,17 +164,12 @@ PluginMenu('Jobs')
 PluginMenu('Postproc')
 
 
-# def create_plugin_menu(parent=None, before=None):
-#     from pyformex.gui import menu
-#     loadmenu = menu.Menu('&Load plugins', parent=parent, before=before)
-#     loadactions = menu.ActionList(function=load, menu=loadmenu)
-#     for name, text in PluginMenu.list():
-#         loadactions.add(name, icon=None, text=text)
-#     return loadactions
-
-
 def loadConfiguredPlugins(ok_plugins=None):
-    print("LOAD CONFIGURED PLUGINS")
+    """Load or unload plugin menus.
+
+    Loads the specified plugins and unloads all others. If None
+    specified, load the user configured plugins.
+    """
     if ok_plugins is None:
         ok_plugins = pf.cfg['gui/pluginmenus']
         pf.debug("Configured plugins: %s" % ok_plugins, pf.DEBUG.PLUGIN)
@@ -186,7 +181,6 @@ def loadConfiguredPlugins(ok_plugins=None):
         else:
             pf.debug("  Closing plugin menu: %s" % p, pf.DEBUG.PLUGIN)
             p.close()
-
 
 
 # End

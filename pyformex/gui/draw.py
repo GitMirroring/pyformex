@@ -430,8 +430,9 @@ def askFile(path=None, filter='all', *, mode='file', compr=False,
         _Dialog = dialogs.GeometryFileDialog
     else:
         _Dialog = dialogs.FileDialog
+        kargs['extra'] = extra
     w = _Dialog(path, filter, mode=mode, compr=compr,
-                caption=caption, sidebar=sidebar, extra=extra, **kargs)
+                caption=caption, sidebar=sidebar, **kargs)
     res = w.getResults(timeout=timeout)
     pf.GUI.update()
     pf.app.processEvents()

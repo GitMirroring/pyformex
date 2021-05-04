@@ -2113,7 +2113,10 @@ class Dialog(QtWidgets.QDialog):
         A dict where the initial values of all items are stored. If
         specified, the items argument does not need to specify the initial
         value of each item: it will be taken from the store, with the
-        name of the item as key.
+        name of the item as key. If a value is still specified, it takes
+        precedence over the value in the store, unless the ``save``
+        argument has been provided, in which case the stored value has
+        precedence. See notes.
     prefix: str, optional
         If specified, the names of the input items will be prefixed with
         this string in the returned dialog results.
@@ -2126,7 +2129,13 @@ class Dialog(QtWidgets.QDialog):
         with keys being the specified or autoprefixed ones.
         If False, the results will be structured: the value of a tab
         or a group is a dictionary with the results of its fields.
-        The default value is equal to the value of autoprefix.
+        If not provided, its value is set equal to that of autoprefix.
+    save: str, optional
+        If not None, the results are stored in the current project with
+        this string as a key. Combining this and ``store=pf.PF[save]``
+        to easily get persistence of data between different invocations
+        of the same Dialog. Saving the project to a file will even give
+        persistence over different pyFormex sessions.
     scroll: bool, optional
         If True, the input form will be put inside a scroll area, making
         the form scrollable in case it has so many fields that theyt are
@@ -2161,9 +2170,22 @@ class Dialog(QtWidgets.QDialog):
         operation modus is to not use a timeout, the user can just test
         the results dict, and if it contains anything, it are valid results.
 
+    Notes
+    -----
+    A clever combination of the ``store`` and ``save`` arguments allow to
+    easily get automatic persistence of the entered dialog data, without
+    having to put the initial defaults into the store first::
+
+        Dialog(items=..., store=pf.PF.get('some_id', {}), save='some_id')
+
+    On the first invocation, if 'some_id' is not in the project (pf.PF),
+    the values will be taken from the specified items, and the validated
+    results will be save in pf.PF['some_id']. On next invocations, these
+    values will override the defaults. Saving the project will make the
+    data pesistent over pyFormex sessions.
+
     Examples
     --------
-
     See the :doc:`../input-dialogs`.
 
     """
@@ -2174,6 +2196,7 @@ class Dialog(QtWidgets.QDialog):
                  actions=None, default=None, message=None,
                  caption=None, parent=None, modal=None, #flags=None,
                  store=None, prefix='', autoprefix=False, flat=None,
+                 save=None,
                  scroll=False, buttonsattop=pf.cfg['gui/buttonsattop'],
                  size=None, #align_right=False,
     ):
@@ -2240,10 +2263,8 @@ class Dialog(QtWidgets.QDialog):
         self.autoname = utils.autoName('input')
         self.prefix = prefix
         self.autoprefix = autoprefix
-        if flat is None:
-            self.flat = self.autoprefix
-        else:
-            self.flat = flat
+        self.flat = self.autoprefix if flat is None else flat
+        self.save = save if save is None else str(save)
         self.tab = None  # tabwidget for all the tabs in this form
         self.actions = None # The actions box for this form
 
@@ -2485,7 +2506,7 @@ class Dialog(QtWidgets.QDialog):
         item['name'] = prefix + item.get('name', next(self.autoname))
         if 'value' not in item:
             item['value'] = None
-        if item['value'] is None:
+        if self.save or item['value'] is None:
            if self.store is not None:
                 # DO NOT USE item['name'] in self.store HERE
                 # because a Config might be used  as store
@@ -2673,6 +2694,8 @@ class Dialog(QtWidgets.QDialog):
                 self.valid = False
                 fld.showError(True, msg=str(e))
             self.results[fld.name()] = val
+        if self.save is not None:
+            pf.PF[self.save] = self.results
         return self.valid
 
 

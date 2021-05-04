@@ -98,14 +98,16 @@ def objectInfo(obj, info):
 
 ####### Annotation functions ########
 
+_my_annotations = {}
+
 def annotation(name):
     """Decorator function to register an annotation"""
     def decorator(func):
-        kargs = {name: func}
-        pf.GS.registerAnnotation(**kargs)
+        _my_annotations[name] = func
+        #kargs = {name: func}
+        #pf.GS.registerAnnotation(**kargs)
         return func
     return decorator
-
 
 @annotation('Object name')
 def draw_object_name(n):
@@ -164,7 +166,7 @@ def draw_convex_hull2D(n):
     pf.PF['_convex_hull_2D'] = H = [named(n).convexHull(i) for i in range(3)]
     draw(H, color='green')
 
-####### TriSurfce annotation functions ########
+####### TriSurface annotation functions ########
 
 @annotation('Surface Normals')
 def draw_normals(n, avg=False):
@@ -224,7 +226,7 @@ def set_selection(clas='geometry'):
 ##################### read and write ##########################
 
 # TODO: this should be moved to core (in script?)
-def readGeometry(filename, filetype=None, **kargs):
+def readGeometry(filename, filetype=None, target=None, **kargs):
     """Read geometry from a stored file.
 
     This is a wrapper function over several other functions specialized
@@ -261,8 +263,22 @@ def readGeometry(filename, filetype=None, **kargs):
     elif filetype == 'pzf':
         res = saveload.loadPZF(filename)
 
-    elif filetype in ['obj', 'ply']:
-        reader = {'obj':fileread.readOBJ, 'ply':fileread.readPLY}[filetype]
+    # TODO: this is currently uncommented because our
+    #       readOFF reader can currently only read pure trisurfaces
+    #       (and without comments).
+    elif filetype == 'off' and target != 'surface':
+        coords, faces, edges = fileread.readOFF(filename)
+        coords = Coords(coords)
+        for elems in [faces, edges]:
+            if elems.shape[0] > 0:
+                name = next(utils.autoName(Mesh))
+                els = Elems(elems, eltype=None)
+                mesh = Mesh(coords, els)
+                res[f"{name}-{mesh.elems.eltype}"] = mesh
+
+    elif filetype in ['obj', 'ply'] and target != 'surface':
+        reader = {'obj':fileread.readOBJ,
+                  'ply':fileread.readPLY}[filetype]
         coords, elems = reader(filename, mplex=kargs.get('mplex',None))
         coords = Coords(coords)
         name = next(utils.autoName(Mesh))
@@ -302,34 +318,31 @@ def readGeometry(filename, filetype=None, **kargs):
     return res
 
 
-def importGeometry(select=True, draw=True, ftype=None, compr=False):
+def importGeometry(select=True, draw=True, ftype=None, compr=False, target=None):
     """Read geometry from file.
 
     If select is True (default), the imported geometry becomes the current
     selection.
     If select and draw are True (default), the selection is drawn.
     """
+    from pyformex.gui.dialogs import FileDialog
     if ftype is None:
-        ftype = ['pgf', 'pyf', 'pzf', 'surface', 'poly', 'off', 'stl', 'gts', 'smesh', 'neu', 'inp', 'all']
+        ftype = ['pgf', 'pyf', 'pzf', 'poly', 'surface', 'off', 'stl', 'gts', 'smesh', 'neu', 'inp', 'all']
     elif isinstance(ftype, list):
         pass
     else:
         ftype = [ftype]
     cur = pf.cfg['workdir']
-    #fn = askFilename(cur=cur, filter=ftype, compr=compr)
-    from pyformex.gui.dialogs import FileDialog
-    #print(ftype)
     if ftype == ['poly']:
         extra = [_I('mplex', 4)]
     else:
         extra = []
-    #print(extra)
     dia = FileDialog(filter=ftype, mode='exist', extra=extra, compr=compr)
     res = dia.getResults()
     if res:
         print("Reading geometry file %s" % res['filename'])
         with busyCursor():
-            res = readGeometry(**res)
+            res = readGeometry(**res, target=target)
             export(res)
         print("Items read: %s" % ', '.join(["'%s'(%s)" % (k, res[k].__class__.__name__) for k in res]))
         if select:
@@ -366,14 +379,15 @@ def importPzf(_canvas=True, _camera=True):
     else:
         zoomAll()
 
+def importPoly():
+    importGeometry(ftype=['poly'])
+
 def importSurface():
-    importGeometry(ftype=['surface', 'pgf', 'vtk', 'all'], compr=True)
+    importGeometry(ftype=['surface', 'pgf', 'vtk', 'all'], compr=True,
+                   target='surface')
 
 def importObj():
     importGeometry(ftype='obj')
-
-def importPoly():
-    importGeometry(ftype=['poly'])
 
 def importInp():
     importGeometry(ftype='inp')
@@ -1333,6 +1347,9 @@ def toggleNumbersOntop():
 
 def create_menu(before='help'):
     """Create the plugin menu."""
+    # Register the annotations
+    pf.GS.registerAnnotation(**_my_annotations)
+
     annotations_menu = [
         (f, selection.toggleAnnotation,
          dict(checkable=True, checked=selection.hasAnnotation(f), data=f))
@@ -1348,8 +1365,8 @@ def create_menu(before='help'):
         ("&Import ", [
             (utils.fileDescription('pzf').replace('z', '&z'), importPzf),
             (utils.fileDescription('pgf').replace('g', '&g'), importPgf),
-            ('&'+utils.fileDescription('surface'), importSurface),
             ('&'+utils.fileDescription('poly'), importPoly),
+            ('&'+utils.fileDescription('surface'), importSurface),
             ('&'+utils.fileDescription('tetgen'), importTetgen),
             ('&'+utils.fileDescription('inp'), importInp),
             ("All known geometry formats", importAny),

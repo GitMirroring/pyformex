@@ -62,7 +62,7 @@ off = 'Geomview object files (*.off)'
 pgf = 'pyFormex geometry files (*.pgf)'
 ply = 'Stanford Polygon File Format files (*.ply)'
 png = 'PNG images (*.png)'
-poly = 'Polygon files (*.ply *.obj)'
+poly = 'Polygon/Line files (*.off *.obj *.ply)'
 postproc = 'Postproc scripts (*.post.py)'
 pyformex = 'pyFormex scripts (*.py *.pye)'
 pyf = 'pyFormex projects (*.pyf)'
@@ -71,7 +71,7 @@ pzf = 'pyFormex zip files (*.pzf)'
 smesh = 'Tetgen surface mesh files (*.smesh)'
 stl = 'STL files (*.stl)'
 stlb = 'Binary STL files (*.stl)'
-surface = 'Surface models (*.off *.gts *.stl *.obj)'
+surface = 'Surface models (*.gts *.stl *.off *.obj)'
 tetsurf = 'Tetgen surface (*.smesh)'
 tetgen = 'Tetgen files (*.poly *.smesh *.ele *.face *.edge *.node *.neigh)'
 video = 'Video (*.mp4)'
@@ -309,33 +309,6 @@ def deprecated_future():
 # Store the outcome of the last command
 last_command = None
 
-# TODO: REMOVE THIS SOON. IT WAS FOR COMPATIBILITY ONLY
-def _add_old_attributes_with_warning():
-
-    @property
-    def out(self):
-        warn('system_command', uplevel=2)
-        return self.stdout
-
-    @property
-    def err(self):
-        warn('system_command', uplevel=2)
-        return self.stderr
-
-    @property
-    def sta(self):
-        warn('system_command', uplevel=2)
-        return self.returncode
-
-    process.DoneProcess.out = out
-    process.DoneProcess.err = err
-    process.DoneProcess.sta = sta
-
-if not pf.sphinx:
-    _add_old_attributes_with_warning()
-# REMOVE UNTIL HERE
-
-
 def system(args, *, wait=True, verbose=False, **kargs):
     """Execute a command through the operating system.
 
@@ -407,15 +380,6 @@ def system(args, *, wait=True, verbose=False, **kargs):
 
     """
     global last_command
-
-    # TODO: REMOVE
-    if 'raise_error' in kargs:
-        # Warn about deprecated param
-        warn('system_command', uplevel=1)
-        if 'raise_error' in kargs:
-            v = kargs.pop('raise_error')
-            if 'check' not in kargs:
-                kargs['check'] = v
 
     if verbose:
         print(f"Running command: {args}")
@@ -649,7 +613,7 @@ FileType('off', 'Geomview object files', 'off')
 FileType('pgf', 'pyFormex geometry files', 'pgf')
 FileType('ply', 'Stanford Polygon File Format files', 'ply')
 FileType('png', 'PNG images', 'png')
-FileType('poly', 'Polygon files', 'ply', 'obj')
+FileType('poly', 'Polygon/Line files', 'off', 'obj', 'ply')
 FileType('postproc', 'Postproc scripts', 'post.py')
 FileType('pyformex', 'pyFormex scripts', 'py', 'pye')
 FileType('pyf', 'pyFormex projects', 'pyf')
@@ -658,7 +622,7 @@ FileType('pzf', 'pyFormex zip files', 'pzf')
 FileType('smesh', 'Tetgen surface mesh files', 'smesh')
 FileType('stl', 'STL files', 'stl')
 FileType('stlb', 'Binary STL files', 'stl')  # Use only for output
-FileType('surface', 'Surface models', 'off', 'gts', 'stl', 'obj')
+FileType('surface', 'Surface models', 'gts', 'stl', 'off', 'obj')
 FileType('tetsurf', 'Tetgen surface', 'smesh')
 FileType('tetgen', 'Tetgen files', 'poly', 'smesh', 'ele', 'face',
          'edge', 'node', 'neigh')
