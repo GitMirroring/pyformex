@@ -32,10 +32,12 @@ _topics = ['illustration', 'geometry']
 _techniques = ['dialog', 'draw', 'persistence', 'random']
 _acknowledgements = ['Tomas Praet']
 
+_name = 'OpticalIllusions'
+_data = _name +'_data'
+
 from pyformex.gui.draw import *
-from pyformex.simple import *
+from pyformex import simple
 from pyformex.gui import widgets
-from collections import OrderedDict
 
 ################# Illusion definitions #####################
 
@@ -77,8 +79,8 @@ def RotatingCircle():
     sl = ask['Sleep time']
     sc = ask['Zoom']
     box=[[-sc, -sc, -sc], [sc, sc, sc]]
-    draw(shape('plus'), bbox=box)
-    F = sector(r, 360., 1, 16).trl(0, R).rosette(N-1, 360./N)
+    draw(simple.shape('plus'), bbox=box)
+    F = simple.sector(r, 360., 1, 16).trl(0, R).rosette(N-1, 360./N)
     delay(sl)
     with busyCursor():
         for i in range(n*N):
@@ -101,7 +103,7 @@ def SquaresAndCircles():
     B, H = 16, 16
     F = Formex('4:0123').replicm((B, H), (1.2, 1.2))
     R = 0.2/sqrt(2.)
-    G = sector(R, 360., 1, 16).translate([1.1, 1.1, 0]).replicm((B-1, H-1), (1.2, 1.2))
+    G = simple.sector(R, 360., 1, 16).translate([1.1, 1.1, 0]).replicm((B-1, H-1), (1.2, 1.2))
     G.setProp(7)
     draw(F, color=np.random.rand(3)/2)
     draw(G)
@@ -120,7 +122,7 @@ def ShadesOfGrey():
     back = Formex('4:0123').scale([8, 8, 1])
     back += back.translate([-8, 0, 0])
     back.setProp([0, 7])
-    C = circle(a1=11.25).rotate(-90, 2).points()
+    C = simple.circle(a1=11.25).rotate(-90, 2).points()
     F = Formex([[C[i], C[i+1], 2*C[i+1], 2*C[i]] for i in range(0, 32, 2)]).translate([2, 4, 0])
     n = 40
     for i in range(n):
@@ -148,11 +150,11 @@ def RunningInCircles():
     box= [[-8, -8, -8], [8, 8, 8]]
     N = 72
     R = 10
-    C = circle(a1=360./N).points()
+    C = simple.circle(a1=360./N).points()
     O =[0, 0, 0]
     F = Formex([[C[i], C[i+1], O] for i in np.arange(0, 2*N, 2)]).scale([R, R, 0])
     F.setProp([0, 7])
-    p = circle(a1=360./N).points()
+    p = simple.circle(a1=360./N).points()
     centre = simple.polygonSector(N).rosette(N, 360./N).scale(R/3)
     centre.setProp(1)
     draw(centre)
@@ -232,7 +234,7 @@ def ParallelLinesOverWheel():
     Some zooming can help to optimize the effect.
     """
     resetview()
-    C = sector(2, 360., 1, 16)
+    C = simple.sector(2, 360., 1, 16)
     draw(C)
     line = Formex([[[-20, 0, 0], [20, 0, 0]]])
     lines = line
@@ -264,12 +266,12 @@ def MotionInducedBlindness():
     if not res:
         return
     nr, res, rot, back, n = res['Number of random points'], res['Resolution'], res['Revolutions'], res['Background'], res['Number of static points']
-    draw(shape('star').scale(0.4), color=red, linewidth=2)
+    draw(simple.shape('star').scale(0.4), color=red, linewidth=2)
     points = Formex([[0, -10, 0]]).rosette(n, 360./n)
     draw(points, color=np.random.rand(3), marksize=10)
     col=np.random.rand(3)
     if back=='Tiles':
-        F = shape('plus').replicm((11, 11), (3, 3)).translate([-15, -15, 0])
+        F = simple.shape('plus').replicm((11, 11), (3, 3)).translate([-15, -15, 0])
     elif back=='Structured points':
         F = Formex([[0, 0, 0]]).replicm((30, 30)).translate([-15, -15, 0])
     else:
@@ -293,7 +295,7 @@ def FlickerInducedBlindness():
     resetview('black')
     n, freq, d = 4, 2., 0.17
     sl = 1/2/freq
-    centre = shape('plus').scale(0.4)
+    centre = simple.shape('plus').scale(0.4)
     centre.setProp(7)
     draw(centre)
     points = Formex([[0, -5, 0]]).rosette(n, 360./n)
@@ -346,7 +348,7 @@ def CirclesAndLines():
     n, m, nc = 5, 5, 8
     size = nc*sqrt(2)
     lines = Formex('l:1234').translate([-0.5, -0.5, 0]).rotate(45).scale(size)
-    c = circle(a1=5)
+    c = simple.circle(a1=5)
     C = c
     for i in range(2, nc+1): C += c.scale(i)
     C = C.replicm((n, m), (2*nc, 2*nc))
@@ -364,7 +366,7 @@ def Crater():
     resetview()
     deg, rot, col = 5, 3, np.random.rand(2, 3)
     r1, r2, r3, r4, r5, r6, r7, r8 = 1, 1.9, 2.9, 4, 5.1, 6.1, 7, 7.8
-    p = circle(a1=5).points()
+    p = simple.circle(a1=5).points()
     C = PolyLine(p[0:len(p):2])
     C1 = C.scale(r1).translate([0, r1, 0])
     C2 = C.scale(r2).translate([0, r2, 0])
@@ -428,7 +430,7 @@ def CrazyCircles():
     resetview()
     n = 5*6
     col = [[1., 1., 1.], [0.12, 0.556, 1.], [0., 0., 1.], [0., 0., 0.], [0.7, 0.9, 0.2], [1., 1., 0.]]
-    p = circle(a1=10).rotate(5).points()
+    p = simple.circle(a1=10).rotate(5).points()
     f = Formex([p[0:len(p):2]])
     F = f.copy()
     for i in range(1, n):
@@ -452,13 +454,12 @@ def resetview(bgcol='white'):
 
 ############# Create dialog #################
 
-gdname = '_OpticalIllusions_data_'
 dialog = None
 explanation = None
 
-illusions = [
+functions = [
     ParallelLines,
-    RotatingCircle,
+    #RotatingCircle,
     SquaresAndCircles,
     ShadesOfGrey,
     RunningInCircles,
@@ -471,11 +472,10 @@ illusions = [
     CirclesAndLines,
     Crater,
     Cussion,
-    CrazyCircles,
+    #CrazyCircles,
     ]
-
-headers = [getattr(f, '__doc__').split('\n')[0] for f in illusions]
-method = OrderedDict(zip(headers, illusions))
+keys = [f.__name__ for f in functions]
+illusions = dict(zip(keys, functions))
 
 # Dialog Actions
 
@@ -483,7 +483,6 @@ def close():
     """Close the dialog"""
     global dialog, explanation
     if dialog:
-        pf.PF[gdname] = dialog.results
         dialog.close()
         dialog = None
     if explanation:
@@ -495,44 +494,46 @@ def close():
 
 def explain():
     """Show the explanation"""
-    global explanation
+    #global explanation
     if not dialog.validate():
         return
-    globals().update(dialog.results)
-    text = method[Illusion].__doc__
-    if Explain:
-        # use a persistent text box
-        if explanation:
-            explanation.updateText(text)
-            explanation.raise_()
-        else:
-            # create the persistent text box
-            explanation = widgets.TextBox(text, actions=[('Close', None)])
-            explanation.show()
-    else:
-        # show a non-persistent text
-        showText(method[Illusion].__doc__)
+    ill = dialog.results['Illusion']
+    text = illusions[ill].__doc__
+    print(text)
+    # if Explain:
+    #     # use a persistent text box
+    #     if explanation:
+    #         explanation.updateText(text)
+    #         explanation.raise_()
+    #     else:
+    #         # create the persistent text box
+    #         explanation = widgets.TextBox(text, actions=[('Close', None)])
+    #         explanation.show()
+    # else:
+    #     # show a non-persistent text
+    #showInfo(text)
+
 
 def show():
     """Show the illusion"""
-    if dialog:
-        if not dialog.validate():
-            return
-        globals().update(dialog.results)
-        if Explain:
-            explain()
-        dialog.hide()
-        method[Illusion]()
-        dialog.show()
+    if not dialog.validate():
+        return
+    ill = dialog.results['Illusion']
+    # if Explain:
+    #     explain()
+    dialog.hide()
+    illusions[ill]()
+    dialog.show()
 
 
-def next():
+def shownext():
     """Show the next illusion"""
     if not dialog.validate():
         return
     ill = dialog.results['Illusion']
-    i = (method._order.index(ill) + 1) % len(method._order)
-    dialog.updateData({'Illusion': method._order[i]})
+    i = keys.index(ill)
+    i = (i + 1) % len(keys)
+    dialog.updateData({'Illusion': keys[i]})
     show()
 
 
@@ -546,21 +547,18 @@ def timeOut():
 
 def openDialog():
     """Create and display the dialog"""
-    global dialog, explanation, Illusion, Explain
-    data_items = [
-        _I('Illusion', Illusion, choices=list(method.keys())),
-        _I('Explain', Explain, text='Show explanation'),
-        ]
+    global dialog, explanation, Explain
 
-    dialog = widgets.Dialog(
-        data_items,
-        caption='Optical illusions',
-        actions = [('Done', close),
-                   ('Next', next),
-                   ('Explain', explain),
-                   ('Show', show)],
-        default='Show'
-        )
+    dialog = Dialog(caption='Optical Illusions',
+        items=[
+            _I('Illusion', choices=keys),
+#            _I('Explain', Explain, text='Show explanation'),
+        ], store=pf.PF.get(_data, {}), save=_data, actions = [
+            ('Done', close),
+            ('Next', shownext),
+            ('Explain', explain),
+            ('Show', show)], default='Show'
+    )
     dialog.show(timeoutfunc=timeOut)
 
 
@@ -568,10 +566,6 @@ def run():
     global Illusion, Explain
     Illusion = None
     Explain = False
-    try:
-        globals().update(pf.PF[gdname])
-    except Exception:
-        pass
 
     close()
     openDialog()

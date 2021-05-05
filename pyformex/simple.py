@@ -213,6 +213,8 @@ def rectangle(nx=1, ny=1, b=None, h=None, bias=0., diag=None):
     By default, the elements are quads. By setting diag='u','d' of 'x',
     diagonals are added in /, resp. \\ and both directions, to form triangles.
     """
+    if isinstance(diag, str):
+        diag = diag[:1]
     if diag == 'x':
         base = Formex(
             [[[0.0, 0.0, 0.0], [1.0, -1.0, 0.0], [1.0, 1.0, 0.0]]]

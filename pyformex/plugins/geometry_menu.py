@@ -45,7 +45,7 @@ from pyformex.plugins import sectionize
 from pyformex.gui import draw as gs
 from pyformex.gui.draw import *
 
-_name_ = 'geometry_menu_'
+_name = 'geometry_menu_'
 
 ##################### selection of objects ##########################
 
@@ -933,208 +933,155 @@ base_patterns = [
     ]
 
 def createGrid():
-    from pyformex.plugins import surface_menu
-    _data_ = _name_+'createGrid_data'
-    dia = Dialog(
-        items = [
-            _I('name', '__auto__'),
-            _I('object type', choices=['Formex', 'Mesh', 'TriSurface']),
-            _I('base', choices=base_patterns),
-            _I('nx', 4),
-            _I('ny', 2),
-            _I('stepx', 1.),
-            _I('stepy', 1.),
-            _I('taper', 0),
-            _I('bias', 0.),
-             ]
-        )
-    if _data_ in pf.PF:
-        dia.updateData(pf.PF[_data_])
-    res = dia.getResults()
+    _name = 'createGrid'
+    _data = _name + '_data'
+    res = askItems(caption=_name, store=_data, items=[
+        _I('name', '__auto__'),
+        _I('object type', 'Mesh', choices=['Formex', 'Mesh', 'TriSurface']),
+        _I('base', choices=base_patterns),
+        _I('n1', 4, text='nx', min=1),
+        _I('n2', 2, text='ny', min=1),
+        _I('t1', 1., text='stepx'),
+        _I('t2', 1., text='stepy'),
+        _I('taper', 0),
+        _I('bias', 0.),
+    ])
     if res:
-        pf.PF[_data_] = res
-        name = res['name']
+        name = res.pop('name')
+        objtype = res.pop('object type')
         if name == '__auto__':
-            name = next(utils.autoName(res['object type']))
-        F = Formex(res['base']).replic2(
-            n1=res['nx'], n2=res['ny'],
-            t1=res['stepx'], t2=res['stepy'],
-            bias=res['bias'], taper=res['taper'])
-        F = convertFormex(F, res['object type'])
+            name = next(utils.autoName(objtype))
+        base = res.pop('base')
+        F = Formex(base).replic2(**res)
+        F = convertFormex(F, objtype)
         exportSelectDraw(name,F)
 
 
 def createRectangle():
-    _data_ = _name_+'createRectangle_data'
-    dia = Dialog([
+    _name = 'createRectangle'
+    _data = _name + '_data'
+    res = askItems(caption=_name, store=_data, items=[
         _I('name', '__auto__'),
-        _I('object type', choices=['Formex', 'Mesh', 'TriSurface']),
-        _I('nx', 1),
-        _I('ny', 1),
-        _I('width', 1.),
-        _I('height', 1.),
+        _I('object type', 'Mesh', choices=['Formex', 'Mesh', 'TriSurface']),
+        _I('nx', 1, min=1),
+        _I('ny', 1, min=1),
+        _I('b', 1., text='width'),
+        _I('h', 1., text='height'),
         _I('bias', 0.),
         _I('diag', 'up', choices=['none', 'up', 'down', 'x-both']),
     ])
-    if _data_ in pf.PF:
-        dia.updateData(pf.PF[_data_])
-    res = dia.getResults()
     if res:
-        pf.PF[_data_] = res
-        name = res['name']
-        F = simple.rectangle(
-            nx=res['nx'], ny=res['ny'],
-            b=res['width'], h=res['height'],
-            bias=res['bias'], diag=res['diag'][0])
-        F = convertFormex(F, res['object type'])
+        name = res.pop('name')
+        objtype = res.pop('object type')
+        if name == '__auto__':
+            name = next(utils.autoName(objtype))
+        F = simple.rectangle(**res)
+        F = convertFormex(F, objtype)
         exportSelectDraw(name,F)
 
 
 def createCube():
-    res = askItems([
+    _name = 'createCube'
+    _data = _name + '_data'
+    res = askItems(caption=_name, store=_data, items=[
         _I('name', '__auto__'),
+        _I('object type', 'Mesh', choices=['Formex', 'Mesh', 'TriSurface']),
         _I('level', 2, min=0, max=3,
            tooltip="3:volume, 2:faces, 1:edges, 0:points"),
     ])
     if res:
         name = res['name']
-        M = simple.Cube(res['level'])
-        exportSelectDraw(name, M)
+        objtype = res.pop('object type')
+        if name == '__auto__':
+            name = next(utils.autoName(objtype))
+        F = simple.Cube(res['level'])
+        F = convert_Mesh_TriSurface(F, objtype)
+        exportSelectDraw(name, F)
 
 
 def createCylinder():
-    from pyformex.plugins import surface_menu
-    _data_ = _name_+'createCylinder_data'
-    dia = Dialog(items=[
-            _I('name', '__auto__'),
-            _I('object type', choices=['Formex', 'Mesh', 'TriSurface']),
-            _I('base diameter', 1.),
-            _I('top diameter', 1.),
-            _I('height', 2.),
-            _I('angle', 360.),
-            _I('div_along_length', 6),
-            _I('div_along_circ', 12),
-            _I('bias', 0.),
-            _I('diag', 'up', choices=['none', 'up', 'down', 'x-both']),
-            ],
-        )
-    if _data_ in pf.PF:
-        dia.updateData(pf.PF[_data_])
-    res = dia.getResults()
+    _name = 'createCylinder'
+    _data = _name + '_data'
+    res = askItems(caption=_name, store=_data, items=[
+        _I('name', '__auto__'),
+        _I('object type', 'Mesh', choices=['Formex', 'Mesh', 'TriSurface']),
+        _I('D', 1., text='base diameter'),
+        _I('D1', 1., text='top diameter'),
+        _I('L', 2., text='height'),
+        _I('angle', 360.),
+        _I('nl', 6, text='div_along_length', min=1),
+        _I('nt', 12, text='div_along_circ', min=1),
+        _I('bias', 0.),
+        _I('diag', 'up', choices=['none', 'up', 'down', 'x-both']),
+    ])
     if res:
-        pf.PF[_data_] = res
-        name = res['name']
+        name = res.pop('name')
+        objtype = res.pop('object type')
         if name == '__auto__':
-            name = next(utils.autoName(res['object type']))
-
-        F = simple.cylinder(
-            L=res['height'],
-            D=res['base diameter'],
-            D1=res['top diameter'],
-            angle=res['angle'],
-            nt=res['div_along_circ'],
-            nl=res['div_along_length'],
-            bias=res['bias'],
-            diag=res['diag'][0]
-            )
-
-        F = convertFormex(F, res['object type'])
-        export({name: F})
-        selection.set([name])
-        if res['object type'] == 'TriSurface':
-            surface_menu.selection.set([name])
-        selection.draw()
+            name = next(utils.autoName(objtype))
+        F = simple.cylinder(**res)
+        F = convertFormex(F, objtype)
+        exportSelectDraw(name, F)
 
 
 def createCone():
-    from pyformex.plugins import surface_menu
-    _data_ = _name_+'createCone_data'
-    res = {
-        'name': '__auto__',
-        'object type': 'Formex',
-        'radius': 1.,
-        'height': 1.,
-        'angle': 360.,
-        'div_along_radius': 6,
-        'div_along_circ': 12,
-        'diagonals': 'up',
-        }
-    if _data_ in pf.PF:
-        res.update(pf.PF[_data_])
-
-    res = askItems(store=res, items=[
-        _I('name'),
-        _I('object type', choices=['Formex', 'Mesh', 'TriSurface']),
-        _I('radius'),
-        _I('height'),
-        _I('angle'),
-        _I('div_along_radius'),
-        _I('div_along_circ'),
-        _I('diagonals', choices=['none', 'up', 'down']),
+    _name = 'createCone'
+    _data = _name + '_data'
+    res = askItems(caption=_name, store=_data, items=[
+        _I('name', '__auto__'),
+        _I('object type', 'Mesh', choices=['Formex', 'Mesh', 'TriSurface']),
+        _I('r', 1., text='radius'),
+        _I('h', 1., text='height'),
+        _I('t', 360., text='angle'),
+        _I('nr', 6, text='div_along_radius', min=1),
+        _I('nt', 12, text='div_along_circ', min=1),
+        _I('diag', 'up', text='diagonals', choices=['none', 'up', 'down']),
         ])
-
     if res:
-        pf.PF[_data_] = res
-        name = res['name']
+        name = res.pop('name')
+        objtype = res.pop('object type')
         if name == '__auto__':
-            name = next(utils.autoName(res['object type']))
-
-        F = simple.sector(r=res['radius'], t=res['angle'], nr=res['div_along_radius'],
-                          nt=res['div_along_circ'], h=res['height'], diag=res['diagonals'])
-
-        F = convertFormex(F, res['object type'])
-        export({name: F})
-        selection.set([name])
-        if res['object type'] == 'TriSurface':
-            surface_menu.selection.set([name])
-        selection.draw()
+            name = next(utils.autoName(objtype))
+        F = simple.sector(**res)
+        F = convertFormex(F, objtype)
+        exportSelectDraw(name, F)
 
 
 def createSphere():
-    from pyformex.plugins import surface_menu
-    _data_ = _name_+'createSphere_data'
-    dia = Dialog(
-        items = [
-            _I('name', '__auto__'),
-            _I('object type', itemtype='radio', choices=['TriSurface', 'Mesh', 'Formex']),
-            _I('method', choices=['icosa', 'octa', 'geo']),
-            _I('ndiv', 8),
-            _I('nx', 36),
-            _I('ny', 18),
-             ],
-        enablers=[
-            ('method', 'icosa', 'ndiv'),
-            ('method', 'octa', 'ndiv'),
-            ('method', 'geo', 'nx', 'ny'),
-            ],
-        )
-    if _data_ in pf.PF:
-        dia.updateData(pf.PF[_data_])
-    res = dia.getResults()
+    _name = 'createSphere'
+    _data = _name + '_data'
+    res = askItems(caption=_name, store=_data, items=[
+        _I('name', '__auto__'),
+        _I('object type', 'TriSurface', choices=['Formex', 'Mesh', 'TriSurface']),
+        _I('method', choices=['icosa', 'octa', 'geo']),
+        _I('ndiv', 8),
+        _I('nx', 36),
+        _I('ny', 18),
+    ], enablers=[
+        ('method', 'icosa', 'ndiv'),
+        ('method', 'octa', 'ndiv'),
+        ('method', 'geo', 'nx', 'ny'),
+    ])
     if res:
-        pf.PF[_data_] = res
-        name = res['name']
+        name = res.pop('name')
+        objtype = res.pop('object type')
         if name == '__auto__':
-            name = next(utils.autoName(res['object type']))
-        if res['method'] in ['icosa', 'octa']:
-            F = simple.sphere(res['ndiv'], base=res['method'])
+            name = next(utils.autoName(objtype))
+        method = res.pop('method')
+        if method in ('icosa', 'octa'):
+            F = simple.sphere(res['ndiv'], base=method)
             print("Surface has %s vertices and %s faces" % (F.ncoords(), F.nelems()))
-            F = convert_Mesh_TriSurface(F, res['object type'])
+            F = convert_Mesh_TriSurface(F, objtype)
         else:
             F = simple.sphere3(res['nx'], res['ny'])
-            F = convertFormex(F, res['object type'])
+            F = convertFormex(F, objtype)
             print("Surface has  %s faces" % F.nelems())
-        export({name: F})
-        selection.set([name])
-        if res['object type'] == 'TriSurface':
-            surface_menu.selection.set([name])
-        selection.draw()
+        exportSelectDraw(name, F)
 
 
 #############################################
 ###  Principal Axes
 #############################################
-
 
 def showPrincipal():
     """Show the principal axes."""
@@ -1159,14 +1106,14 @@ def showPrincipal():
     size = F.dsize()
     gs.drawAxes(CS, size=size, psize=0.1*size)
     data = (I, Iprin, Iaxes)
-    gs.export({'_principal_data_': data})
+    gs.export({'_principal_data': data})
     return data
 
 
 def rotatePrincipal():
     """Rotate the selection according to the last shown principal axes."""
     try:
-        data = gs.named('_principal_data_')
+        data = gs.named('_principal_data')
     except Exception:
         data = showPrincipal()
     FL = selection.check()
@@ -1182,7 +1129,7 @@ def transformPrincipal():
     This is analog to rotatePrincipal, but positions the object at its center.
     """
     try:
-        data = gs.named('_principal_data_')
+        data = gs.named('_principal_data')
     except Exception:
         data = showPrincipal()
     FL = selection.check()

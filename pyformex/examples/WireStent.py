@@ -73,7 +73,6 @@ class DoubleHelixStent(object):
     """
     def __init__(self, De, L, d, nx, be, ds=0.0, nb=4, connectors=True):
         """Create the Wire Stent."""
-        print(De, L, d, nx, be)
         D = De - 2*d - ds
         r = 0.5*D
         dz = 0.5*(ds+d)
@@ -136,7 +135,7 @@ def run():
     wireframe()
     reset()
 
-    dia = Dialog(caption=_name, store=pf.PF.get(_data,{}), save=_data, items=[
+    dia = Dialog(caption=_name, store=_data, items=[
         _I('De', 10., text='External diameter of the stent'),
         _I('L', 80., text='Length of the stent'),
         _I('nx', 6, min=1, text='Number of wires in a single winding direction '),

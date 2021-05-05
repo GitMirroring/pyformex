@@ -2109,14 +2109,36 @@ class Dialog(QtWidgets.QDialog):
         with other windows while the dialog stays open. The default is to not
         set any option and expect it to be specified when the dialog is
         shown (see :meth:`show`).
-    store: dict, optional
-        A dict where the initial values of all items are stored. If
-        specified, the items argument does not need to specify the initial
-        value of each item: it will be taken from the store, with the
-        name of the item as key. If a value is still specified, it takes
-        precedence over the value in the store, unless the ``save``
-        argument has been provided, in which case the stored value has
-        precedence. See notes.
+    store: dict | str, optional
+        A dict or dict-like object storing the initial and/or the accepted
+        values of the input items. The keys in the dict are the item names.
+        The behavior of the store is different depending on the value of the
+        ``save`` parameter.
+
+        The default behavior of the store is to provide the initial values
+        as well as store back the validated results. The values in the store
+        will override the values specified in the items. Items do not need to
+        have a value specified, if their value is in the store. On input
+        validation the data in the store are updated. Missing items are added.
+        This behavior will easily create persistence of the input data over
+        different invocations of the Dialog. By using a store in the project
+        dict (pf.PF), there will even be persistence over different
+        executions of the script/app, and if the project is saved to a file
+        even over different pyFormex sessions. As an extra convenience, if
+        a string is specified instead of a dict, an empty dict will be
+        created in pf.PF with that string as key, and that dict will be used
+        as store. All items should specify an initial value in that case.
+
+        If you do not want the validated results to be written back to your
+        store, add the ``save=False`` parameter. In that case the store
+        is read only and values specified in the items will override the
+        values in the store.
+    save: bool, optional
+        If False, makes the store read-only and gives the values in the
+        items precedence over those in the store.
+        If not provided or True, the store is read-write and will get
+        updated with the validated results. The values in the store have
+        preecence over those in the items.
     prefix: str, optional
         If specified, the names of the input items will be prefixed with
         this string in the returned dialog results.
@@ -2130,12 +2152,6 @@ class Dialog(QtWidgets.QDialog):
         If False, the results will be structured: the value of a tab
         or a group is a dictionary with the results of its fields.
         If not provided, its value is set equal to that of autoprefix.
-    save: str, optional
-        If not None, the results are stored in the current project with
-        this string as a key. Combining this and ``store=pf.PF[save]``
-        to easily get persistence of data between different invocations
-        of the same Dialog. Saving the project to a file will even give
-        persistence over different pyFormex sessions.
     scroll: bool, optional
         If True, the input form will be put inside a scroll area, making
         the form scrollable in case it has so many fields that theyt are
@@ -2170,20 +2186,6 @@ class Dialog(QtWidgets.QDialog):
         operation modus is to not use a timeout, the user can just test
         the results dict, and if it contains anything, it are valid results.
 
-    Notes
-    -----
-    A clever combination of the ``store`` and ``save`` arguments allow to
-    easily get automatic persistence of the entered dialog data, without
-    having to put the initial defaults into the store first::
-
-        Dialog(items=..., store=pf.PF.get('some_id', {}), save='some_id')
-
-    On the first invocation, if 'some_id' is not in the project (pf.PF),
-    the values will be taken from the specified items, and the validated
-    results will be save in pf.PF['some_id']. On next invocations, these
-    values will override the defaults. Saving the project will make the
-    data pesistent over pyFormex sessions.
-
     Examples
     --------
     See the :doc:`../input-dialogs`.
@@ -2195,8 +2197,8 @@ class Dialog(QtWidgets.QDialog):
     def __init__(self, items, *, enablers=[],
                  actions=None, default=None, message=None,
                  caption=None, parent=None, modal=None, #flags=None,
-                 store=None, prefix='', autoprefix=False, flat=None,
-                 save=None,
+                 store=None, save=None,
+                 prefix='', autoprefix=False, flat=None,
                  scroll=False, buttonsattop=pf.cfg['gui/buttonsattop'],
                  size=None, #align_right=False,
     ):
@@ -2259,12 +2261,20 @@ class Dialog(QtWidgets.QDialog):
         self.results = {}
         self.returncode = None
         self._pos = None
+        if isinstance(store, dict) and save is None:
+            utils.warn("dialog_store_save")
+        if isinstance(store, str):
+            if store not in pf.PF:
+                pf.PF[store] = {}
+            store = pf.PF[store]
+            if not isinstance(store, dict):
+                raise ValueError("Invalid store: not a dict")
         self.store = store
+        self.save = store is not None and save is not False
         self.autoname = utils.autoName('input')
         self.prefix = prefix
         self.autoprefix = autoprefix
         self.flat = self.autoprefix if flat is None else flat
-        self.save = save if save is None else str(save)
         self.tab = None  # tabwidget for all the tabs in this form
         self.actions = None # The actions box for this form
 
@@ -2507,9 +2517,12 @@ class Dialog(QtWidgets.QDialog):
         if 'value' not in item:
             item['value'] = None
         if self.save or item['value'] is None:
-           if self.store is not None:
-                # DO NOT USE item['name'] in self.store HERE
-                # because a Config might be used  as store
+            # If self.save is True, the store gets precendence over the
+            # specified value, so we always read the store.
+            # Else, we only read the store if no value was specified.
+            if self.store is not None:
+                # DO NOT test item['name'] in self.store, because a Config
+                # might be used  as store. Use TRY instead.
                 try:
                     item['value'] = self.store[item['name']]
                 except KeyError:
@@ -2694,8 +2707,8 @@ class Dialog(QtWidgets.QDialog):
                 self.valid = False
                 fld.showError(True, msg=str(e))
             self.results[fld.name()] = val
-        if self.save is not None:
-            pf.PF[self.save] = self.results
+        if self.save:
+            self.store.update(self.results)
         return self.valid
 
 

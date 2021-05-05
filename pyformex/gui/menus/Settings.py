@@ -297,7 +297,7 @@ def settings():
     ]
     dia = widgets.Dialog(
         caption='pyFormex Settings',
-        store=pf.cfg,
+        store=pf.cfg, save=False,
         scroll=True,        # This may have some large input pages
         size=(0.6, 0.9),
         buttonsattop=True,  # Put buttons at top (For all users)
@@ -486,7 +486,7 @@ def setRendering():
         dia = widgets.Dialog(
             caption='pyFormex Render Settings',
             enablers = enablers,
-            #store=pf.cfg,
+            #store=pf.cfg, save=False,
             items=items,
             #prefix='render/',
             autoprefix=True,

@@ -428,7 +428,10 @@ class Config(Dict):
             return Dict.__getitem__(self, key)
         else:
             try:
-                return self[key[:i]][key[i+1:]]
+                d = self[key[:i]]
+                if d is None:
+                    raise KeyError(key[:i])
+                return d[key[i+1:]]
             except KeyError:
                 return self.__missing__(key)
 
