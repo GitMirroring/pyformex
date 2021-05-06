@@ -35,14 +35,15 @@ from pyformex.arraytools import stuur
 dialog = None
 
 def getCameraSettings(cam):
-    return dict([(k, getattr(cam, k)) for k in ['focus', 'dist', 'rot', 'fovy', 'aspect', 'area', 'near', 'far']])
+        # USING 'eye' creates an endless recursion!!!
+    return dict([(k, getattr(cam, k)) for k in ['focus', 'dist', 'fovy', 'aspect', 'area', 'near', 'far']])
 
 
 def apply():
     global dialog
     if dialog.validate():
         settings = dialog.results
-        #print settings
+        print(f"NEW SETTINGS", settings)
         cam = pf.canvas.camera
         cam.setClip(settings['near'], settings['far'])
         pf.canvas.update()
@@ -87,24 +88,42 @@ def showCameraTool():
     global dialog
     cam = pf.canvas.camera
     settings = getCameraSettings(cam)
+    print(f"CAMERA SETTINGS {settings}")
+    print(f"CAMERA DICT {cam.__dict__}")
     settings['near'] = cam.near/cam.dist
     settings['far'] = cam.far/cam.dist
 
-    dialog = Dialog(store=settings, items=[
-        _I('focus', text='Focus', itemtype='point', tooltip='The point where the camera is looking at.'),
-        _I('dist', text='Distance', tooltip='The distance of the camera to the focus point.'),
-        _I('fovy', text='Field of View', tooltip='The vertical opening angle of the camera lens.'),
-        _I('aspect', text='Aspect ratio', tooltip='The ratio of the vertical over the horizontal lens opening angles.'),
-#        _I('area',text='Visible area',tooltip='Relative part of the camera area that is visible in the viewport.'),
-        _I('near', text='Near clipping plane', itemtype='fslider', func=setNear, tooltip='Distance of the near clipping plane to the camera.'),
-        _I('far', 100, text='Far clipping plane', itemtype='fslider', func=setFar, tooltip='Distance of the far clipping plane to the camera.'),
-        ], actions = [('Close', close),
-#                     ('Apply',apply),
-                     ],
-                    default='Close',
-                    )
-
+    dialog = Dialog(
+        caption="Camera settings",
+        store=settings, save=False,
+        items=[
+            _I('focus', dec=6, text='Focus', itemtype='point',
+               tooltip='The point where the camera is looking at.'),
+            # _I('eye', dec=6, text='Eye', itemtype='point',
+            #    tooltip='The position of the camera eye.'),
+            _I('dist', dec=6, text='Distance',
+               tooltip='The distance of the camera to the focus point.'),
+            _I('fovy', dec=6, text='Field of View',
+               tooltip='The vertical opening angle of the camera lens.'),
+            _I('aspect', dec=6, text='Aspect ratio',
+               tooltip='Ratio of vertical over horizontal lens opening angles.'),
+            # _I('area',text='Visible area',
+            # tooltip="Relative part of the camera area that is visible "
+            # "in the viewport.'),
+            _I('near', dec=6, text='Near clipping plane',
+               itemtype='fslider', func=setNear,
+               tooltip='Distance of the near clipping plane to the camera.'),
+            _I('far', dec=6, text='Far clipping plane',
+               itemtype='fslider', func=setFar,
+               tooltip='Distance of the far clipping plane to the camera.'),
+        ],
+        actions = [
+            ('Close', close),
+            ('Apply',apply),
+        ], default='Close',
+    )
     cam.modelview_callback = updateSettings
+    dialog.show()
 
 
 if __name__ == '__draw__':

@@ -333,7 +333,7 @@ def editFile(fn, exist=False):
 _dialog_widget = None
 _dialog_result = None
 
-def askItems(items, *, timeout=None, modal=True, **kargs):
+def askItems(items, *, modal=True, timeout=None, timeoutfunc=None, **kargs):
     """Ask the value of some items to the user.
 
     Create an interactive widget to let the user set the value of some items.
@@ -347,11 +347,14 @@ def askItems(items, *, timeout=None, modal=True, **kargs):
     A tuple (key,value) will be transformed to a dict
     {'key':key, 'value':value}.
 
-    See the widgets.Dialog class for complete description of the
-    available input items.
+    See :class:`widgets.Dialog` and :`widgets.InputItem` for a more
+    comprehensive description of the available arguments.
 
     A timeout (in seconds) can be specified to have the input dialog
     interrupted automatically and return the default values.
+
+    Also a timeoutfunc can be provided: it will be executed when the
+    dialog times out.
 
     The remaining arguments are keyword arguments that are passed to the
     widgets.Dialog.getResult method.
@@ -365,7 +368,7 @@ def askItems(items, *, timeout=None, modal=True, **kargs):
     w = widgets.Dialog(items, **kargs)
     _dialog_widget = w
     _dialog_result = None
-    res = w.getResults(modal=modal, timeout=timeout)
+    res = w.getResults(modal=modal, timeout=timeout, timeoutfunc=timeoutfunc)
     _dialog_widget = None
     # The dialog result is currently not available
     #_dialog_result = w.closure

@@ -36,7 +36,6 @@ from pyformex.gui.draw import *
 
 # BV
 # not working correctly:
-# - fslider doesn't work
 # - tooltip on group/tab
 
 input_text = [
@@ -75,12 +74,18 @@ input_select = [
 
 input_numerical = [
     _I('integer', 37, text="any int", tooltip="An integer input field"),
-    _I('bounded', 50, text="a bounded integer (45..55)", min=45, max=55, tooltip="Accepts an integer in the interval [45,55]"),
+    _I('bounded', 50, text="a bounded integer (45..55)", min=45, max=55,
+       tooltip="Accepts an integer in the interval [45,55]"),
     _I('float', 37., text="any float", tooltip="A float input field"),
-    _I('boundedf', 23.7, text="a bounded float", min=23.5, max=23.9, tooltip="A bounded float input field. This value is e.g. bounded to the interval [23.5,23.9]"),
-    _I('slider', 3, text="a integer slider", min=0, max=10, itemtype='slider', tooltip="An integer input field accompanied by a slider to set the value."),
-    _I('fslider', 23.7, text="a float slider", min=23.5, max=23.9, itemtype='fslider', tooltip="A float input field accompanied by a slider to set the value."),
-    _I('ivector', [640, 400], itemtype='ivector', text="an integer vector", tooltip="An integer vector input field"),
+    _I('boundedf', 20.7357, text="a bounded float", min=23.5, max=23.9, dec=2,
+       tooltip="A bounded float input field. The interval is [23.5,23.9]"),
+    _I('slider', 3, text="an int slider", min=0, max=10, itemtype='slider',
+       tooltip="An integer input field with a slider to help set the value."),
+    _I('fslider', 0, text="a float slider", min=-23.5, max=250.0, dec=1,
+       itemtype='fslider', scale=0.01,
+       tooltip="A float input field with a slider to set the value."),
+    _I('ivector', [640, 400], itemtype='ivector', text="an integer vector",
+       tooltip="An integer vector input field"),
     ]
 
 input_special = [

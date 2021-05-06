@@ -23,7 +23,7 @@
 ##
 """A general yet simple configuration class.
 
-| (C) 2005, 2019 Benedict Verhegghe
+| (C) 2005, 2021 Benedict Verhegghe
 | Distributed under the GNU GPL version 3 or later
 
 Why
@@ -79,6 +79,15 @@ def formatDict(d):
     return s
 
 
+class Section(Dict):
+    """A class for storing a section in a :class:`Config`.
+
+    This is an empty class definition. It only exists to give the
+    sections another name.
+    """
+    pass
+
+
 class Config(Dict):
     """A configuration class allowing Python expressions in the input.
 
@@ -94,10 +103,11 @@ class Config(Dict):
     - Keys should only be strings that are valid Python variable names,
       except that they can also contain a '/' character.
       The '/' splits up the key in two parts: the first part becomes a
-      key in the Config, and its value is a dict where the values are stored
-      with the second part of the key. This allows for creating sections
-      in the configuration. Currently only one level of sectioning is
-      allowed (keys can obnly have a single '/' character.
+      key in the Config, and its value is a :class:`Section` dict where
+      the values are stored with the second part of the key.
+      This allows for creating sections in the configuration. Currently
+      only one level of sectioning is allowed (keys can only have a single
+      '/' character.
 
     - A Config instance can be initialized or updated with a text in
       Python source style. This provides an easy way to store
@@ -180,11 +190,11 @@ class Config(Dict):
     ...     rng = list(range(_n))
     ...     ''')
     >>> C
-    Config({'aa': 'bb', 'bb': 'bb', 'cc': Dict({'aa': 'aa', 'rng': [0, 1, 2]})})
+    Config({'aa': 'bb', 'bb': 'bb', 'cc': Section({'aa': 'aa', 'rng': [0, 1, 2]})})
     >>> C['aa']
     'bb'
     >>> C['cc']
-    Dict({'aa': 'aa', 'rng': [0, 1, 2]})
+    Section({'aa': 'aa', 'rng': [0, 1, 2]})
     >>> C['cc/aa']
     'aa'
     >>> C.keys()
@@ -198,7 +208,7 @@ class Config(Dict):
     >>> D['aa']       # Get from C
     'bb'
     >>> D['cc']       # Get from C
-    Dict({'aa': 'aa', 'rng': [0, 1, 2]})
+    Section({'aa': 'aa', 'rng': [0, 1, 2]})
     >>> D['cc/aa']            # Get from C
     'aa'
     >>> D.get('cc/aa','zorro')      # but get method does not cascade!
@@ -212,17 +222,19 @@ class Config(Dict):
     >>> D['dd'] = 'hoe'
     >>> D['cc/aa'] = 'ziedewel'
     >>> D
-    Config({'aa': 'wel', 'dd': 'hoe', 'cc': Dict({'aa': 'ziedewel'})})
+    Config({'aa': 'wel', 'dd': 'hoe', 'cc': Section({'aa': 'ziedewel'})})
     >>> C
-    Config({'aa': 'bb', 'bb': 'bb', 'cc': Dict({'aa': 'aa', 'rng': [0, 1, 2]})})
+    Config({'aa': 'bb', 'bb': 'bb', 'cc': Section({'aa': 'aa', 'rng': [0, 1, 2]})})
     >>> D['cc/aa']
     'ziedewel'
     >>> D['cc']
-    Dict({'aa': 'ziedewel'})
+    Section({'aa': 'ziedewel'})
     >>> D['cc/rng']
     [0, 1, 2]
-    >>> 'ee' in D
+    >>> 'bb' in D
     False
+    >>> 'cc/aa' in D
+    True
     >>> 'cc/ee' in D
     False
     >>> D['cc/bb'] = 'ok'
@@ -250,7 +262,7 @@ class Config(Dict):
         The latter includes the name of a config file, or a multiline string
         holding the contents of a configuration file.
         """
-        Dict.__init__(self, default_factory=default)
+        super().__init__(default_factory=default)
         if isinstance(data, dict):
             self.update(data)
         elif data:
@@ -282,10 +294,10 @@ class Config(Dict):
                     del data[k]
         if name:
             if name not in self or not isinstance(self[name], dict):
-                self[name] = Dict()
+                self[name] = Section()
             self[name].update(data)
         else:
-            Dict.update(self, data)
+            super().update(data)
 
 
     def _read_error(self, lineno, line):
@@ -425,7 +437,7 @@ class Config(Dict):
         """
         i = key.rfind('/')
         if i == -1:
-            return Dict.__getitem__(self, key)
+            return super().__getitem__(key)
         else:
             try:
                 d = self[key[:i]]
@@ -443,12 +455,25 @@ class Config(Dict):
         i = key.rfind('/')
         if i == -1:
             if key in self:
-                Dict.__delitem__(self, key)
+                super().__delitem__(key)
         else:
             try:
                 del self[key[:i]][key[i+1:]]
             except Exception:
                 pass
+
+
+    def __contains__(self, key):
+        """Allows to test for a key or section/key"""
+        i = key.rfind('/')
+        if i == -1:
+            return super().__contains__(key)
+        else:
+            section = key[:i]
+            return (super().__contains__(section) and
+                    isinstance(self[section], Section) and
+                    key[i+1:] in self[section])
+
 
 
     def __str__(self):
@@ -461,13 +486,12 @@ class Config(Dict):
         be read back through Python to recreate the Config data. Usually
         this is done with the Config.read() method.
         """
-        #from pyformex.utils import formatDict
         s = ''
         for k, v in self.items():
-            if not isinstance(v, Dict):
+            if not isinstance(v, Section):
                 s += formatDict({k: v})
         for k, v in self.items():
-            if isinstance(v, Dict):
+            if isinstance(v, Section):
                 s += "\n[%s]\n" % k
                 s += formatDict(v)
         return s
@@ -502,15 +526,15 @@ class Config(Dict):
         Parameters
         ----------
         descend: bool, optional
-            If True (default) also reports the keys in Dict objects with
+            If True (default) also reports the keys in Section objects with
             the combined section/item keys. This is the proper use for a
             Config with optional sections.
             If False, no keys in sections are reported, only the section names.
         """
-        keys = list(Dict.keys(self))
+        keys = list(super().keys())
         if descend:
             for k, v in self.items():
-                if isinstance(v, Dict):
+                if isinstance(v, Section):
                     keys += ['%s/%s' % (k, ki) for ki in v]
 
         return keys
@@ -518,12 +542,12 @@ class Config(Dict):
 
     def sections(self):
         """Return the sections"""
-        return [k for k in self if isinstance(self[k], Dict)]
+        return [k for k in self if isinstance(self[k], Section)]
 
 
 if __name__ == '__main__':
 
     import doctest
-    doctest.testmod()
+    print(doctest.testmod())
 
 # End

@@ -79,7 +79,8 @@ def run():
         nconv = np.random.randint(minconv, maxconv)
 
         while (len(conversions) < nconv and M.nelems() < maxelems) or M.nelems() < minelems:
-            possible_conversions = list(M.elType().conversions)
+            possible_conversions = [c for c in M.elType().conversions
+                                    if c != 'linear']
             i = np.random.randint(len(possible_conversions))
             conv = possible_conversions[i]
             conversions.append(conv)

@@ -1273,12 +1273,13 @@ def addOutline():
 
 def mySettings():
     from pyformex.gui.menus.Settings import updateSettings
-    res = askItems(caption='Geometry menu settings', store=pf.cfg, items=[
-        _I('geometry_menu/numbersontop'),
-        _I('geometry_menu/bbox', choices=['bbox', 'grid']),
-        _I('geometry_menu/outline_linewidth', ),
-        _I('geometry_menu/outline_color', ),
-        _I('_save_', False, text='Save in my preferences'),
+    res = askItems(
+        caption='Geometry menu settings', store=pf.cfg, save=False, items=[
+            _I('geometry_menu/numbersontop'),
+            _I('geometry_menu/bbox', choices=['bbox', 'grid']),
+            _I('geometry_menu/outline_linewidth', ),
+            _I('geometry_menu/outline_color', ),
+            _I('_save_', False, text='Save in my preferences'),
         ])
     if res:
         updateSettings(res)
@@ -1301,12 +1302,6 @@ def create_menu(before='help'):
         (f, selection.toggleAnnotation,
          dict(checkable=True, checked=selection.hasAnnotation(f), data=f))
         for f in pf.GS.registeredAnnotations()]
-
-            # ('&Toggle Convex Hull', selection.toggleConvexHull, dict(checkable=True)),
-            # ('&Toggle Convex Hull 2D', selection.toggleConvexHull2D, dict(checkable=True)),
-            # ('&Toggle Shrink Mode', shrinkRedraw, dict(checkable=True)),
-            # ("&Toggle Numbers On Top", toggleNumbersOntop),
-            # ]),
 
     MenuData = [
         ("&Import ", [

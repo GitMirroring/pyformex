@@ -35,97 +35,85 @@ _topics = ['geometry', 'surface']
 _techniques = ['color', 'elements', 'reverse']
 
 from pyformex.gui.draw import *
-from pyformex.elements import Hex8
+#from pyformex.elements import Hex8
+#from pyformex import simple
 
-# This could be obtained from a Mesh conversion
+
+def cube_quad(color):
+    """Create a cube with colored quad faces"""
+    cube = simple.Cube(2)
+    if color == 'Single':
+        color = 'red'
+    elif color == 'Face':
+        color = [4, 1, 5, 2, 6, 3]
+    elif color == 'Full':
+        color = np.array([7, 6, 4, 5, 3, 2, 0, 1])[cube.elems]
+    cube.attrib(color=color)
+    return cube
+
+
 def cube_tri(color=None):
     """Create a cube with triangles."""
-    back = Formex('3:012934')
-    left = back.rotate(-90, 1)
-    bot = back.rotate(90, 0)
-    front = back.translate(2, 1)
-    right = left.translate(0, 1).reverse()
-    top = bot.translate(1, 1).reverse()
-    back = back.reverse()
-    faces = front+top+right+back+bot+left
-    if color == 'None':
-        color = 'white'
-    elif color == 'Single':
+    cube = simple.Cube(2).convert('tri3')
+    if color == 'Single':
         color = 'blue'
     elif color == 'Face':
         color = np.arange(1, 7).repeat(2)
     elif color == 'Full':
         color = np.array([[4, 5, 7], [7, 6, 4], [7, 3, 2], [2, 6, 7], [7, 5, 1], [1, 3, 7],
                        [3, 1, 0], [0, 2, 3], [0, 1, 5], [5, 4, 0], [0, 4, 6], [6, 2, 0]])
-    faces.attrib(color=color)
-    return faces
-
-
-def cube_quad(color=None):
-    """Create a cube with quadrilaterals."""
-    coords = Hex8.vertices
-    elems = Hex8.faces
-    faces = Mesh(coords,elems)
-    if color == 'Single':
-        color = 'red'
-    elif color == 'Face':
-        color = [4, 1, 5, 2, 6, 3]
-    elif color == 'Full':
-        color = np.array([7, 6, 4, 5, 3, 2, 0, 1])[elems]
-    faces.attrib(color=color)
-    return faces
+    cube.attrib(color=color)
+    return cube
 
 
 def showCube(base, color):
     if base == 'Triangle':
-        cube = cube_tri
+        cube = cube_tri(color)
     else:
-        cube = cube_quad
-    cube = cube(color)
+        cube = cube_quad(color)
     draw(cube, clear=True)
-    export({'cube': cube})
+    export({f'Cube_{base}_{color}': cube})
 #    zoomAll()
 
 
+def show():
+    """Show a single Cube"""
+    if dialog.validate():
+        res = dialog.results
+        showCube(res['Base'], res['Color'])
+
+
+def showAll():
+    """Show all Cubes"""
+    for base in baseshape:
+        for color in colormode:
+            showCube(base, color)
+            sleep(1)
+
+
+def timeout():
+    showAll()
+    dialog.close()
+
+
+baseshape = ['Quad', 'Triangle']
+colormode = ['None', 'Single', 'Face', 'Full']
+
 def run():
-    from pyformex.gui import widgets
+    """Show the dialog"""
+    global dialog
 
     clear()
     reset()
     smooth()
     view('iso')
 
-    baseshape = ['Quad', 'Triangle']
-    colormode = ['None', 'Single', 'Face', 'Full']
+    dialog = Dialog(caption=__name__, store=__name__+'_data', items=[
+        _I('Base', 'Quad', choices=baseshape),
+        _I('Color', 'Full', choices=colormode),
+    ], actions=[('Close', None), ('ShowAll', showAll), ('Show', show)])
+    dialog.show(timeoutfunc=timeout)
 
-    while True:
-        res = askItems([
-            _I('All', False),
-            _I('Base', 'Quad', choices=baseshape),
-            _I('Color', 'Full', choices=colormode),
-            ], caption="Make a selection or check 'All'")
-        if not res:
-            break;
-
-        showall = res['All']
-        if showall:
-            bases = baseshape
-            colors = colormode
-        else:
-            bases = [res['Base']]
-            colors = [res['Color']]
-
-        for base in bases:
-            lights(False)
-
-            for color in colors:
-                showCube(base, color)
-                if all:
-                    sleep(1)
-
-        # Break from endless loop if an input timeout is active !
-        if widgets.input_timeout >= 0:
-            break
 
 if __name__ == '__draw__':
     run()

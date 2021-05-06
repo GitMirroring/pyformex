@@ -117,9 +117,9 @@ def create_dialog():
         return
 
     dialog = Dialog(caption = 'Seed parameters', items = [
-        _I('e0', 0.0, itemtype='fslider', min=-50.0, max=50.0, scale=0.02,
-           func=do_slider, tooltip='Attractor force to 0.0'),
-        _I('e1', 0.0, itemtype='fslider', min=-50.0, max=50.0, scale=0.02,
+        _I('e0', 0.0, itemtype='fslider', min=-1.0, max=1.0, dec=1, scale=0.02,
+            func=do_slider, tooltip='Attractor force to 0.0'),
+        _I('e1', 0.0, itemtype='fslider', min=-1.0, max=1.0, dec=1, scale=0.02,
            func=do_slider, tooltip='Attractor force to 1.0'),
         ], actions = [('Close', close), ('Show', show)], default = 'Show',
     )

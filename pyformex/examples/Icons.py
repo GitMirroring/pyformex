@@ -22,7 +22,6 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 
-
 """Icons
 
 Create an icon file from a pyFormex model rendering.
@@ -44,8 +43,8 @@ from pyformex.examples.Cube import cube_quad
 
 def icon_smooth():
     view('iso')
-    F, color = cube_quad(color='Face')
-    draw(F, color=color)
+    F = cube_quad(color='Face')
+    draw(F)
     smooth()
     zoom(0.8)
 

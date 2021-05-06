@@ -89,7 +89,7 @@ def configure():
 
     dia = widgets.Dialog(
         caption='pyFormex Settings',
-        store=pf.cfg,
+        store=pf.cfg, save=False,
         items=jobs_settings,
         actions=[
             ('Close', close),

@@ -58,7 +58,7 @@ def setGrid():
     canvasgrid_settings = dict([
         (k, pf.cfg['canvasgrid/'+k]) for k in ['showgrid', 'spacing', 'size',
                 'linewidth', 'color', 'twocolor', 'color2', 'ontop']])
-    res = draw.askItems(store=canvasgrid_settings, items=[
+    res = draw.askItems(store=canvasgrid_settings, save=False, items=[
         _I('showgrid', True, text='Show grid'),
         _I('spacing', text='Distance between grid lines'),
         _I('size', text='Total grid size (0=canvas size)'),
@@ -123,7 +123,7 @@ def setBgColor():
             viewer,
             _I('_save_', False, text='Save as default'),
             ],
-        caption='Config Dialog',
+        caption='Background settings',
         enablers=[
             ('mode', 'vertical', 'color4'),
             ('mode', 'horizontal', 'color2'),
@@ -190,7 +190,7 @@ def setCanvasSize():
     res = draw.askItems([
         _I('w', pf.canvas.width()),
         _I('h', pf.canvas.height())
-        ], caption='Set Canvas Size'
+        ], caption='Canvas size'
         )
     if res:
         draw.canvasSize(res['w'], res['h'])
@@ -257,8 +257,8 @@ def canvasSettings():
     vp_choices = ['focus', 'current'] + [
         str(i) for i in range(len(pf.GUI.viewports.all))]
     dia = widgets.Dialog(
-        caption='Canvas Settings',
-        store=canv.settings,
+        caption='Canvas settings',
+        store=canv.settings, save=False,
         items=[
             _I('viewport', choices=vp_choices, func=changeViewport),
             _I('pointsize',),
@@ -274,7 +274,7 @@ def canvasSettings():
             _I('transparency', min=0.0, max=1.0),
             _I('avgnormals',),
             ],
-        enablers =[
+        enablers=[
             ('alphablend', ('transparency')),
             ],
         actions=[
@@ -308,7 +308,7 @@ def viewportLayout():
         _I('ncols', ncols, text='Number of columns'),
         _I('nrows', nrows, text='Number of rows'),
     ], enablers=[('dir', directions[0], 'ncols'), ('dir', directions[1], 'nrows')
-    ], caption='Viewport Config Dialog')
+    ], caption='Viewport configuration')
 
     if res:
         nvps = res['nvps']
@@ -329,15 +329,20 @@ def drawOptions(d={}):
     """
     draw.setDrawOptions(d)
     #print(pf.canvas.drawoptions)
-    res = draw.askItems(store=pf.canvas.drawoptions, items=[
-        _I('view', choices=['None']+views.viewNames(), tooltip="Camera viewing direction"),
-        _I('bbox', choices=['auto', 'last'], tooltip="Automatically focus/zoom on the last drawn object(s)"),
+    res = draw.askItems(caption="Draw options",  items=[
+        _I('view', choices=['None']+views.viewNames(),
+           tooltip="Camera viewing direction"),
+        _I('bbox', choices=['auto', 'last'],
+           tooltip="Automatically focus/zoom on the last drawn object(s)"),
         _I('clear_', tooltip="Clear the canvas on each drawing action"),
-        _I('shrink', tooltip="Shrink all elements to make their borders better visible"),
-        _I('shrink_factor', tooltip="Shrink factor to use when shrink mode is active"),
-        _I('wait', tooltip="Activate the draw lock, guaranteeing the rendering will be visible for some time ('drawdelay')"),
+        _I('shrink',
+           tooltip="Shrink all elements to make their borders better visible"),
+        _I('shrink_factor',
+           tooltip="Shrink factor to use when shrink mode is active"),
+        _I('wait', tooltip="Activate the draw lock, guaranteeing the rendering"
+           "will be visible for some time ('drawdelay')"),
         _I('silent', tooltip="Silently ignore non-drawable objects"),
-        ],
+        ], store=pf.canvas.drawoptions, save=False,
     )
     if not res:
         return
@@ -359,19 +364,15 @@ def openglSettings():
     def close():
         dia.close()
 
-    dia = widgets.Dialog(
-        caption='OpenGL Settings',
-        items=[
-            _I('Line Smoothing', 'Off', itemtype='radio', choices=['On', 'Off']),
-            _I('Polygon Mode', None, itemtype='radio', choices=['Fill', 'Line']),
-            _I('Polygon Fill', None, itemtype='radio', choices=['Front and Back', 'Front', 'Back']),
-            _I('Culling', 'Off', itemtype='radio', choices=['On', 'Off']),
-# These are currently set by the render mode
-#            ('Shading',None,'radio',{'choices':['Smooth','Flat']}),
-#            ('Lighting',None,'radio',{'choices':['On','Off']}),
-            ],
-        actions=[('Done', close), ('Apply', apply_)]
-        )
+    dia = widgets.Dialog(caption='OpenGL settings', items=[
+        _I('Line Smoothing', 'Off', itemtype='radio', choices=['On', 'Off']),
+        _I('Polygon Mode', None, itemtype='radio', choices=['Fill', 'Line']),
+        _I('Polygon Fill', None, itemtype='radio', choices=['Front and Back', 'Front', 'Back']),
+        _I('Culling', 'Off', itemtype='radio', choices=['On', 'Off']),
+        # These are currently set by the render mode
+        #            ('Shading',None,'radio',{'choices':['Smooth','Flat']}),
+        #            ('Lighting',None,'radio',{'choices':['On','Off']}),
+    ], actions=[('Done', close), ('Apply', apply_)])
     dia.show()
 
 def lineSmoothOn():
@@ -395,12 +396,14 @@ def clearAll():
 def showObjectDialog(show=True):
     """Show the object dialog for the current scene.
 
-
     """
     from pyformex.opengl import objectdialog
     dia = objectdialog.objectDialog(pf.canvas.actors)
-    if dia and show:
-        dia.show()
+    if dia:
+        if show:
+            dia.show()
+    else:
+        print("There are no editable attributes in the current actors")
     return dia
 
 

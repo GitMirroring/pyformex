@@ -73,7 +73,7 @@ def run():
     pause()
     view('iso')
     clear()
-    F = cube_tri()
+    F = cube_tri().toFormex()
     draw(F)
     drawCircles(F, triangleInCircle)
     zoomAll()

@@ -1226,19 +1226,26 @@ class InputFloat(InputItem):
     dec: int, optional
         If specified, the maximum number of decimal digits.
     """
-
     def __init__(self, name, value, **kargs):
         """Initialize the input item."""
-        self.input = QtWidgets.QLineEdit(str(value))
-        super().__init__(name, **kargs)
-        self.validator = QtGui.QDoubleValidator(self)
-        if 'min' in kargs:
-            self.validator.setBottom(float(kargs['min']))
-        if 'max' in kargs:
-            self.validator.setTop(float(kargs['max']))
+        self.validator = QtGui.QDoubleValidator()
         if 'dec' in kargs:
-            self.validator.setDecimals(int(kargs['dec']))
+            dec = int(kargs['dec'])
+            self.validator.setDecimals(dec)
+            value = round(value, dec)
+        if 'min' in kargs:
+            min = float(kargs['min'])
+            self.validator.setBottom(min)
+            if value < min:
+                value = min
+        if 'max' in kargs:
+            max = float(kargs['max'])
+            self.validator.setTop(max)
+            if value > max:
+                value = max
+        self.input = QtWidgets.QLineEdit(str(value))
         self.input.setValidator(self.validator)
+        super().__init__(name, **kargs)
 
     def show(self):
         InputItem.show(self)
@@ -1349,25 +1356,27 @@ class InputFSlider(InputFloat):
         self.slider = QtWidgets.QSlider(QtCore.Qt.Horizontal)
         self.slider.setTickPosition(QtWidgets.QSlider.TicksBelow)
         self.scale = kargs.get('scale', 1.0)
-
-        vmin = kargs.get('min', 0)
-        vmax = kargs.get('max', 100)
-        ticks = kargs.get('ticks', (vmax-vmin)//10)
+        vmin = kargs.get('min', 0.) / self.scale
+        vmax = kargs.get('max', 100.) / self.scale
+        dec = kargs.get('dec', 6)
+        ticks = kargs.get('ticks', int(round((vmax-vmin)/10)))
+        stretch = kargs.get('stretch', 1)
         tracking = kargs.get('tracking', True)
 
         self.slider.setTickInterval(ticks)
-        self.slider.setMinimum(vmin)
+        self.slider.setMinimum(int(round(vmin)))
         self.slider.setMaximum(vmax)
         self.slider.setValue(value/self.scale)
         self.slider.setSingleStep(1)
         self.slider.setTracking(tracking)
         self.slider.valueChanged.connect(self.set_value)
-        self.layout().addWidget(self.slider, stretch=2)
+        self.layout().addWidget(self.slider, stretch=stretch)
 
 
     def set_value(self, val):
         val = float(val)
         value = val*self.scale
+        value = round(value, self.validator.decimals())
         #pf.debug("  fslider: %s = %s" % (val, value), pf.DEBUG.GUI)
         self.input.setText(str(value))
         if self.func:
@@ -2262,7 +2271,7 @@ class Dialog(QtWidgets.QDialog):
         self.returncode = None
         self._pos = None
         if isinstance(store, dict) and save is None:
-            utils.warn("dialog_store_save")
+            utils.warn("dialog_store_save", uplevel=2)
         if isinstance(store, str):
             if store not in pf.PF:
                 pf.PF[store] = {}
@@ -2521,8 +2530,6 @@ class Dialog(QtWidgets.QDialog):
             # specified value, so we always read the store.
             # Else, we only read the store if no value was specified.
             if self.store is not None:
-                # DO NOT test item['name'] in self.store, because a Config
-                # might be used  as store. Use TRY instead.
                 try:
                     item['value'] = self.store[item['name']]
                 except KeyError:

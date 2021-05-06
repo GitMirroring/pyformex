@@ -95,7 +95,7 @@ def runAll(startfrom='A', stopat='[', count=-1, recursive=True,
 def run():
     # Save the name of the current app
     my_name = pf.GUI.curfile.bg.buttons()[1].text()
-    res = askItems(caption="RunAll", items=[
+    res = askItems(caption=__name__, store=__name__+'_data', items=[
         _I('startfrom', 'A', text='Start from'),
         _I('stopat', '[', text='Stop at'),
         _I('count', -1, text='Count'),
@@ -105,6 +105,7 @@ def run():
     ])
     if res:
         print(res)
+        print(pf.PF['appsdir.RunAll_data'])
         scriptRelease('__auto/app__')
         runAll(**res)
     pf.GUI.setcurfile(my_name)

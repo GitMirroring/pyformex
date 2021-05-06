@@ -43,7 +43,6 @@ _techniques = ['dialog', 'smooth', 'noise', 'convert', 'extrude']
 
 from pyformex.gui.draw import *
 
-
 def createMesh(eltype, n):
     """Create a mesh of the given type with n cells in each direction.
 
@@ -75,32 +74,22 @@ def noiseSmooth(M, noise, **kargs):
     M2 = M1.smooth(**kargs).trl(0, M.dsize()).setProp(3)
     draw([M, M1, M2])
 
-dialog_store = dict(
-    eltype = 'quad4',
-    n = 6,            # Number of elements in each direction
-    noise = 0.05,     # Amount of noise added to the coordinates
-    niter = 5,        # Number of smoothing iterations
-    border = 'sep',
-    weight = 'uniform',
-)
-
 
 def run():
     clear()
-    if __name__ in pf.PF:
-        dialog_store.update(pf.PF[__name__])
-    res = askItems(caption=__name__, store=dialog_store, items=[
+    res = askItems(caption=__name__, store=__name__+'data', items=[
         _I('eltype', text='Element type', itemtype='radio', choices=['quad4', 'tri3', 'hex8', 'tet4']),
-        _I('n', text='Grid size', itemtype='slider', min=2, max=24),
-        _I('noise', text='Noise', itemtype='fslider', min=0, max=100, scale=0.01),
-        _I('niter', text='Smoothing iterations', itemtype='slider', min=1, max=20),
+        _I('n', 6, text='Grid size', itemtype='slider', min=2, max=24,
+           tooltip='Number of elements in each direction'),
+        _I('noise', 0.05, text='Noise', itemtype='fslider', min=0., max=1.,
+           scale=0.01, tooltip='Amount of noise added to the coordinates'),
+        _I('niter', 5, text='Smoothing iterations', itemtype='slider',
+           min=1, max=20),
         _I('border', text='Border handling', choices=['sep', 'fix', 'incl']),
         _I('weight', text='Weight', choices=[
             'uniform', 'inverse', 'distance', 'sqinverse', 'sqdistance']),
     ])
-
     if res:
-        pf.PF[__name__] = res
         M = createMesh(res.pop('eltype'), res.pop('n'))
         noiseSmooth(M, **res)
 

@@ -110,22 +110,14 @@ def smoothMesh():
         return
 
     caption = 'Smoothing parameters'
-    store = pf.PF.get(_name_, {
-        'niter': 1,
-        'lamb': 0.5,
-        'mu': -0.5,
-        'border': 'sep',
-        'level': 1,
-        'exclude': [],
-        'weight': 'uniform',
-        })
-    res = askItems(caption=caption, store=store, items=[
-        _I('niter', min=1),
-        _I('lamb', min=0.0, max=1.0),
-        _I('mu', min=-1.0, max=0.0),
+    _data = 'smoothMesh_data'
+    res = askItems(caption=caption, store=_data, items=[
+        _I('niter',1, min=1),
+        _I('lamb', 0.5, min=0.0, max=1.0),
+        _I('mu', -0.5, min=-1.0, max=0.0),
         _I('border', choices=['sep', 'fix', 'incl'],),
-        _I('level', min=0, max=3),
-        _I('exclude',),
+        _I('level', 1, min=0, max=3),
+        _I('exclude', []),
         _I('weight', choices=['uniform', 'inverse', 'distance',
                               'sqinverse', 'sqdistance']),
     ],)

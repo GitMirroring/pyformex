@@ -34,7 +34,7 @@ from pyformex import colors
 from pyformex.gui.widgets import _T, _G, _I, Dialog
 
 
-def objectDialog(obj=None, unlike='object_'):
+def objectDialog(obj=None, unlike='object_', **kargs):
     """Create an interactive object dialog for drawn objects
 
     obj is a single drawn object or a list thereof.
@@ -66,11 +66,13 @@ def objectDialog(obj=None, unlike='object_'):
             ]
 
         if 'objectColor' in obj:
-            items.append(_I('objectColor', obj.objectColor, itemtype='color', min=0.0, max=100.0, scale=0.01, func=set_attr, data=obj))
+            items.append(_I('objectColor', obj.objectColor, itemtype='color',min=0.0, max=100.0, scale=0.01, func=set_attr, data=obj))
         if 'objectBkColor' in obj:
             items.append(_I('objectBkColor', obj.objectBkColor, itemtype='color', min=0.0, max=100.0, scale=0.01, func=set_attr, data=obj))
         if 'alpha' in obj:
-            items.append(_I('alpha', obj.alpha, itemtype='fslider', min=0.0, max=100.0, scale=0.01, func=set_attr, data=obj))
+            items.append(_I('alpha', obj.alpha, itemtype='fslider', min=0.0, max=1.0, scale=0.01, func=set_attr, data=obj))
+        if 'bkalpha' in obj:
+            items.append(_I('bkalpha', obj.bkalpha, itemtype='fslider', min=0.0, max=1.0, scale=0.01, func=set_attr, data=obj))
         if 'pointsize' in obj:
             items.append(_I('pointsize', obj.marksize, itemtype='fslider', min=0.0, max=100.0, scale=0.1, func=set_attr, data=obj))
 
@@ -94,7 +96,7 @@ def objectDialog(obj=None, unlike='object_'):
             ]
 
     if items:
-        return Dialog(items, caption='Object Render Dialog', modal=False)
+        return Dialog(items, caption='Object Render Dialog', **kargs)
 
 
 # End

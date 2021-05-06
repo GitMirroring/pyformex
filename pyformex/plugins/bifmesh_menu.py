@@ -477,7 +477,7 @@ def inputLongitudinalSeeds():
     nseeds = '[5,3 ]'
     ratios = '[0.3, 0.4]'
     dialog = Dialog(
-        caption = 'Ratio Seeding Spline',
+        caption = 'Bifmesh spline seeds',
         items = [
             _I('nseeds0', nseeds),
             _I('ratios0', ratios),
@@ -622,12 +622,19 @@ def inputMeshingParameters():
 
     """
     dialog = Dialog(
-        caption='Meshing parameters', store=getMeshingParameters(),
+        caption='BifMesh meshing parameters', store="bifmesh_meshing_params",
         items = [
-            _I('n_longit', min=1, max=16, tooltip="Number of hex elements in longitudinal direction of a block"),
-            _I('n_circum', min=1, max=16, tooltip="Number of hex elements over the circumference of a 1/4 section"),
-            _I('s_radial', tooltip="Number of hex elements radially from inner pattern to boundary layer. It can be an integer or a list of seeds in the range 0.0 to 1.0"),
-            _I('s_boundary', tooltip="Number of hex elements radially in the boundary layer. It can be an integer or a list of seeds in the range 0.0 to 1.0"),
+            _I('n_longit', 2, min=1, max=16, tooltip=
+               "Number of hex elements in longitudinal direction of a block"),
+            _I('n_circum', 3, min=1, max=16, tooltip=
+               "Number of hex elements over the circumference of a 1/4 section"),
+            _I('s_radial', '[0.0, 0.6, 1.0]', tooltip=
+               "Number of hex elements radially from inner pattern to boundary"
+               "layer. It can be an integer or a list of seeds in the range 0.0"
+               "to 1.0"),
+            _I('s_boundary', '[0.0,0.4, 0.8,1.0]', tooltip=
+               "Number of hex elements radially in the boundary layer. It can "
+               "be an integer or a list of seeds in the range 0.0 to 1.0"),
             ]
         )
     res = dialog.getResults()
@@ -642,13 +649,9 @@ def sweepingMesher():
     Currently only the lumen mesh is included in this GPL3 version.
     """
     # Get the domain
-    dialog = Dialog(
-        caption='Domain selection',
-        items=[
-            _I('domain', 'Lumen', 'radio', choices=['Lumen', ]),
-            ]
-        )
-    res = dialog.getResults()
+    res = askItems(caption='Bifmesh domain selection', items=[
+        _I('domain', 'Lumen', 'radio', choices=['Lumen', ]),
+    ])
     if not res:
         return
     domain = res['domain']

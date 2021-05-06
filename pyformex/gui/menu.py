@@ -406,7 +406,7 @@ class DAction(QtWidgets.QAction):
         self.triggered[bool].connect(self.activated)
 
     def activated(self, ok):
-        print(f"EMIT SIGNAL WITH DATA {self.data()}")
+        #print(f"EMIT SIGNAL WITH DATA {self.data()}")
         self.signal.emit(self.data())
 
 
