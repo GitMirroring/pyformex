@@ -30,16 +30,16 @@ based on the Qt toolkit. Using this module however makes creating user
 dialogs very simple, even without any knowledge of Qt.
 """
 import pyformex as pf
-from pyformex import Path
 from pyformex import olist
 from pyformex import utils
 from pyformex import arraytools as at
 from pyformex import colors
 from pyformex import gui
-from pyformex.gui import QtCore, QtGui, QtWidgets, QPixmap, QImage
 from pyformex.gui import signals
 from pyformex.gui import image
 
+from pyformex.path import Path
+from pyformex.gui import QtCore, QtGui, QtWidgets, QPixmap, QImage
 from pyformex.mydict import Dict
 from pyformex.exceptions import ValidationError
 

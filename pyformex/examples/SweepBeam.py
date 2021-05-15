@@ -74,45 +74,36 @@ def run():
     clear()
     draw(Section, name='Section', color=red)
 
-    #pause()
-
     method = ask("Choose extrude method:", ['Cancel', 'Sweep', 'Connect', 'Extrude', 'ExtrudeQuadratic', 'RevolveLoop', 'Revolve'])
 
-    from pyformex import timer
-    t = timer.Timer()
-    if method == 'Sweep':
-        path = simple.line([0, 0, 0], [0, 0, l], el).toCurve()
-        Beam = Section.sweep(path, normal=[0., 0., 1.], upvector=[0., 1., 0.])
+    with timer.Timer(f"Computing ({method})") as t:
+        if method == 'Sweep':
+            path = simple.line([0, 0, 0], [0, 0, l], el).toCurve()
+            Beam = Section.sweep(path, normal=[0., 0., 1.], upvector=[0., 1., 0.])
 
-    elif method == 'Connect':
-        Section1 = Section.trl([0, 0, l])
-        Beam = Section.connect(Section1, el)
+        elif method == 'Connect':
+            Section1 = Section.trl([0, 0, l])
+            Beam = Section.connect(Section1, el)
 
-    elif method == 'Extrude':
-        Beam = Section.extrude(el, dir=2, length=l)
+        elif method == 'Extrude':
+            Beam = Section.extrude(el, dir=2, length=l)
 
-    elif method == 'ExtrudeQuadratic':
-        Section = Section.convert('quad9')
-        Beam = Section.extrude(el, dir=2, length=l, degree=2)
+        elif method == 'ExtrudeQuadratic':
+            Section = Section.convert('quad9')
+            Beam = Section.extrude(el, dir=2, length=l, degree=2)
 
-    elif method == 'Revolve':
-        Beam = Section.revolve(el, axis=1, angle=60., around=[-l, 0., 0.])
+        elif method == 'Revolve':
+            Beam = Section.revolve(el, axis=1, angle=60., around=[-l, 0., 0.])
 
-    elif method == 'RevolveLoop':
-        Beam = Section.revolve(el, axis=1, angle=240., around=[-l, 0., 0.], loop=True)
+        elif method == 'RevolveLoop':
+            Beam = Section.revolve(el, axis=1, angle=240., around=[-l, 0., 0.], loop=True)
 
-    else:
-        return
+        else:
+            return
 
-    print("Computing: %s seconds" % t.seconds())
-    #print Beam.prop
-    #print Beam.elems.shape
-
-    t.reset()
-    #clear()
-    #draw(Beam,name='Beam',color='red',linewidth=2)
-    draw(Beam.getBorderMesh(), name='Beam', color='red', linewidth=2)
-    print("Drawing: %s seconds" % t.seconds())
+    t.reset(tag="Drawing")
+    with t:
+        draw(Beam.getBorderMesh(), name='Beam', color='red', linewidth=2)
     export({'Beam': Beam})
 
 

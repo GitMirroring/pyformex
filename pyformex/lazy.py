@@ -49,8 +49,10 @@ from pyformex import arraytools as at
 #from pyformex import formex
 #from pyformex import mesh
 from pyformex import simple
+from pyformex import timer
 
-from pyformex import Path
+from pyformex.path import Path
+from pyformex.utils import system, command
 from pyformex.colors import *
 from pyformex.coords import *
 from pyformex.formex import *

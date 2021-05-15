@@ -365,7 +365,9 @@ def partitionByAngle():
             t = timer.Timer()
             p = S.partitionByAngle(angle=res['angle'], sort=res['sort by'])  # ,alt=res['old algorithm'])
             S = S.setProp(p + res['firstprop'])
-            print("Partitioned in %s parts (%s seconds)" % (len(S.propSet()), t.seconds()))
+            sec = t.read()
+            nprops = len(S.propSet())
+            print(f"Partitioned in {nprops} parts ({sec} sec.)")
             for p in S.propSet():
                 print(" p: %s; n: %s" % (p, (S.prop==p).sum()))
             selection.draw()
@@ -579,10 +581,11 @@ def slicer():
         nslices = res['# slices']
         t = timer.Timer()
         with busyCursor():
-            slices = S.slice(dir=axis, nplanes=nslices)
-        print("Sliced in %s seconds" % t.seconds())
+            with timer.Timer("Sliced"):
+                slices = S.slice(dir=axis, nplanes=nslices)
         print([s.nelems() for s in slices])
-        draw([s for s in slices if s.nelems() > 0], color='red', bbox='last', view=None)
+        draw([s for s in slices if s.nelems() > 0], color='red',
+             bbox='last', view=None)
         export({'%s/slices' % selection[0]: slices})
 
 

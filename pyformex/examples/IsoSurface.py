@@ -33,6 +33,7 @@ _level = 'beginner'
 _topics = ['surface']
 _techniques = ['isosurface']
 
+from pyformex.timer import Timer
 from pyformex.gui.draw import *
 from pyformex import elements
 from pyformex.plugins import isosurface as sf
@@ -140,13 +141,13 @@ def run():
     fast = True
 
     # Compute the isosurface
-    from pyformex.timer import Timer
     with busyCursor():
-        timer = Timer()
+        timer = timer.Timer()
         tri = sf.isosurface(data, level, nproc=4, tet=tet)
-        sec = timer.seconds()
-        print("Got %s triangles in %s seconds" % (len(tri), sec))
-        if len(tri) > 0:
+        sec = timer.read()
+        ntri = len(tri)
+        print(f"Got {ntri} triangles in {sec} seconds")
+        if ntri > 0:
             S = TriSurface(tri).scale(scale[::-1])
             draw(S, color=blue, bkcolor=red)
             export({'isosurf': S})

@@ -22,114 +22,173 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 
-"""A timer class.
+"""Timer class.
 
 """
+import time
 
-from datetime import datetime
-
-
-class Timer(object):
-
+class Timer():
     """A class for measuring elapsed time.
 
-    A Timer object measures elapsed real time since a specified time, which
-    by default is the time of the creation of the Timer. A builtin tag can
-    be used for identifying subsequent measurements.
+    The Timer class is a conventient way to measure and report the elapsed
+    time during some processing. It uses Python's :func:`time.perf_counter,
+    providing the highest resolution available.
 
-    Parameters:
+    The class can be used as a context manager, with automatic reporting
+    of the elapsed time. Multiple timers can be created, with a name tag
+    to distinguish the readings.
 
-    - `start`: a datetime object. If not specified, the time of the creation
-      of the Timer is used.
-    - `tag`: a string used as an identifier for the current measurement. It
-      is displayed when printing the Timer value
+    The Timer value is a floating point value giving a number of seconds
+    elapsed since some undefined reference point. By default this is the
+    moment of creation of the Timer, but a starting point can be set.
 
-    Example:
+    Parameters
+    ----------
+    tag: str
+        A label identifying the timer. It can be printed out together with
+        the Timer value.
+    start: float, optional
+        The starting time of the Timer. If provided, it is normally a value
+        obtained from another Timer instance or from :func:`time.perf_counter`.
+        If not provided, the time of the initialization of the Timer is used.
 
+    Examples
+    --------
     >>> import time
     >>> t = Timer()
-    >>> time.sleep(1.234)
-    >>> r = t.read()
-    >>> print(r.days, r.seconds, r.microseconds)  # doctest: +ELLIPSIS
-    0 1 23...
-    >>> t.seconds()  # doctest: +ELLIPSIS
-    1.23...
-    >>> t.seconds(rounded=True)
-    1
+    >>> time.sleep(1.225)
+    >>> t.read()
+    1.22...
 
-    Note that the precise result of microseconds will be slightly larger
-    than the input sleep time. The precise result is unknown, therefore
-    ellipses are shown.
+    Note that the precise result will be slightly larger than the input
+    sleep time. Hence the ellipses.
+
+    >>> print(t.report())
+    Timer: 1.22... sec.
+    >>> t.read(dec=2)
+    1.23
 
     >>> tim = Timer(tag="First")
     >>> time.sleep(0.13)
     >>> print(tim)
-    Timer: First: 0.13 sec.
+    First: 0.13... sec.
     >>> tim.reset(tag="Next")
-    >>> time.sleep(0.13)
+    <pyformex.timer.Timer object at ...>
+    >>> time.sleep(0.11)
     >>> print(tim)
-    Timer: Next: 0.13 sec.
+    Next: 0.11... sec.
+
+    The Timer can be used as a context manager, which will automatically
+    report the time spent in the context:
+    >>> with Timer(): pass
+    Timer: ... sec.
 
     """
 
-    def __init__(self, start=None, tag=None):
+    def __init__(self, tag='Timer', start=None):
         """Create and reset the timer."""
-        self.reset(start, tag)
+        self.tag = str(tag)
+        self.reset(tag=None, start=start)
 
-    def reset(self, start=None, tag=None):
-        """(Re)Start the timer.
+    def __enter__(self):
+        """Enter the context manager"""
+        return self
 
-        Sets the start time of the timer to the specified value, or to
-        the current time if not specified. Sets the tag to the specified
-        value or to 'None'.
+    def __exit__(self, exc_type, exc_value, traceback):
+        """Exit the context manager
 
-        Parameters:
-
-        - `start`: a datetime object. If not specified, the current time as
-          returned by datetime.now() is used.
-        - `tag`: a string used as an identifier for the current measurement
+        This prints the Timer report.
         """
-        if isinstance(start, datetime):
+        print(self)
+
+    def reset(self, tag=None, start=None):
+        """(Re)Start the timer and optionally changes the tag.
+
+        Parameters
+        ----------
+        tag: str, optional
+            A label to override the current Timer tag.
+        start: float, optional
+            The new starting time of the Timer. Default is to use the
+            time of the reset call.
+
+        Returns
+        -------
+        Timer
+            Returns self so that one can use the reset directly in a
+            with statement. See examples.
+
+        Examples
+        --------
+        >>> with Timer('First') as t: pass
+        First: ... sec.
+        >>> with t.reset('Second') as t: pass
+        Second: ... sec.
+        """
+        if tag is not None:
+            self.tag = str(tag)
+        if isinstance(start, float):
             self.start = start
         else:
-            self.start = datetime.now()
-        self.tag = str(tag)
+            self.start = time.perf_counter()
+        return self
 
-    def read(self, reset=False):
+    def read(self, dec=6, reset=False):
         """Read the timer.
 
-        Returns the elapsed time since the last reset (or the creation
-        of the timer) as a datetime.timedelta object.
+        Parameters
+        ----------
+        dec: int
+            Number of decimals  to which the result will be rounded.
+            The default (6) gives microsecond accuracy and is likely
+            the maximum achievable, given the overhead in the calls.
+        reset: bool, optional
+            If True, the Timer is reset after reading, thus the next read
+            will measure from this point.
 
-        If reset=True, the timer is reset to the time of reading.
+        Returns
+        -------
+        float
+            The elapsed time in seconds since the last reset or the creation
+            of the Timer.
         """
-        now = datetime.now()
+        now = time.perf_counter()
         ret = now - self.start
         if reset:
             self.start = now
+        if dec:
+            ret = round(ret,dec)
         return ret
 
     def seconds(self, reset=False, rounded=False):
-        """Return the timer readings in seconds.
+        """Deprecated, use :meth:`read` instead.
 
-        The default return value is a rounded integer number of seconds.
-        With ``rounded == False``, a floating point value with granularity of
-        1 microsecond is returned.
+        Retained for compatibility with old code.
 
-        If reset=True, the timer is reset at the time of reading.
+        Examples
+        --------
+        >>> t = Timer('Deprecated')
+        >>> print(t.report())
+        Deprecated: ... sec.
         """
-        e = self.read(reset)
-        sec = e.days * 24 * 3600 + e.seconds + e.microseconds / 1000000.
-        if rounded:
-            sec = round(sec)
-        return sec
+        return self.read(dec=6 if rounded else None, reset=reset)
 
-    def report(self, format="%.2f sec."):
-        """Report the elapsed time in seconds since last reset"""
-        return ("Timer: %s: " + format) % (self.tag, self.seconds(False))
+    def report(self, dec=6, reset=False):
+        """Report the elapsed time in seconds since last reset.
+
+        Reads the Timer and formats the results. The parameters
+        dec and reset are passed to :meth:`read`.
+        """
+        seconds = self.read(dec=dec, reset=reset)
+        return f"{self.tag}: {seconds} sec."
 
     def __str__(self):
-        """Report the elapsed time in a standard format"""
+        """Report the elapsed time in a standard format.
+
+        This allows to just print the Timer instance, while it
+        continues running. It is :meth:`report` with the default
+        parameters.
+        """
         return self.report()
 
 

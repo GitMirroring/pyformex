@@ -31,13 +31,14 @@ a triangulated surface.
 import numpy as np
 
 import pyformex as pf
-from pyformex import Path
 from pyformex import arraytools as at
 from pyformex import fileread
 from pyformex import filewrite
 from pyformex import geomtools
 from pyformex import inertia
 from pyformex import utils
+from pyformex import timer
+from pyformex.path import Path
 from pyformex.coords import Coords
 from pyformex.connectivity import Connectivity
 from pyformex.mesh import Mesh
@@ -1027,35 +1028,33 @@ Quality: {qual.min()} .. {qual.max()}
         If return_points = True, a second value is returned: an array with
         the closest (foot)points matching X.
         """
-        from pyformex.timer import Timer
-        t = Timer()
-        # distance from vertices
-        ind, dist = geomtools.closest(X, self.coords, return_dist=True)
-        if return_points:
-            points = self.coords[ind]
-        print(f"Vertex distance: {t.seconds(True)} seconds")
-
-        # distance from edges
-        Ep = self.coords[self.getEdges()]
-        res = geomtools.edgeDistance(X, Ep, return_points)  # OKpid, OKdist, (OKpoints)
-        okE, distE = res[:2]
-        closer = distE < dist[okE]
-        if closer.size > 0:
-            dist[okE[closer]] = distE[closer]
+        with timer.Timer("Vertex distance") as t:
+            # distance from vertices
+            ind, dist = geomtools.closest(X, self.coords, return_dist=True)
             if return_points:
-                points[okE[closer]] = res[2][closer]
-        print(f"Edge distance: {t.seconds(True)} seconds")
+                points = self.coords[ind]
 
-        # distance from faces
-        Fp = self.coords[self.elems]
-        res = geomtools.faceDistance(X, Fp, return_points)  # OKpid, OKdist, (OKpoints)
-        okF, distF = res[:2]
-        closer = distF < dist[okF]
-        if closer.size > 0:
-            dist[okF[closer]] = distF[closer]
-            if return_points:
-                points[okF[closer]] = res[2][closer]
-        print(f"Face distance: {t.seconds(True)} seconds")
+        with t.reset("Edge distance"):
+            # distance from edges
+            Ep = self.coords[self.getEdges()]
+            res = geomtools.edgeDistance(X, Ep, return_points)  # OKpid, OKdist, (OKpoints)
+            okE, distE = res[:2]
+            closer = distE < dist[okE]
+            if closer.size > 0:
+                dist[okE[closer]] = distE[closer]
+                if return_points:
+                    points[okE[closer]] = res[2][closer]
+
+        with t.reset("Face distance") as t:
+            # distance from faces
+            Fp = self.coords[self.elems]
+            res = geomtools.faceDistance(X, Fp, return_points)  # OKpid, OKdist, (OKpoints)
+            okF, distF = res[:2]
+            closer = distF < dist[okF]
+            if closer.size > 0:
+                dist[okF[closer]] = distF[closer]
+                if return_points:
+                    points[okF[closer]] = res[2][closer]
 
         if return_points:
             return dist, points

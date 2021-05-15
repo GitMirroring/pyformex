@@ -286,7 +286,9 @@ def colorByFront():
             else:
                 p = S.frontWalk(level=1, maxval=maxval, startat=startat)
             S.setProp(p//nwidth + firstprop)
-            print("Colored in %s parts (%s seconds)" % (S.prop.max()+1, t.seconds()))
+            sec = t.read()
+            nprops = len(S.propSet())
+            print(f"Colored in {nprops} parts ({sec} sec.")
             selection.draw()
 
 
@@ -296,7 +298,9 @@ def partitionByConnection():
         selection.remember()
         t = timer.Timer()
         S.prop = S.partitionByConnection()
-        print("Partitioned in %s parts (%s seconds)" % (S.prop.max()+1, t.seconds()))
+        sec = t.read()
+        nprops = S.prop.max()+1
+        print("Partitioned in {nprops} parts ({sec} sec.)")
         selection.draw()
 
 ################### menu #################

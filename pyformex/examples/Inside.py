@@ -141,7 +141,9 @@ def testInside(S, P, method, nproc, atol):
         ind = multitask(tasks, nproc)
         ind = np.concatenate([i+s for i, s in zip(ind, shift)])
 
-    print("%sinside: %s points / %s faces: found %s inside points in %s seconds" % (method, P.shape[0], S.nelems(), len(ind), t.seconds()))
+    elapsed = t.read()
+    print(f"{method}_inside: {P.shape[0]} points / {S.nelems()} faces:"
+          f" found {len(ind)} inside points in {elapsed} seconds")
 
     if len(ind) > 0:
         draw(P[ind], color=green, marksize=3, ontop=True, nolight=True, bbox='last')

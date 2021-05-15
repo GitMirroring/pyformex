@@ -583,20 +583,27 @@ External('units', 'units --version', r'GNU Units version (\S+)')
 External('vmtk', "bash -c 'type -p vmtk'", r'(\S+)')
 
 
-def Libraries():
+def listLibraries():
+    """Return a list with the acceleration libraries"""
     from pyformex import lib
     return [m.__name__ for m in lib.accelerated]
 
 
-def Shaders():
-    """Return a list of the available GPU shader programs.
+def listShaders():
+    """Return a list with the available GPU shader programs.
 
-    Shader programs are in the pyformex/glsl directory and consist
-    at least of two files:
-    'vertex_shader_SHADER.c' and 'fragment_shader_SHADER.c'.
-    This function will return a list of all the SHADER filename parts
-    currently available. The default shader programs do not have the
-    '_SHADER' part and will not be contained in this list.
+    Returns
+    -------
+    list
+        A list of the shader versions available.
+
+    Notes
+    -----
+        Shader programs are stored in the pyformex/glsl directory and consist
+        of at least of two files: 'vertex_shader_SHADER.c' and
+        'fragment_shader_SHADER.c'. The SHADER part is the version mnemomic
+        which can be used in the '--shader SHADER' option of the pyformex
+        command.
     """
     files = pf.cfg['shaderdir'].listTree(
         listdirs=False, sorted=True,
@@ -609,17 +616,29 @@ def Shaders():
 
 
 def detectedSoftware(all=True):
-    """Return a dict with all detected helper software"""
-    Module.detect_all()
-    External.detect_all()
+    """Return a dict with all detected helper software
 
+    pyFormex makes use of a lot of external helper software. This
+    gives an overview of the detected useful software and their version
+    (where possible).
+
+    Returns
+    -------
+    dict
+        A dict with the keys 'System', 'Modules' and 'Externals', each
+        having a dict as value:
+
+        - 'System': contains information about system, pyFormex, Python
+        - 'Modules': the detected Python modules
+        - 'Externals': the detected external programs
+    """
     system, host, release, version, arch = os.uname()
     System = {
         'pyFormex_version': pf.__version__.split()[0],
         'pyFormex_installtype': pf.installtype,
         'pyFormex_fullversion': pf.fullVersion(),
-        'pyFormex_libraries': ', '.join(Libraries()),
-        'pyFormex_shaders': ', '.join(Shaders()),
+        'pyFormex_libraries': ', '.join(listLibraries()),
+        'pyFormex_shaders': ', '.join(listShaders()),
         'Python_version': sys.version.split()[0],
         'Python_fullversion': sys.version.replace('\n', ' '),
         'System': system,
@@ -630,6 +649,8 @@ def detectedSoftware(all=True):
     }
     if pf.GUI:
         System['Qt bindings'] = pf.gui.bindings
+    Module.detect_all()
+    External.detect_all()
     soft = {
         'System': System,
         'Modules': Module.detected(all),
@@ -638,11 +659,11 @@ def detectedSoftware(all=True):
     return soft
 
 
-def reportSoftware(soft=None, header=None):
+def reportSoftware(soft=None, header=None, sort=False):
     from pyformex import utils
     notfound = '** Not Found **'
 
-    def format_dict(d, sort=False):
+    def format_dict(d, sort):
         keys = sorted(d.keys()) if sort else d
         items = [f"  {k} ({d[k] if d[k] else notfound})" for k in keys]
         return '\n'.join(items)
@@ -653,13 +674,13 @@ def reportSoftware(soft=None, header=None):
     if header:
         header = str(header)
         s += utils.underlineHeader(header)
-    for key, desc, sort in [
+    for key, desc, srt in [
             ('System', 'Installed System', False),
-            ('Modules', 'Detected Python Modules', False),
-            ('Externals', 'Detected External Programs', False)
+            ('Modules', 'Detected Python Modules', sort),
+            ('Externals', 'Detected External Programs', sort)
     ]:
         s += f"\n{desc}:\n"
-        s += format_dict(soft[key], sort=sort)
+        s += format_dict(soft[key], srt)
         s += '\n'
     return s
 
@@ -684,7 +705,7 @@ def compareVersion(has, want):
     of the doubly underscored comparison operators: __gt__, etc.
     If no comparison operator is specified, '__eq__' is assumed.
 
-    Note that any tail behind x.y.z version is considered to be later
+    Note that any tail behind x.y.z version is considered to  be later
     version than x.y.z.
 
     Returns the result of the comparison: True or False
@@ -763,25 +784,6 @@ def registerSoftware(req):
     return reg
 
 
-def soft2config(soft):
-    """Convert software collection to config"""
-    from pyformex import utils
-    from pyformex import config
-    conf = config.Config()
-    for k in soft:
-        conf.update(utils.prefixDict(soft[k], k+'/'))
-    return conf
-
-
-def config2soft(conf):
-    """Convert software collection from config"""
-    from pyformex import utils
-    soft = dict()
-    for k in ['System', 'Modules', 'Externals']:
-        soft[k] = utils.subDict(conf, prefix=k+'/')
-    return soft
-
-
 def formatDict(d, indent=2, sort_keys=False, mode='json'):
     """Format a possibly nested dict
 
@@ -819,7 +821,7 @@ def readSoftware(fn):
     """Read the software collection from file.
 
     Default mode is 'python' because it reads json as well as python.
-    'legacy' can be used to read old software files, though the it is
+    'legacy' can be used to read old software files, though it is
     recommended to change the files by removing the 'soft = ' at the start.
     """
     with open(fn, 'r') as fil:

@@ -24,6 +24,7 @@
 
 """Clock
 
+Shows an analog clock running for a short time
 """
 
 _status = 'checked'

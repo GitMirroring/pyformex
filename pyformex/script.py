@@ -35,13 +35,12 @@ import time
 import shutil
 
 import pyformex as pf
-from pyformex import Path
+from pyformex import timer
+from pyformex import utils
+from pyformex.path import Path
 from pyformex.filewrite import writePGF as writeGeomFile
 from pyformex.fileread import readPGF as readGeomFile
-from pyformex import utils
 from pyformex.geometry import Geometry
-
-from pyformex.utils import system, command
 
 
 ######################### Exceptions #########################################
@@ -364,8 +363,7 @@ def runScript(fn, argv=[]):
     runAny: run a pyFormex script or app
     """
     fn = Path(fn)
-    from pyformex.timer import Timer
-    t = Timer()
+    t = timer.Timer()
     msg = f"Running script ({fn})"
     if pf.GUI:
         pf.GUI.scripthistory.add(str(fn))
@@ -378,8 +376,9 @@ def runScript(fn, argv=[]):
         encoding = 'pye'
 
     res = playScript(fn.read_text(), fn, fn, argv, encoding)
+    sec = t.read()
     pf.debug(f"  Arguments left after execution: {argv}", pf.DEBUG.SCRIPT)
-    msg = f"Finished script {fn} in {t.seconds()} seconds"
+    msg = f"Finished script {fn} in {sec} seconds"
     if pf.GUI:
         pf.GUI.board.write(msg, color='red')
     else:
@@ -438,8 +437,7 @@ def runApp(appname, argv=[], refresh=False, lock=True, check=True, wait=False):
                  return
 
     from pyformex import apps
-    from pyformex.timer import Timer
-    t = Timer()
+    t = timer.Timer()
     print(f"Loading application {appname} with refresh={refresh}")
     app = apps.load(appname, refresh=refresh)
     if app is None:
@@ -509,9 +507,9 @@ def runApp(appname, argv=[], refresh=False, lock=True, check=True, wait=False):
             scriptRelease('__auto/app__')  # release the lock
         if pf.GUI:
             pf.GUI.stopRun()
-
+    sec = t.read()
     pf.debug(f"  Arguments left after execution: {argv}", pf.DEBUG.SCRIPT)
-    msg = f"Finished {appname} in {t.seconds()} seconds"
+    msg = f"Finished {appname} in {sec} seconds"
     if pf.GUI:
         pf.GUI.board.write(msg, color='green')
     else:
