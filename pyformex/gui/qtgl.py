@@ -53,9 +53,8 @@ def setOpenGLFormat():
     """
     global _opengl_format
     fmt = QtOpenGL.QGLFormat.defaultFormat()
-    if pf.options.debuglevel & pf.DEBUG.OPENGL:
+    if pf.DEBUG.OPENGL in pf.options.debuglevel:
         pf.debug(OpenGLVersions(fmt), pf.DEBUG.OPENGL)
-    if pf.options.debuglevel & pf.DEBUG.OPENGL:
         pf.debug("Initial " + OpenGLFormat(fmt), pf.DEBUG.OPENGL)
     if pf.options.dri is not None:
         fmt.setDirectRendering(pf.options.dri)
@@ -72,7 +71,7 @@ def setOpenGLFormat():
     #QtOpenGL.QGLFormat.setOverlayFormat(fmt)
     #fmt.setDirectRendering(False)
     _opengl_format = fmt
-    if pf.options.debuglevel & pf.DEBUG.OPENGL:
+    if pf.DEBUG.OPENGL in pf.options.debuglevel:
         pf.debug("Set " + OpenGLFormat(fmt), pf.DEBUG.OPENGL)
     return fmt
 

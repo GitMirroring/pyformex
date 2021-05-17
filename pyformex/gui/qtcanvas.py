@@ -211,7 +211,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
     def __init__(self, *args, **kargs):
         """Initialize an empty canvas."""
         QtOpenGL.QGLWidget.__init__(self, *args)
-        if pf.options.debuglevel & pf.DEBUG.OPENGL:
+        if pf.DEBUG.OPENGL in pf.options.debuglevel:
             fmt = qtgl.OpenGLFormat(self.format())
             pf.debug(f"QtCanvas.__init__:\n{fmt}", pf.DEBUG.OPENGL)
             # TODO: In case of multisample, report the number of samples here
@@ -1069,7 +1069,7 @@ class QtCanvas(QtOpenGL.QGLWidget, canvas.Canvas):
 ######## QtOpenGL interface ##############################
 
     def initializeGL(self):
-        # if pf.options.debuglevel & pf.DEBUG.GUI:
+        # if pf.DEBUG.GUI in pf.options.debuglevel:
         #     p = self.sizePolicy()
         #     print("Size policy %s,%s,%s,%s" % (p.horizontalPolicy(), p.verticalPolicy(), p.horizontalStretch(), p.verticalStretch()))
         self.glinit()

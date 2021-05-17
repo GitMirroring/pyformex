@@ -210,7 +210,7 @@ def run(args=[]):  # noqa: C901
         ret = True
 
     if pf.options.debugitems:
-        print(pf.debugItems())
+        print([i.name for i in pf.DEBUG])
         ret = True
 
     if pf.options.detect:
@@ -366,7 +366,7 @@ def run(args=[]):  # noqa: C901
     if pf.startup_messages:
         print(pf.startup_messages)
 
-    if pf.options.debuglevel & pf.DEBUG.INFO:
+    if pf.DEBUG.INFO in pf.options.debuglevel:
         # NOTE: inside an if to avoid computing the report when not printed
         pf.debug(software.reportSoftware(), pf.DEBUG.INFO)
 

@@ -475,9 +475,11 @@ def parseOptions(args):
 
     # Set debug level
     if pf.options.verbose >= 5:
-        pf.options.debuglevel = -1
+        pf.options.debuglevel = pf.DEBUG.ALL
     if pf.options.debug and not pf.options.debuglevel:
-        pf.options.debuglevel = pf.debugLevel(pf.options.debug.split(','))
+        pf.options.debuglevel = pf.DEBUG.level(pf.options.debug.split(','))
+    else:
+        pf.options.debuglevel = pf.DEBUG(pf.options.debuglevel)
 
     # Check for invalid options
     if pf.options.nodefaultconfig and not pf.options.config:

@@ -297,7 +297,8 @@ def playScript(scr, name=None, filename=None, argv=[], encoding=None):
     pf.scriptName = name
     exitall = False
 
-    if pf.debugOn(pf.DEBUG.MEM):  # use a test to avoid evaluation of memUsed
+    if pf.DEBUG.MEM in pf.options.debuglevel:
+        # use a test to avoid evaluation of memUsed
         memu = utils.memUsed()
         pf.debug(f"MemUsed = {memu}", pf.DEBUG.MEM)
 
@@ -331,7 +332,8 @@ def playScript(scr, name=None, filename=None, argv=[], encoding=None):
         if pf.GUI:
             pf.GUI.stopRun()
 
-    if pf.debugOn(pf.DEBUG.MEM):  # use a test to avoid evaluation of memUsed
+    if pf.DEBUG.MEM in pf.options.debuglevel:
+        # use a test to avoid evaluation of memUsed
         pf.debug(f"MemUsed = {utils.memUsed()}", pf.DEBUG.MEM)
         pf.debug(f"Diff MemUsed = {utils.memUsed()-memu}; ", pf.DEBUG.MEM)
 

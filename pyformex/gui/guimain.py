@@ -477,7 +477,7 @@ class Gui(QtWidgets.QMainWindow):
 
         #self.board.redirect(pf.cfg['gui/redirect'])
 
-        if pf.options.debuglevel:
+        if pf.DEBUG.GUI in pf.options.debuglevel:
             s = sizeReport(self, 'DEBUG: Main:') + \
                 sizeReport(self.central, 'DEBUG: Canvas:') + \
                 sizeReport(self.board, 'DEBUG: Board:')

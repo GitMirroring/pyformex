@@ -299,10 +299,9 @@ console = None  # alternate Python console
 
 
 class options:
-    debuglevel = 0  # Make sure we can use
-    verbose = 1   # Make sure we can use
+#    debuglevel = 0  # Make sure we can use
+    verbose = 1     # Make sure we can use
     uselib = False  # initial default to keep sphinx happy
-#    pathlib = False  # initial default to keep sphinx happy
 
 
 # Are we importing from Sphinx doc generator?
@@ -339,9 +338,11 @@ def busy(state=True):
 ###  DEBUG items
 ################################
 
+from enum import Flag
+from operator import or_
+from functools import reduce
 
-class DEBUG(object):
-
+class DEBUG(Flag):
     """A class with debug items.
 
     This class holds the defined debug items as attributes.
@@ -349,44 +350,56 @@ class DEBUG(object):
     Debug items can be combined with & (AND), | (OR) and ^ (XOR).
     Two extra values are defined: NONE switches off all debugging, ALL
     activates all debug items.
-
     """
-    ALL = -1
     NONE = 0
-    (INFO, WARNING, OPTION, CONFIG, DETECT, MEM, SCRIPT, GUI, MENU, DRAW,
+    (WARNING, CONFIG, DETECT, MEM, SCRIPT, GUI, MENU, DRAW,
      CANVAS, OPENGL, LIB, MOUSE, APPS, IMAGE, MISC, ABQ, WIDGET, PROJECT,
-     WEBGL, MULTI, LEGACY, PLUGIN, UNICODE, FONT, PGF, VTK, DOCTEST,
-     ) = [2 ** i for i in range(29)]
+     WEBGL, MULTI, LEGACY, PLUGIN, UNICODE, FONT, PGF, VTK, DOCTEST, INFO,
+    ) = [2**i for i in range(28)]
+    ALL = -1
 
+    @classmethod
+    def item(cls, name):
+        """Convert a string to a DEBUG item
 
-def debugItems():
-    """Return all existing debug items"""
-    return [k.lower() for k in dir(DEBUG) if not k.startswith('_')]
+        The string is case insensitive.
 
-
-def debugLevel(sl):
-    """Return the combined debug level for a list of debug items"""
-    lev = 0
-    for l in sl:
+        Raises
+        ------
+        ValueError
+            If the name is not a DEBUG item.
+        """
         try:
-            lev |= getattr(DEBUG, l.upper())
-        except Exception:
-            pass
-    return lev
+            return cls[name.upper()]
+        except KeyError:
+            raise ValueError(f"No such {cls.__name__} item: {name}")
 
+    @classmethod
+    def level(cls, names):
+        """Return the combined debug level for a list of debug items
 
-def debugOn(level):
-    """Test if some debug level is on"""
-    return options.debuglevel & level
+        Raises
+        ------
+        ValueError
+            If any of the names is not a DEBUG item.
+        """
+        return reduce(or_, [cls.item(name) for name in names])
 
 
 def debug(s, level=DEBUG.ALL):
-    """Print a debug message"""
-    try:  # to make sure that debug() can be used before options are set
-        if options.debuglevel & level:
-            raise Exception
-    except Exception:
-        print(f"DEBUG({level}): {s}")
+    """Print a debug message
+
+    Parameters
+    ----------
+    s: str
+        The message to be printed
+    level: DEBUG
+        The DEBUG level in which to print this message. Messages of a certain
+        level are only printed if the global variable pf.options.debuglevel
+        has the specified DEBUG flag set.
+    """
+    if level in options.debuglevel:
+        print(f"{level}: {s}")
 
 
 def debugt(s, level):

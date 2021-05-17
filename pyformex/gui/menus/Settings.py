@@ -589,36 +589,32 @@ def setDirs(dircfg):
 
 
 def setDebug():
-    options = [o for o in dir(pf.DEBUG) if o[0] != '_']
+    options = [i.name for i in pf.DEBUG]
     options.remove('ALL')
     options.remove('NONE')
-    values = [getattr(pf.DEBUG, o) for o in options]
-    items = [_I(o, bool(pf.options.debuglevel & v)) for o, v in zip(options, values)]
+    items = [_I(o, pf.DEBUG[o] in pf.options.debuglevel) for o in options]
     n = (len(options)+1) // 2
     cols = [_C('col', items[:n]), _C('col', items[n:]), ]
     res = draw.askItems(cols)
     if res:
-        print(res)
-        debug = 0
-        for o, v in zip(options, values):
-            if res[o]:
-                debug |= v
-        print("debuglevel = %s" % debug)
+        debug = pf.DEBUG.level([o for o in res if res[o]])
+        print(f"Setting debuglevel to {debug}")
         pf.options.debuglevel = debug
 
 
-def setOptions():
-    options = ['redirect', 'debuglevel', 'rst2html']
-    options = [o for o in options if hasattr(pf.options, o)]
-    items = [_I(o, getattr(pf.options, o)) for o in options]
-    res = draw.askItems(items)
-    if res:
-        print(res)
-        for o in options:
-            setattr(pf.options, o, res[o])
-            print("Options: %s" % pf.options)
-            if o == 'redirect':
-                pf.GUI.board.redirect(pf.options.redirect)
+# def setOptions():
+#     print(pf
+#     options = ['redirect', 'debuglevel', 'rst2html']
+#     options = [o for o in options if hasattr(pf.options, o)]
+#     items = [_I(o, getattr(pf.options, o)) for o in options]
+#     res = draw.askItems(items)
+#     if res:
+#         print(res)
+#         for o in options:
+#             setattr(pf.options, o, res[o])
+#             print("Options: %s" % pf.options)
+#             if o == 'redirect':
+#                 pf.GUI.board.redirect(pf.options.redirect)
 
 
 def resetWarnings():
@@ -770,7 +766,7 @@ def reloadAndUnwatchPreferences():
 MenuData = (_('&Settings'), [
     (_('&Settings Dialog'), settings),
     (_('&Debug'), setDebug),
-    (_('&Options'), setOptions),
+    # (_('&Options'), setOptions),
     (_('&Draw Wait'), setDrawWait),
     (_('&Rendering Params'), setRendering),
     (_('&Reset Warning Filters'), resetWarnings),
