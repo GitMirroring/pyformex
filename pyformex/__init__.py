@@ -299,7 +299,7 @@ console = None  # alternate Python console
 
 
 class options:
-#    debuglevel = 0  # Make sure we can use
+    debuglevel = {}  # Make sure we can use  VAR in pf.options.debuglevel
     verbose = 1     # Make sure we can use
     uselib = False  # initial default to keep sphinx happy
 
