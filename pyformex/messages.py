@@ -30,13 +30,6 @@
 
 import pyformex as pf
 
-#####################################################
-# Note: if you use pf.cfg in a message, get the value as
-#   getcfg(key)   instead of   pf.cfg[key]
-# Because this file is also loaded when building sphinx docs, but the pf.cfg
-# is empty then.
-#####################################################
-
 _message_data = None
 
 
@@ -50,27 +43,6 @@ def getMessage(msg):
     if _message_data is not None:
         msg = msg % _message_data
     return msg
-
-
-system_command = """..
-
-utils.system and utils.command have changed!
---------------------------------------------
-The functions for executing external commands (utils.system and
-utils.command) have changed:
-
-- the `raise_error` argument has been renamed to `check`.
-- in case of `wait=True` (which is the default), the following attributes
-  of the return value P have been renamed:
-
-  - P.out: becomes P.stdout
-  - P.err: becomes P.stderr
-  - P.sta: becomes P.returncode
-
-The old names are still available, but using them will cause this warning.
-They will be removed in future though, so users are urged to change them
-asap.
-"""
 
 warn_Connectivity_inverse = "The default behavior of Connectivity.inverse has changed. It now returns a Varray by default. To get the old return value (a -1 padded array), you can either add the 'expand=True' parameter or (preferably) explicitely convert the returned Varray:  conn.inverse().toArray()."
 

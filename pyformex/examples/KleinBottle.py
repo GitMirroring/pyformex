@@ -24,12 +24,14 @@
 """Klein bottle
 
 This example creates and displays a Quad4 Mesh model of a Klein bottle.
-A Klein bottle is a non-orientable (single sided) surface without bundary.
+A Klein bottle is a non-orientable (single sided) surface without boundary.
 The surface is self intersecting.
 
-The geometry is created by
+The geometry is created by computing the position of the nodes from
+mathematical formulas.
 
 """
+_name = 'KleinBottle'
 _status = 'checked'
 _level = 'beginner'
 _topics = ['geometry', 'surface', 'mesh']
@@ -117,40 +119,27 @@ def KleinBottle(nu=128, nv=64, ru=(0.,1.), rv=(0.,1.)):
 
 def run():
     """Main script"""
-    _data_ = Path(__file__).stem
     clear()
     smooth()
     view('front')
     transparent()
 
-    defaults = {
-        'nu' : 128,    # number of elems in longitudinal direction
-        'nv' : 64,     # number of elems in circumferential direction
-        'bottle': 'full bottle',   # full or half bottle
-        'color': 1,    # front color index
-        'bkcolor': 3,  # back color index
-    }
-    if _data_ in pf.PF:
-        defaults.update(pf.PF[_data_])
-
-    res = askItems(caption='Klein Bottle', store=defaults, items=[
-        _I('nu', text="#elements (longitudinal)"),
-        _I('nv', text="#elements (circumferential)"),
+    res = askItems(caption=_name, store=_name+'_data', items=[
+        _I('nu', 128, text="#elements (longitudinal)"),
+        _I('nv', 64, text="#elements (circumferential)"),
         _I('bottle', text="Geometry", itemtype='hradio',
            choices=['full bottle', 'half bottle']),
-        _I('color', text="Front color index"),
-        _I('bkcolor', text="Back color index"),
+        _I('color', 1, min=0, max=15, text="Front color index"),
+        _I('bkcolor', 3, min=0, max=15, text="Back color index"),
     ])
 
     if res:
-        pf.PF[_data_] = res
-
         M = KleinBottle(
             nu = res['nu'], nv=res['nv'],
             rv = (0.0, 1.0) if res['bottle'].startswith('full') else (0.5, 1.0),
         )
         draw(M, color=res['color'], bkcolor=res['bkcolor'])
-        export({'KleinBottle':M})
+        export({_name:M})
 
 
 if __name__ == '__draw__':

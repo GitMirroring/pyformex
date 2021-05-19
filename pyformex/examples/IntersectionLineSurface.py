@@ -28,7 +28,6 @@ This example teaches how to recognize the intersection points
 with a specific line.
 """
 
-
 _status = 'checked'
 _level = 'normal'
 _topics = ['surface']

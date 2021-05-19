@@ -26,7 +26,7 @@
 This example shows how to find out if points are inside a closed surface.
 
 """
-
+_name = 'Inside'
 _status = 'checked'
 _level = 'normal'
 _topics = ['surface', 'vtk']
@@ -42,34 +42,29 @@ filename = getcfg('datadir') / 'horse.off'
 
 def getData():
     """Ask input data from the user."""
-    dia = Dialog(
-        [_G('Surface', [
+    dia = Dialog(caption=_name, store=_name+'_data', items=[
+        _G('Surface', [
             _I('surface', 'file', choices=['file', 'sphere']),
             _I('filename', filename, text='Image file', itemtype='filename', filter='surface', mode='exist'),
             _I('grade', 8),
             _I('refine', 0),
-            ]),
-          _G('Points', [
-              _I('points', 'grid', choices=['grid', 'random']),
-              _I('npts', [30, 30, 30], itemtype='ivector'),
-              _I('scale', [1., 1., 1.], itemptype='point'),
-              _I('trl', [0., 0., 0.], itemptype='point'),
-              ]),
-            _I('method', choices=['gts', 'vtk']),
-            _I('atol', 0.001),
-            _I('nproc', 1,),
-          ],
-        enablers = [
-            ('surface', 'file', 'filename', ),
-            ('surface', 'sphere', 'grade', ),
-            ],
-        )
-    if 'Inside_data' in pf.PF:
-        dia.updateData(pf.PF['Inside_data'])
+        ]),
+        _G('Points', [
+            _I('points', 'grid', choices=['grid', 'random']),
+            _I('npts', [30, 30, 30], itemtype='ivector'),
+            _I('scale', [1., 1., 1.], itemptype='point'),
+            _I('trl', [0., 0., 0.], itemptype='point'),
+        ]),
+        _I('method', choices=['gts', 'vtk']),
+        _I('atol', 0.001),
+        _I('nproc', 1,),
+    ], enablers = [
+        ('surface', 'file', 'filename', ),
+        ('surface', 'sphere', 'grade', ),
+    ])
     res = dia.getResults()
     if res:
         globals().update(res)
-        pf.PF['Inside_data'] = res
 
     return res
 

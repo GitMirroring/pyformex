@@ -401,7 +401,7 @@ class CDict(Dict):
         return "CDict(%s)" % dict.__repr__(self)
 
 
-# for compatibilty (reading .pyf files)
+# for compatibility (reading .pyf files)
 
 returnNone = Dict.returnNone
 

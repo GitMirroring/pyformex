@@ -1814,7 +1814,7 @@ class Mesh(Geometry):
         """Return the non-manifold edges of a Mesh.
 
         Non-manifold edges are edges where subparts of a mesh of level 3
-        are connected by an edge but not by an face.
+        are connected by an edge but not by a face.
 
         Returns an integer array with a sorted list of non-manifold edge
         numbers. Possibly empty (always if the dimensionality of the Mesh

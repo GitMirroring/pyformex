@@ -117,7 +117,7 @@ def draw_object_name(n):
 @annotation('Element numbers')
 def draw_elem_numbers(n):
     """Draw the numbers of an object's elements."""
-    return drawNumbers(named(n), color='blue')
+    return drawNumbers(named(n), color='red')
 
 @annotation('Node marks')
 def draw_nodes(n):
@@ -127,7 +127,7 @@ def draw_nodes(n):
 @annotation('Node numbers')
 def draw_node_numbers(n):
     """Draw the numbers of an object's nodes."""
-    return drawNumbers(named(n).coords, color='red')
+    return drawNumbers(named(n).coords, color='black')
 
 @annotation('Edge numbers')
 def draw_edge_numbers(n):
@@ -135,14 +135,14 @@ def draw_edge_numbers(n):
     O = named(n)
     if isinstance(O, Mesh):
         E = Formex(O.coords[O.getEdges()])
-        return drawNumbers(E, color='green')
+        return drawNumbers(E, color='blue')
 
 @annotation('Free edges')
 def draw_free_edges(n):
     """Draw the feature edges of an object."""
     O = named(n)
     if isinstance(O, Mesh):
-        return drawFreeEdges(O, color='black')
+        return drawFreeEdges(O, color='red')
 
 @annotation('Bounding box')
 def draw_bbox(n):

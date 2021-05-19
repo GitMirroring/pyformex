@@ -790,7 +790,7 @@ class Connectivity(np.ndarray):
         return res
 
 
-    def adjacency(self, kind='e', mask=None):
+    def adjacency(self, kind='e', *, exclude=None, mask=None):
         """Create a table of adjacent items.
 
         This creates an element adjacency table or node adjacency table
@@ -804,15 +804,20 @@ class Connectivity(np.ndarray):
         kind: 'e' or 'n'
             Select element ('e') or node (n') adjacency table. Default is
             element adjacency.
-        mask: bool array or int index, optional
+        exclude: bool array or int index, optional
             Node selector. If provided (with ``kind=='e'``) this defines
-            by a bool flag array or int index numbers the list of nodes
-            that are to be considered connectors between elements. The default
-            is to consider all nodes as connectors.
+            by a bool flag array or int index numbers a list of nodes
+            that are not to be considered connectors between elements.
 
             This option is only useful in the case `kind` == 'e'. If you want to
-            use an element mask for the 'n' case, just apply the (element) mask
-            beforehand by using ``self[mask].adjacency('n')``.
+            exclude elements for the 'n' case, remove those elements from
+            the Connectivity before calling adjacency().
+        mask: bool array or int index, optional
+            This is like exclude, but specifies the nodes that should be
+            considered connectors instead of the ones that should be excluded.
+
+            This argument can not be used together with ``exclude``.
+            Its use is deprecated.
 
         Returns
         -------
@@ -828,7 +833,17 @@ class Connectivity(np.ndarray):
                    [-1,  0,  3],
                    [-1, -1,  0],
                    [-1,  0,  1]])
+        >>> Connectivity([[0,1],[0,2],[1,3],[0,5]]).adjacency('e',exclude=[0,4])
+        Adjacency([[ 2],
+                   [-1],
+                   [ 0],
+                   [-1]])
         >>> Connectivity([[0,1],[0,2],[1,3],[0,5]]).adjacency('e',mask=[1,2,3,5])
+        Adjacency([[ 2],
+                   [-1],
+                   [ 0],
+                   [-1]])
+        >>> Connectivity([[0,1],[0,2],[1,3],[0,5]]).adjacency('e',mask=[False,True,True,True,False,True])
         Adjacency([[ 2],
                    [-1],
                    [ 0],
@@ -862,14 +877,15 @@ class Connectivity(np.ndarray):
             # We already computed it
             return adj
 
+        # We need the expanded inverse
         inv = self.inverse(expand=True)
         if kind == 'e':
             if mask is not None:
-                mask = at.complement(mask, inv.shape[0])
-                # BEWARE! Need to make a copy here to avoid
-                # destroying the stored full inv
-                #inv = inv.copy()
-                inv[mask] = -1
+                if exclude is not None:
+                    raise ValueError("exclude and mask can not be used together")
+                exclude = at.complement(mask, inv.shape[0])
+            if exclude is not None:
+                inv[exclude] = -1
             if self.size <= 4000000:
                 # do in one step
                 adj = _elem_adj(inv, self, True)

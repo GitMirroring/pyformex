@@ -64,7 +64,8 @@ def run():
     G = Formex('4:0123').replicm((10, 2)).scale(10).rot(30).trl([10, 10, 0])
     text = [' pyFormex ', '  rules!  ']
     text = text[1] + text[0]
-    tc = FontTexture.default().texCoords(text)
+    #tc = FontTexture.default().texCoords(text)
+    tc = ft.texCoords(text)
     draw(G, color=pyformex_pink, texture=ft, texcoords=tc, texmode=2, ontop=True)
 
 

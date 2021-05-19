@@ -101,9 +101,22 @@ def openProject(fn=None, exist=False, access=['wr', 'rw', 'w', 'r'],
 
 
 def readProjectFile(fn):
-    """Read a project from file fn
+    """Read a project from file fn.
 
-    Returns the loaded Project if successful, else None.
+    Parameters
+    ----------
+    fn: :term:`path_like`
+        The name of the project file to read.
+
+    Returns
+    -------
+    Project | None
+        The loaded Project if the file was successfully read, else None.
+
+    Notes
+    -----
+        Reading a Project file does not make that Project the current Project.
+        See :func:`SetProject`.
     """
     if fn.exists():
         try:
@@ -119,11 +132,12 @@ def readProjectFile(fn):
 def setProject(proj):
     """Make the specified project the current project.
 
-    proj is an open project.
+    Parameters
+    ----------
+    proj: Project
+        An open Project, such as returned by :func:`readProjectFile`.
 
     .. note: The remainder is obsolete
-
-    If a filename, the project file is opened.
 
     The user is asked for a Project file name and the access modalities.
     Depending on the results of the dialog:
@@ -629,7 +643,7 @@ def recordSession():
 MenuData = (_('&File'), [
     ## (_('&Open project'),openProject),
     (_('&Start new project'), createProject),
-    (_('&Open existing project'), openExistingProject),
+    (_('&Open new/existing project'), openExistingProject),
     (_('&Import a project'), importProject),
     (_('&Set current script as AutoScript'), setAutoScript),
     (_('&Remove the AutoScript'), removeAutoScript),

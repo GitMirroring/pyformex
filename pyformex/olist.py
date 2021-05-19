@@ -176,7 +176,7 @@ def toFront(l, i):
     """
     if i in l:
         l.remove(i)
-    l[0:0] = [i]
+    l.insert(0, i)
 
 
 class List(list):

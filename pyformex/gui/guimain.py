@@ -1675,7 +1675,7 @@ def createDatabases():
         'geometry': objects.DrawableObjects(clas=Geometry),
         'formex': objects.DrawableObjects(clas=Formex),
         'mesh': objects.DrawableObjects(clas=Mesh),
-        'surface': objects.DrawableObjects(clas=TriSurface),
+#        'surface': objects.DrawableObjects(clas=TriSurface),
         'polyline': objects.DrawableObjects(clas=PolyLine),
         'nurbs': objects.DrawableObjects(clas=NurbsCurve),
         'curve': objects.DrawableObjects(clas=BezierSpline),

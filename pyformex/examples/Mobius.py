@@ -41,6 +41,7 @@ def run():
         _I('w', 3, text='width', tooltip='Number of unit squares along the width'),
         _I('l', 30, text='length', tooltip='Number of unit squares along the length'),
         _I('n', 1, text='number of turns', tooltip='Number of 180 degree turns to apply'),
+        _I('tosurface', False, text='Export as TriSurface'),
         ])
     if not res:
         return
@@ -77,6 +78,9 @@ def run():
         TB = draw(ring, color='orange', bkcolor='red', texture=ft, texcoords=tc, texmode=2)
         undraw(TA)
         TA = TB
+
+    if tosurface:
+        export({'Möbius':ring.toSurface()})
 
     sleep(1)
     nsteps = 80

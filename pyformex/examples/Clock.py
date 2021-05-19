@@ -36,6 +36,7 @@ from pyformex.gui.draw import *
 from pyformex import simple
 from datetime import datetime
 from pyformex.gui import QtCore
+from pyformex.opengl.textext import *
 
 class AnalogClock(object):
     """An analog clock built from Formices"""
@@ -109,13 +110,71 @@ class AnalogClock(object):
             self.timer.stop()
 
 
+
+class DigitalClock():
+    """A digital clock"""
+
+    def __init__(self, seconds=True):
+        """Create an analog clock."""
+        self.seconds = bool(seconds)
+        self.len = 8 if self.seconds else 5
+        self.F = Formex('4:0123').replic(self.len)
+        self.ft = FontTexture('NotoSansMono-Condensed.3x32.png', 24)
+        self.timer = None
+        self.actor = None
+
+    def drawTime(self, hrs, min, sec):
+        """Draw the clock with the specified time"""
+        text = f"{hrs:02d}:{min:02d}"
+        if self.seconds:
+            text += f":{sec:02d}"
+        tc = self.ft.texCoords(text)
+        A = draw(self.F, color=pyformex_pink, texture=self.ft, texcoords=tc,
+             texmode=2, ontop=True)
+        undraw(self.actor)
+        self.actor = A
+
+    def drawNow(self):
+        """Draw the hands showing the current time."""
+        now = datetime.now()
+        self.drawTime(now.hour, now.minute, now.second)
+        breakpt("The clock has been stopped!")
+
+    draw = drawNow
+
+    def run(self, granularity=1, runtime=100):
+        """Run the clock for runtime seconds, updating every granularity."""
+        if granularity > 0.0:
+            self.timer = QtCore.QTimer()
+            self.timer.timeout.connect(self.drawNow)
+            self.timer.start(1000*granularity)
+        if runtime > 0.0:
+            self.timeout = QtCore.QTimer()
+            self.timeout.timeout.connect(self.stop)
+            self.timeout.setSingleShot(True)
+            self.timeout.start(1000*runtime)
+
+    def stop(self):
+        """Stop a running clock."""
+        print("STOP")
+        if self.timer:
+            self.timer.stop()
+
+
+
 def run():
     reset()
-    C = AnalogClock()
-    C.draw()
-    setDrawOptions({'bbox': None})
-    res = askItems([_I('runtime', 15, text='Run time (seconds)')])
-    if res and res['runtime'] > 0:
+    res = askItems(items=[
+        _I('Clock type', choices=['Analog', 'Digital'], itemtype='radio'),
+        _I('runtime', 15, text='Run time (seconds)'),
+    ])
+    if res:
+        if res['Clock type'] == 'Analog':
+            C = AnalogClock()
+        else:
+            C = DigitalClock()
+        C.draw()
+        setDrawOptions({'bbox': None, 'view': None})
         C.drawNow()
         C.run()
         sleep(res['runtime'])

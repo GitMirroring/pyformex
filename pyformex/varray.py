@@ -335,6 +335,11 @@ class Varray(object):
         return len(self.ind) - 1
 
 
+    def __len__(self):
+        """Return the number of rows in the Varray"""
+        return len(self.ind) - 1
+
+
     @property
     def size(self):
         """Return the total number of elements in the Varray"""

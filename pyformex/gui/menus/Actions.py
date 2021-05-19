@@ -77,6 +77,10 @@ def saveBoard():
         pf.GUI.board.save(fn)
 
 
+def clearBoard():
+    pf.GUI.board.clear()
+
+
 def unloadCurrentApp():
     appname = pf.cfg['curfile']
     from pyformex import apps
@@ -115,6 +119,7 @@ MenuData = (_('&Actions'), [
     (_('&Unload Current App'), unloadCurrentApp),
     ## (_('&Execute single statement'),command),
     (_('&Save Message Board'), saveBoard),
+    (_('&Clear Message Board'), clearBoard),
     (_('&Open Log File'), openLogFile),
     (_('&Close Log File'), closeLogFile),
     (_('&Print Config'), script.printConfig),
