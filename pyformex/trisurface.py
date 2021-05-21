@@ -637,13 +637,40 @@ class TriSurface(Mesh):
 
 
     def surfaceType(self):
-        """Check whether the TriSurface is a manifold and if it's closed."""
+        """Check whether the TriSurface is a manifold, orientable and closed.
+
+        Returns
+        -------
+        manifold: bool
+            True if the surface is a manifold
+        orientable: bool
+            True if the surface is an orientable manifold
+        closed: bool
+            True if the surface is a closed manifold
+        mincon: int
+            The minimum number of triangles at any edge
+        maxcon: int
+            The maximum  number of triangles at any edge
+
+        See Also
+        --------
+        isManifold: check if a surface is a manifold
+        isOrientable: check if a surface is an orientable manifold
+        isClosedManifold: check if a surface is a closed manifold
+
+        Notes
+        -----
+        A Möbius ring is an open non-orientable manifold. A Klein bottle
+        is a closed non-orientable (self-intersecting) manifold.
+        """
+
         ncon = self.nEdgeConnected()
         maxcon = ncon.max()
         mincon = ncon.min()
         manifold = maxcon == 2
         closed = mincon == 2
-        return manifold, closed, mincon, maxcon
+        orientable = len(self.amborientedEdges()) == 0 if manifold else False
+        return manifold, orientable, closed, mincon, maxcon
 
 
     def borderEdges(self):
@@ -676,10 +703,29 @@ class TriSurface(Mesh):
     def isManifold(self):
         """Check whether the TriSurface is a manifold.
 
-        A surface is a manifold if a small sphere exists that cuts the surface
-        to a surface that can continously be deformed to an open disk.
+        A surface is a manifold if for every point of the surface a small
+        sphere exists that cuts the surface to a part that can continuously
+        be deformed to an open disk.
         """
         return self.surfaceType()[0]
+
+
+    def isOrientable(self):
+        """Check whether the TriSurface is an orientable manifold.
+
+        A surface is an orientable manifold if it is a manifold and if
+        for all edges where two triangles meet, the triangles have the
+        two nodes in opposite order in their element definition.
+        This also means that if the two triangles are rotated around the
+        edge to fall in the same plane, with their third vertex at
+        opposite sides of the edge, the triangles have the same positive
+        normal.
+
+        See Also
+        --------
+        amborientedEdges: list the edges where the normals are opposite
+        """
+        return self.surfaceType()[1]
 
 
     # TODO: We should probably add optional sorting (# connections) here
@@ -746,6 +792,40 @@ class TriSurface(Mesh):
             non_manifold_edges = S.nonManifoldEdges()
         return S
 
+
+    def amborientedEdges(self):
+        """Return the amboriented edges.
+
+        Amboriented edges are edges where two triangles are connected
+        with different orientation, making the surface non-orientable.
+
+        Returns
+        -------
+        int array
+            The indices of the amboriented edges in a TriSurface.
+
+        Notes
+        -----
+        This requires that the surface is a manifold. Non-manifold edges
+        are also amboriented, but are not included in this list. An error is
+        raised if there are non-manifold edges.
+
+        In a manifold surface there are only two triangles possible at an
+        edge,and they should have the edge nodes numbered in different order
+        for the surface to be orientable. Thus all the edges should come out
+        as unique when permutations='none' is used
+        in :func:`arraytools.uniqueRowsIndex`. The non-unique edges are
+        the amboriented edges.
+        """
+        ncon = self.nEdgeConnected()
+        if ncon.max() > 2:
+            raise ValueError("The surface is not a manifold!")
+        all_edges = self.elems.selectNodes(1)
+        uniq, uniqid = at.uniqueRowsIndex(all_edges, permutations='all')
+        nuniq, nuniqid = at.uniqueRowsIndex(all_edges, permutations='none')
+        w = at.complement(nuniq, len(all_edges))
+        ambo = uniqid[w]
+        return ambo
 
     ###### BORDER ######################
 
@@ -984,7 +1064,7 @@ class TriSurface(Mesh):
     def stats(self):
         """Return a text with full statistics."""
         bbox = self.bbox()
-        manifold, closed, mincon, maxcon = self.surfaceType()
+        manifold, orientable, closed, mincon, maxcon = self.surfaceType()
         self._compute_data()
         area = self.area()
         qual = self.quality()

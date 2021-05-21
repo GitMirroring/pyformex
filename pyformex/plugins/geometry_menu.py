@@ -80,12 +80,13 @@ def objectInfo(obj, info):
     elif info == 'bbox':
         s = f" has bbox: {obj.bbox()}"
     elif info == 'type' and isinstance(obj, TriSurface):
-        if obj.isClosedManifold():
-            s = " is a closed manifold"
-        elif obj.isManifold():
-            s = " is an open manifold"
-        else:
+        manifold, orientable, closed, mincon, maxcon = obj.surfaceType()
+        if not manifold:
             s = " is not a manifold"
+        else:
+            s_closed = 'a closed' if closed else 'an open'
+            s_orient = 'orientable' if orientable else 'non-orientable'
+            s = f" is {s_closed} {s_orient} manifold"
     elif info == 'area':
         s = f" has area {obj.area()}"
     elif info == 'volume':
