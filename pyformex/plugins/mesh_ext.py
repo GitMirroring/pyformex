@@ -117,7 +117,7 @@ def scaledJacobian(self, scaled=True, blksize=100000):
     ne = self.nelems()
     if blksize>0 and ne>blksize:
         slices = splitrange(n=self.nelems(), nblk=self.nelems()//blksize)
-        return concatenate([self.select(np.arange(slices[i], slices[i+1])).scaledJacobian(scaled=scaled, blksize=-1) for i in range(len(slices)-1)])
+        return np.concatenate([self.select(np.arange(slices[i], slices[i+1])).scaledJacobian(scaled=scaled, blksize=-1) for i in range(len(slices)-1)])
     if self.elName()=='hex20':
         self = self.convert('hex8')
     elif self.elName()=='tet10':
@@ -176,11 +176,11 @@ def edgeSpin(edges, elems, check=True):
     n = np.arange(elems.shape[1])
     n0 = np.column_stack([n, np.roll(n, -1, 0)])
     spinok = [(edges == elems[:, i]).sum(axis=1)==2 for i in n0]
-    spinok = np.array(sum(spinok, axis=0), dtype=bool)
+    spinok = np.array(np.sum(spinok, axis=0), dtype=bool)
     if check:  # check that edges are valid edges
         n1 = n0[:, ::-1]
         spinbad = [(edges == elems[:, i]).sum(axis=1)==2 for i in n1]
-        spinbad = np.array(sum(spinbad, axis=0), dtype=bool)
+        spinbad = np.array(np.sum(spinbad, axis=0), dtype=bool)
         diff = np.sum(spinok==spinbad)
         if diff>0:
             raise ValueError("there are %d edges which are not in elems" % diff)
@@ -246,14 +246,14 @@ def findSpinFaces(self):
         prev = [findSpinFaces(self.select(parts==pi)) for pi in range(maxpart+1)]
         pw = [np.where(parts==pi)[0] for pi in range(maxpart+1)]
         rev = [iw[irev] for iw, irev in zip(pw, prev) if len(irev)>0]
-        return concatenate(rev)
+        return np.concatenate(rev)
 
     spin2, mask = doubleSpinEdges(s, True)
     if all(~spin2):
         return array([])
     espin = np.where(mask)[0][spin2]  # spin edges
     p0 = s.connectedTo(espin, level=1)
-    i0 = delete(range(s.nelems()), p0, 0)[0]  # this face is chosen as the start for the correct normals
+    i0 = np.delete(range(s.nelems()), p0, 0)[0]  # this face is chosen as the start for the correct normals
     p = frontWalkEdge(s, maskedge=espin, startat=i0, frontinc=0, partinc=0, maxval=1)
     oldfront = np.where(p==0)[0]
     p = s.adjacency(level=1).frontWalk(startat=oldfront, frontinc=1, partinc=0, maxval=1)
@@ -271,7 +271,7 @@ def findSpinFaces(self):
             rev.append(tmpRev)
         else:
             completed = True
-    return concatenate(rev)
+    return np.concatenate(rev)
 
 def fixNormals2(self, outwards=True):
     """Fix the orientation of the normals.
