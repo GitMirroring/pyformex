@@ -825,6 +825,7 @@ class TriSurface(Mesh):
         nuniq, nuniqid = at.uniqueRowsIndex(all_edges, permutations='none')
         w = at.complement(nuniq, len(all_edges))
         ambo = uniqid[w]
+        ambo.sort()
         return ambo
 
     ###### BORDER ######################
@@ -1381,10 +1382,10 @@ Quality: {qual.min()} .. {qual.max()}
             # Result
             res = []
             if side in '+':
-                Sp = Sp.compact()  # .fixNormals()
+                Sp = Sp.compact()
                 res.append(Sp)
             if side in '-':
-                Sn = Sn.compact()  # .fixNormals()
+                Sn = Sn.compact()
                 res.append(Sn)
             if return_intersection:
                 res.append(I)
@@ -1588,9 +1589,9 @@ Quality: {qual.min()} .. {qual.max()}
         return finalize(Sp, Sn, IS)
         # Result
         if side in '+':
-            Sp = Sp.compact()  # .fixNormals()
+            Sp = Sp.compact()
         if side in '-':
-            Sn = Sn.compact()  # .fixNormals()
+            Sn = Sn.compact()
         return _select_side(side, [Sp, Sn])
 
 
@@ -1906,48 +1907,141 @@ Quality: {qual.min()} .. {qual.max()}
     ##############################
 
 
-    def fixNormals(self, outwards=True):
+    def fixNormals(self, *, method='admesh', outwards=True, return_parts=False):
         """Fix the orientation of the normals.
 
         Some surface operations may result in improperly oriented normals,
         switching directions from one triangle to the adjacent one.
-        This method tries to reverse improperly oriented normals so that a
-        singly oriented surface is achieved.
+        This method tries to reverse triangles with improperly oriented
+        normals so that a singly oriented surface may be achieved.
 
-        .. note: In the current version, this uses the external program
-           `admesh`, so this should be installed on the machine.
+        Parameters
+        ----------
+        method: 'admesh' | 'internal'
+            The method to be used. The default 'admesh' uses the external
+            program and needs to write the surface to a file and read back.
+            It has been used succesfully for a very long time. For small
+            to medium sized surfaces it may be somewhat slower than the
+            'internal' method, but for very large surfaces it will be faster.
+            The 'internal' is new and less well tested, but it will
+            provide more options in future (like identifying the connected
+            parts of the surface). It may become the default someday, possibly
+            after a further speedup.
+        outwards: bool
+            If True (default), a test is done whether the surface is a closed
+            manifold, or a set of closed manifolds, and if so, the normals are
+            oriented outwards. Setting this value to False may result in a
+            closed surfaces with all normals pointing inside.
+        return_parts: bool
+            If True, also returns an index identifying to which connected part
+            each of the triangles belong. Part numbers are in order of
+            decreasing number of triangles.
 
-        If the surface is a (possibly non-orientable) manifold, the result
-        will be an orientable manifold.
-
-        If the surface is a closed manifold, the normals will be
-        oriented to the outside. This is done by computing the volume
-        inside the surface and reversing the normals if that turns out
-        to be negative.
-
-        Parameters:
-
-        - `outwards`: boolean: if True (default), a test is done whether
-          the surface is a closed manifold, and if so, the normals are
-          oriented outwards. Setting this value to False will skip this
-          test and the (possible) reversal of the normals.
+        Notes
+        -----
+        The 'admesh' method does not guarantee that the result will be
+        oriented. It will only work in case the surface is an orientable
+        manifold. :meth`isManifold` and :meth:`isOrientable` can be used
+        to test it. The 'internal' method raise an exception if the surface
+        is not a manifold, as such a surface is never orientable.
         """
+        if not self.isManifold():
+            raise ValueError("The surface is not a manifold")
         if self.nelems() == 0:
             # Protect against impossible file handling for empty surfaces
             return self
+        if method == 'admesh':
+            S = self._fixNormals_admesh()
+            if outwards or return_parts:
+                parts = S.partitionByConnection()
+        elif method == 'internal':
+            S, parts = self._fixNormals_internal()
+        if outwards:
+            for p in parts:
+                w = parts==p
+                Si = S.select(w).compact()
+                if Si.isClosedManifold() and Si.volume() < 0.:
+                    S = S.reverse(w)
+        if return_parts:
+            return S, parts
+        else:
+            return S
+
+
+    def _fixNormals_admesh(self):
+        """Fix normals using admesh"""
         with utils.TempDir() as tmpdir:
             tmp = tmpdir / 'surface.stl'
             tmp1 = tmpdir / 'surface.off'
-            print(f"Writing temp file {tmp}")
+            pf.verbose(2, f"Writing temp file {tmp}")
             self.write(tmp, 'stl')
-            print(f"Fixing surface while converting to OFF format {tmp1}")
+            pf.verbose(2, f"Fixing surface by converting to OFF format {tmp1}")
             fileread.stlConvert(tmp, tmp1)
-            print(f"Reading result from {tmp1}")
+            pf.verbose(2, f"Reading result from {tmp1}")
             S = TriSurface.read(tmp1)
-            S.setProp(self.prop)
-            if outwards and S.isClosedManifold() and S.volume() < 0.:
-                S = S.reverse()
-            return S
+        S.setProp(self.prop)
+        return S
+
+
+    def _fixNormals_internal(self):
+        """Final version of fixnormals3"""
+        # define elems in function of edges
+        hi = self.getElemEdges()
+        # find amboriented edges
+        ambo = self.amborientedEdges()
+        if len(ambo) == 0:
+            # everything is ok
+            return self
+        # Do an walk over edge connections, splitting in parts
+        # at ambo edges (and border edges)
+        inv = hi.inverse(expand=True)
+        adj = hi.adjacency(exclude=ambo)
+        p = adj.frontWalk(frontinc=0, partinc=1)
+        S = self
+        # Remember which parts have been fixed
+        parts = []
+
+        def start_part():
+            # find the largest remaining part
+            unique, counts = np.unique(p, return_counts=True)
+            if len(unique) == len(parts):
+                # No more parts to do
+                return S
+            if len(parts) > 0:
+                # remove the already handled parts
+                w = unique.searchsorted(parts)
+                counts[w] = 0
+            # take the largest remaining
+            return unique[np.argmax(counts)]
+
+        largest = start_part()
+        do_reverse = True
+        while len(ambo) > 0:
+            # find the edges to be fixed in the largest
+            amboedges = np.intersect1d(ambo, hi[p==largest])
+            if len(amboedges) == 0:
+                # nothing anymore to fix in this part
+                # register it, and start a new part
+                parts.append(largest)
+                largest = start_part()
+                do_reverse = True
+                continue
+            neighbors = inv[amboedges]
+            nbrs = neighbors[p[neighbors] != largest]
+            nbrps = np.unique(p[nbrs])
+            # Revert neighbor parts and make same part as largest
+            for pi in nbrps:
+                rev = p==pi
+                if do_reverse:
+                    S = S.reverse(rev)
+                p[rev] = largest
+            # and remove the amboedges from ambo
+            ambo = np.setdiff1d(ambo, amboedges)
+            if len(ambo) == 0:
+                break
+            do_reverse = not do_reverse
+        # done
+        return S, at.sortSubsets(p)
 
 
     def check(self, matched=True, verbose=False):

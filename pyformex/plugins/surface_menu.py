@@ -48,11 +48,11 @@ selection = pf.GS
 ##################### surface operations ##########################
 
 
-def fixNormals():
+def fixNormals(method):
     """Fix the normals of the selected surfaces."""
     SL = selection.check()
     if SL:
-        SL = [S.fixNormals() for S in SL]
+        SL = [S.fixNormals(method=method) for S in SL]
         export2(selection.names, SL)
         selection.draw()
 
@@ -1057,7 +1057,8 @@ def centerline():
 def create_menu(before='help'):
     """Create the Surface menu."""
     MenuData = [
-        ("&Fix Normals", fixNormals),
+        ("&Fix Normals (admesh)", fixNormals, {'data':'admesh'}),
+        ("&Fix Normals (internal)", fixNormals, {'data':'internal'}),
         ("&Reverse Normals", reverseNormals),
         ("&Remove NonManifold Edges", removeNonManifold),
         ("&Statistics", showStatisticsDialog),

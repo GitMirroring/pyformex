@@ -59,6 +59,7 @@ from pyformex.formex import *
 from pyformex.mesh import Mesh
 from pyformex.olist import List
 from pyformex.varray import Varray
+from pyformex.connectivity import Connectivity
 from pyformex.elements import Elems
 from pyformex.trisurface import TriSurface
 from pyformex.coordsys import CoordSys

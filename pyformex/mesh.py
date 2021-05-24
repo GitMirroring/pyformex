@@ -1572,7 +1572,7 @@ class Mesh(Geometry):
         Returns
         -------
         int array
-            An int array specifyin for each element the part number to which
+            An int array specifying for each element the part number to which
             it belongs. By default the parts are sorted in decreasing order
             of the number of elements.
         """
