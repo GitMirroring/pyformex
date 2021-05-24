@@ -784,5 +784,44 @@ class Varray(object):
         return s
 
 
+def graphColors(adj):
+    """Colorizes all nodes of a graph using Welsh-Powell algorithm.
+
+    The algorithm determines a color scheme thus that no two connected
+    nodes of a graph have the same color. While not guaranteeing to be
+    the optimal solution, it usually is a very close. This function can
+    for example be used to determine a color scheme for different areas
+    on a planar map, such that no two touching regions will have the same
+    color.
+
+    Parameters
+    ----------
+    adj: :term:`varray_like`
+        An adjacency array where each row `i` lists the nodes connected
+        to node `i`. It can be a Varray or a regular 2d array padded with
+        -1 entries to have constant row length.
+
+    Returns
+    -------
+    int array:
+        An 1-d int array with the color palette numbers for the nodes.
+
+    Examples
+    --------
+    """
+    adj = Varray(adj)
+    nnodes = len(adj)
+    order = np.argsort(-adj.lengths)
+    colors = np.full((nnodes,), -1, dtype=at.Int)
+    for i in order:
+        for color in range(nnodes):
+            for j in adj[i]:
+                if colors[j] == color:
+                    break
+            else: #no break
+                colors[i] = color
+                break
+    return colors
+
 
 # End
