@@ -1106,19 +1106,28 @@ class TempDir(tempfile.TemporaryDirectory):
 
     - the default value for prefix is set to ``pyf_``,
     - it has an extra attribute '.path' returning the directory name as a Path,
-    - the context manager returns a Path instead of a str.
+    - the context manager returns a Path instead of a str,
+    - the context wrapper can automatically change into the tempdir
+    - the context manager automatically changes back to the original workdir
 
     """
-
-    def __init__(self, suffix=None, prefix='pyf_', dir=None):
+    def __init__(self, suffix=None, prefix='pyf_', dir=None, chdir=False):
         super().__init__(suffix, prefix, dir)
+        self.prev = os.getcwd()
+        self.chdir = chdir
 
     @property
     def path(self):
         return Path(self.name)
 
     def __enter__(self):
+        if self.chdir:
+            os.chdir(self.name)
         return self.path
+
+    def __exit__(self, *args):
+        os.chdir(self.prev)
+        super().__exit__(*args)
 
 
 def TempFile(*args, **kargs):

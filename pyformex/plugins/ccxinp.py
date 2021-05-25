@@ -124,7 +124,7 @@ def abq_eltype(eltype):
                 nplex = 0
         d['nplex'] = nplex
         if 'ndim' not in d or d['ndim'] is None:
-            if d['type'][:2] in ['CP', 'CA']:
+            if d['type'][:2] in ['CP', 'CA', 'S']:
                 d['ndim'] = '2'
         if d['type'] in ['R'] and d['nplex']==4:
             d['ndim'] = '2'
@@ -235,17 +235,17 @@ def readCommand(line):
     return cmd, opts
 
 
-def do_HEADING(opts, data):
+def _do_HEADING(opts, data):
     """Read the nodal data"""
     model.heading = '\n'.join(data)
 
 
-def do_PART(opts, data):
+def _do_PART(opts, data):
     """Set the part name"""
     startPart(opts['NAME'])
 
 
-def do_SYSTEM(opts, data):
+def _do_SYSTEM(opts, data):
     """Read the system data"""
     global system
     if len(data) == 0:
@@ -271,13 +271,13 @@ def do_SYSTEM(opts, data):
     system = (t, r)
 
 
-def do_NODE(opts, data):
+def _do_NODE(opts, data):
     """Read the nodal data"""
     nnodes = len(data)
     print("Read %s nodes" % nnodes)
     ndata = len(data[0].split())
     data = ','.join(data)
-    with open('%s-NODE.data'%part['name'], 'w') as f:
+    with open(datadir / '%s-NODE.data'%part['name'], 'w') as f:
         f.write(data)
 
     x = np.fromstring(data, dtype=np.float32, count=ndata*nnodes, sep=',').reshape(-1, ndata)
@@ -298,7 +298,7 @@ def do_NODE(opts, data):
         part['coords'] = coords
 
 
-def do_ELEMENT(opts, data):
+def _do_ELEMENT(opts, data):
     """Read element data"""
     d = abq_eltype(opts['TYPE'])
     eltype = d['pyf']
@@ -312,7 +312,7 @@ def do_ELEMENT(opts, data):
     print("Read %s elements of type %s, plexitude %s" % (nelems, eltype, nplex))
     ndata = nplex+1
     data = ','.join(data)
-    with open('%s-ELEMENT.data'%part['name'], 'w') as f:
+    with open(datadir / '%s-ELEMENT.data'%part['name'], 'w') as f:
         f.write(data)
     e = np.fromstring(data, dtype=np.int32, count=ndata*nelems, sep=',').reshape(-1, ndata)
     elid = e[:, 0]
@@ -327,7 +327,7 @@ def do_ELEMENT(opts, data):
 
 def endCommand(cmd, opts, data):
     global log
-    func = 'do_%s' % cmd
+    func = '_do_%s' % cmd
     if func in globals():
         globals()[func](opts, data)
     else:
@@ -335,15 +335,32 @@ def endCommand(cmd, opts, data):
         log.write("Don't know how to handle keyword '%s'\n" % cmd)
 
 
-def readInput(fn):
+def readInput(fn, tempdir=None):
     """Read an input file (.inp)
 
-    Returns an object with the following attributes:
+    Tries to read a file in Abaqus INP format and returns the recognized
+    meshes.
 
-    - `heading`: the heading read from the .inp file
-    - `parts`: a list with parts.
+    Parameters
+    ----------
+    fn: :term:`path_like`
+        The filename of the input path.
+    tempdir: :term:`path_like`, optional
+        The pathname to a directory where intermediary data can be stored.
+        If not provided, a temporary directory will be used and deleted
+        before return.
 
-    A part is a dict and can contain the following keys:
+    Returns
+    -------
+    InpModel
+        A data class with the following attributes:
+
+        - `heading`: the heading read from the .inp file
+        - `parts`: a list with parts. See Notes
+
+    Notes
+    -----
+    Each part is a dict and can contain the following keys:
 
     - `name`: string: the part name
     - `coords`: float (nnod,3) array: the nodal coordinates
@@ -351,13 +368,22 @@ def readInput(fn):
     - `elems`: int (nelems,nplex) array: element connectivity
     - `elid`: int (nelems,) array: element numbers; default is np.arange(nelems)
     """
-    global line, part, log, model
+    global line, part, log, model, datadir
     fn = Path(fn)
     logname = fn.with_suffix('_ccxinp.log')
     model = InpModel()
     model.parts = []
     startPart('DEFAULT')
     cmd = ''
+    if tempdir is None:
+        tmpdir = utils.TempDir()
+        datadir = tmpdir.path
+    else:
+        tmpdir = None
+        datadir = Path(tempdir)
+        datadir.mkdir(exist_ok=True)
+
+
     with open(logname, 'w') as log:
         with open(fn) as fil:
             data_cont = False

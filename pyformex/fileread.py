@@ -791,7 +791,7 @@ def convertInp(filename):
     print(P.stderr)
 
 
-def readInpFile(filename):
+def readInpFile(filename, tempdir=None):
     """Read the geometry from an Abaqus/Calculix .inp file
 
     This is a replacement for the convertInp/readMeshFile combination.
@@ -801,11 +801,24 @@ def readInpFile(filename):
     primarily at Calculix). But also many simple meshes from Abaqus can
     already be read.
 
-    Returns an dict.
+    Parameters
+    ----------
+    filename: :term:`path_like`
+        The path of the input file.
+    tempdir: :term:`path_like`, optional
+        The path of a directory where intermediary results can be stored.
+        If provided but not existent, it will be created. If not provided,
+        a temporary directory is created and removed after return.
+
+    Returns
+    -------
+    dict
+        A dict where the keys are part names and the values are
+        :class:`FeModel` instances.
     """
     from pyformex.plugins import ccxinp, fe
     ccxinp.skip_unknown_eltype = True
-    model = ccxinp.readInput(filename)
+    model = ccxinp.readInput(filename, tempdir=tempdir)
     print("Number of parts: %s" % len(model.parts))
     fem = {}
     for part in model.parts:
