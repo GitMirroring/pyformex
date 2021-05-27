@@ -134,6 +134,7 @@ DATA_FILES = listTree(
         'man\.off',
         'man\.pgf',
         'mark_cross\.png',
+        'materials\.json',
         'materials\.db',
         'sections\.db',
         'splines\.pgf',

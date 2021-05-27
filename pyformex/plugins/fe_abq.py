@@ -217,8 +217,8 @@ def fmtOption(key, value):
 
     """
     key = key.replace('_', ' ').upper()
-    value = "=%s" % value if value else ''
-    return ", %s%s" % (key, value)
+    value = f"={value}" if value else ''
+    return f", {key}{value}"
 
 
 def fmtOptions(**kargs):
@@ -371,14 +371,13 @@ def fmtWatermark():
 
     >>> print(fmtWatermark())
     ** Abaqus input file created by pyFormex 2.5-r1 (http://pyformex.org)
-    **
-    <BLANKLINE>
+    ** ...
 
     """
-    return """\
-** Abaqus input file created by %s (%s)
-**
-""" % (pf.Version(), pf.Url)
+    return f"""\
+** Abaqus input file created by {pf.Version()} ({pf.Url})
+** {pf.fullVersion()}
+"""
 
 
 def fmtComment(text=None):
@@ -416,20 +415,30 @@ def fmtHeading(text=''):
 
 
 def fmtSectionHeading(text=''):
-    """Format a section heading of the Abaqus input file."""
-    return """**
-**  %s
+    """Format a section heading of the Abaqus input file.
+
+    Examples
+    --------
+    >>> print(fmtSectionHeading('NODES'))
+    **
+    **  NODES
+    **
+    """
+    return f"""**
+**  {text}
 **
-""" %text
+"""
 
 
-def fmtPart(name='Part-1'):
-    """Start a new Part."""
-    out = """**  Abaqus input file created by %s (%s)
-**
-*PART
-""" % (name)
-    return out
+def fmtPart(name=''):
+    """Format the start a new Part.
+
+    Examples
+    --------
+    >>> print(fmtPart('NODES'))
+    *PART, name=NODES
+    """
+    return f"*PART, name={name}"
 
 
 #########################################################
@@ -601,6 +610,7 @@ def fmtMaterial(mat):  # noqa: C901
 
         if constants is None:
             if mat.poisson_ratio is None and mat.shear_modulus is not None:
+                print(mat)
                 mat.poisson_ratio = 0.5 * mat.young_modulus / mat.shear_modulus - 1.0
             constants = [float(mat.young_modulus), float(mat.poisson_ratio)]
 
@@ -728,11 +738,10 @@ def fmtConnectorBehavior(prop):
     # """
     out = ''
     for p in prop:
-        out += '*CONNECTOR BEHAVIOR, NAME=%s' % p.name
+        out += f"*CONNECTOR BEHAVIOR, NAME={p.name}"
         if p.extrapolation:
-            out += ', EXTRAPOLATION=%s\n' % p.extrapolation
-        else:
-            out += '\n'
+            out += f", EXTRAPOLATION={p.extrapolation}"
+        out += '\n'
         if p.Elasticity:
             out += fmtConnectorElasticity(p.Elasticity)
         if p.Stop:
@@ -1905,7 +1914,7 @@ def writeSection(fil, prop):
     prop is an element property record with a section and eltype attribute
     """
     utils.warn('warn_fe_abq_write_section')
-    print("WRITE SECTION %s" % prop)
+    pf.verbose(2, "WRITE SECTION %s" % prop)
     setname = esetName(prop)
     section = prop.section
     eltype = prop.eltype.upper()
@@ -1916,7 +1925,7 @@ def writeSection(fil, prop):
         # if mat.name is None:
 
         if mat.name not in materialswritten:
-            print(" Writing material %s" % mat.name)
+            pf.verbose(2, " Writing material %s" % mat.name)
             fil.write(fmtMaterial(mat))
 
         section.matname = mat.name
@@ -2539,9 +2548,7 @@ class Result(Dict):
 
 
 class Step(Dict):
-    """_VERY badly structured docstring
-
-    The basic logical unit in the simulation history.
+    """An elementary step in a simulation history.
 
     In Abaqus, a step is the smallest logical entity in the simulation
     history. It is typically a time step in a dynamic simulation, but it
@@ -2551,55 +2558,71 @@ class Step(Dict):
     It combines the Abaqus 'STEP', 'STATIC', 'DYNAMIC' and 'BUCKLE' keyword
     commands (and even some more global parameter setting commands).
 
-    Parameters:
+    Parameters
+    ----------
+    analysis: str
+        The analysis type: one of the values in :attr:`analysis_types`.
+    name: str
+        A name given to the step, for reference. It is added to the *STEP
+        command.
+    time: float | list of floats
+        The required parameters for the analysis type:
 
-    - `analysis`: the analysis type, one of: 'STATIC', 'DYNAMIC', 'EXPLICIT',
-      'PERTURBATION', 'BUCKLE', 'RIKS'
-    - `time`: either
+        - a single float value specifying the step time,
+        - a list of 2 values (special cases with analysis=EXPLICIT)
+        - a list of 4 values: time inc, step time, min. time inc, max. time
+          inc (most of the other cases)
+        - a list of 5 values (LANCZOS)
+        - a list of 8 values (RIKS)
 
-      - a single float value specifying the step time,
-      - a list  of 2 values (special cases with analysis=EXPLICIT)
-      - a list  of 4 values: time inc, step time, min. time inc, max. time
-        inc (all the other cases)
-      - for LANCZOS: a list of 5 values
-      - for RIKS: a list of 8 values
+        In most cases, only the step time needs to be specified.
 
-      In most cases, only the step time should be specified.
+    nlgeom: bool
+        If True, the analysis will be geometrically non-linear. Default is
+        False and produces a linear analysis. Exceptions: for Analysis type
+        'RIKS', `nlgeom` is always set True, for 'BUCKLE' it is set False,
+        'PERTURBATION' ignores the ``nlgeom``.
+    tags: list of str
+        A list of property tags to include in this step.
+        If specified, only the property records having one of the listed values
+        as their `tag` attribute will be included in this step.
+    out:
+        Defines specific output records for this step (in addition to the
+        global ones).
+    res:
+        Defines specific result records for this step (in addition to the
+        global ones).
+    options: str
+        A string to be added on the *STEP command
+    heading: str
+        A (multiline) string to be added below the *STEP command and
+        before the analysis type command.
+    analysisOptions:str
+        A multiline string to be added at the step level below the line
+        with the analysis type command.
+    extra: str
+        A multiline string to be added at the step level below the time data.
 
-    - `nlgeom`: True or False (default). If True, the analysis will be
-      geometrically non-linear. For Analysis type 'RIKS', `nlgeom` is set
-      True, for 'BUCKLE' it is set False, 'PERTURBATION' ignores `nlgeom`.
-    - `tags`: a list of property tags to include in this step.
-      If specified, only the property records having one of the listed values
-      as their `tag` attribute will be included in this step.
-    - `out` and `res`: specific output/result records for this step. They
-      come in addition to the global ones.
+    Attributes
+    ----------
+    analysis_types: list
+        A list of available analysis types.
 
-    - stepOption is a  Dict of optional parameters to be added at a step
-      level at the FIRST line. It is placed after the *STEP keyword::
+    Examples
+    --------
+    >>> import io
+    >>> buf = io.StringIO()
+    >>> from pyformex.plugins.properties import PropertyDB
+    >>> P = PropertyDB()
+    >>> step = Step('Dynamic', time=0.3, options=", inc=1000, unsymm=yes")
+    >>> pf.verbosity = 0 # silence output
+    >>> step.write(buf, P)
+    >>> print(buf.getvalue())
+    *STEP, inc=1000, unsymm=yes
+    *DYNAMIC
+    0.0, 0.3, 0.0, 0.0
+    *END STEP
 
-        *STEP, NLGEOM=YES,INC=10000,UNSYMM = YES
-
-      It has keys name equal to the ABAQUS keywords and value equal to
-      parameter setting
-      if an ABAQUS keyword does not have a value to be the Dict value must
-      be an empty string (see example below)
-
-    - subheading is a string printed as an additionanal subheading (not
-      important normally)
-
-    - analysisOption is a  Dict of optional parameters to be added at a
-      step level at the SECOND line. it is placed after the analysis
-      keyword::
-
-        *STATIC, STABILIZE=0.0002,CONTINUE=NO
-
-      with keys name equal to the ABAQUS keywords and value equal to
-      parameter setting if an ABAQUS keyword does not have a value to
-      be the Dict value must be an empty string (see example below)
-
-    - extra : str  for any extra keyword to be added at a step level
-      after the time line
     """
     # TODO: BAD, BAD FORMAT BELOW !!!
 
@@ -2649,9 +2672,9 @@ class Step(Dict):
     analysis_types = ['STATIC', 'DYNAMIC', 'EXPLICIT',
                       'PERTURBATION', 'BUCKLE', 'RIKS', 'ANNEAL']
 
-    def __init__(self, analysis='STATIC', time=[0., 0., 0., 0.], nlgeom=False,
-                 heading=None, tags=None, name=None, out=[], res=[],
-                 options=None, analysisOptions=None, extra=None):
+    def __init__(self, analysis='STATIC', time=[0., 0., 0., 0.], *, nlgeom=False,
+                 name=None, tags=None, out=[], res=[],
+                 options=None, heading=None, analysisOptions=None, extra=None):
         """Create a new analysis step."""
 
         self.analysis = analysis.upper()
@@ -2736,7 +2759,7 @@ class Step(Dict):
 
         prop = propDB.getProp('n', tag=self.tags, attr=['bound'])
         if prop:
-            print("  Writing step boundary conditions")
+            pf.verbose(2, "  Writing step boundary conditions")
             for p in prop:
                 fil.write(fmtBoundary(p))
 
@@ -2744,23 +2767,23 @@ class Step(Dict):
             shorttype = btype[:5]
             prop = propDB.getProp('n', tag=self.tags, attr=[shorttype])
             if prop:
-                print("  Writing step prescribed %s" % btype)
+                pf.verbose(2, "  Writing step prescribed %s" % btype)
                 writeDisplacements(fil, prop, btype)
 
         for kind, attr in [('n', 'cload'), ('e', 'dload'), ('', 'dsload')]:
             prop = propDB.getProp(kind, tag=self.tags, attr=[attr])
             if prop:
-                print("  Writing step data: %s" % attr.upper())
+                pf.verbose(2, "  Writing step data: %s" % attr.upper())
                 for p in prop:
                     fil.write(fmtLoad(attr, p))
 
         prop = propDB.getProp(tag=self.tags, attr=['keyword'])
         if prop:
-            print("Writing general keywords")
+            pf.verbose(2, "Writing general keywords")
             for p in prop:
                 fil.write(fmtKeyword(*p))
 
-        print("  Writing output")
+        pf.verbose(2, "  Writing output")
         for i in out + self.out:
             fil.write(i.fmt())
 
@@ -2809,7 +2832,7 @@ class AbqData(object):
     nofs: int
         An offset for the node numbering. Default value is 1.
     extra: str
-        A (multiline) string to be added as is to the .inp file at the
+        A (multiline) string to be added to the .inp file at the
         model level.
     """
 
@@ -2864,7 +2887,7 @@ class AbqData(object):
         else:
             jobname, filename = abqInputNames(jobname)
             fil = open(filename, 'w')
-            print("Writing to file %s" % (filename))
+            pf.verbose(1, f"Writing Abaqus format input file {filename}")
         fil.write(fmtWatermark())
         if comment is not None:
             fil.write(fmtComment(comment))
@@ -2877,19 +2900,19 @@ Script: %s
 
         fil.write(fmtSectionHeading("NODES"))
         nnod = self.model.nnodes()
-        print("Writing %s nodes" % nnod)
+        pf.verbose(2, "Writing %s nodes" % nnod)
         writeNodes(fil, self.model.coords, nofs=self.nofs)
 
-        print("Writing node sets")
+        pf.verbose(2, "Writing node sets")
         for p in self.prop.getProp('n', attr=['set']):
-            print("NODE SET", p)
+            pf.verbose(2, "NODE SET", p)
             if p.set is not None:
                 # set is directly specified
                 set = p.set
             elif p.prop is not None:
                 # set is specified by nprop nrs
                 if self.nprop is None:
-                    print(p)
+                    pf.verbose(1, p)
                     raise ValueError("nodeProp has a 'prop' field "
                                      "but no 'nprop' was specified")
                 set = np.where(self.nprop == p.prop)[0]
@@ -2900,11 +2923,11 @@ Script: %s
             setname = nsetName(p)
             writeSet(fil, 'NSET', setname, set, ofs=self.nofs)
 
-        print("Writing coordinate transforms")
+        pf.verbose(2, "Writing coordinate transforms")
         for p in self.prop.getProp('n', attr=['csys']):
             fil.write(fmtTransform(p.csys, p.name))
 
-        print("Writing elements and element sets")
+        pf.verbose(2, "Writing elements and element sets")
         fil.write(fmtSectionHeading("ELEMENTS"))
         telems = self.model.celems[-1]
         nelems = 0
@@ -2915,7 +2938,7 @@ Script: %s
             elif p.prop is not None:
                 # element set is specified by eprop nrs
                 if self.eprop is None:
-                    print(p)
+                    pf.verbose(2, p)
                     raise ValueError("elemProp has a 'prop' field "
                                      "but no 'eprop' was specified")
                 pset = np.where(self.eprop == p.prop)[0]
@@ -2940,30 +2963,30 @@ Script: %s
 
                         if nels > 0:
                             if not(group_by_eset or group_by_group) and not(subsets):
-                                print("Writing %s elements from set %s"
+                                pf.verbose(2, "Writing %s elements from set %s"
                                       % (nels, setname))
                                 writeElems(fil, els, p.eltype, name=setname,
                                            eid=elnrs, nofs=self.nofs, eofs=self.eofs)
                             else:
                                 grpname = Eset('grp', i)
                                 subsetname = Eset(p.nr, 'grp', i, setname)
-                                print("GROUP NAME %s" % grpname)
-                                print("SUBSET NAME %s" % subsetname)
-                                print("Writing %s elements from group %s" % (nels, i))
+                                pf.verbose(2, "GROUP NAME %s" % grpname)
+                                pf.verbose(2, "SUBSET NAME %s" % subsetname)
+                                pf.verbose(2, "Writing %s elements from group %s" % (nels, i))
                                 writeElems(fil, els, p.eltype, name=subsetname,
                                            eid=elnrs, nofs=self.nofs, eofs=self.eofs)
                                 nelems += nels
                                 if group_by_eset:
                                     writeSet(fil, 'ELSET', setname, [subsetname])
                                 if group_by_group:
-                                    print("write grpset %s: %s" % (grpname, subsetname))
+                                    pf.verbose(2, "write grpset %s: %s" % (grpname, subsetname))
                                     writeSet(fil, 'ELSET', grpname, [subsetname])
                 else:
                     writeSet(fil, 'ELSET', p.name, p.set, ofs=self.eofs)
 
-        print("Total number of elements: %s" % telems)
+        pf.verbose(2, "Total number of elements: %s" % telems)
         if nelems != telems:
-            print("!! Number of elements written: %s !!" % nelems)
+            pf.verbose(2, "!! Number of elements written: %s !!" % nelems)
 
         ## # Now process the sets without eltype
         ## for p in self.prop.getProp('e',noattr=['eltype']):
@@ -2972,11 +2995,11 @@ Script: %s
 
         prop = self.prop.getProp('', attr=['distribution'])
         if prop:
-            print("Writing distribution tables")
+            pf.verbose(2, "Writing distribution tables")
             for p in prop:
                 writeDistribution(fil, p)
 
-        print("Writing element sections")
+        pf.verbose(2, "Writing element sections")
         fil.write(fmtSectionHeading("SECTIONS"))
         for p in self.prop.getProp('e', attr=['section', 'eltype']):
             writeSection(fil, p)
@@ -2988,89 +3011,89 @@ Script: %s
             fil.write("*END INSTANCE\n")
             fil.write("*END ASSEMBLY\n")
 
-        print('Materials written:\n  ')
-        print('\n  '.join(materialswritten)+'\n')
+        pf.verbose(2, 'Materials written:\n  ')
+        pf.verbose(2, '\n  '.join(materialswritten)+'\n')
 
-        print("Writing global model properties")
+        pf.verbose(2, "Writing global model properties")
 
         prop = self.prop.getProp(attr=['keyword'])
         if prop:
-            print("Writing general keywords")
+            pf.verbose(2, "Writing general keywords")
             for p in prop:
                 fil.write(fmtKeyword(**p))
 
         prop = self.prop.getProp('', attr=['mass'])
         if prop:
-            print("Writing masses")
+            pf.verbose(2, "Writing masses")
             fil.write(fmtMassSection(prop))
 
         prop = self.prop.getProp('', attr=['inertia'])
         if prop:
-            print("Writing rotary inertia")
+            pf.verbose(2, "Writing rotary inertia")
             fil.write(fmtInertia(prop))
 
         prop = self.prop.getProp('', attr=['amplitude'])
         if prop:
-            print("Writing amplitudes")
+            pf.verbose(2, "Writing amplitudes")
             writeAmplitude(fil, prop)
 
         prop = self.prop.getProp('', attr=['orientation'])
         if prop:
-            print("Writing orientations")
+            pf.verbose(2, "Writing orientations")
             fil.write(fmtOrientation(prop))
 
         prop = self.prop.getProp('', attr=['ConnectorBehavior'])
         if prop:
-            print("Writing Connector Behavior")
+            pf.verbose(2, "Writing Connector Behavior")
             fil.write(fmtConnectorBehavior(prop))
 
         prop = self.prop.getProp('n', attr=['equation'])
         if prop:
-            print("Writing constraint equations")
+            pf.verbose(2, "Writing constraint equations")
             for p in prop:
                 fil.write(fmtEquation(p))
 
         prop = self.prop.getProp('', attr=['surftype'])
         if prop:
-            print("Writing surfaces")
+            pf.verbose(2, "Writing surfaces")
             for p in prop:
                 fil.write(fmtSurface(p))
 
         prop = self.prop.getProp('', attr=['analyticalsurface'])
         if prop:
-            print("Writing analytical surfaces")
+            pf.verbose(2, "Writing analytical surfaces")
             fil.write(fmtAnalyticalSurface(prop))
 
         prop = self.prop.getProp('', attr=['interaction'])
         if prop:
-            print("Writing contact pairs")
+            pf.verbose(2, "Writing contact pairs")
             fil.write(fmtContactPair(prop))
 
         prop = self.prop.getProp('', attr=['generalinteraction'])
         if prop:
-                print("Writing general contact")
+                pf.verbose(2, "Writing general contact")
                 fil.write(fmtGeneralContact(prop))
 
         prop = self.prop.getProp('', attr=['constraint'])
         if prop:
-                print("Writing constraints")
+                pf.verbose(2, "Writing constraints")
                 fil.write(fmtConstraint(prop))
 
         prop = self.prop.getProp('', attr=['initialcondition'])
         if prop:
-                print("Writing initial conditions")
+                pf.verbose(2, "Writing initial conditions")
                 fil.write(fmtInitialConditions(prop))
 
         prop = self.prop.getProp('n', tag=self.initial, attr=['bound'])
         if prop:
-            print("Writing initial boundary conditions")
+            pf.verbose(2, "Writing initial boundary conditions")
             fil.write(fmtSectionHeading("BOUNDARY CONDITIONS"))
             for p in prop:
                 fil.write(fmtBoundary(p))
 
         fil.write(self.extra)
 
-        print("Writing steps")
+        pf.verbose(2, "Writing steps")
         for step in self.steps:
             fil.write(fmtSectionHeading(
                 "STEP" + (" %s" % step.name if step.name else '')))
@@ -3079,7 +3102,7 @@ Script: %s
 
         if filename is not None:
             fil.close()
-        print("Wrote Abaqus input file %s" % filename)
+        pf.verbose(2, "Wrote Abaqus input file %s" % filename)
 
 
 ##################################################
@@ -3111,7 +3134,7 @@ def exportMesh(filename, mesh, eltype, header=''):
         for im, m in enumerate(mesh):
             writeElems(fil, m.elems, eltype, name='ESET%s' % im, eofs=eofs, nofs=1)
             eofs += m.nelems()
-    print("Abaqus file %s written." % filename)
+    pf.verbose(2, "Abaqus file %s written." % filename)
 
 
 # End

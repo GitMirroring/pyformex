@@ -403,6 +403,11 @@ class FlatDB(dict):
 
 if __name__ == '__main__':
 
+    import os
+    matdb = os.path.dirname(__file__) + '/data/materials.db'
+    if not os.path.exists(matdb):
+        raise ValueError(f"File does not exist: {matdb}")
+
     db = FlatDB(['aa'])
     db.append({'aa': 'bb'})
     db.append({'aa': 'cc'})
@@ -413,16 +418,22 @@ if __name__ == '__main__':
     print(len(db))
 
     mat = FlatDB(['name'], beginrec='material', endrec='endmaterial')
-    mat.readFile('data/materials.db')
+    mat.readFile(matdb)
     mat.append({'name': 'concrete', 'junk': ''})
     print(mat)
+
+    import json
+    js = json.dumps(mat, indent=4)
+    print(js)
+    with open('materials.json', 'w') as fil:
+        fil.write(js)
 
     mat.writeFile('materials.copy')
 
     for i in mat.match('name', 'steel'):
         print(mat[i])
     mat = FlatDB(req_keys=['name'], beginrec='material', endrec='endmaterial')
-    mat.readFile('data/materials.db')
+    mat.readFile(matdb)
     mat.append({'name': 'concrete'})
     try:
         mat.append({'junk': 'concrete'})
@@ -435,12 +446,12 @@ if __name__ == '__main__':
 
     # Variant without endmarker
     mat = FlatDB(req_keys=['name'], beginrec='material', endrec='')
-    mat.readFile('data/materials.db', ignore=True)
+    mat.readFile(matdb, ignore=True)
     print(mat)
 
     # Variant without begin/endrec markers: records separated by blanks
     mat = FlatDB(req_keys=['name'], beginrec='', endrec='')
-    mat.readFile('data/materials.db')
-    print(mat)
+    mat.readFile(matdb)
+
 
 # End

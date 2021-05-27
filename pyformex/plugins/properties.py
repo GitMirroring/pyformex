@@ -91,10 +91,15 @@ class Database(Dict):
         args and kargs can be used to specify arguments for the
         FlatDB constructor.
         """
-        mat = FlatDB(*args, **kargs)
-        mat.readFile(str(filename))
-        for k, v in mat.items():
-            self[k] = Dict(Dict.returnNone, v)
+        if filename.endswith('.db'):
+            mat = FlatDB(*args, **kargs)
+            mat.readFile(str(filename))
+        elif filename.endswith('.json'):
+            import json
+            with open(filename,'r') as fil:
+                mat = json.load(fil)
+        for k in mat:
+            self[k] = Dict(Dict.returnNone, mat[k])
 
 
 class MaterialDB(Database):
