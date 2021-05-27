@@ -2207,7 +2207,7 @@ def prefixDict(d, prefix=''):
     return dict([(prefix+k, d[k]) for k in d])
 
 
-def subDict(d, prefix='', strip=True):
+def subDict(d, prefix='', strip=True, remove=False):
     """Return a dict with the items whose key starts with prefix.
 
     Parameters
@@ -2232,11 +2232,20 @@ def subDict(d, prefix='', strip=True):
     {'a': 0, 'b': 2}
     >>> subDict({'p_a':0,'q_a':1,'p_b':2}, 'p_', strip=False)
     {'p_a': 0, 'p_b': 2}
+    >>> a = {'p_a':0,'q_a':1,'p_b':2}
+    >>> b = subDict(a, 'p_', remove=True, strip=False)
+    >>> a, b
+    ({'q_a': 1}, {'p_a': 0, 'p_b': 2})
     """
+    keys = [k for k in d if k.startswith(prefix)]
     if strip:
-        return dict([(k.replace(prefix, '', 1), d[k]) for k in d if k.startswith(prefix)])
+        subd = dict([(k.replace(prefix, '', 1), d[k]) for k in keys])
     else:
-        return dict([(k, d[k]) for k in d if k.startswith(prefix)])
+        subd = dict([(k, d[k]) for k in keys])
+    if remove:
+        for k in keys:
+            del d[k]
+    return subd
 
 
 def selectDict(d, keys, remove=False):
