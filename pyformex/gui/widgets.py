@@ -2205,7 +2205,7 @@ class Dialog(QtWidgets.QDialog):
 
     def __init__(self, items, *, enablers=[],
                  actions=None, default=None, message=None,
-                 caption=None, parent=None, modal=None, #flags=None,
+                 caption=None, parent=None, modal=None, flags=None,
                  store=None, save=None,
                  prefix='', autoprefix=False, flat=None,
                  scroll=False, buttonsattop=pf.cfg['gui/buttonsattop'],
@@ -2215,6 +2215,8 @@ class Dialog(QtWidgets.QDialog):
         if parent is None:
             parent = pf.GUI
         super().__init__(parent)
+        if flags:
+            self.setWindowFlags(flags)
 
         self.signals = signals.Signals()
 
@@ -2392,6 +2394,9 @@ class Dialog(QtWidgets.QDialog):
                     self.add_tab(form, prefix, **item)
 
                 elif itemtype == 'group':
+                    # Experimental: allow override prefix
+                    # item.setdefault('prefix', prefix)
+                    # self.add_group(form, **item)
                     self.add_group(form, prefix, **item)
 
                 elif itemtype == 'hbox':
