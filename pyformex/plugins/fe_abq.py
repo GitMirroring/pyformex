@@ -753,15 +753,11 @@ def fmtConnectorElasticity(elas):
     """Format connector elasticity behavior."""
     out = ''
     for j in range(len(elas['component'])):
-        out += '*CONNECTOR ELASTICITY, COMPONENT=%s' % elas['component'][j]
-        try:
-            if elas['nonlinear']:
-                out += ', NONLINEAR\n'
-            else:
-                out += '\n'
-        except Exception:
-            out += '\n'
-        out += '%s ,\n' % elas['value'][j]
+        out += f"*CONNECTOR ELASTICITY, COMPONENT={elas['component'][j]}"
+        if elas.get('nonlinear', False):
+            out += ', NONLINEAR'
+        out += '\n'
+        out += f"{elas['value'][j]},\n"
     return out
 
 
@@ -769,8 +765,8 @@ def fmtConnectorStop(stop):
     """Format connector stop behavior."""
     out = ''
     for j in range(len(stop['component'])):
-        out += '*CONNECTOR STOP, COMPONENT=%s\n' % stop['component'][j]
-        out += '%s , %s\n'% (stop['lowerlimit'][j], stop['upperlimit'][j])
+        out += f"*CONNECTOR STOP, COMPONENT={stop['component'][j]}\n"
+        out += f"{stop['lowerlimit'][j]}, {stop['upperlimit'][j]},\n"
     return out
 
 
@@ -859,20 +855,20 @@ def elementClass(eltype):
 
 
 def fmtSolidSection(section, setname):
-    """Format a solid section for the named element set.
+    """Format a SOLID SECTION keyword.
 
-    Parameters:
+    Parameters
+    ----------
+    section: dict
+        Section properties. Recognized keys beyond the generic
+        `class:Command` ones (options, extra):
 
-    - `section`: dict: section properties
-    - `setname`: string: element set name for which these section properties
-      are to be applied.
+        - matname
+        - orientation
+        - thickness.
 
-    Recognized keys in the section dict:
-
-    - orientation
-    - thickness
-
-    See also `class:Command` for accepted parameters.
+    setname: str
+        Element set name to which these section properties are to be applied.
 
     Examples
     --------
@@ -886,12 +882,10 @@ def fmtSolidSection(section, setname):
     """
     cmd = Command('SOLID SECTION', ELSET=setname, MATERIAL=section.matname,
                   options=section.options, extra=section.extra)
-
     if section.orientation is not None:
         cmd.add(ORIENTATION=section.orientation.name)
     if section.thickness is not None:
         cmd.add(data=[float(section.thickness)])
-
     return cmd.out
 
 
@@ -901,19 +895,24 @@ fmtSolid2dSection = fmtSolid3dSection = fmtSolidSection
 def fmtShellSection(section, setname):
     """Format a SHELL SECTION keyword.
 
-    Parameters: see `func:fmtSolidSection`.
+    Parameters
+    ----------
+    section: dict
+        Section properties. Recognized keys beyond the generic
+        `class:Command` ones (options, extra):
 
-    Recognized keys in the section dict:
+        - matname
+        - thickness
+        - offset (opt): for contact surface SPOS or 0.5, SNEG or -0.5
+        - transverseshearstiffness (opt):
+        - poisson (opt): ?? CLASH WITH MATERIAL ??
+        - thicknessmodulus (opt):
 
-    - thickness
-    - offset (opt): for contact surface SPOS or 0.5, SNEG or -0.5
-    - transverseshearstiffness (opt):
-    - poisson (opt): ?? CLASH WITH MATERIAL ??
-    - thicknessmodulus (opt):
+    setname: str
+        Element set name to which these section properties are to be applied.
     """
     cmd = Command('SHELL SECTION', ELSET=setname, MATERIAL=section.matname,
                   options=section.options, extra=section.extra)
-
     if section.offset is not None:
         cmd.add(offset=section.offset)
     if section.thicknessmodulus is not None:
@@ -922,24 +921,27 @@ def fmtShellSection(section, setname):
         cmd.add(poisson=float(section.poisson))
     if section.thickness is not None:
         cmd.add(data=[float(section.thickness)])
-
     out = cmd.out
-
     if section.transverseshearstiffness is not None:
         out += Command('TRANSVERSE SHEAR STIFFNESS',
                        data=section.transverseshearstiffness).out
-
     return out
 
 
 def fmtMembraneSection(section, setname):
     """Format a MEMBRANE SECTION keyword.
 
-    Parameters: see `func:fmtSolidSection`.
+    Parameters
+    ----------
+    section: dict
+        Section properties. Recognized keys beyond the generic
+        `class:Command` ones (options, extra):
 
-    Recognized keys in the section dict:
+        - matname
+        - thickness: float
 
-    - thickness: float
+    setname: str
+        Element set name to which these section properties are to be applied.
 
     """
     cmd = Command('MEMBRANE SECTION', ELSET=setname, MATERIAL=section.matname,
@@ -951,11 +953,17 @@ def fmtMembraneSection(section, setname):
 def fmtSurfaceSection(section, setname):
     """Format a SURFACE SECTION keyword.
 
-    Parameters: see `func:fmtSolidSection`.
+    Parameters
+    ----------
+    section: dict
+        Section properties. Recognized keys beyond the generic
+        `class:Command` ones (options, extra):
 
-    Recognized keys in the section dict:
+        - matname
+        - density (opt): float
 
-    - density (opt): float
+    setname: str
+        Element set name to which these section properties are to be applied.
 
     """
     cmd = Command('SURFACE SECTION', ELSET=setname)
@@ -965,26 +973,29 @@ def fmtSurfaceSection(section, setname):
 
 
 def fmtBeamSection(section, setname):
-    """Format a beam section for the named element set.
+    """Format a BEAM SECTION or BEAM GENERAL SECTION keyword.
 
-    Note that there are two Beam section keywords:
+    Parameters
+    ----------
+    section: dict
+        Section properties. Recognized keys beyond the generic
+        `class:Command` ones (options, extra):
 
-    - BEAM SECTION
-    - BEAM GENERAL SECTION: this is formatted by a separate function,
-      currently selected if no material name is specified
+        - matname, optional: if specified, a BEAM SECTION is formatted,
+          else, a BEAM GENERAL SECTION
 
-    Parameters: see `func:fmtSolidSection`.
+        - sectiontype: 'ARBITRARY', 'BOX', 'CIRC', 'HEX', 'I', 'L', 'PIPE',
+         'RECT', 'TRAPEZOID' or 'ELBOW'
+        - data: list of tuples: data corresponding with the sectiontype.
+        - poisson
+        - transverseshearstiffness
 
-    The following holds for the BEAM SECTION:
+    setname: str
+        Element set name to which these section properties are to be applied.
 
-    Recognized keys:
-
-    - sectiontype: 'ARBITRARY', 'BOX', 'CIRC', 'HEX', 'I', 'L', 'PIPE',
-      'RECT', 'TRAPEZOID' or 'ELBOW'
-    - material:
-    - data: list of tuples: data corresponding with the sectiontype.
-      See Abaqus manual.
-    - transverseshearstiffness (opt):
+    See Also
+    --------
+    fmtGeneralBeamSection: formats the BEAM GENERAL SECTION
 
     """
     if section.matname is None:
@@ -993,61 +1004,62 @@ def fmtBeamSection(section, setname):
     cmd = Command('BEAM SECTION', ELSET=setname, MATERIAL=section.matname,
                   SECTION=section.sectiontype, data=section.data,
                   options=section.options, extra=section.extra)
-
     if section.poisson is not None:
         cmd.add(POISSON=section.poisson)
-
     out = cmd.out
-
     if section.transverseshearstiffness is not None:
         out += Command('TRANSVERSE SHEAR STIFFNESS',
                        data=section.transverseshearstiffness).out
-
     return out
 
 
 def fmtGeneralBeamSection(section, setname):
-    """Format a general beam section for the named element set.
+    """Format a BEAM GENERAL SECTION keyword.
 
     This specifies a beam section when numerical integration over the section
     is not required and the material constants are specified directly.
     See also `func:fmtBeamSection`.
 
-    Parameters: see `func:fmtSolidSection`.
+    Parameters
+    ----------
+    section: dict
+        Section properties. Recognized keys beyond the generic
+        `class:Command` ones (options, extra):
 
-    Recognized keys:
+        For all sectiontypes:
 
-    - all sectiontypes:
+          - sectiontype (opt): 'GENERAL' (default), 'CIRC' or 'RECT'
+          - data (opt): list of tuples: section data (see Abaqus Manual).
+            For some sections, the data may be specified by other arguments
+            instead (see below).
+          - density (opt): density of the material (required in Abaqus/Explicit)
+          - transverseshearstiffness (opt):
 
-      - sectiontype (opt): 'GENERAL' (default), 'CIRC' or 'RECT'
-      - data (opt): list of tuples: section data (see Abaqus Manual).
-        For some sections, the data may be specified by other arguments
-        instead (see below).
-      - density (opt): density of the material (required in Abaqus/Explicit)
-      - transverseshearstiffness (opt):
+        Data specifying keys (only used if 'data' is not specified):
 
-    Data specifying keys (only used if 'data' is not specified):
+        - sectiontype GENERAL:
 
-    - sectiontype GENERAL:
+          - cross_section
+          - moment_inertia_11
+          - moment_inertia_12
+          - moment_inertia_22
+          - torsional_constant
 
-      - cross_section
-      - moment_inertia_11
-      - moment_inertia_12
-      - moment_inertia_22
-      - torsional_constant
+        - sectiontype CIRC:
 
-    - sectiontype CIRC:
+          - radius
 
-      - radius
+        - sectiontype RECT:
 
-    - sectiontype RECT:
+          - width, height
 
-      - width, height
+        - sectiontype GENERAL, CIRC or RECT:
+          - orientation (opt): a vector with the direction cosines of the 1 axis
+          - young_modulus
+          - shear_modulus or poisson_ratio
 
-    - sectiontype GENERAL, CIRC or RECT:
-      - orientation (opt): a vector with the direction cosines of the 1 axis
-      - young_modulus
-      - shear_modulus or poisson_ratio
+    setname: str
+        Element set name to which these section properties are to be applied.
 
     """
     sectiontype = section.sectiontype.upper()
@@ -1094,37 +1106,43 @@ def fmtGeneralBeamSection(section, setname):
 
 
 def fmtFrameSection(section, setname):
-    """Format a frame section for the named element set.
+    """Format a FRAME SECTION keyword.
 
-    Parameters: see `func:fmtSolidSection`.
+    This specifies a beam section when numerical integration over the section
+    is not required and the material constants are specified directly.
+    See also `func:fmtBeamSection`.
 
-    Recognized keys:
+    Parameters
+    ----------
+    section: dict
+        Section properties. Recognized keys beyond the generic
+        `class:Command` ones (options, extra):
 
-    - all sectiontypes:
+        - all sectiontypes:
 
-      - sectiontype (opt): 'GENERAL' (default), 'CIRC' or 'RECT'
-      - young_modulus
-      - shear_modulus
-      - density (opt): density of the material
-      - yield_stress (opt): yield stress of the material
-      - orientation (opt): a vector with the direction cosines of the 1 axis
+          - sectiontype (opt): 'GENERAL' (default), 'CIRC' or 'RECT'
+          - young_modulus
+          - shear_modulus
+          - density (opt): density of the material
+          - yield_stress (opt): yield stress of the material
+          - orientation (opt): a vector with the direction cosines of the 1 axis
 
-    - sectiontype GENERAL:
+        - sectiontype GENERAL:
 
-      - cross_section
-      - moment_inertia_11
-      - moment_inertia_12
-      - moment_inertia_22
-      - torsional_constant
+          - cross_section
+          - moment_inertia_11
+          - moment_inertia_12
+          - moment_inertia_22
+          - torsional_constant
 
-    - sectiontype CIRC:
+        - sectiontype CIRC:
 
-      - radius
+          - radius
 
-    - sectiontype RECT:
+        - sectiontype RECT:
 
-      - width
-      - height
+          - width
+          - height
 
     """
     sectiontype = section.sectiontype.upper()
