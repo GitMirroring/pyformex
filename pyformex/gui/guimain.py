@@ -212,9 +212,10 @@ class FileWatcher(QtCore.QFileSystemWatcher):
 
 
     def onFileChanged(self, path):
-        print("FileWatcher: file %s has changed" % path)
+        print(f"FileWatcher: file {path} has changed")
         f = self.filesWatched.get(path, None)
         if f:
+            print(f"  Executing {f.__name__}({path})")
             f(path)
 
 
