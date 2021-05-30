@@ -249,35 +249,41 @@ def fmtOptions(**kargs):
 class Command(object):
     """A class to format a keyword block in an INP file.
 
-    Parameters (all are optional, except for `cmd`):
+    Parameters
+    ----------
+    cmd: str, required
+        The Abaqus command. It can be just the keyword but can also contain
+        already formatted options. It will be converted to upper case
+        and put after an initial '*' character.
+    options: str
+        A string to be added to the command line after any
+        other `args` and `kargs` keyword options have been formatted (even those
+        added later with the :func:`add` method). If the string does not
+        start with a comma, a ', ' will be interposed.
+    data: list-like or list of tuple.
+        Specifies the data to be put below the command line.
+        A list of tuples will be formatted with one tuple
+        per line. Any other data type will be transformed to a flat sequence
+        and be formatted with maximum 8 values per line. Each individual item
+        is converted to str type, so the data sequence may contain numerical
+        (float or int) as well as string data.
+    extra: str
+        A (possibly multiline) string to be added as is below the command and
+        data. This can be used to add complete preformatted
+        sections to the command output.
+    args: any other non-keyword arguments are added as options to the
+        command line, after conversion to string and upper case.
+    kargs: any other keyword arguments are added to the command line as
+        options of the form 'KEY=value'. The keys are converted to upper case,
+        the values are not.
 
-    - `cmd`: string, starting with an Abaqus keyword. The `cmd` string may
-      include already formatted options. It will be converted to upper case
-      and put as is after the initial '*' character.
-    - `options`: string. String to be added to the command line after any
-      other `args` and `kargs` keyword options have been formatted (even those
-      added later with the :func:`add` method). If the string does not
-      start with a comma, a ', ' will be interposed.
-    - `data`: list-like or list of tuple. Specifies the data to be put below
-      the command line. A list of tuples will be formatted with one tuple
-      per line. Any other data type will be transformed to a flat sequence
-      and be formatted with maximum 8 values per line. Each individual item
-      is converted to str type, so the data sequence may contain numerical
-      (float or int) as well as string data.
-    - `extra`: string: will be added as is below the command and data. This
-      may be a multiline string and can be used to add complete preformatted
-      sections to the output.
-    - `args`: any other non-keyword arguments are added as options to the
-      command line, after conversion to string and upper case.
-    - `kargs`: any other keyword arguments are added to the command line as
-      options of the form 'KEY=value'. The keys are converted to upper case,
-      the values not.
-
+    Notes
+    -----
     After initial construction, the :func:`add` method can be used to add
     more parts to the command.
 
-    Remark: there is no check whether a certain option contains multiple
-      occurrences of the same option.
+    There is no check whether a certain option contains multiple
+    occurrences of the same option.
 
     Examples
     --------
@@ -290,7 +296,6 @@ class Command(object):
     1, 2, 3, 4.0, last
     *AnotherKey, opt=optionalSet1,
      1, 4.7
-    <BLANKLINE>
 
     """
     def __init__(self, cmd, *args, **kargs):
@@ -300,7 +305,6 @@ class Command(object):
         self.options = ''
         self.extra = ''
         self.add(*args, **kargs)
-
 
     def add(self, *args, **kargs):
         """Add more parts to the Command.
@@ -335,13 +339,10 @@ class Command(object):
         if kargs:
             self.cmd += fmtOptions(**kargs)
 
-
-
     @property
     def out(self):
         """The formatted command as a string"""
         return self.__str__()
-
 
     def __str__(self):
         """Format the full command block"""
@@ -367,8 +368,10 @@ def fmtWatermark():
     """Format the pyFormex watermark.
 
     The pyFormex watermark contains the version used to create the output.
-    This should always be the first line of the output file.
+    This is always written as the first line(s) of the output file.
 
+    Examples
+    --------
     >>> print(fmtWatermark())
     ** Abaqus input file created by pyFormex 2.5-r1 (http://pyformex.org)
     ** ...
@@ -383,10 +386,17 @@ def fmtWatermark():
 def fmtComment(text=None):
     """Format the initial comment section.
 
+    Parameters
+    ----------
+    text: str
+        A multiline string that is added as comment at the start
+        of the output file, directly after the :func:`fmtWatermark`.
+
+    Examples
+    --------
     >>> print(fmtComment("This is a comment\\n of two lines."))
     **This is a comment
     ** of two lines.
-    <BLANKLINE>
 
     """
     out = utils.prefixText(str(text), "**")
@@ -396,15 +406,19 @@ def fmtComment(text=None):
 
 
 def fmtHeading(text=''):
-    """Format the heading section.
+    """Format the HEADING command.
 
-    Any specified text will be included in the heading section.
+    Parameters
+    ----------
+    text: str
+        A multiline string that is added as data to the HEADING command.
 
+    Examples
+    --------
     >>> print(fmtHeading("This is the heading"))
     **
     *HEADING
     This is the heading
-    <BLANKLINE>
 
     """
     return f"""\
@@ -416,6 +430,14 @@ def fmtHeading(text=''):
 
 def fmtSectionHeading(text=''):
     """Format a section heading of the Abaqus input file.
+
+    Section headings are comments that are inserted to visually
+    separate specific parts of the INP file.
+
+    Parameters
+    ----------
+    text: str
+        A short string that is printed as section heading.
 
     Examples
     --------
@@ -431,7 +453,12 @@ def fmtSectionHeading(text=''):
 
 
 def fmtPart(name=''):
-    """Format the start a new Part.
+    """Format a PART command.
+
+    Parameters
+    ----------
+    name: str
+        The part name.
 
     Examples
     --------
@@ -450,10 +477,17 @@ materialswritten=[]
 
 
 def fmtMaterial(mat):  # noqa: C901
-    """Write a material section.
+    """Format a MATERIAL command.
 
-    `mat` is the property dict of the material. The following keys are
-    recognized and output accordingly. The keys labeled (opt) are optional.
+    Parameters
+    ----------
+    mat: dict
+        Material properties. See Notes.
+
+    Notes
+    -----
+    The mat dict recognizes the following keys. Optional keys are labeled
+    (opt):
 
     - name: if specified, and a material with this name has already been
       written, this function does nothing.
@@ -854,21 +888,41 @@ def elementClass(eltype):
 #########################################################
 
 
-def fmtSolidSection(section, setname):
-    """Format a SOLID SECTION keyword.
+def fmtAnySection(section, setname):
+    """Generic documentation for all fmt...SECTION functions.
+
+    All the fmt...SECTION functions have the same parameters.
 
     Parameters
     ----------
     section: dict
-        Section properties. Recognized keys beyond the generic
-        `class:Command` ones (options, extra):
+        Section properties. The following generic keys from the `class:Command`
+        are recognized:
 
-        - matname
-        - orientation
-        - thickness.
+        - options: string to add to the command line
+        - extra: string to add below the command line and its data
+
+        The specific keys for each fmt...SECTION function are listed in the
+        Notes section for that function.
 
     setname: str
         Element set name to which these section properties are to be applied.
+    """
+    pass
+
+
+def fmtSolidSection(section, setname):
+    """Format a SOLID SECTION command.
+
+    Parameters: see :func:`fmtAnySection`
+
+    Notes
+    -----
+    Recognized specific keys:
+
+    - matname
+    - orientation
+    - thickness
 
     Examples
     --------
@@ -893,23 +947,21 @@ fmtSolid2dSection = fmtSolid3dSection = fmtSolidSection
 
 
 def fmtShellSection(section, setname):
-    """Format a SHELL SECTION keyword.
+    """Format a SHELL SECTION command.
 
-    Parameters
-    ----------
-    section: dict
-        Section properties. Recognized keys beyond the generic
-        `class:Command` ones (options, extra):
+    Parameters: see :func:`fmtAnySection`
 
-        - matname
-        - thickness
-        - offset (opt): for contact surface SPOS or 0.5, SNEG or -0.5
-        - transverseshearstiffness (opt):
-        - poisson (opt): ?? CLASH WITH MATERIAL ??
-        - thicknessmodulus (opt):
+    Notes
+    -----
+    Recognized specific keys:
 
-    setname: str
-        Element set name to which these section properties are to be applied.
+    - matname
+    - thickness
+    - offset (opt): for contact surface SPOS or 0.5, SNEG or -0.5
+    - transverseshearstiffness (opt):
+    - poisson (opt): ?? CLASH WITH MATERIAL ??
+    - thicknessmodulus (opt):
+
     """
     cmd = Command('SHELL SECTION', ELSET=setname, MATERIAL=section.matname,
                   options=section.options, extra=section.extra)
@@ -929,19 +981,16 @@ def fmtShellSection(section, setname):
 
 
 def fmtMembraneSection(section, setname):
-    """Format a MEMBRANE SECTION keyword.
+    """Format a MEMBRANE SECTION command.
 
-    Parameters
-    ----------
-    section: dict
-        Section properties. Recognized keys beyond the generic
-        `class:Command` ones (options, extra):
+    Parameters: see :func:`fmtAnySection`
 
-        - matname
-        - thickness: float
+    Notes
+    -----
+    Recognized specific keys:
 
-    setname: str
-        Element set name to which these section properties are to be applied.
+    - matname
+    - thickness: float
 
     """
     cmd = Command('MEMBRANE SECTION', ELSET=setname, MATERIAL=section.matname,
@@ -951,19 +1000,16 @@ def fmtMembraneSection(section, setname):
 
 
 def fmtSurfaceSection(section, setname):
-    """Format a SURFACE SECTION keyword.
+    """Format a SURFACE SECTION command.
 
-    Parameters
-    ----------
-    section: dict
-        Section properties. Recognized keys beyond the generic
-        `class:Command` ones (options, extra):
+    Parameters: see :func:`fmtAnySection`
 
-        - matname
-        - density (opt): float
+    Notes
+    -----
+    Recognized specific keys:
 
-    setname: str
-        Element set name to which these section properties are to be applied.
+    - matname
+    - density (opt): float
 
     """
     cmd = Command('SURFACE SECTION', ELSET=setname)
@@ -973,25 +1019,21 @@ def fmtSurfaceSection(section, setname):
 
 
 def fmtBeamSection(section, setname):
-    """Format a BEAM SECTION or BEAM GENERAL SECTION keyword.
+    """Format a BEAM SECTION or BEAM GENERAL SECTION command.
 
-    Parameters
-    ----------
-    section: dict
-        Section properties. Recognized keys beyond the generic
-        `class:Command` ones (options, extra):
+    Parameters: see :func:`fmtAnySection`
 
-        - matname, optional: if specified, a BEAM SECTION is formatted,
-          else, a BEAM GENERAL SECTION
+    Notes
+    -----
+    Recognized specific keys:
 
-        - sectiontype: 'ARBITRARY', 'BOX', 'CIRC', 'HEX', 'I', 'L', 'PIPE',
-         'RECT', 'TRAPEZOID' or 'ELBOW'
-        - data: list of tuples: data corresponding with the sectiontype.
-        - poisson
-        - transverseshearstiffness
-
-    setname: str
-        Element set name to which these section properties are to be applied.
+    - matname, optional: if specified, a BEAM SECTION is formatted,
+      else, a BEAM GENERAL SECTION (see :func:`fmtGeneralBeamSection`)
+    - sectiontype: 'ARBITRARY', 'BOX', 'CIRC', 'HEX', 'I', 'L', 'PIPE',
+     'RECT', 'TRAPEZOID' or 'ELBOW'
+    - data: list of tuples: data corresponding with the sectiontype.
+    - poisson
+    - transverseshearstiffness
 
     See Also
     --------
@@ -1014,52 +1056,48 @@ def fmtBeamSection(section, setname):
 
 
 def fmtGeneralBeamSection(section, setname):
-    """Format a BEAM GENERAL SECTION keyword.
+    """Format a BEAM GENERAL SECTION command.
 
     This specifies a beam section when numerical integration over the section
     is not required and the material constants are specified directly.
     See also `func:fmtBeamSection`.
 
-    Parameters
-    ----------
-    section: dict
-        Section properties. Recognized keys beyond the generic
-        `class:Command` ones (options, extra):
+    Parameters: see :func:`fmtAnySection`
 
-        For all sectiontypes:
+    Notes
+    -----
+    Recognized specific keys:
 
-          - sectiontype (opt): 'GENERAL' (default), 'CIRC' or 'RECT'
-          - data (opt): list of tuples: section data (see Abaqus Manual).
-            For some sections, the data may be specified by other arguments
-            instead (see below).
-          - density (opt): density of the material (required in Abaqus/Explicit)
-          - transverseshearstiffness (opt):
+    - all sectiontypes:
 
-        Data specifying keys (only used if 'data' is not specified):
+      - sectiontype (opt): 'GENERAL' (default), 'CIRC' or 'RECT'
+      - data (opt): list of tuples: section data (see Abaqus Manual).
+        For some sections, the data may be specified by other arguments
+        instead (see below). In those cases data should not be used.
+      - density (opt): density of the material (required in Abaqus/Explicit)
+      - transverseshearstiffness (opt):
 
-        - sectiontype GENERAL:
+    - sectiontype GENERAL:
 
-          - cross_section
-          - moment_inertia_11
-          - moment_inertia_12
-          - moment_inertia_22
-          - torsional_constant
+      - cross_section
+      - moment_inertia_11
+      - moment_inertia_12
+      - moment_inertia_22
+      - torsional_constant
 
-        - sectiontype CIRC:
+    - sectiontype CIRC:
 
-          - radius
+      - radius
 
-        - sectiontype RECT:
+    - sectiontype RECT:
 
-          - width, height
+      - width, height
 
-        - sectiontype GENERAL, CIRC or RECT:
-          - orientation (opt): a vector with the direction cosines of the 1 axis
-          - young_modulus
-          - shear_modulus or poisson_ratio
+    - sectiontype GENERAL, CIRC or RECT:
 
-    setname: str
-        Element set name to which these section properties are to be applied.
+      - orientation (opt): a vector with the direction cosines of the 1 axis
+      - young_modulus
+      - shear_modulus or poisson_ratio
 
     """
     sectiontype = section.sectiontype.upper()
@@ -1073,7 +1111,7 @@ def fmtGeneralBeamSection(section, setname):
                     section.moment_inertia_12, section.moment_inertia_22,
                     section.torsional_constant)
         else:
-            raise ValueError("For sectiontype '%s', a data field should be specified.")
+            raise ValueError(f"Sectiontype {sectiontype} requires data.")
         data = [data]
 
         if section.orientation is not None:
@@ -1106,43 +1144,39 @@ def fmtGeneralBeamSection(section, setname):
 
 
 def fmtFrameSection(section, setname):
-    """Format a FRAME SECTION keyword.
+    """Format a FRAME SECTION command.
 
-    This specifies a beam section when numerical integration over the section
-    is not required and the material constants are specified directly.
-    See also `func:fmtBeamSection`.
+    Parameters: see :func:`fmtAnySection`
 
-    Parameters
-    ----------
-    section: dict
-        Section properties. Recognized keys beyond the generic
-        `class:Command` ones (options, extra):
+    Notes
+    -----
+    Recognized specific keys:
 
-        - all sectiontypes:
+    - all sectiontypes:
 
-          - sectiontype (opt): 'GENERAL' (default), 'CIRC' or 'RECT'
-          - young_modulus
-          - shear_modulus
-          - density (opt): density of the material
-          - yield_stress (opt): yield stress of the material
-          - orientation (opt): a vector with the direction cosines of the 1 axis
+      - sectiontype (opt): 'GENERAL' (default), 'CIRC' or 'RECT'
+      - young_modulus
+      - shear_modulus
+      - density (opt): density of the material
+      - yield_stress (opt): yield stress of the material
+      - orientation (opt): a vector with the direction cosines of the 1 axis
 
-        - sectiontype GENERAL:
+    - sectiontype GENERAL:
 
-          - cross_section
-          - moment_inertia_11
-          - moment_inertia_12
-          - moment_inertia_22
-          - torsional_constant
+      - cross_section
+      - moment_inertia_11
+      - moment_inertia_12
+      - moment_inertia_22
+      - torsional_constant
 
-        - sectiontype CIRC:
+    - sectiontype CIRC:
 
-          - radius
+      - radius
 
-        - sectiontype RECT:
+    - sectiontype RECT:
 
-          - width
-          - height
+      - width
+      - height
 
     """
     sectiontype = section.sectiontype.upper()
@@ -1152,7 +1186,7 @@ def fmtFrameSection(section, setname):
                     section.moment_inertia_12, section.moment_inertia_22,
                     section.torsional_constant)
         else:
-            raise ValueError("For sectiontype '%s', a data field should be specified.")
+            raise ValueError(f"Sectiontype {sectiontype} requires data.")
         data = [data]
 
         if section.orientation is not None:
@@ -1181,11 +1215,13 @@ def fmtFrameSection(section, setname):
 
 
 def fmtTrussSection(section, setname):
-    """Format a truss section for the named element set.
+    """Format a TRUSS SECTION command.
 
-    Parameters: see `func:fmtSolidSection`.
+    Parameters: see :func:`fmtAnySection`
 
-    Recognized keys:
+    Notes
+    -----
+    Recognized specific keys:
 
     - all sectiontypes:
 
@@ -1221,11 +1257,13 @@ def fmtTrussSection(section, setname):
 
 
 def fmtConnectorSection(section, setname):
-    """Format a connector section.
+    """Format a CONNECTOR SECTION command.
 
-    Parameters: see `func:fmtSolidSection`.
+    Parameters: see :func:`fmtAnySection`
 
-    Recognized keys:
+    Notes
+    -----
+    Recognized specific keys:
 
     - sectiontype: 'JOIN', 'HINGE', ...
     - behavior (opt): connector behavior name
@@ -1246,42 +1284,70 @@ def fmtConnectorSection(section, setname):
     return cmd.out
 
 
-def fmtSpringOrDashpot(eltype, section, setname):
-    """Format a section of type spring or dashpot.
+def fmtSpringOrDashpot(section, setname, eltype):
+    """Format a SPRING or DASHPOT command.
 
-    Parameters (see also `func:fmtSolidSection`):
+    This is a utilitarian function for :func:`fmtSpringSection` and
+    :func:`fmtDashpotSection`.
 
-    - `eltype`: 'SPRING' or 'DASHPOT'
+    Parameters
+    ----------
+    section: dict
+        Section properties. See Notes.
+    setname: str
+        Element set name to which these section properties are to be applied.
+    eltype: 'SPRING' | 'DASHPOT'
+        The element type.
 
-    Recognized keys:
-
-    - stiffness: float: spring or dashpot stiffness. For SPRING type, this
-      is the force per relative displacement; for DASHPOT type, the force
-      per relative velocity.
-
+    See Also
+    --------
+    fmtSpringSection
+    fmtDashpotSection
     """
     cmd = Command(eltype, elset=setname,
-                  data=['\n%s' % float(section.stiffness)],
+                  data=[f"\n{float(section.stiffness)}"],
                   options=section.options, extra=section.extra)
     return cmd.out
 
 
 def fmtSpringSection(section, setname):
-    """Shorthand for `fmtSpringOrDashpot("SPRING", section, setname)`"""
+    """Shorthand for `fmtSpringOrDashpot("SPRING", section, setname)`
+
+    Parameters: see :func:`fmtAnySection`
+
+    Notes
+    -----
+    Recognized specific keys:
+
+    - stiffness: float: sprong stiffness
+
+    """
     return fmtSpringOrDashpot("SPRING", section, setname)
 
 
 def fmtDashpotSection(section, setname):
-    """Shorthand for `fmtSpringOrDashpot("SPRING", section, setname)`"""
+    """Shorthand for `fmtSpringOrDashpot("SPRING", section, setname)`
+
+    Parameters: see :func:`fmtAnySection`
+
+    Notes
+    -----
+    Recognized specific keys:
+
+    - stiffness: float: dashpot stiffness
+
+    """
     return fmtSpringOrDashpot("DASHPOT", section, setname)
 
 
 def fmtMassSection(section, setname):
-    """Format a section of type mass.
+    """Format a MASS command.
 
-    Parameters: see `func:fmtSolidSection`
+    Parameters: see :func:`fmtAnySection`
 
-    Recognized keys:
+    Notes
+    -----
+    Recognized specific keys:
 
     - mass: float: mass magnitude
 
@@ -1292,11 +1358,13 @@ def fmtMassSection(section, setname):
 
 
 def fmtInertiaSection(section, setname):
-    """Format a section of type inertia.
+    """Format a ROTARY INERTIA command.
 
-    Parameters: see `func:fmtSolidSection`
+    Parameters: see :func:`fmtAnySection`
 
-    Recognized keys:
+    Notes
+    -----
+    Recognized specific keys:
 
     - inertia: list of six floats: [I11, I22, I33, I12, I13, I23]
 
@@ -1310,9 +1378,11 @@ def fmtInertiaSection(section, setname):
 def fmtRigidSection(section, setname):
     """Format rigid body sectiontype.
 
-    Parameters: see `func:fmtSolidSection`
+    Parameters: see :func:`fmtAnySection`
 
-    Recognized keys:
+    Notes
+    -----
+    Recognized specific keys:
 
     - refnode: string (set name) or integer (node number)
     - density (opt): float:
@@ -1362,11 +1432,11 @@ def fmtOrientation(prop):
     out = ''
     for p in prop:
         cmd = ''
-        cmd += "ORIENTATION, NAME=%s" % (p.name)
+        cmd += f"ORIENTATION, NAME={p.name}"
         if p.definition is not None:
-            cmd += ", definition=%s" % p.definition
+            cmd += f", definition={p.definition}"
         if p.system is not None:
-            cmd += ", SYSTEM=%s" % p.system
+            cmd += f", SYSTEM={p.system}"
         if p.a is not None:
             data = tuple(p.a)
             if p.b is not None:
@@ -1482,7 +1552,7 @@ def fmtAnalyticalSurface(prop):
     """
     out = ''
     for p in prop:
-        out += "*RIGID BODY, ANALYTICAL SURFACE = %s, REFNOD=%s\n" % (p.name, p.nodeset)
+        out += f"*RIGID BODY, ANALYTICAL SURFACE = {p.name}, REFNOD={p.nodesaet}\n"
     return out
 
 
@@ -1508,20 +1578,20 @@ def fmtSurfaceInteraction(prop):
 
         if type(p) != Interaction:
             # Kept for compatibility, working with example in fmtContactPair
-            out += "*Surface Interaction, name=%s\n" % (p.name)
+            out += f"*Surface Interaction, name={p.name}\n"
             if p.cross_section is not None:
-                out += "%s\n" % p.cross_section
+                out += f"{p.cross_section}\n"
             if p.friction is not None:
                 if p.friction == 'rough':
                     out += "*FRICTION, ROUGH\n"
                 else:
-                    out += "*FRICTION\n%s\n" % float(p.friction)
+                    out += f"*FRICTION\n{float(p.friction)}\n"
 
         else:
             # changed on 040216, NOT yet working with all options
             # (see example in fmtContactPair)
             # deepcopy of propertyDB with interaction fails
-            out += "*Surface Interaction, name=%s\n" % (p.name)
+            out += f"*Surface Interaction, name={p.name}\n"
             if p.cross_section is not None:
                 out += "%s\n" % p.cross_section
             if p.friction is not None:
@@ -1976,7 +2046,6 @@ def writeNodes(fil, nodes, name='Nall', nofs=1):
         fil.write("%d, %14.6e, %14.6e, %14.6e\n" % ((i+nofs,)+tuple(n)))
     if name != 'Nall':
         fil.write('*NSET, NSET=Nall\n%s\n' % name)
-
 
 #
 # Translation of element connectivity from pyFormex to Abaqus
@@ -2860,7 +2929,7 @@ class AbqData(object):
         if not isinstance(model, FEModel) or not isinstance(prop, PropertyDB):
             raise ValueError(
                 "Invalid arguments: expected Model/FEModel and PropertyDB, "
-                "got {type(model)} and {type(prop)}")
+                f"got {type(model)} and {type(prop)}")
 
         self.model = model
         self.prop = prop
