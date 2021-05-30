@@ -2745,7 +2745,7 @@ def solveMany(A, B):
     ...     X = np.random.rand(nsys, ndof, nrhs)
     ...     B = np.stack([np.dot(a,x) for a,x in zip(A,X)])
     ...     Y = solveMany(A,B)
-    ...     return np.allclose(X,Y,atol=1.e-3)
+    ...     return np.allclose(X,Y,atol=1.e-2)
     >>> nsys, nrhs = 10, 5
     >>> print([solveRandom(nsys,ndof,nrhs) for ndof in [1,2,3,4]])
     [True, True, True, True]
