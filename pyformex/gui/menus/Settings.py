@@ -714,8 +714,8 @@ def reloadPreferences(preffile=None):
     """Reload the preferences from the user preferences file"""
     if preffile is None:
         preffile = pf.preffile
-    if pf.preffile:
-        pf.prefcfg.read(pf.preffile)
+    if preffile:
+        pf.prefcfg.load(preffile)
 
 
 def editPreferences():
