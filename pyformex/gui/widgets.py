@@ -2440,6 +2440,8 @@ class Dialog(QtWidgets.QDialog):
         form.addWidget(w)
         if w.isCheckable:
             self.fields.append(w)
+            if self.store is not None and w.key in self.store:
+                w.setValue(self.store[w.key])
 
         if self.autoprefix:
             prefix += name+'/'
@@ -2628,7 +2630,7 @@ class Dialog(QtWidgets.QDialog):
 
     def __getitem__(self, name):
         """Return the input item with specified name."""
-        items = [f for f in self.fields if f.name() == name]
+        items = [f for f in self.fields if f.key == name]
         if len(items) > 0:
             return items[0]
         else:
@@ -2651,9 +2653,8 @@ class Dialog(QtWidgets.QDialog):
             Keys that are not anmes of input items are silently ignored.
         """
         for f in self.fields:
-            n = f.name()
-            if n in d:
-                f.setValue(d[n])
+            if f.key in d:
+                f.setValue(d[f.key])
 
 
     def show(self, *, modal=False, timeout=None, timeoutfunc=None):
@@ -2718,7 +2719,7 @@ class Dialog(QtWidgets.QDialog):
                 val = None
                 self.valid = False
                 fld.showError(True, msg=str(e))
-            self.results[fld.name()] = val
+            self.results[fld.key] = val
         if self.save:
             self.store.update(self.results)
         return self.valid
