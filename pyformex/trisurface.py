@@ -1952,12 +1952,14 @@ Quality: {qual.min()} .. {qual.max()}
             return self
         if method == 'admesh':
             S = self._fixNormals_admesh()
-            if outwards or return_parts:
-                parts = S.partitionByConnection()
+            parts = None
         elif method == 'internal':
             S, parts = self._fixNormals_internal()
+        if (outwards or return_parts) and (parts is None):
+            parts = S.partitionByConnection()
         if outwards:
-            for p in parts:
+            parts = at.sortSubsets(parts)
+            for p in np.unique(parts):
                 w = parts==p
                 Si = S.select(w).compact()
                 if Si.isClosedManifold() and Si.volume() < 0.:
@@ -1991,7 +1993,7 @@ Quality: {qual.min()} .. {qual.max()}
         ambo = self.amborientedEdges()
         if len(ambo) == 0:
             # everything is ok
-            return self
+            return self, None
         # Do an walk over edge connections, splitting in parts
         # at ambo edges (and border edges)
         inv = hi.inverse(expand=True)
@@ -2040,8 +2042,7 @@ Quality: {qual.min()} .. {qual.max()}
             if len(ambo) == 0:
                 break
             do_reverse = not do_reverse
-        # done
-        return S, at.sortSubsets(p)
+        return S, p
 
 
     def check(self, matched=True, verbose=False):
