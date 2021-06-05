@@ -27,46 +27,18 @@
 This example illustrates the use of the gtsinside program to create a
 voxelization of a closed surface.
 """
-
-
 _status = 'checked'
 _level = 'advanced'
 _topics = ['surface']
 _techniques = ['voxelize', 'image']
+_name = 'Voxelize'
+_data = _name + '_data'
 
 from pyformex.gui.draw import *
 from pyformex.plugins.imagearray import saveGreyImage, array2image
 from pyformex import simple
 
-
-filename = getcfg('datadir') / 'horse.off'
-
-def getData():
-    """Ask input data from the user."""
-    store = pf.PF.get('_Voxelize_data_', {
-        'surface': 'file',
-        'filename': filename,
-        'grade': 8,
-        'resolution': 100,
-    })
-    res = askItems(caption="Voxelize example", store=store, items=[
-        _G('Model', [
-            _I('surface', choices=['file', 'sphere']),
-            _I('filename', text='Image file', itemtype='filename', filter='surface', mode='exist'),
-            _I('grade', 8),
-            ]),
-        _G('Scan', [
-            _I('resolution',),
-            ]),
-        ],
-        enablers = [
-        ('surface', 'file', 'filename', ),
-        ('surface', 'sphere', 'grade', ),
-        ],
-    )
-    if res:
-        pf.PF['_Voxelize_data_'] = res
-    return res
+filename = pf.cfg['datadir'] / 'horse.off'
 
 
 def createSurface(surface, filename, grade, **kargs):
@@ -148,7 +120,20 @@ def run():
     smooth()
     lights(True)
 
-    res = getData()
+    res = askItems(caption=_name, store=_data, items=[
+        _G('Model', [
+            _I('surface', choices=['file', 'sphere']),
+            _I('filename', filename, text='Image file', itemtype='filename',
+               filter='surface', mode='exist'),
+            _I('grade', 8),
+        ]),
+        _G('Scan', [
+            _I('resolution', 100),
+        ]),
+    ], enablers = [
+        ('surface', 'file', 'filename', ),
+        ('surface', 'sphere', 'grade', ),
+    ])
     if not res:
         return
 

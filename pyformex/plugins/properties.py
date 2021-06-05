@@ -34,117 +34,81 @@ import numpy as np
 import pyformex as pf
 from pyformex import arraytools as at
 from pyformex import Path
-from pyformex.flatkeydb import FlatDB
+from pyformex.database import Database
 from pyformex.mydict import Dict, CDict
 
-#################################################################
-# This first part still needs to be changed.
-# It should probably be moved to a separate module
 
+# global materials and section Databases
 _matDB = None
 _secDB = None
 
-
-def setMaterialDB(mat):
-    """Set the global materials database.
-
-    If mat is a MaterialDB, it will be used as the global MaterialDB.
-    Else, a new global MaterialDB will be created, initialized from
-    the argument mat.
-    """
-    global _matDB
-    if isinstance(mat, MaterialDB) or mat is None:
-        _matDB = mat
-    else:
-        _matDB = MaterialDB(mat)
-
-
-def setSectionDB(sec):
-    """Set the global sections database.
-
-    If sec is a SectionDB, it will be used as the global SectionDB.
-    Else, a new global SectionDB will be created, initialized from
-    the argument sec.
-    """
-    global _secDB
-    if isinstance(sec, SectionDB) or sec is None:
-        _secDB = sec
-    else:
-        _secDB = SectionDB(sec)
-
-
-class Database(Dict):
-    """A class for storing properties in a database."""
-
-    def __init__(self, data={}):
-        """Initialize a database.
-
-        The database can be initialized with a dict.
-        """
-        Dict.__init__(self, data)
-
-
-    def readDatabase(self, filename, *args, **kargs):
-        """Import all records from a database file.
-
-        For now, it can only read databases using flatkeydb.
-        args and kargs can be used to specify arguments for the
-        FlatDB constructor.
-        """
-        if filename.endswith('.db'):
-            mat = FlatDB(*args, **kargs)
-            mat.readFile(str(filename))
-        elif filename.endswith('.json'):
-            import json
-            with open(filename,'r') as fil:
-                mat = json.load(fil)
-        for k in mat:
-            self[k] = Dict(Dict.returnNone, mat[k])
-
+#################################################################
+# Container classes used inside PropertyDB
 
 class MaterialDB(Database):
-    """A class for storing material properties."""
+    """A class for storing material properties.
 
-    def __init__(self, data={}):
-        """Initialize a materials database.
+    Parameters
+    ----------
+    data: dict | str, optional
+        If a dict, it contains the Database. If a string, it is the filename
+        containing the Database. If an empty string, the configured materials
+        database file is loaded. If not provided, an empty Database is created.
 
-        If data is a dict, it contains the database.
-        If data is a string, it specifies a filename where the
-        database can be read. If it is an empty string, the
-        configured database name will be used.
-        """
-        Database.__init__(self, {})
+    Examples
+    --------
+    >>> matDB = MaterialDB('')
+    >>> print(matDB)
+    {
+        "steel": {
+            "name": "steel",
+            "young_modulus": 207000.0,
+            "poisson_ratio": 0.3,
+            "density": 7.85e-09
+        },
+    ...
+    """
+    def __init__(self, data=None, key='name'):
+        """Initialize the database."""
         if data == '':
             data = pf.cfg['prop/matdb']
-        if isinstance(data, (str, Path)):
-            self.readDatabase(data, ['name'], beginrec='material', endrec='endmaterial')
-        elif isinstance(data, dict):
-            self.update(data)
-        else:
-            raise ValueError("Expected a filename or a dict.")
+        super().__init__(data=data, key=key, record=Dict)
 
 
 class SectionDB(Database):
-    """A class for storing section properties."""
+    """A class for storing section properties
 
-    def __init__(self, data={}):
-        """Initialize a section database.
+    Parameters
+    ----------
+    data: dict | str, optional
+        If a dict, it contains the Database. If a string, it is the filename
+        containing the Database. If an empty string, the configured materials
+        database file is loaded. If not provided, an empty Database is created.
 
-        If data is a dict, it contains the database.
-        If data is a string, it specifies a filename where the
-        database can be read. If it is an empty string, the
-        configured database name will be used.
-        """
-        Database.__init__(self, {})
+    Examples
+    --------
+    >>> secDB = SectionDB('')
+    >>> print(secDB)
+    {
+        "kokerre": {
+            "name": "kokerre",
+            "cross_section": 500,
+            "moment_inertia_11": 1256,
+            "moment_inertia_12": 695,
+            "moment_inertia_22": 365499,
+            "torsional_rigidity": 635256
+        },
+    ...
+    """
+    def __init__(self, data=None, key='name'):
+        """Initialize the database."""
         if data == '':
             data = pf.cfg['prop/secdb']
-        if isinstance(data, (str, Path)):
-            self.readDatabase(data, ['name'], beginrec='section', endrec='endsection')
-        elif isinstance(data, dict):
-            self.update(data)
-        else:
-            raise ValueError("Expected a filename or a dict.")
+        super().__init__(data=data, key=key, record=CDict)
 
+
+#################################################################
+# Object classes used inside PropertyDB
 
 class ElemSection(CDict):
     """Properties related to the section of an element.
@@ -193,15 +157,37 @@ class ElemSection(CDict):
     """
     def __init__(self, section=None, material=None, orientation=None, **kargs):
         """Create a new element section property. Empty by default."""
+        global _matDB, _secDB
         if _matDB is None:
-            setMaterialDB({})
+            _matDB = MaterialDB({})
         if _secDB is None:
-            setSectionDB({})
+            _secDB = SectionDB({})
         CDict.__init__(self, **kargs)
         self.addMaterial(material)
         self.addSection(section)
         if orientation is not None:
             self.orientation = orientation
+
+
+    def addMaterial(self, material):
+        """Create or replace the material properties of the element.
+
+        If the argument is a dict, it will be added to the global MaterialDB.
+        If the argument is a string, this string will be used as a key to
+        search in the global MaterialDB.
+        """
+        if isinstance(material, str):
+            if material in _matDB:
+                self.material = _matDB[material]
+            else:
+                pf.warning("Material '%s'  is not in the database" % material)
+        elif isinstance(material, dict):
+            _matDB[material['name']] = CDict(material)
+            self.material = _matDB[material['name']]
+        elif material is None:
+            self.material=material
+        else:
+            raise ValueError("Expected a string or a dict")
 
 
     def addSection(self, section):
@@ -246,27 +232,6 @@ class ElemSection(CDict):
             raise ValueError("Invalid sectiontype")
 
 
-    def addMaterial(self, material):
-        """Create or replace the material properties of the element.
-
-        If the argument is a dict, it will be added to the global MaterialDB.
-        If the argument is a string, this string will be used as a key to
-        search in the global MaterialDB.
-        """
-        if isinstance(material, str):
-            if material in _matDB:
-                self.material = _matDB[material]
-            else:
-                pf.warning("Material '%s'  is not in the database" % material)
-        elif isinstance(material, dict):
-            _matDB[material['name']] = CDict(material)
-            self.material = _matDB[material['name']]
-        elif material is None:
-            self.material=material
-        else:
-            raise ValueError("Expected a string or a dict")
-
-
 class ElemLoad(CDict):
     """Distributed loading on an element."""
 
@@ -300,8 +265,6 @@ class EdgeLoad(CDict):
         """
         Dict.__init__(self, {'edge': edge, 'label': label, 'value': value})
 
-
-############## Basic property data classes ########################
 
 class CoordSystem(object):
     """A class for storing coordinate systems."""
@@ -361,7 +324,7 @@ class Amplitude(object):
 
 
 ###################################################
-############ Utility routines #####################
+# Utility routines
 
 
 def checkIdValue(values):
@@ -474,10 +437,6 @@ def Eset(*args):
     return autoName(Eset_prefix, *args)
 
 
-#############################################################
-##################### Properties Database ###################
-
-
 def FindListItem(l, p):
     """Find the item p in the list l.
 
@@ -508,7 +467,10 @@ def RemoveListItem(l, p):
         del l[i]
 
 
-class PropertyDB(Dict):
+#############################################################
+# Properties Database
+
+class PropertyDB():
     """A database class for all properties.
 
     This class collects all properties that can be set on a
@@ -530,35 +492,58 @@ class PropertyDB(Dict):
 
     bound_strings = ['XSYMM', 'YSYMM', 'ZSYMM', 'ENCASTRE', 'PINNED']
 
-    def __init__(self, mat='', sec=''):
+    def __init__(self, mat=None, sec=None):
         """Create a new properties database."""
-        setMaterialDB(mat)
-        setSectionDB(sec)
-        Dict.__init__(self)
         self.prop = []
         self.nprop = []
         self.eprop = []
-        # self.mprop = []
+        self.matDB = mat
+        self.secDB = sec
 
-    @staticmethod
-    def matDB():
-        return _matDB
+    @property
+    def matDB(self):
+        return self._matDB
 
-    @staticmethod
-    def secDB():
-        return _secDB
+    @matDB.setter
+    def matDB(self, mat):
+        """Set the global materials database.
+
+        If mat is a MaterialDB, it will directly be used in the properties.
+        Else, a new MaterialDB will be created, initialized from mat.
+        The default None will load the configure materials database,
+        while {} will create an empty MaterialDB.
+        """
+        global _matDB
+        if isinstance(mat, MaterialDB):
+            self._matDB = mat
+        else:
+            self._matDB = MaterialDB(mat)
+        _matDB = self._matDB
+
+    @property
+    def secDB(self):
+        return self._secDB
+
+    @secDB.setter
+    def secDB(self, sec):
+        """Set the global sections database.
+
+        If sec is a SectionDB, it will directly be used in the properties.
+        Else, a new SectionDB will be created, initialized from sec.
+        The default None will load the configure sections database,
+        while {} will create an empty SectionDB.
+        """
+        global _secDB
+        if isinstance(sec, SectionDB):
+            self._secDB = sec
+        else:
+            self._secDB = SectionDB(sec)
+        _secDB = self._secDB
+
 
     @classmethod
     def autoName(clas, kind, *args):
         return autoName((kind+'set').capitalize(), *args)
-
-    def setMaterialDB(self, aDict):
-        """Set the materials database to an external source"""
-        setMaterialDB(aDict)
-
-    def setSectionDB(self, aDict):
-        """Set the sections database to an external source"""
-        setSectionDB(aDict)
 
     def print(self):
         """Print the property database"""
@@ -809,12 +794,6 @@ class PropertyDB(Dict):
 
 if __name__ == '__script__' or __name__ == '__draw__':
 
-    from pyformex.script import chdir
-
-    if pf.GUI:
-        chdir(__file__)
-    print(Path.cwd())
-
     P = PropertyDB()
 
     Stick = P.Prop(color='green', name='Stick', weight=25,
@@ -822,7 +801,7 @@ if __name__ == '__script__' or __name__ == '__draw__':
     print(Stick)
 
     author = P.Prop(tag='author', alias='Alfred E Neuman',
-                    address=CDict({'street': 'Krijgslaan', 'city': 'Gent',
+                    address=Dict({'street': 'Krijgslaan', 'city': 'Gent',
                                    'country': 'Belgium'}))
 
     print(P.getProp(tag='author')[0])
@@ -918,6 +897,12 @@ if __name__ == '__script__' or __name__ == '__draw__':
     for p in P.getProp('n', attr=['cload']):
         print(p)
 
+    # Load the configured databases
+    P.matDB = ''
+    P.secDB = ''
+    print(P.matDB)
+    print(P.secDB)
+
     vert = ElemSection('IPEA100', 'steel')
     hor = ElemSection({'name': 'IPEM800',
                        'A': 951247,
@@ -927,12 +912,12 @@ if __name__ == '__script__' or __name__ == '__draw__':
                        'steel')
 
     print("Materials")
-    Mat = P.matDB()
+    Mat = P.matDB
     for m in Mat:
         print(Mat[m])
 
     print("Sections")
-    Sec = P.secDB()
+    Sec = P.secDB
     for s in Sec:
         print(Sec[s])
 

@@ -382,7 +382,7 @@ abqver = ['6.11', '6.12']
 
 [prop]
 matdb = datadir / 'materials.json'
-secdb = datadir / 'sections.db'
+secdb = datadir / 'sections.json'
 
 
 [webgl]

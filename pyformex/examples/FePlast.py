@@ -29,11 +29,12 @@ steel plate, how to add material properties, boundary conditions and loads,
 and how to export the resulting model as an input file for Abaqus(tm) or
 Calculix.
 """
-
 _status = 'checked'
 _level = 'advanced'
 _topics = ['FEA']
 _techniques = ['properties', 'export', 'extrude']
+_name = 'FePlast'
+_data = _name + '_data'
 
 from pyformex.gui.draw import *
 
@@ -78,7 +79,7 @@ def run():
 
 
     # User input
-    res = askItems(store=pf.PF['FePlast_diag'], items=[
+    res = askItems(caption=_name, store=_data, items=[
         _I('geometry', choices=['Plain rectangle', 'Rectangle with hole'], text='Plate geometry'),
         _I('material', choices=['Elastic', 'Plastic'], text='Material model'),
         _I('eltype', choices=['quad4', 'quad8', 'hex8', 'hex20'], text='Element type'),

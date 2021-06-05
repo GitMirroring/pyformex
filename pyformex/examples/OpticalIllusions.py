@@ -33,7 +33,7 @@ _techniques = ['dialog', 'draw', 'persistence', 'random']
 _acknowledgements = ['Tomas Praet']
 
 _name = 'OpticalIllusions'
-_data = _name +'_data'
+_data = _name + '_data'
 
 from pyformex.gui.draw import *
 from pyformex import simple

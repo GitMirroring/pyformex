@@ -69,7 +69,6 @@ supports both Python2.7 and Python3.x.
 
 import os
 import shutil
-import tempfile
 import re
 
 

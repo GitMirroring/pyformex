@@ -40,11 +40,12 @@ from pyformex import elements
 from pyformex.simple import rectangle
 from pyformex.plugins.fe import FEModel
 from pyformex.plugins.properties import PropertyDB, ElemSection
-# from pyformex.plugins.fe_abq import *
+from pyformex.plugins.fe_abq import Step, AbqData, Result, Output
 from pyformex.plugins.fe_post import FeResult
 from pyformex.plugins import postproc_menu
 from pyformex.plugins import geometry_menu
 from pyformex.plugins import isopar
+from pyformex.plugins import PluginMenu
 
 # global data
 
@@ -1192,7 +1193,7 @@ def reload_menu():
 
 ## app main function ##
 def run():
-    geometry_menu.show_menu()
+    PluginMenu.get('Geometry').show()
     resetData()
     reset()
     reload_menu()

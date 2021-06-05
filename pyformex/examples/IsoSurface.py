@@ -142,7 +142,7 @@ def run():
 
     # Compute the isosurface
     with busyCursor():
-        timer = timer.Timer()
+        timer = Timer()
         tri = sf.isosurface(data, level, nproc=4, tet=tet)
         sec = timer.read()
         ntri = len(tri)

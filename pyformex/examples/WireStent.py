@@ -23,18 +23,13 @@
 ##
 """Wire Stent
 
-level = 'normal'
-topics = ['geometry']
-techniques = ['dialog', 'persistence', 'color']
 """
-
 _status = 'checked'
 _level = 'normal'
 _topics = ['geometry']
 _techniques = ['dialog', 'persistence', 'color']
-
 _name = 'WireStent'
-_data = _name +'_data'
+_data = _name + '_data'
 
 from pyformex.gui.draw import *
 

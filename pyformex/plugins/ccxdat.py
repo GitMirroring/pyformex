@@ -44,12 +44,12 @@ re_header = re.compile(
 ######################### functions #############################
 
 def skipBlankLine(fil):
-    line = fil.next().strip()
+    line = next(fil).strip()
     if len(line) > 0:
         raise ValueError("Expected a blank line")
 
 
-# TODO: this could be speed up as done in tetgen.py
+# TODO: this could be speeded up as done in tetgen.py
 def readDispl(fil, nnodes, nres):
     """Read displacements from a Calculix .dat file"""
     values = np.zeros((nnodes, nres), dtype=at.Float)

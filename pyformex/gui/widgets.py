@@ -2295,21 +2295,6 @@ class Dialog(QtWidgets.QDialog):
             items = [ _I(*i) if isinstance(i, tuple) else i for i in items]
         self.add_items(self.form, self.prefix, items)
 
-        # add the action buttons
-        if actions is None:
-            actions = [('Cancel',), ('OK',)]
-            if default is None:
-                default = 'OK'
-        if actions:
-            self.actions = ButtonBox(name=message,
-                actions=actions, value=default, parent=self, spacer='l')
-            # MOVED actions to self._layout instead of input form
-            # if buttonsattop:
-            #     self.form.insertWidget(0, self.actions)
-            # else:
-            #     self.form.addWidget(self.actions)
-            #self.actions.setFocus()
-
         # add the enablers
         init_signals = []
         for en in enablers:
@@ -2347,7 +2332,16 @@ class Dialog(QtWidgets.QDialog):
         for signal in init_signals:
             signal.emit(0)
 
-        # Add a layout for QDialog and add the scroll/inputarea widget to it
+        # create the action buttons
+        if actions is None:
+            actions = [('Cancel',), ('OK',)]
+            if default is None:
+                default = 'OK'
+        if actions:
+            self.actions = ButtonBox(name=message,
+                actions=actions, value=default, parent=self, spacer='l')
+
+        # add a layout to hold the input form and action buttons
         self._layout = QtWidgets.QVBoxLayout(self)
         if self.actions and buttonsattop:
             self._layout.addWidget(self.actions)
@@ -2436,12 +2430,14 @@ class Dialog(QtWidgets.QDialog):
         **kargs: keyword arguments
             Extra arguments passed to the InputGroup initialization.
         """
+        if 'check' in kargs:
+            if self.store is not None and name in self.store:
+                # Override value with the one from store
+                kargs['check'] = bool(self.store[prefix+name])
         w = InputGroup(prefix+name, **kargs)
         form.addWidget(w)
         if w.isCheckable:
             self.fields.append(w)
-            if self.store is not None and w.key in self.store:
-                w.setValue(self.store[w.key])
 
         if self.autoprefix:
             prefix += name+'/'
