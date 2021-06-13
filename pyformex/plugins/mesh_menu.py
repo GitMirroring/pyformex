@@ -275,20 +275,19 @@ def colorByFront():
         pf.app.processEvents()
         if res:
             selection.remember()
-            t = timer.Timer()
-            ftype = res['front type']
-            nwidth = res['front width']
-            maxval = nwidth * res['number of colors']
-            startat = res['start at']
-            firstprop = res['first prop']
-            if ftype == 'node':
-                p = S.frontWalk(level=0, maxval=maxval, startat=startat)
-            else:
-                p = S.frontWalk(level=1, maxval=maxval, startat=startat)
-            S.setProp(p//nwidth + firstprop)
-            sec = t.read()
+            with timer.Timer() as t:
+                ftype = res['front type']
+                nwidth = res['front width']
+                maxval = nwidth * res['number of colors']
+                startat = res['start at']
+                firstprop = res['first prop']
+                if ftype == 'node':
+                    p = S.frontWalk(level=0, maxval=maxval, startat=startat)
+                else:
+                    p = S.frontWalk(level=1, maxval=maxval, startat=startat)
+                S.setProp(p//nwidth + firstprop)
             nprops = len(S.propSet())
-            print(f"Colored in {nprops} parts ({sec} sec.")
+            print(f"Colored in {nprops} parts ({t.lastread} sec.")
             selection.draw()
 
 
@@ -296,11 +295,10 @@ def partitionByConnection():
     S = selection.check(single=True)
     if S:
         selection.remember()
-        t = timer.Timer()
-        S.prop = S.partitionByConnection()
-        sec = t.read()
+        with timer.Timer() as t:
+            S.prop = S.partitionByConnection()
         nprops = S.prop.max()+1
-        print("Partitioned in {nprops} parts ({sec} sec.)")
+        print("Partitioned in {nprops} parts ({t.lastread} sec.)")
         selection.draw()
 
 ################### menu #################

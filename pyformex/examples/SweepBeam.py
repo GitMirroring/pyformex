@@ -29,11 +29,10 @@ This example demonstrates several ways to construct 3D geometry from a
 sweeping, extruding, revolving or connecting.
 """
 
-
 _status = 'checked'
 _level = 'normal'
 _topics = ['geometry', 'surface']
-_techniques = ['color', 'sweep', 'extrude', 'connect', 'revolve']
+_techniques = ['color', 'sweep', 'extrude', 'connect', 'revolve', 'timer']
 
 from pyformex.gui.draw import *
 from pyformex.plugins import curve
@@ -76,7 +75,8 @@ def run():
 
     method = ask("Choose extrude method:", ['Cancel', 'Sweep', 'Connect', 'Extrude', 'ExtrudeQuadratic', 'RevolveLoop', 'Revolve'])
 
-    with timer.Timer(f"Computing ({method})") as t:
+    t = timer.Timer(auto=True)
+    with t.tag(f"Computing ({method})"):
         if method == 'Sweep':
             path = simple.line([0, 0, 0], [0, 0, l], el).toCurve()
             Beam = Section.sweep(path, normal=[0., 0., 1.], upvector=[0., 1., 0.])
@@ -101,8 +101,7 @@ def run():
         else:
             return
 
-    t.reset(tag="Drawing")
-    with t:
+    with t.tag("Drawing"):
         draw(Beam.getBorderMesh(), name='Beam', color='red', linewidth=2)
     export({'Beam': Beam})
 

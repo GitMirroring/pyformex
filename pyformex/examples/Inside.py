@@ -30,11 +30,9 @@ _name = 'Inside'
 _status = 'checked'
 _level = 'normal'
 _topics = ['surface', 'vtk']
-_techniques = ['inside']
+_techniques = ['inside', 'timer', 'multitask']
 
 from pyformex.gui.draw import *
-from pyformex import simple
-from pyformex import timer
 from pyformex.multi import *
 
 filename = getcfg('datadir') / 'horse.off'
@@ -118,27 +116,24 @@ def testInside(S, P, method, nproc, atol):
     drawBbox(bb, color=np.array(red), linewidth=2)
     P = Coords(P).points()
 
-    t = timer.Timer()
-
     if method == 'vtk' and not utils.Module.has('vtk'):
         warning("You need to install python-vtk!")
         return
 
-    if nproc == 1:
-        ind = inside(S, P, method, atol)
+    with Timer() as t:
+        if nproc == 1:
+            ind = inside(S, P, method, atol)
 
-    else:
-        datablocks = splitar(P, nproc)
-        datalen = [0] + [d.shape[0] for d in datablocks]
-        shift = np.array(datalen[:-1]).cumsum()
-        #print("METH %s" % method)
-        tasks = [(inside, (S, d, method, atol)) for d in datablocks]
-        ind = multitask(tasks, nproc)
-        ind = np.concatenate([i+s for i, s in zip(ind, shift)])
+        else:
+            datablocks = splitar(P, nproc)
+            datalen = [0] + [d.shape[0] for d in datablocks]
+            shift = np.array(datalen[:-1]).cumsum()
+            tasks = [(inside, (S, d, method, atol)) for d in datablocks]
+            ind = multitask(tasks, nproc)
+            ind = np.concatenate([i+s for i, s in zip(ind, shift)])
 
-    elapsed = t.read()
     print(f"{method}_inside: {P.shape[0]} points / {S.nelems()} faces:"
-          f" found {len(ind)} inside points in {elapsed} seconds")
+          f" found {len(ind)} inside points in {t.lastread} seconds")
 
     if len(ind) > 0:
         draw(P[ind], color=green, marksize=3, ontop=True, nolight=True, bbox='last')

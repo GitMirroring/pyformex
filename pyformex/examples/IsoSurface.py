@@ -31,9 +31,8 @@ isosurface through a set of data
 _status = 'checked'
 _level = 'beginner'
 _topics = ['surface']
-_techniques = ['isosurface']
+_techniques = ['isosurface', 'timer']
 
-from pyformex.timer import Timer
 from pyformex.gui.draw import *
 from pyformex import elements
 from pyformex.plugins import isosurface as sf
@@ -142,11 +141,10 @@ def run():
 
     # Compute the isosurface
     with busyCursor():
-        timer = Timer()
-        tri = sf.isosurface(data, level, nproc=4, tet=tet)
-        sec = timer.read()
+        with Timer() as t:
+            tri = sf.isosurface(data, level, nproc=4, tet=tet)
         ntri = len(tri)
-        print(f"Got {ntri} triangles in {sec} seconds")
+        print(f"Got {ntri} triangles in {t.lastread} seconds")
         if ntri > 0:
             S = TriSurface(tri).scale(scale[::-1])
             draw(S, color=blue, bkcolor=red)

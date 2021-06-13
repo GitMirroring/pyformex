@@ -27,7 +27,6 @@ A triangulated surface is a surface consisting solely of triangles.
 Any surface in space, no matter how complex, can be approximated with
 a triangulated surface.
 """
-
 import numpy as np
 
 import pyformex as pf
@@ -663,7 +662,6 @@ class TriSurface(Mesh):
         A Möbius ring is an open non-orientable manifold. A Klein bottle
         is a closed non-orientable (self-intersecting) manifold.
         """
-
         ncon = self.nEdgeConnected()
         maxcon = ncon.max()
         mincon = ncon.min()
@@ -1109,13 +1107,14 @@ Quality: {qual.min()} .. {qual.max()}
         If return_points = True, a second value is returned: an array with
         the closest (foot)points matching X.
         """
-        with timer.Timer("Vertex distance") as t:
+        t = timer.Timer(auto=True)
+        with t.tag("Vertex distance"):
             # distance from vertices
             ind, dist = geomtools.closest(X, self.coords, return_dist=True)
             if return_points:
                 points = self.coords[ind]
 
-        with t.reset("Edge distance"):
+        with t.tag("Edge distance"):
             # distance from edges
             Ep = self.coords[self.getEdges()]
             res = geomtools.edgeDistance(X, Ep, return_points)  # OKpid, OKdist, (OKpoints)
@@ -1126,7 +1125,7 @@ Quality: {qual.min()} .. {qual.max()}
                 if return_points:
                     points[okE[closer]] = res[2][closer]
 
-        with t.reset("Face distance") as t:
+        with t.tag("Face distance"):
             # distance from faces
             Fp = self.coords[self.elems]
             res = geomtools.faceDistance(X, Fp, return_points)  # OKpid, OKdist, (OKpoints)
@@ -1598,18 +1597,19 @@ Quality: {qual.min()} .. {qual.max()}
     def cutWithPlane(self, *args, **kargs):
         """Cut a surface with a plane or a set of planes.
 
-        Cut the surface with one or more plane and returns either one side
+        Cut the surface with one or more planes and return either one side
         or both. This uses a conversion to a 3-plex Formex to do the
         cutting, and then converts the results back to TriSurfaces.
         The parameters are the same as in :meth:`Formex.CutWithPlane`.
-        The returned surface(s) will have its normals fixed wherever possible.
+        The returned surface(s) will have the normals fixed wherever possible.
         """
         F = self.toFormex()
         R = F.cutWithPlane(*args, **kargs)
+        # TODO: this could be simpler if we make R a List
         if isinstance(R, list):
-            return [TriSurface(r).fixNormals() for r in R]
+            return [TriSurface(r).fixNormals('internal') for r in R]
         else:
-            return TriSurface(R).fixNormals()
+            return TriSurface(R).fixNormals('internal')
 
 
     def intersectionWithLines(self, p, p1, method='line', atol=1.e-5):
@@ -1907,7 +1907,7 @@ Quality: {qual.min()} .. {qual.max()}
     ##############################
 
 
-    def fixNormals(self, *, method='admesh', outwards=True, return_parts=False):
+    def fixNormals(self, method=None, *, outwards=True, return_parts=False):
         """Fix the orientation of the normals.
 
         Some surface operations may result in improperly oriented normals,
@@ -1918,15 +1918,17 @@ Quality: {qual.min()} .. {qual.max()}
         Parameters
         ----------
         method: 'admesh' | 'internal'
-            The method to be used. The default 'admesh' uses the external
-            program and needs to write the surface to a file and read back.
-            It has been used succesfully for a very long time. For small
-            to medium sized surfaces it may be somewhat slower than the
-            'internal' method, but for very large surfaces it will be faster.
-            The 'internal' is new and less well tested, but it will
-            provide more options in future (like identifying the connected
-            parts of the surface). It may become the default someday, possibly
-            after a further speedup.
+            The method to be used. If not specified, the default 'internal'
+            is used and a warning is shown about the changed default.
+            The 'internal' method does not rely on external software, and is
+            relatively fast. As it does not fuse the nodes nor compacts the
+            node array, it guarantees that the numbering of nodes and elements
+            is retained.
+            The 'admesh' uses an external program and needs to write the
+            surface to a file and read it back. This method will always
+            do a fuse and compaction, so if the surface was not fused and
+            compacted before the call, the result may have different node
+            and/or element numberings.
         outwards: bool
             If True (default), a test is done whether the surface is a closed
             manifold, or a set of closed manifolds, and if so, the normals are
@@ -1937,19 +1939,23 @@ Quality: {qual.min()} .. {qual.max()}
             each of the triangles belong. Part numbers are in order of
             decreasing number of triangles.
 
-        Notes
-        -----
-        The 'admesh' method does not guarantee that the result will be
-        oriented. It will only work in case the surface is an orientable
-        manifold. :meth`isManifold` and :meth:`isOrientable` can be used
-        to test it. The 'internal' method raise an exception if the surface
-        is not a manifold, as such a surface is never orientable.
+        Raises
+        ------
+        ValueError: if the surface is not a manifold. Such a surface is not
+            orientable.
         """
-        if not self.isManifold():
-            raise ValueError("The surface is not a manifold")
         if self.nelems() == 0:
-            # Protect against impossible file handling for empty surfaces
-            return self
+            # Allow for empty surfaces
+            if return_parts:
+                return self, []
+            else:
+                return self
+        stype = self.surfaceType()
+        if not stype[0]:
+            raise ValueError("The surface is not a manifold")
+        if method is None:
+            utils.warn("fixnormals_default", uplevel=1)
+            method = 'internal'
         if method == 'admesh':
             S = self._fixNormals_admesh()
             parts = None
@@ -1957,18 +1963,17 @@ Quality: {qual.min()} .. {qual.max()}
             S, parts = self._fixNormals_internal()
         if (outwards or return_parts) and (parts is None):
             parts = S.partitionByConnection()
-        if outwards:
+        if outwards and stype[0] and stype[2]:
             parts = at.sortSubsets(parts)
             for p in np.unique(parts):
                 w = parts==p
-                Si = S.select(w).compact()
-                if Si.isClosedManifold() and Si.volume() < 0.:
+                Si = S.select(w)
+                if Si.volume() < 0.:
                     S = S.reverse(w)
         if return_parts:
             return S, parts
         else:
             return S
-
 
     def _fixNormals_admesh(self):
         """Fix normals using admesh"""
@@ -1984,7 +1989,6 @@ Quality: {qual.min()} .. {qual.max()}
         S.setProp(self.prop)
         return S
 
-
     def _fixNormals_internal(self):
         """Final version of fixnormals3"""
         # define elems in function of edges
@@ -1994,7 +1998,7 @@ Quality: {qual.min()} .. {qual.max()}
         if len(ambo) == 0:
             # everything is ok
             return self, None
-        # Do an walk over edge connections, splitting in parts
+        # Do a walk over edge connections, splitting in parts
         # at ambo edges (and border edges)
         inv = hi.inverse(expand=True)
         adj = hi.adjacency(exclude=ambo)
@@ -2032,11 +2036,13 @@ Quality: {qual.min()} .. {qual.max()}
             nbrs = neighbors[p[neighbors] != largest]
             nbrps = np.unique(p[nbrs])
             # Revert neighbor parts and make same part as largest
+            rev = np.full(p.shape, False, dtype=bool)
             for pi in nbrps:
-                rev = p==pi
-                if do_reverse:
-                    S = S.reverse(rev)
-                p[rev] = largest
+                ok = p==pi
+                p[ok] = largest
+                rev ^= ok
+            if do_reverse:
+                S = S.reverse(rev)
             # and remove the amboedges from ambo
             ambo = np.setdiff1d(ambo, amboedges)
             if len(ambo) == 0:

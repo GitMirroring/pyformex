@@ -357,17 +357,15 @@ def partitionByAngle():
         res  = askItems([_I('angle', 60.),
                          _I('firstprop', 1),
                          _I('sort by', choices=['number', 'area', 'none']),
-#                         _I('old algorithm',False),
                          ])
         pf.app.processEvents()
         if res:
             selection.remember()
-            t = timer.Timer()
-            p = S.partitionByAngle(angle=res['angle'], sort=res['sort by'])  # ,alt=res['old algorithm'])
-            S = S.setProp(p + res['firstprop'])
-            sec = t.read()
+            with timer.Timer() as t:
+                p = S.partitionByAngle(angle=res['angle'], sort=res['sort by'])
+                S = S.setProp(p + res['firstprop'])
             nprops = len(S.propSet())
-            print(f"Partitioned in {nprops} parts ({sec} sec.)")
+            print(f"Partitioned in {nprops} parts ({t.lastread} sec.)")
             for p in S.propSet():
                 print(" p: %s; n: %s" % (p, (S.prop==p).sum()))
             selection.draw()
@@ -579,9 +577,8 @@ def slicer():
     if res:
         axis = res['Direction']
         nslices = res['# slices']
-        t = timer.Timer()
         with busyCursor():
-            with timer.Timer("Sliced"):
+            with timer.Timer("Sliced", auto=True):
                 slices = S.slice(dir=axis, nplanes=nslices)
         print([s.nelems() for s in slices])
         draw([s for s in slices if s.nelems() > 0], color='red',
@@ -1057,8 +1054,8 @@ def centerline():
 def create_menu(before='help'):
     """Create the Surface menu."""
     MenuData = [
+        ("&Fix Normals", fixNormals, {'data':'internal'}),
         ("&Fix Normals (admesh)", fixNormals, {'data':'admesh'}),
-        ("&Fix Normals (internal)", fixNormals, {'data':'internal'}),
         ("&Reverse Normals", reverseNormals),
         ("&Remove NonManifold Edges", removeNonManifold),
         ("&Statistics", showStatisticsDialog),

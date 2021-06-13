@@ -35,9 +35,9 @@ import time
 import shutil
 
 import pyformex as pf
-from pyformex import timer
 from pyformex import utils
 from pyformex.path import Path
+from pyformex.timer import Timer
 from pyformex.filewrite import writePGF as writeGeomFile
 from pyformex.fileread import readPGF as readGeomFile
 from pyformex.geometry import Geometry
@@ -365,7 +365,6 @@ def runScript(fn, argv=[]):
     runAny: run a pyFormex script or app
     """
     fn = Path(fn)
-    t = timer.Timer()
     msg = f"Running script ({fn})"
     if pf.GUI:
         pf.GUI.scripthistory.add(str(fn))
@@ -377,14 +376,14 @@ def runScript(fn, argv=[]):
     if fn.suffix == '.pye':
         encoding = 'pye'
 
-    res = playScript(fn.read_text(), fn, fn, argv, encoding)
-    sec = t.read()
-    pf.debug(f"  Arguments left after execution: {argv}", pf.DEBUG.SCRIPT)
-    msg = f"Finished script {fn} in {sec} seconds"
+    with Timer() as t:
+        res = playScript(fn.read_text(), fn, fn, argv, encoding)
+    msg = f"Finished script {fn} in {t.lastread} seconds"
     if pf.GUI:
         pf.GUI.board.write(msg, color='red')
     else:
         print(msg)
+    pf.debug(f"  Arguments left after execution: {argv}", pf.DEBUG.SCRIPT)
     return res
 
 
@@ -439,7 +438,6 @@ def runApp(appname, argv=[], refresh=False, lock=True, check=True, wait=False):
                  return
 
     from pyformex import apps
-    t = timer.Timer()
     print(f"Loading application {appname} with refresh={refresh}")
     app = apps.load(appname, refresh=refresh)
     if app is None:
@@ -493,7 +491,8 @@ def runApp(appname, argv=[], refresh=False, lock=True, check=True, wait=False):
     app._argv_ = argv
     try:
         try:
-            res = app.run()
+            with Timer() as t:
+                res = app.run()
         except SystemExit:
             print("EXIT FROM APP")
             pass
@@ -509,9 +508,8 @@ def runApp(appname, argv=[], refresh=False, lock=True, check=True, wait=False):
             scriptRelease('__auto/app__')  # release the lock
         if pf.GUI:
             pf.GUI.stopRun()
-    sec = t.read()
     pf.debug(f"  Arguments left after execution: {argv}", pf.DEBUG.SCRIPT)
-    msg = f"Finished {appname} in {sec} seconds"
+    msg = f"Finished {appname} in {t.lastread} seconds"
     if pf.GUI:
         pf.GUI.board.write(msg, color='green')
     else:
