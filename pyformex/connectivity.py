@@ -1261,18 +1261,18 @@ class Connectivity(np.ndarray):
         --------
         >>> Connectivity([[0,1,2],[0,2,1],[0,3,2]]).\
         insertLevel([[0,1],[1,2],[2,0]])
-        (Connectivity([[0, 1, 2],
-                      [2, 1, 0],
-                      [3, 4, 2]]), Connectivity([[0, 1],
-                      [1, 2],
-                      [2, 0],
-                      [0, 3],
-                      [3, 2]]))
-        >>> Connectivity([[0,1,2,3]]).\
-        insertLevel([[0,1,2],[1,2,3],[0,1,1],[0,0,1],[1,0,0]])
-        (Connectivity([[0, 1, 2, 2, 2]]), Connectivity([[0, 1, 2],
-                      [1, 2, 3],
-                      [0, 1, 1]]))
+        (Connectivity([[0, 3, 1],
+                  [1, 3, 0],
+                  [2, 4, 1]]), Connectivity([[0, 1],
+                  [2, 0],
+                  [0, 3],
+                  [1, 2],
+                  [3, 2]]))
+        >>> Connectivity([[0,1,2,3]]).insertLevel(
+        ...     [[0,1,2],[1,2,3],[0,1,1],[0,0,1],[1,0,0]])
+        (Connectivity([[1, 2, 0, 0, 0]]), Connectivity([[0, 1, 1],
+                  [0, 1, 2],
+                  [1, 2, 3]]))
         """
         selector = Connectivity(selector)
         lo = self.selectNodes(selector)

@@ -394,12 +394,12 @@ def writeGTS(fn, surf):
     1.000000 1.000000 0.000000
     0.000000 1.000000 0.000000
     1 2
-    2 3
     3 1
-    3 4
     4 1
-    1 2 3
-    4 5 3
+    2 3
+    3 4
+    1 4 2
+    5 3 2
     #GTS file written by pyFormex ...
     <BLANKLINE>
     >>> f.remove()

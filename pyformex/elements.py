@@ -962,38 +962,38 @@ class Elems(Connectivity):
         >>> E = Elems([[0,1,2],[0,1,3],[0,5,3]], 'tri3')
         >>> hi, lo = E.insertLevel(1)
         >>> hi
-        Connectivity([[0, 1, 2],
-                      [0, 3, 4],
-                      [5, 6, 4]])
+        Connectivity([[0, 4, 1],
+                      [0, 5, 2],
+                      [3, 6, 2]])
         >>> lo
         Elems([[0, 1],
-               [1, 2],
                [2, 0],
-               [1, 3],
                [3, 0],
                [0, 5],
+               [1, 2],
+               [1, 3],
                [5, 3]], eltype=Line2)
         >>> hi, lo = E.insertLevel([[0,1],[1,2],[2,0]])
         >>> hi
-        Connectivity([[0, 1, 2],
-                      [0, 3, 4],
-                      [5, 6, 4]])
+        Connectivity([[0, 4, 1],
+                      [0, 5, 2],
+                      [3, 6, 2]])
         >>> lo
         Connectivity([[0, 1],
-                      [1, 2],
                       [2, 0],
-                      [1, 3],
                       [3, 0],
                       [0, 5],
+                      [1, 2],
+                      [1, 3],
                       [5, 3]])
         >>> E = Elems([[0,1,2,3]],'quad4')
         >>> hi, lo = E.insertLevel([[0,1,2],[1,2,3],[0,1,1],[0,0,1],[1,0,0]])
         >>> hi
-        Connectivity([[0, 1, 2, 2, 2]])
+        Connectivity([[1, 2, 0, 0, 0]])
         >>> lo
-        Connectivity([[0, 1, 2],
-                      [1, 2, 3],
-                      [0, 1, 1]])
+        Connectivity([[0, 1, 1],
+                      [0, 1, 2],
+                      [1, 2, 3]])
         """
         if at.isInt(selector):
             selector = self.levelSelector(selector)
@@ -1240,15 +1240,14 @@ class Elems(Connectivity):
         >>> elems = Elems([[0, 1, 3], [3, 2, 0]], eltype='tri3')
         >>> elems.getFreeEntities(1)
         Elems([[0, 1],
+               [2, 0],
                [1, 3],
-               [3, 2],
-               [2, 0]], eltype=Line2)
+               [3, 2]], eltype=Line2)
         >>> elems.getFreeEntities(1,True)[1]
         array([[0, 0],
+               [1, 1],
                [0, 1],
-               [1, 0],
-               [1, 1]])
-
+               [1, 0]])
         """
         hi, lo = self.insertLevel(level)
         if hi.size == 0:

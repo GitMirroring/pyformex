@@ -339,13 +339,13 @@ def readGTS(filename):
      [ 0.  1.  0.]]
     >>> print(edges)
     [[0 1]
-     [1 2]
      [2 0]
-     [2 3]
-     [3 0]]
+     [3 0]
+     [1 2]
+     [2 3]]
     >>> print(faces)
-    [[0 1 2]
-     [3 4 2]]
+    [[0 3 1]
+     [4 2 1]]
     """
     filename = Path(filename)
     pf.verbose(1, f"Read GTS file {filename.absolute()}")

@@ -1117,14 +1117,14 @@ class Mesh(Geometry):
                   [3 2 0]]
         >>> M.getFreeEntities(1)
         Elems([[0, 1],
+               [2, 0],
                [1, 3],
-               [3, 2],
-               [2, 0]], eltype=Line2)
+               [3, 2]], eltype=Line2)
         >>> M.getFreeEntities(1,True)[1]
         array([[0, 0],
+               [1, 1],
                [0, 1],
-               [1, 0],
-               [1, 1]])
+               [1, 0]])
 
         """
 
