@@ -52,6 +52,7 @@ from pyformex import simple
 from pyformex import timer
 
 from pyformex.path import Path
+from pyformex.timer import Timer
 from pyformex.utils import system, command
 from pyformex.colors import *
 from pyformex.coords import *

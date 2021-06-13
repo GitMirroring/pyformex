@@ -2773,7 +2773,7 @@ class Coords(np.ndarray):
 
         Notes
         -----
-        See also examples Cones, Connect, HorseTorse, Manantiales, Mobius,
+        See also examples Cones, Connect, HorseTorse, Manantiales, Moebius,
         ScallopDome
 
         Examples

@@ -21,8 +21,10 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-"""Mobius Ring
+"""Moebius Ring
 
+This example dynamically illustrates the creation of a Möbius ring.
+See also :func:`simple.Moebius' for the final result.
 """
 
 _status = 'checked'
@@ -86,8 +88,8 @@ def run():
     nsteps = 80
     step = 720./nsteps
     for i in np.arange(1, nsteps+1):
-        mobius = ring.rotate(i*step, 1)
-        TB = draw(mobius, name='mobius', color='orange', bkcolor='red', texture=ft, texcoords=tc, texmode=2, bbox='last')
+        moebius = ring.rotate(i*step, 1)
+        TB = draw(moebius, name='Möbius', color='orange', bkcolor='red', texture=ft, texcoords=tc, texmode=2, bbox='last')
         undraw(TA)
         TA = TB
 

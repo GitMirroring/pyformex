@@ -77,19 +77,6 @@ class Board(QtWidgets.QTextEdit):
         self.stdout = self.stderr = None  # redirected streams
 
 
-    ## def textColor(self):
-    ##     p = self.palette()
-    ##     return p.color(QtGui.QPalette.WindowText)
-
-
-    ## def setTextColor(self,qcolor):
-    ##     print("SET COLOR TO %s" % qcolor)
-    ##     p = self.palette()
-    ##     p.setColor(QtGui.QPalette.WindowText,QtCore.Qt.red)
-    ##     p.setColor(QtGui.QPalette.Window,QtCore.Qt.yellow)
-    ##     self.setPalette(p)
-
-
     def write(self, s, color='black'):
         """Write a string to the message board.
 

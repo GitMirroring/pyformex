@@ -399,7 +399,7 @@ def quadraticCurve(x=None, n=8):
     return np.dot(H, x)
 
 
-def sphere(ndiv=6, base='icosa', equiv='max'):
+def sphere(ndiv=6, base='icosa'):
     """Create a triangulated approximation of a spherical surface.
 
     A (possibly high quality) approximation of a spherical surface is
@@ -407,7 +407,7 @@ def sphere(ndiv=6, base='icosa', equiv='max'):
     is created. Its triangular facets are subdivided by dividing all
     edges in `ndiv` parts. The resulting mesh is then projected on a
     sphere with unit radius. The higher `ndiv` is taken,
-    the better the approximation. For `ndiv=1`, the base surface is
+    the better the approximation. For ``ndiv<=1``, the base surface is
     returned.
 
     Parameters:
@@ -425,15 +425,52 @@ def sphere(ndiv=6, base='icosa', equiv='max'):
     Returns a TriSurface, representing a triangulated approximation of a
     spherical surface with radius 1 and center at the origin.
 
+    Notes
+    -----
+    The number of elements is equal to 20*ndiv**2 for 'icosa' and
+    8*ndiv**2 for 'octa'.
+
     """
     from pyformex.elements import ElementType
     from pyformex.trisurface import TriSurface
 
     base = ElementType.get(base)
     M = TriSurface(base.vertices, base.faces)
-    M = M.subdivide(ndiv).fuse()
+    if ndiv > 1:
+        M = M.subdivide(ndiv).fuse()
     M = M.projectOnSphere()
     return M
+
+
+def MoebiusRing(nturns=1, nw=2, nl=30):
+    """Create a model of a Möbius ring.
+
+    A Möbius ring is a strip where one end is turned over a number of times
+    and then glued to the other end.
+
+    Parameters
+    ----------
+    nturns: int
+        The number of turns to give to one end of the strip.
+    nl: int
+        The number of cells over the length of the strip.
+    nw: int
+        The number of cells over the width of the strip.
+    If uneven, the resulting surface
+        is not orientable: it has only one side. If even the surface
+        has two sides and is orientable.
+
+    Returns
+    -------
+    Mesh
+        A quad4 Mesh representing a Möbius ring
+    """
+    cell = Formex('4:0123')
+    strip = cell.replicm((nl, nw)).translate(1, -0.5*nw)
+    a = nturns*180./nl
+    torded = strip.map(lambda x, y, z: [x, y*at.cosd(x*a), y*at.sind(x*a)])
+    ring = torded.trl(2, nl/pi).scale([360./nl, 1., 1.]).trl(0, -90).cylindrical(dir=[2, 0, 1])
+    return ring.toMesh()
 
 
 def sphere3(nx, ny, r=1, bot=-90., top=90.):
