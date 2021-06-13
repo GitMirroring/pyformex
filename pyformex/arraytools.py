@@ -3537,7 +3537,7 @@ def equalRows(a, permutations='none'):
     V: :class:`varray.Varray`
         A Varray where each row contains a list of the row numbers
         from a that are considered equal. The entries in each row are
-        sorted and the rows are sorted according to their first element.
+        sorted, but the order of the rows is indetermined.
 
     Notes
     -----
@@ -3558,11 +3558,11 @@ def equalRows(a, permutations='none'):
     Examples
     --------
     >>> equalRows([[1,2],[2,3],[3,2],[1,3],[2,3]])
-    Varray([[0], [1, 4], [2], [3]])
+    Varray([[0], [3], [1, 4], [2]])
     >>> equalRows([[1,2],[2,3],[3,2],[1,3],[2,3]],permutations='all')
-    Varray([[0], [1, 2, 4], [3]])
+    Varray([[0], [3], [1, 2, 4]])
     >>> equalRows([[1,2,3],[3,2,1],[2,3,1],[1,2,3]])
-    Varray([[0, 3], [1], [2]])
+    Varray([[0, 3], [2], [1]])
     >>> equalRows([[1,2,3],[3,2,1],[2,3,1],[1,2,3]],permutations='all')
     Varray([[0, 1, 2, 3]])
     >>> equalRows([[1,2,3],[3,2,1],[2,3,1],[1,2,3]],permutations='roll')
@@ -3571,10 +3571,7 @@ def equalRows(a, permutations='none'):
     from pyformex import varray
     ind, ok = findEqualRows(a, permutations=permutations)
     w = np.where(ok)[0]
-    w = np.concatenate([w, [len(ind)]])
-    v = [ind[np.arange(i, j)] for i, j in zip(w[:-1], w[1:])]
-    v = sorted(v, key=lambda a: a.min())
-    return varray.Varray(v)
+    return varray.Varray(ind, w)
 
 
 def uniqueRows(a, permutations='none'):
@@ -3647,17 +3644,16 @@ def uniqueRowsIndex(a, permutations='none'):
     Examples
     --------
     >>> print(*uniqueRowsIndex([[1,2],[2,3],[3,2],[1,3],[2,3]]))
-    [0 1 2 3] [0 1 2 3 1]
+    [0 3 1 2] [0 2 3 1 2]
+
     >>> print(*uniqueRowsIndex([[1,2],[2,3],[3,2],[1,3],[2,3]],permutations='all'))
-    [0 1 3] [0 1 1 2 1]
+    [0 3 1] [0 2 2 1 2]
     >>> print(*uniqueRowsIndex([[1,2,3],[3,2,1],[2,3,1],[1,2,3]]))
-    [0 1 2] [0 1 2 0]
+    [0 2 1] [0 2 1 0]
     >>> print(*uniqueRowsIndex([[1,2,3],[3,2,1],[2,3,1],[1,2,3]],permutations='all'))
     [0] [0 0 0 0]
     >>> print(*uniqueRowsIndex([[1,2,3],[3,2,1],[2,3,1],[1,2,3]],permutations='roll'))
     [0 1] [0 1 0 0]
-    >>> print(*uniqueRowsIndex([[1,2,3],[3,2,1],[2,3,1],[1,2,3]]))
-    [0 1 2] [0 1 2 0]
 
     """
     Va = equalRows(a, permutations=permutations)

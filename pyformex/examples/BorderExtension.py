@@ -42,11 +42,20 @@ def run():
     clear()
     # read and draw the surface
     chdir(getcfg('datadir'))
-    S = TriSurface.read('bifurcation.off.gz')
+    S = TriSurface.read('bifurcation.off.gz').smooth()
     draw(S)
     # Get the center point and the border curves
     CS = S.center()
     border = S.border()
+
+    # B0 = border[0]
+    # clear()
+    # draw(B0, color=red)
+    # print(B0)
+    # drawNumbers(B0)
+    # drawNumbers(B0.nodes)
+    # return
+
 
     BL = []
     for B in border:
@@ -69,7 +78,12 @@ def run():
     if ack("Convert extensions to 'tri3' and add to surface?"):
         # convert extensions to 'tri3'
         BL = [B.setProp(i+1).convert('tri3') for i, B in enumerate(BL)]
-        T = TriSurface.concatenate([S]+BL).fixNormals()
+
+        clear()
+        draw(BL, color=yellow, bkcolor=green)
+        export(dict((f'BE-{i}':B} for i, B in enumerate(BL))
+
+        T = TriSurface.concatenate([S]+BL).fuse().compact().fixNormals('internal')
         clear()
         draw(T)
         export({'T': T})

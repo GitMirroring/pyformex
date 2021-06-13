@@ -25,8 +25,6 @@
 
 Count the pixels from a snapshot of the pyFormex canvas
 """
-
-
 _status = 'checked'
 _level = 'normal'
 _topics = ['draw', 'camera', 'image']
@@ -47,7 +45,7 @@ def run():
 
     delay(2)
     F = cylinder(L=8., D=2., nt=36, nl=20, diag='u').centered().toSurface()
-    F = F.close(method='planar').fixNormals().fuse().compact()
+    F = F.close(method='planar').fuse().compact().fixNormals('internal')
     draw(F, color=red)
     #create the geometry
     G = F.rotate(57., 0).rotate(12., 1).trl([1., 0., 2.])

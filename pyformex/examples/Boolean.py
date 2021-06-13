@@ -86,7 +86,7 @@ def run():
     smooth()
     view('iso')
     F = cylinder(L=8., D=2., nt=36, nl=20, diag='u').centered()
-    F = TriSurface(F).close(method='planar').fixNormals().fuse().compact()
+    F = TriSurface(F).close(method='planar').fuse().compact().fixNormals('internal')
     F = F.setProp(2)
     G = F.rotate(90., 0).trl(0, 1.).setProp(1)
     export({'F': F, 'G': G})
