@@ -703,7 +703,7 @@ class Mesh(Geometry):
 
         Returns
         -------
-        Mesh
+
             A shallow copy of the Mesh, using the same data arrays
             for ``coords`` and ``elems``. If ``prop`` was provided,
             the new Mesh can have other property numbers.
@@ -785,6 +785,36 @@ class Mesh(Geometry):
 
         obj = obj.convert('tri3')
         return TriSurface(obj)
+
+
+    def toLines(self):
+        """
+        Convert a Mesh to a line2 mesh.
+
+        All Meshes of level 1 or higher can be converted to a line2 Mesh.
+        For level 2 and 3 Meshes, first the :meth:`edgeMesh` is taken.
+        The level 1 Mesh is then converted to 'line2' elements.
+
+        Returns
+        -------
+        :class:`Mesh`
+            A Mesh of eltype 'line2' containing all the linearized edges of
+            the input Mesh.
+
+        Raises
+        ------
+        ValueError
+            If the input Mesh has level < 1..
+
+        """
+        if self.level() >= 2:
+            obj = self.edgeMesh()
+        elif self.level() == 2:
+            obj = self
+        else:
+            raise ValueError(
+                f"Can not convert a Mesh of level {self.level()} to Lines")
+        return obj.convert('line2')
 
 
     def toCurve(self, connect=False):

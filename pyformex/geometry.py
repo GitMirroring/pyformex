@@ -219,7 +219,7 @@ class Geometry(ABC):
 
         can thus be replaced by::
 
-            M = Mesh(...).attrib(**kargs).transform(...)
+            M = Mesh(...).setAttrib(**kargs).transform(...)
         """
         self.attrib(**kargs)
         if 'name' in kargs:

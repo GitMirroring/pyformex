@@ -135,7 +135,7 @@ class Drawable(Attributes):
     Methods:
 
     - `prepare...`: creates sanitized and derived attributes/data. Its action
-      pend on current canvas settings: mode, transparent, avgnormals
+      depends on current canvas settings: mode, transparent, avgnormals
 
     - `render`: push values to shader and render the object:
       depends on canvas and renderer.
@@ -633,8 +633,7 @@ class Actor(BaseActor):
         # Currently do everything in Formex model
         # And we always need this one
         self.vbo = VBO(self.fcoords)
-        #print("GEOM SHAPE %s" % str(self.fcoords.shape))
-
+        #print(f"vbo shape is {self.vbo.shape}")
 
 
     def getType(self):
@@ -705,9 +704,11 @@ class Actor(BaseActor):
         """
         if self._faces is None:
             if self.eltype is not None:
+                #print(f"DRAWING ELTYPE {self.eltype}")
                 self._faces = self.eltype.getDrawFaces()
             else:
                 if self.object.nplex() > 3:
+                    #print(f"DRAWING POLYGONS")
                     # It is a polygon. We should create polygon elementtype!!
                     self._faces = polygonFaceIndex(self.object.nplex())
         return self._faces
@@ -735,7 +736,8 @@ class Actor(BaseActor):
         """Return individual normals at all vertices of all elements"""
         if self._normals is None:
             self._normals = gt.polygonNormals(self.fcoords.astype(float32))
-            #print("COMPUTED NORMALS: %s" % str(self._normals.shape))
+            #self._normals = gt.polygonNormals(self.coords[self._faces]).astype(float32)
+            #print(f"COMPUTED NORMALS for {self.name}: {self._normals.shape}")
             #print(self._normals)
         return self._normals
 
@@ -746,7 +748,8 @@ class Actor(BaseActor):
         if self._avgnormals is None:
             tol = pf.cfg['render/avgnormaltreshold']
             self._avgnormals = gt.averageNormals(self.coords, self.elems, False, tol).astype(float32)
-            #print("COMPUTE AVGNORMALS: %s" % str(self._avgnormals.shape))
+            #self._avgnormals = gt.averageNormals(self.coords, self._faces, False, tol).astype(float32)
+            #print(f"COMPUTED AVGNORMALS for {self.name}: {self._avgnormals.shape}")
             #print(self._avgnormals)
         return self._avgnormals
 
