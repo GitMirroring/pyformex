@@ -331,7 +331,7 @@ def setMaterial():
         if K:
             for k in range(len(parts)):
                 e = getPickedElems(K, k) + model.celems[k]
-                eltype = abq_eltype[model.elems[k].eltype.name()]
+                eltype = abq_eltype[model.elems[k].eltype.lname]
                 if res['reduced_integration']:
                     eltype += 'R'
                 print(k, e)

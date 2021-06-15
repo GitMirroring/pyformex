@@ -76,9 +76,9 @@ def writeElems(fil, elems):
                         #'pyr5':7,  #Pyramid
                         }
     try:
-        gamb_shape = gamb_el_library[elems.eltype.name()]
+        gamb_shape = gamb_el_library[elems.eltype.lname]
     except KeyError:
-        raise TypeError("Mesh element type '%s' not convertable"%(elems.eltype.name()))
+        raise TypeError("Mesh element type '%s' not convertable"%(elems.eltype.lname))
 
     #Gambit uses a different convention for the numbering of hex-8 elements
     if gamb_shape==4:  # hex-8
@@ -204,7 +204,7 @@ def write_neu(fil, mesh, bcsets=None, heading='generated with pyFormex'):
     writeHeading(f, mesh.coords, mesh.elems, nbsets=nbsets, heading=heading)
     print('Writing %s nodes to .neu file'% len(mesh.coords))
     writeNodes(f, mesh.coords)
-    print("Writing %s elements of type '%s' to .neu file"%(len(mesh.elems), mesh.elems.eltype.name()))
+    print("Writing %s elements of type '%s' to .neu file"%(len(mesh.elems), mesh.elems.eltype.lname))
     writeElems(f, mesh.elems)
     writeGroup(f, mesh.elems)
     writeBCsets(f, bcsets, elgeotype)

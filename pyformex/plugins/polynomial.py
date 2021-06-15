@@ -29,23 +29,23 @@ This module defines the class Polynomial, representing a polynomial
 in n variables.
 """
 
-
 import numpy as np
 from pyformex import arraytools as at
-
 
 class Polynomial(object):
     """A polynomial in ndim dimensions.
 
-    Parameters:
+    Parameters
+    ----------
+    exp: :term:`array_like`
+        An int array of shape (nterms,ndim) with the exponents of each of
+        the ndim variables in each of the nterms terms of the polynomial.
+    coeff: :term:`array_like`
+        A float array with the coefficients of the terms.
+        If not specified, all coefficients are set to 1.
 
-    - `exp`: (nterms,ndim) int array with the exponents of each of
-      the ndim variables in the nterms terms of the polynomial.
-    - `coeff`: (nterms,) float array with the coefficients of the terms.
-      If not specified, all coefficients are set to 1.
-
-    Example:
-
+    Examples
+    --------
     >>> p = Polynomial([(0,0),(1,0),(1,1),(0,2)],(2,3,-1,-1))
     >>> print(p.atoms())
     ['1', 'x', 'x*y', 'y**2']
@@ -109,7 +109,7 @@ class Polynomial(object):
 
     #### ALTERNATIVE evalAtoms
     # This implementation first computes the monomial strings and
-    #    then evals the strins. It is currrently faster than evalAtoms.
+    #    then evals the strings. It is currrently faster than evalAtoms1.
     def evalAtoms(self, x):
         """Evaluate the monomials at the given points
 
@@ -146,6 +146,8 @@ class Polynomial(object):
         mon = self.atoms(symbol)
         mon = [str(c)+'*'+m if c != 1 else m for c, m in zip(self.coeff, mon)]
         return ' + '.join(mon).replace('*1', '').replace('+ -', '-')
+
+    __str__ = human
 
 
 def polynomial(atoms, x, y=0, z=0):

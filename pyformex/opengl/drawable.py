@@ -1080,8 +1080,8 @@ class Actor(BaseActor):
                         print("Texture not allowed for eltype %s" % self.eltype)
                         self.texture = self.texcoords = None
                         return
-                if texcoords.shape[-2:] != (self.eltype.nplex(), 2):
-                    print(self.eltype.nplex())
+                if texcoords.shape[-2:] != (self.eltype.nplex, 2):
+                    print(self.eltype.nplex)
                     print("Shape of texcoords does not match: %s" % str(texcoords.shape))
                     texcoords = texture = None
             if texmode is None:

@@ -24,14 +24,13 @@
 """Predefined camera viewing directions
 
 """
-
-
 import re
-RE_view = re.compile(r"(-?[xyz])(-?[xyz])")
+
+_re_view = re.compile(r"(-?[xyz])(-?[xyz])")
 
 def iconName(viewname):
     """Get the icon name for an axis view"""
-    m = RE_view.match(viewname)
+    m = _re_view.match(viewname)
     if m:
         x, y = m.group(1), m.group(2)
         iconname = 'view-' + \

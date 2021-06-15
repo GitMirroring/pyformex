@@ -33,8 +33,8 @@ import numpy as np
 from pyformex import Path
 from pyformex import utils
 
-re_eltypeB = re.compile(r"^(?P<type>B)(?P<ndim>[23])(?P<degree>\d)?(?P<mod>(OS)?H*)$")
-re_eltype = re.compile(r"^(?P<type>.*?)(?P<ndim>[23]D)?(?P<nplex>\d+)?(?P<mod>[HIMRSW]*)$")
+_re_eltypeB = re.compile(r"^(?P<type>B)(?P<ndim>[23])(?P<degree>\d)?(?P<mod>(OS)?H*)$")
+_re_eltype = re.compile(r"^(?P<type>.*?)(?P<ndim>[23]D)?(?P<nplex>\d+)?(?P<mod>[HIMRSW]*)$")
 
 #
 # List of known Abaqus/Calculix element type
@@ -102,9 +102,9 @@ def abq_eltype(eltype):
     change ndim and nplex to an int.
     """
     if eltype.startswith('B'):
-        m = re_eltypeB.match(eltype)
+        m = _re_eltypeB.match(eltype)
     else:
-        m = re_eltype.match(eltype)
+        m = _re_eltype.match(eltype)
     if m:
         d = m.groupdict()
         try:

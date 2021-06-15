@@ -524,20 +524,20 @@ def read_stl_asc(fil):
     """
     # different line modes and the corresponding re's
     solid, facet, outer, vertex, endloop, endfacet, endsolid = range(7)
-    re_solid = re.compile(b"\\s*solid\\s+.*")
-    re_facet = re.compile(b"\\s*facet\\s+normal\\s+(?P<data>.*)")
-    re_outer = re.compile(b"\\s*outer\\s+loop\\s*")
-    re_vertex = re.compile(b"\\s*vertex\\s+(?P<data>.*)")
-    re_endloop = re.compile(b"\\s*endloop\\s*")
-    re_endfacet = re.compile(b"\\s*endfacet\\s*")
-    re_endsolid = re.compile(b"\\s*endsolid\\s*")
-    re_expect = {
-        solid: re_solid,
-        facet: re_facet,
-        outer: re_outer,
-        vertex: re_vertex,
-        endloop: re_endloop,
-        endfacet: re_endfacet,
+    _re_solid = re.compile(b"\\s*solid\\s+.*")
+    _re_facet = re.compile(b"\\s*facet\\s+normal\\s+(?P<data>.*)")
+    _re_outer = re.compile(b"\\s*outer\\s+loop\\s*")
+    _re_vertex = re.compile(b"\\s*vertex\\s+(?P<data>.*)")
+    _re_endloop = re.compile(b"\\s*endloop\\s*")
+    _re_endfacet = re.compile(b"\\s*endfacet\\s*")
+    _re_endsolid = re.compile(b"\\s*endsolid\\s*")
+    _re_expect = {
+        solid: _re_solid,
+        facet: _re_facet,
+        outer: _re_outer,
+        vertex: _re_vertex,
+        endloop: _re_endloop,
+        endfacet: _re_endfacet,
     }
 
     # place to store the results
@@ -557,9 +557,9 @@ def read_stl_asc(fil):
     count = 0
     for line in fil:
         count += 1
-        m = re_expect[mode].match(line)
+        m = _re_expect[mode].match(line)
         if m is None:
-            if mode == facet and re_endsolid.match(line):
+            if mode == facet and _re_endsolid.match(line):
                 # We reached the end
                 break
             else:

@@ -60,8 +60,13 @@ class Timer():
         If not provided, the time of the initialization of the Timer is used.
     auto: bool, optional
         If True, the value of the Timer will be printed on exit of the
-        context manager. This is very convenient to quickly add timing to
-        some code block. See Examples.
+        context manager. Also, the default value for acc becomes False.
+        This is very convenient to quickly do timing to some code block.
+        See Examples.
+    acc: bool, optional
+        If True, values read from the Timer are accumulated under the tag
+        value. If False, the read value overwrites the value under the tag.
+        The default is True if ``acc`` is False, and False is ``acc`` is True.
 
     Examples
     --------
@@ -196,14 +201,14 @@ class Timer():
     0.14...
 
     """
-    def __init__(self, tag='Timer', *, dec=6, start=None, auto=False, acc=True):
+    def __init__(self, tag='Timer', *, dec=6, start=None, auto=False, acc=None):
         """Create and reset the timer."""
         self.mem = {}
         self._last_read = None
         self.tag(tag)
         self.dec = int(dec)
         self.auto = bool(auto)
-        self.acc = bool(acc)
+        self.acc = (not self.auto) if acc is None else bool(acc)
         self.reset(start=start)
 
     def tag(self, tag):

@@ -22,7 +22,6 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 
-
 import numpy as np
 import pyformex as pf
 from pyformex import formex
@@ -174,7 +173,7 @@ class Manipulator:
                     self.actor.highlighting = formex.Formex(
                         self.actor.coords[self.actor.elems[
                             selected[self.actor.elems].all(axis=-1)]],
-                        eltype=self.actor.eltype.name()
+                        eltype=self.actor.eltype.lname
                     ).actor(**self.highlight)
 
             else:

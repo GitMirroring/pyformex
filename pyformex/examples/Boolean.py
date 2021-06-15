@@ -62,7 +62,6 @@ def drawResults(**res):
             S = fillBorder(R, method='planar')
             draw(S)
 
-
 def close():
     global dialog
     if dialog:
@@ -91,7 +90,6 @@ def run():
     G = F.rotate(90., 0).trl(0, 1.).setProp(1)
     export({'F': F, 'G': G})
     draw([F, G])
-
     _items =\
         [_I('op', text='Operation', choices=[
             '+ (Union)',
@@ -106,12 +104,10 @@ def run():
          _I('rot 2', 90.),
          _I('trl 2', 1.),
         ]
-
     dialog = Dialog(
         items=_items,
         actions=[('Close', close), ('Show', show)],
         default='Show')
-
     dialog.show(timeoutfunc=timeOut)
 
 

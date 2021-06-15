@@ -38,7 +38,7 @@ _topics = ['geometry', 'surface', 'mesh']
 _techniques = ['dialog', 'bkcolor', 'transparency']
 
 from pyformex.gui.draw import *
-from pyformex.mesh import quad4_els
+from pyformex.elements import Quad4
 
 
 def KleinBottle(nu=128, nv=64, ru=(0.,1.), rv=(0.,1.)):
@@ -113,7 +113,7 @@ def KleinBottle(nu=128, nv=64, ru=(0.,1.), rv=(0.,1.)):
             [1, 1])], axis=0)
 
     xyz = np.stack([x, y, z], axis=-1).reshape(-1,3)
-    elems = quad4_els(nv,nu)
+    elems = Quad4.els(nv,nu)
     return Mesh(xyz,elems)
 
 

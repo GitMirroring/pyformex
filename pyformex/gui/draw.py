@@ -1873,11 +1873,14 @@ def setShrink(shrink=None):
     ``pf.canvas.drawoptions['shrink_factor']``.
     """
     if at.isFloat(shrink):
-        factor = shrink
-        shrink = True
-    elif shrink is None:
-        shrink = not pf.canvas.drawoptions['shrink']
-    d = {'shrink': bool(shrink)}
+        d = {
+            'shrink': True,
+            'shrink_factor': shrink,
+            }
+    else:
+        if shrink is None:
+            shrink = not pf.canvas.drawoptions['shrink']
+        d = {'shrink': bool(shrink)}
     setDrawOptions(d)
 
 
@@ -1887,9 +1890,12 @@ def _shrink(F, factor):
     A shrinked object is one where each element is shrinked with a factor
     around its own center.
     """
-    if not isinstance(F, Formex):
-        F = F.toFormex()
-    return F.shrink(factor)
+    try:
+        if not isinstance(F, Formex):
+            F = F.toFormex()
+        return F.shrink(factor)
+    except AttributeError:
+        return F
 
 
 def drawVectors(P, v, size=None, nolight=True, **drawOptions):

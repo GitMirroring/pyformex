@@ -161,6 +161,7 @@ class TriSurface(Mesh):
             # TriSurface, Mesh, Formex, Coords, ndarray, ...
             a = args[0]
 
+            #print(f"GOT {type(a)}")
             if isinstance(a, Mesh):
                 if a.nplex() != 3 or a.elName() != 'tri3':
                     raise ValueError(
@@ -182,7 +183,11 @@ class TriSurface(Mesh):
                 if a.nplex() != 3:
                     raise ValueError("Expected an object with plexitude 3!")
 
+                #print(f"GOT SHAPE {a.coords.shape}")
+                #print(a.coords)
                 coords, elems = a.coords.fuse()
+                #print(coords)
+                #print(elems)
                 Mesh.__init__(self, coords, elems, a.prop, 'tri3')
 
         else:
@@ -1599,17 +1604,12 @@ Quality: {qual.min()} .. {qual.max()}
 
         Cut the surface with one or more planes and return either one side
         or both. This uses a conversion to a 3-plex Formex to do the
-        cutting, and then converts the results back to TriSurfaces.
+        cutting, and then converts the results back to TriSurface(s).
         The parameters are the same as in :meth:`Formex.CutWithPlane`.
         The returned surface(s) will have the normals fixed wherever possible.
         """
-        F = self.toFormex()
-        R = F.cutWithPlane(*args, **kargs)
-        # TODO: this could be simpler if we make R a List
-        if isinstance(R, list):
-            return [TriSurface(r).fixNormals('internal') for r in R]
-        else:
-            return TriSurface(R).fixNormals('internal')
+        S = self.toFormex().cutWithPlane(*args, **kargs)
+        return S.toSurface().fixNormals('internal')
 
 
     def intersectionWithLines(self, p, p1, method='line', atol=1.e-5):
@@ -1902,12 +1902,8 @@ Quality: {qual.min()} .. {qual.max()}
         return jaccard, dice, overlap
 
 
-    ###################################################################
-    ##    Methods using admesh/GTS
-    ##############################
-
-
-    def fixNormals(self, method=None, *, outwards=True, return_parts=False):
+    def fixNormals(self, method=None, *, outwards=True, return_parts=False,
+                   inplace=True):
         """Fix the orientation of the normals.
 
         Some surface operations may result in improperly oriented normals,
@@ -1957,10 +1953,10 @@ Quality: {qual.min()} .. {qual.max()}
             utils.warn("fixnormals_default", uplevel=1)
             method = 'internal'
         if method == 'admesh':
-            S = self._fixNormals_admesh()
+            S = self.fixNormals_admesh()
             parts = None
         elif method == 'internal':
-            S, parts = self._fixNormals_internal()
+            S, parts = self.fixNormals_internal()
         if (outwards or return_parts) and (parts is None):
             parts = S.partitionByConnection()
         if outwards and stype[0] and stype[2]:
@@ -1969,28 +1965,18 @@ Quality: {qual.min()} .. {qual.max()}
                 w = parts==p
                 Si = S.select(w)
                 if Si.volume() < 0.:
-                    S = S.reverse(w)
+                    S = S.reverse(w, inplace=inplace)
         if return_parts:
             return S, parts
         else:
             return S
 
-    def _fixNormals_admesh(self):
-        """Fix normals using admesh"""
-        with utils.TempDir() as tmpdir:
-            tmp = tmpdir / 'surface.stl'
-            tmp1 = tmpdir / 'surface.off'
-            pf.verbose(2, f"Writing temp file {tmp}")
-            self.write(tmp, 'stl')
-            pf.verbose(2, f"Fixing surface by converting to OFF format {tmp1}")
-            fileread.stlConvert(tmp, tmp1)
-            pf.verbose(2, f"Reading result from {tmp1}")
-            S = TriSurface.read(tmp1)
-        S.setProp(self.prop)
-        return S
+    def fixNormals_internal(self):
+        """Fix normals using an internal algorithm.
 
-    def _fixNormals_internal(self):
-        """Final version of fixnormals3"""
+        This is normally invoked as ``fixNormals('internal')``.
+        See :meth:`fixNormals`.
+        """
         # define elems in function of edges
         hi = self.getElemEdges()
         # find amboriented edges
@@ -2049,6 +2035,30 @@ Quality: {qual.min()} .. {qual.max()}
                 break
             do_reverse = not do_reverse
         return S, p
+
+
+    ###################################################################
+    ##    Methods using admesh/GTS
+    ##############################
+
+
+    def fixNormals_admesh(self):
+        """Fix normals using admesh.
+
+        This is normally invoked as ``fixNormals('admesh')``.
+        See :meth:`fixNormals`.
+        """
+        with utils.TempDir() as tmpdir:
+            tmp = tmpdir / 'surface.stl'
+            tmp1 = tmpdir / 'surface.off'
+            pf.verbose(2, f"Writing temp file {tmp}")
+            self.write(tmp, 'stl')
+            pf.verbose(2, f"Fixing surface by converting to OFF format {tmp1}")
+            fileread.stlConvert(tmp, tmp1)
+            pf.verbose(2, f"Reading result from {tmp1}")
+            S = TriSurface.read(tmp1)
+        S.setProp(self.prop)
+        return S
 
 
     def check(self, matched=True, verbose=False):

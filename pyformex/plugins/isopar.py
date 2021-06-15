@@ -34,58 +34,100 @@ from .polynomial import Polynomial
 import numpy as np
 
 #
-# This should probably be moved to polynomial
+# TODO: Remove this? It is nowhere used
 #
-def evaluate(atoms, x, y=0, z=0):
-    """Build a matrix of functions of coords.
+# def evaluate(atoms, x, y=0, z=0):
+#     """Build a matrix of functions of coords.
 
-    - `atoms`: a list of text strings representing a mathematical function of
-      `x`, and possibly of `y` and `z`.
-    - `x`, `y`, `z`: a list of x- (and optionally y-, z-) values at which the
-      `atoms` will be evaluated. The lists should have the same length.
+#     - `atoms`: a list of text strings representing a mathematical function of
+#       `x`, and possibly of `y` and `z`.
+#     - `x`, `y`, `z`: a list of x- (and optionally y-, z-) values at which the
+#       `atoms` will be evaluated. The lists should have the same length.
 
-    Returns a matrix with `nvalues` rows and `natoms` colums.
-    """
-    aa = np.zeros((len(x), len(atoms)), at.Float)
-    for k, a in enumerate(atoms):
-        aa[:, k] = eval(a)
-    return aa
+#     Returns a matrix with `nvalues` rows and `natoms` colums.
+#     """
+#     aa = np.zeros((len(x), len(atoms)), at.Float)
+#     for k, a in enumerate(atoms):
+#         aa[:, k] = eval(a)
+#     return aa
 
 
 def exponents(n, layout='lag'):
     """Create tuples of polynomial exponents.
 
-    This function creates the exponents of polynomials in 1 to 3 dimensions
+    Create the exponents of polynomials in 1 to 3 dimensions
     which can be used to construct interpolation function over lagrangian,
     triangular or serendipity grids.
 
-    Parameters:
+    Parameters
+    ----------
+    n: tuple of int
+        A tuple of 1 to 3 integers, specifying the degree of the polynomials
+        in the x up to z directions. For a lagrangian layout, this is one less
+        than the number of points in each direction.
+    layout: str
+        A string specifying the layout of the grid and the selection of
+        monomials to be used. Should be one of 'lagrangian', 'triangular',
+        'serendipity' or 'border'. The string can be abbreviated to its
+        first 3 characters.
 
-    - `n`: a tuple of 1 to 3 integers, specifying the degree of the polynomials
-      in the x up to z directions. For a lagrangian layout, this is one less
-      than the number of points in each direction.
-    - `layout`: string, specifying the layout of grid and the selection of
-      monomials to be used. Should be one of 'lagrangian', 'triangular',
-      'serendipity' or 'border'. The string can be abbreviated to its
-      first 3 characters.
+    Returns
+    -------
+    int array
+        An integer array with shape (ndim,npoints), where ndim = len(n)
+        and npoints depends on the layout:
 
-    Returns an integer array of shape (ndim,npoints), where ndim = len(n)
-    and npoints depends on the layout:
+        - lagrangian: npoints = prod(n). The point layout is a rectangular
+          lagrangian grid form by n[i] points in direction i. As an example,
+          specifying n=(3,2) uses a grid of 3 points in x-direction and 2 points
+          in y-direction.
+        - triangular: requires that all values in n are equal. For ndim=2, the
+          number of points is n*(n+1)//2.
+        - border: this is like the lagrangian grid with all internal points
+          removed. For ndim=2, we have npoints = 2 * sum(n) - 4. For ndim=3 we
+          have npoints = 2 * sum(nx*ny+ny*nz+nz*nx) - 4 * sum(n) + 8.
+          Thus n=(3,3,3) will yield 2*3*3*3 - 4*(3+3+3) + 8 = 26
+        - serendipity: tries to use only the corner and edge nodes, but uses
+          a convex domain of the monomials. This may require some nodes inside
+          the faces or the volume. Currently works up to (4,4) in 2D or (3,3,3)
+          in 3D.
 
-    - lagrangian: npoints = prod(n). The point layout is a rectangular
-      lagrangian grid form by n[i] points in direction i. As an example,
-      specifying n=(3,2) uses a grid of 3 points in x-direction and 2 points
-      in y-direction.
-    - triangular: requires that all values in n are equal. For ndim=2, the
-      number of points is n*(n+1)//2.
-    - border: this is like the lagrangian grid with all internal points
-      removed. For ndim=2, we have npoints = 2 * sum(n) - 4. For ndim=3 we
-      have npoints = 2 * sum(nx*ny+ny*nz+nz*nx) - 4 * sum(n) + 8.
-      Thus n=(3,3,3) will yield 2*3*3*3 - 4*(3+3+3) + 8 = 26
-    - serendipity: tries to use only the corner and edge nodes, but uses
-      a convex domain of the monomials. This may require some nodes inside
-      the faces or the volume. Currently works up to (4,4) in 2D or (3,3,3)
-      in 3D.
+    See Also
+    --------
+    interpoly: Returns the corresponding interpolation polynomial
+
+    Examples
+    --------
+    Quadratic in x, linear in y:
+    >>> exponents((2,1))
+    array([[0, 0],
+           [1, 0],
+           [2, 0],
+           [0, 1],
+           [1, 1],
+           [2, 1]])
+
+    Linear in x,y,x:
+    >>> exponents((1,1,1))
+    array([[0, 0, 0],
+           [1, 0, 0],
+           [0, 1, 0],
+           [1, 1, 0],
+           [0, 0, 1],
+           [1, 0, 1],
+           [0, 1, 1],
+           [1, 1, 1]])
+
+    Quadratic serendipity in x,y:
+    >>> exponents((2,2), 'ser')
+    array([[0, 0],
+           [1, 0],
+           [2, 0],
+           [0, 1],
+           [1, 1],
+           [2, 1],
+           [0, 2],
+           [1, 2]])
 
     """
     n = at.checkArray(n, (-1,), 'i')
@@ -98,9 +140,8 @@ def exponents(n, layout='lag'):
         if not (n == n[0]).all():
             raise RuntimeError("For triangular and serendipity grids, all axes should have the same number of points")
 
-
     # First create the full lagrangian set
-    exp = np.indices(n+1).reshape(ndim, -1).transpose()
+    exp = np.indices(n+1).transpose().reshape(-1, ndim)
 
     if layout != 'lag':
         if layout == 'tri':
@@ -111,13 +152,10 @@ def exponents(n, layout='lag'):
             ok = (exp <= 1).any(axis=-1)
         elif layout == 'ser':
             if len(n) > 2:
-                #print(exp.sum(axis=-1))
-                #print(n[0] + len(n) - 1)
                 npts = 8 + 12*(n[0] - 1)  # minimal number of points
                 sdeg = n[0] + 1
                 ok = exp.sum(axis=-1) <= sdeg
                 if ok.sum() < npts:
-                    #print("Need at least %s" % npts)
                     sdeg += 1
                     ok = exp.sum(axis=-1) <= sdeg
                     ok1 = (exp == n[0]).sum(axis=-1) <= 1
@@ -134,15 +172,20 @@ def exponents(n, layout='lag'):
 
 
 def interpoly(n, layout='lag'):
-    """Create an interpolation polynomial
+    """Create an interpolation polynomial.
 
-    parameters are like for exponents.
+    This is syntactical sugar for::
 
-    Returns a Polynomial that can be used for interpolation over
-    the element.
+        Polynomial(exponents(n, layout))
+
+    Parameters: see :func:`exponents`.
+
+    Returns
+    -------
+    Polynomial:
+        The :clas:`Polynomial` constructed from the :func:`exponents`.
     """
-    exp = exponents(n, layout)
-    return Polynomial(exp)
+    return Polynomial(exponents(n, layout))
 
 
 class Isopar(object):

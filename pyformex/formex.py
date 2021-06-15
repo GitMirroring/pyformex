@@ -38,6 +38,7 @@ from pyformex import arraytools as at
 from pyformex import geomtools
 from pyformex.coords import Coords, origin, pattern, xpattern
 from pyformex.geometry import Geometry
+from pyformex.olist import List
 
 __all__ = [ 'Formex', 'connect' ]
 
@@ -572,7 +573,7 @@ class Formex(Geometry):
         """
         et = self.elType()
         if et:
-            return et.name()
+            return et.lname
         else:
             return None
 
@@ -2234,10 +2235,10 @@ maxprop  = %s
         -------
         Fpos: Formex
             Formex with the part of the Formex at the positive side of the plane.
-            This part is not returned is side=='-'.
+            This part is not returned if side=='-'.
         Fneg: Formex
             Formex with the part of the Formex at the negative side of the plane.
-            This part is not returned is side=='+'.
+            This part is not returned if side=='+'.
 
         Notes
         -----
@@ -2619,7 +2620,7 @@ def _select_side(side, alist):
     elif side == '-':
         return alist[1]
     else:
-        return alist
+        return List(alist)
 
 
 def _cut2AtPlane(F, p, n, side='', atol=None, newprops=None):

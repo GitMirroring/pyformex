@@ -61,7 +61,7 @@ def run():
     transparent()
     linewidth(1)
 
-    M = Formex(origin()).extrude(nx, 0).extrude(ny, 1).toMesh().setProp(1)
+    M = Mesh(eltype='quad4').subdivide(nx,ny).scale([nx,ny,0.]).setProp(1)
 
     V = surface_menu.SelectableStatsValues
     possible_keys = [k for k in V.keys() if not V[k][1]][:-1]
@@ -77,10 +77,8 @@ def run():
     def carpet(M):
         conversions = []
         nconv = np.random.randint(minconv, maxconv)
-
         while (len(conversions) < nconv and M.nelems() < maxelems) or M.nelems() < minelems:
-            possible_conversions = [c for c in M.elType().conversions
-                                    if c != 'linear']
+            possible_conversions = list(M.elType().conversions)
             i = np.random.randint(len(possible_conversions))
             conv = possible_conversions[i]
             conversions.append(conv)

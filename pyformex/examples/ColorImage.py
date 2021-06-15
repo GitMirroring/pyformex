@@ -34,7 +34,6 @@ Finally, before the result is drawn, the geometry can be transformed into some
 other shape or be projected on a another surface.
 """
 
-
 _status = 'checked'
 _level = 'normal'
 _topics = ['image']
@@ -88,6 +87,10 @@ def run():
 
     # default image file
     filename = getcfg('datadir') / 'butterfly.png'
+    print(filename)
+    utils.warn("This example's Dialog is broken")
+    raise ValueError("Broken example")
+    return
     image = None
     scaled_image = None
     w, h = 200, 200

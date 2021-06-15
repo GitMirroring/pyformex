@@ -44,6 +44,8 @@ _status = 'checked'
 _level = 'normal'
 _topics = ['geometry']
 _techniques = ['dialog', 'color', 'isopar', 'undraw']
+_name = 'Isopar'
+_data = _name+'_data'
 
 from pyformex.gui.draw import *
 
@@ -57,7 +59,7 @@ elems2 = [elements.Line3, elements.Quad9, elements.Hex27]
 
 def run():
     clear()
-    res = askItems([
+    res = askItems(caption=_name, store=_data, items=[
         _I('geometry', '3D', itemtype='radio', choices=['1D', '2D', '3D']),
         _I('transformation', '3D', itemtype='radio', choices=['1D', '2D', '3D']),
         _I('Show trf points', True),
@@ -121,10 +123,10 @@ def run():
         pause()
         print('This is the set of nodes in cartesian coordinates')
         draw(x1, color=yellow, nolights=True, marksize=10)
-        drawNumbers(x1, color=yellow)
+        drawNumbers(x1, color=red)
         pause()
 
-    G=F.isopar(eltype.name(), x1.points(), x0.points())
+    G = F.isopar(eltype.lname, x1.points(), x0.points())
     G.setProp(1)
 
     print('This is the transformed Formex')

@@ -34,6 +34,8 @@ from pyformex import arraytools as at
 from pyformex import geomtools as gt
 from pyformex.coords import Coords
 from pyformex.attributes import Attributes
+from pyformex.mesh import Mesh
+from pyformex.elements import Quad4
 from pyformex.lib import nurbs
 from pyformex.plugins import curve
 from pyformex import utils
@@ -1483,7 +1485,6 @@ class NurbsSurface(Geometry4):
 
         - `ndiv`: number of divisions of the parametric space.
         """
-        from pyformex.mesh import Mesh, quad4_els
         if ndiv is None:
             ndiv = self.N_approx
         if at.isInt(ndiv):
@@ -1497,7 +1498,7 @@ class NurbsSurface(Geometry4):
         uv[:, :, 0] *= u
         uv[:, :, 1] *= v.reshape(-1, 1)
         coords = self.pointsAt(uv.reshape(-1, 2))
-        elems = quad4_els(udiv, vdiv)
+        elems = Quad4.els(udiv, vdiv)
         return Mesh(coords, elems, eltype='quad4')
 
 

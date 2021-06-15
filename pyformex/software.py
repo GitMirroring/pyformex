@@ -695,7 +695,7 @@ comparators = {
     '<=': operator.__le__,
 }
 
-re_Required = re.compile(r'(?P<cmp>(==|!=|([<>]=?)))? *(?P<require>.*)')
+_re_Required = re.compile(r'(?P<cmp>(==|!=|([<>]=?)))? *(?P<require>.*)')
 
 
 def compareVersion(has, want):
@@ -726,7 +726,7 @@ def compareVersion(has, want):
     """
     if not has:
         return False
-    m = re_Required.match(want)
+    m = _re_Required.match(want)
     if not m:
         return False
 

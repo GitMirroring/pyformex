@@ -31,8 +31,8 @@ __all__ = ['splitFloat', 'readData']
 import re
 from numpy import *
 
-Float = re.compile(r'[-+]?(\d+(\.\d*)?|\d*\.\d+)([eE]\d+)?')
-FloatString = re.compile(r'(?P<float>[-+]?(\d+(\.\d*)?|\d*\.\d+)([eE]\d+)?)(?P<string>.*)')
+_re_float = re.compile(r'[-+]?(\d+(\.\d*)?|\.\d+)([eE][-+]?\d+)?')
+_re_float_string = re.compile(r'(?P<float>[-+]?(\d+(\.\d*)?|\.\d+)([eE][-+]?\d+)?)(?P<string>.*)')
 
 
 def splitFloat(s):
@@ -41,9 +41,13 @@ def splitFloat(s):
     If the beginning of the string matches a floating point number,
     a list is returned with the float and the remainder of the string;
     if not, None is returned.
-    Example: ``splitFloat('123e4rt345e6')`` returns ``[1230000.0, 'rt345e6']``
+
+    Examples
+    --------
+    >>> splitFloat('123e4rt345e6')
+    [1230000.0, 'rt345e6']
     """
-    m = FloatString.match(s)
+    m = _re_float_string.match(s)
     if m:
         return [float(m.group('float')), m.group('string')]
     return None
@@ -69,18 +73,24 @@ def readData(s, type, strict=False):
     the returned list will correspond to the shortest of both and the surplus
     data or types are ignored, UNLESS the strict flag has been set, in which
     case a RuntimError is raised.
-    Example::
 
-       readData('12, 13, 14.5e3, 12 inch, 1hr, 31kg ', ['int','float','kg','cm','s'])
+    Examples
+    --------
+    >>> readData('12, 13, 14.5e3, 12 inch, 1hr, 31kg, 5MPa',
+    ...     ['int','float','kg','cm','s','g','kN/m**2'])
+    [12, 13.0, 14500.0, 30.48, 3600.0, 31000.0, 5000.0]
 
-    returns ``[12, 13.0, 14500.0, 30.48, 3600.0]``
 
-    ..warning ::
+if __name__ == '__main__':
+    print(readData('12, 13, 14.5e3, 12 inch, 1hr, 5MPa', ['int', 'float', 'kg', 'cm', 's']))
 
-      You need to have the GNU ``units`` command installed for the unit
-      conversion to work.
+    Warning
+    -------
+    You need to have the GNU ``units`` command installed for the unit
+    conversion to work.
     """
-    from pyformex import units
+    # IMPORT HERE: LATE IMPORT
+    from pyformex.plugins import units
     out = []
     data = s.split(',')
     if strict and len(data) != len(type):
@@ -95,12 +105,12 @@ def readData(s, type, strict=False):
         elif t == 'float':
             val = float(v)
         else:
-            m = Float.match(v)
+            m = _re_float.match(v)
             #print(m.start(),m.end(),len(v))
             if m and m.end() == len(v):
                 val = float(v)
             else:
-                val = float(units.ConvertUnits(v, t))
+                val = float(units.convertUnits(v, t))
         out.append(val)
     return out
 
@@ -162,8 +172,4 @@ def writeAsciiTable(fn, h, d, fmtdata='e'):
         fil.write(fmtD % (tuple(ld)))  # line of data
     fil.close()
 
-
-
-
-if __name__ == '__main__':
-    print(readData('12, 13, 14.5e3, 12 inch, 1hr, 5MPa', ['int', 'float', 'kg', 'cm', 's']))
+# End

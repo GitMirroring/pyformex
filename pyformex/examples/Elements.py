@@ -27,12 +27,12 @@
 This example is intended for testing the drawing functions for each of the
 implemented element types.
 """
-
-
 _status = 'checked'
 _level = 'normal'
 _topics = ['geometry', 'mesh']
 _techniques = ['dialog', 'elements']
+_name = 'Elements'
+_data = _name+'_data'
 
 from pyformex.gui.draw import *
 
@@ -41,21 +41,31 @@ from pyformex.mesh import Mesh
 from pyformex import utils
 from pyformex import olist
 
-
+eltypes = ElementType.list()
 colors = [black, blue, yellow, red]
+
+
+def nextEltype(eltype):
+    try:
+        ind = eltypes.index(eltype)
+        if ind < len(eltypes)-1:
+            ind += 1
+        else:
+            ind = 0
+    except:
+        ind = 0
+    return eltypes[ind]
+
 
 def showElement(eltype, options):
     clear()
     M = Mesh(eltype=eltype)
-    print(M.eltype)
+    #print(M.eltype)
 
     if options['Show report']:
         print(M.report())
 
-    #drawText("Element type: %s" %eltype, (100, 200), size=18, color=black)
-
     ndim = M.level()
-    print(ndim)
 
     if ndim == 3:
         view('iso')
@@ -67,7 +77,9 @@ def showElement(eltype, options):
         else:
             smoothwire()
 
-    #print options['Deformed']
+    if options['Reverse']:
+        M = M.reverse()
+
     if options['Deformed']:
         M.coords = M.coords.addNoise(rsize=0.1)
         if options['Force dimensionality']:
@@ -76,73 +88,94 @@ def showElement(eltype, options):
             if ndim < 2:
                 M.coords[..., 1] = 0.0
 
+    ndiv = options['Subdivide']
+    if ndim > 0 and ndiv > 1:
+        #print(f"NDIV {ndiv}")
+        ndiv = (ndiv,) * ndim
+        #print(f"NDIV {ndiv}")
+        M = M.subdivide(*ndiv, fuse=False)
+        #print(M.coords)
+        #print(M.elems)
+        #print(M)
+
     i = 'xyz'.find(options['Mirrored'])
-    if i>=0:
+    if i >= 0:
         M = M.trl(i, 0.2)
         M = M + M.reflect(i)
+
+    drawText(f"Element type: {eltype}; "
+             f"Subdivide {ndiv}; "
+             f"{'Deformed; ' if options['Deformed'] else ''}"
+             f"{'Mirrored {i}; ' if i >= 0 else ''}",
+             (100, 20), size=18, color=black)
 
     M.setProp([5, 6])
 
     if options['Draw as'] == 'Formex':
         M = M.toFormex()
-    elif options['Draw as'] == 'Border':
+    elif options['Draw as'] == 'Border' and ndim > 0:
         M = M.getBorderMesh()
 
-    #draw(M.coords)  # ,color=None,wait=False)
-    #drawNumbers(M.coords, color=None)
-
+    if options['Show nodes']:
+        draw(M.coords)
+        drawNumbers(M.coords)
 
     if options['Color setting'] == 'prop':
         draw(M)
     else:
         draw(M, color=red, bkcolor=blue)
 
+def showRes(res):
+    eltype = res.pop('Element Type')
+    if eltype == 'All':
+        for el in eltypes:
+            showElement(el, res)
+    else:
+        showElement(eltype, res)
 
+def close():
+    global dialog
+    if dialog:
+        dialog.close()
+        dialog = None
+    # Release script lock
+    scriptRelease(__file__)
+
+def show():
+    if dialog.validate():
+        showRes(dialog.results)
+
+def showNext():
+    if dialog.validate():
+        res = dialog.results
+        eltype = nextEltype(res['Element Type'])
+        dialog.updateData({'Element Type': eltype})
+        res['Element Type'] = eltype
+        showRes(res)
+
+def timeOut():
+    show()
+    wait()
+    close()
 
 def run():
-    ElemList = []
-    for ndim in [0, 1, 2, 3]:
-        ElemList += ElementType.list(ndim)
-
-    res = {
-        'Deformed': True,
-        'Mirrored': 'No',
-        'Draw as': 'Mesh',
-        'Color setting': 'direct',
-        'Force dimensionality': False,
-        'Show report': False,
-        }
-    res.update(pf.PF.get('Elements_data', {}))
-    #print res
-
-    res = askItems(
-        store=res,
-        items=[
-            _I('Element Type', choices=['All', ]+ElemList),
-            _I('Deformed', itemtype='bool'),
-            _I('Mirrored', itemtype='radio', choices=['No', 'x', 'y', 'z']),
-            _I('Draw as', itemtype='radio', choices=['Mesh', 'Formex', 'Border']),
-            _I('Color setting', itemtype='radio', choices=['direct', 'prop']),
-            _I('Force dimensionality', itemtype='bool'),
-            _I('Show report', itemtype='bool'),
-            ])
-    if not res:
-        return
-
-    # save the results for persistence
-    pf.PF['Elements_data'] = res
-
-    eltype = res['Element Type']
-    if eltype == 'All':
-        ellist = ElemList
-    else:
-        ellist = [eltype]
-    clear()
-    #delay(1)
-    for el in ellist:
-        showElement(el, res)
+    global dialog
+    dialog = Dialog(caption=_name, store=_data, items=[
+        _I('Element Type', choices=['All', ]+ElementType.list()),
+        _I('Reverse', False, itemtype='bool'),
+        _I('Deformed', False, itemtype='bool'),
+        _I('Subdivide', 1, min=1),
+        _I('Mirrored', itemtype='radio', choices=['No', 'x', 'y', 'z']),
+        _I('Draw as', itemtype='radio', choices=['Mesh', 'Formex', 'Border']),
+        _I('Show nodes', True),
+        _I('Color setting', itemtype='radio', choices=['direct', 'prop']),
+        _I('Force dimensionality', False, itemtype='bool'),
+        _I('Show report', False, itemtype='bool'),
+    ], actions=[('Close', close), ('Next', showNext), ('Show', show)])
+    dialog.show(timeoutfunc=timeOut)
 
 
 if __name__ == '__draw__':
     run()
+
 # End

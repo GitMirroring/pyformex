@@ -36,8 +36,8 @@ from pyformex.plugins.fe_post import FeResult
 from pyformex.mesh import Mesh
 
 
-re_float = re.compile(r"[-+]?(\d+(\.\d*)?|\.\d+)([eE][-+]?\d+)?")
-re_header = re.compile(
+_re_float = re.compile(r"[-+]?(\d+(\.\d*)?|\.\d+)([eE][-+]?\d+)?")
+_re_header = re.compile(
     r" *(?P<name>[^ ]+) *\(.*\) +for set (?P<set>[^ ]+) *and time *(?P<time>[^ ]+)")
 
 
@@ -87,7 +87,7 @@ def readResults(fn, DB, nnodes, nelems, ngp):
     result = {}
     step = 1
     for line in fil:
-        m = re_header.match(line)
+        m = _re_header.match(line)
         if m:
             m = m.groupdict()
             name = m['name'][:5]

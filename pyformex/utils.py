@@ -100,8 +100,8 @@ from pyformex.mydict import formatDict            # noqa: F401
 shuffle = random.shuffle
 
 # Some regular expressions
-RE_digits = re.compile(r'(\d+)')
-RE_filedesc = re.compile(r'.*\((.*)\).*')
+_re_digits = re.compile(r'(\d+)')
+_re_filedesc = re.compile(r'.*\((.*)\).*')
 
 
 ######### WARNINGS ##############
@@ -742,7 +742,7 @@ def fileTypesFromFilter(fdesc):
     >>> fileTypesFromFilter('* *.png')
     ['', 'png']
     """
-    m = RE_filedesc.match(fdesc)
+    m = _re_filedesc.match(fdesc)
     ext = m.groups()[0] if m else fdesc
     return [e.lstrip('*').lstrip('.') for e in ext.split(' ')]
 
@@ -1928,7 +1928,7 @@ def hsorted(l):
     ['a1', 'a1.1b', 'a1b', 'a2b', 'a11b']
     """
     def human(s):
-        s = RE_digits.split(s)+['0']
+        s = _re_digits.split(s)+['0']
         return list(zip(s[0::2], [int(i) for i in s[1::2]]))
     return sorted(l, key=human)
 
@@ -1952,7 +1952,7 @@ def numsplit(s):
     >>> print(numsplit("aa11.22"))
     ['aa', '11', '.', '22', '']
     """
-    return RE_digits.split(s)
+    return _re_digits.split(s)
 
 
 def splitDigits(s, pos=-1):

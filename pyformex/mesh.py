@@ -479,7 +479,7 @@ class Mesh(Geometry):
         >>> Formex('4:0123').toMesh().elName()
         'quad4'
         """
-        return self.elType().name()
+        return self.elType().lname
 
 
     def setNormals(self, normals=None):
@@ -2179,7 +2179,7 @@ class Mesh(Geometry):
     ## simple mesh transformations ##
 
 
-    def reverse(self, sel=None):
+    def reverse(self, sel=None, inplace=False):
         """Reverse some or all elements of a Mesh.
 
         Reversing an element has the following meaning:
@@ -2206,23 +2206,17 @@ class Mesh(Geometry):
         The :meth:`reflect` method by default calls this method to undo
         the element reversal caused by the reflection operation.
         """
-        utils.warn('warn_mesh_reverse')
-        # TODO: These can be merged
+        rev = self.elType().reverse
         if sel is None:
-            if hasattr(self.elType(), 'reversed'):
-                elems = self.elems[:, self.elType().reversed]
-            else:
-                elems = self.elems[:, ::-1]
+            sel = np.s_[:]
+        if inplace:
+            self.elems[sel] = self.elems[sel, rev]
+            return self
         else:
             elems = self.elems.copy()
-            elsel = elems[sel]
-            if hasattr(self.elType(), 'reversed'):
-                elsel = elsel[:, self.elType().reversed]
-            else:
-                elsel = elsel[:, ::-1]
-            elems[sel] = elsel
-        return self.__class__(self.coords, elems, prop=self.prop,
-                              eltype=self.elType())
+            elems[sel] = elems[sel, rev]
+            return self.__class__(self.coords, elems, prop=self.prop,
+                                  eltype=self.elType())
 
 
     def reflect(self, dir=0, pos=0.0, reverse=True, **kargs):
@@ -2251,8 +2245,31 @@ class Mesh(Geometry):
 
         M = Geometry.reflect(self, dir=dir, pos=pos)
         if reverse:
-            M = M.reverse()
+            M = M.reverse(inplace=True)
         return M
+
+
+    def pointsAt(self, rst):
+        """Compute points at parametric values.
+
+        Parameters
+        ----------
+        rst: :term:`array_like`
+            A float array with shape (ndim, npts) specifying the
+            parameter values for the point to be computed.
+
+        Returns
+        -------
+        coords: Coords
+            A Coords array of shape (nelems, npts, 3) with npts points
+            at parametric values rst for each element.
+
+        """
+        rst = at.checkArray(rst, shape=(self.eltype.ndim, -1), kind='f')
+        H = self.elems.eltype.H(rst)
+        X = self.coords[self.elems]
+        X =  np.dot(X.transpose((0,2,1)), H).transpose((0,2,1))
+        return X
 
 
     def addNodes(self, newcoords, eltype=None):
@@ -2287,10 +2304,40 @@ class Mesh(Geometry):
             self.elems.shape[0], -1) + self.coords.shape[0]
         elems = np.concatenate([self.elems, newnodes], axis=-1)
         nplex = elems.shape[-1]
-        if ElementType.get(eltype).nplex() != nplex:
+        if ElementType.get(eltype).nplex != nplex:
             eltype = f"plex{nplex}"
         elems = Elems(elems, eltype=eltype)
         return Mesh(coords, elems, self.prop)
+
+
+    def addNewNodes(self, rst, eltype):
+        """Add new nodes to elements at given parametric values.
+
+        Parameters
+        ----------
+        rst: :term:`array_like`
+            A float array with shape (ndim, npts) specifying the
+            parameter values for the new nodes.
+        eltype: :term:`eltype_like`
+            The element type for the enlarged element. It should have
+            plexitude self.nplex+npts.
+
+        Returns
+        -------
+        Mesh
+            A Mesh of plexitude nplex+npts and the specified eltype.
+
+        See Also
+        --------
+        addMeanNodes: add nodes at average positions of existing nodes.
+        convert: convert a Mesh to another eltype
+
+        Notes
+        -----
+        The use of the Mesh.convert method is the prefered way to convert
+        the element type.
+        """
+        return self.addNodes(self.pointsAt(rst), eltype)
 
 
     def addMeanNodes(self, nodsel, eltype):
@@ -2305,16 +2352,17 @@ class Mesh(Geometry):
 
         Returns
         -------
-        coords: Coords
-            The concatenation of self.coords and the mean coordinates of
-            the points selected by ``nodsel``.
-        elems: Connectivity
-            A connectivity table with plexitude `self.nplex() + nnod`,
-            defining the new elements.
+        Mesh
+            A Mesh of plexitude nplex+npts and the specified eltype.
+
+        See Also
+        --------
+        addNewNodes: add nodes at parametric positions
 
         Notes
         -----
-        This is mainly intended for use in :meth:`convert`.
+        The use of the Mesh.convert method is the prefered way to convert
+        the element type.
         """
         elems = self.elems.selectNodes(nodsel)
         newcoords = self.coords[elems].mean(axis=1)
@@ -2332,10 +2380,12 @@ class Mesh(Geometry):
         ----------
         totype: str or ElementType
             The name or type of the target element to which to convert.
+            A generic type 'linear' may be specified to convert to the
+            linear element type of the same family.
         fuse: bool, optional
             If True, the resulting Mesh will be run through :meth:`fuse`
             before returning. If False, no fuse will be done.
-            The default (None) will is a smart mode: a fuse will be
+            The default (None) is a smart mode: a fuse will be
             applied if new nodes were added during the conversion.
         verbose: bool, optional
             If True, intermediate steps during the conversion will
@@ -2383,9 +2433,11 @@ class Mesh(Geometry):
         Elems([[0, 1, 2],
                [2, 3, 0]], eltype=Tri3)
         """
+        if totype == 'linear':
+            totype = self.elType().linear
 
         if not isinstance(totype, str):
-            totype = totype.name()
+            totype = totype.lname
 
         if totype == self.elName():
             return self
@@ -2423,8 +2475,14 @@ class Mesh(Geometry):
             if steptype == 'a':
                 mesh = mesh.addMeanNodes(stepdata, totype)
 
+            elif steptype == 'n':
+                mesh = mesh.addNewNodes(stepdata, totype)
+
             elif steptype == 's':
                 mesh = mesh.selectNodes(stepdata, totype)
+
+            elif steptype == 'c':
+                mesh = mesh.compact()
 
             elif steptype == 'x':
                 mesh = globals()[stepdata](mesh)
@@ -2459,29 +2517,26 @@ class Mesh(Geometry):
         return Mesh(self.coords, elems, prop, eltype)
 
 
-    def subdivide(self, *ndiv, **kargs):
-        ## TODO:
-        ## - mesh_wts and mesh_els functions should be moved to elements.py
+    def subdivide(self, *ndiv, fuse=None):
         """Subdivide the elements of a Mesh.
 
         Parameters
         ----------
-        ndiv:
-            Specifies the number (and place) of divisions (seeds)
-            along the edges of the elements. Accepted type and value depend
-            on the element type of the Mesh. Currently implemented:
+        ndiv: list
+            A list of divisor specifications for the parametric directions
+            of the element. There can not be more divisor specifications
+            than the number of parametric directions (self.eltype.ndim).
+            If there are less specifications, the last one is repeated up
+            to the elements ndim.
+            Each divisor specification should be either
 
-            - 'tri3': ndiv is a single int value specifying the number of
-              divisions (of equal size) for each edge.
-
-            - 'quad4': ndiv is a sequence of two int values nx,ny, specifying
-              the number of divisions along the first, resp. second
-              parametric direction of the element
-
-            - 'hex8': ndiv is a sequence of three int values nx,ny,nz specifying
-              the number of divisions along the first, resp. second and the third
-              parametric direction of the element
-
+            - an int, specifying the number of equidistant partitions of
+              the parameter space along that direction, or
+            - an ordered list of float values specifying the partitioning
+              points in the parametric range (normally 0..1).
+              In order to completely fill the element, the first and last
+              values in the list should be the start and end of the parameter
+              range.
         fuse: bool, optional
             If True (default), the resulting Mesh is completely fused.
             If False, the Mesh is only fused over each individual
@@ -2495,35 +2550,68 @@ class Mesh(Geometry):
 
         Note
         ----
-        This is currently only implemented for Meshes of type 'tri3'
-        'quad4' and 'hex8' and for the derived class 'TriSurface'.
+        Some element types can not be subdivided: the non-dimensional Point
+        and the complex structures Octa and Icosa.
 
         Examples
         --------
-        >>> M = Mesh(eltype='quad4').subdivide(5,2)
+        >>> M = Mesh(eltype='quad4').subdivide(3,2)
         >>> print(M)
-        Mesh: nnodes: 18, nelems: 10, nplex: 4, level: 2, eltype: quad4
+        Mesh: nnodes: 12, nelems: 6, nplex: 4, level: 2, eltype: quad4
           BBox: [ 0.  0.  0.], [ 1.  1.  0.]
           Size: [ 1.  1.  0.]
           Area: 1.0
+        >>> print(M.coords)
+        [[ 0.    0.    0.  ]
+         [ 0.33  0.    0.  ]
+         [ 0.67  0.    0.  ]
+         [ 1.    0.    0.  ]
+         [ 0.    0.5   0.  ]
+         [ 0.33  0.5   0.  ]
+         [ 0.67  0.5   0.  ]
+         [ 1.    0.5   0.  ]
+         [ 0.    1.    0.  ]
+         [ 0.33  1.    0.  ]
+         [ 0.67  1.    0.  ]
+         [ 1.    1.    0.  ]]
+        >>> print(M.elems)
+        [[ 0  1  5  4]
+         [ 1  2  6  5]
+         [ 2  3  7  6]
+         [ 4  5  9  8]
+         [ 5  6 10  9]
+         [ 6  7 11 10]]
         """
-        elname = self.elName()
-        try:
-            mesh_wts = globals()[elname+'_wts']
-            mesh_els = globals()[elname+'_els']
-        except Exception:
-            raise ValueError(f"Can not subdivide element of type '{elname}'")
+        eltype = self.elType()
+        proxy = getattr(eltype, 'subdiv_proxy', None)
+        if proxy:
+            return self.convert(proxy).subdivide(*ndiv, fuse=fuse).convert(
+                eltype).compact()
 
-        wts = mesh_wts(*ndiv)
-        lndiv = [nd if at.isInt(nd) else len(nd)-1 for nd in ndiv]
-        els = mesh_els(*lndiv)
+        if len(ndiv) > eltype.ndim:
+            raise ValueError(
+                "Got more ndiv items than the element ndim")
+        ndiv_isint = [at.isInt(nd) for nd in ndiv]
+        if not all(ndiv_isint) and fuse is None:
+            fuse = True
+
+        try:
+            lndiv = [nd if isint else (len(nd)-1)//d
+                     for nd,isint,d in zip(ndiv, ndiv_isint, eltype.degree)]
+            els = eltype.els(*lndiv)
+            wts = eltype.wts(*ndiv)
+        except AttributeError:
+            # TODO: use element per element isopar method as a last resort?
+            if fuse is None:
+                fuse = True
+            raise ValueError(f"Can not subdivide Mesh of eltype {eltype}")
         X = self.coords[self.elems]
         U = np.dot(wts, X).transpose([1, 0, 2]).reshape(-1, 3)
         e = np.concatenate([els+i*wts.shape[0] for i in range(self.nelems())])
-        M = self.__class__(U, e, eltype=self.elType())
+        M = self.__class__(U, e, eltype=eltype)
         if self.prop is not None:
             M.setProp(at.repeatValues(self.prop, np.prod(lndiv)))
-        if kargs.get('fuse', True):
+        if fuse:
             M = M.fuse()
         return M
 
@@ -3548,6 +3636,84 @@ class Mesh(Geometry):
         elements can be computed.
         """
         return self.reverse(self.volumes() < 0.)
+#
+# TODO: what with other element types ?
+#       can this be generalized to 2D meshes?
+#       can the listed numerica data not be found from elements.py?
+#
+
+    def scaledJacobian(self, scaled=True, blksize=100000):
+        """Compute a quality measure for volume meshes.
+
+        Parameters
+        ----------
+        scaled: bool
+            If False returns the Jacobian at the corners of each
+            element. If True, returns a quality metrics, being the
+            minimum value of the scaled Jacobian in each element (at one corner,
+            the Jacobian divided by the volume of a perfect brick).
+
+        blksize: int
+            If > 0 and the number of elements is larger than blksize,
+            the Mesh is split in blocks with this number of elements,
+            to reduce the memory required in handling large meshes.
+            If <= 0, all elements are handled at once.
+
+        Returns
+        -------
+        todo:
+            @DEVS: This needs to be filled in.
+
+        Notes
+        -----
+        If `scaled` is True each tet or hex element gets a value between
+        -1 and 1.
+        Acceptable elements have a positive scaled Jacobian. However, good
+        quality requires a minimum of 0.2.
+        Quadratic meshes are first converted to linear.
+        If the mesh contain mainly negative Jacobians, it probably has negative
+        volumes and can be fixed with the correctNegativeVolumes.
+        """
+        eltype = self.elType()
+        if eltype.ndim != 3:
+            raise ValueError(
+                "scaledJacobian is currently only available for 3D elements")
+
+        ne = self.nelems()
+        if blksize>0 and ne>blksize:
+            slices = splitrange(n=self.nelems(), nblk=self.nelems()//blksize)
+            return np.concatenate([
+                self.select(np.arange(slices[i], slices[i+1])).scaledJacobian(
+                    scaled=scaled, blksize=-1) for i in range(len(slices)-1)])
+        if self.elName()=='hex20':
+            self = self.convert('hex8')
+        elif self.elName()=='tet10':
+            self = self.convert('tet4')
+        if self.elName()=='tet4':
+            iacre=np.array([
+            [[0, 1], [1, 2], [2, 0], [3, 2]],
+            [[0, 2], [1, 0], [2, 1], [3, 1]],
+            [[0, 3], [1, 3], [2, 3], [3, 0]],
+            ], dtype=int)
+            nc = 4
+        elif self.elName()=='hex8':
+            iacre=np.array([
+            [[0, 4], [1, 5], [2, 6], [3, 7], [4, 7], [5, 4], [6, 5], [7, 6]],
+            [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4]],
+            [[0, 3], [1, 0], [2, 1], [3, 2], [4, 0], [5, 1], [6, 2], [7, 3]],
+            ], dtype=int)
+            nc = 8
+        acre = self.coords[self.elems][:, iacre]
+        vacre = acre[:, :, :, 1]-acre[:, :, :, 0]
+        cvacre = np.concatenate(vacre, axis=1)
+        J = at.vectorTripleProduct(*cvacre).reshape(ne, nc)
+        if not scaled:
+            return J
+        else:
+            # volume of 3 normal edges
+            normvol = np.prod(at.length(cvacre), axis=0).reshape(ne, nc)
+            Jscaled = J/normvol
+            return Jscaled.min(axis=1)
 
 
     def smooth(self, niter=1, lamb=0.5, *, mu=None,
@@ -3848,148 +4014,6 @@ def mergeMeshes(meshes, fuse=True, **kargs):
     return coords, [Elems(i[e], eltype=e.eltype) for i, e in zip(index, elems)]
 
 
-def line2_wts(seed0):
-    """Weights for line2 subdivision.
-
-    Note
-    ----
-    This is a helper function for the :meth:`subdivide` method.
-
-    Parameters
-    ----------
-    seed0: int or list of floats
-        The subdivisions along the first parametric direction of the element.
-        If an int, the subdivisions will be equally spaced between 0 and 1
-
-    Examples
-    --------
-    >>> line2_wts(4)
-    array([[ 0.  ,  1.  ],
-           [ 0.25,  0.75],
-           [ 0.5 ,  0.5 ],
-           [ 0.75,  0.25],
-           [ 1.  ,  0.  ]])
-    """
-    wts = at.gridpoints(seed0)
-    return np.column_stack([wts, 1-wts])
-
-
-def line2_els(nx):
-    """Connectivity table for line2 subdivision.
-
-    Note
-    ----
-    This is a helper function for the :meth:`subdivide` method.
-    """
-    els = [np.array([0, 1]) + i for i in range(nx)]
-    return np.row_stack(els)
-
-
-def tri3_wts(ndiv):
-    """Weights for tri3 subdivision.
-
-    Note
-    ----
-    This is a helper function for the :meth:`subdivide` method.
-    """
-    n = ndiv+1
-    seeds = np.arange(n)
-    pts = np.concatenate([
-        np.column_stack([seeds[:n-i], [i]*(n-i)])
-        for i in range(n)])
-    pts = np.column_stack([ndiv-pts.sum(axis=-1), pts])
-    return pts / float(ndiv)
-
-
-def tri3_els(ndiv):
-    """Connectivity table for tri3 subdivision.
-
-    Note
-    ----
-    This is a helper function for the :meth:`subdivide` method.
-    """
-    n = ndiv+1
-    els1 = [np.row_stack([np.array([0, 1, n-j])
-                          + i for i in range(ndiv-j)])
-            + j * n - j*(j-1)//2 for j in range(ndiv)]
-    els2 = [np.row_stack([np.array([1, 1+n-j, n-j])
-                          + i for i in range(ndiv-j-1)])
-            + j * n - j*(j-1)//2 for j in range(ndiv-1)]
-    elems = np.row_stack(els1+els2)
-
-    return elems
-
-
-def quad4_wts(seed0, seed1):
-    """Weights for quad4 subdivision.
-
-    Note
-    ----
-    This is a helper function for the :meth:`subdivide` method.
-
-    Parameters
-    ----------
-    seed0: int or list of floats
-        Subdivisions along the first parametric direction of the element.
-        If an int, the subdivisions are equally spaced between  0 and 1.
-    seed1: int or list of floats
-        Subdivisions along the second parametric direction of the element.
-        If an int, the subdivisions are equally spaced between  0 and 1.
-
-    This is equivalent with `~arraytools.gridpoints(seed0, seed1)`.
-    """
-    return at.gridpoints(seed0, seed1)
-
-
-def quad4_els(nx, ny):
-    """Connectivity table for quad4 subdivision.
-
-    Note
-    ----
-    This is a helper function for the :meth:`subdivide` method.
-
-    The node numbers vary first in the x, then in the y direction.
-    """
-    n = nx+1
-    els = [np.row_stack([np.array([0, 1, n+1, n]) + i for i in range(nx)])
-           + j * n for j in range(ny)]
-    return np.row_stack(els)
-
-
-def hex8_wts(seed0, seed1, seed2):
-    """Weights for hex8 subdivision.
-
-    Note
-    ----
-    This is a helper function for the :meth:`subdivide` method.
-
-    Parameters
-    ----------
-    seed0: :term:`seed`
-        Seed for the elements along the parametric direction 0.
-    seed1: :term:`seed`
-        Seed for the elements along the parametric direction 1.
-    seed2: :term:`seed`
-        Seed for the elements along the parametric direction 2.
-    """
-    return at.gridpoints(seed0, seed1, seed2)
-
-
-def hex8_els(nx, ny, nz):
-    """Connectivity table for hex8 subdivision.
-
-    Note
-    ----
-    This is a helper function for the :meth:`subdivide` method.
-    """
-    n = nz+1
-    els = [np.row_stack([np.row_stack([
-        np.asarray([np.array([0, 1, n+1, n]) + k for k in range(nz)])
-        + i * n for i in range(nx)])]) + j * (n*(nx+1)) for j in range(ny+1)]
-    els = np.concatenate([np.row_stack(els[:-1]), np.row_stack(els[1:])], axis=1)
-    return els
-
-
 def quadgrid(seed0, seed1, roll=0):
     """Create a quadrilateral mesh of unit size with the specified seeds.
 
@@ -4012,6 +4036,7 @@ def quadgrid(seed0, seed1, roll=0):
         The node and element numbers vary first in the direction0, then in the
         direction 1.
     """
+    from pyformex.elements import Quad4
     seed0 = at.smartSeed(seed0)
     seed1 = at.smartSeed(seed1)
     wts = at.gridpoints(seed0, seed1)
@@ -4022,7 +4047,7 @@ def quadgrid(seed0, seed1, roll=0):
         E = E.rollAxes(roll)
     X = E.coords.reshape(-1, 4, 3)
     U = np.dot(wts, X).transpose([1, 0, 2]).reshape(-1, 3)
-    els = quad4_els(n0, n1)
+    els = Quad4.els(n0, n1)
     e = np.concatenate([els+i*wts.shape[0] for i in range(E.nelems())])
     M = Mesh(U, e, eltype=E.elType())
     return M.fuse()

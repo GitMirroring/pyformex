@@ -33,10 +33,8 @@ implementation based on unum. If you GPL it and send it to me, I might
 include it in this distribution.
 """
 
-
 from pyformex import utils
 utils.External.require('units')
-
 
 def convertUnits(From, To):
     """Converts between conformable units.

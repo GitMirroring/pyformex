@@ -1406,7 +1406,7 @@ class Connectivity(np.ndarray):
         """
         if self.eltype is not None:
             eltype = self.elName()
-            key = eltype.name()
+            key = eltype.lname
             if key in schemes:
                 print('key = %s' % key)
                 trl = schemes[key]
