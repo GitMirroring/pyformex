@@ -167,6 +167,10 @@ class ElemSection(CDict):
         self.addSection(section)
         if orientation is not None:
             self.orientation = orientation
+        # Add default 'extra' and 'options' attributes to avoid
+        # cascading into the material.
+        self.extra = None
+        self.options = None
 
 
     def addMaterial(self, material):

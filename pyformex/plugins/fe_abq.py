@@ -618,6 +618,29 @@ def fmtMaterial(mat):  # noqa: C901
     6.5e-09
     <BLANKLINE>
 
+    >>> material = {
+    ...     'name': 'GDS_metal',
+    ...     'elasticity': 'linear',
+    ...     'young_modulus': 200000.,
+    ...     'poisson_ratio': 0.3,
+    ...     'density': 8.55E-09,
+    ...     'extra': '''*PLASTIC, Hardening=Combined
+    ... 500.0, 0.0
+    ... 10500.0, 4.0
+    ... *Cyclic Hardening, Parameters
+    ... 500., 3000., 0.4'''}
+    >>> print(fmtMaterial(Attributes(material)))
+    *MATERIAL, NAME=GDS_metal
+    *ELASTIC
+    200000.0, 0.3
+    *DENSITY
+    8.55e-09
+    *PLASTIC, Hardening=Combined
+    500.0, 0.0
+    10500.0, 4.0
+    *Cyclic Hardening, Parameters
+    500., 3000., 0.4
+
     """
     materialswritten.append(mat.name)
     if set(mat.keys()) == {'name'}:
