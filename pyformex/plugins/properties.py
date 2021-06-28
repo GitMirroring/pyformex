@@ -162,15 +162,15 @@ class ElemSection(CDict):
             _matDB = MaterialDB({})
         if _secDB is None:
             _secDB = SectionDB({})
+        # Add default 'extra' and 'options' attributes to avoid
+        # cascading into the material.
+        self.extra = None
+        self.options = None
         CDict.__init__(self, **kargs)
         self.addMaterial(material)
         self.addSection(section)
         if orientation is not None:
             self.orientation = orientation
-        # Add default 'extra' and 'options' attributes to avoid
-        # cascading into the material.
-        self.extra = None
-        self.options = None
 
 
     def addMaterial(self, material):
