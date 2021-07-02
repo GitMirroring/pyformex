@@ -333,6 +333,8 @@ def run_doctest(modules):
 
     # Remove modules that we can not test:
     todo = [ m for m in todo if 'vtk' not in m and 'vmtk' not in m ]
+    if not software.Module.has('meshio'):
+        todo.remove('meshio')
 
     pf.debug(f"Final list of modules to test: {todo}", pf.DEBUG.DOCTEST)
     # Now perform the tests

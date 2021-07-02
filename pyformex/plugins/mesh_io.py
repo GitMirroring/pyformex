@@ -31,7 +31,6 @@ Source available from https://github.com/nschloe/meshio
 """
 from pyformex import software
 software.Module.require('meshio')
-
 import meshio
 
 import pyformex as pf

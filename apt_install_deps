@@ -63,7 +63,7 @@ config() {
 	Debian:10 )
 	    bindings="python3-pyside2.qtcore python3-pyside2.qtgui \
   	        python3-pyside2.qtwidgets python3-pyside2.qtopengl"
-	    extra="python3-pydicom"
+	    extra="python3-pydicom python3-meshio"
 	    ;;
     esac
 }
