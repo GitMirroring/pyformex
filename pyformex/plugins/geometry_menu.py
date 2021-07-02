@@ -445,6 +445,13 @@ def writeGeometry(obj, filename, ftype=None, compr=False, **kargs):
     """
     nobj = 0
     filename = Path(filename)
+    writer = kargs.pop('writer', None)
+    if writer == 'meshio':
+        from pyformex.plugins.mesh_io import writeMesh
+        for name in obj:
+            writeMesh(filename, obj[name])
+            return 1
+
     if ftype is None:
         ftype, compr = filename.ftype_compr()
 
@@ -495,6 +502,13 @@ def writeGeometry(obj, filename, ftype=None, compr=False, **kargs):
         for name in obj: # There is only one and it's a TriSurface
             S = obj[name]
             S.write(filename, ftype)
+            nobj += 1
+
+    elif ftype == 'inp':
+        from pyformex.plugins.fe_abq import exportMesh
+        for name in obj: # There is only one and it's a Mesh
+            M = obj[name]
+            exportMesh(filename, M, kargs['ELTYPE'])
             nobj += 1
 
     else:
@@ -568,8 +582,17 @@ def exportSurf():
     exportGeometry(['neu', 'smesh', 'vtp', 'vtk'],
                    single=True, allowed=TriSurface, compr=False)
 
-# TODO: this should be merged with export_surface
+def exportInp():
+    exportGeometry(['inp'], single=True, allowed=Mesh, extra=[
+        _I('ELTYPE', 'ELTYPE', text='Abaqus element type (required)'),
+    ])
 
+def exportMesh():
+    exportGeometry(['*'], single=True, allowed=Mesh, extra=[
+        _I('writer', 'meshio', itemtype='info'),
+    ])
+
+# TODO: this should be merged with export_surface
 def exportWebgl():
     F = selection.check(single=True)
     if F:
@@ -984,18 +1007,18 @@ def createRectangle():
 def createCube():
     _name = 'createCube'
     _data = _name + '_data'
+    levels = {'volume': 3, 'faces': 2, 'edges': 1, 'points':0}
     res = askItems(caption=_name, store=_data, items=[
         _I('name', '__auto__'),
         _I('object type', 'Mesh', choices=['Formex', 'Mesh', 'TriSurface']),
-        _I('level', 2, min=0, max=3,
-           tooltip="3:volume, 2:faces, 1:edges, 0:points"),
+        _I('level', choices=levels),
     ])
     if res:
         name = res['name']
         objtype = res.pop('object type')
         if name == '__auto__':
             name = next(utils.autoName(objtype))
-        F = simple.Cube(res['level'])
+        F = simple.Cube(levels[res['level']])
         F = convert_Mesh_TriSurface(F, objtype)
         exportSelectDraw(name, F)
 
@@ -1332,6 +1355,8 @@ def create_menu(before='help'):
             (utils.fileDescription('stl'), exportStl),
             (utils.fileDescription('gts'), exportGts),
             ("&Alternate Surface Models", exportSurf),
+            ("Abaqus .inp", exportInp),
+            ("meshio", exportMesh),
             ("&Export WebGL", exportWebgl),
             ]),
         ("---", None),
@@ -1410,16 +1435,17 @@ def create_menu(before='help'):
         ("Geometry Settings", mySettings),
         ("---", None),
         ]
-    M = menu.Menu('Geometry', items=MenuData, parent=pf.GUI.menu, before=before)
+    m = menu.Menu('Geometry', items=MenuData, parent=pf.GUI.menu, before=before)
     ## if not utils.External.has('dxfparser'):
-    ##     I = M.item("&Import ").item("AutoCAD .dxf")
+    ##     I = m.item("&Import ").item("AutoCAD .dxf")
     ##     I.setEnabled(False)
 
     if pf.GUI.modebar and pf.cfg['gui/shrinkbutton']:
         from pyformex.gui.toolbar import addButton
         addButton(pf.GUI.modebar, 'Toggle Shrink', 'shrink', shrinkRedraw,
                   toggle=True)
-    return M
+    m['&Export ']['meshio'].setEnabled(utils.Module.has('meshio') != '')
+    return m
 
 
 # End

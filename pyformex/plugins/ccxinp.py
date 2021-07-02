@@ -146,18 +146,18 @@ known_eltypes = {
     1: {'point': ['SPRINGA', ]},
     2: {'line2': ['CONN', 'FRAME', 'T', 'B', 'RB', 'RAX', ]},
     3: {'line3': ['B', ],
-         'tri3':  ['M', 'CPS', 'CPE', 'CPEG', 'S', 'SFM', 'R', ]},
+        'tri3':  ['M', 'CPS', 'CPE', 'CPEG', 'S', 'SFM', 'R', ]},
     4: {'quad4': ['M', 'CPS', 'CPE', 'CPEG', 'S', 'SFM', 'R', ],
-         'tet4':  ['C', ]},
+        'tet4':  ['C', ]},
     6: {'':  ['M', 'CPS', 'CPE', 'CPEG', 'SFM', ],
-         'wedge6': ['C', ]},
+        'wedge6': ['C', ]},
     8: {'quad8': ['M', 'CPS', 'CPE', 'CPEG', 'CAX', 'S', 'SFM', ],
-         'hex8':  ['C', ]},
+        'hex8':  ['C', ]},
     9: {'quad9': ['M', 'S']},
     10: {'tet10': ['C', ]},
     15: {'': ['C', ]},
     20: {'hex20': ['C', ]},
-    }
+}
 
 pyf_eltypes = {
     1:  'point',
@@ -170,7 +170,7 @@ pyf_eltypes = {
     10: 'tet10',
     15: '',
     20: 'hex20',
-    }
+}
 
 
 def pyf_eltype(d):

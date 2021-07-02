@@ -149,26 +149,26 @@ def writeOFF(fn, mesh):
     <BLANKLINE>
     >>> f.remove()
     """
+    if not mesh.elName() in ['line2', 'tri3', 'quad4']:
+        raise ValueError(
+            "Can only write Line2, Tri3 or Quad4 meshes to OFF format")
     fn = Path(fn)
     pf.verbose(1, f"Write OFF file {fn}")
     coords = mesh.coords
     elems = mesh.elems
     ncoords = coords.shape[0]
-    if mesh.nplex() == 3:
-        nelems = elems.shape[0]
-        nedges = 0
-    elif mesh.nplex() == 2:
-        nelems = 0
-        nedges = elems.shape[0]
-    else:
-        raise ValueError("Can only write Tri3 or Line2 meshes to OFF format")
+    nfaces, nplex = elems.shape
+    nedges = 0
+    if mesh.nplex() == 2:
+        # write as edges, faces
+        nfaces, nedges = nedges, nfaces
     with utils.File(fn, 'wb') as fil:
         writeText(fil, "OFF\n")
         # don't write comments: we can't read it yet
         # fil.write("# OFF file written by %s\n" % pf.Version())
-        writeText(fil, f"{ncoords} {nelems} {nedges}\n")
+        writeText(fil, f"{ncoords} {nfaces} {nedges}\n")
         writeData(fil, coords, fmt='%s', sep=' ')
-        plex = np.full_like(elems[:, :1], elems.shape[1])
+        plex = np.full_like(elems[:, :1], nplex)
         elemdata = np.column_stack([plex, elems])
         writeData(fil, elemdata, fmt='%i', sep=' ')
     pf.verbose(2, f"File size: {fn.size()} bytes")

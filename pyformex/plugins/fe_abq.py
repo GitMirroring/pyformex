@@ -56,7 +56,7 @@ import pyformex.arraytools as at  # import isInt, fmtData1d, isqrt
 
 from pyformex import Path
 from pyformex.plugins.properties import PropertyDB, ElemLoad, Nset, Eset
-# from pyformex.lazy import *
+from pyformex.mesh import Mesh
 from pyformex.plugins.fe import FEModel
 from pyformex.mydict import Dict
 from pyformex import utils
@@ -2080,7 +2080,8 @@ AbqConnectivity = {
 }
 
 
-def writeElems(fil, elems, type, name='Eall', eid=None, eofs=1, nofs=1):
+def writeElems(fil, elems, type, name='Eall', eid=None, eofs=1, nofs=1,
+               create_Eall=True):
     """Write element group of given type.
 
     elems is the list with the element node numbers.
@@ -2100,7 +2101,8 @@ def writeElems(fil, elems, type, name='Eall', eid=None, eofs=1, nofs=1):
         eid = np.asarray(eid)
     for i, e in zip(eid+eofs, elems+nofs):
         fil.write(fmt % ((i,)+tuple(e)))
-    writeSet(fil, 'ELSET', 'Eall', [name])
+    if create_Eall:
+        writeSet(fil, 'ELSET', 'Eall', [name])
 
 
 def writeSet(fil, type, name, set, ofs=1):
@@ -3066,10 +3068,10 @@ Script: %s
                     elems = self.model.getElems(gr)
                     for i, elnrs, els in zip(range(len(gl)), gl, elems):
 
+                        # Translate element connectivity to Abaqus order
                         if els.eltype in AbqConnectivity:
                             els = els[:, AbqConnectivity[els.eltype]]
                         nels = len(els)
-                        # Translate element connectivity to Abaqus order
 
                         if nels > 0:
                             if not(group_by_eset or group_by_group) and not(subsets):
@@ -3219,22 +3221,60 @@ Script: %s
 ## Some convenience functions
 ##################################################
 
-def exportMesh(filename, mesh, eltype, header=''):
+def exportMesh(filename, mesh, eltype='ELTYPE', header=''):
     """Export a finite element mesh in Abaqus .inp format.
 
     This is a convenience function to quickly export a mesh to Abaqus
     without having to go through the whole setup of a complete
     finite element model.
-    This just writes the nodes and elements specified in the mesh to
-    the file with the specified name. If the mesh has different properties,
-    the elements with the same properties, will be grouped in the same
+    It just writes the nodes and elements specified in the mesh to
+    the file with the specified name. If the mesh has property numbers,
+    the elements with the same property will be grouped in an
     element set. The resulting file  can then be imported in Abaqus/CAE
-    or manual be edited to create a full model.
-    If an eltype is specified, it will override the value stored in the mesh.
-    This should be used to set a correct Abaqus element type matching the mesh.
+    or manually be edited to create a full model.
+
+    Parameters
+    ----------
+    filename: :term:`path_like`
+        The filename to which to export. It should normally have a
+        '.inp' suffix
+    mesh: Mesh
+        The Mesh to be exported.
+    eltype: str, optional.
+        The element type for the exported elements. This will normally
+        be a valid Abaqus element type compatible with the Mesh geometry.
+        A default value 'ELTYPE' is provided which can later be edited
+        int the output file.
+
+    Examples
+    --------
+    >>> f = Path('test_filewrite.off')
+    >>> M = Mesh(eltype='quad4').subdivide(2,2)
+    >>> exportMesh(f, M, 'S4')
+    >>> print(f.read_text())
+    ** Abaqus input file created by pyFormex ...
+    ** pyFormex ...
+    *NODE, NSET=Nall
+    1,   0.000000e+00,   0.000000e+00,   0.000000e+00
+    2,   5.000000e-01,   0.000000e+00,   0.000000e+00
+    3,   1.000000e+00,   0.000000e+00,   0.000000e+00
+    4,   0.000000e+00,   5.000000e-01,   0.000000e+00
+    5,   5.000000e-01,   5.000000e-01,   0.000000e+00
+    6,   1.000000e+00,   5.000000e-01,   0.000000e+00
+    7,   0.000000e+00,   1.000000e+00,   0.000000e+00
+    8,   5.000000e-01,   1.000000e+00,   0.000000e+00
+    9,   1.000000e+00,   1.000000e+00,   0.000000e+00
+    *ELEMENT, TYPE=S4, ELSET=ESET0
+    1, 1, 2, 5, 4
+    2, 2, 3, 6, 5
+    3, 4, 5, 8, 7
+    4, 5, 6, 9, 8
+    >>> f.remove()
     """
     with open(filename, 'w') as fil:
-        fil.write(fmtHeading(header))
+        fil.write(fmtWatermark())
+        if header:
+            fil.write(fmtHeading(header))
         writeNodes(fil, mesh.coords)
         if mesh.prop is None:
             mesh = [mesh]
@@ -3242,7 +3282,8 @@ def exportMesh(filename, mesh, eltype, header=''):
             mesh = mesh.splitProp(compact=False)
         eofs = 1
         for im, m in enumerate(mesh):
-            writeElems(fil, m.elems, eltype, name='ESET%s' % im, eofs=eofs, nofs=1)
+            writeElems(fil, m.elems, eltype, name='ESET%s' % im, eofs=eofs,
+                       nofs=1, create_Eall=False)
             eofs += m.nelems()
     pf.verbose(2, "Abaqus file %s written." % filename)
 
