@@ -101,6 +101,9 @@ class ElementType():
         finite element requirement:
         ``h[i](rst[:,j]) = 1 if i==j and 0 if i!=j``. This requirement is
         checked when creating the element type.
+    order: int :term:`array_like`, optional
+        The order in which the nodes are stored, if different from the order
+        in ``rst`` and ``h``.
     vertices: float :term:`array_like`, optionally
         The natural coordinates of the nodes (nplex,3). This should be
         be provided if, and only if, the element does not have a parametric
@@ -177,9 +180,6 @@ class ElementType():
         The keys in the dict are reduced element types. The values are lists
         of coinciding node conditions and matching reduction schemes: see
         the section **Degenerate element reduction** below for more details.
-    order: int :term:`array_like`, optional
-        The order in which the nodes are handled, if different from the order
-        in ``rst`` and ``h``.
     subdivide_proxy: ElementType, optional
         An intermediate element type to help in subdividing an element.
         If this is defined, subdivision of the element will be done by
@@ -189,9 +189,10 @@ class ElementType():
     Notes
     -----
     The ordering of the ``rst`` and ``h`` defines a fixed local numbering
-    scheme of the nodes in the element. The ordering of the items in
-    ``edges`` and ``faces`` attributes specify the local numbering of
-    the edges and faces.
+    scheme of the nodes in the element. It can however be changed by specifying
+    the 'order' argument.
+    The ordering of the items in ``edges`` and ``faces`` specify the local
+    numbering of the edges and faces.
     For solid elements, it is guaranteed that the vertices of all faces are
     numbered in a consecutive order spinning positively around the outward
     normal on the face.
@@ -1531,8 +1532,8 @@ def tri3_els(self, ndiv, *args, **kargs):
 def tri3_wts(self, nr, ns=None):
     if ns is None:
         ns = nr
-    r = np.linspace(0, 1, nr+1) if at.isInt(nr) else np.asarray(nr)
-    s = np.linspace(0, 1, ns+1) if at.isInt(ns) else np.asarray(ns)
+    r = np.linspace(0., 1., nr+1) if at.isInt(nr) else np.asarray(nr)
+    s = np.linspace(0., 1., ns+1) if at.isInt(ns) else np.asarray(ns)
     nr, ns = len(r), len(s)
     if nr != ns:
         raise ValueError(

@@ -42,6 +42,7 @@ from pyformex import utils
 from pyformex import olist
 
 eltypes = ElementType.list()
+notype = '-----'
 colors = [black, blue, yellow, red]
 
 
@@ -60,7 +61,7 @@ def nextEltype(eltype):
 def showElement(eltype, options):
     clear()
     M = Mesh(eltype=eltype)
-    #print(M.eltype)
+    msg = f"Element type: {eltype}; "
 
     if options['Show report']:
         print(M.report())
@@ -69,45 +70,47 @@ def showElement(eltype, options):
 
     if ndim == 3:
         view('iso')
-        smooth()
+        smoothwire()
     else:
         view('front')
-        if options['Force dimensionality']:
-            flatwire()
-        else:
-            smoothwire()
+        smoothwire()
 
     if options['Reverse']:
         M = M.reverse()
+        msg += f"\nReversed; "
 
-    if options['Deformed']:
-        M.coords = M.coords.addNoise(rsize=0.1)
-        if options['Force dimensionality']:
-            if ndim < 3:
-                M.coords[..., 2] = 0.0
-            if ndim < 2:
-                M.coords[..., 1] = 0.0
-
-    ndiv = options['Subdivide']
-    if ndim > 0 and ndiv > 1:
-        #print(f"NDIV {ndiv}")
-        ndiv = (ndiv,) * ndim
-        #print(f"NDIV {ndiv}")
-        M = M.subdivide(*ndiv, fuse=False)
-        #print(M.coords)
-        #print(M.elems)
-        #print(M)
-
-    i = 'xyz'.find(options['Mirrored'])
+    i = 'xyz'.find(options['Mirror'])
     if i >= 0:
         M = M.trl(i, 0.2)
         M = M + M.reflect(i)
+        msg += f"\nMirrored {i}; "
 
-    drawText(f"Element type: {eltype}; "
-             f"Subdivide {ndiv}; "
-             f"{'Deformed; ' if options['Deformed'] else ''}"
-             f"{'Mirrored {i}; ' if i >= 0 else ''}",
-             (100, 20), size=18, color=black)
+    if options['Deform']:
+        M.coords = M.coords.addNoise(rsize=0.1)
+        # if options['Force dimensionality']:
+        #     if ndim < 3:
+        #         M.coords[..., 2] = 0.0
+        #     if ndim < 2:
+        #         M.coords[..., 1:] = 0.0
+        msg += f"\nDeformed; "
+
+    if options['Subdivide'] != 'No' and ndim > 0:
+        if options['Subdivide'] == 'Uniform':
+            ndiv = options['Subdivide_uni']
+        else:
+            ndiv = options['Subdivide_nonuni']
+            print(ndiv)
+        ndiv = (ndiv,) * ndim
+        #draw(M, color=yellow)
+        M = M.subdivide(*ndiv, fuse=False)
+        msg += f"\nSubdivided {ndiv}; "
+
+    totype = options['Convert to']
+    if totype != notype:
+        M = M.convert(totype)
+        msg += f"\nConverted to {totype}; "
+
+    drawText(msg, (10, pf.canvas.height()-20), size=18, color=black)
 
     M.setProp([5, 6])
 
@@ -124,6 +127,7 @@ def showElement(eltype, options):
         draw(M)
     else:
         draw(M, color=red, bkcolor=blue)
+    zoom(1.2)
 
 def showRes(res):
     eltype = res.pop('Element Type')
@@ -158,20 +162,40 @@ def timeOut():
     wait()
     close()
 
+def change_eltype(item):
+    eltype = item.value()
+    print(eltype)
+    dialog = item.dialog()
+    if dialog:
+        convert = dialog['Convert to']
+        print(convert)
+        conversions = list(ElementType.get(eltype).conversions)
+        convert.setChoices([notype] + conversions)
+        convert.setValue(notype)
+
 def run():
     global dialog
     dialog = Dialog(caption=_name, store=_data, items=[
-        _I('Element Type', choices=['All', ]+ElementType.list()),
-        _I('Reverse', False, itemtype='bool'),
-        _I('Deformed', False, itemtype='bool'),
-        _I('Subdivide', 1, min=1),
-        _I('Mirrored', itemtype='radio', choices=['No', 'x', 'y', 'z']),
+        _I('Element Type', choices=['All', ]+eltypes, func=change_eltype),
+        _C('',[_I('Reverse', False, itemtype='bool'),]),
+        _C('',[_I('Deform', False, itemtype='bool'),]),
+        _I('Mirror', itemtype='radio', choices=['No', 'x', 'y', 'z']),
+        _I('Subdivide', choices=['No', 'Uniform', 'Non-uniform']),
+        _I('Subdivide_uni', 1, min=1),
+        _I('Subdivide_nonuni', [0.0, 0.2, 0.5, 1.0]),
+        _I('Convert to', choices=[notype] + eltypes),
         _I('Draw as', itemtype='radio', choices=['Mesh', 'Formex', 'Border']),
         _I('Show nodes', True),
         _I('Color setting', itemtype='radio', choices=['direct', 'prop']),
-        _I('Force dimensionality', False, itemtype='bool'),
         _I('Show report', False, itemtype='bool'),
-    ], actions=[('Close', close), ('Next', showNext), ('Show', show)])
+    ], enablers = [
+        ('Subdivide', 'Uniform', 'Subdivide_uni'),
+        ('Subdivide', 'Non-uniform', 'Subdivide_nonuni'),
+    ], actions=[
+        ('Close', close),
+        ('Next', showNext),
+        ('Show', show)],
+    )
     dialog.show(timeoutfunc=timeOut)
 
 
