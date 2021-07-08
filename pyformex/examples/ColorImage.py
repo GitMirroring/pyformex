@@ -87,10 +87,6 @@ def run():
 
     # default image file
     filename = getcfg('datadir') / 'butterfly.png'
-    print(filename)
-    utils.warn("This example's Dialog is broken")
-    raise ValueError("Broken example")
-    return
     image = None
     scaled_image = None
     w, h = 200, 200

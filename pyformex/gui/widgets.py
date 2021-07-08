@@ -2586,19 +2586,39 @@ class Dialog(QtWidgets.QDialog):
     def sanitize_value_choices(value=None, choices=[]):
         """Sanitize the value and choices parameters
 
-        Make sure the value is one of the choices.
-        value is a single value, choices is a list or tuple of values.
-        If no value given, the first item of choices becomes the value.
-        If value is not in choices, it is added at the beginning of the
-        choiecs list.
+        Make sure that value is one of the choices.
 
-        Returns a tuple (value, choices) where value is guaranteed to be
-        in the choices list.
+        Parameters
+        ----------
+        value: str, optional
+            The initial selection from the choices. If not provided,
+            the first option from choices becomes the value.
+        choices: list | tuple
+            An iterable with the valid choices. If value is not in choices,
+            it will be added at the beginning.
 
-        An exception is raised:
+        Returns
+        -------
+        value: str
+            The default selected value
+        choices: list
+            The list of choices, which is guaranteed to contain value.
 
-        - if choices is not a list or tuple,
-        - if choices is empty and no value is given.
+        Raises
+        ------
+        TypeError, if choices is not an iterable,
+        ValueError, if choices is empty and no value is given.
+
+        Examples
+        --------
+        >>> Dialog.sanitize_value_choices('abc', [])
+        ('abc', ['abc'])
+        >>> Dialog.sanitize_value_choices('abc', ['def'])
+        ('abc', ['abc', 'def'])
+        >>> Dialog.sanitize_value_choices('abc', ['def', 'abc'])
+        ('abc', ['def', 'abc'])
+        >>> Dialog.sanitize_value_choices(choices=['def', 'abc'])
+        ('def', ['def', 'abc'])
         """
         try:
             choices = list(choices)
@@ -2610,7 +2630,7 @@ class Dialog(QtWidgets.QDialog):
                 raise ValueError(
                     "List of choices should not be empty if no value given.")
             else:
-                choices = list(value)
+                choices = [value]
         if value is None:
             value = choices[0]
         elif isinstance(value, (list, tuple)):
