@@ -37,11 +37,11 @@ import pyformex as pf
 from pyformex import utils
 
 calpy_path = None  # never tried to detect
-calpy_path = pf.cfg['pyformexdir'] / 'lib' / 'calpy'
+#calpy_path = pf.cfg['pyformexdir'] / 'lib' / 'calpy'
 
 def detect(trypaths=None):
     """Check if we have calpy and if so, add its path to sys.path."""
-
+    #print("DETECTING CALPY")
     global calpy_path
 
     calpy = utils.External.has('calpy')
@@ -76,7 +76,7 @@ def detect(trypaths=None):
 
 
 def check(trypaths=None):
-
+    #print("CHECKING CALPY")
     if calpy_path is None:
         detect(trypaths)
 

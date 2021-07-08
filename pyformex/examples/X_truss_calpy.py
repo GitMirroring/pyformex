@@ -25,7 +25,6 @@
 
 """
 
-
 _status = 'checked'
 _level = 'advanced'
 _topics = ['FEA']
@@ -40,8 +39,6 @@ from pyformex.examples.X_truss import X_truss
 # Load the needed calpy modules
 
 from pyformex.plugins import calpy_itf
-#calpy_itf.check()
-
 from calpy.fe_util import *
 from calpy.truss3d import *
 ############################
