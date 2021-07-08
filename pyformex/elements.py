@@ -1459,6 +1459,19 @@ def lagrange2(dr, ds, i, j):
 def lagrange3(dr, ds, dt, i, j, k):
     return lambda r,s,t: lagrange[dr][i](r) * lagrange[ds][j](s) * lagrange[dt][k](t)
 
+
+def seeds(div, degree):
+    if at.isInt(div):
+        r = np.linspace(0., 1., degree*div+1)
+    else:
+        r = np.asarray(div)
+        if degree > 1:
+            a = np.linspace(0., 1., degree+1)[:-1]
+            b = [ (1.-a)*b + a*c for b,c in zip(r[:-1], r[1:]) ]
+            b.append([1.])
+            r = np.concatenate(b)
+    return r
+
 ##########
 # ndim = 0
 ##########
@@ -1487,12 +1500,11 @@ class Lagrange1D(ElementType):
                          nplex=nplex, rst=rst, h=h, **kargs)
 
     def els(self, nr):
-        dr = self.degree[0]
-        return np.row_stack([(np.arange(self.nplex) + i*dr)
+        return np.row_stack([(np.arange(self.nplex) + i*self.dr)
                             for i in range(nr)])
 
-    def wts(self, nr):
-        r = np.linspace(0, 1, self.dr*nr+1) if at.isInt(nr) else nr
+    def wts(self, rdiv):
+        r = seeds(rdiv, self.dr)
         H = np.stack([h(r) for h in self.h])
         return H.reshape((len(self.h), -1)).transpose()
 
@@ -1508,72 +1520,84 @@ Line4.gl2faces = Elems([(0, 1), (1, 2), (2, 3)], Line2)
 # ndim = 2
 ##########
 
-def tri3_els(self, ndiv, *args, **kargs):
-    n = ndiv+1
+def tri3_els(self, nr, ns=None):
+    # ns is not used: always equal to nr
+    n = nr+1
     els1 = [np.row_stack([np.array([0, 1, n-j])
-                          + i for i in range(ndiv-j)])
-            + j * n - j*(j-1)//2 for j in range(ndiv)]
+                          + i for i in range(nr-j)])
+            + j * n - j*(j-1)//2 for j in range(nr)]
     els2 = [np.row_stack([np.array([1, 1+n-j, n-j])
-                          + i for i in range(ndiv-j-1)])
-            + j * n - j*(j-1)//2 for j in range(ndiv-1)]
+                          + i for i in range(nr-j-1)])
+            + j * n - j*(j-1)//2 for j in range(nr-1)]
     elems = np.row_stack(els1+els2)
     return elems
 
-# def tri3_wts(self, ndiv, *args, **kargs):
-#     n = ndiv+1
-#     seeds = np.arange(n)
-#     pts = np.concatenate([
-#         np.column_stack([seeds[:n-i], [i]*(n-i)])
-#         for i in range(n)])
-#     pts = np.column_stack([ndiv-pts.sum(axis=-1), pts])
-#     return pts / float(ndiv)
-
 # New tri3_wts: accepts unequal divisions.
-def tri3_wts(self, nr, ns=None):
-    if ns is None:
-        ns = nr
-    r = np.linspace(0., 1., nr+1) if at.isInt(nr) else np.asarray(nr)
-    s = np.linspace(0., 1., ns+1) if at.isInt(ns) else np.asarray(ns)
-    nr, ns = len(r), len(s)
-    if nr != ns:
-        raise ValueError(
-            "Tri3: number of divisions along r and s direction should be equal")
+def tri3_wts(self, rdiv, sdiv=None):
+    r = seeds(rdiv, self.dr)
+    nr = len(r)
+    if sdiv is None:
+        s, ns = r, nr
+    else:
+        s = seeds(sdiv, self.ds)
+        ns = len(s)
+        if nr != ns:
+            raise ValueError("Tri3: number of divisions along r and s"
+                             " directions should be equal")
     ij = np.row_stack([(i,j) for j in range(ns) for i in range(nr-j)])
     rst = np.column_stack(
         [( r[i], s[j]) for j in range(ns) for i in range(nr-j)])
     # Fix for unequal divisions
-    for k in range(ij.shape[0]):
-        i, j = ij[k]
+    for m in range(ij.shape[0]):
+        i, j = ij[m]
         if i > 0 and j > 0:
             l = i+j
-            c, d = r[l], s[l]
-            a, b = rst[0,k], rst[1,k]
-            z = c*d/(b*c+a*d)
-            rst[:,k] = a*z, b*z
+            a, b = rst[:,m]
+            d, e = r[l], s[l]
+            p = 1./(a/d + b/e)
+            rst[:,m] *= p
     return np.column_stack([1.-rst[0]-rst[1], rst[0], rst[1]])
 
-def tri6_els(self, ndiv, *args, **kargs):
-    n5 = 2*ndiv+1
-    n9 = 4*ndiv+1
+def tri6_els(self, nr, ns=None):
+    # ns is not used: always equal to nr
+    n5 = 2*nr+1
+    n9 = 4*nr+1
     els1 = [np.row_stack([np.array(
         [0, 2, n9-4*j, 1, n5+1-2*j, n5-2*j])
-                          + 2*i for i in range(ndiv-j)])
-            + j * n9 - 2*j*(j-1) for j in range(ndiv)]
+                          + 2*i for i in range(nr-j)])
+            + j * n9 - 2*j*(j-1) for j in range(nr)]
     els2 = [np.row_stack([np.array(
         [2, n9+2-4*j, n9-4*j, n5+2-2*j, n9+1-4*j, n5+1-2*j])
-                          + 2*i for i in range(ndiv-j-1)])
-            + j * n9 - 2*j*(j-1) for j in range(ndiv-1)]
+                          + 2*i for i in range(nr-j-1)])
+            + j * n9 - 2*j*(j-1) for j in range(nr-1)]
     elems = np.row_stack(els1+els2)
     return elems
 
-def tri6_wts(self, nr, ns=None):
-    if ns is None:
-        ns = nr
-    r = np.linspace(0, 1, self.dr*nr+1) if at.isInt(nr) else nr
-    s = np.linspace(0, 1, self.ds*ns+1) if at.isInt(ns) else ns
-    if len(r) != len(s):
-        raise ValueError("Number of subdivisions in r and s must be equal")
-    r, s = np.meshgrid(r, s)
+def tri6_wts(self, rdiv, sdiv=None):
+    r = seeds(rdiv, self.dr)
+    nr = len(r)
+    if sdiv is None:
+        s, ns = r, nr
+    else:
+        s = seeds(sdiv, self.ds)
+        ns = len(s)
+        if nr != ns:
+            raise ValueError("Tri3: number of divisions along r and s"
+                             " directions should be equal")
+    ij = np.row_stack([(i,j) for j in range(ns) for i in range(nr-j)])
+    rst = np.column_stack(
+        [( r[i], s[j]) for j in range(ns) for i in range(nr-j)])
+    # Fix for unequal divisions
+    for m in range(ij.shape[0]):
+        i, j = ij[m]
+        if i > 0 and j > 0:
+            l = i+j
+            a, b = rst[:,m]
+            d, e = r[l], s[l]
+            p = 1./(a/d + b/e)
+            rst[:,m] *= p
+    r, s = rst
+    # r, s = np.meshgrid(r, s)
     H = np.stack([h(r,s) for h in self.h])
     nr = len(r)
     H = H.reshape((len(self.h), -1)).transpose()
@@ -1648,8 +1672,7 @@ class Lagrange2D(ElementType):
     def els(self, nr, ns=None):
         if ns is None:
             ns = nr
-        dr = self.dr
-        ds = self.ds
+        dr, ds = self.degree
         ntr = dr*nr + 1
         nts = ds*ns + 1
         n = ntr*nts
@@ -1667,11 +1690,14 @@ class Lagrange2D(ElementType):
                 stack.append(elij)
         return np.row_stack(stack)
 
-    def wts(self, nr, ns=None):
-        if ns is None:
-            ns = nr
-        r = np.linspace(0, 1, self.dr*nr+1) if at.isInt(nr) else np.asarray(nr)
-        s = np.linspace(0, 1, self.ds*ns+1) if at.isInt(ns) else np.asarray(ns)
+    def wts(self, rdiv, sdiv=None):
+        r = seeds(rdiv, self.dr)
+        nr = len(r)
+        if sdiv is None:
+            s, ns = r, nr
+        else:
+            s = seeds(sdiv, self.ds)
+            ns = len(s)
         r, s = np.meshgrid(r, s)
         H = np.stack([h(r,s) for h in self.h])
         return H.reshape((len(self.h), -1)).transpose()
@@ -1844,18 +1870,19 @@ Quad12.gl2edges = Quad12.edges.selectNodes(Line4.gl2faces)
 # Family: tet
 ##
 
-def tet4_els(self, ndiv, ns=None, nt=None):
-    n = ndiv+1  # number of point along an edge
+def tet4_els(self, nr, ns=None, nt=None):
+    # ns, nt not used: requires nr = ns = nt
+    n = nr+1  # number of points along an edge
     a = -np.ones((n,n,n), dtype=at.Int)
-    nr = 0
+    nodid = 0
     for k in range(n):
         for j in range(n-k):
             for i in range(n-j-k):
-                a[k,j,i] = nr
-                nr += 1
+                a[k,j,i] = nodid
+                nodid += 1
     els1 = np.row_stack([(a[k,j,i], a[k,j,i+1], a[k,j+1,i], a[k+1,j,i])
-        for k in range(ndiv) for j in range(ndiv-k) for i in range(ndiv-j-k)])
-    n1 = ndiv-1
+        for k in range(nr) for j in range(nr-k) for i in range(nr-j-k)])
+    n1 = nr-1
     els2 = [np.row_stack([
         (a[k+1,j,i], a[k+1,j+1,i], a[k+1,j,i+1], a[k,j+1,i]),
         (a[k,j+1,i], a[k,j+1,i+1], a[k+1,j+1,i], a[k+1,j,i+1]),
@@ -1864,32 +1891,36 @@ def tet4_els(self, ndiv, ns=None, nt=None):
     ])  for k in range(n1) for j in range(n1-k) for i in range(n1-j-k)]
     return np.concatenate([els1] + els2)
 
-def tet4_wts(self, nr, ns=None, nt=None):
-    if ns is None:
-        ns = nr
-    if nt is None:
-        nt = ns
-    r = np.linspace(0, 1, nr+1) if at.isInt(nr) else np.asarray(nr)
-    s = np.linspace(0, 1, ns+1) if at.isInt(ns) else np.asarray(ns)
-    t = np.linspace(0, 1, nt+1) if at.isInt(nt) else np.asarray(nt)
-    nr, ns, nt = len(r), len(s), len(t)
-    if not (nr == ns == nt):
-        raise ValueError(
-            "Tet4: number of divisions along r, s, t directions should be equal")
-    ij = np.row_stack([(i,j,k) for k in range(nt)
+
+def tet4_wts(self, rdiv, sdiv=None, tdiv=None):
+    r = seeds(rdiv, self.dr)
+    nr = len(r)
+    if sdiv is None:
+        s, ns = r, nr
+    else:
+        s = seeds(sdiv, self.ds)
+        ns = len(s)
+    if tdiv is None:
+        t, nt = s, ns
+    else:
+        t = seeds(tdiv, self.dt)
+        nt = len(t)
+    if nr != ns:
+        raise ValueError("Tet4: number of divisions along r, s and t"
+                         " directions should be equal")
+    ijk = np.row_stack([(i,j,k) for k in range(nt)
                        for j in range(ns-k) for i in range(nr-k-j)])
-    print(ij)
     rst = np.column_stack([(r[i], s[j], t[k]) for k in range(nt)
                            for j in range(ns-k) for i in range(nr-k-j)])
     # fix for unequal divisions
-    # for k in range(ij.shape[0]):
-    #     i, j = ij[k]
-    #     if i > 0 and j > 0:
-    #         l = i+j
-    #         c, d = r[l], s[l]
-    #         a, b = rst[0,k], rst[1,k]
-    #         z = c*d/(b*c+a*d)
-    #         rst[:,k] = a*z, b*z
+    for m in range(ijk.shape[0]):
+        i, j, k = ijk[m]
+        if sum([i > 0, j > 0, k > 0]) > 1:
+            l = i+j+k
+            a, b, c = rst[:,m]
+            d, e, f = r[l], s[l], t[l]
+            p = 1./(a/d + b/e + c/f)
+            rst[:,m] *= p
     return np.column_stack([1.-rst[0]-rst[1]-rst[2], rst[0], rst[1], rst[2]])
 
 Tet4 = ElementType(
@@ -1961,6 +1992,7 @@ Tet14 = ElementType(
     reverse = (0, 1, 3, 2, 4, 6, 5, 9, 8, 7, 12, 11, 10, 13),
     gl2faces = Tet10.gl2faces,
     gl2edges = Tet10.gl2edges,
+    subdiv_proxy = Tet4,
 )
 
 Tet15 = ElementType(
@@ -1976,6 +2008,7 @@ Tet15 = ElementType(
     reverse = (0, 1, 3, 2, 4, 6, 5, 9, 8, 7, 12, 11, 10, 13, 14),
     gl2faces = Tet14.gl2faces,
     gl2edges = Tet14.gl2edges,
+    subdiv_proxy = Tet4,
 )
 
 
@@ -2026,9 +2059,7 @@ class Lagrange3D(ElementType):
             ns = nr
         if nt is None:
             nt = ns
-        dr = self.dr
-        ds = self.ds
-        dt = self.ds
+        dr, ds, dt = self.degree
         ntr = dr*nr + 1
         nts = ds*ns + 1
         ntt = dt*nt + 1
@@ -2049,14 +2080,19 @@ class Lagrange3D(ElementType):
                     stack.append(elij)
         return np.row_stack(stack)
 
-    def wts(self, nr, ns=None, nt=None):
-        if ns is None:
-            ns = nr
-        if nt is None:
-            nt = ns
-        r = np.linspace(0, 1, self.dr*nr+1) if at.isInt(nr) else np.asarray(nr)
-        s = np.linspace(0, 1, self.ds*ns+1) if at.isInt(ns) else np.asarray(ns)
-        t = np.linspace(0, 1, self.dt*nt+1) if at.isInt(nt) else np.asarray(nt)
+    def wts(self, rdiv, sdiv=None, tdiv=None):
+        r = seeds(rdiv, self.dr)
+        nr = len(r)
+        if sdiv is None:
+            s, ns = r, nr
+        else:
+            s = seeds(sdiv, self.ds)
+            ns = len(s)
+        if tdiv is None:
+            t, nt = s, ns
+        else:
+            t = seeds(tdiv, self.dt)
+            nt = len(t)
         s, t, r = np.meshgrid(r, s, t)
         H = np.stack([h(r,s,t) for h in self.h])
         return H.reshape((len(self.h), -1)).transpose()

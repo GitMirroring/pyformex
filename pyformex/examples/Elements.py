@@ -61,7 +61,7 @@ def nextEltype(eltype):
 def showElement(eltype, options):
     clear()
     M = Mesh(eltype=eltype)
-    msg = f"Element type: {eltype}; "
+    msg = f"Element type: {eltype}"
 
     if options['Show report']:
         print(M.report())
@@ -77,13 +77,13 @@ def showElement(eltype, options):
 
     if options['Reverse']:
         M = M.reverse()
-        msg += f"\nReversed; "
+        msg += f"\nReversed"
 
     i = 'xyz'.find(options['Mirror'])
     if i >= 0:
         M = M.trl(i, 0.2)
         M = M + M.reflect(i)
-        msg += f"\nMirrored {i}; "
+        msg += f"\nMirrored {i}"
 
     if options['Deform']:
         M.coords = M.coords.addNoise(rsize=0.1)
@@ -92,23 +92,23 @@ def showElement(eltype, options):
         #         M.coords[..., 2] = 0.0
         #     if ndim < 2:
         #         M.coords[..., 1:] = 0.0
-        msg += f"\nDeformed; "
+        msg += f"\nDeformed"
 
     if options['Subdivide'] != 'No' and ndim > 0:
         if options['Subdivide'] == 'Uniform':
             ndiv = options['Subdivide_uni']
         else:
             ndiv = options['Subdivide_nonuni']
-            print(ndiv)
+            #print(ndiv)
         ndiv = (ndiv,) * ndim
         #draw(M, color=yellow)
         M = M.subdivide(*ndiv, fuse=False)
-        msg += f"\nSubdivided {ndiv}; "
+        msg += f"\nSubdivided {ndiv}"
 
     totype = options['Convert to']
     if totype != notype:
         M = M.convert(totype)
-        msg += f"\nConverted to {totype}; "
+        msg += f"\nConverted to {totype}"
 
     drawText(msg, (10, pf.canvas.height()-20), size=18, color=black)
 
@@ -122,6 +122,9 @@ def showElement(eltype, options):
     if options['Show nodes']:
         draw(M.coords)
         drawNumbers(M.coords)
+        if M.level() == 1:
+            brd = M.borderNodes()
+            draw(M.coords[brd], marksize=10)
 
     if options['Color setting'] == 'prop':
         draw(M)
@@ -164,11 +167,9 @@ def timeOut():
 
 def change_eltype(item):
     eltype = item.value()
-    print(eltype)
     dialog = item.dialog()
     if dialog:
         convert = dialog['Convert to']
-        print(convert)
         conversions = list(ElementType.get(eltype).conversions)
         convert.setChoices([notype] + conversions)
         convert.setValue(notype)

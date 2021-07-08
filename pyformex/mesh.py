@@ -1226,7 +1226,7 @@ class Mesh(Geometry):
         return self.getFreeEntitiesMesh(level=1, compact=compact)
 
 
-    def getBorder(self, return_indices=False):
+    def border(self, return_indices=False):
         """Return the border of the Mesh.
 
         Border entities are the free entities of the first lower level.
@@ -1259,7 +1259,7 @@ class Mesh(Geometry):
         return self.getFreeEntities(level=-1, return_indices=return_indices)
 
 
-    def getBorderMesh(self, compact=True):
+    def borderMesh(self, compact=True):
         """Return a Mesh representing the border.
 
         Parameters
@@ -1286,10 +1286,7 @@ class Mesh(Geometry):
         return self.getFreeEntitiesMesh(level=-1, compact=compact)
 
 
-    borderMesh = getBorderMesh
-
-
-    def getBorderElems(self):
+    def borderElems(self):
         """Find the elements that are touching the border of the Mesh.
 
         Returns
@@ -1304,7 +1301,7 @@ class Mesh(Geometry):
         return np.unique(ind[:, 0])
 
 
-    def getBorderNodes(self):
+    def borderNodes(self):
         """Find the nodes that are on the border of the Mesh.
 
         Returns
@@ -1317,7 +1314,7 @@ class Mesh(Geometry):
         return np.unique(brd)
 
 
-    def getInnerNodes(self):
+    def innerNodes(self):
         """Find the nodes that are not on the border of the Mesh.
 
         Returns
@@ -1327,6 +1324,14 @@ class Mesh(Geometry):
             border of the Mesh.
         """
         return at.complement(self.getBorderNodes(), self.ncoords())
+
+
+    # retained for compatibility, may be deprecated later
+    getBorder = border
+    getBorderMesh = borderMesh
+    getBorderElems = borderElems
+    getBorderNodes = borderNodes
+    getInnerNodes = innerNodes
 
 
     def peel(self, nodal=False):
@@ -2596,7 +2601,7 @@ class Mesh(Geometry):
             fuse = True
 
         try:
-            lndiv = [nd if isint else (len(nd)-1)//d
+            lndiv = [nd if isint else len(nd)-1
                      for nd,isint,d in zip(ndiv, ndiv_isint, eltype.degree)]
             els = eltype.els(*lndiv)
             wts = eltype.wts(*ndiv)
