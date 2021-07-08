@@ -48,7 +48,7 @@ from distutils.util import change_root, convert_path
 import manifest
 
 # pyFormex release
-__RELEASE__ = '2.5-r1'
+__RELEASE__ = '2.5-r2'
 
 # The acceleration libraries
 LIB_MODULES = [ 'misc_', 'nurbs_' ]
