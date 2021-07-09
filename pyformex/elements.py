@@ -65,8 +65,6 @@ class ElementType():
     All successfully created element types are stored in the class
     :attr:`register`, from where they can be looked up by their name.
 
-    name=name, doc=doc, ndim=ndim, degree=degree,
-                         nplex=nplex, rst=rst, h=h,
     Parameters
     ----------
     name: str
@@ -84,12 +82,12 @@ class ElementType():
         - 1: line
         - 2: surface
         - 3: volume
-    nplex: int
-        The plexitude of the element: this is the number of nodes that define
-        the geometry of an individual element.
     degree: tuple of int
         For elements that have a parametric formulation, the degree of
         the interpolation functions in the ``ndim`` parametric directions.
+    nplex: int
+        The plexitude of the element: this is the number of nodes that define
+        the geometry of an individual element.
     rst: float :term:`array_like`
         The position of the nodes in parametric space. This array should have
         a shape (ndim, nplex).
@@ -498,13 +496,13 @@ class ElementType():
 
         # other args are added as-is
         if kargs:
-            pf.verbose(2, f"REMAINING KARGS: {list(kargs.keys())}")
+            pf.verbose(3, f"REMAINING KARGS: {list(kargs.keys())}")
             self.__dict__.update(kargs)
 
         # register the element
         if register:
             ElementType.register[name.lower()] = self
-            pf.verbose(2, f"Registered element {self}")
+            pf.verbose(3, f"Registered element {self}")
 
         # check the element
         self.check()
@@ -712,7 +710,7 @@ class ElementType():
             H = self.H(self.rst)
             E = np.eye(self.nplex)
             ok = H.shape == E.shape and np.allclose(H, E)
-            pf.verbose(2, f"Element {self} is {'not ' if not ok else ''}ok")
+            pf.verbose(3, f"Element {self} is {'not ' if not ok else ''}ok")
             if not ok:
                 print(self.rst)
                 print(H)

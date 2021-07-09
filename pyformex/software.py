@@ -470,6 +470,7 @@ Module('pyqt5gl', modname='PyQt5.QtOpenGL', attr=('PyQt5.QtCore', 'PYQT_VERSION_
 Module('pyside', modname='PySide')
 Module('pyside2', modname='PySide2')
 Module('scipy')
+Module('sphinx')
 Module('vtk', modname='pyformex.vtk_light', attr='VTK_VERSION')
 
 
@@ -579,6 +580,7 @@ External('imagemagick', 'import -version', r'Version: ImageMagick (\S+)')
 External('instant-meshes', 'instant-meshes -h', r'Syntax: (instant-meshes)')
 External('postabq', 'pyformex-postabq -V', r'postabq (\S+).*')
 External('recordmydesktop', 'recordmydesktop --version', r'recordMyDesktop v(\S+)')
+External('sphinx-build', "sphinx-build --version", r'sphinx-build (\S+)')
 External('tetgen', "bash -c 'type -p tetgen'", r'\S+(tetgen)')
 External('units', 'units --version', r'GNU Units version (\S+)')
 External('vmtk', "bash -c 'type -p vmtk'", r'(\S+)')

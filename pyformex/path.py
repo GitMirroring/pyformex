@@ -437,11 +437,25 @@ class Path(str):
         """
         return os.path.isdir(self)
 
+    def is_writable_dir(self):
+        """
+        Return True if the Path exists and is a writable directory
+        """
+        return os.path.isdir(self) and os.access(
+            self, os.R_OK | os.W_OK | os.X_OK)
+
     def is_file(self):
         """
         Return True if the Path exists and is a file
         """
         return os.path.isfile(self)
+
+    def is_writable_file(self):
+        """
+        Return True if the Path exists and is a writable directory
+        """
+        return os.path.isfile(self) and os.access(
+            self, os.R_OK | os.W_OK)
 
     def is_symlink(self):
         """

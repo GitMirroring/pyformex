@@ -24,7 +24,7 @@ version() {
 
 # run doctests
 doctest() {
-    pyformex/pyformex --doctest | tee doctest.out
+    pyformex/pyformex -v0 --doctest | tee doctest.out
     lastline="$(tail -n 1 doctest.out)"
     pat='^Totals:.*failed=([0-9]+) tests.*FAILED=([0-9]+)/.*$'
     if [[ "$lastline" =~ $pat ]]; then
@@ -45,6 +45,11 @@ doctest() {
 # catch the DeprecationWarning
 pytest() {
     python3 -m pytest || exit 2
+}
+
+
+builddoc() {
+    make html
 }
 
 all() {

@@ -117,9 +117,8 @@ if sys.hexversion & 0xFFFF0000 > target_version:
 
 # Install type.
 # This can have the following values:
-#     'S' : obsolete (used to refer to Subversion sources)
 #     'G' : unreleased version running from GIT sources: no installation
-#           required. This is set if directory containing the
+#           required. This is set if the directory containing the
 #           pyformex start script is a git repository.
 #     'R' : normal (source) Release, i.e. tarball (default). Installation
 #           is done with 'python setup.py install' in the unpacked source.
@@ -192,7 +191,7 @@ libraries = ['misc_', 'nurbs_']
 
 ########## Special adjustements for source versions ############
 
-if installtype in 'SG':
+if installtype == 'G':
     # We are running from a source tree (Git)
 
     def run_cmd(cmd):
@@ -305,7 +304,8 @@ class options:
 
 
 # Are we importing from Sphinx doc generator?
-sphinx = installtype == 'G' and 'sphinx' in sys.modules
+#sphinx = installtype == 'G' and 'sphinx' in sys.modules
+sphinx = 'sphinx' in sys.modules
 
 # Important pyFormex globals
 PF = {}  # explicitely exported globals

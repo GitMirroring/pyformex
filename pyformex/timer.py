@@ -31,7 +31,7 @@ class Timer():
     """A class for measuring elapsed time.
 
     The Timer class is a conventient way to measure and report the elapsed
-    time during some processing. It uses Python's :func:`time.perf_counter,
+    time during some processing. It uses Python's :func:`time.perf_counter`,
     providing the highest resolution available.
 
     A Timer instance can be used as a context manager, with automatic
@@ -72,11 +72,13 @@ class Timer():
     --------
     The examples use :func:`time.sleep` to provide a code block
     with some known execution time.
+
     >>> from time import sleep
 
     The Timer class acts as a context manager, so it can be used in a
     with statement. This is the recommended way to use the Timer.
     It measures the time spent in the block inside the with clause.
+
     >>> t = Timer()
     >>> with t:
     ...     sleep(0.2)
@@ -86,6 +88,7 @@ class Timer():
     Printing out the Timer value after measurement is so common, that
     there is an option to do it automatically. Just set the auto mode on
     (it can also be done at instantiation time):
+
     >>> t.auto = True
     >>> sleep(0.05)
     >>> with t:
@@ -95,6 +98,7 @@ class Timer():
     Notice that the Timer accumulated the measured time with the previous.
     This is the default.You can avoid the accumulation by using separate tags
     for the measurements.
+
     >>> with t.tag('New tag'): sleep(0.23)
     New tag: 0.23... sec.
 
@@ -103,6 +107,7 @@ class Timer():
     New tag: 0.38... sec.
 
     You can switch off accumulation completely if you want to:
+
     >>> t1 = Timer(dec=2, auto=True, acc=False)
     >>> with t1: sleep(0.06)
     Timer: 0.06 sec.
@@ -112,16 +117,19 @@ class Timer():
     The Timer remembers the last value (accumulated or not) for each of
     the tags that was used. This is very convenient to do a series of
     measurements and then print the Timer :meth:`report`:
+
     >>> print(t.report())
     Timer: 0.32... sec.
     New tag: 0.38... sec.
 
     If you want to process the readings in another way, you can access
     them from the Timer memory, which is a dict with the tags a keys:
+
     >>> print(t.mem)
     {'Timer': 0.32..., 'New tag': 0.38...}
 
     The last memory item (the one with the current tag) is also available:
+
     >>> print(t.last)
     New tag: 0.38... sec.
 
@@ -131,6 +139,7 @@ class Timer():
     with the context manager, you have to use multiple Timers, because our
     context manager is currently not reentrant. So, the following doesn't
     work:
+
     >>> with Timer("Outer block") as t:
     ...    sleep(0.08)
     ...    with t.tag("Inner block"): sleep(0.12)
@@ -166,6 +175,7 @@ class Timer():
     The measurement is always done with the :meth:`read` method. It measures
     and returns the time since the last :meth:`reset` or the creation of the
     Timer. Here is an example:
+
     >>> t = Timer(dec=2)
     >>> sleep(0.03)
     >>> v = t.read()
@@ -177,11 +187,13 @@ class Timer():
     0.03... 0.07...
 
     As we use a single tag, the memory shows the accumulated result:
+
     >>> print(t.mem)
     {'Timer': 0.10...}
 
     You can have a peek at the current value of the timer, without
     actually reading it:
+
     >>> sleep(0.07)
     >>> t.value
     0.14...
@@ -189,6 +201,7 @@ class Timer():
     Timer: 0.1 sec.
 
     Any read will however update the current tag:
+
     >>> v = t.read()
     >>> print(v)
     0.14...
@@ -197,6 +210,7 @@ class Timer():
 
     When not explicitely calling :meth:`read` (like when using the context
     manager), you can still get the last value read:
+
     >>> print(t.lastread)
     0.14...
 

@@ -35,33 +35,35 @@ if sys.version_info < (3, 6):
                        ">= 3.6." % sys.version_info[:2])
 
 from glob import glob
+import numpy as np
 
-from distutils.command.build_py import build_py as _build_py
-from distutils.command.sdist import sdist as _sdist
+# from distutils.command.build_py import build_py as _build_py
+# from distutils.command.sdist import sdist as _sdist
 from distutils.core import setup, Extension
-from distutils import filelist
-from distutils.util import get_platform
-from distutils.util import change_root, convert_path
+# from distutils import filelist
+# from distutils.util import get_platform
+# from distutils.util import change_root, convert_path
 
-
-# define the things to include
-import manifest
+#from setuptools import setup, Extension
 
 # pyFormex release
 __RELEASE__ = '2.5-r2'
+
+# define the things to include
+# This is done from the GNUmakefile
+import manifest
+# with open('MANIFEST', 'w') as fil:
+#     fil.write('\n'.join(manifest.DIST_FILES))
+#     fil.write('\n')
 
 # The acceleration libraries
 LIB_MODULES = [ 'misc_', 'nurbs_' ]
 
 ext_modules = [Extension('pyformex/lib/%s'%m,
                          sources = ['pyformex/lib/%s.c'%m],
+                         include_dirs=[np.get_include()],
                          # optional=True,
                          ) for m in LIB_MODULES ]
-
-
-class BuildFailed(Exception):
-    def __init__(self, msg):
-        Exception.__init__(self,msg)
 
 
 def status_msgs(*msgs):
@@ -72,94 +74,88 @@ def status_msgs(*msgs):
     print('*' * 75)
 
 
-class build_py(_build_py):
-    description = "Custom build_py preserving file mode in bin subdirectory. Also provides the install_type user option."
+# class build_py(_build_py):
+#     description = "Custom build_py preserving file mode in bin subdirectory. Also provides the install_type user option."
 
-    def build_package_data (self):
-        """Copy data files into build directory
+#     def build_package_data (self):
+#         """Copy data files into build directory
 
-        The default Python distutils do not preserve the file mode
-        when copying the Python package.
-        This version will preserve the file mode for files in the
-        packages `bin` subdirectory. Thus executable scripts there
-        will remain executable.
-        """
-        lastdir = None
-        for package, src_dir, build_dir, filenames in self.data_files:
-            for filename in filenames:
-                target = os.path.join(build_dir, filename)
-                self.mkpath(os.path.dirname(target))
-                self.copy_file(
-                    os.path.join(src_dir, filename), target,
-                    preserve_mode = (
-                        filename.startswith('bin/') or
-                        filename.endswith('.sh')
-                        )
-                    )
-            # if package == 'pyformex':
-            #     # Create some additional symlinks
-            #     for d in ['ref','_modules']:
-            #         src = '../_static'
-            #         tgt = os.path.join(build_dir,'doc','html',d,'_static')
-            #         print("Creating symlink %s <- %s"% (src,tgt))
-            #         os.symlink(src,tgt)
+#         The default Python distutils do not preserve the file mode
+#         when copying the Python package.
+#         This version will preserve the file mode for files in the
+#         packages `bin` subdirectory. Thus executable scripts there
+#         will remain executable.
+#         """
+#         lastdir = None
+#         for package, src_dir, build_dir, filenames in self.data_files:
+#             for filename in filenames:
+#                 target = os.path.join(build_dir, filename)
+#                 self.mkpath(os.path.dirname(target))
+#                 self.copy_file(
+#                     os.path.join(src_dir, filename), target,
+#                     preserve_mode = (
+#                         filename.startswith('bin/') or
+#                         filename.endswith('.sh')
+#                         )
+#                     )
+#             # if package == 'pyformex':
+#             #     # Create some additional symlinks
+#             #     for d in ['ref','_modules']:
+#             #         src = '../_static'
+#             #         tgt = os.path.join(build_dir,'doc','html',d,'_static')
+#             #         print("Creating symlink %s <- %s"% (src,tgt))
+#             #         os.symlink(src,tgt)
 
-        print("Package data built!")
-        #print(self.build_temp)
-
-
-    # Override to remove the non-maching compat module
-    def find_package_modules(self, package, package_dir):
-        self.check_package(package, package_dir)
-        module_files = glob(os.path.join(package_dir, "*.py"))
-        modules = []
-        setup_script = os.path.abspath(self.distribution.script_name)
-
-        for f in module_files:
-            abs_f = os.path.abspath(f)
-            if abs_f != setup_script:
-                module = os.path.splitext(os.path.basename(f))[0]
-                modules.append((package, module, f))
-            else:
-                self.debug_print("excluding %s" % setup_script)
-        return modules
+#         print("Package data built!")
+#         #print(self.build_temp)
 
 
+#     # # Override to remove the non-maching compat module
+#     # def find_package_modules(self, package, package_dir):
+#     #     self.check_package(package, package_dir)
+#     #     module_files = glob(os.path.join(package_dir, "*.py"))
+#     #     modules = []
+#     #     setup_script = os.path.abspath(self.distribution.script_name)
 
-class sdist(_sdist):
-
-    def get_file_list(self):
-        """Create list of files to include in the source distribution
-
-        Create the list of files to include in the source distribution,
-        and put it in 'self.filelist'.  This might involve
-        reading the manifest template (and writing the manifest), or just
-        reading the manifest, or just using the default file set -- it all
-        depends on the user's options.
-        """
-        self.filelist = filelist.FileList()
-        self.filelist.files = manifest.DIST_FILES
-        self.filelist.sort()
-        self.filelist.remove_duplicates()
-        self.write_manifest()
+#     #     for f in module_files:
+#     #         abs_f = os.path.abspath(f)
+#     #         if abs_f != setup_script:
+#     #             module = os.path.splitext(os.path.basename(f))[0]
+#     #             modules.append((package, module, f))
+#     #         else:
+#     #             self.debug_print("excluding %s" % setup_script)
+#     #     return modules
 
 
 
-def run_setup(with_cext):
+# class sdist(_sdist):
+
+#     def get_file_list(self):
+#         """Create list of files to include in the source distribution
+
+#         Create the list of files to include in the source distribution,
+#         and put it in 'self.filelist'.  This might involve
+#         reading the manifest template (and writing the manifest), or just
+#         reading the manifest, or just using the default file set -- it all
+#         depends on the user's options.
+#         """
+#         self.filelist = filelist.FileList()
+#         self.filelist.files = manifest.DIST_FILES
+#         self.filelist.sort()
+#         self.filelist.remove_duplicates()
+#         self.write_manifest()
+
+
+
+def run_setup(accel):
     kargs = {}
-    if with_cext:
-            kargs['ext_modules'] = ext_modules
-
-    # PKG_DATA, relative from pyformex path
-
-    INCLUDE = []
-
-    import numpy
-    INCLUDE.append(numpy.get_include()),
+    if accel:
+        kargs['ext_modules'] = ext_modules
 
     with open('Description') as file:
         long_description = file.read()
 
+    # PKG_DATA, relative from pyformex path
     PKG_DATA = [
         'pyformexrc',
         'icons/README',
@@ -177,62 +173,64 @@ def run_setup(with_cext):
         'scripts/*',
         ]
 
-    PKG_DATA += [ i[9:] for i in manifest.DOC_FILES ]
-    setup(cmdclass={
-        'build_py': build_py,
-        'sdist':sdist
-        },
-          name='pyformex',
-          version=__RELEASE__,
-          description='program to create 3D geometry from Python scripts',
-          long_description=long_description,
-          author='Benedict Verhegghe',
-          author_email='benedict.verhegghe@ugent.be',
-          url='http://pyformex.org',
-          download_url='http://download.savannah.gnu.org/releases/pyformex/pyformex-%s.tar.gz' % __RELEASE__,
-          license='GNU General Public License (GPL)',
-          packages=[
-              'pyformex',
-              'pyformex.gui',
-              'pyformex.gui.menus',
-              'pyformex.lib',
-              'pyformex.opengl',
-              'pyformex.plugins',
-              'pyformex.appsdir',
-#              'pyformex.scripts',  # this is not a package!
-              'pyformex.examples',
-              'pyformex.fe',
-              'pyformex.freetype',
-              'pyformex.freetype.ft_enums',
-              'pyformex.vtk_light',
-              'pyformex.vtk_light.util',
-          ],
-          package_data={ 'pyformex': PKG_DATA },
-          scripts=['pyformex/pyformex'],
-          data_files=manifest.OTHER_DATA,
-          classifiers=[
-              'Development Status :: 4 - Beta',
-              'Environment :: Console',
-              'Environment :: X11 Applications :: Qt',
-              'Intended Audience :: End Users/Desktop',
-              'Intended Audience :: Science/Research',
-              'Intended Audience :: Education',
-              'License :: OSI Approved :: GNU General Public License (GPL)',
-              'Operating System :: POSIX :: Linux',
-              'Operating System :: POSIX',
-              'Operating System :: OS Independent',
-              'Programming Language :: Python',
-              'Programming Language :: C',
-              'Topic :: Multimedia :: Graphics :: 3D Modeling',
-              'Topic :: Multimedia :: Graphics :: 3D Rendering',
-              'Topic :: Scientific/Engineering :: Mathematics',
-              'Topic :: Scientific/Engineering :: Visualization',
-              'Topic :: Scientific/Engineering :: Physics',
-              ],
-#          requires=['numpy','OpenGL','PyQt4 | PySide'],
-          include_dirs=INCLUDE,
-          **kargs
-          )
+    #PKG_DATA += [ i[9:] for i in manifest.DOC_FILES ]
+    setup(
+        # cmdclass={
+        #     'build_py': build_py,
+        #     'sdist':sdist
+        # },
+        #use_scm_version=True,
+        #setup_requires=['setuptools_scm'],
+        name='pyformex',
+        version=__RELEASE__,
+        description='program to create 3D geometry from Python scripts',
+        long_description=long_description,
+        author='Benedict Verhegghe',
+        author_email='bverheg@gmail.com',
+        url='http://pyformex.org',
+        download_url='http://download.savannah.gnu.org/releases/pyformex/pyformex-%s.tar.gz' % __RELEASE__,
+        license='GNU General Public License (GPL)',
+        packages=[
+            'pyformex',
+            'pyformex.gui',
+            'pyformex.gui.menus',
+            'pyformex.lib',
+            'pyformex.opengl',
+            'pyformex.plugins',
+            'pyformex.appsdir',
+            #  'pyformex.scripts',  # this is not a package!
+            'pyformex.examples',
+            'pyformex.fe',
+            'pyformex.freetype',
+            'pyformex.freetype.ft_enums',
+            'pyformex.vtk_light',
+            'pyformex.vtk_light.util',
+        ],
+        package_data={ 'pyformex': PKG_DATA },
+        scripts=['pyformex/pyformex'],
+        data_files=manifest.OTHER_DATA,
+        classifiers=[
+            'Development Status :: 4 - Beta',
+            'Environment :: Console',
+            'Environment :: X11 Applications :: Qt',
+            'Intended Audience :: End Users/Desktop',
+            'Intended Audience :: Science/Research',
+            'Intended Audience :: Education',
+            'License :: OSI Approved :: GNU General Public License (GPL)',
+            'Operating System :: POSIX :: Linux',
+            'Operating System :: POSIX',
+            'Operating System :: OS Independent',
+            'Programming Language :: Python',
+            'Programming Language :: C',
+            'Topic :: Multimedia :: Graphics :: 3D Modeling',
+            'Topic :: Multimedia :: Graphics :: 3D Rendering',
+            'Topic :: Scientific/Engineering :: Mathematics',
+            'Topic :: Scientific/Engineering :: Visualization',
+            'Topic :: Scientific/Engineering :: Physics',
+        ],
+        #          requires=['numpy','OpenGL','PyQt4 | PySide'],
+        **kargs
+    )
 
 
 # Detect the --no-accel option
@@ -243,22 +241,14 @@ try:
 except ValueError:
     accel = True
 
-
-# Try with compilation
-if accel:
-    print("Run with accel")
-    try:
-        run_setup(accel)
-    except BuildFailed as e:
-        status_msgs(e,
-            "WARNING: The acceleration library could not be compiled, "
-            "I will retry without them.")
-        sys.exit()
-
-else:
-    # Run without compilation
-    print("Run without accel")
-    run_setup(False)
-    status_msgs("WARNING: Building without the acceleration library")
+try:
+    run_setup(accel=accel)
+except Exception as e:
+    status_msgs(e)
+    if accel:
+        status_msgs("""\
+If the installation failed because the acceleration libraries could
+not be compiled, you may try installing without them:
+    python setup.py build --no-accel""")
 
 # End

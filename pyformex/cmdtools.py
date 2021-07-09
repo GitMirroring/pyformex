@@ -100,7 +100,7 @@ this pyFormex installation.
         )
         return
 
-    if pf.installtype in 'SG':
+    if pf.installtype == 'G':
         print(
             """
 ############ ERROR!
@@ -312,8 +312,8 @@ def run_doctest(modules):
         numpy.set_printoptions(precision=2, suppress=True, legacy='1.13')
     from pyformex import arraytools
     numpy.set_string_function(arraytools.array2str)
-    # set verbosity to 0
-    pf.options.verbose = 0
+    # safe_verbosityset verbosity to 0
+    #pf.options.verbose = 0
     os.chdir(pf.pyformexdir.parent)
     if not modules:
         modules = ['all']
@@ -345,6 +345,8 @@ def run_doctest(modules):
             failed += result.failed
             attempted += result.attempted
         except Exception as e:
+            if pf.verbosity(2):
+                raise e
             result = f"FAIL\n  Failed because: {e}"
             FAILED += 1
 
@@ -354,7 +356,6 @@ def run_doctest(modules):
         print('-'*60)
         print(f"Totals: attempted={attempted} tests, failed={failed} tests, "
               f"FAILED={FAILED}/{len(todo)} modules")
-
 
 def doctest_module(module):
     """Run the doctests in a single module's docstrings.

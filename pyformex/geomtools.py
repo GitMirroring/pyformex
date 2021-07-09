@@ -586,21 +586,24 @@ def intersectSegmentWithPlane(s, p, n, mode='all', atol=0., returns='x'):
     Examples
     --------
     Three line segments and three planes:
+
     >>> X = np.array([
-    ...    [(0, 0, 0), (1., 0, 0)],
-    ...    [(1, 0, 0), (1., 1, 0)],
-    ...    [(1, 1, 0), (0., 0, 0)]])
+    ...     [(0, 0, 0), (1., 0, 0)],
+    ...     [(1, 0, 0), (1., 1, 0)],
+    ...     [(1, 1, 0), (0., 0, 0)]])
     >>> P = np.array([(0.3,0,0), (0.5,0.5,0), (0.7,0,0)])
     >>> n = np.array([(1.0,0,0), (0,1.0,0), (1.0, -1.0,0)])
 
     Compute the intersection parameter values for the three lines
     with the first two planes.
+
     >>> intersectSegmentWithPlane(X, P[:2], n[:2], returns='t')
     array([[ 0.3,  inf],
            [-inf,  0.5],
            [ 0.7,  0.5]])
 
     Compute the intersection points and the indices for the same case:
+
     >>> x, ind = intersectSegmentWithPlane(X, P[:2], n[:2], returns='xi')
     >>> print(x)
     [[ 0.3  0.   0. ]
@@ -614,6 +617,7 @@ def intersectSegmentWithPlane(s, p, n, mode='all', atol=0., returns='x'):
      [2 1]]
 
     Compute the pairwise intersection for three lines and planes:
+
     >>> x, ind = intersectSegmentWithPlane(X, P, n, mode='pair', returns='xi')
     >>> print(x)
     [[ 0.3  0.   0. ]
@@ -622,7 +626,9 @@ def intersectSegmentWithPlane(s, p, n, mode='all', atol=0., returns='x'):
     [0 1]
 
     Computer the pairwise intersection with a single plane (uses broadcasting):
-    >>> x, t = intersectSegmentWithPlane(X, P[0], n[0], mode='pair', returns='xt')
+
+    >>> x, t = intersectSegmentWithPlane(X, P[0], n[0], mode='pair',
+    ...     returns='xt')
     >>> print(x)
     [[ 0.3  0.   0. ]
      [ nan -inf  nan]

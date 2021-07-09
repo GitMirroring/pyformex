@@ -210,12 +210,6 @@ class FileWatcher(QtCore.QFileSystemWatcher):
 ## The GUI ##
 #############
 
-def getMenuData(name):
-    modname = 'pyformex.gui.menus.'+name
-    __import__(modname)
-    module = sys.modules[modname]
-    return module.MenuData
-
 
 # TODO: THESE FUNCTION SHOULD BECOME app METHODS after we create an app class
 
@@ -324,6 +318,7 @@ class Gui(QtWidgets.QMainWindow):
         pf.debug('Creating Menu Bar', pf.DEBUG.GUI)
         self.menu = menu.MenuBar('TopMenu')
         self.setMenuBar(self.menu)
+        self.menu_enablers = []
 
         # The toolbar
         pf.debug('Creating ToolBar', pf.DEBUG.GUI)
@@ -369,10 +364,11 @@ class Gui(QtWidgets.QMainWindow):
 
         ################# MENU ###########################
         pf.debug('Creating Menus: %s' % pf.cfg['gui/menu'], pf.DEBUG.GUI)
-        menudata = [getMenuData(key) for key in pf.cfg['gui/menu']]
+        menudata = [self.getMenuData(key) for key in pf.cfg['gui/menu']]
         self.menu.insertItems(menudata)
         self.menu.show()
-
+        for f in self.menu_enablers:
+            f(self.menu)
 
         # Define Toolbar contents
 
@@ -500,6 +496,21 @@ class Gui(QtWidgets.QMainWindow):
 
         # keep a list of the Dialog children
         self.dialogs = []
+
+
+    def getMenuData(self, name):
+        """Get the menu data for one of the main menus
+
+        Also, register menu item enabler functions, if they exist.
+        """
+        modname = 'pyformex.gui.menus.'+name
+        __import__(modname)
+        module = sys.modules[modname]
+        enabler = getattr(module, 'menu_enabler', None)
+        if callable(enabler):
+            self.menu_enablers.append(enabler)
+        return module.MenuData
+
 
 
     def dialog(self, caption):

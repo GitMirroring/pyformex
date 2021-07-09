@@ -99,6 +99,7 @@ def exponents(n, layout='lag'):
     Examples
     --------
     Quadratic in x, linear in y:
+
     >>> exponents((2,1))
     array([[0, 0],
            [1, 0],
@@ -108,6 +109,7 @@ def exponents(n, layout='lag'):
            [2, 1]])
 
     Linear in x,y,x:
+
     >>> exponents((1,1,1))
     array([[0, 0, 0],
            [1, 0, 0],
@@ -119,6 +121,7 @@ def exponents(n, layout='lag'):
            [1, 1, 1]])
 
     Quadratic serendipity in x,y:
+
     >>> exponents((2,2), 'ser')
     array([[0, 0],
            [1, 0],
@@ -183,7 +186,7 @@ def interpoly(n, layout='lag'):
     Returns
     -------
     Polynomial:
-        The :clas:`Polynomial` constructed from the :func:`exponents`.
+        The :class:`Polynomial` constructed from the :func:`exponents`.
     """
     return Polynomial(exponents(n, layout))
 

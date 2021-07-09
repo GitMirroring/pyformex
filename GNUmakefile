@@ -144,7 +144,7 @@ FTPLOCAL= bumps:/var/ftp/pub/pyformex
 # ftp server on Savannah
 FTPPUB= bverheg@dl.sv.nongnu.org:/releases/pyformex/
 
-.PHONY: dist sdist signdist cleandist pub clean distclean html latexpdf pubdoc minutes website dist.stamped showversion version tag register bumprelease bumpversion stampall stampstatic stampstaticdirs pubrelease
+.PHONY: manifest dist sdist signdist cleandist pub clean distclean html latexpdf pubdoc minutes website dist.stamped showversion version tag register bumprelease bumpversion stampall stampstatic stampstaticdirs pubrelease
 
 # Include the distribution Makefile
 include Makefile
@@ -193,7 +193,7 @@ bumprelease:
 version: ${PYFORMEXDIR}/__init__.py \
          ${PYFORMEXDIR}/pyformexrc \
 	 setup.py \
-         ${SPHINXDIR}/conf.py ${SPHINXDIR}/defines.inc \
+         ${SPHINXDIR}/conf.py ${SPHINXDIR}/defines.inc ${SPHINXDIR}/Makefile \
          ${LIBSOURCE} \
          ${PYFORMEXDIR}/plugins/fe_abq.py
 	make showversion
@@ -208,12 +208,15 @@ ${PYFORMEXDIR}/pyformexrc: RELEASE
 setup.py: RELEASE
 	sed -i "s|__RELEASE__ = '.*'|__RELEASE__ = '${RELEASE}'|" $@
 
+${SPHINXDIR}/Makefile: RELEASE
+	sed -i "s|^DOCVERSION =.*|DOCVERSION =${DOCVERSION}|" $@
+
 ${SPHINXDIR}/conf.py: RELEASE
 	sed -i "s|^version =.*|version = '${VERSION}'|;s|^release =.*|release = '${RELEASE}'|" $@
 	sed -i "/^copyright/s|2004-....|2004-$$(date +%Y)|" $@
 
 ${SPHINXDIR}/defines.inc: RELEASE
-	sed -i "/|latest|/s|:: .*|:: ${VERSION}|;/|year|/s|:: .*|:: $$(date +%Y)|" sphinx/defines.inc
+	sed -i "/|latest|/s|:: .*|:: ${VERSION}|;/|year|/s|:: .*|:: $$(date +%Y)|" $@
 
 ${LIBDIR}/%.c: RELEASE
 	sed -i 's|${VERSIONSTRING}|${NEWVERSIONSTRING}|' $@
@@ -257,9 +260,16 @@ cleandist:
 	mkdir -p ${PKGDIR}
 	rm -f ${PKGDIR}/${PKG}
 
-dist: cleandist manpages sdist clean
+dist: cleandist manpages manifest sdist clean
 
-sdist: ${PKGDIR}/${PKG}
+sdist:
+	@echo "Creating ${PKGDIR}/${PKG}"
+	( ${PYTHON} setup.py sdist --no-defaults --dist-dir ${PKGDIR} ) \
+	| tee makedist.log
+
+manifest:
+	./manifest.py manifest
+	${PYTHON} manifest_check.py
 
 pkglist: ${PKGDIR}/${PKGLST}
 
@@ -300,10 +310,10 @@ ci_test: /usr/local/bin/pyformex
 ${PKGDIR}/${LATEST}: ${PKGDIR}/${PKG}
 	ln -sfn ${PKG} ${PKGDIR}/${LATEST}
 
-${PKGDIR}/${PKG}: RELEASE
+${PKGDIR}/${PKG}: RELEASE MANIFEST
 	@echo "Creating ${PKGDIR}/${PKG}"
-	( ${PYTHON} setup.py sdist --no-defaults --dist-dir ${PKGDIR} && \
-	${PYTHON} manifest_check.py ) | tee makedist.log
+	( ${PYTHON} setup.py sdist --no-defaults --dist-dir ${PKGDIR} ) \
+	| tee makedist.log
 
 ${PKGDIR}/${PKG}.sig: ${PKGDIR}/${PKG}
 	cd ${PKGDIR}; gpg --detach-sign ${PKG}

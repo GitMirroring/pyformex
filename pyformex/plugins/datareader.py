@@ -36,11 +36,19 @@ _re_float_string = re.compile(r'(?P<float>[-+]?(\d+(\.\d*)?|\.\d+)([eE][-+]?\d+)
 
 
 def splitFloat(s):
-    """Match a floating point number at the beginning of a string
+    """Match a floating point number at the beginning of a string.
 
-    If the beginning of the string matches a floating point number,
-    a list is returned with the float and the remainder of the string;
-    if not, None is returned.
+    Parameters
+    ----------
+    s: str
+        A string that starts with a numerical part (float).
+
+    Returns
+    -------
+    tuple (float, str) | None:
+        If the beginning of the string matches a floating point number,
+        returns a tuple with the float and the remainder of the string.
+        Else, return None
 
     Examples
     --------
@@ -53,36 +61,42 @@ def splitFloat(s):
     return None
 
 
-def readData(s, type, strict=False):
-    """Read data from a line matching the 'type' specification.
+def convertData(s, to):
+    """Convert numerical data to a requested type or units.
 
-    This is a powerful function for reading, interpreting and converting
-    numerical data from a string. Fields in the string s are separated by
-    commas. The 'type' argument is a list where each element specifies how
-    the corresponding field should be interpreted. Available values are
-    'int', 'float' or some unit ('kg', 'm', etc.).
-    If the type field is 'int' or 'float', the data field is converted to
-    the matching type.
-    If the type field is a unit, the data field should be a number and a
-    unit separated by space or not, or just a number. If it is just a number,
-    its value is returned unchanged (as float). If the data contains a unit,
-    the number is converted to the requested unit. It is an error if the
-    datafield holds a non-conformable unit.
-    The function returns a list of ints and/or floats (without the units).
-    If the number of data fields is not equal to the number of type specifiers,
-    the returned list will correspond to the shortest of both and the surplus
-    data or types are ignored, UNLESS the strict flag has been set, in which
-    case a RuntimError is raised.
+    Converts a string including a numerical value and optional units
+    to the requested type or units.
+
+    Parameters
+    ----------
+    s: str
+        A string containing a numerical value and an optional units string,
+        optionally separated by whitespace. E.g. '10 kg'.
+    to: str
+        The units or type to which the value from the string ``s`` is to be
+        converted. If ``s`` contains units, the specified ``to`` units should
+        be compatible (i.e. for the same physical quantity).
+        If a field has no units, the target ``to`` value can also be
+        'int' or 'float'.
+
+    Returns
+    -------
+    int | float
+        The numerical value read from the string ``s``, converted to the
+        specified units or type ``to``.
 
     Examples
     --------
-    >>> readData('12, 13, 14.5e3, 12 inch, 1hr, 31kg, 5MPa',
-    ...     ['int','float','kg','cm','s','g','kN/m**2'])
-    [12, 13.0, 14500.0, 30.48, 3600.0, 31000.0, 5000.0]
-
-
-if __name__ == '__main__':
-    print(readData('12, 13, 14.5e3, 12 inch, 1hr, 5MPa', ['int', 'float', 'kg', 'cm', 's']))
+    >>> convertData('1 inch', 'mm')
+    25.4
+    >>> convertData('1', 'mm')
+    1.0
+    >>> convertData('14.5e3', 'kg')
+    14500.0
+    >>> convertData('12 inch', 'float')
+    12.0
+    >>> convertData('17.5', 'int')
+    17
 
     Warning
     -------
@@ -91,28 +105,73 @@ if __name__ == '__main__':
     """
     # IMPORT HERE: LATE IMPORT
     from pyformex.plugins import units
-    out = []
+    s = s.strip()
+    m = _re_float.match(s)
+    if not m:
+        raise ValueError(f"No value found in '{s}'")
+    if m.end() == len(s) or to in ['int', 'float']:
+        # no units or no units conversion: handle ourself
+        val = float(s[:m.end()])
+        if to == 'int':
+            val = int(val)
+    else:
+        # let 'units' do the conversion
+        val = float(units.convertUnits(s, to))
+    return val
+
+
+def readData(s, to, strict=False):
+    """Read values a string matching the units/type specifications.
+
+    This is a powerful function for reading, interpreting and converting
+    numerical data from a string.
+
+    Parameters
+    ----------
+    s: str
+        A string containing comma-separated fields. Each field is either
+        a numerical value, or a numerical value followed by a units string.
+        The value and the units can optionally be separated by whitespace.
+    to: list of str
+        A list of units to which the fields in the string ``s`` should be
+        converted. The length of the list is usually equal to the number
+        of fields in the string ``s``.
+        If a field has units, the corresponding ``to`` should be a compatible
+        unit (i.e. for the same physical quantity). If a field has no units,
+        the target ``to`` value can also be 'int' or 'float'.
+    strict: bool
+        If True, the length of the ``to`` list should exactly match the
+        number of fields in ``s``. The default (False) allows unequal lengths
+        and will only proceed until the shortest is exhausted.
+
+    Returns
+    -------
+    list
+        A list of int/float values read from the string s.
+        With ``strict=True`` the list will have the same length as the
+        number of fields in ``s`` and the number of items in ``to``.
+        Else, it will have the shortest length of the two.
+        Where the field contains a units designator, the value is converted
+        to the requested ``to`` units.
+        designator.Fields in the string s are separated by
+
+    Examples
+    --------
+    >>> readData('1 inch', ['mm'])
+    [25.4]
+    >>> readData('12, 13s, 14.5e3, 12 inch, 1hr, 31kg, 5MPa',
+    ...     ['int','float','kg','cm','s','g','kN/m**2'])
+    [12, 13.0, 14500.0, 30.48, 3600.0, 31000.0, 5000.0]
+
+    Warning
+    -------
+    You need to have the GNU ``units`` command installed for the unit
+    conversion to work.
+    """
     data = s.split(',')
-    if strict and len(data) != len(type):
-        raise RuntimeError("Data do not match type specifier %s\nData: '%s'" % (type, s))
-    for t, d in zip(type, data):
-        #print(t,d)
-        if len(d) == 0:
-            break
-        v = d.strip()
-        if t == 'int':
-            val = int(v)
-        elif t == 'float':
-            val = float(v)
-        else:
-            m = _re_float.match(v)
-            #print(m.start(),m.end(),len(v))
-            if m and m.end() == len(v):
-                val = float(v)
-            else:
-                val = float(units.convertUnits(v, t))
-        out.append(val)
-    return out
+    if strict and len(data) != len(to):
+        raise ValueError(f"'{s} does not match {to}")
+    return [convertData(si, ti) for ti, si in zip(to, data)]
 
 
 ###################################################

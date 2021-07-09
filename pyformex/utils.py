@@ -309,45 +309,30 @@ def deprecated_future():
 # Store the outcome of the last command
 last_command = None
 
-def system(args, *, wait=True, verbose=False, **kargs):
+def system(args, *, verbose=False, wait=True, **kargs):
     """Execute a command through the operating system.
 
-    This is a wrapper around the process.run and process.start functions,
-    aimed particularly at the pyFormex GUI user:
-
-    - there is a common interface for both functions,
-    - the `verbose` option provides effortless extra feedback,
-    - the outcome of the last command is saved for later consultation.
+    This is a wrapper around the :func:`process.run` function,
+    aimed particularly at the pyFormex GUI user. It has one extra parameter:
+    `verbose`. See :func:`process.run` for the other parameters.
 
     Parameters
     ----------
-    args: string or sequence of program arguments.
-        The command to be executed. It is passed together with `**kargs`
-        to process.run or process.start.
-    wait: bool
-        If True (default) the command is executed by process.run, waiting
-        for the outcome. If False, the command is executed by process.start,
-        returning immediately and not waiting for the result
     verbose: bool
-        If True, the command and (in case of failure, timeout or error exit)
-        a report of its outcome, are written to stdout.
-    **kargs: keyword arguments
-        Any keyword arguments accepted by :func:`process.run` (if `wait`
-        is True) or :func:`process.start` (if `wait` is False).
-        See the Python documentation for :func:`subprocess.run` for full info.
+        If True, the command, and a report of its outcome in case of failure,
+        timeout or error exit, are written to stdout.
 
     Returns
     -------
     :class:`DoneProcess` or subprocess.Popen
-        If `wait` is True, returns a :class:`DoneProcess` with the ourcome of
+        If `wait` is True, returns a :class:`DoneProcess` with the outcome of
         the command.
         If `wait` is False, returns a subprocess.Popen which can be used to
         communicate with the started subprocess.
 
     See Also
     --------
-    process.run: run a command and wait for its outcome
-    process.start: start a subprocess but do not wait for its outcome
+    process.run: run a system command in a subprocess
     command: call :func:`system` with some other defaults
 
     Examples
@@ -368,42 +353,40 @@ def system(args, *, wait=True, verbose=False, **kargs):
     args: ['False']
     Command failed to run!
     returncode: 127
-    <BLANKLINE>
 
     >>> P = system("sleep 5", timeout=1, verbose=True)
     Running command: sleep 5
     DoneProcess report
     args: ['sleep', '5']
     returncode: -1
+    stdout:
+    stderr:
     timedout: True
-    <BLANKLINE>
 
     """
     global last_command
 
     if verbose:
         print(f"Running command: {args}")
+        if pf.app:
+            pf.app.processEvents()
+
+    P = process.run(args, wait=wait, **kargs)
 
     if wait:
-        # run command and wait for result
-        last_command = P = process.run(args, **kargs)
+        last_command = P
         if verbose and (P.failed or P.timedout or P.returncode != 0):
             print(P)
-
-    else:
-        # just start the subprocess
-        P = process.start(args, **kargs)
 
     return P
 
 
-def command(cmd, verbose=True, check=True, **kargs):
+def command(args, verbose=True, check=True, **kargs):
     """Run an external command in a user friendly way.
 
-    This is equivalent with the :func:`system` function but has
-    verbose=True option on by default.
+    This is equivalent with :func:`system` with verbose=True by default.
     """
-    return system(cmd, verbose=verbose, **kargs)
+    return system(args, verbose=verbose, **kargs)
 
 
 def killProcesses(pids, signal=15):

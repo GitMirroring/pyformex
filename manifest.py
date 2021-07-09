@@ -53,43 +53,51 @@ def matchNone(regexps,target):
     return matchCount(regexps,target) == 0
 
 
-def listTree(path,listdirs=False,topdown=True,sorted=True,excludedirs=[],excludefiles=[],includedirs=[],includefiles=[],filtr=None):
+def listTree(path,listdirs=False,topdown=True,sorted=True,excludedir=[],excludefile=[],excludepath=[],includedir=[],includefile=[],includepath=[],filtr=None):
     """List all files in path.
 
     If ``dirs==False``, directories are not listed.
     By default the tree is listed top down and entries in the same directory
     are unsorted.
 
-    `exludedirs` and `excludefiles` are lists of regular expressions with
-    dirnames, resp. filenames to exclude from the result.
+    `exludedir`, `excludefile`, `excludepath` are lists of regular expressions
+    with dirnames, resp. filenames, resp. path names to exclude from the result.
 
-    `includedirs` and `includefiles` can be given to include only the
-    directories, resp. files matching any of those patterns.
+    `includedir`, `includefile`, `includepath` can be given to include only the
+    directories, resp. files, resp. paths  matching any of those patterns.
+
+    The filters are applied in the following order: excludedir, includedir,
+    excludefile, includefile, excludepath, includepath.
 
     Note that 'excludedirs' and 'includedirs' force top down handling.
     """
     filelist = []
-    if excludedirs or includedirs:
+    if excludedir or includedir:
         topdown = True
     for root, dirs, files in os.walk(path, topdown=topdown):
         if sorted:
             dirs.sort()
             files.sort()
-        if excludedirs:
-            remove = [ d for d in dirs if matchAny(excludedirs,d) ]
+        if excludedir:
+            remove = [ d for d in dirs if matchAny(excludedir,d) ]
             for d in remove:
                 dirs.remove(d)
-        if includedirs:
-            remove = [ d for d in dirs if not matchAny(includedirs,d) ]
+        if includedir:
+            remove = [ d for d in dirs if not matchAny(includedir,d) ]
             for d in remove:
                 dirs.remove(d)
         if listdirs and topdown:
             filelist.append(root)
-        if excludefiles:
-            files = [ f for f in files if not matchAny(excludefiles,f) ]
-        if includefiles:
-            files = [ f for f in files if matchAny(includefiles,f) ]
-        filelist.extend(prefixFiles(root,files))
+        if excludefile:
+            files = [ f for f in files if not matchAny(excludefile,f) ]
+        if includefile:
+            files = [ f for f in files if matchAny(includefile,f) ]
+        files = prefixFiles(root,files)
+        if excludepath:
+            files = [ f for f in files if not matchAny(excludepath,f) ]
+        if includepath:
+            files = [ f for f in files if matchAny(includepath,f) ]
+        filelist.extend(files)
         if listdirs and not topdown:
             filelist.append(root)
     if filtr:
@@ -99,13 +107,21 @@ def listTree(path,listdirs=False,topdown=True,sorted=True,excludedirs=[],exclude
 
 
 # pyFormex documentation (installed in the pyformex tree)
+SPHINX_DIR = 'pyformex/sphinx'
 DOC_FILES = listTree(
-    'pyformex/doc/html',
-    )
+    SPHINX_DIR, excludedir=['_build'],
+    excludepath=[f'{SPHINX_DIR}/ref/.*\.rst',
+                 f'{SPHINX_DIR}/pyformex\.help',
+                 f'{SPHINX_DIR}/static/.*\.png'
+    ],
+)
+#listTree(
+#    'pyformex/doc/html',
+#    )
 # + listTree(
 #     'pyformex/doc',
-#     excludedirs=['dutch','html'],
-#     includefiles=[
+#     excludedir=['dutch','html'],
+#     includefile=[
 #         'README',
 #         'Description',
 #         'COPYING',
@@ -117,9 +133,9 @@ DOC_FILES = listTree(
 # pyFormex data files (installed in the pyformex tree)
 DATA_FILES = listTree(
     'pyformex/data',
-    excludedirs=['benchmark','ply'],
-    excludefiles=['.*\.pyc','.*~$','PTAPE.*'],
-    includefiles=[
+    excludedir=['benchmark','ply'],
+    excludefile=['.*\.pyc','.*~$','PTAPE.*'],
+    includefile=[
         'README',
         'benedict_6\.jpg',
         'bifurcation\.off.gz',
@@ -148,12 +164,12 @@ DATA_FILES = listTree(
     'pyformex/scripts',
 ) + listTree(
     'pyformex/glsl',
-    includefiles=[
+    includefile=[
         '.*\.c',
     ],
 ) + listTree(
     'pyformex/fonts',
-    includefiles=[
+    includefile=[
         '.*\.png',
     ],
 )
@@ -161,15 +177,15 @@ DATA_FILES = listTree(
 # scripts to install extra programs
 EXTRA_FILES = listTree(
     'pyformex/extra',listdirs=True,
-    includedirs=[
+    includedir=[
         'calpy',
         'dxfparser',
         'gts',
         'postabq',
         'pygl2ps',
         ],
-    excludefiles=['.*~$'],
-    includefiles=[
+    excludefile=['.*~$'],
+    includefile=[
         'README',
         'Makefile',
         '.*\.sh$',
@@ -212,33 +228,33 @@ DIST_FILES = [
     'setup.cfg',
     ] + \
     listTree('pyformex',
-             includedirs=['gui','menus','plugins','opengl',
+             includedir=['gui','menus','plugins','opengl',
                           'fe','appsdir'],   # DO NOT ADD scripts HERE
-             includefiles=['.*\.py$','pyformex(rc)?$','pyformex.conf$'],
-             excludefiles=['core.py','curvetools.py','backports.py'],
+             includefile=['.*\.py$','pyformex(rc)?$','pyformex.conf$'],
+             excludefile=['core.py','curvetools.py','backports.py'],
              ) + \
     listTree('pyformex/freetype',
-             includedirs=['ft_enums'],
-             includefiles=['.*\.py$'],
+             includedir=['ft_enums'],
+             includefile=['.*\.py$'],
              ) + \
     listTree('pyformex/icons',
-             includefiles=['README','.*\.xpm$','.*\.png$','.*\.gif$']
+             includefile=['README','.*\.xpm$','.*\.png$','.*\.gif$']
              ) + \
     listTree('pyformex/lib',
-             includefiles=['.*\.c$','.*\.py$']
+             includefile=['.*\.c$','.*\.py$']
              ) + \
     listTree('pyformex/bin',
-             excludefiles=['.*~$'],
+             excludefile=['.*~$'],
              ) + \
     listTree('pyformex/examples',
-             excludedirs=['Demos'],
-             excludefiles=['.*\.pyc','.*~$',
+             excludedir=['Demos'],
+             excludefile=['.*\.pyc','.*~$',
                            ],
-             includefiles=['[_A-Z].*\.py$','apps.cat','README']
+             includefile=['[_A-Z].*\.py$','apps.cat','README']
              ) + \
     listTree('pyformex/vtk_light',
-             includedirs=['util'],
-             includefiles=['README','.*\.py$'],
+             includedir=['util'],
+             includefile=['README','.*\.py$'],
              ) + \
     DATA_FILES + \
     DOC_FILES + \
@@ -254,7 +270,7 @@ if __name__ == '__main__':
 
     todo = sys.argv[1:]
     if not todo:
-        todo = ['doc','data','dist']
+        todo = ['usage']
 
     for a in todo:
         if a == 'doc':
@@ -267,8 +283,21 @@ if __name__ == '__main__':
             print("=========OTHER_DATA========")
             for i in OTHER_DATA:
                 print('\n'.join(i[1]))
-        else:
+        elif a == 'dist':
             print("=========DIST_FILES========")
             print('\n'.join(DIST_FILES))
+        elif a == 'manifest':
+            with open('MANIFEST', 'wt') as fil:
+                fil.write('\n'.join(DIST_FILES))
+                fil.write('\n')
+            print("Created new MANIFEST")
+        else:
+            print("""\
+Usage: manifest.py CMD [...]
+where CMD is one of:
+doc data other dist manifest
+""")
+
+
 
 # End

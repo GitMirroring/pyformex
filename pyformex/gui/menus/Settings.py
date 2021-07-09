@@ -529,7 +529,6 @@ def setDirs(dircfg):
         It should be one of 'appdirs' or 'scriptdirs'.
         The config value should be a list of tuples ('label','path').
     """
-    print(f"SETDIRS {dircfg}")
     _dia = None
     _table = None
 
@@ -540,7 +539,7 @@ def setDirs(dircfg):
         title='Script paths'
 
     def insertRow():
-        fn = draw.askDirname(pf.cfg['workdir'], '*', change=False)
+        fn = draw.askDirname(pf.cfg['workdir'], change=False)
         if fn:
             _table.model().insertRows()
             _table.model()._data[-1] = [fn.name.capitalize(), fn]

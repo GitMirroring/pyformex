@@ -58,6 +58,9 @@ appsdir = pyformexdir / 'appsdir'       # can not be apps !!!
 datadir = pyformexdir / 'data'
 shaderdir = pyformexdir / 'glsl'
 bindir = pyformexdir / 'bin'
+docdir = pyformexdir / 'doc'
+sphinxdir = pyformexdir / 'sphinx'
+htmldir = sphinxdir / '_build' / 'html'
 testdir = pyformexdir / 'test'
 userconfdir = homedir / '.config' / 'pyformex'
 downloaddir = homedir / 'Downloads'
@@ -337,25 +340,8 @@ transp_nocull = False
 
 ################# help settings ##############
 [help]
-htmldir = pyformexdir / 'doc' / 'html'
-localdoc = htmldir / 'index.html'
-refman = htmldir / 'refman.html'
-tutorial = htmldir / 'tutorial.html'
-index = htmldir / 'genindex.html'
-modindex = htmldir / 'py-modindex.html'
-running = htmldir / 'running.html'
-readme = pyformexdir / 'doc' / 'README.rst'
-notes = pyformexdir / 'doc' / 'ReleaseNotes'
-license = pyformexdir / 'doc' / 'LICENSE'
-style = pyformexdir / 'doc' / 'STYLE'
 website = "http://pyformex.org"
 webdoc = website+"/doc-2.0"
-projpage = "http://savannah.nongnu.org/projects/pyformex/"
-support = "http://savannah.nongnu.org/support/?func=additem&group=pyformex"
-bugs = "http://savannah.nongnu.org/bugs/?func=additem&group=pyformex"
-links = [('pyFormex', 'pyformex.org'), ('pyFormex-dev', projpage), ('Python', 'www.python.org'), ('IBiTech-bioMMeda', 'www.biommeda.ugent.be'), ('FEops', 'www.feops.com'), ]
-docs = [('&Online documentation', webdoc), ('&Local documentation', localdoc), ('&Reference Manual', refman), ('Tutorial', tutorial), ('&Running pyFormex', running), ('&Module Index', modindex), ('&Index', index), ]
-docs2 = [('&Readme', readme), ('&ReleaseNotes', notes), ('&License', license)]
 
 
 [keys]

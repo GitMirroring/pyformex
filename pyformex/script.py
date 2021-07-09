@@ -832,13 +832,13 @@ def mkdir(path, clear=False, new=False):
     The following table gives an overview of the actions for different
     combinations of the parameters:
 
-    ======   ====  ====================  =============
-    clear    new   path does not exist   path exists
-    ======   ====  ====================  =============
-    F        F     kept as is            newly created
-    T        F     emptied               newly created
-    T/F      T     raise                 newly created
-    ======   ====  ====================  =============
+    ======  ====  ===================  =============
+    clear   new   path does not exist  path exists
+    ======  ====  ===================  =============
+    F       F     newly created        kept as is
+    T       F     newly created        emptied
+    T/F     T     newly created        raise OSError
+    ======  ====  ===================  =============
 
     Returns
     -------

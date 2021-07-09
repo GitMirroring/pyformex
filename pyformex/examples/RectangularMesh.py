@@ -24,7 +24,7 @@
 
 """RectangularMesh
 
-This example illustrates the use of the mesh_ext.rectangular function
+This example illustrates the use of the mesh.rectangle function
 and the use of seeds in generating Meshes.
 
 """

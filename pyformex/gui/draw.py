@@ -28,6 +28,7 @@ rendering capabilities of pyFormex. The full contents of this module
 is available to scripts running in the pyFormex GUI without the need
 to import it.
 """
+import textwrap
 
 import numpy as np
 from contextlib import contextmanager
@@ -324,7 +325,7 @@ def editFile(fn, exist=False):
         fn = Path(fn)
         if exist and not fn.exists():
             return
-        process.start([pf.cfg['editor'], fn])
+        process.run([pf.cfg['editor'], fn], wait=False)
     else:
         warning('No known editor was found or configured')
 
@@ -755,6 +756,57 @@ def do_after(sec, func):
     t = threading.Timer(sec, func)
     t.start()
     pf.logger.info("Started timer for %s: %s" % (sec, func))
+
+
+def monitor_qt(P):
+    """Monitor a subprocess without blocking the GUI"""
+    import subprocess
+    poll_timer = QtCore.QThread
+    with P:
+        try:
+            # Make sure qt app can continue
+            while P.poll() is None:
+                pf.app.processEvents()
+                poll_timer.msleep(20)
+            stdout, stderr = P.communicate()
+        except subprocess.TimeoutExpired as e:
+            if check:
+                raise e
+            P.kill()
+            stdout, stderr = P.communicate()
+            return process.DoneProcess(P.args, -1, stdout=stdout, stderr=stderr,
+                                       timedout=True)
+        except :
+            # Unexpected error
+            P.kill()
+            raise
+        retcode = P.poll()
+        if retcode and check:
+            raise subprocess.CalledProcessError(
+                retcode, P.args, output=stdout, stderr=stderr)
+    return process.DoneProcess(P.args, retcode, stdout=stdout, stderr=stderr)
+
+
+def runLongTask(args, finished='info', **kargs):
+    """Run a long lasting subprocess without blocking the GUI"""
+    #print(f"Starting long task: {args}")
+    kargs['wait'] = False
+    #print(f"With options: {kargs}")
+    P = utils.command(args, **kargs)
+    if P:
+        #print(P)
+        P = monitor_qt(P)
+        if finished == 'info':
+            showText(f"""..
+
+Background task has finished
+----------------------------
+Your background task has finished. The result of the process is::
+
+{textwrap.indent(str(P), '  ')}
+
+""")
+    return P
 
 
 ########################## print information ################################

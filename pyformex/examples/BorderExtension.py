@@ -81,7 +81,7 @@ def run():
 
         clear()
         draw(BL, color=yellow, bkcolor=green)
-        export(dict((f'BE-{i}':B} for i, B in enumerate(BL))
+        export(dict((f'BE-{i}', B) for i, B in enumerate(BL)))
 
         T = TriSurface.concatenate([S]+BL).fuse().compact().fixNormals('internal')
         clear()

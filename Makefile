@@ -30,6 +30,7 @@
 #
 
 PYTHON= python3
+SPHINXDIR= pyformex/sphinx
 
 .PHONY: build install
 
@@ -41,5 +42,9 @@ install:
 	${PYTHON} setup.py install
 	make -C pyformex/extra install
 
+
+# Create the Sphinx documentation
+html:
+	make -C ${SPHINXDIR} html
 
 # End

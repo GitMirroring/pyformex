@@ -31,29 +31,164 @@ from gettext import gettext as _
 import pyformex as pf
 from pyformex import utils
 from pyformex import software
+from pyformex.path import Path
 from pyformex.gui import draw
 from pyformex.gui import qtgl
+from .Settings import updateSettings
 
 
-def showFileOrURL(link):
-    """Show a html document or a text file.
+def installDocs(builddir=None, installdir=None):
+    """Build and install the html documentation
+
+    builddir is where the docs are built.
+    installdir is where the docs are installed.
+
+    """
+    build_in_source = builddir is None
+    install_in_build = installdir is None
+    # the source should always be here
+    sourcedir = pf.cfg['pyformexdir'] / 'sphinx'
+    # make sure that build dir exists and is writable
+    if builddir is None:
+        builddir = sourcedir / '_build'
+    else:
+        builddir = Path(builddir)
+    builddir.mkdir(parents=True, exist_ok=True)
+    # make sure that install dir exists and is writable
+    if installdir is None:
+        installdir = builddir / 'html'
+    else:
+        installdir = Path(installdir)
+    installdir.mkdir(parents=True, exist_ok=True)
+    #
+    draw.showInfo(f"""..
+
+Building local documentation
+----------------------------
+I will now build the local documentation in ::
+
+  {builddir}
+
+and install it in ::
+
+ {installdir}
+
+As this is a lengthy process (especially if you are building
+for the first time), I will run it in the background
+and notify you when it's ready.
+""")
+    if build_in_source:
+        cmd = f'make -C {sourcedir} html'
+        P = draw.runLongTask(cmd)
+        print(f"Return with value {P.returncode}")
+    else:
+        showError("Can not build documentation now")
+        return
+    updateSettings({'htmldir': installdir}, save=True)
+    menu_enabler(pf.GUI.menu)
+
+
+def askBuildDir():
+    """Ask the builddir from the user"""
+    import getpass
+    username = getpass.getuser()
+    if username == 'root':
+        prefix = Path('/usr/local')
+    else:
+        prefix = Path.home() / '.local'
+    builddir = prefix / 'share'/ 'doc' / 'pyformex' / 'sphinxbuild'
+    draw.showInfo(f"""..
+
+This will build the HTML documentation for pyFormex. You will be asked
+where the documentation is to be built and placed.
+The default is {builddir}, and in most cases you can just accept it.
+Make sure the path is writable though.
+If you are on a multiuser system and have root access, you may want to
+build as root and put the docs in a sharable path.
+""")
+    return draw.askDirname(builddir, change=False)
+
+
+def buildHtmlDocs():
+    """Build the html documentation
+
+    """
+    required = {
+        'System': {
+            'pyFormex_installtype': 'G',
+        },
+        'Modules': {
+            'docutils': '>= 0',
+            'sphinx': '>= 1.4',
+        },
+        'Externals': {
+            'sphinx-build': '>= 1.4',
+        },
+    }
+    # CHECK SOFT
+    result, s = software.checkSoftware(required, report=True)
+    print(s)
+    if pf.installtype == 'G':
+        # build and install in sources
+        builddir = installdir = None
+    elif pf.installtype in 'RD':
+        showError("Can not build documentation now")
+        return
+        # build and install in pf.cfg['sphinxbuilddir'] or user defined
+        builddir = pf.cfg['sphinxbuilddir']
+        if not builddir.is_writable_dir():
+            builddir = askBuildDir()
+            if builddir is None:
+                return
+        installdir = None
+    installDocs(builddir, installdir)
+
+
+def showLocalURL(filename):
+    """Show a html document in the local html dir.
 
     Parameters
     ----------
-    link: filename or URL
-        If it is an URL validated by :func:`utils.okURL` or ends with
-        '.html', it is passed to the browser using :func:`gui.draw.showURL`,
-        else it is shown in a pyFormex window using :func:`gui.draw.showFile`.
+    filename: str
+        Path of the file relative to pf.cfg['htmldir']
     """
-    print(link)
-    ok = utils.okURL(link)
-    if not ok and link.endswith('.html'):
-        link = f"file:{link}"
-        ok = True
-    if ok:
-        draw.showURL(link)
-    else:
-        draw.showFile(link)
+    path = pf.cfg['htmldir'] / filename
+    draw.showURL(f"file:{path}")
+
+
+def searchIndex():
+    """Search text in pyFormex refman index.
+
+    Asks a pattern from the user and searches for it the index of the
+    local pyFormex documentation. Displays the results in the browser.
+    """
+    from pyformex.gui.draw import _I
+    res = draw.askItems([
+        _I('text', '', text='String to search'),
+        ])
+
+    if res:
+        showLocalURL(f"search.html?q={res['text']}&check_keywords=yes&area=default")
+        # url = f"file://{pf.cfg['htmldir']}/search.html?q={res['text']}&check_keywords=yes&area=default"
+        # pf.verbose(3, url)
+        # draw.showURL(url)
+
+
+def searchText():
+    """Search text in pyFormex source files.
+
+    Asks a pattern from the user and searches for it through all
+    the pyFormex source files.
+    """
+    from pyformex.gui.draw import _I
+    res = draw.askItems([
+        _I('pattern', '', text='String to grep'),
+        _I('options', '', text='Options', tooltip="Some cool options: -a (extended search), -i (ignore case), -f (literal string), -e (extended regexp)"),
+        ])
+
+    if res:
+        out = utils.grepSource(relative=False, **res)
+        draw.showText(out, mono=True) #, modal=False)
 
 
 def catchAndDisplay(expression):
@@ -161,61 +296,74 @@ def cookie():
     roll(_cookies)
 
 
-def searchText():
-    """Search text in pyFormex source files.
+def _L(text, url):
+    """Define a menu_item that is a local html file"""
+    return (text, showLocalURL, {'data': str(url)})
 
-    Asks a pattern from the user and searches for it through all
-    the pyFormex source files.
-    """
-    from pyformex.gui.draw import _I
-    res = draw.askItems([
-        _I('pattern', '', text='String to grep'),
-        _I('options', '', text='Options', tooltip="Some cool options: -a (extended search), -i (ignore case), -f (literal string), -e (extended regexp)"),
-        ])
+def _F(text, url):
+    """Define a menu_item that is an text file"""
+    return (text, draw.showFile, {'data': str(url)})
 
-    if res:
-        out = utils.grepSource(relative=False, **res)
-        draw.showText(out, mono=True, modal=False)
+def _U(text, url):
+    """Define a menu_item that is an URL link"""
+    return (text, draw.showURL, {'data': str(url)})
 
+docdir = pf.cfg['docdir']
 
-def searchIndex():
-    """Search text in pyFormex refman index.
+localdoc = [
+    _L('&Local documentation', 'index.html'),
+    _L('&Reference Manual', 'refman.html'),
+    _L('&Tutorial', 'tutorial.html'),
+    _L('&Running pyFormex', 'running.html'),
+    _L('&Module Index', 'py-modindex.html'),
+    _L('&Index', 'genindex.html'),
+]
+distdoc = [
+    _F('&Readme', docdir / 'README.rst'),
+    _F('&ReleaseNotes', docdir / 'ReleaseNotes'),
+    _F('&License', docdir / 'LICENSE'),
+]
 
-    Asks a pattern from the user and searches for it the index of the
-    local pyFormex documentation. Displays the results in the browser.
-    """
-    from pyformex.gui.draw import _I
-    res = draw.askItems([
-        _I('text', '', text='String to search'),
-        ])
+savannah = 'http://savannah.nongnu.org/'
+links = [
+    _U('pyFormex', 'http://pyformex.org'),
+    _U('pyFormex development', 'https://gitlab.com/bverheg/pyformex'),
+    _U('pyFormex issues', 'https://gitlab.com/bverheg/pyformex/-/issues'),
+    ('pyFormex @Savannah', [
+        _U('project page', savannah + 'projects/pyformex/'),
+        _U('support', savannah + 'support/?func=additem&group=pyformex'),
+        _U('bugs', savannah + 'bugs/?func=additem&group=pyformex'),
+    ]),
+    _U('Python', 'https://python.org'),
+]
 
-    if res:
-        print("file://%s/doc/html/search.html?q=%s&check_keywords=yes&area=default" % (pf.cfg['pyformexdir'], res['text']))
-        draw.showURL("file://%s/doc/html/search.html?q=%s&check_keywords=yes&area=default" % (pf.cfg['pyformexdir'], res['text']))
-
-
-
-DocsMenuData = [(k, showFileOrURL, {'data': str(v)}) for k, v in pf.cfg['help/docs']]
-Docs2MenuData = [(k, draw.showFile, {'data': str(v)}) for k, v in pf.cfg['help/docs2']]
-LinksMenuData = [(k, draw.showURL, {'data': f'http:{v}'}) for k, v in pf.cfg['help/links']]
-
-
-MenuData = (_('&Help'), [
-    DocsMenuData[0],
+MenuData = ('&Help', [
+    _U('&Online documentation', pf.cfg['help/webdoc']),
     ('---', None),
-    ] + DocsMenuData[1:] + [
-    (_('&Search in index'), searchIndex),
-    (_('&Search in source'), searchText),
-    (_('&Current Application'), draw.showDoc),
+    ('&Build local documentation', buildHtmlDocs),
+] + localdoc + [
+    ('&Search in index', searchIndex),
+    ('&Search in source', searchText),
+    ('&Current Application', draw.showDoc),
     ('---', None),
-    ] + Docs2MenuData + [
-    (_('&Detected Software'), detected),
-    (_('&OpenGL Format'), opengl),
-    (_('&Fortune Cookie'), cookie),
-    (_('&Favourite Links'), LinksMenuData),
-    (_('&People'), developers),
-    (_('&About'), about),
-    ])
+] + distdoc + [
+    ('&Detected Software', detected),
+    ('&OpenGL Format', opengl),
+    ('---', None),
+    ('&Important Links', links),
+    ('&Fortune Cookie', cookie),
+    ('&People', developers),
+    ('---', None),
+    ('&About', about),
+])
+
+
+def menu_enabler(menu):
+    ok = pf.cfg['htmldir'].exists()
+    m = menu['&Help']
+    items = [ i[0] for i in localdoc ] + [ '&Search in index' ]
+    for item in items:
+        m[item].setEnabled(ok)
 
 
 def DevLinksMenuData():
@@ -229,16 +377,15 @@ def DevLinksMenuData():
     devapp = devdir / "scripts-apps.rst"
     devextra = devdir / "install-extra.rst"
     developer = [
-        ('Developer HOWTO', devhowto),
-        ('Scripts versus Apps', devapp),
-        ('pyFormex coding style guide', devstyle),
-        ('pyFormex TODO list', devtodo),
-        ('Installation of extra software', devextra),
-        ('Numpy documentation guidelines', 'https://numpydoc.readthedocs.io/en/latest/format.html#docstring-standard'),
-        ('re-structured text (reST)', 'http://docutils.sourceforge.io/rst.html')
+        _F('Developer HOWTO', devhowto),
+        _F('Scripts versus Apps', devapp),
+        _F('pyFormex coding style guide', devstyle),
+        _F('pyFormex TODO list', devtodo),
+        _F('Installation of extra software', devextra),
+        _U('Numpy documentation guidelines', 'https://numpydoc.readthedocs.io/en/latest/format.html#docstring-standard'),
+        _U('re-structured text (reST)', 'http://docutils.sourceforge.io/rst.html')
         ]
-    # Note : all option values are files or urls
-    return [(k, showFileOrURL, {'data': str(v)}) for k, v in developer]
+    return developer
 
 
 ################### extra software installers ##################
@@ -246,8 +393,9 @@ def DevLinksMenuData():
 def install_external(pkgdir, prgname):
     extdir = pf.cfg['pyformexdir'] / 'extra' / pkgdir
     P = utils.system("cd %s; make && gksu make install" % str(extdir), shell=True)
+    print(f"RETURN {P.returncode}")
     if P.returncode:
-        info = P.stdout
+        info = P.stdout + P.stderr
     else:
         if utils.External.has(prgname, force=True):
             info = "Succesfully installed %s" % pkgdir
@@ -267,7 +415,7 @@ def install_gts():
 
 
 
-if pf.installtype in 'SG':
+if pf.installtype == 'G':
 
     MenuData[1].extend([
         ('---', None),

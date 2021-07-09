@@ -29,6 +29,7 @@ Check that the files in MANIFEST are valid for distribution.
 This is done separately from the MANIFEST creator, because manifest.py
 is also included in the distribution, while this scipt is not.
 """
+import sys
 
 def gitRepo(path='.'):
     import git
@@ -38,7 +39,6 @@ def gitRepo(path='.'):
 def gitFileStatus(repo,files=None):
     status = {}
     st = repo.git.status(porcelain=True)
-    #print st
     for line in st.split('\n'):
         st = line[:2]
         fn = line[3:]
@@ -51,8 +51,6 @@ def gitFileStatus(repo,files=None):
 
 def get_manifest_files():
     return [ f.strip('\n') for f in open('MANIFEST').readlines() if not f.startswith('#')]
-
-
 
 
 def printfiles(files):
@@ -82,12 +80,18 @@ def checkFileStatus(status):
 if __name__ == '__main__':
 
     files = get_manifest_files()
+    print("="*70)
     print("Checking %s manifest files" % len(files))
 
     repo = gitRepo()
     status = gitFileStatus(repo)
-    #print status
+    status = filterFileStatus(status, files)
     checkFileStatus(status)
+    if any(status.values()):
+        print("-"*70)
+        print("!!! YOU SHOULD FIX THESE PROBLEMS FIRST !!!")
+        sys.exit(1)
+    print("="*70)
 
 
 # End

@@ -1053,7 +1053,7 @@ def fmtBeamSection(section, setname):
     - matname, optional: if specified, a BEAM SECTION is formatted,
       else, a BEAM GENERAL SECTION (see :func:`fmtGeneralBeamSection`)
     - sectiontype: 'ARBITRARY', 'BOX', 'CIRC', 'HEX', 'I', 'L', 'PIPE',
-     'RECT', 'TRAPEZOID' or 'ELBOW'
+      'RECT', 'TRAPEZOID' or 'ELBOW'
     - data: list of tuples: data corresponding with the sectiontype.
     - poisson
     - transverseshearstiffness
@@ -1061,7 +1061,6 @@ def fmtBeamSection(section, setname):
     See Also
     --------
     fmtGeneralBeamSection: formats the BEAM GENERAL SECTION
-
     """
     if section.matname is None:
         return fmtGeneralBeamSection(section, setname)
@@ -2675,7 +2674,7 @@ class Step(Dict):
     analysis: str
         The analysis type: one of the values in :attr:`analysis_types`.
     name: str
-        A name given to the step, for reference. It is added to the *STEP
+        A name given to the step, for reference. It is added to the STEP
         command.
     time: float | list of floats
         The required parameters for the analysis type:
@@ -2705,9 +2704,9 @@ class Step(Dict):
         Defines specific result records for this step (in addition to the
         global ones).
     options: str
-        A string to be added on the *STEP command
+        A string to be added on the STEP command
     heading: str
-        A (multiline) string to be added below the *STEP command and
+        A (multiline) string to be added below the STEP command and
         before the analysis type command.
     analysisOptions:str
         A multiline string to be added at the step level below the line
