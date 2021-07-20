@@ -288,9 +288,10 @@ ci_install: ${PKGDIR}/${PKG}
 	ls ${PKGDIR}
 	tar xvzf ${PKGDIR}/${PKG} ;\
 	cd ${PKGVER} ;\
-	ls *akefile ;\
-	make -f Makefile build ;\
-	${SUDO} make -f Makefile install
+	ls
+#*akefile ;\#
+#	make -f Makefile build ;\
+#	${SUDO} make -f Makefile install
 
 ci_test: /usr/local/bin/pyformex
 	cd; pwd; mkdir -p _test; cd _test; pwd ; \
