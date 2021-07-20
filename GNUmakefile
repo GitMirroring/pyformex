@@ -279,17 +279,18 @@ latest: ${PKGDIR}/${LATEST}
 
 # For CI pipeline
 ci_build:
-	make cleandist
-	make manpages
-	make sdist
-	make clean
+	make -f GNUmakefile cleandist
+	make -f GNUmakefile manpages
+	make -f GNUmakefile sdist
+	make -f GNUmakefile clean
 
 ci_install: ${PKGDIR}/${PKG}
 	ls ${PKGDIR}
 	tar xvzf ${PKGDIR}/${PKG} ;\
 	cd ${PKGVER} ;\
-	make build ;\
-	${SUDO} make install
+	ls *akefile ;\
+	make -f Makefile build ;\
+	${SUDO} make -f Makefile install
 
 ci_test: /usr/local/bin/pyformex
 	cd; pwd; mkdir -p _test; cd _test; pwd ; \
@@ -378,15 +379,11 @@ stats:
 	make -C stats
 
 # Create the Sphinx documentation
-html:
-	make -C ${SPHINXDIR} html
-	@echo "Remember to do 'make incdoc' to make the new docs available in pyformex-svn"
+#html:
+#	make -C ${SPHINXDIR} html
 
-incdoc:
-	make -C ${SPHINXDIR} incdoc
-
-latexpdf:
-	make -C ${SPHINXDIR} latexpdf
+#latexpdf:
+#	make -C ${SPHINXDIR} latexpdf
 
 # Publish the documentation on the website
 
