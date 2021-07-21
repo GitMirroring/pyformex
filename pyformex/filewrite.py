@@ -171,7 +171,7 @@ def writeOFF(fn, mesh):
         plex = np.full_like(elems[:, :1], nplex)
         elemdata = np.column_stack([plex, elems])
         writeData(fil, elemdata, fmt='%i', sep=' ')
-    pf.verbose(2, f"File size: {fn.size()} bytes")
+    pf.verbose(2, f"File size: {fn.size} bytes")
 
 
 def writeOBJ(fn, mesh, name=None):
@@ -228,7 +228,7 @@ def writeOBJ(fn, mesh, name=None):
         for e in elems+1:   # .obj format starts at 1
             fil.write(s % tuple(e))
         fil.write('# End\n')
-    pf.verbose(2, f"File size: {fn.size()} bytes")
+    pf.verbose(2, f"File size: {fn.size} bytes")
 
 
 def writePLY(fn, coords, faces=None, *, edges=False, comment=None,
@@ -367,7 +367,7 @@ def writePLY(fn, coords, faces=None, *, edges=False, comment=None,
                 fil.write(elemdata.tobytes())
             else:
                 writeData(fil, elemdata, fmt='%i', sep=' ')
-    pf.verbose(2, f"File size: {fn.size()} bytes")
+    pf.verbose(2, f"File size: {fn.size} bytes")
 
 
 # Output of surface file formats
@@ -419,7 +419,7 @@ def writeGTS(fn, surf):
         writeData(fil, edges+1, fmt='%i', sep=' ')
         writeData(fil, faces+1, fmt='%i', sep=' ')
         writeText(fil, f"#GTS file written by {pf.Version()}\n")
-    pf.verbose(2, f"File size: {fn.size()} bytes")
+    pf.verbose(2, f"File size: {fn.size} bytes")
 
 
 def writeSTL(fn, x, n=None, binary=False, color=None):
@@ -509,7 +509,7 @@ def writeSTL(fn, x, n=None, binary=False, color=None):
             write_stl_bin(fil, x, color)
         else:
             write_stl_asc(fil, x)
-    pf.verbose(2, f"File size: {fn.size()} bytes")
+    pf.verbose(2, f"File size: {fn.size} bytes")
 
 
 def write_stl_bin(fil, x, color=None):
@@ -641,13 +641,13 @@ def writeData(fil, data, fmt=None, sep='', end='\n'):
     >>> f = Path('test_filewrite.out')
     >>> with f.open('wb') as fil:
     ...     writeData(fil,i,sep=' ')
-    >>> f.size()
+    >>> f.size
     35
     >>> print(f.read_text())
     1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0
     >>> with f.open('wb') as fil:
     ...     writeData(fil,i,fmt='%.4f',sep=' ')
-    >>> f.size()
+    >>> f.size
     63
     >>> print(f.read_text())
     1.0000 0.0000 0.0000
@@ -710,7 +710,7 @@ def writeIData(fil, data, fmt, ind=1, sep=' ', end='\n'):
     >>> f = Path('test_filewrite.out')
     >>> with f.open('wb') as fil:
     ...     writeIData(fil,i,fmt='%.4f',sep=' ')
-    >>> f.size()
+    >>> f.size
     72
     >>> print(f.read_text())
     1  1.0000 0.0000 0.0000

@@ -1512,12 +1512,12 @@ def gzip(filename, gzipped=None, remove=True, level=5, compr='gz'):
     >>> f = Path('./test_gzip.out')
     >>> f.write_text('This is a test\n'*100)
     1500
-    >>> print(f.size())
+    >>> print(f.size)
     1500
     >>> g = gzip(f)
     >>> print(g)
     test_gzip.out.gz
-    >>> print(g.size())
+    >>> print(g.size)
     60
     >>> f.exists()
     False

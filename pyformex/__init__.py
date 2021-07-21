@@ -93,25 +93,38 @@ def human_version(v):
 
 if sys.hexversion < minimal_version:
     # Older than minimal
-    startup_warnings += """
+    y = human_version(sys.hexversion)
+    m = human_version(minimal_version)
+    startup_warnings += f"""
 #######################################################################
-##  Your Python version is %s, but pyFormex requires Python >= %s. ##
+##  Your Python version is {y}, but pyFormex requires Python >= {m}. ##
 ##  We advice you to upgrade your Python version.                    ##
 #######################################################################
-""" % (human_version(sys.hexversion), human_version(minimal_version))
+"""
     print(startup_warnings)
     sys.exit()
 
 if sys.hexversion & 0xFFFF0000 > target_version:
     # Major,minor newer than target:
-    startup_warnings += """
+    y = human_version(sys.hexversion)
+    t = human_version(target_version)
+    startup_warnings += f"""
 #######################################################################
-##  Your Python version is %s, but pyFormex has only been tested    ##
-##  with Python <= %s. We expect pyFormex to run correctly with     ##
+##  Your Python version is {y}, but pyFormex has only been tested    ##
+##  with Python <= {t}. We expect pyFormex to run correctly with     ##
 ##  your Python version, but if you encounter problems, please       ##
 ##  contact the developers at http://pyformex.org.                   ##
 #######################################################################
-""" % (human_version(sys.hexversion), human_version(minimal_version))
+"""
+
+###################################################################
+## Load Path class
+##################
+
+from pyformex.path import Path
+
+# Placeholder for excutable, if pyformex: filled in by startup.py
+executable = Path(sys.executable)
 
 #### Detect install type ########
 
@@ -128,17 +141,14 @@ if sys.hexversion & 0xFFFF0000 > target_version:
 #           be used to install/uninstall. The builtin pyFormex removal is
 #           deactivated.
 #
-
 installtype = 'R'
 
-# DO NOT USE Path here!!! We need to defer import of Path
-# until the options have been parsed
-pyformexdir = os.path.dirname(__file__)
-parentdir = os.path.dirname(pyformexdir)
-if os.path.exists(os.path.join(parentdir, '.git')):
+pyformexdir = Path(__file__).parent
+if (pyformexdir.parent / '.git').exists():
     installtype = 'G'
 
 ########## start the logger ####################
+# TODO: this is work in progress
 LOGGING = {
     'version': 1,
     'disable_existing_loggers': False,
@@ -204,19 +214,19 @@ if installtype == 'G':
         return P.returncode, out, err
 
     # Clean the source tree
-    source_clean = os.path.join(pyformexdir, 'source_clean')
-    if os.path.exists(source_clean):
+    source_clean = pyformexdir / 'source_clean'
+    if source_clean.exists():
         try:
             import importlib
             suffix = importlib.machinery.EXTENSION_SUFFIXES[0]
-            cmd = "%s --keep_modules '*%s'" % (source_clean, suffix)
+            cmd = f"{source_clean} --keep_modules '*{suffix}'"
             run_cmd(cmd)
         except Exception:
             print(f"Error while executing {source_clean}\n"
                   "Ignore error and continue")
 
     # Running from source tree: make sure the compiled libraries are up-to-date
-    libdir = os.path.join(pyformexdir, 'lib')
+    libdir = pyformexdir / 'lib'
 
     def checkLibraries():
         # find extension used by compiled library (.so)
@@ -226,12 +236,10 @@ if installtype == 'G':
             ext = '.so'
         msg = ''
         for lib in libraries:
-            src = os.path.join(libdir, lib) + '.c'
-            obj = os.path.join(libdir, lib) + ext
-            if not os.path.exists(
-                obj
-            ) or os.stat(obj).st_mtime < os.stat(src).st_mtime:
-                msg += "\nThe compiled library '%s' is not up to date!" % lib
+            src = libdir / lib + '.c'
+            obj = libdir / lib + ext
+            if not obj.exists() or obj.mtime < src.mtime:
+                msg += f"\nThe compiled library '{lib}' is not up to date!"
         return msg
 
     msg = checkLibraries()
@@ -239,25 +247,25 @@ if installtype == 'G':
         print(msg)
         print("Rebuilding pyFormex libraries, please wait")
         target = 'lib3'
-        cmd = "cd %s/..; make %s" % (pyformexdir, target)
+        cmd = f"cd {pyformexdir.parent}; make {target}"
         print(f"Running command: {cmd}")
-        os.system(cmd)
+        run_cmd(cmd)
         msg = checkLibraries()
 
     if msg:
         # No success
-        msg += """
+        msg += f"""
 
-I had a problem rebuilding the libraries in %s/lib.
+I had a problem rebuilding the libraries in {libdir}.
 You should probably exit pyFormex, fix the problem first and then restart pyFormex.
-""" % pyformexdir
+"""
     startup_warnings += msg
 
     # Set the proper revision number when running from git sources
 
     def set_revision():
         global __revision__
-        cmd = 'cd %s && git describe --always' % pyformexdir
+        cmd = f'cd {pyformexdir} && git describe --always'
         sta, out, err = run_cmd(cmd)
         if sta == 0:
             __revision__ = out.split('\n')[0].strip()
@@ -437,15 +445,6 @@ if len(sys.argv) > 1 and sys.argv[1].endswith('pyformex'):
     if not parseOptions(sys.argv[2:]):
         sys.exit(1)
 
-###################################################################
-## Load Path class
-##################
-
-from pyformex.path import Path
-
-# Placeholder for excutable, if pyformex: filled in by startup.py
-executable = Path(sys.executable)
-
 ############################################################################
 ###  Load default configuration
 ### (pyFormex does not work if not loaded)
@@ -455,8 +454,6 @@ from pyformex.config import Config  # noqa: E402
 
 # Create a config instance
 cfg = Config()
-# Make pyformexdir a Path and set in the cfg
-pyformexdir = Path(pyformexdir)
 cfg['pyformexdir'] = pyformexdir
 # load the factory defaults
 defaults = cfg['pyformexdir'] / 'pyformexrc'

@@ -877,6 +877,7 @@ class Path(str):
         """
         return os.chmod(self, mode)
 
+    @property
     def stat(self):
         """
         Return the full stat info for the file.
@@ -894,31 +895,35 @@ class Path(str):
         """
         return os.stat(self)
 
+    @property
     def mtime(self):
         """
         Return the (UNIX) time of last change
         """
-        return self.stat().st_mtime
+        return self.stat.st_mtime
 
+    @property
     def size(self):
         """
         Return the file size in bytes
         """
-        return self.stat().st_size
+        return self.stat.st_size
 
+    @property
     def owner(self):
         """
         Return the login name of the file owner.
         """
         import pwd
-        return pwd.getpwuid(self.stat().st_uid).pw_name
+        return pwd.getpwuid(self.stat.st_uid).pw_name
 
+    @property
     def group(self):
         """
         Return the group name of the file gid.
         """
         import grp
-        return grp.getgrgid(self.stat().st_gid).gr_name
+        return grp.getgrgid(self.stat.st_gid).gr_name
 
     def open(self, mode='r', buffering=-1, encoding=None, errors=None):
         """

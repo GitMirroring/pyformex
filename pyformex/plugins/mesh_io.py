@@ -96,7 +96,7 @@ def writeMesh(fn, M):
     points = M.coords
     cells = { cell_type: M.elems }
     meshio.write_points_cells(fn, points, cells)
-    pf.verbose(2, f"File size: {fn.size()} bytes")
+    pf.verbose(2, f"File size: {fn.size} bytes")
 
 
 # End
