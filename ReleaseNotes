@@ -27,7 +27,21 @@
 	  version with support for Python2.x was pyFormex 1.0.7.
 	  Although the functionality of version 2.0 has is not very
 	  different from that of 1.0.7, we choose to give it a new
-	  major version to highlight the move to only Python3.
+	  major version to highlight the move to Python3 only.
+
+
+pyFormex 2.6 Releasenotes
+=========================
+- Local html documentation is no longer contained in the distribution,
+  but can be built from the Help menu.
+- process.Process class is replaced with process.run function
+- gui.draw.runLongTask runs a background process without waiting and
+  without blocking the GUI.
+- new implementation of elements module. Most elements now support the
+  subdivision
+- support for many more Mesh export/import formats
+- revised Geometry menu
+- Many functional improvements, bug fixes and documentation enhancements
 
 
 pyFormex 2.5 Releasenotes

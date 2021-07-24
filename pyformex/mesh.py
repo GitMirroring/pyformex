@@ -1157,7 +1157,6 @@ class Mesh(Geometry):
                [1, 0]])
 
         """
-
         return self.elems.getFreeEntities(level, return_indices)
 
 

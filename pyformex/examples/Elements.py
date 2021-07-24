@@ -70,10 +70,10 @@ def showElement(eltype, options):
 
     if ndim == 3:
         view('iso')
-        smoothwire()
+        #smoothwire()
     else:
         view('front')
-        smoothwire()
+        #smoothwire()
 
     if options['Reverse']:
         M = M.reverse()
@@ -120,8 +120,8 @@ def showElement(eltype, options):
         M = M.getBorderMesh()
 
     if options['Show nodes']:
-        draw(M.coords)
-        drawNumbers(M.coords)
+        draw(M.coords, marksize=8)
+        drawNumbers(M.coords, gravity='NE')
         if M.level() == 1:
             brd = M.borderNodes()
             draw(M.coords[brd], marksize=10)

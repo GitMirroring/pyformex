@@ -847,6 +847,24 @@ class Geometry(ABC):
             return np.unique(self.prop)
 
 
+    def propDict(self):
+        """Return a dict with the elements grouped per prop value.
+
+        Returns
+        -------
+        dict
+            A dict where the keys are the unique prop values and the
+            values are the lists of element numbers having that prop value.
+            The dict is empty if the object doen't have prop numbers.
+
+        """
+        if self.prop is None:
+            return {}
+        else:
+            return dict([(v, np.where(self.prop == v)[0])
+                         for v in self.propSet()])
+
+
     def whereProp(self, prop):
         """Find the elements having some property value.
 

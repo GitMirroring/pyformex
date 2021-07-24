@@ -48,9 +48,11 @@ from pyformex.mesh import Mesh    # noqa: F401    (used in doctests)
 from pyformex import arraytools as at
 from pyformex import utils
 
+from pyformex.plugins.neu_exp import writeNEU
+
 
 __all__ = ['writePGF', 'writeOFF', 'writeOBJ', 'writePLY', 'writeGTS',
-           'writeSTL', 'writeData', 'writeIData']
+           'writeSTL', 'writeNEU', 'writeData', 'writeIData']
 
 
 def writePGF(filename, objects, sep=' ', mode='w', shortlines=False,
@@ -125,6 +127,8 @@ def writeOFF(fn, mesh):
     ----------
     fn: :term:`path_like`
         The output file name, commonly having a suffix '.off'.
+        If the suffix ends on '.gz' or '.bz2', the file will transparently
+        be compressed during writing.
     mesh: Mesh
         The Mesh to write to the file.
 
@@ -181,6 +185,8 @@ def writeOBJ(fn, mesh, name=None):
     ----------
     fn: :term:`path_like`
         The output file name, commonly having a suffix '.obj'.
+        If the suffix ends on '.gz' or '.bz2', the file will transparently
+        be compressed during writing.
     mesh: :class:`Mesh`
         The Mesh to write to the file.
     name: str, optional
@@ -240,8 +246,8 @@ def writePLY(fn, coords, faces=None, *, edges=False, comment=None,
     ----------
     fn: :term:`path_like`
         The output file name, commonly having a suffix '.ply'.
-        If the name ends in '.gz. or '.bz2', the file will tranasparently
-        be compressed.
+        If the suffix ends on '.gz' or '.bz2', the file will transparently
+        be compressed during writing.
     coords: :term:`coords_like` | :class:`Mesh`
         A float array (ncoords, 3) with the coordinates of all vertices.
         As a convenience, if a :class:`Mesh` is specified, the coords and faces
@@ -379,6 +385,8 @@ def writeGTS(fn, surf):
     ----------
     fn: :term:`path_like`
         The output file name, commonly having a suffix '.gts'.
+        If the suffix ends on '.gz' or '.bz2', the file will transparently
+        be compressed during writing.
     surf: TriSurface
         The TriSurface to write to the file.
 
@@ -430,6 +438,8 @@ def writeSTL(fn, x, n=None, binary=False, color=None):
     fn: :term:`path_like`
         The output file name, commonly having a suffix '.stl' or
         '.stla' (for ascii output) or '.stlb' (for binary output).
+        If the suffix ends on '.gz' or '.bz2', the file will transparently
+        be compressed during writing.
     x: Coords | Formex
         A Coords or Formex with shape (ntriangles,3,3) holding the coordinates of
         the vertices of the triangles to write to the file.

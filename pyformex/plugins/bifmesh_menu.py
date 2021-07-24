@@ -691,7 +691,6 @@ def writeMeshFile():
     cfd = named('CFD_lumen_model')
     n, E = cfd.coords, cfd.elems
     cfdmesh = Mesh(n, concatenate(E)).reverse()  # all elements had negative volume!
-    from pyformex.plugins.neu_exp import write_neu
     types = ['pgf', 'neu', 'inp']
     fn = askNewFilename(pf.cfg['workdir'], types)
     if fn:
@@ -704,8 +703,8 @@ def writeMeshFile():
                 from pyformex.plugins.fe_abq import exportMesh
                 exportMesh(fn, cfdmesh, 'C3D8R')
             if ftype == 'neu':
-                from pyformex.plugins.neu_exp import write_neu
-                write_neu(fil=fn, mesh=cfdmesh, bcsets=None, heading='generated with pyFormex')
+                from pyformex.filewrite import writeNEU
+                writeNEU(fn, cfdmesh)
 
 
 def surfMesh():

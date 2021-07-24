@@ -24,216 +24,255 @@
 """Gambit neutral file exporter.
 
 This module contains some functions to export
-pyFormex mesh models to Gambit neutral files.
-
+pyFormex mesh models to a Gambit neutral file.
 """
-
 from time import strftime, gmtime
-from numpy import *
+import numpy as np
 
-from pyformex import Path
-from pyformex.plugins import tetgen
+import pyformex as pf
+from pyformex import utils
+from pyformex import arraytools as at
+from pyformex.path import Path
 
 # Gambit starts counting at 1 for elements and nodes
-# this defines the offset for nodes (nofs), elements (eofs) and faces (fofs
-nofs, eofs, fofs=1, 1, 1
+# this defines the offset for nodes (nofs), elements (eofs) and faces (fofs)
+nofs, eofs, fofs = 1, 1, 1
 
-def writeHeading(fil, nodes, elems, nbsets=0, heading=''):
-    """Write the heading of the Gambit neutral file.
+# Element type translation from pyFormex to Gambit neutral
+pyf_neu_eltype = {
+    'line2': (1, 2),
+    'line3': (1, 3),
+    'quad4': (2, 4),
+    'quad8': (2, 8),
+    'quad9': (2, 9),
+    'tri3':  (3, 3),
+    'tri6':  (3, 6),
+    # 'tri7':  (3, 7),  # NA
+    'hex8': (4, 8),
+    'hex20': (4, 20),
+    'hex27': (4, 27),
+    'wedge6': (5, 6),
+    # 'wedge15': (5, 15),  # NA
+    # 'wedge18': (5, 18),  # NA
+    'tet4': (6, 4),
+    'tet10': (6, 10),
+    # 'pyram5': (7, 5),  # NA
+    # 'pyram13': (7, 13),  # NA
+    # 'pyram14': (7, 14),  # NA
+    # 'pyram18': (7, 18),  # NA
+    # 'pyram19': (7, 19),  # NA
+}
 
-    `nbsets`: number of boundary condition sets (border patches).
-    """
-    fil.write("        CONTROL INFO 2.4.6\n")
-    fil.write("** GAMBIT NEUTRAL FILE\n")
-    fil.write('%s\n' %heading)
-    fil.write('PROGRAM:                Gambit     VERSION:  2.4.6\n')
-    fil.write(strftime('%d %b %Y    %H:%M:%S\n', gmtime()))
-    fil.write('     NUMNP     NELEM     NGRPS    NBSETS     NDFCD     NDFVL\n')
-    fil.write('%10i%10i%10i%10i%10i%10i\n' % (shape(nodes)[0], shape(elems)[0], 1,  nbsets, 3, 3))
+# This is the order of the gambit nodes in pyFormex !!!!
+neu_pyf_order = {
+    'quad8': (0, 2, 4, 6, 1, 3, 5, 7),
+    'quad9': (0, 2, 4, 6, 1, 3, 5, 7, 8),
+    'tri6': (0, 2, 4, 1, 3, 5),
+    'hex8': (0, 1, 3, 2, 4, 5, 7, 6),
+    'hex20': (0,2,7,5, 12,14,19,17, 1,4,6,3, 13,16,18,15, 8,9,11,10),
+    'tet10': (0, 2, 5, 9, 1, 3, 6, 4, 8, 7),
+}
+
+# This is the order of the gambit faces in pyFormex !!!!
+pyf_neu_faces = {
+    'hex8': (3, 1, 0, 2, 4, 5),
+    'hex20': (3, 1, 0, 2, 4, 5),
+    'hex27': (3, 1, 0, 2, 4, 5),
+    'wedge6': 'TODO',
+    'tet4': (3, 1, 0, 2),
+    'tet10': (3, 1, 0, 2),
+}
+
+
+def writeHeading(fil, ncoords, nelems, ngroups, nbsets, heading):
+    """Write the heading of the Gambit neutral file."""
+    datetime = strftime('%d %b %Y    %H:%M:%S', gmtime())
+    version = pf.__version__.split('-')[0]
+    fil.write(f"""\
+        CONTROL INFO 2.4.6
+** GAMBIT NEUTRAL FILE
+{heading[:80]}
+PROGRAM:                GAMBIT     VERSION:  2.4.6
+{datetime}
+     NUMNP     NELEM     NGRPS    NBSETS     NDFCD     NDFVL
+""")
+    fil.write('%10i%10i%10i%10i%10i%10i\n' % (
+        ncoords, nelems, ngroups, nbsets, 3, 3))
     fil.write('ENDOFSECTION\n')
 
-def writeNodes(fil, nodes):
-    """Write nodal coordinates.
 
-    """
+def writeNodes(fil, coords):
+    """Write the nodal coordinates to a Gambit neutral file"""
+    pf.verbose(2, f"Writing {len(coords)} nodes")
     fil.write('   NODAL COORDINATES 2.4.6\n')
-    for i, n in enumerate(nodes):
+    for i, n in enumerate(coords):
         fil.write("%10d%20.11e%20.11e%20.11e\n" % ((i+nofs,)+tuple(n)))
     fil.write('ENDOFSECTION\n')
 
-def writeElems(fil, elems):
-    """Write element connectivity.
 
-    """
-    shape = elems.shape[1]
-    # Library to define the gambit element type number
-    gamb_el_library = {  # 'line2':1, #Edge
-                        'quad4': 2,  #Quadrilateral
-                        'tri3': 3,  #Triangle
-                        'hex8': 4,  #Brick
-                        'wedge6': 5,  # Wedge (Prism)
-                        'tet4': 6,  #Tetrahedron
-                        #'pyr5':7,  #Pyramid
-                        }
-    try:
-        gamb_shape = gamb_el_library[elems.eltype.lname]
-    except KeyError:
-        raise TypeError("Mesh element type '%s' not convertable"%(elems.eltype.lname))
-
-    #Gambit uses a different convention for the numbering of hex-8 elements
-    if gamb_shape==4:  # hex-8
-        elems = elems[:, (0, 1, 3, 2, 4, 5, 7, 6)]
-        fmt = '%8d %2d %2d %8d%8d%8d%8d%8d%8d%8d\n               %8d\n'
-    elif gamb_shape==6:  # tet-4
-        elems = elems[:, (0, 2, 3, 1)]
-        fmt = '%8d %2d %2d %8d%8d%8d%8d\n'
-
+def writeElems(fil, elems, eltyp, nplex):
+    """Write the element connectivity to a Gambit neutral file"""
+    pf.verbose(2, f"Writing {len(elems)} elements of type {eltyp} mplex {nplex}")
+    fmt = '%8d %2d %2d ' + '%8d' * min(7,nplex) + '\n'
+    more = nplex-7
+    while more > 0:
+        fmt += ' '*15 + '%8d' * min(7, more) + '\n'
+        more -= 7
     fil.write('      ELEMENTS/CELLS 2.4.6\n')
     for i, e in enumerate(elems+nofs):
-        fil.write(fmt%((i+eofs, gamb_shape, shape)+tuple(e)))
+        fil.write(fmt%((i+eofs, eltyp, nplex)+tuple(e)))
     fil.write('ENDOFSECTION\n')
 
 
-def writeGroup(fil, elems):
-    """Write group of elements.
+def writeGroups(fil, groups):
+    """Write element groups to a Gambit neutral file"""
+    pf.verbose(2, f"Writing {len(groups)} element groups")
+    for i, g in enumerate(groups):
+        els = groups[g]
+        nels = len(els)
+        name = f'prop-{g}'
+        flags = (0,)
+        nflags = len(flags)
+        fil.write('       ELEMENT GROUP 2.4.6\n')
+        fil.write('GROUP:%11d ELEMENTS:%11d MATERIAL:%11d NFLAGS:%11d\n' % (
+            i+1, nels, g, nflags))
+        fil.write('%32s\n' % name)
+        fil.write(''.join((f'{flag:>8d}' for flag in flags)) + '\n')
+        for i in range(0, nels, 10):
+            fil.write(''.join((f'{n:>8d}' for n in els[i:i+10])) + '\n')
+        fil.write('ENDOFSECTION\n')
 
-    """
-    fil.write('       ELEMENT GROUP 2.4.6\n')
-    fil.write('GROUP:%11d ELEMENTS:%11d MATERIAL:%11d NFLAGS:%11d\n' % (1, shape(elems)[0], 2, 1))
-    fil.write('%32s\n' %'fluid')
-    fil.write('%8d\n' %0)
-    n =  shape(elems)[0]//10
-    for i in range(n):
-        fil.write('%8d%8d%8d%8d%8d%8d%8d%8d%8d%8d\n' %(10*i+1, 10*i+2, 10*i+3, 10*i+4, 10*i+5, 10*i+6, 10*i+7, 10*i+8, 10*i+9, 10*i+10))
-    for j in range(shape(elems)[0]-10*n):
-        fil.write('%8d' %(10*n+j+1))
-    fil.write('\n')
-    fil.write('ENDOFSECTION\n')
+
+def writeBCsets(fil, bcsets, eltyp, order):
+    """Write boundary conditions to a Gambit neutral file"""
+    pf.verbose(2, f"Writing {len(bcsets)} BC sets")
+    for bc in bcsets:
+        fil.write('BOUNDARY CONDITIONS 2.4.6\n')
+        faces = bcsets[bc]
+        if order is not None:
+            faces[:, 1] = order[faces[:, 1]]
+        faces += (eofs, fofs)  # Gambit starts counting from 1
+        itype = 1  # currently only face BC
+        nentry = len(faces)
+        nvalues = 0
+        ibcodes = (6, ) # currently ELEMENT_SIDE only
+        fmt = '%32s' + '%8d' * (3+len(ibcodes)) + '\n'
+        fil.write(fmt % ((bc, itype, nentry, nvalues) + ibcodes))
+        for v in faces:
+            fil.write('%10d%5d%5d\n'%(v[0], eltyp, v[1]))
+        fil.write('ENDOFSECTION\n')
 
 
-def writeBCsets(fil, bcsets, elgeotype):
-    """Write boundary condition sets of faces.
+def writeNEU(filename, M, bcsets={}, heading=None):
+    """Export a Mesh in Gambit neutral format
 
-    Parameters:
-
-    - `bcsets`: a dict where the values are BorderFace arrays (see below).
-    - `elgeotype`: element geometry type: 4 for hexahedrons, 6 for
-      tetrahedrons.
-
-    BorderFace array: A set of border faces defined as a (n,2) shaped int
-    array: echo row contains an element number (enr) and face number (fnr).
-
-    There are 2 ways to construct the BorderFace arrays:
-
-    # find border both as mesh and enr/fnr and keep correspondence::
-
-        brde, brdfaces = M.getFreeEntities(level=-1,return_indices=True)
-        brd = Mesh(M.coords, brde)
-
-      .. note: This needs further explanation. Gianluca?
-
-    # matchFaces: Given a volume mesh M and a surface meshes S, being
-      (part of) the border of M, BorderFace array for the surface S can
-      be obtained from::
-
-        bf = M.matchFaces(S)[1]
-
-    To define other boundary types:
-    Value - Boundary Entity Type,
-
-    0 UNSPECIFIED, 1 AXIS, 2 CONJUGATE, 3 CONVECTION, 4 CYCLIC,
-    5 DEAD, 6 ELEMENT_SIDE, 7 ESPECIES, 8 EXHAUST_FAN, 9 FAN,
-    10 FREE_SURFACE, 11 GAP, 12 INFLOW, 13 INLET, 14 INLET_VENT,
-    15 INTAKE_FAN, 16 INTERFACE, 17 INTERIOR, 18 INTERNAL, 19 LIVE,
-    20 MASS_FLOW_INLET, 21 MELT, 22 MELT_INTERFACE,
-    23 MOVING_BOUNDARY, 24 NODE, 25 OUTFLOW, 26 OUTLET,
-    27 OUTLET_VENT, 28 PERIODIC, 29 PLOT, 30 POROUS, 31 POROUS_JUMP,
-    32 PRESSURE, 33 PRESSURE_FAR_FIELD, 34 PRESSURE_INFLOW,
-    35 PRESSURE_INLET, 36 PRESSURE_OUTFLOW, 37 PRESSURE_OUTLET,
-    38 RADIATION, 39 RADIATOR , 40 RECIRCULATION_INLET, 41 RECIRCULATION_OUTLET,
-    42 SLIP, 43 SREACTION, 44 SURFACE, 45 SYMMETRY, 46 TRACTION, 47 TRAJECTORY,
-    48 VELOCITY, 49 VELOCITY_INLET, 50 VENT, 51 WALL, 52 SPRING
+    Parameters
+    ----------
+    filename: :term:`path_like`
+        The output file name, commonly having a suffix '.neu'.
+        If the suffix ends on '.gz' or '.bz2', the file will transparently
+        be compressed during writing.
+    M: :class:`Mesh`
+        The Mesh to be be written to the file.
+        If the Mesh has prop values, an element group will be added to the
+        file for each of the unique values in M.prop. The prop value will
+        be written as the material type number.
+        If M has no prop values, a single group of all elements is written
+        with material type number 0.
+    heading: str
+        A title line to be shown in the .neu file header.
+    bcsets: dict
+        A dictionary of boundary conditions where the keys are names and
+        the values are arrays with two columns: column one are the element
+        numbers and column two are the local face numbers. See Notes
 
     See also
-    http://combust.hit.edu.cn:8080/fluent/Gambit13_help/modeling_guide/mg0b.htm#mg0b01
-    for the description of the neu file syntax.
+    -----
+    https://web.stanford.edu/class/me469b/handouts/gambit_write.pdf
+
+    Notes
+    -----
+    bcsets is currently limited to writing ELEMENT/SIDE boundary conditions
+    for the faces of volume elements of eltype 'tet4', 'hex8' or 'hex20'.
+    The borderface arrays for use in bcsets can be obtained from the second
+    return value in::
+
+        M.getFreeEntities(level=-1,return_indices=True)
+
+    or from matching a surface Mesh::
+
+        M.matchFaces(S)[1]
+
+    Examples
+    --------
+    >>> from pyformex.mesh import Mesh
+    >>> f = Path('test_filewrite.neu')
+    >>> M = Mesh(eltype='quad4')
+    >>> writeNEU(f, M)
+    >>> print(f.read_text())
+            CONTROL INFO 2.4.6
+    ** GAMBIT NEUTRAL FILE
+    Generated by pyFormex ...
+    PROGRAM:                GAMBIT     VERSION:  2.4.6
+    ...
+         NUMNP     NELEM     NGRPS    NBSETS     NDFCD     NDFVL
+             4         1         1         0         3         3
+    ENDOFSECTION
+       NODAL COORDINATES 2.4.6
+             1   0.00000000000e+00   0.00000000000e+00   0.00000000000e+00
+             2   1.00000000000e+00   0.00000000000e+00   0.00000000000e+00
+             3   1.00000000000e+00   1.00000000000e+00   0.00000000000e+00
+             4   0.00000000000e+00   1.00000000000e+00   0.00000000000e+00
+    ENDOFSECTION
+          ELEMENTS/CELLS 2.4.6
+           1  2  4        1       2       3       4
+    ENDOFSECTION
+           ELEMENT GROUP 2.4.6
+    GROUP:          1 ELEMENTS:          1 MATERIAL:          0 NFLAGS:          1
+                              prop-0
+           0
+           0
+    ENDOFSECTION
+
+    >>> f.remove()
     """
-    if  elgeotype==4:
-        py2neuHF = asarray([3, 1, 0, 2, 4, 5])  # hex faces numbering conversion (pyformex to gambit neu)
-    elif  elgeotype==6:
-        py2neuHF = asarray([1, 3, 2, 0])  # tet faces numbering conversion (pyformex to gambit neu)
-
-    if bcsets is not None:
-        for k in bcsets:
-            print ('Writing BC set : %s\n'%k)
-            fil.write('BOUNDARY CONDITIONS 2.4.6\n')
-            val = bcsets[k]
-            val[:, 1]=py2neuHF[val[:, 1]]
-            val+=fofs  # faces are counted starting from 1
-            fil.write('%32s       1%8d       0%8d\n'%(k, len(val), 6))  # patchname, 0/1 is node/face,nr of faces, 0,
-            #type of BC (6 = ELEMENT_SIDE : OK if you import the neu file in fluent)
-            for v in val:
-                txt='%10d%5d%5d\n'%(v[0], elgeotype, v[1])  # elem nr, el type (4 is hex, 6 is tet), face nr
-                fil.write(txt)
-            fil.write('ENDOFSECTION\n')
-
-
-def write_neu(fil, mesh, bcsets=None, heading='generated with pyFormex'):
-    """Export a mesh as .neu file (For use in Gambit/Fluent)
-
-    - `fil`: file name
-    - `mesh`: pyFormex Mesh
-    - `heading`: heading text to be shown in the gambit header
-    - `bcsets`: dictionary of 2D arrays: {'name1': brdfaces1, ...}, see writeBCsets
-    """
-    if mesh.elName()=='hex8':
-        elgeotype=4
-    elif mesh.elName()=='tet4':
-        elgeotype=6
+    filename = Path(filename)
+    pf.verbose(1, f"Write NEU file {filename.absolute()}")
+    if heading is None:
+        heading = f"Generated by {pf.fullVersion()}"
+    elname = M.elName()
+    try:
+        eltyp, nplex = pyf_neu_eltype[elname]
+    except KeyError:
+        raise ValueError(
+            f"A Mesh with '{M.elName()}' can not be exported to .neu format,"
+            f" supported eltypes are {list(pyf_neu_eltype)}")
+    ncoords = M.ncoords()
+    nelems = M.nelems()
+    if nplex != M.nplex():
+        raise ImplementationError("Non-matching plexitude!")
+    if elname in neu_pyf_order:
+        order = at.inverseUniqueIndex(neu_pyf_order[elname])
+        elems = M.elems[:, order]
     else:
-        raise ValueError("Can only write 'hex8' or 'tet4' Mesh to .neu file")
-
-    if not fil.endswith('.neu'):
-        fil += '.neu'
-    f = open(fil, 'w')
-    if bcsets is None:
-        nbsets =0
+        elems = M.elems
+    if M.prop is None:
+        groups = { 0: np.arange(nelems) }
     else:
-        nbsets=len(bcsets)
-    print ('Writing %d BC sets'%nbsets)
-    writeHeading(f, mesh.coords, mesh.elems, nbsets=nbsets, heading=heading)
-    print('Writing %s nodes to .neu file'% len(mesh.coords))
-    writeNodes(f, mesh.coords)
-    print("Writing %s elements of type '%s' to .neu file"%(len(mesh.elems), mesh.elems.eltype.lname))
-    writeElems(f, mesh.elems)
-    writeGroup(f, mesh.elems)
-    writeBCsets(f, bcsets, elgeotype)
-    f.close()
-    print("Mesh exported to  '%s'"%fil)
-
-
-def testConverts():
-    """_This debug function generates a .neu file for each element type"""
-
-    chdir('~')
-    testdir = Path.cwd() / 'f2fluTests'
-    testdir.mkdir(exist_ok=True)
-    chdir(testdir)
-
-    from pyformex.simple import cuboid
-    mesh = Formex([0., 0., 0.]).extrude(3, dir=0).toMesh().extrude(3, dir=1)
-    write_neu('test-quad4.neu', mesh)
-    write_neu('test-tri3.neu', mesh.convert('tri3'))
-    mesh = cuboid().toMesh().convert('hex8-8')
-    write_neu('test-hex8.neu', mesh)
-    mesh = Mesh([[0., 0., 0.], [1., 0., 0.], [0., 1., 0.], [0., 0., 1.], [1., 0., 1.], [0., 1., 1.]], [[0, 1, 2, 3, 4, 5]])
-    write_neu('test-wed6.neu', mesh)
-    mesh = Mesh([[0., 0., 0.], [1., 0., 0.], [0., 1., 0.], [0., 0., 1.]], [[0, 1, 2, 3]], eltype='tet4')
-    write_neu('test-tet4.neu', mesh)
-
-# This is special for pyFormex scripts !
-if __name__ == '__draw__':
-    testConverts()
+        groups = M.propDict()
+    with utils.File(filename, 'w') as fil:
+        writeHeading(fil, ncoords, nelems, len(groups), len(bcsets), heading)
+        writeNodes(fil, M.coords)
+        writeElems(fil, elems, eltyp, nplex)
+        writeGroups(fil, groups)
+        if bcsets:
+            try:
+                order = np.array(pyf_neu_faces[elname], dtype=at.Int)
+            except KeyError:
+                order = None
+            writeBCsets(fil, bcsets, eltyp, order)
+        pf.verbose(2, f"Mesh exported to {filename}")
+    pf.verbose(2, f"File size: {filename.size} bytes")
 
 
 # End

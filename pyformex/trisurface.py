@@ -382,7 +382,8 @@ class TriSurface(Mesh):
             from pyformex.plugins import tetgen
             data = tetgen.readSurface(fn)
         elif ftype == 'neu' and not compr:
-            data = fileread.read_gambit_neutral(fn)
+            M = fileread.readNEU(fn)
+            return M.toSurface()
         elif ftype in ['vtp', 'vtk'] and not compr:
             return read_vtk_surface(fn)
         else:

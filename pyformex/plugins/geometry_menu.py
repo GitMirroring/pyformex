@@ -264,9 +264,6 @@ def readGeometry(filename, filetype=None, target=None, **kargs):
     elif filetype == 'pzf':
         res = saveload.loadPZF(filename)
 
-    # TODO: this is currently uncommented because our
-    #       readOFF reader can currently only read pure trisurfaces
-    #       (and without comments).
     elif filetype == 'off' and target != 'surface':
         coords, faces, edges = fileread.readOFF(filename)
         coords = Coords(coords)
@@ -276,6 +273,10 @@ def readGeometry(filename, filetype=None, target=None, **kargs):
                 els = Elems(elems, eltype=None)
                 mesh = Mesh(coords, els)
                 res[f"{name}-{mesh.elems.eltype}"] = mesh
+
+    elif filetype == 'neu' and target != 'surface':
+        mesh = fileread.readNEU(filename)
+        res[f"{filename.stem}"] = mesh
 
     elif filetype in ['obj', 'ply'] and target != 'surface':
         reader = {'obj':fileread.readOBJ,
@@ -390,6 +391,9 @@ def importSurface():
 def importObj():
     importGeometry(ftype='obj')
 
+def importNeu():
+    importGeometry(ftype='neu')
+
 def importInp():
     importGeometry(ftype='inp')
 
@@ -473,13 +477,15 @@ def writeGeometry(obj, filename, ftype=None, compr=False, **kargs):
         saveload.savePZF(filename, **obj)
         nobj = len(obj)
 
-    elif ftype in ('obj', 'off', 'ply'):
+    elif ftype in ('obj', 'off', 'ply', 'neu'):
         for name in obj: # There is only one and it's a Mesh
             mesh = obj[name]
             if ftype == 'obj':
                 filewrite.writeOBJ(filename, mesh)
             elif ftype == 'off':
                 filewrite.writeOFF(filename, mesh)
+            elif ftype == 'neu':
+                filewrite.writeNEU(filename, mesh)
             elif ftype == 'ply':
                 filewrite.writePLY(filename, mesh.coords,
                                    {mesh.nplex():mesh.elems})
@@ -568,6 +574,9 @@ def exportObj():
 def exportPly():
     exportGeometry('ply', single=True, allowed=Mesh)
 
+def exportNeu():
+    exportGeometry('neu', single=True, allowed=Mesh)
+
 def exportStl():
     exportGeometry('stl', single=True, allowed=TriSurface, extra=[
             _I('binary', True),
@@ -579,7 +588,7 @@ def exportGts():
     exportGeometry('gts', single=True, allowed=TriSurface)
 
 def exportSurf():
-    exportGeometry(['neu', 'smesh', 'vtp', 'vtk'],
+    exportGeometry(['smesh', 'vtp', 'vtk'],
                    single=True, allowed=TriSurface, compr=False)
 
 def exportInp():
@@ -1335,6 +1344,7 @@ def create_menu(before='help'):
             ('&'+utils.fileDescription('surface'), importSurface),
             ('&'+utils.fileDescription('tetgen'), importTetgen),
             ('&'+utils.fileDescription('inp'), importInp),
+            ('&'+utils.fileDescription('neu'), importNeu),
             ("All known geometry formats", importAny),
             ("Abaqus .inp", [
                 ("&Convert Abaqus .inp file", readInp),
@@ -1352,11 +1362,12 @@ def create_menu(before='help'):
             (utils.fileDescription('off').replace('ob', '&ob'), exportOff),
             (utils.fileDescription('obj'), exportObj),
             (utils.fileDescription('ply'), exportPly),
+            (utils.fileDescription('neu'), exportNeu),
             (utils.fileDescription('stl'), exportStl),
             (utils.fileDescription('gts'), exportGts),
-            ("&Alternate Surface Models", exportSurf),
             ("Abaqus .inp", exportInp),
             ("meshio", exportMesh),
+            ("&Alternate Surface Formats", exportSurf),
             ("&Export WebGL", exportWebgl),
             ]),
         ("---", None),

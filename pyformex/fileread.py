@@ -841,39 +841,157 @@ def readInpFile(filename, tempdir=None):
             print("Skipping part %s" % part['name'])
     return fem
 
+######## Gambit neutral file (.neu) ##########
 
-def read_gambit_neutral(filename, eltype='tri'):
-    """Read a triangular/hexahedral surface mesh in Gambit neutral format.
+# convert Gambit neutral node order to pyFormex order
+neu_pyf_order = {
+    4: (0, 1, 3, 2, 4, 5, 7, 6)
+    }
 
-    eltype = 'tri' for triangular, 'hex' for hexahedral mesh.
-    The .neu file nodes are numbered from 1!
-    Returns a nodes,elems tuple.
+def readNEU(filename, return_numbering=False):
+    """Read a Mesh from a Gambit neutral file.
+
+    Parameters
+    ----------
+    filename: :term:`path_like`
+        The name of a file in Gambit neutral format, commonly having a suffix
+        '.neu'. If the name ends with '.gz' or '.bz2', the file will
+        transparently be uncompressed during reading.
+    return_numbering: bool
+        If True, also returns the original node and element numbers as found
+        in the file. The internal pyFormex numbers are always in order of
+        appearance in the file.
+
+    Returns
+    -------
+    Mesh
+        The Mesh read from the Gambit neutral file, if reading was successful.
+        None if the file could not be read. If the .neu file contains groups,
+        the Mesh will have prop values equal to the material type numbers in
+        the file.
+    nrs: int array
+        The node numbers in the .neu file corrsponding to the nodes in
+        Mesh.coords. Only returned if return_numbering is True.
+    enrs: in array
+        The element numbers in the .neu file corresponding to the elements
+        in Mesh.elems. Only returned if return_numbering is True.
+
+    Notes
+    -----
+    Currently this function can only read Gambit files where all cells
+    are of the same element type.
+
+    Examples
+    --------
+    >>> from pyformex.plugins.neu_exp import writeNEU
+    >>> f = Path('test_filewrite.neu')
+    >>> M = Mesh(eltype='hex8').subdivide(3)
+    >>> writeNEU(f, M)
+    >>> M = readNEU(f)
+    Successfully read test_filewrite.neu
+     ncoords=64; nelems=27;  nplex=8; eltype=Hex8
+    >>> print(M)
+    Mesh: nnodes: 64, nelems: 27, nplex: 8, level: 3, eltype: hex8
+      BBox: [ 0.  0.  0.], [ 1.  1.  1.]
+      Size: [ 1.  1.  1.]
+      Volume: 0.999999...
     """
+
+    from pyformex.plugins.neu_exp import pyf_neu_eltype, neu_pyf_order
+    neu_pyf_eltype = utils.inverseDict(pyf_neu_eltype)
+
+    def find_line(fil, pat):
+        for line in fil:
+            if line.split()[:len(pat)] == pat:
+                return True
+
+    def read_coords(fil, ncoords):
+        nrs = np.full((ncoords,), -1, dtype=at.Int)
+        coords = np.empty((ncoords, 3), dtype=at.Float)
+        for i in range(ncoords):
+            line = next(fil)
+            s = line.split()
+            nrs[i] = int(s[0])
+            coords[i] = [float(si) for si in s[1:4]]
+        return nrs, coords
+
+    def read_elems(fil, nelems):
+        enrs = np.full((nelems,), -1, dtype=at.Int)
+        for i in range(nelems):
+            line = next(fil)
+            s = line.split()
+            enrs[i] = int(s[0])
+            if i == 0:
+                eltyp = int(s[1])
+                nplex = int(s[2])
+                elems = np.empty((nelems, nplex), dtype=at.Int)
+            else:
+                if eltyp != int(s[1]) or nplex != int(s[2]):
+                    raise ValueError(
+                        "Currently I can not handle .neu files with more "
+                        "than 1 element type")
+            s = s[3:]
+            while len(s) < nplex:
+                s.extend(next(fil).split())
+            elems[i] = [int(si) for si in s]
+        return eltyp, enrs, elems
+
+    def read_group(fil):
+        s = next(fil).split()
+        group, nels, matnr, nflags = [int(i) for i in s[1::2]]
+        next(fil)  # groupname
+        next(fil)  # flags
+        values = []
+        for i in range((nels+9) // 10):
+            values.extend([int(si) for si in next(fil).split()])
+        return matnr, np.array(values, dtype=at.Int)
+
     filename = Path(filename)
-    if eltype == 'tri':
-        ext = ''
-        nplex = 3
-    elif eltype == 'hex':
-        ext = '-hex'
-        nplex = 8
-    else:
-        raise ValueError("Invalid eltype %s" % eltype)
+    pf.verbose(1, f"Read NEU file {filename.absolute()}")
+    with utils.File(filename, 'r') as fil:
+        if find_line(fil, ['NUMNP']):
+            # read the parameters
+            line = next(fil)
+            s = line.split()
+            ncoords = int(s[0])
+            nelems = int(s[1])
+            if find_line(fil, ['NODAL', 'COORDINATES']):
+                # read the nodal coordinates
+                nrs, coords = read_coords(fil, ncoords)
+                line = next(fil)
+                if find_line(fil, ['ELEMENTS/CELLS']):
+                    # read the elements
+                    eltyp, enrs, elems = read_elems(fil, nelems)
+                    nplex = elems.shape[-1]
+                    elname = neu_pyf_eltype.get((eltyp, nplex), None)
+                    if elname is None:
+                        raise ValueError(
+                            f"I can not convert .neu files with elements"
+                            f" of type {eltyp} and plexitude {nplex}")
+                    # Translate node numbers to in-order coordinates
+                    inv = at.inverseUniqueIndex(nrs)
+                    elems = inv[elems]
+                    if elname in neu_pyf_order:
+                        # Reorder the nodes to our element node numbering scheme
+                        elems = elems[:, neu_pyf_order[elname]]
+                    M = Mesh(coords, elems, eltype=elname)
 
-    scr = pf.cfg['bindir'] / 'gambit-neu' + ext
-    utils.command("%s '%s'" % (scr, filename))
-    nodesf = filename.with_suffix('.nodes')
-    elemsf = filename.with_suffix('.elems')
-    nodes = np.fromfile(nodesf, sep=' ', dtype=at.Float).reshape((-1, 3))
-    elems = np.fromfile(elemsf, sep=' ', dtype=at.Int).reshape((-1, nplex))
-    if eltype == 'hex':
-        # convert to pyFormex numbering order
-        elems = elems[:, (0, 1, 3, 2, 4, 5, 7, 6)]
-    return nodes, elems - 1
+                    # print Read groups
+                    while find_line(fil, ['ELEMENT', 'GROUP']):
+                        # read an element group
+                        p, els = read_group(fil)
+                        if M.prop is None:
+                            M.setProp(0)
+                        M.prop[els] = p
 
+                    print(f"Successfully read {filename}")
+                    print(f" ncoords={ncoords}; nelems={M.nelems()}; "
+                          f" nplex={M.nplex()}; eltype={M.elType()}")
 
-def read_gambit_neutral_hex(filename):
-    # TODO: deprecate this
-    return read_gambit_neutral(filename, eltype='hex')
-
+                    if return_numbering:
+                        return M, nrs, enrs
+                    else:
+                        return M
+        print(f"Error while reading {filename}")
 
 # End

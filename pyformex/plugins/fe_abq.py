@@ -1292,6 +1292,31 @@ def fmtConnectorSection(section, setname):
     - orientation (opt): connector orientation
     - elimination (opt): 'NO' (default), 'YES'
 
+    Examples
+    --------
+    >>> from pyformex.attributes import Attributes
+    >>> orientation = {
+    ...     'name': 'radial2',
+    ...     'definition': 'coordinates',
+    ...     'system': 'cylindrical',
+    ...     'a': (0.0, 0.0, 0.0),
+    ...     'b': (0.0, 0.0, 1.0),
+    ...     'extra': '3, 90.0',
+    ... }
+    >>> print(fmtOrientation([Attributes(orientation)]))
+    *ORIENTATION, NAME=RADIAL2, DEFINITION=COORDINATES, SYSTEM=CYLINDRICAL
+    0.0, 0.0, 0.0, 0.0, 0.0, 1.0
+    3, 90.0
+    >>> connector = {
+    ...     'name': 'connector',
+    ...     'sectiontype': 'UJOINT',
+    ...     'extra' : 'radial2',
+    ... }
+    >>> print(fmtConnectorSection(Attributes(connector), 'connset'))
+    *CONNECTOR SECTION, ELSET=connset
+    UJOINT
+    radial2
+
     """
     cmd = Command('CONNECTOR SECTION', ELSET=setname,
                   data=[section.sectiontype], options=section.options,
@@ -1299,6 +1324,9 @@ def fmtConnectorSection(section, setname):
 
     if section.behavior is not None:
         cmd.add(behavior=section.behavior)
+
+    if section.orientation is not None:
+        cmd.add(data=[section.orientation])
 
     if section.elimination is not None:
         cmd.add(elimination=section.elimination)
@@ -1440,9 +1468,10 @@ def fmtTransform(csys, setname):
     cmd = Command('TRANSFORM', nset=setname, type=csys.sys, data=csys.data)
     return cmd.out
 
+# The remainder has to be changed to using Command
 
 def fmtOrientation(prop):
-    """Format the orientation.
+    """Format an orientation.
 
     Optional:
 

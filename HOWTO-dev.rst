@@ -49,7 +49,7 @@ pyFormex repositories
 Using the pyFormex repository at gitlab.com
 ===========================================
 
-Anybody can clone the pyFormex repository wit the command::
+Anybody can clone the pyFormex repository with the command::
 
   git clone https://gitlab.com/bverheg/pyformex.git
 
@@ -134,16 +134,16 @@ Thus, before a push always run::
 
 The first command should end with something like this::
 
-  Totals: attempted=1939 tests, failed=0 tests, FAILED=5 modules
+  Totals: attempted=1939 tests, failed=0 tests, FAILED=0/159 modules
 
-Check that there are 0 failed tests. Currently some FAILED modules are
-reported: this can be ignored for now.
+Check that there are 0 failed tests and 0 FAILED modules. FAILED modules
+are modules that failed to be imported under doctest.
 
 The second command ends with something like this::
 
   ========= 126 passed in 1.00 seconds ===========
 
-There should be no errors here.
+There should be no errors reported here.
 Warnings are acceptable, but should be investigated
 (maybe raise an issue on https://gitlab.com/bverheg/pyformex/-/issues).
 They do however not prohibit the pushing and merging into master.
@@ -194,12 +194,8 @@ official relererase number::
 .. The above could be automated with
    pyformex examples.FePlast ++ examples.SpaceTrussRoof_abq ++ examples.WebGL
 
-
-- Create updated documentation, in sphinx ::
-
-   make html
-   make latexpdf  # takes a lot of time: may be omitted if not much has changed
-   make incdoc
+.. Note: Creating new documentation is no longer needed, as we do no longer
+   include the html docs, but rather build them on demand.
 
 - At this point you may try to rebuild the package, install it and checking
   everything before proceeding to the changes that can not be undone. ::
@@ -273,48 +269,29 @@ official relererase number::
    git commit -a -m 'Bump release after making official release'
    git push
 
+
+
+Create html documentation
+-------------------------
+- The documentation is no longer included in the release, but can be build
+  on demand (by the user, the installer, or the package builder). The command
+  to build the docuemntation is::
+
+    make html
+
+  for the (prefered) html version and::
+
+    make pdf
+
+  for a pdf version. The latter takes a long time, as it goes through a
+  conversion to LaTeX first.
+
+- The documentation can also be built from the Help menu in the pyFormex GUI.
+
 .. ......................................................................
 
 .. warning: The remainder of this document is old and subject to changes.
 
-
-The old developer doc
-=====================
-
-This document describes the different tasks to be performed by pyFormex
-developers, the prefered way(s) that should be followed to perform these
-tasks, and the tools available to help with performing the tasks.
-
-In the current version of this document we use the term *developer* for
-a pyFormex group member. All developers have the same tasks and privileges.
-The project manager of course has some extra tasks and extra privileges.
-We will handle these separately at the end of this document.
-
-In the future however, we might create distinct classes of group members
-with different tasks: coding, documenting, providing support and promotion.
-The term *developer* might then get a narrower meaning, but for now we use
-it to designate any pyFormex group member.
-
-First, let's list the different tasks that an open source software project
-may entail:
-
-- code development
-- program testing and bug reporting
-- providing and testing examples
-- writing documentation
-- documentation proofreading
-- creating source releases
-- packaging and distribution
-- porting to other platforms/OSes
-- website development/maintenance/proofreading
-- support (helping users, providing small solutions, resolving bugs)
-- publicity and distribution
-- organizing user meetings
-- discussion and planning
-
-Until now, code development has got the most attention, but if we want
-pyFormex to remain useful and attract more users, other tasks will become
-more important.
 
 
 For new pyFormex developers
@@ -328,14 +305,13 @@ You will need a computer running Linux. We advice Debian GNU/Linux, but
 other distributions can certainly be used as well. Make sure that you
 have internet connection from your Linux system.
 
-.. note:: We should describe alternative linux systems here
-
 - In order to run pyFormex, you need to have some other software packages
   installed on your computer. See the `install guide`_ in the documentation
-  for a full list of the prerequisites. On a Debian system you can install these
-  with::
+  for a full list of the prerequisites. On a Debian-like system you can
+  install from the top level git tree with:
 
-    apt-get install python-dev python-numpy python-opengl python-qt4-gl
+    ./apt_install_deps
+
 
 - You certainly need to (learn to) use a decent text editor. pyFormex
   code, documentation, website, tools: everything is based on source text
@@ -520,13 +496,6 @@ Quick overview
   Next you can push your changes up to the remote repository::
 
     git push
-
-
-
-Working with multiple branches
-..............................
-
-.. note: This needs to be added
 
 
 Working with multiple repos

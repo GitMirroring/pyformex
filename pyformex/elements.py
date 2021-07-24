@@ -676,8 +676,8 @@ class ElementType():
     def family(self):
         """Return the element family name.
 
-        The element family name is the first part of the name
-        that consists only of lower case letter.
+        The element family name is the first part of the lname
+        that consists only of lower case letters.
         """
         m = re.match("[a-z]*", self.lname)
         return m[0] if m else ''
@@ -1928,7 +1928,7 @@ Tet4 = ElementType(
     degree = (1,1,1),
     reverse = (0, 1, 3, 2),
     edges = Elems([(0, 1), (1, 2), (2, 0), (0, 3), (1, 3), (2, 3)], Line2),
-    faces = Elems([(0, 2, 1), (0, 1, 3), (1, 2, 3), (2, 0, 3)], Tri3),
+    faces = Elems([(0, 3, 2), (0, 1, 3), (0, 2, 1), (1, 2, 3),], Tri3),
     rst = [[ 0., 1., 0., 0.],
            [ 0., 0., 1., 0.],
            [ 0., 0., 0., 1.]],
@@ -1950,8 +1950,8 @@ Tet10 = ElementType(
     reverse = (0, 1, 3, 2, 4, 6, 5, 9, 8, 7),
     edges = Elems([(0, 4, 1), (1, 7, 2), (2, 5, 0), (0, 6, 3), (1, 9, 3),
                    (2, 8, 3)], Line3),
-    faces = Elems([(0, 2, 1, 5, 7, 4), (0, 1, 3, 4, 9, 6),
-                   (0, 3, 2, 6, 8, 5), (1, 2, 3, 7, 8, 9)], Tri6),
+    faces = Elems([(0, 3, 2, 6, 8, 5), (0, 1, 3, 4, 9, 6),
+                   (0, 2, 1, 5, 7, 4), (1, 2, 3, 7, 8, 9)], Tri6),
     rst = [[ 0., 1., 0., 0., 0.5, 0.0, 0.0, 0.5, 0.0, 0.5],
            [ 0., 0., 1., 0., 0.0, 0.5, 0.0, 0.5, 0.5, 0.0],
            [ 0., 0., 0., 1., 0.0, 0.0, 0.5, 0.0, 0.5, 0.5]],
