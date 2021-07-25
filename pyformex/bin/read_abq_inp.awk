@@ -21,35 +21,12 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-#
-##
-##  This file is part of pyFormex 1.0.6  (Tue Mar 19 11:06:48 CET 2019)
-##  pyFormex is a tool for generating, manipulating and transforming 3D
-##  geometrical models by sequences of mathematical operations.
-##  Home page: http://pyformex.org
-##  Project page:  http://savannah.nongnu.org/projects/pyformex/
-##  Copyright 2004-2018 (C) Benedict Verhegghe (benedict.verhegghe@ugent.be)
-##  Distributed under the GNU General Public License version 3 or later.
-##
-##  This program is free software: you can redistribute it and/or modify
-##  it under the terms of the GNU General Public License as published by
-##  the Free Software Foundation, either version 3 of the License, or
-##  (at your option) any later version.
-##
-##  This program is distributed in the hope that it will be useful,
-##  but WITHOUT ANY WARRANTY; without even the implied warranty of
-##  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-##  GNU General Public License for more details.
-##
-##  You should have received a copy of the GNU General Public License
-##  along with this program.  If not, see http://www.gnu.org/licenses/.
-##
 
 #
 # (c) 2009-2012 Benedict Verhegghe
 # This is an embryonal awk script to extract information from an Abaqus(tm)
 # format input file (.inp) and write it in a format that can be loaded
-# easily into pyFormex. Note that the .inp format is also used by Calculix. 
+# easily into pyFormex. Note that the .inp format is also used by Calculix.
 #
 # Usage: awk -f read_abq.awk INPUT_FILE
 #
@@ -65,15 +42,13 @@
 # There may be multiple nodes and elems files.
 # An index file partname.mesh keeps record of the created files.
 # nodes/elems defined before the first part get a default part name.
-#  
+#
 # The nodes should be numbered consecutively in each of the parts,
 # but not necessarily over the different parts.
 #
 #
 
 ######## scanner #######################
-
-
 
 # initialisation: set default part name
 BEGIN { IGNORECASE=1; mode=0; start_part("DEFAULT_PART"); }
@@ -87,34 +62,34 @@ BEGIN { IGNORECASE=1; mode=0; start_part("DEFAULT_PART"); }
 /^\*\*/ { next; }
 
 # start a node block: record the number of the first node
-/^\*Node/ { 
+/^\*Node/ {
     start_mode(1)
     getline; gsub(","," "); header = "# nodes "outfile " offset "$1
 }
 
 # start an element block
-/^\*Element,/ { 
-    start_mode(2) 
+/^\*Element,/ {
+    start_mode(2)
     getline; gsub(","," "); header = "# elems "outfile " nplex "NF-1
 
 }
 
 # start an elset block
-/^\*Elset, *elset=.*, *generate/ { 
+/^\*Elset, *elset=.*, *generate/ {
     start_mode(3)
     sub(".*elset=","");sub(",.*",""); setname=$0;
     getline; gsub(","," ");
 }
 
 # start an nset block
-/^\*Nset, *nset=.*, *generate/ { 
+/^\*Nset, *nset=.*, *generate/ {
     start_mode(4)
     sub(".*nset=","");sub(",.*",""); setname=$0;
     getline; gsub(","," ");
 }
 
 # skip a step block
-/^\*Step/ { 
+/^\*Step/ {
     print "*Step"
     skip_block("^*End Step")
     next
@@ -124,11 +99,11 @@ BEGIN { IGNORECASE=1; mode=0; start_part("DEFAULT_PART"); }
 /^\*/ { print "Unknown command: "$0;  end_mode(); next;}
 
 # output data according to output mode
-{ 
+{
     gsub(","," ");
     if (mode==1) print_node();
-    else if (mode==2) print_elem();    
-    else if (mode==3) print_elset();    
+    else if (mode==2) print_elem();
+    else if (mode==3) print_elset();
 }
 
 END { end_mode(); fflush(""); close(meshfile) }
@@ -180,7 +155,7 @@ function start_mode(mod) {
     else if (mode==4) {
 	esetsblk = start_unique_file("nsets",esetsblk)
     }
-    print "Starting mode "mode" to file "outfile 
+    print "Starting mode "mode" to file "outfile
     count = 0
 }
 
@@ -197,7 +172,7 @@ function start_blocked_file(type,blk) {
 # Start a file for a unique type
 function start_unique_file(type,blk) {
     outfile = partname"."type
-    if (blk < 0) print "# "type" "outfile >> meshfile 
+    if (blk < 0) print "# "type" "outfile >> meshfile
     printf("") > outfile
     return 0
 }

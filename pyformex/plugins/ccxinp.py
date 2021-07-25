@@ -22,8 +22,7 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 
-"""
-Interface with Abaqus/Calculix FE input files (.inp).
+"""Interface with Abaqus/Calculix FE input files (.inp).
 
 
 """
@@ -172,6 +171,10 @@ pyf_eltypes = {
     20: 'hex20',
 }
 
+# TODO: Beam elements in 3D (like B31) may (or should?) have a third
+# node for section orientation. This causes errors in reading as
+# there are 3 nodes for nplex=2.
+
 
 def pyf_eltype(d):
     """Return the best matching pyFormex element type for an abq/ccx element
@@ -203,7 +206,7 @@ class InpModel(object):
 
 model = None
 system = None
-skip_unknown_eltype = False
+skip_unknown_eltype = True
 log = None
 part = None
 
@@ -242,6 +245,7 @@ def _do_HEADING(opts, data):
 
 def _do_PART(opts, data):
     """Set the part name"""
+    print(opts)
     startPart(opts['NAME'])
 
 
@@ -273,11 +277,14 @@ def _do_SYSTEM(opts, data):
 
 def _do_NODE(opts, data):
     """Read the nodal data"""
+    print(f"NODES: {len(data)}")
     nnodes = len(data)
     print("Read %s nodes" % nnodes)
     ndata = len(data[0].split())
     data = ','.join(data)
-    with open(datadir / '%s-NODE.data'%part['name'], 'w') as f:
+    filename = datadir / '%s-NODE.data'%part['name']
+    print(f"write nodes {filename}")
+    with open(filename, 'w') as f:
         f.write(data)
 
     x = np.fromstring(data, dtype=np.float32, count=ndata*nnodes, sep=',').reshape(-1, ndata)
@@ -296,33 +303,41 @@ def _do_NODE(opts, data):
     else:
         part['nodid'] = nodid
         part['coords'] = coords
+    print(f"#NODES in part: {len(part['coords'])}")
 
 
 def _do_ELEMENT(opts, data):
     """Read element data"""
+    print(f"ELEMENT: {len(data)}")
+    nextranodes = 1 if opts['TYPE'].startswith('B3') else 0
     d = abq_eltype(opts['TYPE'])
     eltype = d['pyf']
     if not eltype:
+        msg = f"Element type '{opts['TYPE']}' can not yet be imported"
         if skip_unknown_eltype:
+            print(msg)
+            log.write(msg)
             return
         else:
-            raise ValueError("Element type '%s' can not yet be imported" % opts['TYPE'])
+            raise ValueError(msg)
     nplex = d['nplex']
     nelems = len(data)
     print("Read %s elements of type %s, plexitude %s" % (nelems, eltype, nplex))
-    ndata = nplex+1
+    ndata = nplex+1+nextranodes
     data = ','.join(data)
     with open(datadir / '%s-ELEMENT.data'%part['name'], 'w') as f:
         f.write(data)
     e = np.fromstring(data, dtype=np.int32, count=ndata*nelems, sep=',').reshape(-1, ndata)
     elid = e[:, 0]
-    elems = e[:, 1:]
-    if not 'elems' in part:
+    elems = e[:, 1:-nextranodes] if nextranodes else e[:, 1:]
+    print(f"#ELEMS: {len(elems)} of type {eltype}")
+    if 'elems' not in part:
         part['elems'] = []
-    if not 'elid' in part:
+    if 'elid' not in part:
         part['elid'] = []
     part['elems'].append((eltype, elems))
     part['elid'].append(elid)
+    print(f"Element blocks: {len(part['elems'])}")
 
 
 def endCommand(cmd, opts, data):
@@ -335,7 +350,7 @@ def endCommand(cmd, opts, data):
         log.write("Don't know how to handle keyword '%s'\n" % cmd)
 
 
-def readInput(fn, tempdir=None):
+def readInpFile(fn, tempdir=None):
     """Read an input file (.inp)
 
     Tries to read a file in Abaqus INP format and returns the recognized
@@ -391,6 +406,9 @@ def readInput(fn, tempdir=None):
             for line in fil:
                 if len(line) == 0:
                     break
+                if line.startswith('**'):
+                    # skip comments
+                    continue
                 line = line.upper()
                 if line.startswith('*'):
                     if cmd:
@@ -411,6 +429,5 @@ def readInput(fn, tempdir=None):
 
     print("Number of parts in model: %s" % len(model.parts))
     return model
-
 
 # End

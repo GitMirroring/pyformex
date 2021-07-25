@@ -698,7 +698,7 @@ def stlConvert(stlname, outname=None, binary=False, options='-d'):
     return outname, P.returncode, P.stdout
 
 
-# Global variables used by some funnctions
+# Global variables used by some functions
 filename = None
 mode = None
 nplex = None
@@ -779,19 +779,21 @@ def extractMeshes(d):
     M = [Mesh(x, ei) for ei in e]
     return M
 
-
 def convertInp(filename):
     """Convert an Abaqus .inp to a .mesh set of files"""
     filename = Path(filename).resolve()
     converter = pf.cfg['bindir'] / 'read_abq_inp.awk'
-    cmd = 'cd %s;%s %s' % (filename.parent, converter, filename.name)
+    cmd = 'cd %s;awk -f %s %s' % (filename.parent, converter, filename.name)
     print(cmd)
     P = utils.command(cmd, shell=True)
     print(P.stdout)
     print(P.stderr)
 
 
-def readInpFile(filename, tempdir=None):
+######## Abaqus/Calculix INP format (.inp) ##########
+
+
+def readINP(filename, tempdir=None):
     """Read the geometry from an Abaqus/Calculix .inp file
 
     This is a replacement for the convertInp/readMeshFile combination.
@@ -816,9 +818,10 @@ def readInpFile(filename, tempdir=None):
         A dict where the keys are part names and the values are
         :class:`FeModel` instances.
     """
-    from pyformex.plugins import ccxinp, fe
-    ccxinp.skip_unknown_eltype = True
-    model = ccxinp.readInput(filename, tempdir=tempdir)
+    from pyformex.plugins import ccxinp
+    from pyformex.plugins import fe
+
+    model = ccxinp.readInpFile(filename, tempdir=tempdir)
     print("Number of parts: %s" % len(model.parts))
     fem = {}
     for part in model.parts:
@@ -829,17 +832,20 @@ def readInpFile(filename, tempdir=None):
             print("nnodes = %s" % coords.shape[0])
             print("nodid: %s" % nodid)
             print("nodpos: %s" % nodpos)
-            for e in part['elems']:
-                print("Orig els %s" % e[1])
-                print("Trl els %s" % nodpos[e[1]])
-            elems = [
-                Connectivity(nodpos[e], eltype=t) for (t, e) in part['elems']
-            ]
+            elems = []
+            for t, e in part['elems']:
+                print("Orig els %s" % e)
+                el = nodpos[e]
+                print("Trl els %s" % el)
+                els = Connectivity(nodpos[e], eltype=t)
+                elems.append(els)
             print('ELEM TYPES: %s' % [e.eltype for e in elems])
             fem[part['name']] = fe.Model(coords, elems)
-        except Exception:
+        except Exception as e:
             print("Skipping part %s" % part['name'])
+            print(e)
     return fem
+
 
 ######## Gambit neutral file (.neu) ##########
 

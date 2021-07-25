@@ -300,7 +300,7 @@ def readGeometry(filename, filetype=None, target=None, **kargs):
         res = {name: S}
 
     elif filetype == 'inp':
-        parts = fileread.readInpFile(filename)
+        parts = fileread.readINP(filename)
         color_by_part = len(parts) > 1
         j = 0
         for name in parts:

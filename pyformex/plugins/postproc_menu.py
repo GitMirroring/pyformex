@@ -595,9 +595,7 @@ def importCalculix(fn=None):
     files, and store the results in a FeResult instance, which will be set as
     the current results database for the postprocessing menu.
     """
-    from pyformex.plugins import ccxdat
-    from pyformex.fileread import readInpFile
-    #from plugins.fe import Model
+    from pyformex.plugins import ccxdat, ccxinp
     if fn is None:
         fn = askFilename(pf.cfg['workdir'], 'ccx')
     else:
@@ -611,7 +609,7 @@ def importCalculix(fn=None):
             resfile = fn
             meshfile = fn.with_suffix('.inp')
 
-        parts = readInpFile(meshfile)
+        parts = ccxinp.readINP(meshfile)
         print(type(parts))
         print(parts.keys())
         # TODO: this does no longer work in py3
