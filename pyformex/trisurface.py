@@ -2614,7 +2614,7 @@ Quality: {qual.min()} .. {qual.max()}
         return vox
 
 
-    def toQuad(self, *, infile=None, outfile=None, **kargs):
+    def remesh(self, *, infile=None, outfile=None, **kargs):
         """Convert a TriSurface to a quad4 Mesh.
 
         Uses :func:`instant_meshes` to convert a TriSurface to a quad4 Mesh.
@@ -2655,6 +2655,10 @@ Quality: {qual.min()} .. {qual.max()}
         As a side effect, the .obj files with the TriSurface and quad4
         Mesh will become available if file names were specified.
         """
+        if 'elementsizemode' in kargs:
+            # Probably user meant remesh_vmtk
+            utils.warning('trisurface_remesh')
+        utils.External.require('instant-meshes')
         from pyformex.plugins.geometry_menu import readGeometry
         if infile:
             infile = Path(infile)
@@ -2950,7 +2954,7 @@ def instant_meshes(infile, outfile=None, **kargs):
 
     See Also
     --------
-    :meth:`TriSurface.toQuad`: convert a TriSurface to a quad Mesh
+    :meth:`TriSurface.remesh`: apply remeshing on a TriSurface
     """
     # This is currently not useful
     #knn: int

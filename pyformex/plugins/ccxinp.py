@@ -370,7 +370,7 @@ def readInput(fn, tempdir=None):
     """
     global line, part, log, model, datadir
     fn = Path(fn)
-    logname = fn.with_suffix('_ccxinp.log')
+    logname = Path('.') / fn.stem + '_ccxinp.log'
     model = InpModel()
     model.parts = []
     startPart('DEFAULT')

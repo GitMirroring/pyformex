@@ -109,9 +109,9 @@ def smoothMesh():
     if not meshes:
         return
 
-    caption = 'Smoothing parameters'
-    _data = 'smoothMesh_data'
-    res = askItems(caption=caption, store=_data, items=[
+    _name = 'Smoothing parameters'
+    _data = _name + '_data'
+    res = askItems(caption=_name, store=_data, items=[
         _I('niter',1, min=1),
         _I('lamb', 0.5, min=0.0, max=1.0),
         _I('mu', -0.5, min=-1.0, max=0.0),

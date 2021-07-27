@@ -105,6 +105,9 @@ warn_properties_setname = "!! 'setname' is deprecated, please use 'name'"
 warn_regular_grid = "The function simple.regularGrid has changed!. The points are now ordered first along the 0-axis, then along the 1-axis, etc... This is to be consistent with other grid numbering schemes in pyFormex. The old numbering scheme (first along the highest axis) can be obtained by passing the 'swapaxes=True' argument to the function."
 warn_select_changed = "The select and cselect methods have changed for Mesh type opbjects. The default is now compact=False, as suggested in https://savannah.nongnu.org/bugs/?40662#comment7. If you want to get the result compacted, use clip/cclip instead, or add '.compact()'"
 warn_radio_enabler = "A 'radio' type input item can currently not be used as an enabler for other input fields."
+
+trisurface_remesh = "TriSurface.remesh now uses the instant-meshes program. If you don't have it, you can install if from the pyformex/extra/instant directory or from the Help menu"
+
 warn_viewport_linking = "Linking viewports is an experimental feature and is not fully functional yet."
 warn_vmtk_includeprop = "includeprop %s are in the property set %s. Remesh will not have any effect."
 warn_writevtp_notclean = "Mesh is not clean: vtk will alter the nodes. To clean: mesh.fuse().compact().renumber()"

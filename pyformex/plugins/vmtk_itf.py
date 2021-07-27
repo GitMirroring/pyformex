@@ -322,103 +322,105 @@ def remesh(self, elementsizemode='edgelength', edgelength=None, area=None,
     os.remove(tmp1)
     return S
 
-@utils.deprecated_by('vmtk_itf.vmtkDistanceOfSurface', 'vtk_itf.distance')
-def vmtkDistanceOfSurface(self, S, tryfixsign=True):
-    """Find the distances of TriSurface S to the TriSurface self.
+# Removed deprecated functions 20210727
 
-    Retuns a tuple of vector and signed scalar distances for all nodes of S.
-    It is advisable to use a surface S which is clean (fused, compacted and renumbered).
-    If not vmtk cleans the mesh and the nodes of S are re-matched.
-    The signed distance is positive if the distance vector and the surface
-    normal have negative dot product, i.e. if node of S is outer with respect to self.
-    NB: the sign of sdist computed by vmtk can be wrong! This is a known bug of vmtk:
-    If the endpoint of the distancevector is located on an edge of self,
-    the normal is wrongly computed and the sign of sdist is wrong.
-    The option tryfixsign has been added to solve this bug by letting pyFormex re-computing the dot product.
-    However, some wrong sign may still be wrong.
-    """
-    tmp = utils.TempFile(suffix='.vtp').name
-    tmp1 = utils.TempFile(suffix='.vtp').name
-    tmp2 = utils.TempFile(suffix='.vtp').name
-    S.write(tmp, 'vtp')
-    self.write(tmp1, 'vtp')
-    cmd = 'vmtk vmtksurfacedistance -ifile %s -rfile %s -distancevectorsarray vdist -signeddistancearray sdist -ofile %s' % (tmp, tmp1, tmp2)
-    P = utils.command(cmd)
-    os.remove(tmp)
-    os.remove(tmp1)
-    if P.returncode:
-        print("An error occurred during the distance calculation.")
-        print(P.stdout)
-        return None
-    from pyformex.plugins.vtk_itf import readVTKObject
-    [coords, cells, polys, lines, verts], fielddata, celldata, pointdata = readVTKObject(tmp2)
-    vdist, sdist = pointdata['vdist'], pointdata['sdist']
-    os.remove(tmp2)
-    from pyformex.plugins.vtk_itf import checkClean
-    if not checkClean(S):
-        print('nodes need to be re-matched because surface was not clean')
-        reorderindex = Coords(coords).match(S.coords)
-        vdist = vdist[reorderindex]
-        sdist = sdist[reorderindex]
-    if tryfixsign:
-        from pyformex.plugins.vtk_itf import findElemContainingPoint
-        cellids = findElemContainingPoint(self, S.coords+vdist)
-        notFound = cellids==-1
-        if np.sum(notFound)>0:
-            print ("%d (of %d) points have not been found inside any cell. Check tolerance of findElemContainingPoint"%(np.sum(notFound), S.ncoords()))
-        nc = self.areaNormals()[1][cellids]  # normals of cellids
-        sdist1 = sign(dotpr(nc, vdist))*abs(sdist)
-        sdist[~notFound] = sdist1[~notFound]
-    return vdist, sdist
+# @utils.deprecated_by('vmtk_itf.vmtkDistanceOfSurface', 'vtk_itf.distance')
+# def vmtkDistanceOfSurface(self, S, tryfixsign=True):
+#     """Find the distances of TriSurface S to the TriSurface self.
 
-@utils.deprecated_by('vmtk_itf.vmtkDistanceOfPoints', 'vtk_itf.distance')
-def vmtkDistanceOfPoints(self, X, tryfixsign=True, nproc=1):
-    """Find the distances of points X to the TriSurface self.
+#     Retuns a tuple of vector and signed scalar distances for all nodes of S.
+#     It is advisable to use a surface S which is clean (fused, compacted and renumbered).
+#     If not vmtk cleans the mesh and the nodes of S are re-matched.
+#     The signed distance is positive if the distance vector and the surface
+#     normal have negative dot product, i.e. if node of S is outer with respect to self.
+#     NB: the sign of sdist computed by vmtk can be wrong! This is a known bug of vmtk:
+#     If the endpoint of the distancevector is located on an edge of self,
+#     the normal is wrongly computed and the sign of sdist is wrong.
+#     The option tryfixsign has been added to solve this bug by letting pyFormex re-computing the dot product.
+#     However, some wrong sign may still be wrong.
+#     """
+#     tmp = utils.TempFile(suffix='.vtp').name
+#     tmp1 = utils.TempFile(suffix='.vtp').name
+#     tmp2 = utils.TempFile(suffix='.vtp').name
+#     S.write(tmp, 'vtp')
+#     self.write(tmp1, 'vtp')
+#     cmd = 'vmtk vmtksurfacedistance -ifile %s -rfile %s -distancevectorsarray vdist -signeddistancearray sdist -ofile %s' % (tmp, tmp1, tmp2)
+#     P = utils.command(cmd)
+#     os.remove(tmp)
+#     os.remove(tmp1)
+#     if P.returncode:
+#         print("An error occurred during the distance calculation.")
+#         print(P.stdout)
+#         return None
+#     from pyformex.plugins.vtk_itf import readVTKObject
+#     [coords, cells, polys, lines, verts], fielddata, celldata, pointdata = readVTKObject(tmp2)
+#     vdist, sdist = pointdata['vdist'], pointdata['sdist']
+#     os.remove(tmp2)
+#     from pyformex.plugins.vtk_itf import checkClean
+#     if not checkClean(S):
+#         print('nodes need to be re-matched because surface was not clean')
+#         reorderindex = Coords(coords).match(S.coords)
+#         vdist = vdist[reorderindex]
+#         sdist = sdist[reorderindex]
+#     if tryfixsign:
+#         from pyformex.plugins.vtk_itf import findElemContainingPoint
+#         cellids = findElemContainingPoint(self, S.coords+vdist)
+#         notFound = cellids==-1
+#         if np.sum(notFound)>0:
+#             print ("%d (of %d) points have not been found inside any cell. Check tolerance of findElemContainingPoint"%(np.sum(notFound), S.ncoords()))
+#         nc = self.areaNormals()[1][cellids]  # normals of cellids
+#         sdist1 = sign(dotpr(nc, vdist))*abs(sdist)
+#         sdist[~notFound] = sdist1[~notFound]
+#     return vdist, sdist
 
-    - `X` is a (nX,3) shaped array of points.
-    - `nproc`: number of parallel processes to use. On multiprocessor machines
-      this may be used to speed up the processing. If <= 0 , the number of
-      processes will be set equal to the number of processors, to achieve
-      a maximal speedup.
+# @utils.deprecated_by('vmtk_itf.vmtkDistanceOfPoints', 'vtk_itf.distance')
+# def vmtkDistanceOfPoints(self, X, tryfixsign=True, nproc=1):
+#     """Find the distances of points X to the TriSurface self.
 
-    Retuns a tuple of vector and signed scalar distances for all points.
-    The signed distance is positive if the distance vector and the surface
-    normal have negative dot product, i.e. if X is outer with respect to self.
-    """
-    if nproc < 1:
-        nproc = multi.cpu_count()
-    if nproc==1:
-        S = TriSurface(X, np.arange(X.shape[0]).reshape(-1, 1)*ones(3, dtype=int).reshape(1, -1))
-        return vmtkDistanceOfSurface(self, S, tryfixsign)
-    else:
-        datablocks = multi.splitar(X, nproc, close=False)
-        print ('-----distance of %d points from %d triangles with %d proc'%(len(X), self.nelems(), nproc))
-        tasks = [(vmtkDistanceOfPoints, (self, d, tryfixsign, 1)) for d in datablocks]
-        ind = multi.multitask(tasks, nproc)
-        vdist, sdist = list(zip(*ind))
-        return concatenate(vdist), concatenate(sdist)
+#     - `X` is a (nX,3) shaped array of points.
+#     - `nproc`: number of parallel processes to use. On multiprocessor machines
+#       this may be used to speed up the processing. If <= 0 , the number of
+#       processes will be set equal to the number of processors, to achieve
+#       a maximal speedup.
 
-@utils.deprecated_by('vmtk_itf.vmtkDistancePointsToSegments', 'vtk_itf.distance')
-def vmtkDistancePointsToSegments(X, L, atol=1.e-4):
-    """Find the shortest distances from points X to segments L.
+#     Retuns a tuple of vector and signed scalar distances for all points.
+#     The signed distance is positive if the distance vector and the surface
+#     normal have negative dot product, i.e. if X is outer with respect to self.
+#     """
+#     if nproc < 1:
+#         nproc = multi.cpu_count()
+#     if nproc==1:
+#         S = TriSurface(X, np.arange(X.shape[0]).reshape(-1, 1)*ones(3, dtype=int).reshape(1, -1))
+#         return vmtkDistanceOfSurface(self, S, tryfixsign)
+#     else:
+#         datablocks = multi.splitar(X, nproc, close=False)
+#         print ('-----distance of %d points from %d triangles with %d proc'%(len(X), self.nelems(), nproc))
+#         tasks = [(vmtkDistanceOfPoints, (self, d, tryfixsign, 1)) for d in datablocks]
+#         ind = multi.multitask(tasks, nproc)
+#         vdist, sdist = list(zip(*ind))
+#         return concatenate(vdist), concatenate(sdist)
 
-    X is a (nX,3) shaped array of points.
-    L is a line2 Mesh.
-    atol is the height of the triangles built from lines L (use lines as non-degenerated triangles to vmtk)
+# @utils.deprecated_by('vmtk_itf.vmtkDistancePointsToSegments', 'vtk_itf.distance')
+# def vmtkDistancePointsToSegments(X, L, atol=1.e-4):
+#     """Find the shortest distances from points X to segments L.
 
-    Retuns a tuple of vector and scalar distances for all points.
-    Points and lines are first converted into nearly degenerate triangles
-    which are then used by vmtkDistanceOfSurface.
-    """
-    SX = TriSurface(X, np.arange(X.shape[0]).reshape(-1, 1)*ones(3, dtype=int).reshape(1, -1))
-    from pyformex.geomtools import anyPerpendicularVector
-    Lf = L.coords[L.elems]
-    L0, L1 = Lf[:, 0], Lf[:, 1]
-    perp = anyPerpendicularVector(L1-L0)
-    L2=0.5*(L0+L1) + normalize(perp)*atol
-    SL=TriSurface(concatenate([L0, L1, L2], axis=1).reshape(-1, 3, 3))  # NB they should not be fully degenerate otherwise VMTK will not consider them!
-    vdist, dist = vmtkDistanceOfSurface(SL, SX, tryfixsign=False)
-    return vdist, abs(dist)
+#     X is a (nX,3) shaped array of points.
+#     L is a line2 Mesh.
+#     atol is the height of the triangles built from lines L (use lines as non-degenerated triangles to vmtk)
+
+#     Retuns a tuple of vector and scalar distances for all points.
+#     Points and lines are first converted into nearly degenerate triangles
+#     which are then used by vmtkDistanceOfSurface.
+#     """
+#     SX = TriSurface(X, np.arange(X.shape[0]).reshape(-1, 1)*ones(3, dtype=int).reshape(1, -1))
+#     from pyformex.geomtools import anyPerpendicularVector
+#     Lf = L.coords[L.elems]
+#     L0, L1 = Lf[:, 0], Lf[:, 1]
+#     perp = anyPerpendicularVector(L1-L0)
+#     L2=0.5*(L0+L1) + normalize(perp)*atol
+#     SL=TriSurface(concatenate([L0, L1, L2], axis=1).reshape(-1, 3, 3))  # NB they should not be fully degenerate otherwise VMTK will not consider them!
+#     vdist, dist = vmtkDistanceOfSurface(SL, SX, tryfixsign=False)
+#     return vdist, abs(dist)
 
 
 def install_trisurface_methods():
@@ -426,8 +428,7 @@ def install_trisurface_methods():
 
     """
     TriSurface.centerline = centerline
-    TriSurface.remesh = remesh
-    #TriSurface.vmtkDistanceOfPoints = vmtkDistanceOfPoints
+    TriSurface.remesh_vmtk = remesh
 
 install_trisurface_methods()
 

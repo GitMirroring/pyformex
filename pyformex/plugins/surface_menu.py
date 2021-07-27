@@ -893,11 +893,11 @@ def voxelize():
 ###################  Operations using instant-meshes  ########################
 
 
-def tri2quad():
-    """Convert a TriSurface to a quad4 Mesh.
+def remesh():
+    """Remesh a TriSurface to a quality 3/4 Mesh.
 
-    Shows a Dialog to set the parameters for conversion to a quad4 mesh.
-    Then converts with the entered parameters.
+    Shows a Dialog to set the parameters for the remeshing.
+    Then creates and shows the new mesh.
     """
     if not selection.check(single=True):
         selection.ask(single=True)
@@ -909,7 +909,11 @@ def tri2quad():
     S = named(name)
 
     # ask parameters
-    name = name + '_quad'
+    _name = 'Remesh parameters'
+    _data = _name + '_data'
+    nseq = utils.NameSequence(name)
+    next(nseq)
+    name = next(nseq)
     vertices = S.ncoords()
     faces = S.nelems()
     edglen = S.edgeLengths()
@@ -918,8 +922,10 @@ def tri2quad():
     boundaries = not S.isClosedManifold()
     crease = 90
     intrinsic = False
-    res = askItems([
+    res = askItems(caption=_name, store=_data, items=[
         _I('name', name),
+        _I('posy', 3),
+        _I('rosy', 3),
         _I('resolution', choices=['vertices', 'faces', 'scale'],
            itemtype='combo', value='vertices'),
         _I('vertices', vertices),
@@ -962,6 +968,13 @@ def tri2quad():
     #     Specifies the orientation symmetry type.
     # posy: 4 | 6
     #     Specifies the position symmetry type.
+
+    # Combinations:
+    # posy   rosy      result
+    #   3      3       invalid
+    #   3      6       quality tri3
+
+
     if res:
         pf.verbose(2, f"Converting {name} to quad4")
         qname = res['name']
@@ -970,9 +983,11 @@ def tri2quad():
             if k != res['resolution']:
                 res.pop(k, None)
         res.pop('resolution', None)
-        mesh = S.toQuad(**res)
+        mesh = S.remesh(**res)
+        if mesh.elName() == 'tri3':
+            mesh = mesh.toSurface()
         if mesh:
-            pf.verbose(2, f"Converted {name} to quad4 named {qname}")
+            pf.verbose(2, f"Converted {name} to {mesh.elName()} Mesh named {qname}")
             export({qname:mesh})
             pf.GUI.selection['geometry'].set([qname])
             pf.GUI.selection['geometry'].draw()
@@ -999,7 +1014,7 @@ def tri2quad_auto(suffix='_quad4'):
         names = [n + suffix for n in names]
 
     print(f"Converting {names} to quad4")
-    meshes = [o.toQuad() for o in objects]
+    meshes = [o.remesh() for o in objects]
     meshes = dict([(n, o) for n, o in zip(names, meshes) if o is not None])
     names = list(meshes.keys())
     print(f"Converted {names} to quad4")
@@ -1017,13 +1032,13 @@ def tri2quad_auto(suffix='_quad4'):
 # OR, test whether we have vmtk, and act accordingly
 #
 
-def remesh():
+def remesh_vmtk():
     # USES VMTK: NEEDS TO IMPORT!
     from pyformex.plugins import vmtk_itf
     S = selection.check(single=True)
     if S:
         selection.remember()
-        S = S.remesh()
+        S = S.remesh_vmtk()
         selection.changeValues([S])
         selection.drawChanges()
 
@@ -1087,11 +1102,11 @@ def create_menu(before='help'):
             #          ("&Voxelize the volume inside a surface", voxelize),
         ]),
         ('&Instant Meshes', [
-            ('&Convert surface to quality quad4 mesh', tri2quad),
+            ('&Quality remesh surface to tri3 or quad4 mesh', remesh),
             ('&Auto-convert multiple surfaces to quad4', tri2quad_auto),
         ]),
         ('&VMTK functions', [
-            ('&Quality remesh surface', remesh),
+            ('&Quality remesh surface', remesh_vmtk),
             ("&Compute centerline", centerline),
         ]),
         #        ("&Show volume model",show_volume),

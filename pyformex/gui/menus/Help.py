@@ -260,7 +260,7 @@ They are listed in random order.
 
 If you feel that your name was left
 out in error, please write to
-benedict.verhegghe@ugent.be.
+bverheg@gmail.com
 """ % '\n'.join(_developers))
 
 
@@ -337,26 +337,6 @@ links = [
     _U('Python', 'https://python.org'),
 ]
 
-MenuData = ('&Help', [
-    _U('&Online documentation', pf.cfg['help/webdoc']),
-    ('---', None),
-    ('&Build local documentation', buildHtmlDocs),
-] + localdoc + [
-    ('&Search in index', searchIndex),
-    ('&Search in source', searchText),
-    ('&Current Application', draw.showDoc),
-    ('---', None),
-] + distdoc + [
-    ('&Detected Software', detected),
-    ('&OpenGL Format', opengl),
-    ('---', None),
-    ('&Important Links', links),
-    ('&Fortune Cookie', cookie),
-    ('&People', developers),
-    ('---', None),
-    ('&About', about),
-])
-
 
 def menu_enabler(menu):
     ok = pf.cfg['htmldir'].exists()
@@ -365,40 +345,19 @@ def menu_enabler(menu):
     for item in items:
         m[item].setEnabled(ok)
 
-
-def DevLinksMenuData():
-    """Define extra help items for developer version"""
-    pyformexdir = pf.cfg['pyformexdir']
-    devdir = pyformexdir / ".."
-    dev2to3 = devdir / "p3.rst"
-    devtodo = devdir / "TODO"
-    devhowto = devdir / "HOWTO-dev.rst"
-    devstyle = devdir / "HOWTO-style.rst"
-    devapp = devdir / "scripts-apps.rst"
-    devextra = devdir / "install-extra.rst"
-    developer = [
-        _F('Developer HOWTO', devhowto),
-        _F('Scripts versus Apps', devapp),
-        _F('pyFormex coding style guide', devstyle),
-        _F('pyFormex TODO list', devtodo),
-        _F('Installation of extra software', devextra),
-        _U('Numpy documentation guidelines', 'https://numpydoc.readthedocs.io/en/latest/format.html#docstring-standard'),
-        _U('re-structured text (reST)', 'http://docutils.sourceforge.io/rst.html')
-        ]
-    return developer
-
+extra_help = []
 
 ################### extra software installers ##################
 
 def install_external(pkgdir, prgname):
     extdir = pf.cfg['pyformexdir'] / 'extra' / pkgdir
-    P = utils.system("cd %s; make && gksu make install" % str(extdir), shell=True)
+    P = utils.system("cd %s; make && make install" % str(extdir), shell=True)
     print(f"RETURN {P.returncode}")
     if P.returncode:
         info = P.stdout + P.stderr
     else:
-        if utils.External.has(prgname, force=True):
-            info = "Succesfully installed %s" % pkgdir
+        if utils.External.has(prgname, check=True):
+            info = "Succesfully installed %s" % prgname
         else:
             info ="You should now restart pyFormex!"
     draw.showInfo(info)
@@ -413,25 +372,63 @@ def install_postabq():
 def install_gts():
     install_external('gts', 'gtsinside')
 
+def install_instant_meshes():
+    install_external('instant', 'instant-meshes')
 
 
 if pf.installtype == 'G':
 
-    MenuData[1].extend([
+    def DevLinksMenuData():
+        """Define extra help items for developer version"""
+        pyformexdir = pf.cfg['pyformexdir']
+        devdir = pyformexdir / ".."
+        dev2to3 = devdir / "p3.rst"
+        devtodo = devdir / "TODO"
+        devhowto = devdir / "HOWTO-dev.rst"
+        devstyle = devdir / "HOWTO-style.rst"
+        devapp = devdir / "scripts-apps.rst"
+        devextra = devdir / "install-extra.rst"
+        developer = [
+            _F('Developer HOWTO', devhowto),
+            _F('Scripts versus Apps', devapp),
+            _F('pyFormex coding style guide', devstyle),
+            _F('pyFormex TODO list', devtodo),
+            _F('Installation of extra software', devextra),
+            _U('Numpy documentation guidelines', 'https://numpydoc.readthedocs.io/en/latest/format.html#docstring-standard'),
+            _U('re-structured text (reST)', 'http://docutils.sourceforge.io/rst.html')
+            ]
+        return developer
+
+    extra_help = [
         ('---', None),
-        (_('&Developer Guides'), DevLinksMenuData()),
-        ])
+        ('&Build local documentation', buildHtmlDocs),
+        ('&Install Externals', [
+            ('Instant Meshes', install_instant_meshes),
+            ('postabq', install_postabq),
+            ('gts', install_gts),
+        ]),
+        ('&Developer Guides', DevLinksMenuData()),
+    ]
 
-    MenuData[1].append((_('&Install Externals'), [
-        (_('dxfparser'), install_dxfparser, {'tooltip': "Install dxfparser: requires libdxflib-dev!"}),
-        (_('postabq'), install_postabq),
-        (_('gts'), install_gts),
-        ]))
-
-    MenuData[1].append(
-        (_('&Instant Meshes'), draw.showFile,
-         {'data': pf.cfg['pyformexdir'] / '..' / 'INSTALL_instant_meshes.rst'}
-        ))
+MenuData = ('&Help', [
+    _U('&Online documentation', pf.cfg['help/webdoc']),
+    ('---', None),
+] + localdoc + [
+    ('&Search in index', searchIndex),
+    ('&Search in source', searchText),
+    ('&Current Application', draw.showDoc),
+    ('---', None),
+] + distdoc + [
+    ('&Detected Software', detected),
+    ('&OpenGL Format', opengl),
+    ('---', None),
+    ('&Important Links', links),
+    ('&Fortune Cookie', cookie),
+    ('&People', developers),
+    ('---', None),
+    ('&About', about),
+] + extra_help
+)
 
 
 # End
