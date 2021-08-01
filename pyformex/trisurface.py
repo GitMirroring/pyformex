@@ -2615,12 +2615,10 @@ Quality: {qual.min()} .. {qual.max()}
 
 
     def remesh(self, *, infile=None, outfile=None, **kargs):
-        """Convert a TriSurface to a quad4 Mesh.
+        """Create a quality remesh of the TriSurface.
 
-        Uses :func:`instant_meshes` to convert a TriSurface to a quad4 Mesh.
-        All the keyword parameters accepted by that function can be
-        specified, except for 'dominant'.
-        See there for explanation.
+        Uses :func:`instant_meshes` to remesh a TriSurface into a
+        quality Tri3 or Quad4 Mesh.
 
         Parameters
         ----------
@@ -2628,19 +2626,19 @@ Quality: {qual.min()} .. {qual.max()}
             The name of an .obj file where the TriSurface will be stored for
             processing. If not provided, a temporary file is used.
         outfile: :term:`path_like`
-            The name of an .obj file for storing the quad4 Mesh.
+            The name of an .obj file for storing the output Mesh.
             If not provided, it is generated from the infile
-            with the '.obj' suffix replaced 'with _quad.obj'.
-            output: :term:`path_like`
-            The output file with the quad (or quad dominated) Mesh.
+            with the '.obj' suffix replaced 'with _remesh.obj'.
         kargs:
             Other keyword arguments passed to :func:`instant_meshes`.
+            All the keyword parameters accepted by that function,
+            except for 'dominant, can be specified here.
 
         Returns
         -------
         Mesh | None
-            A Mesh of eltype 'quad4' if the conversion was successful,
-            or else None.
+            A Mesh of eltype 'tri3' or 'quad4' if the conversion was
+            successful, or else None.
 
         Notes
         -----
@@ -2652,8 +2650,8 @@ Quality: {qual.min()} .. {qual.max()}
         If the boundaries parameter is not provided, it is set True
         if the TriSurface is not a closed manifold.
 
-        As a side effect, the .obj files with the TriSurface and quad4
-        Mesh will become available if file names were specified.
+        As a side effect, if file names were specified, the .obj files
+        with the original TriSurface and remeshed surface remain available.
         """
         if 'elementsizemode' in kargs:
             # Probably user meant remesh_vmtk
@@ -2670,7 +2668,7 @@ Quality: {qual.min()} .. {qual.max()}
             outfile = Path(output)
         else:
             if infile:
-                outfile = infile.with_suffix('_quad4.obj')
+                outfile = infile.with_suffix('_remesh.obj')
             else:
                 fil2 = utils.TempFile(prefix='pyformex-', suffix='.obj')
                 outfile = fil2.path
@@ -2887,10 +2885,10 @@ def fillBorder(border, method='radial', dir=None):
 
 
 def instant_meshes(infile, outfile=None, **kargs):
-    """Convert a tri3 surface to a quad4 surface.
+    """Remesh a tri3 mesh to a quality tri3 and/or quad4 mesh
 
-    Uses the external 'Instant Meshes' program to convert a tri3 surface
-    to a quad4 (or quad4 dominated) mesh of the desired quality.
+    Uses the external 'Instant Meshes' program to remesh a tri3 mesh
+    to a tri3 and/or quad4 mesh of the desired quality.
 
     Parameters
     ----------
@@ -2919,10 +2917,10 @@ def instant_meshes(infile, outfile=None, **kargs):
     boundaries: bool
         If True, align the result on the boundaries. Default False.
         Only applies when the surface is not closed.
+    posy: 3 | 4 | 6
+        Specifies the position symmetry type. Default 4.
     rosy: 2 | 4 | 6
         Specifies the orientation symmetry type. Default 4.
-    posy: 3 | 4
-        Specifies the position symmetry type. Default 4.
     scale: float
         The intended edge length of the quad elements. Ignored if either
         faces or vertices is provided. See notes.
@@ -2951,6 +2949,10 @@ def instant_meshes(infile, outfile=None, **kargs):
     triangles and/or pentagones, which then require a subdivision of all faces
     into smaller quads. This late subdivision is not done if ``dominant=True``
     is specified, or if there are no triangles or pentagones with the default.
+
+    With dominant=False, posy = 3 or 6 results in a Tri3 Mesh, while posy = 4
+    yields a Quad4 Mesh. The best quality is usually obtained with posy=rosy=6
+    to produce triangles and posy=rosy=4 for quads.
 
     See Also
     --------
