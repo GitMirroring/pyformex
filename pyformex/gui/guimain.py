@@ -1463,7 +1463,7 @@ is not activated on your system. Continuing with a second
 instance of pyFormex may crash your XWindow system.
 You should seriously consider to bail out now!!!
 """
-            answer = draw.warning(warning, actions)
+            answer = draw.showWarning(warning, actions)
 
 
         if answer == 'Really Continue':
@@ -1538,8 +1538,8 @@ pyFormex comes with ABSOLUTELY NO WARRANTY. This is free software, and you are w
         warnings.showwarning = show_warning
 
 
-    pf.warning = draw.warning
-    pf.error = draw.error
+    pf.warning = draw.showWarning
+    pf.error = draw.showError
 
 
     # setup the canvas

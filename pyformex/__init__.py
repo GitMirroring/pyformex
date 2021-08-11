@@ -35,9 +35,10 @@ import time
 import datetime
 import logging
 import logging.config
+from getpass import getuser
 
 __prog__ = "pyformex"
-__version__ = "2.5-r2"
+__version__ = "2.6.dev3"
 __revision__ = __version__
 __branch__ = "master"
 Copyright = 'Copyright (C) 2004-2021 Benedict Verhegghe'
@@ -133,6 +134,10 @@ executable = Path(sys.executable)
 #     'G' : unreleased version running from GIT sources: no installation
 #           required. This is set if the directory containing the
 #           pyformex start script is a git repository.
+#     'U' : normal (source) Release, i.e. tarball installed as user.
+#           Installation is done with 'python setup.py install'
+#           in the unpacked source.
+#           The builtin pyFormex removal is activated.
 #     'R' : normal (source) Release, i.e. tarball (default). Installation
 #           is done with 'python setup.py install' in the unpacked source.
 #           The builtin pyFormex removal is activated.
@@ -146,6 +151,9 @@ installtype = 'R'
 pyformexdir = Path(__file__).parent
 if (pyformexdir.parent / '.git').exists():
     installtype = 'G'
+if (installtype == 'R' and getuser() != 'root' and
+    (pyformexdir / 'doc').is_writable_dir()):
+    installtype = 'U'
 
 ########## start the logger ####################
 # TODO: this is work in progress
@@ -465,5 +473,7 @@ cfg['userprefs'] = cfg['userconfdir'] / 'pyformex.conf'
 prefcfg = None  # the preferenced configuration
 refcfg = None  # the reference configuration
 preffile = None  # the file where the preferenced configuration will be saved
+
+print(f"Current path is {Path.cwd()}")
 
 # End

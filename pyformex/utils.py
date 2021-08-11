@@ -2103,8 +2103,9 @@ def globFiles(pattern, sort=hsorted):
 
     Examples
     --------
-    >>> globFiles('pyformex/o*.py')
-    ['pyformex/olist.py', 'pyformex/options.py']
+    >>> mydir = Path(__file__).parent
+    >>> globFiles(mydir / 'o*.py')
+    ['.../pyformex/olist.py', '.../pyformex/options.py']
     """
     import glob
     files = glob.glob(pattern)

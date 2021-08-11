@@ -207,19 +207,19 @@ def array2N(a, ntype=None):
 
 
 def cleanVPD(vpd):
-    """Clean the vtkPolydata
+    """Clean the vtkPolyData
 
-    Clean the vtkPolydata, adjusting connectivity, removing duplicate elements
+    Clean the vtkPolyData, adjusting connectivity, removing duplicate elements
     and coords, renumbering the connectivity. This is often needed after
-    setting the vtkPolydata, to make the vtkPolydata fit for use with other
+    setting the vtkPolyData, to make the vtkPolyData fit for use with other
     operations. Be aware that this operation will change the order and
     numbering of the original data.
 
     Parameters:
 
-    - `vpd`: a vtkPolydata
+    - `vpd`: a vtkPolyData
 
-    Returns the cleaned vtkPolydata.
+    Returns the cleaned vtkPolyData.
     """
     cleaner = vtk.vtkCleanPolyData()
     cleaner = SetInput(cleaner, vpd)

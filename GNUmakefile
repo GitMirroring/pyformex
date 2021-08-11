@@ -46,7 +46,7 @@ DOCDIR= ${PYFORMEXDIR}/doc
 BINDIR= ${PYFORMEXDIR}/bin
 EXTDIR= ${PYFORMEXDIR}/extra
 DATADIR= ${PYFORMEXDIR}/data
-SPHINXDIR= sphinx
+SPHINXDIR= pyformex/sphinx
 
 SOURCE= ${PYFORMEXDIR}/pyformex \
 	$(wildcard ${PYFORMEXDIR}/*.py) \
@@ -137,6 +137,7 @@ PKGLST= ${PKGVER}.lst
 PKGDIR= dist
 PUBDIR= dist
 LATEST= ${PKGNAME}-latest.tar.gz
+LATESTDEV= ${PKGNAME}-dev.tar.gz
 PUBFILES= ${addprefix ${PUBDIR}/, ${PKG} ${PKG}.sig ${LATEST}}
 
 # our local ftp server
@@ -144,7 +145,7 @@ FTPLOCAL= bumps:/var/ftp/pub/pyformex
 # ftp server on Savannah
 FTPPUB= bverheg@dl.sv.nongnu.org:/releases/pyformex/
 
-.PHONY: manifest dist sdist signdist cleandist pub clean distclean html latexpdf pubdoc minutes website dist.stamped showversion version tag register bumprelease bumpversion stampall stampstatic stampstaticdirs pubrelease
+.PHONY: manifest dist sdist signdist cleandist pub clean distclean html latexpdf pubdoc minutes website dist.stamped showversion version tag register bumprelease bumpversion setversion stampall stampstatic stampstaticdirs pubrelease
 
 # Include the distribution Makefile
 include Makefile
@@ -166,6 +167,7 @@ lib3:
 	${PYTHON} setup.py build_ext
 	find build -name '*.so' -exec mv {} pyformex/lib \;
 	rm -rf build
+	rm -f pyformex/lib/*/*.cpp
 
 
 # Create the website
@@ -174,19 +176,25 @@ website:
 
 # Create the website from CI/CD script
 website-ci:
+	mkdir -p public
 	make -C website html SPHINXOPTS="-W -E --keep-going"
 
 showversion:
-	@echo "Current Version is $$(grep '^VERSION=' RELEASE), $$(grep '^RELEASE=' RELEASE)"
-
-# Bump the version: use BEFORE creating release
-bumpversion:
-	${PYTHON} release.py bumpversion
-	make version
+	${PYTHON} release.py print | grep -E '(VERSION=)|(RELEASE=)'
 
 # Bump the release: use AFTER creating .tar.gz
 bumprelease:
-	${PYTHON} release.py bumprelease
+	${PYTHON} release.py bumprelease print store
+	make version
+
+# Bump the version: use BEFORE creating release
+setversion:
+	${PYTHON} release.py setversion print store
+	make version
+
+# Bump the version: use AFTER creating release
+bumpversion:
+	${PYTHON} release.py bumpversion bumprelease print store
 	make version
 
 # Fix version in the source files after changing RELEASE file
@@ -209,7 +217,7 @@ setup.py: RELEASE
 	sed -i "s|__RELEASE__ = '.*'|__RELEASE__ = '${RELEASE}'|" $@
 
 ${SPHINXDIR}/Makefile: RELEASE
-	sed -i "s|^DOCVERSION =.*|DOCVERSION =${DOCVERSION}|" $@
+	sed -i "s|^DOCVERSION =.*|DOCVERSION = ${DOCVERSION}|" $@
 
 ${SPHINXDIR}/conf.py: RELEASE
 	sed -i "s|^version =.*|version = '${VERSION}'|;s|^release =.*|release = '${RELEASE}'|" $@
@@ -260,16 +268,19 @@ cleandist:
 	mkdir -p ${PKGDIR}
 	rm -f ${PKGDIR}/${PKG}
 
-dist: cleandist manpages manifest sdist clean
+dist: cleandist manpages htmldoc manifest sdist clean
 
+# with distutils, add --no-defaults !!!
 sdist:
 	@echo "Creating ${PKGDIR}/${PKG}"
-	( ${PYTHON} setup.py sdist --no-defaults --dist-dir ${PKGDIR} ) \
+	( ${PYTHON} setup.py sdist --dist-dir ${PKGDIR}; \
+	ln -sfn ${PKG} ${PKGDIR}/${LATESTDEV} ) \
 	| tee makedist.log
 
 manifest:
 	./manifest.py manifest
 	${PYTHON} manifest_check.py
+	( echo 'prune *'; sed s'/^/include /' MANIFEST ) > MANIFEST.in
 
 pkglist: ${PKGDIR}/${PKGLST}
 
@@ -305,6 +316,9 @@ ci_test: /usr/local/bin/pyformex
 
 ${PKGDIR}/${LATEST}: ${PKGDIR}/${PKG}
 	ln -sfn ${PKG} ${PKGDIR}/${LATEST}
+
+${PKGDIR}/${LATESTDEV}: ${PKGDIR}/${PKG}
+	ln -sfn ${PKG} ${PKGDIR}/${LATESTDEV}
 
 ${PKGDIR}/${PKG}: RELEASE MANIFEST
 	@echo "Creating ${PKGDIR}/${PKG}"
@@ -374,8 +388,8 @@ stats:
 	make -C stats
 
 # Create the Sphinx documentation
-#html:
-#	make -C ${SPHINXDIR} html
+htmldoc:
+	make -C ${SPHINXDIR} html
 
 #latexpdf:
 #	make -C ${SPHINXDIR} latexpdf

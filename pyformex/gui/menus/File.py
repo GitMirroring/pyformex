@@ -458,7 +458,7 @@ def editApp(appname=None):
         else:
             fn = apps.findAppSource(app)
         if not fn.exists():
-            draw.warning("The file '%s' does not exist" % fn)
+            draw.showWarning("The file '%s' does not exist" % fn)
             return
 
     draw.editFile(fn)

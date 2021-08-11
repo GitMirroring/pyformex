@@ -61,7 +61,7 @@ pages:
     - sh apt_install_deps
     - make website-ci
     - rsync -rt website/_build/html/ public
-    - rsync -rt pyformex/doc/html/ public/doc-2.0
+    - rsync -rt pyformex/doc/html/ public/doc-$DOCVERSION
   artifacts:
     paths:
       - public

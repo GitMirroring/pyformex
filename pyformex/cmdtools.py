@@ -314,7 +314,16 @@ def run_doctest(modules):
     numpy.set_string_function(arraytools.array2str)
     # safe_verbosityset verbosity to 0
     #pf.options.verbose = 0
-    os.chdir(pf.pyformexdir.parent)
+    # This has to be run from parentdir
+    save_dir = Path.cwd()
+    run_dir = pf.pyformexdir.parent
+    # we need a writable workdir
+    if save_dir.is_writable_dir():
+        work_dir = save_dir
+    else:
+        work_dir = Path.home() / '.local' / 'pyformex' / 'workdir'
+        Path.mkdir(work_dir, parents=True, exist_ok=True)
+    os.chdir(run_dir)
     if not modules:
         modules = ['all']
     todo = []
@@ -339,6 +348,7 @@ def run_doctest(modules):
     pf.debug(f"Final list of modules to test: {todo}", pf.DEBUG.DOCTEST)
     # Now perform the tests
     FAILED, failed, attempted = 0, 0, 0
+    os.chdir(work_dir)
     for m in todo:
         try:
             result = doctest_module(m)
@@ -351,6 +361,7 @@ def run_doctest(modules):
             FAILED += 1
 
         print(f"Module {m}: {result}")
+    os.chdir(save_dir)
 
     if len(todo) > 1:
         print('-'*60)

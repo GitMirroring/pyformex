@@ -42,8 +42,12 @@ install:
 	make -C pyformex/extra install
 
 
-# Create the Sphinx documentation
-builddocs:
-	make -C pyformex/sphinx html BUILDDIR=../doc
+# Create the html documentation
+buildhtml:
+	make -C pyformex/sphinx html
+
+
+installhtml:
+	cp -r pyformex/sphinx/_build/html ${TGTDIR}
 
 # End

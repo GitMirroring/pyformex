@@ -21,13 +21,10 @@
 ##  You should have received a copy of the GNU General Public License
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
-# Makefile for pyFormex documentation
-#
-# The pyFormex project uses Sphinx for building its documentation.
-# This Makefile was created with sphinx-quickstart and then hand-edited.
-#
 
-DOCVERSION =2.0
+# Makefile for pyFormex documentation
+
+DOCVERSION = 2.0
 
 # You can set these variables from the command line.
 SPHINXOPTS    =
@@ -45,13 +42,19 @@ RSYNC= rsync -v -e ssh
 PDF= pyformex-${DOCVERSION}.pdf
 THE_PDF= $(BUILDDIR)/latex/pyformex.pdf
 
-.PHONY: default clean html README pdf linkcheck prereq ref fixfix
+.PHONY: default help clean html README pdf linkcheck prereq ref fixfix
 
 # where to search for source files
 PYFORMEXDIR=../../pyformex
 vpath %.py $(addprefix ${PYFORMEXDIR}, / /gui/ /plugins/)
 
 default: html
+
+help:
+	@echo "Please use \`make <target>' where <target> is one of"
+	@echo "  ref        to recreate the refman source files"
+	@echo "  html       to make standalone HTML files"
+	@echo "  linkcheck  to check all external links for integrity"
 
 clean:
 	make -C ref clean

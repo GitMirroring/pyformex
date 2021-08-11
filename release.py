@@ -5,13 +5,23 @@
 This script can be used to change the VERSION or RELEASE number
 in the RELEASE file, and to print the RELEASE file
 
-Available commands (to be executed from the parent dir::
+VERSION is an official release number of the form x.y (or x.y.z for
+bugfix releases). RELEASE is the complete version string starting with
+VERSION and always having a tail during development. Only
+at the moment of creating a release is the tail removed.
 
-    python3 release.py print
-    python3 release.py bumprelease
-    python3 release.py bumpversion
+Some available commands (to be executed from the parent dir::
 
-The last two commands are usually executed from the GNUMakefile
+    python3 release.py bumprelease store   # increase the tail version component
+    python3 release.py setversion store    # set the VERSION/RELEASE for release
+    python3 release.py bumpversion bumprelease store
+                                    # increase the VERSION/RELEASE after release
+    python3 release.py print        # show the current version
+    python3 release.py test [-v]    # run the doctests of this script
+
+Use print instead of store to do a dry run.
+
+The first commands are usually executed from the GNUMakefile
 using on of the commands::
 
     make bumprelease
@@ -23,7 +33,8 @@ import sys
 import re
 from pathlib import Path
 
-commands = [ 'test', 'print', 'bumpversion', 'bumprelease' ]
+commands = ['bumprelease', 'bumpversion', 'setversion', 'store',
+            'print', 'test']
 
 
 def bumpversion(version,default=None):
@@ -39,53 +50,69 @@ def bumpversion(version,default=None):
     >>> bumpversion('1.0.6','')
     '1.0.7'
     >>> bumpversion('1.0.','')
-    '1.0.1'
-    >>> bumpversion('something-r3','-r')
-    'something-r4'
-    >>> bumpversion('something','-r')
-    'something-r1'
+    '1.0.0'
+    >>> bumpversion('X.Y.dev3')
+    'X.Y.dev4'
+    >>> bumpversion('X.Y','.dev')
+    'X.Y.dev0'
     """
     m = re.match(r'^(.*)(\d+)$',version)
     if m:
         ver = int(m.group(2)) + 1
         return f"{m.group(1)}{ver}"
     else:
-        return f"{version}{default}1"
+        return f"{version}{default}0"
 
+txt = None
 
 def main(cmd):
     """The main command processor
 
     Each argument is a cmd that is executed here.
     """
+    global txt
     if cmd == 'test':
         import doctest
         doctest.testmod()
         sys.exit(1)
 
     P = Path(__file__).parent / 'RELEASE'
-    txt = P.read_text()
+    if cmd == "store":
+        if txt is not None:
+            P.write_text(txt)
+        return
+    elif txt is None:
+        txt = P.read_text()
 
     if cmd == 'print':
         print(txt)
         return
 
+    # Commands operating on txt
     txt = txt.split('\n')
-    if cmd.startswith('bump'):
-        key = cmd[4:].upper()
-        default = '-r' if key=='RELEASE' else ''
+    if cmd == 'bumprelease':
+        key = 'RELEASE'
+        default = '.dev'
+    elif cmd == 'setversion':
+        key = 'RELEASE'
+    elif cmd == 'bumpversion':
+        key = 'VERSION'
+        default = ''
 
-        for i,line in enumerate(txt):
-            m = re.match(r'^([A-Z]+)=(\S*)$',line)
-            if m:
-                if m.group(1) == key:
+    for i, line in enumerate(txt):
+        m = re.match(r'^([A-Z]+)=(\S*)$',line)
+        if m:
+            #print(f"match in line {i}: {line}")
+            if m.group(1) == key:
+                #print(f"change line {i}: {line}")
+                if cmd == 'setversion':
+                    version = '${VERSION}'
+                else:
                     version = bumpversion(m.group(2),default)
-                    txt[i] = f"{key}={version}"
-                elif m.group(1) == 'RELEASE' and key == 'VERSION':
-                    txt[i] = f"{m.group(1)}=${{{key}}}"
+                #print(f"new version is {version}")
+                txt[i] = f"{key}={version}"
 
-        P.write_text('\n'.join(txt))
-
+    txt = '\n'.join(txt)
 
 
 if __name__ == "__main__":

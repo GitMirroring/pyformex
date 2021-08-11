@@ -113,11 +113,9 @@ DOC_FILES = listTree(
     excludepath=[f'{SPHINX_DIR}/ref/.*\.rst',
                  f'{SPHINX_DIR}/pyformex\.help',
                  f'{SPHINX_DIR}/static/.*\.png'
-    ],
-)
-#listTree(
-#    'pyformex/doc/html',
-#    )
+    ]) + listTree(
+    'pyformex/doc/html',
+    )
 # + listTree(
 #     'pyformex/doc',
 #     excludedir=['dutch','html'],
@@ -151,8 +149,7 @@ DATA_FILES = listTree(
         'man\.pgf',
         'mark_cross\.png',
         'materials\.json',
-        'materials\.db',
-        'sections\.db',
+        'sections\.json',
         'splines\.pgf',
         'supershape\.txt',
         'teapot\.off',
@@ -241,7 +238,7 @@ DIST_FILES = [
              includefile=['README','.*\.xpm$','.*\.png$','.*\.gif$']
              ) + \
     listTree('pyformex/lib',
-             includefile=['.*\.c$','.*\.py$']
+             includefile=['.*\.c$','.*\.py$','.*\.pyx$']
              ) + \
     listTree('pyformex/bin',
              excludefile=['.*~$'],

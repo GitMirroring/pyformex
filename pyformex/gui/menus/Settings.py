@@ -618,7 +618,7 @@ def setDebug():
 
 def resetWarnings():
     """Reset the warning filters to the default."""
-    if draw.warning('This will remove all your warning filters and return them to factory defaults. This may only become effective in your next session.', actions=['Cancel', 'OK']) == 'OK':
+    if draw.showWarning('This will remove all your warning filters and return them to factory defaults. This may only become effective in your next session.', actions=['Cancel', 'OK']) == 'OK':
         del pf.prefcfg['warnings/filters']
         # There should never be such a value, but just in case:
         del pf.cfg['warnings/filters']
@@ -627,12 +627,12 @@ def resetWarnings():
 
 
 def resetDefaults():
-    if draw.warning('This will reset all the current pyFormex settings to your stored defaults.', actions=['Cancel', 'OK']) == 'OK':
+    if draw.showWarning('This will reset all the current pyFormex settings to your stored defaults.', actions=['Cancel', 'OK']) == 'OK':
         pf.cfg.clear()
 
 
 def resetFactory():
-    if draw.warning('Beware! This will throw away all your personalized pyFormex settings and return to the shipped default settings.\nSome settings may only become active after you restart pyFormex.', actions=['Cancel', 'OK']) == 'OK':
+    if draw.showWarning('Beware! This will throw away all your personalized pyFormex settings and return to the shipped default settings.\nSome settings may only become active after you restart pyFormex.', actions=['Cancel', 'OK']) == 'OK':
         pf.cfg.clear()
         pf.prefcfg.clear()
 

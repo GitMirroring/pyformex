@@ -26,7 +26,6 @@
 """
 
 import sys
-from gettext import gettext as _
 
 import pyformex as pf
 from pyformex import utils
@@ -37,82 +36,24 @@ from pyformex.gui import qtgl
 from .Settings import updateSettings
 
 
-def installDocs(builddir=None, installdir=None):
-    """Build and install the html documentation
+# Doc build/install schemes
+#
+#  'G': build/install under git tree
+#         build_dir = pyformexdir / 'sphinx' / '_build'
+#
+#  'RD': as user post-install:
+#         build_dir = .local/share/pyformex/doc/html
+#
+#  'R': pyformex installation from .tar.gz, during install:
+#         build in sphinx/_build, install in /usr/local/share
+#
+#  'D': debian package during creation
+#         build in sphinx/_build
+#         create pyformex-doc package /usr/share/doc/pyformex/html
+#
 
-    builddir is where the docs are built.
-    installdir is where the docs are installed.
-
-    """
-    build_in_source = builddir is None
-    install_in_build = installdir is None
-    # the source should always be here
-    sourcedir = pf.cfg['pyformexdir'] / 'sphinx'
-    # make sure that build dir exists and is writable
-    if builddir is None:
-        builddir = sourcedir / '_build'
-    else:
-        builddir = Path(builddir)
-    builddir.mkdir(parents=True, exist_ok=True)
-    # make sure that install dir exists and is writable
-    if installdir is None:
-        installdir = builddir / 'html'
-    else:
-        installdir = Path(installdir)
-    installdir.mkdir(parents=True, exist_ok=True)
-    #
-    draw.showInfo(f"""..
-
-Building local documentation
-----------------------------
-I will now build the local documentation in ::
-
-  {builddir}
-
-and install it in ::
-
- {installdir}
-
-As this is a lengthy process (especially if you are building
-for the first time), I will run it in the background
-and notify you when it's ready.
-""")
-    if build_in_source:
-        cmd = f'make -C {sourcedir} html'
-        P = draw.runLongTask(cmd)
-        print(f"Return with value {P.returncode}")
-    else:
-        showError("Can not build documentation now")
-        return
-    updateSettings({'htmldir': installdir}, save=True)
-    menu_enabler(pf.GUI.menu)
-
-
-def askBuildDir():
-    """Ask the builddir from the user"""
-    import getpass
-    username = getpass.getuser()
-    if username == 'root':
-        prefix = Path('/usr/local')
-    else:
-        prefix = Path.home() / '.local'
-    builddir = prefix / 'share'/ 'doc' / 'pyformex' / 'sphinxbuild'
-    draw.showInfo(f"""..
-
-This will build the HTML documentation for pyFormex. You will be asked
-where the documentation is to be built and placed.
-The default is {builddir}, and in most cases you can just accept it.
-Make sure the path is writable though.
-If you are on a multiuser system and have root access, you may want to
-build as root and put the docs in a sharable path.
-""")
-    return draw.askDirname(builddir, change=False)
-
-
-def buildHtmlDocs():
-    """Build the html documentation
-
-    """
+def checkHtmlReqs():
+    """Check the requirements for building the html docs"""
     required = {
         'System': {
             'pyFormex_installtype': 'G',
@@ -128,20 +69,50 @@ def buildHtmlDocs():
     # CHECK SOFT
     result, s = software.checkSoftware(required, report=True)
     print(s)
-    if pf.installtype == 'G':
-        # build and install in sources
-        builddir = installdir = None
-    elif pf.installtype in 'RD':
-        showError("Can not build documentation now")
-        return
-        # build and install in pf.cfg['sphinxbuilddir'] or user defined
-        builddir = pf.cfg['sphinxbuilddir']
-        if not builddir.is_writable_dir():
-            builddir = askBuildDir()
-            if builddir is None:
-                return
-        installdir = None
-    installDocs(builddir, installdir)
+    return result
+
+
+def buildHtmlDocs(builddir=None):
+    """Build the html documentation.
+
+    Note: this is only for users building the docs.
+    Builds at installation time are done by the Makefile.
+    builddir is where the docs are built.
+    For 'U' this is pyformex/sphinx/_build.
+    For 'RD' this is .local/share/pyformex/doc/html.
+
+    """
+    # Check requirements
+    if not checkHtmlReqs() != 'OK':
+        raise ValueError("I could not find some required software")
+    # the source should always be here
+    sourcedir = pf.cfg['pyformexdir'] / 'sphinx'
+    if builddir is None:
+        # set default build dir
+        if pf.installtype in 'GU':
+            builddir = sourcedir / '_build'
+        else:
+            builddir = Path.home() / '.local' / 'share' / 'pyformex' / 'doc' / 'html'
+    builddir.mkdir(parents=True, exist_ok=True)
+    if not builddir.is_writable_dir():
+        draw.showError("TODO: !!!!!!")
+    if draw.showInfo(f"""..
+
+Building local documentation
+----------------------------
+I will now build the local documentation in ::
+
+  {builddir}
+
+As this is a lengthy process (especially if you are building
+for the first time), I will run it in the background
+and notify you when it's ready.
+""", actions=['Cancel', 'OK']) == 'OK':
+        cmd = f'make -C {sourcedir} html'
+        P = draw.runLongTask(cmd)
+        print(f"Return with value {P.returncode}")
+        updateSettings({'htmldir': installdir}, save=True)
+        menu_enabler(pf.GUI.menu)
 
 
 def showLocalURL(filename):
@@ -169,9 +140,6 @@ def searchIndex():
 
     if res:
         showLocalURL(f"search.html?q={res['text']}&check_keywords=yes&area=default")
-        # url = f"file://{pf.cfg['htmldir']}/search.html?q={res['text']}&check_keywords=yes&area=default"
-        # pf.verbose(3, url)
-        # draw.showURL(url)
 
 
 def searchText():
@@ -340,10 +308,18 @@ links = [
 
 def menu_enabler(menu):
     ok = pf.cfg['htmldir'].exists()
+    if not ok:
+        # Try the default alternate path
+        alt_html = Path.home() / '.local' / 'lib' / 'pyformex' / 'doc' / 'html'
+        if alt_html.exists():
+            pf.cfg['htmldir'] = alt_html
+            ok = True
     m = menu['&Help']
     items = [ i[0] for i in localdoc ] + [ '&Search in index' ]
     for item in items:
         m[item].setEnabled(ok)
+    ok = len(utils.External.has('sphinx-build')) > 0
+    m['&Build local documentation'].setEnabled(ok)
 
 extra_help = []
 
@@ -376,13 +352,22 @@ def install_instant_meshes():
     install_external('instant', 'instant-meshes')
 
 
-if pf.installtype == 'G':
+extra_help = [
+    ('---', None),
+    ('&Build local documentation', buildHtmlDocs),
+    ('&Install Externals', [
+        ('Instant Meshes', install_instant_meshes),
+        ('postabq', install_postabq),
+        ('gts', install_gts),
+    ]),
+]
+
+if pf.installtype in 'UG':
 
     def DevLinksMenuData():
         """Define extra help items for developer version"""
         pyformexdir = pf.cfg['pyformexdir']
         devdir = pyformexdir / ".."
-        dev2to3 = devdir / "p3.rst"
         devtodo = devdir / "TODO"
         devhowto = devdir / "HOWTO-dev.rst"
         devstyle = devdir / "HOWTO-style.rst"
@@ -399,16 +384,7 @@ if pf.installtype == 'G':
             ]
         return developer
 
-    extra_help = [
-        ('---', None),
-        ('&Build local documentation', buildHtmlDocs),
-        ('&Install Externals', [
-            ('Instant Meshes', install_instant_meshes),
-            ('postabq', install_postabq),
-            ('gts', install_gts),
-        ]),
-        ('&Developer Guides', DevLinksMenuData()),
-    ]
+    extra_help.append(('&Developer Guides', DevLinksMenuData()))
 
 MenuData = ('&Help', [
     _U('&Online documentation', pf.cfg['help/webdoc']),

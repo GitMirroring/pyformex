@@ -1,1 +1,1 @@
-../sphinx/links.inc
+./sphinx/links.inc

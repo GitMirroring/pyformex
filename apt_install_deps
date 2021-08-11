@@ -84,6 +84,7 @@ pkgs="python3 make gcc git lsb-release \
   python3-dev libglu1-mesa-dev libfreetype6-dev \
   libgts-0.7-5 libgts-dev libgts-bin admesh tetgen units libdxflib-dev \
   python3-pytest python3-git \
+  cython3 \
   ${extra}"
 
 apt-get update

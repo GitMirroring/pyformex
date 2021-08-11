@@ -24,126 +24,43 @@
 #
 """Setup script for pyFormex
 
-To install pyFormex: python3 setup.py install --prefix=/usr/local
+To change the install location, see the prefix and exec-prefix in setup.cfg.
 To uninstall pyFormex: pyformex --remove
 """
-import os,sys
+import sys
 
 # Detect platform
 if sys.version_info < (3, 6):
     raise RuntimeError("Python version is %s.%s but pyFormex requires "
                        ">= 3.6." % sys.version_info[:2])
 
-from glob import glob
 import numpy as np
-
-# from distutils.command.build_py import build_py as _build_py
-# from distutils.command.sdist import sdist as _sdist
-from distutils.core import setup, Extension
-# from distutils import filelist
-# from distutils.util import get_platform
-# from distutils.util import change_root, convert_path
-
-#from setuptools import setup, Extension
+from setuptools import setup, Extension
 
 # pyFormex release
-__RELEASE__ = '2.5-r2'
+__RELEASE__ = '2.6.dev3'
 
 # define the things to include
-# This is done from the GNUmakefile
 import manifest
-# with open('MANIFEST', 'w') as fil:
-#     fil.write('\n'.join(manifest.DIST_FILES))
-#     fil.write('\n')
 
 # The acceleration libraries
-LIB_MODULES = [ 'misc_', 'nurbs_' ]
+LIB_MODULES = [ 'misc_', 'nurbs_']
 
-ext_modules = [Extension('pyformex/lib/%s'%m,
-                         sources = ['pyformex/lib/%s.c'%m],
-                         include_dirs=[np.get_include()],
-                         # optional=True,
-                         ) for m in LIB_MODULES ]
+ext_modules = [
+    Extension(f"pyformex.lib.{m}", sources = [f"pyformex/lib/{m}.c"],
+              include_dirs=[np.get_include()]) for m in LIB_MODULES
+]
 
+ext_modules.append(Extension("pyformex.lib._clustering",
+                             ["pyformex/lib/pyfacvd/_clustering.pyx"],
+                             language='c++'))
 
-def status_msgs(*msgs):
+def print_msgs(msgs):
     """Print status messages"""
     print('*' * 75)
     for msg in msgs:
         print(msg)
     print('*' * 75)
-
-
-# class build_py(_build_py):
-#     description = "Custom build_py preserving file mode in bin subdirectory. Also provides the install_type user option."
-
-#     def build_package_data (self):
-#         """Copy data files into build directory
-
-#         The default Python distutils do not preserve the file mode
-#         when copying the Python package.
-#         This version will preserve the file mode for files in the
-#         packages `bin` subdirectory. Thus executable scripts there
-#         will remain executable.
-#         """
-#         lastdir = None
-#         for package, src_dir, build_dir, filenames in self.data_files:
-#             for filename in filenames:
-#                 target = os.path.join(build_dir, filename)
-#                 self.mkpath(os.path.dirname(target))
-#                 self.copy_file(
-#                     os.path.join(src_dir, filename), target,
-#                     preserve_mode = (
-#                         filename.startswith('bin/') or
-#                         filename.endswith('.sh')
-#                         )
-#                     )
-#             # if package == 'pyformex':
-#             #     # Create some additional symlinks
-#             #     for d in ['ref','_modules']:
-#             #         src = '../_static'
-#             #         tgt = os.path.join(build_dir,'doc','html',d,'_static')
-#             #         print("Creating symlink %s <- %s"% (src,tgt))
-#             #         os.symlink(src,tgt)
-
-#         print("Package data built!")
-#         #print(self.build_temp)
-
-
-#     # # Override to remove the non-maching compat module
-#     # def find_package_modules(self, package, package_dir):
-#     #     self.check_package(package, package_dir)
-#     #     module_files = glob(os.path.join(package_dir, "*.py"))
-#     #     modules = []
-#     #     setup_script = os.path.abspath(self.distribution.script_name)
-
-#     #     for f in module_files:
-#     #         abs_f = os.path.abspath(f)
-#     #         if abs_f != setup_script:
-#     #             module = os.path.splitext(os.path.basename(f))[0]
-#     #             modules.append((package, module, f))
-#     #         else:
-#     #             self.debug_print("excluding %s" % setup_script)
-#     #     return modules
-
-
-
-# class sdist(_sdist):
-
-#     def get_file_list(self):
-#         """Create list of files to include in the source distribution
-
-#         Create the list of files to include in the source distribution,
-#         and put it in 'self.filelist'.  This might involve
-#         reading the manifest template (and writing the manifest), or just
-#         reading the manifest, or just using the default file set -- it all
-#         depends on the user's options.
-#         """
-#         self.filelist = filelist.FileList()
-#         self.filelist.files = manifest.DIST_FILES
-#         self.filelist.sort()
-#         self.filelist.remove_duplicates()
-#         self.write_manifest()
 
 
 
@@ -173,17 +90,12 @@ def run_setup(accel):
         'scripts/*',
         ]
 
-    #PKG_DATA += [ i[9:] for i in manifest.DOC_FILES ]
     setup(
-        # cmdclass={
-        #     'build_py': build_py,
-        #     'sdist':sdist
-        # },
         #use_scm_version=True,
         #setup_requires=['setuptools_scm'],
         name='pyformex',
         version=__RELEASE__,
-        description='program to create 3D geometry from Python scripts',
+        description='Create, transform, manipulate, render 3D geometry from Python scripts',
         long_description=long_description,
         author='Benedict Verhegghe',
         author_email='bverheg@gmail.com',
@@ -195,6 +107,7 @@ def run_setup(accel):
             'pyformex.gui',
             'pyformex.gui.menus',
             'pyformex.lib',
+            'pyformex.lib.pyfacvd',
             'pyformex.opengl',
             'pyformex.plugins',
             'pyformex.appsdir',
@@ -233,22 +146,57 @@ def run_setup(accel):
     )
 
 
-# Detect the --no-accel option
-try:
-    i = sys.argv.index('--no-accel')
-    del(sys.argv[i])
-    accel = False
-except ValueError:
-    accel = True
+# Detect some --no-??? options
+options = {
+    'accel': True,
+    'cython': True,
+    'sphinx': True,
+    }
+for opt in options:
+    try:
+        i = sys.argv.index(f'--no-{opt}')
+        del(sys.argv[i])
+        options[opt] = False
+    except ValueError:
+        pass
+
+msgs = []
+
+if options['cython']:
+    try:
+        import cython
+    except ImportError:
+        msgs.append("""\
+Cython is missing, so I can't compile the clustering extension.
+You should install the package cython3.
+Or you can setup pyFormex without the extension, using the command:
+    python setup.py build --no-cython""")
+
+if options['sphinx']:
+    try:
+        import sphinx
+    except ImportError:
+        msgs.append("""\
+Sphinx is missing, so I can't compile the local html documentation.
+You should install the package python3-sphinx.
+Or you can setup pyFormex without local docs, using the command:
+    python setup.py build --no-sphinx""")
+
+if msgs:
+    print_msgs(msgs)
+    sys.exit()
 
 try:
-    run_setup(accel=accel)
+    run_setup(options)
 except Exception as e:
-    status_msgs(e)
-    if accel:
-        status_msgs("""\
+    msgs.append(e)
+    if options['accel']:
+        msgs.append("""\
 If the installation failed because the acceleration libraries could
 not be compiled, you may try installing without them:
     python setup.py build --no-accel""")
+
+if msgs:
+    print_msgs(msgs)
 
 # End

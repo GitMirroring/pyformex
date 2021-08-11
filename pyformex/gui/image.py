@@ -298,7 +298,7 @@ def checkImageFormat(tool, mode, fmt, verbose=True):
     else:
         if verbose:
             from pyformex.gui import draw
-            draw.error(f"Sorry, can not save in {fmt} format!\n"
+            draw.showError(f"Sorry, can not save in {fmt} format!\n"
                        "I suggest you use 'png' format ;)")
         return None
 

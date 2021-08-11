@@ -1,1 +1,1 @@
-../sphinx/defines.inc
+./sphinx/defines.inc

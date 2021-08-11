@@ -1052,14 +1052,15 @@ class Path(str):
         --------
         >>> Path('/etc/init.d').glob()
         [Path('/etc/init.d')]
-        >>> Path('pyformex/pr*.py').glob()
-        [Path('pyformex/process.py'), Path('pyformex/project.py')]
-        >>> Path('**/pa*.py').glob()
-        [Path('pyformex/path.py')]
-        >>> Path('pyformex/**/pa*t*.py').glob()
-        [Path('pyformex/plugins/partition.py')]
-        >>> Path('pyformex/**/pa*t*.py').glob(recursive=True)
-        [Path('pyformex/path.py'), Path('pyformex/plugins/partition.py')]
+        >>> mydir = Path(__file__).parent
+        >>> (mydir / 'pr*.py').glob()
+        [Path('.../pyformex/process.py'), Path('.../pyformex/project.py')]
+        >>> (mydir / 'pa*.py').glob()
+        [Path('.../pyformex/path.py')]
+        >>> (mydir / '**/pa*t*.py').glob()
+        [Path('.../pyformex/plugins/partition.py')]
+        >>> (mydir / '**/pa*t*.py').glob(recursive=True)
+        [Path('.../pyformex/path.py'), Path('.../pyformex/plugins/partition.py')]
         """
         import glob
         return sorted([Path(i) for i in glob.glob(self, recursive=recursive)])

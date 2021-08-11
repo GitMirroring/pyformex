@@ -461,7 +461,7 @@ def runApp(appname, argv=[], refresh=False, lock=True, check=True, wait=False):
                         runScript(fn)
             else:
                 errmsg += "and I can not find the application source file."
-                draw.error(errmsg)
+                draw.showError(errmsg)
         else:
             error(errmsg)
 

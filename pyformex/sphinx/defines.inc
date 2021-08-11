@@ -27,4 +27,4 @@
 
 .. |pyformex| replace:: pyFormex
 .. |year| replace:: 2021
-.. |latest| replace:: 2.5
+.. |latest| replace:: 2.6

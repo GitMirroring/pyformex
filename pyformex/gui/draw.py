@@ -122,13 +122,21 @@ def showInfo(text, actions=['OK'], modal=True, **kargs):
     """Show an informational message and wait for user acknowledgement."""
     return showMessage(text, actions, 'info', modal, **kargs)
 
-def warning(text, actions=['OK'], **kargs):
+def showWarning(text, actions=['OK'], **kargs):
     """Show a warning message and wait for user acknowledgement."""
     return showMessage(text, actions, 'warning', **kargs)
 
-def error(text, actions=['OK'], **kargs):
+def showError(text, actions=['OK'], **kargs):
     """Show an error message and wait for user acknowledgement."""
     return showMessage(text, actions, 'error', **kargs)
+
+@utils.deprecated_by('utils.warning', 'utils.showWarning')
+def warning(*args, **kargs):
+    showWarning(*args, **kargs)
+
+@utils.deprecated_by('utils.error', 'utils.showError')
+def error(*args, **kargs):
+    showError(*args, **kargs)
 
 
 def ask(question, choices=None, **kargs):
