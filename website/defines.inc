@@ -1,1 +1,1 @@
-./sphinx/defines.inc
+../pyformex/sphinx/defines.inc

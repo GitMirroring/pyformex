@@ -1,6 +1,6 @@
 #
 ##
-##  This file is part of pyFormex 2.5  (Wed Mar 24 20:37:37 CET 2021)
+##  This file is part of pyFormex 2.6  (Wed Aug 11 17:16:04 CEST 2021)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: http://pyformex.org
@@ -201,11 +201,11 @@ class Objects(object):
             self.narrow(allowed)
         if len(self.names) == 0:
             if warn:
-                warning(f"No {self.object_type()} objects were selected")
+                pf.warning(f"No {self.object_type()} objects were selected")
             return None
         if single and len(self.names) > 1:
             if warn:
-                warning(f"You should select exactly one {self.object_type()}")
+                pf.warning(f"You should select exactly one {self.object_type()}")
             return None
         if single:
             return named(self.names[0])

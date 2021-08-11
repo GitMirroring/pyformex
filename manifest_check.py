@@ -63,34 +63,52 @@ def filterFileStatus(status,files):
     return status
 
 
-def checkFileStatus(status):
+def checkFileStatus(repo, files):
+    """Check the status of files in the repo
+
+    Returns True if any file has a check status
+    """
+    status = gitFileStatus(repo)
+    status = filterFileStatus(status, files)
     check = {
         ' M': 'Modified files',
         '??': 'Untracked files',
         'ND': 'Undistributed files',
         'NF': 'Unfound files',
         }
-
     for st in check:
-        if st in status:
+        if st in status and status[st]:
             print('\n'+check[st]+':')
             printfiles(status[st])
+    return any(status.values())
 
 
 if __name__ == '__main__':
+
+    allowed_branches = ['benedict']
 
     files = get_manifest_files()
     print("="*70)
     print("Checking %s manifest files" % len(files))
 
     repo = gitRepo()
-    status = gitFileStatus(repo)
-    status = filterFileStatus(status, files)
-    checkFileStatus(status)
-    if any(status.values()):
+    if repo.active_branch.name not in allowed_branches:
+        raise ValueError(f"You can only do this on branches {allowed_branches}")
+
+    while checkFileStatus(repo, files):
         print("-"*70)
-        print("!!! YOU SHOULD FIX THESE PROBLEMS FIRST !!!")
-        sys.exit(1)
+        print("!!! YOU SHOULD FIX THE ABOVE PROBLEM(S) FIRST !!!")
+        ans = input(" a: amend last commit; c: create new commit; s: stash; q: quit : ")
+        if ans == 'a':
+            print("Amending last commit")
+            repo.git.commit(all=True, amend=True, no_edit=True)
+        elif ans == 'c':
+            print("Creating new commit")
+        elif ans == 's':
+            print("Stashing changes")
+        else:
+            print("Exiting")
+            sys.exit(1)
     print("="*70)
 
 

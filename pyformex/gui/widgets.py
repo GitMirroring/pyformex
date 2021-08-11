@@ -1,6 +1,6 @@
 #
 ##
-##  This file is part of pyFormex 2.5  (Wed Mar 24 20:37:37 CET 2021)
+##  This file is part of pyFormex 2.6  (Wed Aug 11 17:16:04 CEST 2021)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: http://pyformex.org
@@ -2361,6 +2361,9 @@ class Dialog(QtWidgets.QDialog):
                 self.move(*saved_geom[:2])
 
 
+    def fieldNames(self):
+        return [f.key for f in self.fields]
+
     def add_items(self, form, prefix, items):
         """Add input items to a form in the Dialog.
 
@@ -2650,6 +2653,7 @@ class Dialog(QtWidgets.QDialog):
         if len(items) > 0:
             return items[0]
         else:
+            print(self.fieldNames())
             raise ValueError("No input field named: %s" % name)
             #return self.groups.get(name,None)
 

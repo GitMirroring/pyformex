@@ -1,6 +1,6 @@
 #
 ##
-##  This file is part of pyFormex 2.5  (Wed Mar 24 20:37:37 CET 2021)
+##  This file is part of pyFormex 2.6  (Wed Aug 11 17:16:04 CEST 2021)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: http://pyformex.org
@@ -2619,7 +2619,102 @@ Quality: {qual.min()} .. {qual.max()}
         return vox
 
 
-    def remesh(self, *, infile=None, outfile=None, **kargs):
+    def remesh(self, *, method='acvd', **kargs):
+        """Create a quality remesh of the TriSurface.
+
+        Uses :func:`instant_meshes` to remesh a TriSurface into a
+        quality Tri3 or Quad4 Mesh.
+
+        Parameters
+        ----------
+        method: str
+            One of 'acvd', 'instant' or 'vmtk'. The first character suffices.
+            Depending on this value, one of the :meth:`remesh_acvd`,
+            :meth:`remesh_instant` or :meth:`remesh_vmtk` is called.
+
+            The 'acvd' method is included with pyFormex and is normally
+            always available on a successful install. The 'instant' method
+            requires an external program 'instant-meshes'. The Help menu
+            contains an option to install it. The 'vmtk' method requires
+            the external program 'vmtk'. This option is deprecated and
+            scheduled for withdrawal in future.
+        kargs:
+            Keyword arguments to be passed to the specific method
+            selected. See the specific method for explanation of the
+            parameters.
+
+        Returns
+        -------
+        TriSurface | Mesh | None
+            In most cases a TriSurface is returned. The 'instant'
+            method however allows remeshing to quads. In that cases a
+            Mesh of eltype 'quad4' is returner. If the external conversion
+            failed, None is returned.
+
+        Raises
+        ------
+        ValueError:
+            If the requested external remeshing program is not available.
+        """
+        if method[:1] == 'a':
+            kargs = utils.selectDict(kargs, ['npoints', 'ndiv'])
+            return self.remesh_acvd(**kargs)
+        elif method[:1] == 'i':
+            kargs = utils.selectDict(kargs, [
+                'infile', 'outfile', 'threads', 'deterministic', 'crease',
+                'smooth', 'dominant', 'intrinsic', 'boundaries', 'posy',
+                'rosy', 'scale', 'faces', 'vertices'])
+            return self.remesh_instant(**kargs)
+        elif method[:1] == 'v':
+            from pyformex.plugins.vmtk_itf import remesh as remesh_vmtk
+            kargs =  utils.selectDict(kargs, [
+                'elementsizemode', 'edgelength', 'area', 'areaarray',
+                'aspectratio', 'excludeprop', 'includeprop',
+                'preserveboundary', 'conformal', 'options'])
+            return self.remesh_vmtk(**kargs)
+
+
+    def remesh_acvd(self, npoints=None, ndiv=2):
+        """Create a quality remesh of the TriSurface.
+
+        Parameters
+        ----------
+        npoints: int, optional
+            The targeted number of vertices in the output mesh. If not
+            provided, it is set equal to the number of vertices in the
+            input mesh.
+        ndiv: int, optional
+            The number of subdivisions to created in order to have a finer
+            mesh for the clustering method. A higher number will results
+            in a more regular mesh, at the expense of a longer computation
+            time.
+
+        Returns
+        -------
+        TriSurface
+            The remeshed TriSurface, resembling the input mesh, but having
+            a more regular mesh. Note that if the input Mesh contains
+            sharp folds, you may need to clean up the surface by calling
+            :meth:`removeNonManifold` and/or :meth:`fixNormals`.
+
+        Notes
+        -----
+        This uses a clustering technique based on
+        https://www.creatis.insa-lyon.fr/site7/en/acvd to resample the mesh.
+        The actual implementation is a modification of
+        https://github.com/pyvista/pyacvd to directly use pyFormex data
+        structures instead of pyvista/vtk.
+
+        """
+        from pyformex.lib.clustering import remesh
+        print(self)
+        S = remesh(self, npoints, ndiv)
+        print(S)
+        #print(f"volume {S.volume()}")
+        return S
+
+
+    def remesh_instant(self, *, infile=None, outfile=None, **kargs):
         """Create a quality remesh of the TriSurface.
 
         Uses :func:`instant_meshes` to remesh a TriSurface into a
@@ -2660,7 +2755,7 @@ Quality: {qual.min()} .. {qual.max()}
         """
         if 'elementsizemode' in kargs:
             # Probably user meant remesh_vmtk
-            utils.warning('trisurface_remesh')
+            pf.warning('trisurface_remesh')
         utils.External.require('instant-meshes')
         from pyformex.plugins.geometry_menu import readGeometry
         if infile:
@@ -2688,16 +2783,10 @@ Quality: {qual.min()} .. {qual.max()}
             res = readGeometry(outfile)
             if res:
                 k = list(res)[0]
-                return res[k]
-
-
-    def remesh_pyacvd(self, npoints=None, ndiv=1):
-        from pyformex.lib.clustering import remesh
-        print(self)
-        S = remesh(self, npoints, ndiv)
-        print(S)
-        print(f"volume {S.volume()}")
-        return S
+                M = res[k]
+                if M.elName() == 'tri3':
+                    M = M.toSurface()
+                return M
 
 
     def tetgen(self, quality=2.0, volume=None, filename=None):

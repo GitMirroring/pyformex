@@ -170,13 +170,12 @@ the master. The starting point is a branch that has been through all tests
 on at least latest stable Debian and Ubuntu LTS.
 Of course the default pipeline should be passed.
 
-We suppose that the version number in the RELEASE file is still the previous
-released version and the RELEASE variable has a tail. Start by making an
-official relererase number::
+We suppose that the VERSION variable in the RELEASE file is the intended
+release version and the RELEASE variable has a tail (usually .dev?).
+Start by making an official release number::
 
-   make bumpversion  # Creates new number and removes the tail
-   make version
-   make lib          # avoids a library rebuild in the following
+   make setversion  # Removes the tail
+   make lib3        # avoids a library rebuild in the following
 
 - Stamp the files with the version ::
 
@@ -201,6 +200,15 @@ official relererase number::
   everything before proceeding to the changes that can not be undone. ::
     make dist
 
+  This will check first that all files that would be in the release tarball
+  are already checked into the git repository. If not, you are proposed
+  the options to either:
+
+  - commit them now with a new commit
+  - commit them by amending the last commit
+  - stashing them away (the changes will then NOT be in the tarball)
+  - quit the procedure (not creating a tarball)
+
 - Create an entry in ReleaseNotes with the most important changes.
 
 - Commit the changes to the branch, push the branch::
@@ -216,7 +224,7 @@ official relererase number::
 
 - Create a Tag::
 
-    make tag      # requires signing!! and record the creagit ted RELEASETAG
+    make tag      # requires signing!! and record the created RELEASETAG
 
 - Create the final distribution ::
 
@@ -1180,7 +1188,7 @@ Look at the result under the _build subdirectory. Some links (notably to
 the documentation) will not work from the local files.
 If the result is ok, it can be published as follows::
 
-  make pub
+  make pubdoc
 
 This moves the resulting files to the `www` subdirectory, which is a
 cvs mirror of the website. Upload the files just as for the documentation::

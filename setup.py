@@ -1,6 +1,6 @@
 #
 ##
-##  This file is part of pyFormex 2.5  (Wed Mar 24 20:37:37 CET 2021)
+##  This file is part of pyFormex 2.6  (Wed Aug 11 17:16:04 CEST 2021)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: http://pyformex.org
@@ -38,7 +38,7 @@ import numpy as np
 from setuptools import setup, Extension
 
 # pyFormex release
-__RELEASE__ = '2.6.dev3'
+__RELEASE__ = '2.6'
 
 # define the things to include
 import manifest
@@ -63,7 +63,6 @@ def print_msgs(msgs):
     print('*' * 75)
 
 
-
 def run_setup(accel):
     kargs = {}
     if accel:
@@ -81,10 +80,12 @@ def run_setup(accel):
         'icons/pyformex*.png',
         'icons/64x64/*',
         'fonts/*',
+        'glsl/*',
         'examples/apps.cat',
         'bin/*',
         'data/*',
-        'glsl/*',
+        'doc/*',
+        'sphinx/**',
         'extra/Makefile',
         'extra/*/*',
         'scripts/*',
@@ -118,7 +119,8 @@ def run_setup(accel):
             'pyformex.vtk_light',
             'pyformex.vtk_light.util',
         ],
-        package_data={ 'pyformex': PKG_DATA },
+        include_package_data=True,
+        #package_data={ 'pyformex': PKG_DATA },
         scripts=['pyformex/pyformex'],
         data_files=manifest.OTHER_DATA,
         classifiers=[

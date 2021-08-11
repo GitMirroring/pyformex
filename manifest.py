@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 ##
-##  This file is part of pyFormex 2.5  (Wed Mar 24 20:37:37 CET 2021)
+##  This file is part of pyFormex 2.6  (Wed Aug 11 17:16:04 CEST 2021)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: http://pyformex.org
@@ -105,27 +105,26 @@ def listTree(path,listdirs=False,topdown=True,sorted=True,excludedir=[],excludef
     return filelist
 
 
-
 # pyFormex documentation (installed in the pyformex tree)
 SPHINX_DIR = 'pyformex/sphinx'
-DOC_FILES = listTree(
-    SPHINX_DIR, excludedir=['_build'],
-    excludepath=[f'{SPHINX_DIR}/ref/.*\.rst',
-                 f'{SPHINX_DIR}/pyformex\.help',
-                 f'{SPHINX_DIR}/static/.*\.png'
-    ]) + listTree(
-    'pyformex/doc/html',
+DOC_FILES = []
+# DOC_FILES += listTree(
+#     SPHINX_DIR, excludedir=['_build', '__pycache__'],
+#     excludepath=[f'{SPHINX_DIR}/ref/.*\.rst',
+#                  f'{SPHINX_DIR}/pyformex\.help',
+#                  f'{SPHINX_DIR}/static/.*\.png'
+#     ])
+DOC_FILES += listTree('pyformex/doc/html',)
+DOC_FILES += listTree(
+    'pyformex/doc',
+    excludedir=['dutch','doctree'],
+    includefile=[
+        'README.rst',
+        'Description',
+        'LICENSE',
+        'ReleaseNotes',
+        ],
     )
-# + listTree(
-#     'pyformex/doc',
-#     excludedir=['dutch','html'],
-#     includefile=[
-#         'README',
-#         'Description',
-#         'COPYING',
-#         'ReleaseNotes',
-#         ],
-#     )
 
 
 # pyFormex data files (installed in the pyformex tree)
@@ -178,6 +177,7 @@ EXTRA_FILES = listTree(
         'calpy',
         'dxfparser',
         'gts',
+        'instant',
         'postabq',
         'pygl2ps',
         ],

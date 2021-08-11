@@ -1,6 +1,6 @@
 #
 ##
-##  This file is part of pyFormex 2.5  (Wed Mar 24 20:37:37 CET 2021)
+##  This file is part of pyFormex 2.6  (Wed Aug 11 17:16:04 CEST 2021)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: http://pyformex.org
@@ -39,16 +39,16 @@ from .Settings import updateSettings
 # Doc build/install schemes
 #
 #  'G': build/install under git tree
-#         build_dir = pyformexdir / 'sphinx' / '_build'
+#         build_dir = pyformexdir / 'doc'
 #
 #  'RD': as user post-install:
 #         build_dir = .local/share/pyformex/doc/html
 #
 #  'R': pyformex installation from .tar.gz, during install:
-#         build in sphinx/_build, install in /usr/local/share
+#         build in pyformexdir / 'doc', install in /usr/local/share
 #
 #  'D': debian package during creation
-#         build in sphinx/_build
+#         build in pyformexdir / 'doc'
 #         create pyformex-doc package /usr/share/doc/pyformex/html
 #
 
@@ -78,7 +78,7 @@ def buildHtmlDocs(builddir=None):
     Note: this is only for users building the docs.
     Builds at installation time are done by the Makefile.
     builddir is where the docs are built.
-    For 'U' this is pyformex/sphinx/_build.
+    For 'G' this is pyformex/doc/.
     For 'RD' this is .local/share/pyformex/doc/html.
 
     """
@@ -90,9 +90,9 @@ def buildHtmlDocs(builddir=None):
     if builddir is None:
         # set default build dir
         if pf.installtype in 'GU':
-            builddir = sourcedir / '_build'
+            builddir = pf.cfg['docdir']
         else:
-            builddir = Path.home() / '.local' / 'share' / 'pyformex' / 'doc' / 'html'
+            builddir = Path.home() / '.local' / 'share' / 'pyformex' / 'doc'
     builddir.mkdir(parents=True, exist_ok=True)
     if not builddir.is_writable_dir():
         draw.showError("TODO: !!!!!!")
@@ -108,10 +108,10 @@ As this is a lengthy process (especially if you are building
 for the first time), I will run it in the background
 and notify you when it's ready.
 """, actions=['Cancel', 'OK']) == 'OK':
-        cmd = f'make -C {sourcedir} html'
+        cmd = f'make -C {sourcedir} html BUILDDIR={builddir}'
         P = draw.runLongTask(cmd)
         print(f"Return with value {P.returncode}")
-        updateSettings({'htmldir': installdir}, save=True)
+        updateSettings({'htmldir': builddir}, save=True)
         menu_enabler(pf.GUI.menu)
 
 
@@ -181,7 +181,11 @@ def opengl():
 
 def detected():
     """Display the detected software components."""
-    draw.showText(software.reportSoftware(header="Detected Software"), mono=True)
+    from pyformex.main import whereami
+    draw.showText(whereami() +
+                  '\n\n' +
+                  software.reportSoftware(header="Detected Software"),
+                  mono=True)
 
 def about():
     """Display short information about pyFormex."""
@@ -307,19 +311,24 @@ links = [
 
 
 def menu_enabler(menu):
-    ok = pf.cfg['htmldir'].exists()
-    if not ok:
-        # Try the default alternate path
-        alt_html = Path.home() / '.local' / 'lib' / 'pyformex' / 'doc' / 'html'
-        if alt_html.exists():
-            pf.cfg['htmldir'] = alt_html
+    ok = False
+    for htmldir in (
+        # paths where the html docs might be
+            pf.cfg['htmldir'],
+            pf.cfg['docdir'] / 'html',
+            Path.home() / '.local' / 'share' / 'pyformex' / 'doc' / 'html',
+            Path.home() / '.local' / 'lib' / 'pyformex' / 'doc' / 'html',
+            ):
+        if (htmldir / 'index.html').exists():
+            pf.cfg['htmldir'] = htmldir
             ok = True
+            break
     m = menu['&Help']
     items = [ i[0] for i in localdoc ] + [ '&Search in index' ]
     for item in items:
         m[item].setEnabled(ok)
-    ok = len(utils.External.has('sphinx-build')) > 0
-    m['&Build local documentation'].setEnabled(ok)
+    #ok = pf.cfg['sphinxdir'].is_writable_dir() and len(utils.External.has('sphinx-build')) > 0
+    #m['&Build local documentation'].setEnabled(ok)
 
 extra_help = []
 
@@ -327,16 +336,16 @@ extra_help = []
 
 def install_external(pkgdir, prgname):
     extdir = pf.cfg['pyformexdir'] / 'extra' / pkgdir
-    P = utils.system("cd %s; make && make install" % str(extdir), shell=True)
-    print(f"RETURN {P.returncode}")
+    cmd = f"cd {extdir} && make && make install"
+    P = utils.command(cmd, shell=True)
     if P.returncode:
-        info = P.stdout + P.stderr
+        draw.showText(P.stdout + P.stderr)
     else:
         if utils.External.has(prgname, check=True):
             info = "Succesfully installed %s" % prgname
         else:
             info ="You should now restart pyFormex!"
-    draw.showInfo(info)
+        draw.showInfo(info)
     return P.returncode
 
 def install_dxfparser():
@@ -354,15 +363,17 @@ def install_instant_meshes():
 
 extra_help = [
     ('---', None),
-    ('&Build local documentation', buildHtmlDocs),
     ('&Install Externals', [
         ('Instant Meshes', install_instant_meshes),
-        ('postabq', install_postabq),
-        ('gts', install_gts),
     ]),
 ]
 
 if pf.installtype in 'UG':
+
+    extra_help[1][1].extend([
+        ('postabq', install_postabq),
+        ('gts', install_gts),
+        ])
 
     def DevLinksMenuData():
         """Define extra help items for developer version"""
@@ -384,6 +395,7 @@ if pf.installtype in 'UG':
             ]
         return developer
 
+    extra_help.append(('&Build local documentation', buildHtmlDocs))
     extra_help.append(('&Developer Guides', DevLinksMenuData()))
 
 MenuData = ('&Help', [

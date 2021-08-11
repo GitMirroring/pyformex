@@ -38,11 +38,13 @@ ALLSPHINXOPTS   = -d $(BUILDDIR)/doctrees $(PAPEROPT_$(PAPER)) $(SPHINXOPTS) .
 MANDOCS= _build/html/*
 RSYNC= rsync -v -e ssh
 
+PUBDIR_HTML= ../www
+
 .PHONY: default help clean html linkcheck ref
 
 # where to search for source files
-PYFORMEXDIR=../pyformex
-vpath %.py $(addprefix ${PYFORMEXDIR}, / /gui/ /plugins/)
+#PYFORMEXDIR=../pyformex
+#vpath %.py $(addprefix ${PYFORMEXDIR}, / /gui/ /plugins/)
 
 default: html
 
@@ -56,7 +58,7 @@ clean:
 	-rm -rf $(BUILDDIR)/*
 
 html:
-	$(SPHINXBUILD) -b html $(ALLSPHINXOPTS) $(BUILDDIR)
+	$(SPHINXBUILD) -b html $(ALLSPHINXOPTS) $(BUILDDIR)/html
 	@echo
 	@echo "Build finished. The HTML pages are in $(BUILDDIR)."
 
@@ -65,5 +67,10 @@ linkcheck:
 	@echo
 	@echo "Link check complete; look for any errors in the above output " \
 	      "or in $(BUILDDIR)/linkcheck/output.txt."
+
+# Transfer the html docs to www for publication
+pubdoc:
+	mkdir -p ${PUBDIR_HTML}
+	${RSYNC} -a --exclude 'CVS' --exclude '.svn' --exclude '.buildinfo' --exclude 'doc-*' --delete _build/html/ ${PUBDIR_HTML}
 
 # End

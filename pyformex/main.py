@@ -1,6 +1,6 @@
 #
 ##
-##  This file is part of pyFormex 2.5  (Wed Mar 24 20:37:37 CET 2021)
+##  This file is part of pyFormex 2.6  (Wed Aug 11 17:16:04 CEST 2021)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: http://pyformex.org
@@ -38,12 +38,14 @@ import pyformex as pf
 from pyformex.options import parseOptions
 
 
-def showWhereIAm():
-    """Show where pyFormex is installed"""
-    print(pf.fullVersion())
-    print(f"pyFormex executable: {pf.executable}")
-    print(f"pyFormex installation ({pf.installtype}): {pf.pyformexdir}")
-    print(f"Python sys.path: {sys.path}")
+def whereami():
+    """Report where pyFormex is installed"""
+    return f"""
+{pf.fullVersion()}
+pyFormex executable: {pf.executable}
+pyFormex installation ({pf.installtype}): {pf.pyformexdir}
+Python sys.path: {sys.path}
+"""
 
 
 def run_docmodule(module):
@@ -136,6 +138,20 @@ def loadUserConfig():  # noqa: C901
     from pyformex.cmdtools import _sanitize_config
     _sanitize_config(pf.prefcfg)
 
+    # Make sure we have a writeable tmpdir
+    if not pf.cfg['tmpdir'].is_writable_dir():
+        tmpdir = Path(os.environ.get('TMPDIR', pf.cfg['homedir']))
+        if tmpdir.is_writable_dir():
+            tmpdir = tmpdir / 'pyformex_tmp'
+            tmpdir.mkdir(parents=True, exist_ok=False)
+            if tmpdir.is_writable_dir():
+                pf.cfg['tmpdir'] = tmpdir
+                return
+        raise ValueError("""\
+I could not find a writable path for temporary files.
+You can specify one with the --tmpdir option of the pyformex command.
+""")
+
 
 ###########################  main  ################################
 
@@ -206,7 +222,7 @@ def run(args=[]):  # noqa: C901
 
     ret = False
     if pf.options.whereami:
-        showWhereIAm()
+        print(whereami())
         ret = True
 
     if pf.options.debugitems:
@@ -215,7 +231,7 @@ def run(args=[]):  # noqa: C901
 
     if pf.options.detect:
         from pyformex import software
-        showWhereIAm()
+        print(whereami())
         print("Detecting installed helper software")
         print(software.reportSoftware())
         ret = True
@@ -237,7 +253,7 @@ def run(args=[]):  # noqa: C901
 
     if pf.options.remove:
         from pyformex.cmdtools import remove_pyFormex
-        showWhereIAm()
+        print(whereami())
         remove_pyFormex(pf.pyformexdir, pf.executable)
         # After this option, we can not continue,
         # so this should be the last option processed

@@ -1,6 +1,6 @@
 #
 ##
-##  This file is part of pyFormex 2.5  (Wed Mar 24 20:37:37 CET 2021)
+##  This file is part of pyFormex 2.6  (Wed Aug 11 17:16:04 CEST 2021)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: http://pyformex.org
@@ -373,7 +373,7 @@ def fmtWatermark():
     Examples
     --------
     >>> print(fmtWatermark())
-    ** Abaqus input file created by pyFormex 2.6.dev3 (http://pyformex.org)
+    ** Abaqus input file created by pyFormex 2.6 (http://pyformex.org)
     ** ...
 
     """

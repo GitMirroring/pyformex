@@ -1,6 +1,6 @@
 # This is the default pyFormex config file. DO NOT CHANGE IT!  -*- Python -*-
 ##
-##  This file is part of pyFormex 2.5  (Wed Mar 24 20:37:37 CET 2021)
+##  This file is part of pyFormex 2.6  (Wed Aug 11 17:16:04 CEST 2021)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: http://pyformex.org
@@ -60,8 +60,9 @@ shaderdir = pyformexdir / 'glsl'
 bindir = pyformexdir / 'bin'
 docdir = pyformexdir / 'doc'
 sphinxdir = pyformexdir / 'sphinx'
-htmldir = sphinxdir / '_build' / 'html'
+htmldir = docdir / 'html'
 testdir = pyformexdir / 'test'
+tmpdir = workdir
 userconfdir = homedir / '.config' / 'pyformex'
 downloaddir = homedir / 'Downloads'
 siteprefs = Path('/etc/pyformex.conf')

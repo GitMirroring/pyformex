@@ -1,6 +1,6 @@
 #
 ##
-##  This file is part of pyFormex 2.5  (Wed Mar 24 20:37:37 CET 2021)
+##  This file is part of pyFormex 2.6  (Wed Aug 11 17:16:04 CEST 2021)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: http://pyformex.org
@@ -243,6 +243,8 @@ def remesh(self, elementsizemode='edgelength', edgelength=None, area=None,
         - or add some extensions (with different property number) to the borders and use preserveboundary=True
         After remeshing you can clip the added parts using their property number.
     """
+    from pyformex.plugins.vtk_itf import writeVTP, checkClean, readVTKObject
+
     if includeprop is not None:
         if excludeprop is not None:
             raise ValueError('you cannot use both excludeprop and includeprop')
@@ -276,7 +278,6 @@ def remesh(self, elementsizemode='edgelength', edgelength=None, area=None,
         if conformal is not None:
             raise ValueError('conformal should be either None, border or regionsborder')
 
-    from pyformex.plugins.vtk_itf import writeVTP, checkClean, readVTKObject
     tmp = utils.TempFile(suffix='.vtp').name
     tmp1 = utils.TempFile(suffix='.vtp').name
     fielddata, celldata, pointdata = {}, {}, {}

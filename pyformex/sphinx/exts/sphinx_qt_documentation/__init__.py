@@ -1,7 +1,10 @@
-"""
-This module contains sphinx extension supporting for build PartSeg documentation.
+"""Sphinx extension module to link to pyqt documentation.
 
-this extension provides one configuration option:
+This module allows intersphinx linlking from the pyFormes documentation
+to PyQt documentation.
+See https://stackoverflow.com/questions/47102004/how-to-properly-link-to-pyqt5-documentation-using-intersphinx
+
+This extension provides one configuration option:
 
 `qt_documentation` with possible values:
 

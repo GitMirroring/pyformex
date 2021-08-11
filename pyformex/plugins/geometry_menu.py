@@ -1,6 +1,6 @@
 #
 ##
-##  This file is part of pyFormex 2.5  (Wed Mar 24 20:37:37 CET 2021)
+##  This file is part of pyFormex 2.6  (Wed Aug 11 17:16:04 CEST 2021)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: http://pyformex.org
@@ -955,7 +955,10 @@ def convert_Mesh_TriSurface(F, totype):
     if totype == 'Formex':
         return F.toFormex()
     else:
-        return globals()[totype](F)
+        F = F.toMesh()
+        if totype == 'TriSurface':
+            F = F.convert('tri3').toSurface()
+        return F
 
 
 base_patterns = [
@@ -1028,6 +1031,7 @@ def createCube():
         if name == '__auto__':
             name = next(utils.autoName(objtype))
         F = simple.Cube(levels[res['level']])
+        print(F)
         F = convert_Mesh_TriSurface(F, objtype)
         exportSelectDraw(name, F)
 

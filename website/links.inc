@@ -1,1 +1,1 @@
-./sphinx/links.inc
+../pyformex/sphinx/links.inc

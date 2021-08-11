@@ -1,6 +1,6 @@
 #
 ##
-##  This file is part of pyFormex 2.5  (Wed Mar 24 20:37:37 CET 2021)
+##  This file is part of pyFormex 2.6  (Wed Aug 11 17:16:04 CEST 2021)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: http://pyformex.org
@@ -773,8 +773,6 @@ def scale_volume():
     PF['volume'] = (nodes, elems)
 
 
-
-
 def show_volume():
     """Display the volume model."""
     if PF['volume'] is None:
@@ -894,7 +892,7 @@ def voxelize():
 
 
 def remesh():
-    """Remesh a TriSurface to a quality 3/4 Mesh.
+    """Remesh a TriSurface to a quality Tri3 and/or Quad4 Mesh.
 
     Shows a Dialog to set the parameters for the remeshing.
     Then creates and shows the new mesh.
@@ -913,7 +911,11 @@ def remesh():
     _data = _name + '_data'
     nseq = utils.NameSequence(name)
     next(nseq)
-    name = next(nseq)
+    newname = next(nseq)
+    methods = ['acvd']
+    for m in ['instant-meshes', 'vmtk']:
+        if utils.External.has(m):
+            methods.append(m)
     vertices = S.ncoords()
     faces = S.nelems()
     edglen = S.edgeLengths()
@@ -922,23 +924,44 @@ def remesh():
     boundaries = not S.isClosedManifold()
     crease = 90
     intrinsic = False
+    # vmtk
+    edgelength = S.edgeMesh().lengths().mean()
+    area = S.areas().mean()
     res = askItems(caption=_name, store=_data, items=[
-        _I('name', name),
-        _I('posy', 3),
-        _I('rosy', 3),
-        _I('resolution', choices=['vertices', 'faces', 'scale'],
-           itemtype='combo', value='vertices'),
-        _I('vertices', vertices),
-        _I('faces', faces),
-        _I('scale', scale),
-        _I('smooth', 2),
-        _I('boundaries', boundaries),
-        _I('intrinsic', intrinsic),
-        _I('crease', crease),
+        _I('name', newname),
+        _I('method', choices=methods),
+        _G('a', text='Parameters for acvd', items=[
+            _I('npoints', vertices),
+            _I('ndiv', 3),
+            ]),
+        _G('i', text='Parameters for instant-meshes', items=[
+            _I('posy', 6),
+            _I('rosy', 6),
+            _I('resolution', choices=['vertices', 'faces', 'scale'],
+               itemtype='combo', value='vertices'),
+            _I('vertices', vertices),
+            _I('faces', faces),
+            _I('scale', scale),
+            _I('smooth', 2),
+            _I('boundaries', boundaries),
+            _I('intrinsic', intrinsic),
+            _I('crease', crease),
+            ]),
+        _G('v', text='Parameters for vmtk', items=[
+            _I('elementsizemode', choices=['edgelength', 'area', 'areaarray'],
+               itemtype='combo', value='edgelength'),
+            _I('edgelength', edgelength),
+            _I('area', area),
+            ]),
     ], enablers=[
+        ('method', 'acvd', 'a'),
+        ('method', 'instant-meshes', 'i'),
+        ('method', 'vmtk', 'v'),
         ('resolution', 'vertices', 'vertices'),
         ('resolution', 'faces', 'faces'),
         ('resolution', 'scale', 'scale'),
+        ('elementsizemode', 'edgelength', 'edgelength'),
+        ('elementsizemode', 'area', 'area'),
         ]
     )
 
@@ -964,30 +987,29 @@ def remesh():
     # boundaries: bool
     #     If True, align the result on the boundaries.
     #     Only applies when the surface is not closed.
+    # posy: 3 | 4 | 6
+    #     Specifies the position symmetry type.
     # rosy: 2 | 4 | 6
     #     Specifies the orientation symmetry type.
-    # posy: 4 | 6
-    #     Specifies the position symmetry type.
 
     # Combinations:
     # posy   rosy      result
-    #   3      3       invalid
     #   3      6       quality tri3
-
+    #   4      4       quality quad4
 
     if res:
-        pf.verbose(2, f"Converting {name} to quad4")
+        pf.verbose(2, f"Remeshing {name}")
         qname = res['name']
         res.pop('name', None)
         for k in ['scale', 'faces', 'vertices']:
             if k != res['resolution']:
                 res.pop(k, None)
         res.pop('resolution', None)
-        mesh = S.remesh(**res)
-        if mesh.elName() == 'tri3':
-            mesh = mesh.toSurface()
+        with timer.Timer('Remeshing') as t:
+            mesh = S.remesh(**res)
         if mesh:
-            pf.verbose(2, f"Converted {name} to {mesh.elName()} Mesh named {qname}")
+            pf.verbose(2, f"Converted {name} to {mesh.elName()} Mesh named {qname} in {t.lastread} sec.")
+            pf.verbose(2, mesh)
             export({qname:mesh})
             pf.GUI.selection['geometry'].set([qname])
             pf.GUI.selection['geometry'].draw()
@@ -1075,6 +1097,7 @@ def create_menu(before='help'):
         ("&Remove NonManifold Edges", removeNonManifold),
         ("&Statistics", showStatisticsDialog),
         ("&Refine", refine),
+        ('&Remesh', remesh),
         ("&Create Points on Surface", createPointsOnSurface),
         ("&Partition By Angle", partitionByAngle),
         ("&Show Feature Edges", showFeatureEdges),

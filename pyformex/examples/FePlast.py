@@ -1,6 +1,6 @@
 #
 ##
-##  This file is part of pyFormex 2.5  (Wed Mar 24 20:37:37 CET 2021)
+##  This file is part of pyFormex 2.6  (Wed Aug 11 17:16:04 CEST 2021)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: http://pyformex.org
@@ -240,9 +240,10 @@ def run():
 
     data = AbqData(FEM, prop=PDB, steps=simsteps, res=result, initial=['init'])
 
-    if not checkWorkdir():
-        raise RuntimeError("Can not write to current workdir")
-    fn = askNewFilename(pf.cfg['workdir'] / 'feplast1.inp', filter='inp')
+    tmpdir = pf.cfg['workdir']
+    if not tmpdir.is_writable_dir():
+        tmpdir = pf.cfg['tmpdir']
+    fn = askNewFilename(tmpdir / 'feplast1.inp', filter='inp')
 
     if fn:
         cmd = None
@@ -280,11 +281,12 @@ def run():
                 name = 'FeResult-%s'%job
                 export({name: DB})
                 postproc_menu.setDB(DB)
-                if showInfo("The results have been exported as %s\nYou can now use the postproc menu to display results" % name, actions=['Cancel', 'OK']) == 'OK':
+                if showInfo(f"""\
+The results have been exported as {name}
+You can now use the postproc menu to display results""", actions=['Cancel', 'OK']) == 'OK':
                     postproc_menu.selection.set(name)
                     postproc_menu.selectDB(DB)
                     postproc_menu.open_dialog()
-
 
 
 if __name__ == '__draw__':

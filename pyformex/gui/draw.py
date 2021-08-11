@@ -1,6 +1,6 @@
 #
 ##
-##  This file is part of pyFormex 2.5  (Wed Mar 24 20:37:37 CET 2021)
+##  This file is part of pyFormex 2.6  (Wed Aug 11 17:16:04 CEST 2021)
 ##  pyFormex is a tool for generating, manipulating and transforming 3D
 ##  geometrical models by sequences of mathematical operations.
 ##  Home page: http://pyformex.org
@@ -130,13 +130,13 @@ def showError(text, actions=['OK'], **kargs):
     """Show an error message and wait for user acknowledgement."""
     return showMessage(text, actions, 'error', **kargs)
 
-@utils.deprecated_by('utils.warning', 'utils.showWarning')
-def warning(*args, **kargs):
-    showWarning(*args, **kargs)
+# @utils.deprecated_by('draw.warning', 'draw.showWarning')
+# def warning(*args, **kargs):
+#     showWarning(*args, **kargs)
 
-@utils.deprecated_by('utils.error', 'utils.showError')
-def error(*args, **kargs):
-    showError(*args, **kargs)
+# @utils.deprecated_by('draw.error', 'draw.showError')
+# def error(*args, **kargs):
+#     showError(*args, **kargs)
 
 
 def ask(question, choices=None, **kargs):
@@ -766,7 +766,7 @@ def do_after(sec, func):
     pf.logger.info("Started timer for %s: %s" % (sec, func))
 
 
-def monitor_qt(P):
+def monitor_qt(P, check=False):
     """Monitor a subprocess without blocking the GUI"""
     import subprocess
     poll_timer = QtCore.QThread
