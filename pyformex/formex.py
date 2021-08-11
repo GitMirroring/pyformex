@@ -797,7 +797,7 @@ class Formex(Geometry):
         If the plexitude of the Formex is 3, the element type is 'tri3' or
         None, the returned TriSurface is equivalent with the Formex.
         If the Formex contains higher order triangles or quadrilaterals,
-        The new geometry will be an approximation of the input.
+        the new geometry will be an approximation of the input.
         Any other input geometry will fail to convert.
 
         Examples
@@ -812,10 +812,11 @@ class Formex(Geometry):
              [ 0.,  1.,  0.],
              [ 0.,  0.,  0.]]])
         >>> print(F.toSurface())
-        Mesh: nnodes: 4, nelems: 2, nplex: 3, level: 2, eltype: tri3
+        TriSurface: nnodes: 4, nelems: 2, nplex: 3, level: 2, eltype: tri3
           BBox: [ 0.  0.  0.], [ 1.  1.  0.]
           Size: [ 1.  1.  0.]
           Area: 1.0
+          Volume: 0.0
        """
         return self.toMesh().toSurface()
 

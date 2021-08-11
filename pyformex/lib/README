@@ -22,6 +22,5 @@
 ##  along with this program.  If not, see http://www.gnu.org/licenses/.
 ##
 #
-# This directory contains the compiled modules and external programs 
-# of pyFormex.
+# This directory contains the compiled extension modules of pyFormex
 #

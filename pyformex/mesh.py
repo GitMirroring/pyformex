@@ -664,16 +664,19 @@ class Mesh(Geometry):
         numpy settings to actually print the full arrays.
         """
         bb = self.bbox()
-        s = (f"Mesh: nnodes: {self.ncoords()}, nelems: {self.nelems()}, "
+        s = (f"{self.__class__.__name__}: "
+             f"nnodes: {self.ncoords()}, nelems: {self.nelems()}, "
              f"nplex: {self.nplex()}, level: {self.level()}, "
              f"eltype: {self.elName()}"
              f"\n  BBox: {bb[0]}, {bb[1]}"
              f"\n  Size: {bb[1]-bb[0]}")
         if self.level() == 1:
             s += f"\n  Length: {self.length()}"
-        elif self.level() == 2:
+        if self.level() == 2:
             s += f"\n  Area: {self.area()}"
-        elif self.level() == 3:
+        if self.level() == 3 or (
+                self.__class__.__name__ == 'TriSurface' and
+                self.isClosedManifold() ):
             s += f"\n  Volume: {self.volume()}"
 
         if full:

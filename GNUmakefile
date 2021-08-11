@@ -167,7 +167,7 @@ lib3:
 	${PYTHON} setup.py build_ext
 	find build -name '*.so' -exec mv {} pyformex/lib \;
 	rm -rf build
-	rm -f pyformex/lib/*/*.cpp
+	rm -f pyformex/lib/clustering_.cpp
 
 
 # Create the website

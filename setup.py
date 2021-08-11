@@ -52,7 +52,7 @@ ext_modules = [
 ]
 
 ext_modules.append(Extension("pyformex.lib._clustering",
-                             ["pyformex/lib/pyfacvd/_clustering.pyx"],
+                             ["pyformex/lib/_clustering.pyx"],
                              language='c++'))
 
 def print_msgs(msgs):
@@ -107,7 +107,6 @@ def run_setup(accel):
             'pyformex.gui',
             'pyformex.gui.menus',
             'pyformex.lib',
-            'pyformex.lib.pyfacvd',
             'pyformex.opengl',
             'pyformex.plugins',
             'pyformex.appsdir',

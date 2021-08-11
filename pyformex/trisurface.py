@@ -477,6 +477,11 @@ class TriSurface(Mesh):
         return self.areaNormals()[0]
 
 
+    def normals(self):
+        """Return the normals on all facets"""
+        return self.areaNormals()[1]
+
+
     def volume(self):
         """Return the enclosed volume of the surface.
 
@@ -2642,7 +2647,7 @@ Quality: {qual.min()} .. {qual.max()}
 
         Notes
         -----
-        If neither of scale, faces or vertices is provided, vertices
+        If neither scale, faces or vertices is provided, vertices
         will be set equal to the number of vertices in the TriSurface.
         This is because the default of :func:`instant_meshes` results in a
         much too coarse Mesh.
@@ -2684,6 +2689,15 @@ Quality: {qual.min()} .. {qual.max()}
             if res:
                 k = list(res)[0]
                 return res[k]
+
+
+    def remesh_pyacvd(self, npoints=None, ndiv=1):
+        from pyformex.lib.clustering import remesh
+        print(self)
+        S = remesh(self, npoints, ndiv)
+        print(S)
+        print(f"volume {S.volume()}")
+        return S
 
 
     def tetgen(self, quality=2.0, volume=None, filename=None):
